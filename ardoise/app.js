@@ -8,6 +8,38 @@
   let etat = charger();
   let vue = { nom: "accueil", recherche: "" };
 
+  // ---------- installation sur le téléphone ----------
+  let invitation = null; // événement « beforeinstallprompt » (Android / Chrome)
+  const dejaInstallee = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const estIphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  function bandeauMasque() { try { return localStorage.getItem("ardoise.bandeau") === "non"; } catch (e) { return false; } }
+  function masquerBandeau() { try { localStorage.setItem("ardoise.bandeau", "non"); } catch (e) {} rendre(); }
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); invitation = e; rendre(); });
+  addEventListener("appinstalled", () => { invitation = null; toast("✅ Ardoise est installée sur votre téléphone."); rendre(); });
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker :", e)));
+  }
+
+  function bandeauInstallation() {
+    if (dejaInstallee() || bandeauMasque()) return null;
+    const fermer = el("button", { class: "icone", "aria-label": "Masquer", title: "Masquer", onclick: masquerBandeau }, "✕");
+    if (invitation) {
+      return el("div", { class: "bandeau" },
+        el("p", null, "📲 Installez Ardoise sur votre téléphone : une icône, et ça marche sans internet."),
+        el("button", { class: "bouton plein", onclick: async () => {
+          invitation.prompt();
+          const { outcome } = await invitation.userChoice;
+          invitation = null;
+          if (outcome !== "accepted") rendre();
+        } }, "Installer"), fermer);
+    }
+    if (estIphone) {
+      return el("div", { class: "bandeau" },
+        el("p", null, "📲 Pour installer Ardoise : touchez ", el("strong", null, "Partager ⬆️"), " puis ", el("strong", null, "« Sur l'écran d'accueil »"), " (dans Safari)."), fermer);
+    }
+    return null;
+  }
+
   function charger() {
     try {
       const brut = localStorage.getItem(CLE);
@@ -109,6 +141,7 @@
         el("div", { class: "lib" }, "Total à recevoir"),
         el("div", { class: "gros" }, fmt(r.total)),
         el("div", { class: "lib" }, r.debiteurs + " client" + (r.debiteurs > 1 ? "s" : "") + " doi" + (r.debiteurs > 1 ? "vent" : "t") + " de l'argent · " + r.clients + " au total")),
+      bandeauInstallation(),
       etat.clients.length > 3 && recherche,
       etat.clients.length === 0
         ? el("div", { class: "vide" }, el("p", null, "📒 Votre carnet est vide."), el("p", null, "Ajoutez un premier client avec le bouton en bas."))

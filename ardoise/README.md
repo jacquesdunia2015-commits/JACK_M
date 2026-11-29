@@ -18,9 +18,16 @@ Ardoise remplace le cahier sur le téléphone du commerçant :
 - **Sauvegarde** dans un fichier `.json` (export et restauration) et **export CSV** pour Excel.
 - **Plusieurs monnaies au choix** : FC, FCFA, $, €, GNF, MAD, DA, DT, HTG.
 
-## Utiliser
+## Installer sur un téléphone
 
-Ouvrez `ardoise/index.html` dans un navigateur. Il n'y a rien à installer.
+Adresse : **https://jacquesdunia2015-commits.github.io/JACK_M/ardoise/**
+
+- **Android (Chrome)** : ouvrez l'adresse, puis touchez le bouton **Installer** dans le bandeau vert (ou menu ⋮ → « Installer l'application »).
+- **iPhone (Safari)** : ouvrez l'adresse, touchez **Partager ⬆️** puis **« Sur l'écran d'accueil »**.
+
+Après la première ouverture, l'application fonctionne **sans internet**.
+
+En local, sans installation : ouvrez `ardoise/index.html` dans un navigateur.
 
 ## Tester
 
@@ -35,8 +42,9 @@ node ardoise/tests/logique.test.mjs
 | `logique.js` | Calculs (soldes, montants, rappels, sauvegarde, CSV), sans interface, testés |
 | `app.js` | Interface (écrans, formulaires, enregistrement local) |
 | `index.html` | Page et styles (mode clair et sombre, adaptée au téléphone) |
+| `manifest.webmanifest`, `sw.js`, `icones/` | Installation sur le téléphone et fonctionnement hors ligne |
 
 ## Limites du MVP et suite possible
 
 - Les données sont stockées sur **un seul appareil**. Si le navigateur est vidé, elles sont perdues : il faut exporter une sauvegarde régulièrement.
-- Prochaines étapes : installation comme application (PWA), synchronisation entre plusieurs appareils, rappels automatiques pour les dettes anciennes, code PIN, plafond de crédit par client.
+- Prochaines étapes : synchronisation entre plusieurs appareils, rappels automatiques pour les dettes anciennes, code PIN, plafond de crédit par client.
