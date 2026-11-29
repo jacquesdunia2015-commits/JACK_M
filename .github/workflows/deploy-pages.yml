@@ -6,13 +6,18 @@
 #
 # Cette adresse est la SEULE voie possible pour installer QualiCode comme
 # application (icône sur l'écran d'accueil) : les navigateurs refusent
-# d'installer un fichier .html ouvert localement. La branche de développement
-# est donc publiée elle aussi, pour que le site reflète la version courante.
+# d'installer un fichier .html ouvert localement.
+#
+# Seule la branche main est publiée. Cette branche-ci
+# (claude/app-from-uploads-gimlun) publiait elle aussi : un push sur elle
+# remplaçait le site par une version périmée. GitHub exécute la copie du
+# workflow de la branche poussée, d'où cette correction ici aussi. Le
+# garde-fou « if » refuse tout déploiement qui ne vient pas de main.
 name: Déploiement GitHub Pages
 
 on:
   push:
-    branches: [main, claude/app-from-uploads-gimlun]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +29,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Récupération du code
