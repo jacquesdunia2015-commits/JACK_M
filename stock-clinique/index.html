@@ -67,7 +67,7 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 th{font-size:13px;color:var(--mute);font-weight:600;background:var(--soft)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.tot td{font-weight:700;background:var(--soft)}
-.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tw{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
 .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
 .pill.g{background:var(--vert-bg);color:var(--vert)}.pill.o{background:var(--orange-bg);color:var(--orange)}
 .pill.r{background:var(--rouge-bg);color:var(--rouge)}.pill.x{background:var(--rouge);color:#fff}.pill.n{background:var(--soft);color:var(--mute)}
@@ -105,7 +105,7 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#0b5d63"/></svg>
     <h1 id="nomClinique">Stock Clinique</h1>
     <span class="sp"></span>
-    <small id="etatSync" aria-live="polite"></small><small id="dateJour"></small>
+    <small id="etatSync" aria-live="polite"></small><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
   </div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>
@@ -115,6 +115,7 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fichierImport" accept=".json,application/json" hidden>
 
+<script src="langues.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

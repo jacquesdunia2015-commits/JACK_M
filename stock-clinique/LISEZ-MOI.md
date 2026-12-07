@@ -24,6 +24,12 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 - **Exports Excel (CSV)**, impression, **sauvegarde / restauration** (fichier JSON) — c'est aussi le moyen
   de transférer les données d'un ordinateur vers un téléphone.
 
+## Langues
+
+L'application est disponible en **français, anglais, kinyarwanda et kiswahili** : sélecteur en haut à droite,
+ou *Réglages → Langue*. Le choix est mémorisé sur chaque appareil. Les traductions sont dans `langues.js`
+(clé = texte français) ; les traductions kinyarwanda et kiswahili gagnent à être relues par un locuteur natif.
+
 ## Utilisation
 
 - En ligne : une fois la branche fusionnée dans `main`, l'application est publiée à

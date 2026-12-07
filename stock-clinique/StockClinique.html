@@ -65,7 +65,7 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 th{font-size:13px;color:var(--mute);font-weight:600;background:var(--soft)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.tot td{font-weight:700;background:var(--soft)}
-.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tw{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
 .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
 .pill.g{background:var(--vert-bg);color:var(--vert)}.pill.o{background:var(--orange-bg);color:var(--orange)}
 .pill.r{background:var(--rouge-bg);color:var(--rouge)}.pill.x{background:var(--rouge);color:#fff}.pill.n{background:var(--soft);color:var(--mute)}
@@ -103,7 +103,7 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#0b5d63"/></svg>
     <h1 id="nomClinique">Stock Clinique</h1>
     <span class="sp"></span>
-    <small id="etatSync" aria-live="polite"></small><small id="dateJour"></small>
+    <small id="etatSync" aria-live="polite"></small><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
   </div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>
@@ -113,6 +113,423 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fichierImport" accept=".json,application/json" hidden>
 
+<script>
+/* Traductions de Stock Clinique.
+ * Clé : le texte français. Valeurs : [anglais, kinyarwanda, kiswahili].
+ * {n}, {a}… sont des valeurs insérées par l'application : ne pas les traduire.
+ * Les textes absents restent en français.
+ */
+(function () {
+const L = {
+/* ---- Navigation ---- */
+"Tableau de bord": ["Dashboard", "Incamake", "Dashibodi"],
+"Articles & stock": ["Items & stock", "Ibicuruzwa n'ububiko", "Bidhaa na akiba"],
+"Entrées": ["Stock in", "Ibyinjiye", "Zilizoingia"],
+"Sorties": ["Stock out", "Ibisohotse", "Zilizotoka"],
+"Péremptions": ["Expiry", "Itariki zo kurangira", "Kuisha muda"],
+"Équipements": ["Equipment", "Ibikoresho", "Vifaa"],
+"Finances": ["Finances", "Imari", "Fedha"],
+"Réglages & sauvegarde": ["Settings & backup", "Igenamiterere n'ububiko bwa kopi", "Mipangilio na nakala"],
+"Ma clinique": ["My clinic", "Ivuriro ryanjye", "Kliniki yangu"],
+"Langue": ["Language", "Ururimi", "Lugha"],
+
+/* ---- Listes : catégories, services, types, états, motifs ---- */
+"Médicament": ["Medicine", "Umuti", "Dawa"],
+"Réactif": ["Reagent", "Igipimisho (réactif)", "Kitendanishi"],
+"Consommable": ["Consumable", "Ibikoreshwa rimwe", "Bidhaa ya matumizi"],
+"Produit": ["Product", "Igicuruzwa", "Bidhaa"],
+"Autre": ["Other", "Ibindi", "Nyingine"],
+"Dentisterie": ["Dentistry", "Serivisi y'amenyo", "Kitengo cha meno"],
+"Laboratoire": ["Laboratory", "Laboratwari", "Maabara"],
+"Infirmerie": ["Nursing", "Ubuforomo", "Uuguzi"],
+"Cabinet médical": ["Doctor's office", "Ibiro bya muganga", "Ofisi ya daktari"],
+"Imagerie médicale": ["Medical imaging", "Serivisi y'amashusho (radiyo)", "Picha za kitabibu (radiolojia)"],
+"Réception": ["Reception", "Kwakira abarwayi", "Mapokezi"],
+"Pharmacie": ["Pharmacy", "Farumasi", "Famasia"],
+"Maternité": ["Maternity", "Ububyaza", "Wodi ya uzazi"],
+"Appareil": ["Device", "Imashini", "Kifaa"],
+"Équipement": ["Equipment", "Igikoresho", "Kifaa"],
+"Instrument": ["Instrument", "Igikoresho cy'ubuvuzi", "Chombo"],
+"Mobilier": ["Furniture", "Ibikoresho byo mu nzu", "Samani"],
+"Informatique": ["IT / computers", "Mudasobwa", "Kompyuta"],
+"Bon état": ["Good condition", "Kimeze neza", "Hali nzuri"],
+"À réviser": ["Needs servicing", "Gikeneye gusuzumwa", "Kinahitaji ukaguzi"],
+"En panne": ["Broken", "Cyapfuye", "Kimeharibika"],
+"Hors service": ["Out of service", "Ntigikora", "Hakitumiki"],
+"Vente / facturé au patient": ["Sale / billed to patient", "Kugurisha / byishyuwe n'umurwayi", "Mauzo / ametozwa mgonjwa"],
+"Usage interne (non facturé)": ["Internal use (not billed)", "Gukoreshwa imbere (ntibyishyuwe)", "Matumizi ya ndani (bila malipo)"],
+"Périmé / détruit": ["Expired / destroyed", "Byarengeje igihe / byangijwe", "Imeisha muda / imeharibiwa"],
+"Perte / casse": ["Loss / breakage", "Byatakaye / byamenetse", "Upotevu / kuvunjika"],
+"Retour fournisseur": ["Returned to supplier", "Byasubijwe uwabitanze", "Kurudishwa kwa msambazaji"],
+"Vente": ["Sale", "Kugurisha", "Mauzo"],
+
+/* ---- Unités ---- */
+"comprimé": ["tablet", "ikinini", "kidonge"],
+"gélule": ["capsule", "ikinini (gélule)", "kapsuli"],
+"flacon": ["bottle", "icupa", "chupa"],
+"ampoule": ["ampoule", "ampule", "ampuli"],
+"boîte": ["box", "agasanduku", "boksi"],
+"test": ["test", "igipimo", "kipimo"],
+"kit": ["kit", "kit", "kifurushi"],
+"tube": ["tube", "tiyo", "mrija"],
+"paire": ["pair", "umwambi (couple)", "jozi"],
+"pièce": ["piece", "igice", "kipande"],
+"ml": ["ml", "ml", "ml"],
+"carpule": ["cartridge", "karipule", "katriji"],
+"bidon": ["can", "ijerekani", "dumu"],
+"unité(s)": ["unit(s)", "igice / ibice", "kipimo / vipimo"],
+"comprimé, flacon, boîte, test…": ["tablet, bottle, box, test…", "ikinini, icupa, agasanduku, igipimo…", "kidonge, chupa, boksi, kipimo…"],
+
+/* ---- Péremption ---- */
+"Sans date": ["No date", "Nta tariki", "Hakuna tarehe"],
+"Périmé depuis {n} j": ["Expired {n} d ago", "Byarengeje igihe kuva iminsi {n}", "Imeisha muda siku {n} zilizopita"],
+"Expire aujourd'hui": ["Expires today", "Birarangira uyu munsi", "Inaisha muda leo"],
+"Expire dans {n} j": ["Expires in {n} d", "Birarangira mu minsi {n}", "Inaisha muda baada ya siku {n}"],
+"{n} an(s)": ["{n} yr(s)", "Imyaka {n}", "Miaka {n}"],
+"{n} mois": ["{n} months", "Amezi {n}", "Miezi {n}"],
+"Vert : plus de {n} jours (≈ {m} mois)": ["Green: more than {n} days (≈ {m} months)", "Icyatsi: iminsi irenga {n} (≈ amezi {m})", "Kijani: zaidi ya siku {n} (≈ miezi {m})"],
+"Orange : {a} à {b} jours (≈ {m} mois ou moins)": ["Orange: {a} to {b} days (≈ {m} months or less)", "Icunga: iminsi {a} kugeza {b} (≈ amezi {m} cyangwa munsi)", "Chungwa: siku {a} hadi {b} (≈ miezi {m} au chini)"],
+"Rouge : {n} jours ou moins (≈ {m} mois)": ["Red: {n} days or less (≈ {m} month)", "Umutuku: iminsi {n} cyangwa munsi (≈ ukwezi {m})", "Nyekundu: siku {n} au chini (≈ mwezi {m})"],
+"Périmé": ["Expired", "Byarengeje igihe", "Imeisha muda"],
+"PÉRIMÉ": ["EXPIRED", "BYARENGEJE IGIHE", "IMEISHA MUDA"],
+"expire bientôt": ["expires soon", "birarangira vuba", "inaisha muda karibuni"],
+"Tous ({n})": ["All ({n})", "Byose ({n})", "Zote ({n})"],
+"Périmés ({n})": ["Expired ({n})", "Byarengeje igihe ({n})", "Zilizoisha muda ({n})"],
+"Rouge ({n})": ["Red ({n})", "Umutuku ({n})", "Nyekundu ({n})"],
+"Orange ({n})": ["Orange ({n})", "Icunga ({n})", "Chungwa ({n})"],
+"Vert ({n})": ["Green ({n})", "Icyatsi ({n})", "Kijani ({n})"],
+"Tous les lots encore en stock, du plus urgent au plus lointain.": ["All batches still in stock, from most urgent to latest.", "Lot zose zikiri mu bubiko, uhereye ku zihutirwa kurusha izindi.", "Bechi zote bado zipo, kuanzia ya dharura zaidi hadi ya mbali zaidi."],
+"Aucun lot dans cette catégorie.": ["No batch in this category.", "Nta lot iri muri iki cyiciro.", "Hakuna bechi katika kundi hili."],
+"Déclarer périmé": ["Mark as expired", "Byarengeje igihe", "Imeisha muda"],
+"Sortir": ["Issue", "Sohora", "Toa"],
+"Imprimer": ["Print", "Capa", "Chapisha"],
+
+/* ---- Tableau de bord ---- */
+"Vue d'ensemble du stock, des péremptions et de l'argent entré en caisse.": ["Overview of stock, expiry dates and money taken in.", "Incamake y'ububiko, itariki zo kurangira n'amafaranga yinjiye mu isanduku.", "Muhtasari wa akiba, tarehe za kuisha muda na pesa zilizoingia."],
+"<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».":
+ ["<b>Welcome!</b> To begin: 1) create your items (medicines, reagents, consumables) in “Items & stock”; 2) record each delivery in “Stock in” with its batch number and expiry date; 3) record each issue in “Stock out”; 4) register your devices in “Equipment”.",
+  "<b>Murakaza neza!</b> Gutangira: 1) andika ibicuruzwa byawe (imiti, ibipimisho, ibikoreshwa rimwe) muri « Ibicuruzwa n'ububiko »; 2) andika buri gutanga muri « Ibyinjiye » hamwe na nimero ya lot n'itariki yo kurangira; 3) andika buri gisohotse muri « Ibisohotse »; 4) andika imashini zawe muri « Ibikoresho ».",
+  "<b>Karibu!</b> Kuanza: 1) unda bidhaa zako (dawa, vitendanishi, bidhaa za matumizi) katika « Bidhaa na akiba »; 2) rekodi kila upokeaji katika « Zilizoingia » pamoja na namba ya bechi na tarehe ya kuisha muda; 3) rekodi kila utoaji katika « Zilizotoka »; 4) sajili vifaa vyako katika « Vifaa »."],
+"Charger des données d'exemple": ["Load sample data", "Shyiramo amakuru y'urugero", "Pakia data za mfano"],
+"+ Premier article": ["+ First item", "+ Igicuruzwa cya mbere", "+ Bidhaa ya kwanza"],
+"lots périmés ou expirant dans ≤ {n} jours": ["batches expired or expiring in ≤ {n} days", "lot zarengeje igihe cyangwa zirangira mu minsi ≤ {n}", "bechi zilizoisha au zinazoisha ndani ya siku ≤ {n}"],
+"lots expirant dans ≤ {n} jours": ["batches expiring in ≤ {n} days", "lot zirangira mu minsi ≤ {n}", "bechi zinazoisha ndani ya siku ≤ {n}"],
+"lots à péremption lointaine": ["batches with distant expiry", "lot zifite igihe kirekire", "bechi zenye muda mrefu"],
+"articles sous le seuil minimum": ["items below minimum level", "ibicuruzwa biri munsi y'urugero ntarengwa", "bidhaa chini ya kiwango cha chini"],
+"valeur du stock (prix d'achat)": ["stock value (purchase price)", "agaciro k'ububiko (igiciro cyo kugura)", "thamani ya akiba (bei ya kununua)"],
+"recettes des ventes de produits": ["revenue from product sales", "amafaranga yavuye mu kugurisha ibicuruzwa", "mapato ya mauzo ya bidhaa"],
+"bénéfice sur les produits vendus": ["profit on products sold", "inyungu ku bicuruzwa byagurishijwe", "faida kwa bidhaa zilizouzwa"],
+"recettes générées par les équipements": ["revenue generated by equipment", "amafaranga yinjijwe n'ibikoresho", "mapato yaliyotokana na vifaa"],
+"+ Entrée de stock": ["+ Stock in", "+ Icyinjiye", "+ Ingiza akiba"],
+"− Sortie de stock": ["− Stock out", "− Igisohotse", "− Toa akiba"],
+"+ Article": ["+ Item", "+ Igicuruzwa", "+ Bidhaa"],
+"+ Équipement": ["+ Equipment", "+ Igikoresho", "+ Kifaa"],
+"À surveiller en priorité": ["Watch first", "Ibikwiye gukurikiranwa mbere", "Fuatilia kwanza"],
+"Aucun lot n'expire dans les {n} prochains jours.": ["No batch expires in the next {n} days.", "Nta lot irangira mu minsi {n} iri imbere.", "Hakuna bechi inayoisha ndani ya siku {n} zijazo."],
+"Stock bas (sous le seuil)": ["Low stock (below minimum)", "Ububiko buke (munsi y'urugero)", "Akiba kidogo (chini ya kiwango)"],
+"Stock bas": ["Low stock", "Ububiko buke", "Akiba kidogo"],
+
+/* ---- Colonnes ---- */
+"Article": ["Item", "Igicuruzwa", "Bidhaa"],
+"Catégorie": ["Category", "Icyiciro", "Kundi"],
+"Service": ["Department", "Serivisi", "Kitengo"],
+"En stock": ["In stock", "Mu bubiko", "Kwenye akiba"],
+"en stock": ["in stock", "mu bubiko", "kwenye akiba"],
+"Seuil": ["Minimum", "Urugero ntarengwa", "Kiwango cha chini"],
+"N° de lot": ["Batch no.", "Nimero ya lot", "Namba ya bechi"],
+"Expiration": ["Expiry", "Itariki yo kurangira", "Kuisha muda"],
+"État": ["Status", "Imimerere", "Hali"],
+"Reste": ["Remaining", "Ibisigaye", "Iliyobaki"],
+"Valeur (achat)": ["Value (purchase)", "Agaciro (kugura)", "Thamani (kununua)"],
+"Péremption la plus proche": ["Nearest expiry", "Itariki yo kurangira yegereje", "Kuisha muda kwa karibu zaidi"],
+"Prix d'achat": ["Purchase price", "Igiciro cyo kugura", "Bei ya kununua"],
+"Prix de vente": ["Selling price", "Igiciro cyo kugurisha", "Bei ya kuuza"],
+"Marge unit.": ["Unit margin", "Inyungu kuri kimwe", "Faida kwa kipimo"],
+"Lots": ["Batches", "Lot", "Bechi"],
+"Lot": ["Batch", "Lot", "Bechi"],
+"Modifier": ["Edit", "Hindura", "Hariri"],
+"Date": ["Date", "Itariki", "Tarehe"],
+"Quantité": ["Quantity", "Ingano", "Kiasi"],
+"Prix achat unit.": ["Unit purchase price", "Igiciro cyo kugura kimwe", "Bei ya kununua kwa kipimo"],
+"Coût total": ["Total cost", "Igiciro cyose", "Gharama jumla"],
+"Fournisseur": ["Supplier", "Uwabitanze", "Msambazaji"],
+"Motif": ["Reason", "Impamvu", "Sababu"],
+"Service / patient": ["Department / patient", "Serivisi / umurwayi", "Kitengo / mgonjwa"],
+"Prix vente unit.": ["Unit selling price", "Igiciro cyo kugurisha kimwe", "Bei ya kuuza kwa kipimo"],
+"Montant encaissé": ["Amount received", "Amafaranga yakiriwe", "Kiasi kilichopokelewa"],
+"Qté": ["Qty", "Ingano", "Idadi"],
+"Coût d'achat": ["Purchase cost", "Igiciro cyo kugura", "Gharama ya kununua"],
+"coût d'achat": ["purchase cost", "igiciro cyo kugura", "gharama ya kununua"],
+"Prix par acte": ["Price per procedure", "Igiciro kuri serivisi", "Bei kwa huduma"],
+"Actes": ["Procedures", "Serivisi zakozwe", "Huduma"],
+"Recettes": ["Revenue", "Amafaranga yinjiye", "Mapato"],
+"Recette": ["Revenue", "Amafaranga yinjiye", "Mapato"],
+"Amorti": ["Paid back", "Byagarujwe", "Imerejeshwa"],
+"Historique": ["History", "Amateka", "Historia"],
+"Total": ["Total", "Igiteranyo", "Jumla"],
+"Code : {c}": ["Code: {c}", "Kode: {c}", "Msimbo: {c}"],
+"reste {n}": ["{n} left", "hasigaye {n}", "imebaki {n}"],
+"exp. {d}": ["exp. {d}", "irangira {d}", "inaisha {d}"],
+"rentabilisé": ["paid back", "byagaruje igishoro", "imerejesha gharama"],
+"stock épuisé": ["out of stock", "ububiko bwashize", "akiba kimekwisha"],
+
+/* ---- Articles ---- */
+"Médicaments, réactifs, consommables et produits : prix d'achat, prix de vente au patient et quantité en stock.": ["Medicines, reagents, consumables and products: purchase price, selling price to patients and quantity in stock.", "Imiti, ibipimisho, ibikoreshwa rimwe n'ibicuruzwa: igiciro cyo kugura, igiciro umurwayi yishyura n'ingano iri mu bubiko.", "Dawa, vitendanishi, bidhaa za matumizi na bidhaa: bei ya kununua, bei ya kuuza kwa mgonjwa na kiasi kilichopo."],
+"Rechercher un article…": ["Search an item…", "Shakisha igicuruzwa…", "Tafuta bidhaa…"],
+"Rechercher": ["Search", "Shakisha", "Tafuta"],
+"Toutes catégories": ["All categories", "Ibyiciro byose", "Makundi yote"],
+"Tous services": ["All departments", "Serivisi zose", "Vitengo vyote"],
+"+ Nouvel article": ["+ New item", "+ Igicuruzwa gishya", "+ Bidhaa mpya"],
+"Exporter (Excel)": ["Export (Excel)", "Kohereza (Excel)", "Hamisha (Excel)"],
+"Aucun article ne correspond à ce filtre.": ["No item matches this filter.", "Nta gicuruzwa gihuye n'iri shakisha.", "Hakuna bidhaa inayolingana na kichujio hiki."],
+"Aucun article pour l'instant.": ["No items yet.", "Nta gicuruzwa kirandikwa.", "Bado hakuna bidhaa."],
+
+/* ---- Entrées ---- */
+"Entrées de stock": ["Stock in", "Ibyinjiye mu bubiko", "Bidhaa zilizoingia"],
+"Chaque livraison reçue, avec son numéro de lot, sa date d'expiration et son prix d'achat.": ["Each delivery received, with its batch number, expiry date and purchase price.", "Buri bicuruzwa byakiriwe, hamwe na nimero ya lot, itariki yo kurangira n'igiciro cyo kugura.", "Kila upokeaji, pamoja na namba ya bechi, tarehe ya kuisha muda na bei ya kununua."],
+"Rechercher (article, lot, fournisseur)…": ["Search (item, batch, supplier)…", "Shakisha (igicuruzwa, lot, uwabitanze)…", "Tafuta (bidhaa, bechi, msambazaji)…"],
+"+ Nouvelle entrée": ["+ New stock in", "+ Icyinjiye gishya", "+ Upokeaji mpya"],
+"Total des achats affichés": ["Total of purchases shown", "Igiteranyo cy'ibyaguzwe bigaragara", "Jumla ya manunuzi yanayoonyeshwa"],
+"Aucune entrée enregistrée.": ["No stock in recorded.", "Nta cyinjiye cyanditswe.", "Hakuna upokeaji uliorekodiwa."],
+
+/* ---- Sorties ---- */
+"Sorties de stock": ["Stock out", "Ibisohotse mu bubiko", "Bidhaa zilizotoka"],
+"Chaque sortie est rattachée à un lot précis. Les ventes au patient entrent dans la caisse.": ["Each issue is linked to a specific batch. Sales to patients go into the cash register.", "Buri gisohotse gihuzwa na lot runaka. Ibyo umurwayi yaguze byinjira mu isanduku.", "Kila utoaji unahusishwa na bechi maalum. Mauzo kwa wagonjwa yanaingia kwenye mfuko."],
+"Rechercher (article, lot, patient, service)…": ["Search (item, batch, patient, department)…", "Shakisha (igicuruzwa, lot, umurwayi, serivisi)…", "Tafuta (bidhaa, bechi, mgonjwa, kitengo)…"],
+"Tous motifs": ["All reasons", "Impamvu zose", "Sababu zote"],
+"− Nouvelle sortie": ["− New stock out", "− Igisohotse gishya", "− Utoaji mpya"],
+"Total encaissé (ventes affichées)": ["Total received (sales shown)", "Igiteranyo cyakiriwe (ibyagurishijwe bigaragara)", "Jumla iliyopokelewa (mauzo yanayoonyeshwa)"],
+"Aucune sortie enregistrée.": ["No stock out recorded.", "Nta gisohotse cyanditswe.", "Hakuna utoaji uliorekodiwa."],
+
+/* ---- Équipements ---- */
+"Appareils, équipements et instruments": ["Devices, equipment and instruments", "Imashini, ibikoresho n'ibikoresho by'ubuvuzi", "Vifaa, mashine na vyombo"],
+"Inventaire par service, coût d'achat et argent rapporté par les actes réalisés avec chaque appareil.": ["Inventory by department, purchase cost and money earned from procedures done with each device.", "Ibarura kuri buri serivisi, igiciro cyo kugura n'amafaranga yinjijwe na serivisi zakozwe na buri mashini.", "Orodha kwa kitengo, gharama ya kununua na pesa zilizopatikana kwa huduma zilizofanywa na kila kifaa."],
+"Rechercher (nom, marque, n° de série)…": ["Search (name, brand, serial no.)…", "Shakisha (izina, ikirango, nimero y'uruhererekane)…", "Tafuta (jina, chapa, namba ya utambulisho)…"],
+"+ Nouvel équipement": ["+ New equipment", "+ Igikoresho gishya", "+ Kifaa kipya"],
+"+ Actes réalisés": ["+ Procedures done", "+ Serivisi zakozwe", "+ Huduma zilizofanywa"],
+"+ Actes": ["+ Procedures", "+ Serivisi", "+ Huduma"],
+"Aucun équipement ne correspond à ce filtre.": ["No equipment matches this filter.", "Nta gikoresho gihuye n'iri shakisha.", "Hakuna kifaa kinacholingana na kichujio hiki."],
+"Aucun équipement enregistré.": ["No equipment recorded.", "Nta gikoresho cyanditswe.", "Hakuna kifaa kilichorekodiwa."],
+
+/* ---- Finances ---- */
+"Du": ["From", "Kuva", "Kuanzia"],
+"Au": ["To", "Kugeza", "Hadi"],
+"Ce mois": ["This month", "Uku kwezi", "Mwezi huu"],
+"Cette année": ["This year", "Uyu mwaka", "Mwaka huu"],
+"Tout": ["All", "Byose", "Yote"],
+"Produits": ["Products", "Ibicuruzwa", "Bidhaa"],
+"Coûts d'achat, prix de revente et argent entré en caisse — depuis le début.": ["Purchase costs, selling prices and money taken in — since the start.", "Ibiciro byo kugura, ibiciro byo kugurisha n'amafaranga yinjiye — kuva mu ntangiriro.", "Gharama za kununua, bei za kuuza na pesa zilizoingia — tangu mwanzo."],
+"Coûts d'achat, prix de revente et argent entré en caisse — depuis le {a}.": ["Purchase costs, selling prices and money taken in — since {a}.", "Ibiciro byo kugura, ibiciro byo kugurisha n'amafaranga yinjiye — kuva {a}.", "Gharama za kununua, bei za kuuza na pesa zilizoingia — tangu {a}."],
+"Coûts d'achat, prix de revente et argent entré en caisse — du {a} au {b}.": ["Purchase costs, selling prices and money taken in — from {a} to {b}.", "Ibiciro byo kugura, ibiciro byo kugurisha n'amafaranga yinjiye — kuva {a} kugeza {b}.", "Gharama za kununua, bei za kuuza na pesa zilizoingia — kuanzia {a} hadi {b}."],
+"Coûts d'achat, prix de revente et argent entré en caisse — jusqu'au {b}.": ["Purchase costs, selling prices and money taken in — until {b}.", "Ibiciro byo kugura, ibiciro byo kugurisha n'amafaranga yinjiye — kugeza {b}.", "Gharama za kununua, bei za kuuza na pesa zilizoingia — hadi {b}."],
+"recettes des équipements sur la période": ["equipment revenue for the period", "amafaranga ibikoresho byinjije muri icyo gihe", "mapato ya vifaa kwa kipindi hiki"],
+"actes réalisés": ["procedures done", "serivisi zakozwe", "huduma zilizofanywa"],
+"coût d'achat total du parc": ["total purchase cost of all equipment", "igiciro cyose cyo kugura ibikoresho byose", "gharama jumla ya kununua vifaa vyote"],
+"résultat cumulé (recettes totales − achats)": ["overall result (total revenue − purchases)", "igiteranyo (amafaranga yinjiye yose − ibyaguzwe)", "matokeo jumla (mapato yote − manunuzi)"],
+"Recettes par service": ["Revenue by department", "Amafaranga yinjiye kuri buri serivisi", "Mapato kwa kitengo"],
+"Détail par équipement": ["Detail by equipment", "Ibisobanuro kuri buri gikoresho", "Maelezo kwa kila kifaa"],
+"Actes (période)": ["Procedures (period)", "Serivisi (icyo gihe)", "Huduma (kipindi)"],
+"Recettes (période)": ["Revenue (period)", "Amafaranga yinjiye (icyo gihe)", "Mapato (kipindi)"],
+"Recettes totales": ["Total revenue", "Amafaranga yose yinjiye", "Mapato yote"],
+"Résultat": ["Result", "Igisubizo (inyungu/igihombo)", "Matokeo"],
+"Aucun équipement.": ["No equipment.", "Nta gikoresho.", "Hakuna kifaa."],
+"argent encaissé (ventes aux patients)": ["money received (sales to patients)", "amafaranga yakiriwe (ibyo abarwayi baguze)", "pesa zilizopokelewa (mauzo kwa wagonjwa)"],
+"dépenses d'achat (entrées)": ["purchase spending (stock in)", "amafaranga yakoreshejwe mu kugura (ibyinjiye)", "matumizi ya kununua (zilizoingia)"],
+"bénéfice sur ventes (recette − coût des produits vendus)": ["profit on sales (revenue − cost of goods sold)", "inyungu ku byagurishijwe (amafaranga yinjiye − igiciro cy'ibyagurishijwe)", "faida ya mauzo (mapato − gharama ya bidhaa zilizouzwa)"],
+"pertes (périmés, casse)": ["losses (expired, breakage)", "igihombo (ibyarengeje igihe, ibyamenetse)", "hasara (zilizoisha muda, kuvunjika)"],
+"Recettes par catégorie": ["Revenue by category", "Amafaranga yinjiye kuri buri cyiciro", "Mapato kwa kundi"],
+"Ce que chaque article a fait rentrer dans la caisse": ["What each item brought into the cash register", "Ayo buri gicuruzwa cyinjije mu isanduku", "Kile ambacho kila bidhaa imeingiza kwenye mfuko"],
+"Qté entrée": ["Qty in", "Ingano yinjiye", "Idadi iliyoingia"],
+"Qté vendue": ["Qty sold", "Ingano yagurishijwe", "Idadi iliyouzwa"],
+"Recette (caisse)": ["Revenue (cash)", "Amafaranga yinjiye (isanduku)", "Mapato (mfuko)"],
+"Coût des vendus": ["Cost of goods sold", "Igiciro cy'ibyagurishijwe", "Gharama ya zilizouzwa"],
+"Bénéfice": ["Profit", "Inyungu", "Faida"],
+"Pertes": ["Losses", "Igihombo", "Hasara"],
+"Stock restant": ["Remaining stock", "Ububiko busigaye", "Akiba kilichobaki"],
+"Valeur restante": ["Remaining value", "Agaciro gasigaye", "Thamani iliyobaki"],
+"Le stock restant et sa valeur sont toujours calculés à la date d'aujourd'hui. Le bénéfice utilise le prix d'achat du lot réellement sorti.": ["Remaining stock and its value are always calculated as of today. Profit uses the purchase price of the batch actually issued.", "Ububiko busigaye n'agaciro kabwo bibarwa buri gihe ku itariki y'uyu munsi. Inyungu ibarwa hakurikijwe igiciro cyo kugura cya lot yasohotse koko.", "Akiba kilichobaki na thamani yake hukokotolewa kwa tarehe ya leo. Faida inatumia bei ya kununua ya bechi iliyotolewa kweli."],
+"Aucun article.": ["No items.", "Nta gicuruzwa.", "Hakuna bidhaa."],
+
+/* ---- Réglages ---- */
+"Paramètres de la clinique, seuils d'alerte et sauvegarde des données.": ["Clinic settings, alert thresholds and data backup.", "Igenamiterere ry'ivuriro, imbibi z'imiburo no kubika kopi y'amakuru.", "Mipangilio ya kliniki, viwango vya tahadhari na nakala ya data."],
+"Nom de la clinique": ["Clinic name", "Izina ry'ivuriro", "Jina la kliniki"],
+"Monnaie (ex. $, FC, €, FCFA)": ["Currency (e.g. $, FC, €, RWF)", "Ifaranga (urugero: $, FRW, FC, €)", "Sarafu (mf. $, TSh, KSh, FC)"],
+"Rouge si expiration dans moins de (jours)": ["Red if expiry within (days)", "Umutuku niba birangira mu minsi iri munsi ya", "Nyekundu ikiwa inaisha ndani ya (siku)"],
+"Orange si expiration dans moins de (jours)": ["Orange if expiry within (days)", "Icunga niba birangira mu minsi iri munsi ya", "Chungwa ikiwa inaisha ndani ya (siku)"],
+"Enregistrer les réglages": ["Save settings", "Bika igenamiterere", "Hifadhi mipangilio"],
+"Sauvegarde": ["Backup", "Kopi y'ububiko", "Nakala"],
+"Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.": ["Data is saved <b>online</b>: the same data appears on the computer and on the phone when opening this same link. Still download a backup from time to time.", "Amakuru abikwa <b>kuri interineti</b>: usanga amakuru amwe kuri mudasobwa no kuri telefoni ufunguye uru rubuga rumwe. Ariko ujye ukuramo kopi rimwe na rimwe.", "Data zinahifadhiwa <b>mtandaoni</b>: data zilezile zinaonekana kwenye kompyuta na simu ukifungua kiungo hiki hiki. Hata hivyo, pakua nakala mara kwa mara."],
+"Les données sont enregistrées <b>sur cet appareil uniquement</b> ({n} Ko). Faites une sauvegarde régulière : elle permet aussi de transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».": ["Data is saved <b>on this device only</b> ({n} KB). Make regular backups: they also let you move data from a computer to a phone (or the reverse) by opening the file with “Restore”.", "Amakuru abikwa <b>kuri iki gikoresho gusa</b> ({n} Ko). Jya ubika kopi kenshi: inafasha kwimura amakuru uyavana kuri mudasobwa uyajyana kuri telefoni (cyangwa ibinyuranye) ufungura dosiye ukoresheje « Garura ».", "Data zinahifadhiwa <b>kwenye kifaa hiki pekee</b> ({n} KB). Fanya nakala mara kwa mara: pia zinakuwezesha kuhamisha data kutoka kompyuta hadi simu (au kinyume chake) kwa kufungua faili kwa « Rejesha »."],
+"Télécharger une sauvegarde": ["Download a backup", "Kuramo kopi", "Pakua nakala"],
+"Restaurer une sauvegarde…": ["Restore a backup…", "Garura kopi…", "Rejesha nakala…"],
+"{a} articles · {l} entrées (lots) · {s} sorties · {e} équipements · {u} enregistrements d'actes": ["{a} items · {l} stock in (batches) · {s} stock out · {e} equipment · {u} procedure records", "Ibicuruzwa {a} · ibyinjiye {l} (lot) · ibisohotse {s} · ibikoresho {e} · inyandiko za serivisi {u}", "Bidhaa {a} · zilizoingia {l} (bechi) · zilizotoka {s} · vifaa {e} · rekodi za huduma {u}"],
+"Installer l'application": ["Install the app", "Shyiramo porogaramu", "Sakinisha programu"],
+"<b>Sur téléphone Android (Chrome)</b> : menu ⋮ → « Ajouter à l'écran d'accueil » / « Installer l'application ».<br><b>Sur iPhone (Safari)</b> : bouton Partager → « Sur l'écran d'accueil ».<br><b>Sur ordinateur (Chrome, Edge)</b> : icône d'installation à droite de la barre d'adresse.<br>Une fois ouverte une première fois, l'application fonctionne <b>sans internet</b>.":
+ ["<b>On an Android phone (Chrome)</b>: menu ⋮ → “Add to Home screen” / “Install app”.<br><b>On iPhone (Safari)</b>: Share button → “Add to Home Screen”.<br><b>On a computer (Chrome, Edge)</b>: install icon on the right of the address bar.<br>Once opened a first time, the app works <b>without internet</b>.",
+  "<b>Kuri telefoni ya Android (Chrome)</b>: menu ⋮ → « Ongeraho kuri ecran y'ibanze » / « Shyiramo porogaramu ».<br><b>Kuri iPhone (Safari)</b>: buto yo Gusangiza → « Ongeraho kuri ecran y'ibanze ».<br><b>Kuri mudasobwa (Chrome, Edge)</b>: akamenyetso ko gushyiramo iburyo bw'ahandikwa aderesi.<br>Nimara gufungurwa rimwe, porogaramu ikora <b>nta interineti</b>.",
+  "<b>Kwenye simu ya Android (Chrome)</b>: menyu ⋮ → « Ongeza kwenye skrini ya mwanzo » / « Sakinisha programu ».<br><b>Kwenye iPhone (Safari)</b>: kitufe cha Shiriki → « Ongeza kwenye Skrini ya Mwanzo ».<br><b>Kwenye kompyuta (Chrome, Edge)</b>: alama ya kusakinisha upande wa kulia wa upau wa anwani.<br>Ikishafunguliwa mara ya kwanza, programu inafanya kazi <b>bila intaneti</b>."],
+"Installer maintenant": ["Install now", "Shyiramo nonaha", "Sakinisha sasa"],
+"Zone sensible": ["Danger zone", "Ahantu hagomba kwitonderwa", "Eneo la hatari"],
+"Effacer toutes les données de cet appareil": ["Erase all data on this device", "Siba amakuru yose ari kuri iki gikoresho", "Futa data zote kwenye kifaa hiki"],
+
+/* ---- Boîtes de dialogue ---- */
+"Confirmation": ["Confirmation", "Kwemeza", "Uthibitisho"],
+"Confirmer": ["Confirm", "Emeza", "Thibitisha"],
+"Annuler": ["Cancel", "Reka", "Ghairi"],
+"Enregistrer": ["Save", "Bika", "Hifadhi"],
+"Supprimer": ["Delete", "Siba", "Futa"],
+"Fermer": ["Close", "Funga", "Funga"],
+"Nouvel article": ["New item", "Igicuruzwa gishya", "Bidhaa mpya"],
+"Modifier l'article": ["Edit item", "Hindura igicuruzwa", "Hariri bidhaa"],
+"Nom de l'article *": ["Item name *", "Izina ry'igicuruzwa *", "Jina la bidhaa *"],
+"ex. Paracétamol 500 mg": ["e.g. Paracetamol 500 mg", "urugero: Parasetamoli 500 mg", "mf. Paracetamol 500 mg"],
+"Code / référence": ["Code / reference", "Kode / indango", "Msimbo / kumbukumbu"],
+"Service principal": ["Main department", "Serivisi nyamukuru", "Kitengo kikuu"],
+"Unité": ["Unit", "Igipimo", "Kipimo"],
+"Seuil minimum (alerte stock bas)": ["Minimum level (low stock alert)", "Urugero ntarengwa (umuburo w'ububiko buke)", "Kiwango cha chini (tahadhari ya akiba kidogo)"],
+"Prix d'achat unitaire ({d})": ["Unit purchase price ({d})", "Igiciro cyo kugura kimwe ({d})", "Bei ya kununua kwa kipimo ({d})"],
+"Prix de vente au patient ({d})": ["Selling price to patient ({d})", "Igiciro umurwayi yishyura ({d})", "Bei ya kuuza kwa mgonjwa ({d})"],
+"Prix de vente unitaire ({d})": ["Unit selling price ({d})", "Igiciro cyo kugurisha kimwe ({d})", "Bei ya kuuza kwa kipimo ({d})"],
+"Coût d'achat unitaire ({d})": ["Unit purchase cost ({d})", "Igiciro cyo kugura kimwe ({d})", "Gharama ya kununua kwa kimoja ({d})"],
+"Prix facturé par acte / examen ({d})": ["Price billed per procedure / test ({d})", "Igiciro cyishyurwa kuri serivisi / isuzuma ({d})", "Bei inayotozwa kwa huduma / kipimo ({d})"],
+"Prix par acte ({d})": ["Price per procedure ({d})", "Igiciro kuri serivisi ({d})", "Bei kwa huduma ({d})"],
+"Remarques": ["Notes", "Ibisobanuro", "Maelezo"],
+"Le nom de l'article est obligatoire.": ["The item name is required.", "Izina ry'igicuruzwa rirakenewe.", "Jina la bidhaa linahitajika."],
+"Un article porte déjà ce nom.": ["An item already has this name.", "Hari igicuruzwa gisanganywe iri zina.", "Tayari kuna bidhaa yenye jina hili."],
+"Article créé.": ["Item created.", "Igicuruzwa cyanditswe.", "Bidhaa imeundwa."],
+"Article modifié.": ["Item updated.", "Igicuruzwa cyahinduwe.", "Bidhaa imehaririwa."],
+"Article supprimé.": ["Item deleted.", "Igicuruzwa cyasibwe.", "Bidhaa imefutwa."],
+"Créez d'abord un article.": ["Create an item first.", "Banza wandike igicuruzwa.", "Unda bidhaa kwanza."],
+"Nouvelle entrée de stock": ["New stock in", "Icyinjiye gishya mu bubiko", "Upokeaji mpya wa akiba"],
+"Modifier l'entrée": ["Edit stock in", "Hindura icyinjiye", "Hariri upokeaji"],
+"Article *": ["Item *", "Igicuruzwa *", "Bidhaa *"],
+"— choisir —": ["— choose —", "— hitamo —", "— chagua —"],
+"Numéro de lot *": ["Batch number *", "Nimero ya lot *", "Namba ya bechi *"],
+"Date d'expiration *": ["Expiry date *", "Itariki yo kurangira *", "Tarehe ya kuisha muda *"],
+"Quantité reçue *": ["Quantity received *", "Ingano yakiriwe *", "Kiasi kilichopokelewa *"],
+"Date de réception": ["Date received", "Itariki yakiriweho", "Tarehe ya kupokea"],
+"Remarque (n° facture, bon de livraison…)": ["Note (invoice no., delivery note…)", "Icyitonderwa (nimero ya fagitire, inyemezabuguzi…)", "Maelezo (namba ya ankara, hati ya kupokea…)"],
+"Couleur de ce lot :": ["Colour of this batch:", "Ibara rya iyi lot:", "Rangi ya bechi hii:"],
+"Choisissez l'article.": ["Choose the item.", "Hitamo igicuruzwa.", "Chagua bidhaa."],
+"Le numéro de lot est obligatoire.": ["The batch number is required.", "Nimero ya lot irakenewe.", "Namba ya bechi inahitajika."],
+"La date d'expiration est obligatoire.": ["The expiry date is required.", "Itariki yo kurangira irakenewe.", "Tarehe ya kuisha muda inahitajika."],
+"La quantité doit être supérieure à 0.": ["Quantity must be greater than 0.", "Ingano igomba kurenga 0.", "Kiasi lazima kiwe zaidi ya 0."],
+"Impossible : {n} unités de ce lot sont déjà sorties.": ["Not possible: {n} units of this batch have already been issued.", "Ntibishoboka: ibice {n} by'iyi lot byamaze gusohoka.", "Haiwezekani: vipimo {n} vya bechi hii vimeshatolewa."],
+"Ce lot a déjà des sorties : l'article ne peut plus être changé.": ["This batch already has issues: the item can no longer be changed.", "Iyi lot imaze kugira ibisohotse: igicuruzwa ntigishobora guhindurwa.", "Bechi hii tayari ina utoaji: bidhaa haiwezi kubadilishwa tena."],
+"Entrée enregistrée.": ["Stock in saved.", "Icyinjiye cyabitswe.", "Upokeaji umehifadhiwa."],
+"Entrée modifiée.": ["Stock in updated.", "Icyinjiye cyahinduwe.", "Upokeaji umehaririwa."],
+"Entrée supprimée.": ["Stock in deleted.", "Icyinjiye cyasibwe.", "Upokeaji umefutwa."],
+"Aucun stock : enregistrez d'abord une entrée.": ["No stock: record a stock in first.", "Nta bubiko: banza wandike icyinjiye.", "Hakuna akiba: rekodi upokeaji kwanza."],
+"Nouvelle sortie de stock": ["New stock out", "Igisohotse gishya mu bubiko", "Utoaji mpya wa akiba"],
+"Modifier la sortie": ["Edit stock out", "Hindura igisohotse", "Hariri utoaji"],
+"Lot * (le plus proche de la péremption est proposé en premier)": ["Batch * (the one closest to expiry is offered first)", "Lot * (iyegereje kurangira ni yo itangwa mbere)", "Bechi * (iliyo karibu kuisha muda inapendekezwa kwanza)"],
+"Quantité *": ["Quantity *", "Ingano *", "Kiasi *"],
+"Service demandeur": ["Requesting department", "Serivisi isaba", "Kitengo kinachoomba"],
+"Patient / bénéficiaire / n° facture": ["Patient / recipient / invoice no.", "Umurwayi / uwabihawe / nimero ya fagitire", "Mgonjwa / mpokeaji / namba ya ankara"],
+"Choisissez le lot.": ["Choose the batch.", "Hitamo lot.", "Chagua bechi."],
+"Choisissez un article.": ["Choose an item.", "Hitamo igicuruzwa.", "Chagua bidhaa."],
+"Quantité insuffisante dans ce lot : il reste {n}.": ["Not enough in this batch: {n} left.", "Ingano ntihagije muri iyi lot: hasigaye {n}.", "Kiasi hakitoshi katika bechi hii: imebaki {n}."],
+"Lot {l} — exp. {d} — reste {n}": ["Batch {l} — exp. {d} — {n} left", "Lot {l} — irangira {d} — hasigaye {n}", "Bechi {l} — inaisha {d} — imebaki {n}"],
+"Aucun lot disponible": ["No batch available", "Nta lot ihari", "Hakuna bechi inayopatikana"],
+"Lot {l} :": ["Batch {l}:", "Lot {l}:", "Bechi {l}:"],
+"Montant encaissé :": ["Amount received:", "Amafaranga yakiriwe:", "Kiasi kilichopokelewa:"],
+"Sortie non facturée.": ["Issue not billed.", "Igisohotse kitishyuwe.", "Utoaji bila malipo."],
+"Sortie enregistrée.": ["Stock out saved.", "Igisohotse cyabitswe.", "Utoaji umehifadhiwa."],
+"Sortie modifiée.": ["Stock out updated.", "Igisohotse cyahinduwe.", "Utoaji umehaririwa."],
+"Sortie supprimée.": ["Stock out deleted.", "Igisohotse cyasibwe.", "Utoaji umefutwa."],
+"Sortie enregistrée — attention : ce lot est périmé !": ["Stock out saved — warning: this batch has expired!", "Igisohotse cyabitswe — witondere: iyi lot yarengeje igihe!", "Utoaji umehifadhiwa — tahadhari: bechi hii imeisha muda!"],
+"Nouvel appareil / équipement / instrument": ["New device / equipment / instrument", "Imashini / igikoresho gishya", "Kifaa / chombo kipya"],
+"Modifier l'équipement": ["Edit equipment", "Hindura igikoresho", "Hariri kifaa"],
+"Nom *": ["Name *", "Izina *", "Jina *"],
+"ex. Fauteuil dentaire, Microscope, Échographe…": ["e.g. Dental chair, Microscope, Ultrasound…", "urugero: Intebe y'amenyo, Mikorosikopi, Echographe…", "mf. Kiti cha meno, Hadubini, Kipimo cha ultrasound…"],
+"Type": ["Type", "Ubwoko", "Aina"],
+"Marque / modèle": ["Brand / model", "Ikirango / ubwoko", "Chapa / modeli"],
+"Numéro de série": ["Serial number", "Nimero y'uruhererekane", "Namba ya utambulisho"],
+"Date d'achat": ["Purchase date", "Itariki yaguriweho", "Tarehe ya kununua"],
+"Prochaine maintenance": ["Next maintenance", "Isuzuma rikurikira", "Matengenezo yajayo"],
+"prochaine maintenance {d}": ["next maintenance {d}", "isuzuma rikurikira {d}", "matengenezo yajayo {d}"],
+"Le nom est obligatoire.": ["The name is required.", "Izina rirakenewe.", "Jina linahitajika."],
+"Équipement enregistré.": ["Equipment saved.", "Igikoresho cyabitswe.", "Kifaa kimehifadhiwa."],
+"Équipement modifié.": ["Equipment updated.", "Igikoresho cyahinduwe.", "Kifaa kimehaririwa."],
+"Équipement supprimé.": ["Equipment deleted.", "Igikoresho cyasibwe.", "Kifaa kimefutwa."],
+"Enregistrez d'abord un équipement.": ["Record a piece of equipment first.", "Banza wandike igikoresho.", "Rekodi kifaa kwanza."],
+"Enregistrer des actes / examens": ["Record procedures / tests", "Andika serivisi / isuzuma byakozwe", "Rekodi huduma / vipimo"],
+"Modifier l'enregistrement": ["Edit record", "Hindura inyandiko", "Hariri rekodi"],
+"Ex. : 5 échographies réalisées aujourd'hui avec l'échographe, 12 analyses sur l'automate…": ["E.g.: 5 ultrasounds done today with the ultrasound machine, 12 tests on the analyser…", "Urugero: echographie 5 zakozwe uyu munsi, ibizamini 12 kuri mashini ya laboratwari…", "Mf.: ultrasound 5 zilizofanywa leo, vipimo 12 kwenye mashine ya maabara…"],
+"Équipement *": ["Equipment *", "Igikoresho *", "Kifaa *"],
+"Nombre d'actes *": ["Number of procedures *", "Umubare wa serivisi *", "Idadi ya huduma *"],
+"Patient / remarque": ["Patient / note", "Umurwayi / icyitonderwa", "Mgonjwa / maelezo"],
+"Recette :": ["Revenue:", "Amafaranga yinjiye:", "Mapato:"],
+"Indiquez au moins 1 acte.": ["Enter at least 1 procedure.", "Andika nibura serivisi 1.", "Weka angalau huduma 1."],
+"Actes enregistrés.": ["Procedures saved.", "Serivisi zabitswe.", "Huduma zimehifadhiwa."],
+"recettes cumulées": ["total revenue", "amafaranga yose yinjiye", "mapato yote"],
+"Historique des actes": ["Procedure history", "Amateka ya serivisi", "Historia ya huduma"],
+"Aucun acte enregistré.": ["No procedure recorded.", "Nta serivisi yanditswe.", "Hakuna huduma iliyorekodiwa."],
+"achat {p}": ["purchase {p}", "kugura {p}", "kununua {p}"],
+"vente {p}": ["sale {p}", "kugurisha {p}", "kuuza {p}"],
+"entré en caisse": ["taken in", "byinjiye mu isanduku", "imeingia kwenye mfuko"],
+"reçu le {d}": ["received {d}", "byakiriwe ku wa {d}", "imepokelewa {d}"],
+"Reçu": ["Received", "Byakiriwe", "Imepokelewa"],
+"Épuisé": ["Used up", "Byashize", "Imekwisha"],
+"Aucun lot reçu.": ["No batch received.", "Nta lot yakiriwe.", "Hakuna bechi iliyopokelewa."],
+"+ Entrée": ["+ Stock in", "+ Icyinjiye", "+ Ingiza"],
+"− Sortie": ["− Stock out", "− Igisohotse", "− Toa"],
+
+/* ---- Confirmations ---- */
+"Supprimer « {a} » ? Cette action est définitive.": ["Delete “{a}”? This cannot be undone.", "Gusiba « {a} »? Ntibishobora gusubizwa inyuma.", "Futa « {a} »? Hatua hii haiwezi kutenduliwa."],
+"Supprimer « {a} » ainsi que ses {n} entrée(s) et toutes ses sorties ? Cette action est définitive.": ["Delete “{a}” with its {n} stock in record(s) and all its stock out? This cannot be undone.", "Gusiba « {a} » hamwe n'ibyinjiye {n} n'ibisohotse byacyo byose? Ntibishobora gusubizwa inyuma.", "Futa « {a} » pamoja na upokeaji {n} na utoaji wake wote? Hatua hii haiwezi kutenduliwa."],
+"Supprimer l'entrée du lot {l} ?": ["Delete the stock in for batch {l}?", "Gusiba icyinjiye cya lot {l}?", "Futa upokeaji wa bechi {l}?"],
+"Supprimer l'entrée du lot {l} et ses {n} sortie(s) ?": ["Delete the stock in for batch {l} and its {n} stock out record(s)?", "Gusiba icyinjiye cya lot {l} n'ibisohotse {n} byayo?", "Futa upokeaji wa bechi {l} na utoaji wake {n}?"],
+"Supprimer cette sortie ? La quantité reviendra dans le stock.": ["Delete this stock out? The quantity will go back into stock.", "Gusiba iki gisohotse? Ingano izasubira mu bubiko.", "Futa utoaji huu? Kiasi kitarudi kwenye akiba."],
+"Supprimer « {a} » et son historique d'actes ?": ["Delete “{a}” and its procedure history?", "Gusiba « {a} » n'amateka ya serivisi zacyo?", "Futa « {a} » na historia yake ya huduma?"],
+"Supprimer cet enregistrement d'actes ?": ["Delete this procedure record?", "Gusiba iyi nyandiko ya serivisi?", "Futa rekodi hii ya huduma?"],
+"Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant.": ["Erase ALL data (items, batches, stock out, equipment) on this device? Remember to download a backup first.", "Gusiba amakuru YOSE (ibicuruzwa, lot, ibisohotse, ibikoresho) kuri iki gikoresho? Banza ukuremo kopi.", "Futa data ZOTE (bidhaa, bechi, utoaji, vifaa) kwenye kifaa hiki? Kumbuka kupakua nakala kwanza."],
+"Remplacer les données actuelles par la sauvegarde « {f} » ({a} articles, {l} lots, {e} équipements) ?": ["Replace current data with the backup “{f}” ({a} items, {l} batches, {e} equipment)?", "Gusimbuza amakuru ariho kopi « {f} » (ibicuruzwa {a}, lot {l}, ibikoresho {e})?", "Badilisha data za sasa kwa nakala « {f} » (bidhaa {a}, bechi {l}, vifaa {e})?"],
+
+/* ---- Messages ---- */
+"Données d'exemple chargées. Vous pourrez tout effacer dans Réglages.": ["Sample data loaded. You can erase everything in Settings.", "Amakuru y'urugero yashyizwemo. Ushobora kuyasiba yose mu Igenamiterere.", "Data za mfano zimepakiwa. Unaweza kufuta zote katika Mipangilio."],
+"Données effacées.": ["Data erased.", "Amakuru yasibwe.", "Data zimefutwa."],
+"Réglages enregistrés.": ["Settings saved.", "Igenamiterere ryabitswe.", "Mipangilio imehifadhiwa."],
+"Sauvegarde téléchargée.": ["Backup downloaded.", "Kopi yakuweho.", "Nakala imepakuliwa."],
+"Sauvegarde restaurée.": ["Backup restored.", "Kopi yagaruwe.", "Nakala imerejeshwa."],
+"Ce fichier n'est pas une sauvegarde valide de Stock Clinique.": ["This file is not a valid Stock Clinique backup.", "Iyi dosiye si kopi yemewe ya Stock Clinique.", "Faili hii si nakala halali ya Stock Clinique."],
+"Fichier exporté (s'ouvre avec Excel).": ["File exported (opens with Excel).", "Dosiye yoherejwe (ifungurwa na Excel).", "Faili imehamishwa (inafunguka kwa Excel)."],
+"Téléchargement impossible ici ({c}).": ["Download not possible here ({c}).", "Ntibishoboka gukuramo hano ({c}).", "Haiwezekani kupakua hapa ({c})."],
+"⚠ Impossible d'enregistrer : mémoire du navigateur pleine ou bloquée. Faites une sauvegarde.": ["⚠ Cannot save: browser storage is full or blocked. Make a backup.", "⚠ Ntibishoboka kubika: ububiko bwa mushakisha bwuzuye cyangwa bwafunzwe. Bika kopi.", "⚠ Haiwezekani kuhifadhi: hifadhi ya kivinjari imejaa au imezuiwa. Fanya nakala."],
+"Enregistrement en ligne impossible pour l'instant : les données restent sur cet appareil.": ["Online saving is not possible right now: data stays on this device.", "Kubika kuri interineti ntibishoboka ubu: amakuru agumye kuri iki gikoresho.", "Kuhifadhi mtandaoni hakuwezekani sasa: data zinabaki kwenye kifaa hiki."],
+"Espace en ligne plein : exportez puis supprimez d'anciennes données.": ["Online space full: export then delete old data.", "Umwanya wo kuri interineti wuzuye: ohereza hanyuma usibe amakuru ashaje.", "Nafasi ya mtandaoni imejaa: hamisha kisha futa data za zamani."],
+"☁ Enregistré en ligne": ["☁ Saved online", "☁ Byabitswe kuri interineti", "☁ Imehifadhiwa mtandaoni"],
+"☁ Prêt (en ligne)": ["☁ Ready (online)", "☁ Biteguye (kuri interineti)", "☁ Tayari (mtandaoni)"],
+"⟳ Enregistrement…": ["⟳ Saving…", "⟳ Birabikwa…", "⟳ Inahifadhi…"],
+"⟳ Connexion…": ["⟳ Connecting…", "⟳ Birahuza…", "⟳ Inaunganisha…"],
+"⚠ Non enregistré en ligne": ["⚠ Not saved online", "⚠ Ntibyabitswe kuri interineti", "⚠ Haijahifadhiwa mtandaoni"],
+"⚠ Données en ligne injoignables": ["⚠ Online data unreachable", "⚠ Amakuru yo kuri interineti ntaboneka", "⚠ Data za mtandaoni hazipatikani"],
+"⚠ Hors ligne : données sur cet appareil": ["⚠ Offline: data on this device", "⚠ Nta murongo: amakuru ari kuri iki gikoresho", "⚠ Nje ya mtandao: data kwenye kifaa hiki"],
+
+/* ---- Exports (en-têtes) ---- */
+"Code": ["Code", "Kode", "Msimbo"],
+"Stock": ["Stock", "Ububiko", "Akiba"],
+"Prix achat": ["Purchase price", "Igiciro cyo kugura", "Bei ya kununua"],
+"Prix vente": ["Selling price", "Igiciro cyo kugurisha", "Bei ya kuuza"],
+"Date réception": ["Date received", "Itariki yakiriweho", "Tarehe ya kupokea"],
+"N° lot": ["Batch no.", "Nimero ya lot", "Namba ya bechi"],
+"Statut": ["Status", "Imimerere", "Hali"],
+"Remarque": ["Note", "Icyitonderwa", "Maelezo"],
+"Expiration lot": ["Batch expiry", "Itariki lot irangiriraho", "Kuisha muda kwa bechi"],
+"Patient / bénéficiaire": ["Patient / recipient", "Umurwayi / uwabihawe", "Mgonjwa / mpokeaji"],
+"Nom": ["Name", "Izina", "Jina"],
+"Marque/modèle": ["Brand/model", "Ikirango/ubwoko", "Chapa/modeli"],
+"N° série": ["Serial no.", "Nimero y'uruhererekane", "Namba ya utambulisho"],
+"Date achat": ["Purchase date", "Itariki yaguriweho", "Tarehe ya kununua"],
+"Coût achat unit.": ["Unit purchase cost", "Igiciro cyo kugura kimwe", "Gharama ya kununua kwa kimoja"],
+"erreur": ["error", "ikosa", "hitilafu"],
+};
+const out = {};
+for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };
+window.STOCK_TRADUCTIONS = out;
+})();
+
+</script>
 <script>
 /* Stock Clinique — gestion des stocks d'une clinique médicale.
  *
@@ -186,23 +603,69 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 /* Utilitaires                                                         */
 /* ------------------------------------------------------------------ */
 const $ = s => document.querySelector(s);
+
+/* ------------------------------------------------------------------ */
+/* Langues                                                             */
+/* ------------------------------------------------------------------ */
+const LANGUES = { fr: ["Français", "fr-FR"], en: ["English", "en-GB"], rw: ["Ikinyarwanda", "fr-FR"], sw: ["Kiswahili", "sw-TZ"] };
+const CLE_LANGUE = "stockClinique.langue";
+let LANGUE = (() => {
+  try { const l = localStorage.getItem(CLE_LANGUE); if (LANGUES[l]) return l; } catch (e) { }
+  const n = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  return LANGUES[n] ? n : "fr";
+})();
+const DICO = (typeof window !== "undefined" && window.STOCK_TRADUCTIONS) || {};
+/* T("texte français", {variables}) : traduit dans la langue choisie (le français sert de clé) */
+function T(fr, v) {
+  let t = fr;
+  if (LANGUE !== "fr") { const e = DICO[fr]; if (e && e[LANGUE]) t = e[LANGUE]; }
+  if (v) t = t.replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
+  return t;
+}
+const loc = () => LANGUES[LANGUE][1];
+function enLocale(f) { try { return f(loc()); } catch (e) { return f("fr-FR"); } }
+/* Date longue ; le kinyarwanda n'est pas connu de tous les navigateurs, d'où ses noms écrits ici */
+const RW_JOURS = ["Ku cyumweru", "Ku wa mbere", "Ku wa kabiri", "Ku wa gatatu", "Ku wa kane", "Ku wa gatanu", "Ku wa gatandatu"];
+const RW_MOIS = ["Mutarama", "Gashyantare", "Werurwe", "Mata", "Gicurasi", "Kamena", "Nyakanga", "Kanama", "Nzeri", "Ukwakira", "Ugushyingo", "Ukuboza"];
+function dateLongue(d) {
+  if (LANGUE === "rw") return `${RW_JOURS[d.getDay()]}, ${d.getDate()} ${RW_MOIS[d.getMonth()]} ${d.getFullYear()}`;
+  return enLocale(l => d.toLocaleDateString(l, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+}
+/* Traduit les textes fixes d'un morceau de page (titres, boutons, colonnes, listes…) */
+function traduire(racine) {
+  if (LANGUE === "fr" || !racine) return;
+  const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && /^(TEXTAREA|SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const v = n.nodeValue, k = v.trim(); if (!k) continue;
+    const e = DICO[k]; if (e && e[LANGUE]) n.nodeValue = v.replace(k, e[LANGUE]);
+  }
+  for (const el of racine.querySelectorAll("[placeholder],[aria-label],[title]"))
+    for (const at of ["placeholder", "aria-label", "title"]) { const k = el.getAttribute(at); if (k && DICO[k] && DICO[k][LANGUE]) el.setAttribute(at, DICO[k][LANGUE]); }
+}
+function changerLangue(l) {
+  if (!LANGUES[l]) return;
+  LANGUE = l; try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { }
+  document.documentElement.lang = l;
+  rendre();
+}
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : 0; };
-const fmtN = n => (Math.round(n * 100) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const fmtN = n => enLocale(l => (Math.round(n * 100) / 100).toLocaleString(l, { maximumFractionDigits: 2 }));
 const money = n => fmtN(n) + " " + D.reglages.devise;
 function aujourdhui() {
   const t = new Date();
   return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
 }
 function dateLocale(s) { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
-const fmtD = s => { const d = dateLocale(s); return d ? d.toLocaleDateString("fr-FR") : "—"; };
+const fmtD = s => { const d = dateLocale(s); return d ? enLocale(l => d.toLocaleDateString(l)) : "—"; };
 function joursAvant(s) {
   const d = dateLocale(s); if (!d) return Infinity;
   const t = dateLocale(aujourdhui());
   return Math.round((d - t) / 86400000);
 }
-function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 3200); }
-const opts = (list, sel) => list.map(v => `<option${v === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
+function toast(m) { const t = $("#toast"); t.textContent = T(m); t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 3200); }
+const opts = (list, sel) => list.map(v => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
 
 /* ------------------------------------------------------------------ */
 /* Calculs                                                             */
@@ -217,13 +680,13 @@ function stockArticle(aid) { return lotsDe(aid).reduce((t, l) => t + Math.max(0,
 
 /* Statut de péremption : x = périmé, r = ≤ 1 mois, o = ≤ 3 mois, g = lointain */
 function statut(exp) {
-  if (!exp) return { c: "n", t: "Sans date", j: Infinity };
+  if (!exp) return { c: "n", t: T("Sans date"), j: Infinity };
   const j = joursAvant(exp);
-  if (j < 0) return { c: "x", t: `Périmé depuis ${-j} j`, j };
-  if (j <= D.reglages.joursRouge) return { c: "r", t: j === 0 ? "Expire aujourd'hui" : `Expire dans ${j} j`, j };
-  if (j <= D.reglages.joursOrange) return { c: "o", t: `Expire dans ${j} j`, j };
+  if (j < 0) return { c: "x", t: T("Périmé depuis {n} j", { n: -j }), j };
+  if (j <= D.reglages.joursRouge) return { c: "r", t: j === 0 ? T("Expire aujourd'hui") : T("Expire dans {n} j", { n: j }), j };
+  if (j <= D.reglages.joursOrange) return { c: "o", t: T("Expire dans {n} j", { n: j }), j };
   const mois = Math.floor(j / 30.44);
-  return { c: "g", t: mois >= 12 ? `${(j / 365.25).toFixed(1).replace(".", ",")} an(s)` : `${mois} mois`, j };
+  return { c: "g", t: mois >= 12 ? T("{n} an(s)", { n: fmtN(Math.round(j / 365.25 * 10) / 10) }) : T("{n} mois", { n: mois }), j };
 }
 const pastille = s => `<span class="pill ${s.c}"><span class="dot ${s.c}"></span>${esc(s.t)}</span>`;
 /* Le pire statut parmi les lots encore en stock d'un article */
@@ -279,8 +742,10 @@ function nav() {
   const nAlertes = lotsActifs().filter(x => x.s.c === "r" || x.s.c === "x").length;
   $("#tabs").innerHTML = ONGLETS.map(([k, t]) =>
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
-  $("#nomClinique").textContent = D.reglages.clinique || "Stock Clinique";
-  $("#dateJour").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
+  $("#dateJour").textContent = dateLongue(new Date());
+  const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
+  document.documentElement.lang = LANGUE;
 }
 function aller(o) {
   onglet = o; if (location.hash !== "#" + o) history.replaceState(null, "", "#" + o);
@@ -290,6 +755,8 @@ function rendre() {
   nav();
   const f = VUES[onglet] || VUES.accueil;
   $("#vue").innerHTML = f();
+  traduire($("#tabs")); traduire($("#vue"));
+  if (dernierEtat) { const z = $("#etatSync"); if (z) z.textContent = T(dernierEtat); }
   const t = document.querySelector('#tabs [aria-selected="true"]');
   if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
@@ -312,13 +779,11 @@ VUES.accueil = () => {
   <h2>Tableau de bord</h2>
   <p class="sub">Vue d'ensemble du stock, des péremptions et de l'argent entré en caisse.</p>
   ${debut ? `<div class="card info" style="margin-bottom:14px">
-     <b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ;
-     2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ;
-     3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».
+     ${T("<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».")}
      <div class="bar"><button class="pri" data-act="exemple">Charger des données d'exemple</button><button data-act="nouvelArticle">+ Premier article</button></div></div>` : ""}
   <div class="grid">
-    <div class="card kpi r"><div class="v">${n("x") + n("r")}</div><div class="l">lots périmés ou expirant dans ≤ ${D.reglages.joursRouge} jours</div></div>
-    <div class="card kpi o"><div class="v">${n("o")}</div><div class="l">lots expirant dans ≤ ${D.reglages.joursOrange} jours</div></div>
+    <div class="card kpi r"><div class="v">${n("x") + n("r")}</div><div class="l">${T("lots périmés ou expirant dans ≤ {n} jours", { n: D.reglages.joursRouge })}</div></div>
+    <div class="card kpi o"><div class="v">${n("o")}</div><div class="l">${T("lots expirant dans ≤ {n} jours", { n: D.reglages.joursOrange })}</div></div>
     <div class="card kpi g"><div class="v">${n("g")}</div><div class="l">lots à péremption lointaine</div></div>
     <div class="card kpi p"><div class="v">${bas.length}</div><div class="l">articles sous le seuil minimum</div></div>
   </div>
@@ -335,7 +800,7 @@ VUES.accueil = () => {
     <button data-act="nouvelEquip">+ Équipement</button>
   </div>
   <h3>À surveiller en priorité</h3>
-  ${urg.length ? tableLots(urg, false) : `<div class="card empty">Aucun lot n'expire dans les ${D.reglages.joursOrange} prochains jours.</div>`}
+  ${urg.length ? tableLots(urg, false) : `<div class="card empty">${T("Aucun lot n'expire dans les {n} prochains jours.", { n: D.reglages.joursOrange })}</div>`}
   ${bas.length ? `<h3>Stock bas (sous le seuil)</h3>
   <div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th class="n">En stock</th><th class="n">Seuil</th></tr></thead><tbody>
   ${bas.map(a => `<tr class="lr"><td>${esc(a.nom)}</td><td>${esc(a.categorie)}</td><td class="n">${fmtN(stockArticle(a.id))} ${esc(a.unite)}</td><td class="n">${fmtN(num(a.seuil))}</td></tr>`).join("")}
@@ -344,9 +809,9 @@ VUES.accueil = () => {
 
 function legende() {
   const r = D.reglages;
-  return `<div class="legend"><span><span class="dot g"></span>Vert : plus de ${r.joursOrange} jours (≈ ${Math.round(r.joursOrange / 30)} mois)</span>
-  <span><span class="dot o"></span>Orange : ${r.joursRouge + 1} à ${r.joursOrange} jours (≈ ${Math.round(r.joursOrange / 30)} mois ou moins)</span>
-  <span><span class="dot r"></span>Rouge : ${r.joursRouge} jours ou moins (≈ ${Math.round(r.joursRouge / 30)} mois)</span>
+  return `<div class="legend"><span><span class="dot g"></span>${T("Vert : plus de {n} jours (≈ {m} mois)", { n: r.joursOrange, m: Math.round(r.joursOrange / 30) })}</span>
+  <span><span class="dot o"></span>${T("Orange : {a} à {b} jours (≈ {m} mois ou moins)", { a: r.joursRouge + 1, b: r.joursOrange, m: Math.round(r.joursOrange / 30) })}</span>
+  <span><span class="dot r"></span>${T("Rouge : {n} jours ou moins (≈ {m} mois)", { n: r.joursRouge, m: Math.round(r.joursRouge / 30) })}</span>
   <span><span class="dot x"></span>Périmé</span></div>`;
 }
 function tableLots(rows, actions = true) {
@@ -373,11 +838,11 @@ VUES.articles = () => {
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th>Service</th><th class="n">En stock</th><th>Péremption la plus proche</th><th class="n">Prix d'achat</th><th class="n">Prix de vente</th><th class="n">Marge unit.</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(a => {
     const st = stockArticle(a.id), p = pireStatut(a.id), bas = num(a.seuil) > 0 && st <= num(a.seuil);
-    return `<tr class="${p ? "l" + p.c : ""}"><td><b>${esc(a.nom)}</b>${a.code ? `<div class="muted">Code : ${esc(a.code)}</div>` : ""}</td><td>${esc(a.categorie)}</td><td>${esc(a.service || "—")}</td>
+    return `<tr class="${p ? "l" + p.c : ""}"><td><b>${esc(a.nom)}</b>${a.code ? `<div class="muted">${T("Code : {c}", { c: esc(a.code) })}</div>` : ""}</td><td>${esc(a.categorie)}</td><td>${esc(a.service || "—")}</td>
     <td class="n">${fmtN(st)} ${esc(a.unite)}${bas ? ` <span class="pill r">Stock bas</span>` : ""}</td><td>${p ? pastille(p) : `<span class="muted">—</span>`}</td>
     <td class="n">${money(num(a.prixAchat))}</td><td class="n">${money(num(a.prixVente))}</td><td class="n">${money(num(a.prixVente) - num(a.prixAchat))}</td>
     <td class="acts noprint"><button class="sm" data-act="ficheArticle" data-id="${a.id}">Lots</button><button class="sm" data-act="editArticle" data-id="${a.id}">Modifier</button></td></tr>`;
-  }).join("")}</tbody></table></div>` : `<div class="card empty">Aucun article${q || cat || sv ? " ne correspond à ce filtre" : " pour l'instant"}.</div>`}`;
+  }).join("")}</tbody></table></div>` : `<div class="card empty">${q || cat || sv ? T("Aucun article ne correspond à ce filtre.") : T("Aucun article pour l'instant.")}</div>`}`;
 };
 
 VUES.entrees = () => {
@@ -391,7 +856,7 @@ VUES.entrees = () => {
   <button class="pri" data-act="nouvelleEntree">+ Nouvelle entrée</button><button data-act="csv" data-id="entrees">Exporter (Excel)</button></div>
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th>Expiration</th><th class="n">Quantité</th><th class="n">Prix achat unit.</th><th class="n">Coût total</th><th>Fournisseur</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(({ l, a }) => { const s = statut(l.expiration); return `<tr><td>${fmtD(l.dateEntree)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l.numero)}</td><td>${pastille(s)}<div class="muted">${fmtD(l.expiration)}</div></td>
-  <td class="n">${fmtN(num(l.qte))} ${esc(a.unite)}<div class="muted">reste ${fmtN(resteLot(l))}</div></td><td class="n">${money(num(l.prixAchat))}</td><td class="n">${money(num(l.qte) * num(l.prixAchat))}</td><td>${esc(l.fournisseur || "—")}</td>
+  <td class="n">${fmtN(num(l.qte))} ${esc(a.unite)}<div class="muted">${T("reste {n}", { n: fmtN(resteLot(l)) })}</div></td><td class="n">${money(num(l.prixAchat))}</td><td class="n">${money(num(l.qte) * num(l.prixAchat))}</td><td>${esc(l.fournisseur || "—")}</td>
   <td class="acts noprint"><button class="sm" data-act="editEntree" data-id="${l.id}">Modifier</button></td></tr>`; }).join("")}
   <tr class="tot"><td colspan="6">Total des achats affichés</td><td class="n">${money(tot)}</td><td colspan="2"></td></tr></tbody></table></div>` : `<div class="card empty">Aucune entrée enregistrée.</div>`}`;
 };
@@ -408,7 +873,7 @@ VUES.sorties = () => {
   <select data-f="sorM" style="width:auto" aria-label="Motif"><option value="">Tous motifs</option>${Object.entries(MOTIFS).map(([k, v]) => `<option value="${k}"${k === m ? " selected" : ""}>${v}</option>`).join("")}</select>
   <button class="pri" data-act="nouvelleSortie">− Nouvelle sortie</button><button data-act="csv" data-id="sorties">Exporter (Excel)</button></div>
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th class="n">Quantité</th><th>Motif</th><th>Service / patient</th><th class="n">Prix vente unit.</th><th class="n">Montant encaissé</th><th class="noprint"></th></tr></thead><tbody>
-  ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">exp. ${fmtD(l.expiration)}</div>` : ""}</td>
+  ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
   <td class="n">${fmtN(num(s.qte))} ${esc(a.unite)}</td><td>${s.motif === "vente" ? `<span class="pill g">Vente</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
   <td>${esc(s.service || "")}${s.beneficiaire ? `<div class="muted">${esc(s.beneficiaire)}</div>` : ""}</td>
   <td class="n">${s.motif === "vente" ? money(num(s.prixVente)) : "—"}</td><td class="n">${s.motif === "vente" ? money(num(s.qte) * num(s.prixVente)) : "—"}</td>
@@ -425,7 +890,7 @@ VUES.peremptions = () => {
   return `<h2>Péremptions</h2>
   <p class="sub">Tous les lots encore en stock, du plus urgent au plus lointain.</p>
   ${legende()}
-  <div class="bar noprint">${btn("", `Tous (${all.length})`)}${btn("x", `Périmés (${cnt("x")})`)}${btn("r", `Rouge (${cnt("r")})`)}${btn("o", `Orange (${cnt("o")})`)}${btn("g", `Vert (${cnt("g")})`)}
+  <div class="bar noprint">${btn("", T("Tous ({n})", { n: all.length }))}${btn("x", T("Périmés ({n})", { n: cnt("x") }))}${btn("r", T("Rouge ({n})", { n: cnt("r") }))}${btn("o", T("Orange ({n})", { n: cnt("o") }))}${btn("g", T("Vert ({n})", { n: cnt("g") }))}
   <button data-act="imprimer">Imprimer</button></div>
   ${liste.length ? tableLots(liste) : `<div class="card empty">Aucun lot dans cette catégorie.</div>`}`;
 };
@@ -444,12 +909,12 @@ VUES.equipements = () => {
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Équipement</th><th>Service</th><th>État</th><th class="n">Qté</th><th class="n">Coût d'achat</th><th class="n">Prix par acte</th><th class="n">Actes</th><th class="n">Recettes</th><th>Amorti</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(e => { const b = bilanEquip(e); const pc = Math.min(100, b.amorti * 100);
     const ec = e.etat === "Bon état" ? "g" : e.etat === "À réviser" ? "o" : "r";
-    return `<tr><td><b>${esc(e.nom)}</b><div class="muted">${esc(e.type)}${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}</div></td><td>${esc(e.service)}</td>
+    return `<tr><td><b>${esc(e.nom)}</b><div class="muted"><span>${esc(e.type)}</span>${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}</div></td><td>${esc(e.service)}</td>
     <td><span class="pill ${ec}">${esc(e.etat)}</span></td><td class="n">${fmtN(num(e.quantite) || 1)}</td><td class="n">${money(b.cout)}</td><td class="n">${num(e.prixActe) ? money(num(e.prixActe)) : "—"}</td>
     <td class="n">${fmtN(b.actes)}</td><td class="n">${money(b.recetteTotale)}</td>
-    <td>${b.cout ? `<div class="meter" title="${Math.round(b.amorti * 100)} %"><i style="width:${pc}%"></i></div><div class="muted">${Math.round(b.amorti * 100)} % ${b.net >= 0 ? "· rentabilisé" : ""}</div>` : "—"}</td>
+    <td>${b.cout ? `<div class="meter" title="${Math.round(b.amorti * 100)} %"><i style="width:${pc}%"></i></div><div class="muted">${Math.round(b.amorti * 100)} % ${b.net >= 0 ? "· " + T("rentabilisé") : ""}</div>` : "—"}</td>
     <td class="acts noprint"><button class="sm" data-act="utilEquip" data-id="${e.id}">+ Actes</button><button class="sm" data-act="histEquip" data-id="${e.id}">Historique</button><button class="sm" data-act="editEquip" data-id="${e.id}">Modifier</button></td></tr>`; }).join("")}
-  </tbody></table></div>` : `<div class="card empty">Aucun équipement${sv || q ? " ne correspond à ce filtre" : " enregistré"}.</div>`}`;
+  </tbody></table></div>` : `<div class="card empty">${sv || q ? T("Aucun équipement ne correspond à ce filtre.") : T("Aucun équipement enregistré.")}</div>`}`;
 };
 
 VUES.finances = () => {
@@ -485,11 +950,15 @@ VUES.finances = () => {
       ${Object.keys(parCat).length ? `<h3>Recettes par catégorie</h3><div class="card">${Object.entries(parCat).sort((a, b) => b[1] - a[1]).map(([s, v]) => `<div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0"><span>${esc(s)}</span><div class="meter"><i style="width:${(v / maxC) * 100}%"></i></div><b style="white-space:nowrap">${money(v)}</b></div>`).join("")}</div>` : ""}
       <h3>Ce que chaque article a fait rentrer dans la caisse</h3>
       ${rows.length ? `<div class="scroll tw"><table><thead><tr><th>Article</th><th class="n">Qté entrée</th><th class="n">Coût d'achat</th><th class="n">Qté vendue</th><th class="n">Recette (caisse)</th><th class="n">Coût des vendus</th><th class="n">Bénéfice</th><th class="n">Pertes</th><th class="n">Stock restant</th><th class="n">Valeur restante</th></tr></thead><tbody>
-      ${rows.map(({ a, b }) => `<tr><td><b>${esc(a.nom)}</b><div class="muted">${esc(a.categorie)}${b.stock <= 0 && b.qEnt + b.qSor > 0 ? " · stock épuisé" : ""}</div></td><td class="n">${fmtN(b.qEnt)}</td><td class="n">${money(b.coutAchat)}</td><td class="n">${fmtN(b.qVendu)}</td><td class="n"><b>${money(b.recette)}</b></td><td class="n">${money(b.coutVendu)}</td><td class="n" style="color:${b.benef >= 0 ? "var(--vert)" : "var(--rouge)"}">${money(b.benef)}</td><td class="n">${b.pertes ? money(b.pertes) : "—"}</td><td class="n">${fmtN(b.stock)} ${esc(a.unite)}</td><td class="n">${money(b.valeurStock)}</td></tr>`).join("")}
+      ${rows.map(({ a, b }) => `<tr><td><b>${esc(a.nom)}</b><div class="muted"><span>${esc(a.categorie)}</span>${b.stock <= 0 && b.qEnt + b.qSor > 0 ? " · " + T("stock épuisé") : ""}</div></td><td class="n">${fmtN(b.qEnt)}</td><td class="n">${money(b.coutAchat)}</td><td class="n">${fmtN(b.qVendu)}</td><td class="n"><b>${money(b.recette)}</b></td><td class="n">${money(b.coutVendu)}</td><td class="n" style="color:${b.benef >= 0 ? "var(--vert)" : "var(--rouge)"}">${money(b.benef)}</td><td class="n">${b.pertes ? money(b.pertes) : "—"}</td><td class="n">${fmtN(b.stock)} ${esc(a.unite)}</td><td class="n">${money(b.valeurStock)}</td></tr>`).join("")}
       <tr class="tot"><td>Total</td><td></td><td class="n">${money(T.coutAchat || 0)}</td><td></td><td class="n">${money(T.recette || 0)}</td><td class="n">${money(T.coutVendu || 0)}</td><td class="n">${money(T.benef || 0)}</td><td class="n">${money(T.pertes || 0)}</td><td></td><td class="n">${money(T.valeurStock || 0)}</td></tr></tbody></table></div>
       <p class="muted">Le stock restant et sa valeur sont toujours calculés à la date d'aujourd'hui. Le bénéfice utilise le prix d'achat du lot réellement sorti.</p>` : `<div class="card empty">Aucun article.</div>`}`;
   }
-  return `<h2>Finances</h2><p class="sub">Coûts d'achat, prix de revente et argent entré en caisse${du || au ? ` — période ${du ? "du " + fmtD(du) : ""} ${au ? "au " + fmtD(au) : ""}` : " — depuis le début"}.</p>${per}${corps}`;
+  const sousTitre = du && au ? T("Coûts d'achat, prix de revente et argent entré en caisse — du {a} au {b}.", { a: fmtD(du), b: fmtD(au) })
+    : du ? T("Coûts d'achat, prix de revente et argent entré en caisse — depuis le {a}.", { a: fmtD(du) })
+    : au ? T("Coûts d'achat, prix de revente et argent entré en caisse — jusqu'au {b}.", { b: fmtD(au) })
+    : T("Coûts d'achat, prix de revente et argent entré en caisse — depuis le début.");
+  return `<h2>Finances</h2><p class="sub">${sousTitre}</p>${per}${corps}`;
 };
 
 VUES.reglages = () => {
@@ -502,19 +971,17 @@ VUES.reglages = () => {
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  <h3>Langue</h3>
+  <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${Object.entries(LANGUES).map(([k, v]) => `<button class="${k === LANGUE ? "pri" : ""}" data-act="langue" data-id="${k}">${v[0]}</button>`).join("")}</div></div>
   <h3>Sauvegarde</h3>
   <div class="card" style="max-width:720px">
-    ${NUAGE ? `<p style="margin-top:0">Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.</p>`
-    : `<p style="margin-top:0">Les données sont enregistrées <b>sur cet appareil uniquement</b> (${fmtN(taille / 1024)} Ko). Faites une sauvegarde régulière : elle permet aussi de
-    transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».</p>`}
+    ${NUAGE ? `<p style="margin-top:0">${T("Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.")}</p>`
+    : `<p style="margin-top:0">${T("Les données sont enregistrées <b>sur cet appareil uniquement</b> ({n} Ko). Faites une sauvegarde régulière : elle permet aussi de transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».", { n: fmtN(taille / 1024) })}</p>`}
     <div class="bar"><button class="pri" data-act="sauvegarder">Télécharger une sauvegarde</button><button data-act="restaurer">Restaurer une sauvegarde…</button></div>
-    <p class="muted">${D.articles.length} articles · ${D.lots.length} entrées (lots) · ${D.sorties.length} sorties · ${D.equipements.length} équipements · ${D.utilisations.length} enregistrements d'actes</p>
+    <p class="muted">${T("{a} articles · {l} entrées (lots) · {s} sorties · {e} équipements · {u} enregistrements d'actes", { a: D.articles.length, l: D.lots.length, s: D.sorties.length, e: D.equipements.length, u: D.utilisations.length })}</p>
   </div>
   <h3>Installer l'application</h3>
-  <div class="card" style="max-width:720px"><p style="margin-top:0"><b>Sur téléphone Android (Chrome)</b> : menu ⋮ → « Ajouter à l'écran d'accueil » / « Installer l'application ».<br>
-  <b>Sur iPhone (Safari)</b> : bouton Partager → « Sur l'écran d'accueil ».<br>
-  <b>Sur ordinateur (Chrome, Edge)</b> : icône d'installation à droite de la barre d'adresse.<br>
-  Une fois ouverte une première fois, l'application fonctionne <b>sans internet</b>.</p>
+  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("<b>Sur téléphone Android (Chrome)</b> : menu ⋮ → « Ajouter à l'écran d'accueil » / « Installer l'application ».<br><b>Sur iPhone (Safari)</b> : bouton Partager → « Sur l'écran d'accueil ».<br><b>Sur ordinateur (Chrome, Edge)</b> : icône d'installation à droite de la barre d'adresse.<br>Une fois ouverte une première fois, l'application fonctionne <b>sans internet</b>.")}</p>
   ${installEvt ? `<button class="pri" data-act="installer">Installer maintenant</button>` : ""}</div>
   <h3>Zone sensible</h3>
   <div class="card" style="max-width:720px"><button class="dan" data-act="toutEffacer">Effacer toutes les données de cet appareil</button></div>`;
@@ -527,11 +994,12 @@ const dlg = $("#dlg"), dlgForm = $("#dlgForm");
 let surValider = null;
 function ouvrir(html, valider) {
   dlgForm.innerHTML = html + `<div class="foot" id="dlgFoot"></div>`;
+  traduire(dlgForm);
   surValider = valider;
   if (!dlg.open) dlg.showModal();
   const p = dlgForm.querySelector("input:not([type=hidden]),select,textarea"); if (p) p.focus();
 }
-function pied(boutons) { $("#dlgFoot").innerHTML = boutons; }
+function pied(boutons) { $("#dlgFoot").innerHTML = boutons; traduire($("#dlgFoot")); }
 function fermer() { if (dlg.open) dlg.close(); surValider = null; if (attenteNuage) appliquerNuage(); }
 function lireForm() { const o = {}; for (const el of dlgForm.elements) if (el.name) o[el.name] = el.value.trim(); return o; }
 function confirmer(msg, ok) {
@@ -543,7 +1011,7 @@ dlgForm.addEventListener("submit", e => {
   if (!surValider) return fermer();
   const err = surValider(lireForm());
   if (err === true || err === undefined) { fermer(); sauver(); rendre(); }
-  else if (typeof err === "string") { const z = $("#dlgErr"); if (z) { z.textContent = err; z.hidden = false; } else toast(err); }
+  else if (typeof err === "string") { const z = $("#dlgErr"); if (z) { z.textContent = T(err); z.hidden = false; } else toast(err); }
 });
 dlg.addEventListener("cancel", () => { surValider = null; });
 dlg.addEventListener("close", () => { if (attenteNuage) setTimeout(appliquerNuage, 0); });
@@ -560,8 +1028,8 @@ function formArticle(a) {
   <label><span>Service principal</span><select name="service"><option value="">—</option>${opts(SERVICES, a.service)}</select></label>
   <label><span>Unité</span><input name="unite" value="${esc(a.unite)}" placeholder="comprimé, flacon, boîte, test…" list="unites"></label>
   <label><span>Seuil minimum (alerte stock bas)</span><input name="seuil" type="number" min="0" step="any" value="${esc(a.seuil ?? "")}"></label>
-  <label><span>Prix d'achat unitaire (${esc(D.reglages.devise)})</span><input name="prixAchat" type="number" min="0" step="any" value="${esc(a.prixAchat ?? "")}"></label>
-  <label><span>Prix de vente au patient (${esc(D.reglages.devise)})</span><input name="prixVente" type="number" min="0" step="any" value="${esc(a.prixVente ?? "")}"></label></div>
+  <label><span>${T("Prix d'achat unitaire ({d})", { d: esc(D.reglages.devise) })}</span><input name="prixAchat" type="number" min="0" step="any" value="${esc(a.prixAchat ?? "")}"></label>
+  <label><span>${T("Prix de vente au patient ({d})", { d: esc(D.reglages.devise) })}</span><input name="prixVente" type="number" min="0" step="any" value="${esc(a.prixVente ?? "")}"></label></div>
   <label><span>Remarques</span><textarea name="notes" rows="2">${esc(a.notes)}</textarea></label>
   <datalist id="unites"><option>comprimé</option><option>gélule</option><option>flacon</option><option>ampoule</option><option>boîte</option><option>test</option><option>kit</option><option>tube</option><option>paire</option><option>pièce</option><option>ml</option></datalist>`, v => {
     if (!v.nom) return "Le nom de l'article est obligatoire.";
@@ -580,11 +1048,11 @@ function formEntree(l, articleId) {
   const n = !l; l = l || { articleId: articleId || "", dateEntree: aujourdhui() };
   const a0 = article(l.articleId);
   ouvrir(`<h3>${n ? "Nouvelle entrée de stock" : "Modifier l'entrée"}</h3>${zoneErr}
-  <label><span>Article *</span><select name="articleId" id="selArt" required><option value="">— choisir —</option>${D.articles.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === l.articleId ? " selected" : ""}>${esc(a.nom)} (${esc(a.categorie)})</option>`).join("")}</select></label>
+  <label><span>Article *</span><select name="articleId" id="selArt" required><option value="">— choisir —</option>${D.articles.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === l.articleId ? " selected" : ""}>${esc(a.nom)} (${esc(T(a.categorie))})</option>`).join("")}</select></label>
   <div class="f2"><label><span>Numéro de lot *</span><input name="numero" required value="${esc(l.numero)}"></label>
   <label><span>Date d'expiration *</span><input name="expiration" type="date" required value="${esc(l.expiration)}"></label>
   <label><span>Quantité reçue *</span><input name="qte" type="number" min="0" step="any" required value="${esc(l.qte ?? "")}"></label>
-  <label><span>Prix d'achat unitaire (${esc(D.reglages.devise)})</span><input name="prixAchat" id="inPA" type="number" min="0" step="any" value="${esc(l.prixAchat ?? a0?.prixAchat ?? "")}"></label>
+  <label><span>${T("Prix d'achat unitaire ({d})", { d: esc(D.reglages.devise) })}</span><input name="prixAchat" id="inPA" type="number" min="0" step="any" value="${esc(l.prixAchat ?? a0?.prixAchat ?? "")}"></label>
   <label><span>Date de réception</span><input name="dateEntree" type="date" value="${esc(l.dateEntree)}"></label>
   <label><span>Fournisseur</span><input name="fournisseur" value="${esc(l.fournisseur)}" list="fourn"></label></div>
   <label><span>Remarque (n° facture, bon de livraison…)</span><input name="note" value="${esc(l.note)}"></label>
@@ -594,7 +1062,7 @@ function formEntree(l, articleId) {
     if (!v.numero) return "Le numéro de lot est obligatoire.";
     if (!v.expiration) return "La date d'expiration est obligatoire.";
     if (num(v.qte) <= 0) return "La quantité doit être supérieure à 0.";
-    if (!n && num(v.qte) < sortiDuLot(l.id)) return `Impossible : ${fmtN(sortiDuLot(l.id))} unités de ce lot sont déjà sorties.`;
+    if (!n && num(v.qte) < sortiDuLot(l.id)) return T("Impossible : {n} unités de ce lot sont déjà sorties.", { n: fmtN(sortiDuLot(l.id)) });
     if (!n && v.articleId !== l.articleId && sortiDuLot(l.id) > 0) return "Ce lot a déjà des sorties : l'article ne peut plus être changé.";
     const o = { articleId: v.articleId, numero: v.numero, expiration: v.expiration, qte: num(v.qte), prixAchat: num(v.prixAchat), dateEntree: v.dateEntree || aujourdhui(), fournisseur: v.fournisseur, note: v.note };
     if (n) D.lots.push({ id: uid(), ...o }); else Object.assign(l, o);
@@ -602,7 +1070,7 @@ function formEntree(l, articleId) {
   });
   pied(boutonsStd(n ? "" : "supprEntree"));
   dlgForm.dataset.id = l.id || "";
-  const maj = () => { const e = dlgForm.elements.expiration.value, z = $("#apercuExp"); if (!e) { z.hidden = true; return; } const s = statut(e); z.hidden = false; z.innerHTML = "Couleur de ce lot : " + pastille(s); };
+  const maj = () => { const e = dlgForm.elements.expiration.value, z = $("#apercuExp"); if (!e) { z.hidden = true; return; } const s = statut(e); z.hidden = false; z.innerHTML = esc(T("Couleur de ce lot :")) + " " + pastille(s); };
   dlgForm.elements.expiration.addEventListener("input", maj); maj();
   $("#selArt").addEventListener("change", e => { const a = article(e.target.value); if (a && !$("#inPA").value) $("#inPA").value = a.prixAchat || ""; });
 }
@@ -612,11 +1080,11 @@ function formSortie(s, preset) {
   if (!D.lots.length) { toast("Aucun stock : enregistrez d'abord une entrée."); return formEntree(); }
   const n = !s; s = s || Object.assign({ motif: "vente", date: aujourdhui() }, preset || {});
   ouvrir(`<h3>${n ? "Nouvelle sortie de stock" : "Modifier la sortie"}</h3>${zoneErr}
-  <label><span>Article *</span><select name="articleId" id="selArtS" required><option value="">— choisir —</option>${D.articles.filter(a => stockArticle(a.id) > 0 || a.id === s.articleId).sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === s.articleId ? " selected" : ""}>${esc(a.nom)} — ${fmtN(stockArticle(a.id))} ${esc(a.unite)} en stock</option>`).join("")}</select></label>
+  <label><span>Article *</span><select name="articleId" id="selArtS" required><option value="">— choisir —</option>${D.articles.filter(a => stockArticle(a.id) > 0 || a.id === s.articleId).sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === s.articleId ? " selected" : ""}>${esc(a.nom)} — ${fmtN(stockArticle(a.id))} ${esc(a.unite)} ${esc(T("en stock"))}</option>`).join("")}</select></label>
   <label><span>Lot * (le plus proche de la péremption est proposé en premier)</span><select name="lotId" id="selLot" required></select></label>
   <div class="f2"><label><span>Quantité *</span><input name="qte" type="number" min="0" step="any" required value="${esc(s.qte ?? "")}"></label>
   <label><span>Motif</span><select name="motif" id="selMotif">${Object.entries(MOTIFS).map(([k, v]) => `<option value="${k}"${k === s.motif ? " selected" : ""}>${v}</option>`).join("")}</select></label>
-  <label><span>Prix de vente unitaire (${esc(D.reglages.devise)})</span><input name="prixVente" id="inPV" type="number" min="0" step="any" value="${esc(s.prixVente ?? "")}"></label>
+  <label><span>${T("Prix de vente unitaire ({d})", { d: esc(D.reglages.devise) })}</span><input name="prixVente" id="inPV" type="number" min="0" step="any" value="${esc(s.prixVente ?? "")}"></label>
   <label><span>Date</span><input name="date" type="date" value="${esc(s.date)}"></label>
   <label><span>Service demandeur</span><select name="service"><option value="">—</option>${opts(SERVICES, s.service)}</select></label>
   <label><span>Patient / bénéficiaire / n° facture</span><input name="beneficiaire" value="${esc(s.beneficiaire)}"></label></div>
@@ -625,7 +1093,7 @@ function formSortie(s, preset) {
     if (!v.lotId) return "Choisissez le lot.";
     const q = num(v.qte); if (q <= 0) return "La quantité doit être supérieure à 0.";
     const l = lot(v.lotId), dispo = resteLot(l, s.id);
-    if (q > dispo + 1e-9) return `Quantité insuffisante dans ce lot : il reste ${fmtN(dispo)}.`;
+    if (q > dispo + 1e-9) return T("Quantité insuffisante dans ce lot : il reste {n}.", { n: fmtN(dispo) });
     const o = { articleId: v.articleId, lotId: v.lotId, qte: q, motif: v.motif, prixVente: v.motif === "vente" ? num(v.prixVente) : 0, date: v.date || aujourdhui(), service: v.service, beneficiaire: v.beneficiaire };
     if (n) D.sorties.push({ id: uid(), ...o }); else Object.assign(s, o);
     const st = statut(l.expiration);
@@ -637,17 +1105,17 @@ function formSortie(s, preset) {
   const remplirLots = (garder) => {
     const a = article(selA.value);
     const ls = a ? lotsDe(a.id).map(l => ({ l, r: resteLot(l, s.id), st: statut(l.expiration) })).filter(x => x.r > 0 || x.l.id === s.lotId).sort((x, y) => x.st.j - y.st.j) : [];
-    selL.innerHTML = ls.length ? ls.map(x => `<option value="${x.l.id}"${x.l.id === (garder || s.lotId) ? " selected" : ""}>Lot ${esc(x.l.numero)} — exp. ${fmtD(x.l.expiration)} — reste ${fmtN(x.r)}${x.st.c === "x" ? " — PÉRIMÉ" : x.st.c === "r" ? " — expire bientôt" : ""}</option>`).join("") : `<option value="">Aucun lot disponible</option>`;
+    selL.innerHTML = ls.length ? ls.map(x => `<option value="${x.l.id}"${x.l.id === (garder || s.lotId) ? " selected" : ""}>${esc(T("Lot {l} — exp. {d} — reste {n}", { l: x.l.numero, d: fmtD(x.l.expiration), n: fmtN(x.r) }))}${x.st.c === "x" ? " — " + esc(T("PÉRIMÉ")) : x.st.c === "r" ? " — " + esc(T("expire bientôt")) : ""}</option>`).join("") : `<option value="">${esc(T("Aucun lot disponible"))}</option>`;
     if (a && !pv.value) pv.value = a.prixVente || "";
     total();
   };
   const total = () => {
     const a = article(selA.value), l = lot(selL.value), z = $("#totS");
     pv.closest("label").style.display = mo.value === "vente" ? "" : "none";
-    if (!a) { z.textContent = "Choisissez un article."; return; }
+    if (!a) { z.textContent = T("Choisissez un article."); return; }
     const q = num(dlgForm.elements.qte.value);
-    let t = l ? `Lot ${esc(l.numero)} : ${pastille(statut(l.expiration))} ` : "";
-    t += mo.value === "vente" ? ` — Montant encaissé : <b>${money(q * num(pv.value))}</b>` : " — Sortie non facturée.";
+    let t = l ? `${esc(T("Lot {l} :", { l: l.numero }))} ${pastille(statut(l.expiration))} ` : "";
+    t += mo.value === "vente" ? ` — ${esc(T("Montant encaissé :"))} <b>${money(q * num(pv.value))}</b>` : " — " + esc(T("Sortie non facturée."));
     z.innerHTML = t;
   };
   selA.addEventListener("change", () => { pv.value = ""; remplirLots(); });
@@ -668,8 +1136,8 @@ function formEquip(e) {
   <label><span>Numéro de série</span><input name="serie" value="${esc(e.serie)}"></label>
   <label><span>Quantité</span><input name="quantite" type="number" min="1" step="1" value="${esc(e.quantite)}"></label>
   <label><span>Date d'achat</span><input name="dateAchat" type="date" value="${esc(e.dateAchat)}"></label>
-  <label><span>Coût d'achat unitaire (${esc(D.reglages.devise)})</span><input name="coutAchat" type="number" min="0" step="any" value="${esc(e.coutAchat ?? "")}"></label>
-  <label><span>Prix facturé par acte / examen (${esc(D.reglages.devise)})</span><input name="prixActe" type="number" min="0" step="any" value="${esc(e.prixActe ?? "")}"></label>
+  <label><span>${T("Coût d'achat unitaire ({d})", { d: esc(D.reglages.devise) })}</span><input name="coutAchat" type="number" min="0" step="any" value="${esc(e.coutAchat ?? "")}"></label>
+  <label><span>${T("Prix facturé par acte / examen ({d})", { d: esc(D.reglages.devise) })}</span><input name="prixActe" type="number" min="0" step="any" value="${esc(e.prixActe ?? "")}"></label>
   <label><span>Fournisseur</span><input name="fournisseur" value="${esc(e.fournisseur)}"></label>
   <label><span>Prochaine maintenance</span><input name="maintenance" type="date" value="${esc(e.maintenance)}"></label></div>
   <label><span>Remarques</span><textarea name="notes" rows="2">${esc(e.notes)}</textarea></label>`, v => {
@@ -689,10 +1157,10 @@ function formUtil(u, eqId) {
   const e0 = equip(u.equipementId);
   ouvrir(`<h3>${n ? "Enregistrer des actes / examens" : "Modifier l'enregistrement"}</h3>${zoneErr}
   <p class="muted" style="margin-top:0">Ex. : 5 échographies réalisées aujourd'hui avec l'échographe, 12 analyses sur l'automate…</p>
-  <label><span>Équipement *</span><select name="equipementId" id="selEq">${D.equipements.map(e => `<option value="${e.id}"${e.id === u.equipementId ? " selected" : ""}>${esc(e.nom)} (${esc(e.service)})</option>`).join("")}</select></label>
+  <label><span>Équipement *</span><select name="equipementId" id="selEq">${D.equipements.map(e => `<option value="${e.id}"${e.id === u.equipementId ? " selected" : ""}>${esc(e.nom)} (${esc(T(e.service))})</option>`).join("")}</select></label>
   <div class="f2"><label><span>Date</span><input name="date" type="date" value="${esc(u.date)}"></label>
   <label><span>Nombre d'actes *</span><input name="actes" type="number" min="0" step="1" value="${esc(u.actes)}"></label>
-  <label><span>Prix par acte (${esc(D.reglages.devise)})</span><input name="prixActe" id="inPAc" type="number" min="0" step="any" value="${esc(u.prixActe ?? e0?.prixActe ?? D.equipements[0].prixActe ?? "")}"></label>
+  <label><span>${T("Prix par acte ({d})", { d: esc(D.reglages.devise) })}</span><input name="prixActe" id="inPAc" type="number" min="0" step="any" value="${esc(u.prixActe ?? e0?.prixActe ?? D.equipements[0].prixActe ?? "")}"></label>
   <label><span>Patient / remarque</span><input name="patient" value="${esc(u.patient)}"></label></div>
   <div class="info" id="totU"></div>`, v => {
     if (num(v.actes) <= 0) return "Indiquez au moins 1 acte.";
@@ -702,7 +1170,7 @@ function formUtil(u, eqId) {
   });
   pied(boutonsStd(n ? "" : "supprUtil"));
   dlgForm.dataset.id = u.id || "";
-  const tot = () => { $("#totU").innerHTML = `Recette : <b>${money(num(dlgForm.elements.actes.value) * num(dlgForm.elements.prixActe.value))}</b>`; };
+  const tot = () => { $("#totU").innerHTML = `${esc(T("Recette :"))} <b>${money(num(dlgForm.elements.actes.value) * num(dlgForm.elements.prixActe.value))}</b>`; };
   $("#selEq").addEventListener("change", ev => { const e = equip(ev.target.value); $("#inPAc").value = e?.prixActe || ""; tot(); });
   dlgForm.elements.actes.addEventListener("input", tot); dlgForm.elements.prixActe.addEventListener("input", tot); tot();
 }
@@ -710,7 +1178,7 @@ function formUtil(u, eqId) {
 function histEquip(e) {
   const us = D.utilisations.filter(u => u.equipementId === e.id).sort((a, b) => b.date.localeCompare(a.date));
   const b = bilanEquip(e);
-  ouvrir(`<h3>${esc(e.nom)}</h3><p class="muted" style="margin-top:0">${esc(e.type)} · ${esc(e.service)}${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}${e.maintenance ? " · prochaine maintenance " + fmtD(e.maintenance) : ""}</p>
+  ouvrir(`<h3>${esc(e.nom)}</h3><p class="muted" style="margin-top:0"><span>${esc(e.type)}</span> · <span>${esc(e.service)}</span>${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}${e.maintenance ? " · " + esc(T("prochaine maintenance {d}", { d: fmtD(e.maintenance) })) : ""}</p>
   <div class="grid"><div class="card kpi"><div class="v">${money(b.cout)}</div><div class="l">coût d'achat</div></div><div class="card kpi p"><div class="v">${money(b.recetteTotale)}</div><div class="l">recettes cumulées</div></div></div>
   <h3>Historique des actes</h3>
   ${us.length ? `<div class="tw"><table><thead><tr><th>Date</th><th class="n">Actes</th><th class="n">Recette</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td>${fmtD(u.date)}${u.patient ? `<div class="muted">${esc(u.patient)}</div>` : ""}</td><td class="n">${fmtN(num(u.actes))}</td><td class="n">${money(num(u.actes) * num(u.prixActe))}</td><td class="acts"><button type="button" class="sm" data-act="editUtil" data-id="${u.id}">Modifier</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun acte enregistré.</p>`}`, () => true);
@@ -720,10 +1188,10 @@ function histEquip(e) {
 function ficheArticle(a) {
   const ls = lotsDe(a.id).map(l => ({ l, a, reste: resteLot(l), s: statut(l.expiration) })).sort((x, y) => x.s.j - y.s.j);
   const b = bilanArticle(a);
-  ouvrir(`<h3>${esc(a.nom)}</h3><p class="muted" style="margin-top:0">${esc(a.categorie)}${a.service ? " · " + esc(a.service) : ""} · achat ${money(num(a.prixAchat))} · vente ${money(num(a.prixVente))}</p>
-  <div class="grid"><div class="card kpi"><div class="v">${fmtN(b.stock)}</div><div class="l">${esc(a.unite)} en stock</div></div><div class="card kpi p"><div class="v">${money(b.recette)}</div><div class="l">entré en caisse</div></div></div>
+  ouvrir(`<h3>${esc(a.nom)}</h3><p class="muted" style="margin-top:0"><span>${esc(a.categorie)}</span>${a.service ? ` · <span>${esc(a.service)}</span>` : ""} · ${esc(T("achat {p}", { p: money(num(a.prixAchat)) }))} · ${esc(T("vente {p}", { p: money(num(a.prixVente)) }))}</p>
+  <div class="grid"><div class="card kpi"><div class="v">${fmtN(b.stock)}</div><div class="l">${esc(a.unite)} ${esc(T("en stock"))}</div></div><div class="card kpi p"><div class="v">${money(b.recette)}</div><div class="l">entré en caisse</div></div></div>
   <h3>Lots</h3>${legende()}
-  ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">reçu le ${fmtD(x.l.dateEntree)}</div></td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
+  ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
   pied(`<button type="button" data-act="entreeArt" data-id="${a.id}">+ Entrée</button>${b.stock > 0 ? `<button type="button" data-act="sortieArt" data-id="${a.id}">− Sortie</button>` : ""}<button type="submit" class="pri">Fermer</button>`);
 }
 
@@ -732,7 +1200,7 @@ function ficheArticle(a) {
 /* ------------------------------------------------------------------ */
 function telecharger(nom, contenu, type) {
   if (DL) {
-    DL.save({ filename: nom, data: contenu }).catch(e => { if (e && e.code !== "declined") toast("Téléchargement impossible ici (" + (e.code || "erreur") + ")."); });
+    DL.save({ filename: nom, data: contenu }).catch(e => { if (e && e.code !== "declined") toast(T("Téléchargement impossible ici ({c}).", { c: e.code || "erreur" })); });
     return;
   }
   const blob = new Blob([contenu], { type });
@@ -759,6 +1227,8 @@ function exporter(quoi) {
   else if (quoi === "finEquip") L = [["Équipement", "Service", "Coût d'achat", "Actes (période)", "Recettes (période)", "Recettes totales", "Résultat"],
     ...D.equipements.map(e => { const b = bilanEquip(e, filtres.du, filtres.au); return [e.nom, e.service, b.cout, b.actes, b.recette, b.recetteTotale, b.net]; })];
   if (!L) return;
+  const traduits = new Set([...CATEGORIES, ...SERVICES, ...TYPES_EQ, ...ETATS, ...Object.values(MOTIFS)]);
+  L = L.map((ligne, i) => ligne.map(c => i === 0 || (typeof c === "string" && traduits.has(c)) ? T(c) : c));
   telecharger(`stock-clinique_${quoi}_${d}.csv`, csv(L), "text/csv;charset=utf-8");
   toast("Fichier exporté (s'ouvre avec Excel).");
 }
@@ -769,7 +1239,7 @@ function exporter(quoi) {
 function exemple() {
   const t = dateLocale(aujourdhui());
   const j = n => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-  const A = (nom, categorie, service, unite, prixAchat, prixVente, seuil) => { const a = { id: uid(), nom, categorie, service, unite, prixAchat, prixVente, seuil }; D.articles.push(a); return a; };
+  const A = (nom, categorie, service, unite, prixAchat, prixVente, seuil) => { const a = { id: uid(), nom, categorie, service, unite: T(unite), prixAchat, prixVente, seuil }; D.articles.push(a); return a; };
   const L = (a, numero, exp, qte, entree, fournisseur) => { const l = { id: uid(), articleId: a.id, numero, expiration: j(exp), qte, prixAchat: a.prixAchat, dateEntree: j(entree), fournisseur }; D.lots.push(l); return l; };
   const S = (a, l, qte, motif, date, service, benef) => D.sorties.push({ id: uid(), articleId: a.id, lotId: l.id, qte, motif, prixVente: motif === "vente" ? a.prixVente : 0, date: j(date), service, beneficiaire: benef || "" });
   const para = A("Paracétamol 500 mg", "Médicament", "Pharmacie", "comprimé", 0.02, 0.1, 200);
@@ -821,18 +1291,18 @@ document.addEventListener("click", ev => {
     nouvelleUtil: () => formUtil(), utilEquip: () => formUtil(null, id), editUtil: () => formUtil(D.utilisations.find(u => u.id === id)),
     supprArticle: () => {
       const a = article(cur); const nL = lotsDe(a.id).length;
-      confirmer(`Supprimer « ${a.nom} »${nL ? ` ainsi que ses ${nL} entrée(s) et toutes ses sorties` : ""} ? Cette action est définitive.`, () => {
+      confirmer(nL ? T("Supprimer « {a} » ainsi que ses {n} entrée(s) et toutes ses sorties ? Cette action est définitive.", { a: a.nom, n: nL }) : T("Supprimer « {a} » ? Cette action est définitive.", { a: a.nom }), () => {
         const lids = new Set(lotsDe(a.id).map(l => l.id));
         D.sorties = D.sorties.filter(s => s.articleId !== a.id && !lids.has(s.lotId)); D.lots = D.lots.filter(l => l.articleId !== a.id); D.articles = D.articles.filter(x => x.id !== a.id); toast("Article supprimé.");
       });
     },
     supprEntree: () => {
       const l = lot(cur); const ns = D.sorties.filter(s => s.lotId === l.id).length;
-      confirmer(`Supprimer l'entrée du lot ${l.numero}${ns ? ` et ses ${ns} sortie(s)` : ""} ?`, () => { D.sorties = D.sorties.filter(s => s.lotId !== l.id); D.lots = D.lots.filter(x => x.id !== l.id); toast("Entrée supprimée."); });
+      confirmer(ns ? T("Supprimer l'entrée du lot {l} et ses {n} sortie(s) ?", { l: l.numero, n: ns }) : T("Supprimer l'entrée du lot {l} ?", { l: l.numero }), () => { D.sorties = D.sorties.filter(s => s.lotId !== l.id); D.lots = D.lots.filter(x => x.id !== l.id); toast("Entrée supprimée."); });
     },
-    supprSortie: () => confirmer("Supprimer cette sortie ? La quantité reviendra dans le stock.", () => { D.sorties = D.sorties.filter(s => s.id !== cur); toast("Sortie supprimée."); }),
-    supprEquip: () => { const e = equip(cur); confirmer(`Supprimer « ${e.nom} » et son historique d'actes ?`, () => { D.utilisations = D.utilisations.filter(u => u.equipementId !== e.id); D.equipements = D.equipements.filter(x => x.id !== e.id); toast("Équipement supprimé."); }); },
-    supprUtil: () => confirmer("Supprimer cet enregistrement d'actes ?", () => { D.utilisations = D.utilisations.filter(u => u.id !== cur); }),
+    supprSortie: () => confirmer(T("Supprimer cette sortie ? La quantité reviendra dans le stock."), () => { D.sorties = D.sorties.filter(s => s.id !== cur); toast("Sortie supprimée."); }),
+    supprEquip: () => { const e = equip(cur); confirmer(T("Supprimer « {a} » et son historique d'actes ?", { a: e.nom }), () => { D.utilisations = D.utilisations.filter(u => u.equipementId !== e.id); D.equipements = D.equipements.filter(x => x.id !== e.id); toast("Équipement supprimé."); }); },
+    supprUtil: () => confirmer(T("Supprimer cet enregistrement d'actes ?"), () => { D.utilisations = D.utilisations.filter(u => u.id !== cur); }),
     filtrePer: () => { filtres.perC = id; rendre(); },
     finV: () => { filtres.finV = id; rendre(); },
     periode: () => {
@@ -842,10 +1312,11 @@ document.addEventListener("click", ev => {
     },
     csv: () => exporter(id),
     imprimer: () => window.print(),
+    langue: () => changerLangue(id),
     sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
     restaurer: () => $("#fichierImport").click(),
     installer: async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; rendre(); },
-    toutEffacer: () => confirmer("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant.", () => { const r = D.reglages; D = vide(); D.reglages = r; toast("Données effacées."); }),
+    toutEffacer: () => confirmer(T("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant."), () => { const r = D.reglages; D = vide(); D.reglages = r; toast("Données effacées."); }),
   };
   if (actions[act]) { ev.preventDefault(); actions[act](); }
 });
@@ -872,12 +1343,13 @@ $("#fichierImport").addEventListener("change", async ev => {
   try {
     const d = JSON.parse(await f.text());
     if (!d || !Array.isArray(d.articles) || !Array.isArray(d.lots)) throw new Error("format");
-    confirmer(`Remplacer les données actuelles par la sauvegarde « ${f.name} » (${d.articles.length} articles, ${d.lots.length} lots, ${(d.equipements || []).length} équipements) ?`, () => {
+    confirmer(T("Remplacer les données actuelles par la sauvegarde « {f} » ({a} articles, {l} lots, {e} équipements) ?", { f: f.name, a: d.articles.length, l: d.lots.length, e: (d.equipements || []).length }), () => {
       const base = vide(); for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
       d.reglages = Object.assign(base.reglages, d.reglages || {}); D = d; toast("Sauvegarde restaurée.");
     });
   } catch (e) { toast("Ce fichier n'est pas une sauvegarde valide de Stock Clinique."); }
 });
+{ const sl = $("#langue"); if (sl) { sl.innerHTML = Object.entries(LANGUES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(""); sl.value = LANGUE; sl.addEventListener("change", () => changerLangue(sl.value)); } }
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h) && h !== onglet) { onglet = h; rendre(); } });
 window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); rendre(); } });
 
@@ -893,7 +1365,8 @@ let NUAGE = null, DL = null, attenteNuage = false, enCours = false, relancer = f
 const COLS = ["articles", "lots", "sorties", "equipements", "utilisations"];
 const distant = {}; let synchro = {};
 const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
-function etat(t) { const z = $("#etatSync"); if (z) z.textContent = t; }
+let dernierEtat = "";
+function etat(t) { dernierEtat = t; const z = $("#etatSync"); if (z) z.textContent = T(t); }
 function cartographie() {
   const m = { "config/reglages": D.reglages };
   for (const c of COLS) for (const x of D[c]) m[c + "/" + x.id] = x;
