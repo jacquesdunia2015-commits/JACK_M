@@ -34,3 +34,11 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 
 ⚠ Les données sont enregistrées dans le navigateur de chaque appareil : faites des sauvegardes régulières
 (*Réglages & sauvegarde → Télécharger une sauvegarde*).
+
+## Fichier unique
+
+`StockClinique.html` contient toute l'application dans un seul fichier : il suffit de l'ouvrir par
+double-clic, sur n'importe quel ordinateur, sans internet. Il est régénéré à partir de `index.html` et `app.js`.
+
+Ouvert dans Claude (page publiée), il enregistre les données **en ligne** : le même lien donne les mêmes
+données sur l'ordinateur et sur le téléphone.

@@ -61,7 +61,8 @@ function charger() {
 }
 function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(D)); }
-  catch (e) { toast("⚠ Impossible d'enregistrer : mémoire du navigateur pleine ou bloquée. Faites une sauvegarde."); }
+  catch (e) { if (!NUAGE) toast("⚠ Impossible d'enregistrer : mémoire du navigateur pleine ou bloquée. Faites une sauvegarde."); }
+  if (NUAGE) planifierSync();
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -387,8 +388,9 @@ VUES.reglages = () => {
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
   <h3>Sauvegarde</h3>
   <div class="card" style="max-width:720px">
-    <p style="margin-top:0">Les données sont enregistrées <b>sur cet appareil uniquement</b> (${fmtN(taille / 1024)} Ko). Faites une sauvegarde régulière : elle permet aussi de
-    transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».</p>
+    ${NUAGE ? `<p style="margin-top:0">Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.</p>`
+    : `<p style="margin-top:0">Les données sont enregistrées <b>sur cet appareil uniquement</b> (${fmtN(taille / 1024)} Ko). Faites une sauvegarde régulière : elle permet aussi de
+    transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».</p>`}
     <div class="bar"><button class="pri" data-act="sauvegarder">Télécharger une sauvegarde</button><button data-act="restaurer">Restaurer une sauvegarde…</button></div>
     <p class="muted">${D.articles.length} articles · ${D.lots.length} entrées (lots) · ${D.sorties.length} sorties · ${D.equipements.length} équipements · ${D.utilisations.length} enregistrements d'actes</p>
   </div>
@@ -414,7 +416,7 @@ function ouvrir(html, valider) {
   const p = dlgForm.querySelector("input:not([type=hidden]),select,textarea"); if (p) p.focus();
 }
 function pied(boutons) { $("#dlgFoot").innerHTML = boutons; }
-function fermer() { if (dlg.open) dlg.close(); surValider = null; }
+function fermer() { if (dlg.open) dlg.close(); surValider = null; if (attenteNuage) appliquerNuage(); }
 function lireForm() { const o = {}; for (const el of dlgForm.elements) if (el.name) o[el.name] = el.value.trim(); return o; }
 function confirmer(msg, ok) {
   ouvrir(`<h3>Confirmation</h3><p>${esc(msg)}</p>`, () => { ok(); return true; });
@@ -428,6 +430,7 @@ dlgForm.addEventListener("submit", e => {
   else if (typeof err === "string") { const z = $("#dlgErr"); if (z) { z.textContent = err; z.hidden = false; } else toast(err); }
 });
 dlg.addEventListener("cancel", () => { surValider = null; });
+dlg.addEventListener("close", () => { if (attenteNuage) setTimeout(appliquerNuage, 0); });
 const zoneErr = `<div class="info" id="dlgErr" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>`;
 const boutonsStd = (suppr) => `${suppr ? `<button type="button" class="dan" data-act="${suppr}" style="margin-right:auto">Supprimer</button>` : ""}<button type="button" data-act="annuler">Annuler</button><button type="submit" class="pri">Enregistrer</button>`;
 
@@ -612,6 +615,10 @@ function ficheArticle(a) {
 /* Exports                                                             */
 /* ------------------------------------------------------------------ */
 function telecharger(nom, contenu, type) {
+  if (DL) {
+    DL.save({ filename: nom, data: contenu }).catch(e => { if (e && e.code !== "declined") toast("Téléchargement impossible ici (" + (e.code || "erreur") + ")."); });
+    return;
+  }
   const blob = new Blob([contenu], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a"); a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove();
@@ -763,9 +770,90 @@ let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (onglet === "reglages") rendre(); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => { });
 
+/* ------------------------------------------------------------------ */
+/* Enregistrement en ligne (quand l'application est ouverte dans Claude) */
+/* ------------------------------------------------------------------ */
+let NUAGE = null, DL = null, attenteNuage = false, enCours = false, relancer = false, minuterie = null;
+const COLS = ["articles", "lots", "sorties", "equipements", "utilisations"];
+const distant = {}; let synchro = {};
+const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
+function etat(t) { const z = $("#etatSync"); if (z) z.textContent = t; }
+function cartographie() {
+  const m = { "config/reglages": D.reglages };
+  for (const c of COLS) for (const x of D[c]) m[c + "/" + x.id] = x;
+  return m;
+}
+function planifierSync() { clearTimeout(minuterie); minuterie = setTimeout(syncNuage, 400); }
+async function ecrire(f) {
+  try { return await f(); }
+  catch (e) { if (e && (e.code === "unavailable" || e.code === "resource_exhausted")) { await new Promise(r => setTimeout(r, 800 + Math.random() * 1200)); return f(); } throw e; }
+}
+async function syncNuage() {
+  if (enCours) { relancer = true; return; }
+  enCours = true; etat("⟳ Enregistrement…");
+  try {
+    const m = cartographie(), cles = new Set(Object.keys(m));
+    for (const k of Object.keys(m)) {
+      const j = stable(m[k]);
+      if (synchro[k] !== j) { await ecrire(() => NUAGE.doc(k).set(JSON.parse(JSON.stringify(m[k])))); synchro[k] = j; }
+    }
+    for (const k of Object.keys(synchro)) if (!cles.has(k)) { await ecrire(() => NUAGE.doc(k).delete()); delete synchro[k]; }
+    etat("☁ Enregistré en ligne");
+  } catch (e) {
+    etat("⚠ Non enregistré en ligne");
+    toast(e && e.code === "quota_exceeded" ? "Espace en ligne plein : exportez puis supprimez d'anciennes données." : "Enregistrement en ligne impossible pour l'instant : les données restent sur cet appareil.");
+  } finally {
+    enCours = false;
+    if (relancer) { relancer = false; planifierSync(); } else if (attenteNuage) appliquerNuage();
+  }
+}
+function appliquerNuage() {
+  if (enCours || dlg.open) { attenteNuage = true; return; }
+  attenteNuage = false;
+  const d = vide();
+  const cfg = distant.config && distant.config.get("reglages");
+  if (cfg) d.reglages = Object.assign(d.reglages, cfg);
+  synchro = {};
+  if (cfg) synchro["config/reglages"] = stable(cfg);
+  for (const c of COLS) for (const [id, x] of distant[c] || []) { d[c].push(Object.assign({}, x)); synchro[c + "/" + id] = stable(x); }
+  D = d;
+  try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
+  rendre();
+}
+async function demarrerNuage() {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  try { DL = await window.claude.use("downloads"); } catch (e) { DL = null; }
+  let db = null;
+  try { db = await window.claude.use("db"); } catch (e) { db = null; }
+  if (!db) return;
+  NUAGE = db; etat("⟳ Connexion…");
+  const attendus = new Set([...COLS, "config"]);
+  let premier = true;
+  const delai = setTimeout(() => { if (premier) etat("⚠ Données en ligne injoignables"); }, 10000);
+  const recu = (nom, snap) => {
+    const m = new Map(); snap.docs.forEach(x => { if (x.exists) m.set(x.id, x.data()); });
+    distant[nom] = m;
+    if (premier) {
+      attendus.delete(nom);
+      if (attendus.size) return;
+      premier = false; clearTimeout(delai);
+      const videEnLigne = [...COLS, "config"].every(c => !distant[c] || distant[c].size === 0);
+      const aDesDonnees = COLS.some(c => D[c].length);
+      if (videEnLigne && aDesDonnees) { synchro = {}; syncNuage(); return; }
+      if (videEnLigne) { synchro = {}; etat("☁ Prêt (en ligne)"); if (!enCours) syncNuage(); return; }
+      etat("☁ Enregistré en ligne");
+    }
+    if (!enCours) appliquerNuage(); else attenteNuage = true;
+  };
+  const erreur = e => { etat("⚠ Hors ligne : données sur cet appareil"); console.warn(e); };
+  for (const c of [...COLS, "config"]) db.collection(c).onSnapshot(s => recu(c, s), erreur);
+  rendre();
+}
+
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
 rendre();
+demarrerNuage();
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
 setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); if (!dlg.open) rendre(); } }, 60000);
