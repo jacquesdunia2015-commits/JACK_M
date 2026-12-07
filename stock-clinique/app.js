@@ -39,7 +39,7 @@ const ONGLETS = [
 function vide() {
   return {
     version: 1,
-    reglages: { clinique: "Ma clinique", devise: "$", joursRouge: 30, joursOrange: 60 },
+    reglages: { clinique: "Ma clinique", devise: "$", joursRouge: 30, joursOrange: 90, v2: true },
     articles: [], lots: [], sorties: [], equipements: [], utilisations: [],
   };
 }
@@ -51,7 +51,9 @@ function charger() {
       const d = JSON.parse(t);
       const base = vide();
       for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-      d.reglages = Object.assign(base.reglages, d.reglages || {});
+      /* Ancien réglage par défaut (2 mois) remplacé par 3 mois pour l'orange */
+      if (d.reglages && !d.reglages.v2 && d.reglages.joursOrange === 60) d.reglages.joursOrange = 90;
+      d.reglages = Object.assign(base.reglages, d.reglages || {}, { v2: true });
       return d;
     }
   } catch (e) { console.error(e); }
@@ -96,7 +98,7 @@ function resteLot(l, sauf) { return num(l.qte) - sortiDuLot(l.id, sauf); }
 function lotsDe(aid) { return D.lots.filter(l => l.articleId === aid); }
 function stockArticle(aid) { return lotsDe(aid).reduce((t, l) => t + Math.max(0, resteLot(l)), 0); }
 
-/* Statut de péremption : x = périmé, r = ≤ 1 mois, o = ≤ 2 mois, g = lointain */
+/* Statut de péremption : x = périmé, r = ≤ 1 mois, o = ≤ 3 mois, g = lointain */
 function statut(exp) {
   if (!exp) return { c: "n", t: "Sans date", j: Infinity };
   const j = joursAvant(exp);
@@ -225,9 +227,9 @@ VUES.accueil = () => {
 
 function legende() {
   const r = D.reglages;
-  return `<div class="legend"><span><span class="dot g"></span>Vert : plus de ${r.joursOrange} jours (≈ 2 mois)</span>
-  <span><span class="dot o"></span>Orange : ${r.joursRouge + 1} à ${r.joursOrange} jours</span>
-  <span><span class="dot r"></span>Rouge : ${r.joursRouge} jours ou moins (≈ 1 mois)</span>
+  return `<div class="legend"><span><span class="dot g"></span>Vert : plus de ${r.joursOrange} jours (≈ ${Math.round(r.joursOrange / 30)} mois)</span>
+  <span><span class="dot o"></span>Orange : ${r.joursRouge + 1} à ${r.joursOrange} jours (≈ ${Math.round(r.joursOrange / 30)} mois ou moins)</span>
+  <span><span class="dot r"></span>Rouge : ${r.joursRouge} jours ou moins (≈ ${Math.round(r.joursRouge / 30)} mois)</span>
   <span><span class="dot x"></span>Périmé</span></div>`;
 }
 function tableLots(rows, actions = true) {
@@ -739,7 +741,7 @@ document.addEventListener("submit", ev => {
   r.clinique = String(f.get("clinique") || "").trim() || "Ma clinique";
   r.devise = String(f.get("devise") || "").trim() || "$";
   r.joursRouge = Math.max(1, Math.round(num(f.get("joursRouge"))) || 30);
-  r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 60);
+  r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 90);
   sauver(); rendre(); toast("Réglages enregistrés.");
 });
 $("#fichierImport").addEventListener("change", async ev => {

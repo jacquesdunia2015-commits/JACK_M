@@ -11,8 +11,8 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 - **Sorties** : rattachées à un lot précis (le lot le plus proche de la péremption est proposé en premier),
   motif (vente au patient, usage interne, périmé, perte, retour), service, patient.
 - **Péremptions** en couleurs :
-  - 🟢 **vert** : expiration à plus de 2 mois (60 jours) ;
-  - 🟠 **orange** : il reste 2 mois ou moins ;
+  - 🟢 **vert** : expiration à plus de 3 mois (90 jours) ;
+  - 🟠 **orange** : il reste 3 mois ou moins ;
   - 🔴 **rouge** : il reste 1 mois (30 jours) ou moins ;
   - ⚫ **périmé**. Les seuils sont modifiables dans *Réglages*.
 - **Équipements, appareils, instruments** par service (dentisterie, laboratoire, infirmerie,
