@@ -8,11 +8,11 @@
 # application (icône sur l'écran d'accueil) : les navigateurs refusent
 # d'installer un fichier .html ouvert localement.
 #
-# Seule la branche main est publiée. Cette branche-ci
+# Seule la branche main est publiée. L'ancienne branche de développement
 # (claude/app-from-uploads-gimlun) publiait elle aussi : un push sur elle
-# remplaçait le site par une version périmée. GitHub exécute la copie du
-# workflow de la branche poussée, d'où cette correction ici aussi. Le
-# garde-fou « if » refuse tout déploiement qui ne vient pas de main.
+# remplaçait le site par une version périmée, sans Ardoise ni les nouveautés
+# de main. Le garde-fou « if » ci-dessous refuse tout déploiement qui ne vient
+# pas de main, même lancé à la main depuis une autre branche.
 name: Déploiement GitHub Pages
 
 on:
@@ -103,6 +103,12 @@ jobs:
       # servis par le site public.
       - name: Retrait des outils réservés au vendeur
         run: rm -f tools/generer_cle.py tools/gestion_clients.py clients.json
+
+      # LocaGest (SaaS de gestion de locataires) est une application distincte,
+      # avec son propre serveur : ses sources n'ont pas à être servies par le
+      # site public de QualiCode.
+      - name: Retrait de LocaGest
+        run: rm -rf locagest
 
       - name: Publication sur la branche gh-pages
         run: |
