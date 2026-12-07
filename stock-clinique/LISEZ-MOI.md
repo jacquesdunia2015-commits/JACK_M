@@ -1,0 +1,36 @@
+# Stock Clinique — gestion des stocks d'une clinique médicale
+
+Application web installable (PWA) : fonctionne sur **ordinateur** (Windows, Mac, Linux)
+et sur **téléphone** (Android, iPhone), **sans internet** une fois ouverte une première fois.
+Aucune installation de logiciel, aucun serveur : les données restent sur l'appareil.
+
+## Fonctions
+
+- **Articles** (médicaments, réactifs, consommables, produits) : prix d'achat, prix de vente au patient, seuil d'alerte de stock bas.
+- **Entrées** : chaque livraison avec **numéro de lot**, **date d'expiration**, quantité, prix d'achat, fournisseur.
+- **Sorties** : rattachées à un lot précis (le lot le plus proche de la péremption est proposé en premier),
+  motif (vente au patient, usage interne, périmé, perte, retour), service, patient.
+- **Péremptions** en couleurs :
+  - 🟢 **vert** : expiration à plus de 2 mois (60 jours) ;
+  - 🟠 **orange** : il reste 2 mois ou moins ;
+  - 🔴 **rouge** : il reste 1 mois (30 jours) ou moins ;
+  - ⚫ **périmé**. Les seuils sont modifiables dans *Réglages*.
+- **Équipements, appareils, instruments** par service (dentisterie, laboratoire, infirmerie,
+  cabinet médical, imagerie médicale, réception, pharmacie, maternité, autre) : marque, n° de série,
+  état, coût d'achat, prix facturé par acte ; enregistrement des actes réalisés.
+- **Finances** : pour chaque article, coût d'achat, recette encaissée, bénéfice, pertes, valeur du stock
+  restant ; pour chaque équipement, recettes générées et part de l'achat déjà rentabilisée.
+  Filtre par période (ce mois, cette année, dates libres).
+- **Exports Excel (CSV)**, impression, **sauvegarde / restauration** (fichier JSON) — c'est aussi le moyen
+  de transférer les données d'un ordinateur vers un téléphone.
+
+## Utilisation
+
+- En ligne : une fois la branche fusionnée dans `main`, l'application est publiée à
+  `https://jacquesdunia2015-commits.github.io/JACK_M/stock-clinique/`.
+  Ouvrir ce lien, puis « Ajouter à l'écran d'accueil » (téléphone) ou l'icône d'installation (ordinateur).
+- En local : `python3 -m http.server 8080` dans ce dossier, puis ouvrir `http://localhost:8080`.
+  On peut aussi ouvrir `index.html` directement (double-clic) : tout fonctionne, sauf l'installation en icône.
+
+⚠ Les données sont enregistrées dans le navigateur de chaque appareil : faites des sauvegardes régulières
+(*Réglages & sauvegarde → Télécharger une sauvegarde*).

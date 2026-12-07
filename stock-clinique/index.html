@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stock Clinique — Gestion des stocks</title>
+<meta name="description" content="Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements par service, coûts et recettes. Fonctionne hors ligne sur ordinateur et téléphone.">
+<meta name="theme-color" content="#0b5d63">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stock Clinique">
+<style>
+/*
+  VOICE   clinique, calme, précis : un registre de pharmacie bien tenu.
+  IDEA    le registre de stock papier : lignes réglées, étiquettes de lot, pastilles de péremption.
+  PICTURE la liste des lots avec pastilles vert / orange / rouge est l'élément central.
+  COLOUR  blanc, encre #14161a, sarcelle profonde #0b5d63 ; vert, orange, rouge réservés aux péremptions.
+  LAYOUT  barre d'onglets en haut, une colonne de travail, tableaux qui s'empilent sur téléphone.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f8f8,#0d1416);--card:light-dark(#ffffff,#152024);--ink:light-dark(#14161a,#e8eeef);
+  --mute:light-dark(#5b6670,#9fb0b5);--line:light-dark(#dfe5e7,#24343a);--pri:light-dark(#0b5d63,#3fb6bf);
+  --pri-ink:#fff;--soft:light-dark(#e6f2f3,#18343a);
+  --vert:#1e8e3e;--vert-bg:light-dark(#e3f4e8,#143222);--orange:#d97706;--orange-bg:light-dark(#fff1dc,#3a2a10);
+  --rouge:#d93025;--rouge-bg:light-dark(#fde6e4,#3c1715);--noir:light-dark(#5c0f0a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:var(--pri);color:var(--pri-ink);padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 0}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand h1{font-size:20px;margin:0;line-height:1.2}
+.brand small{opacity:.85;font-size:13px}
+.brand .sp{flex:1}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:transparent;border:0;color:#d7eeee;padding:11px 14px;font:600 15px system-ui,sans-serif;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--pri)}
+nav.tabs .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--rouge);color:#fff;font-size:12px;line-height:20px;text-align:center}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+h2{font-size:26px;margin:4px 0 4px;line-height:1.15}
+h3{font-size:18px;margin:22px 0 8px}
+p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi .v{font-size:clamp(20px,4vw,28px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--mute);font-size:14px}
+.kpi.r{border-left:5px solid var(--rouge)}.kpi.o{border-left:5px solid var(--orange)}.kpi.g{border-left:5px solid var(--vert)}.kpi.p{border-left:5px solid var(--pri)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.bar .grow{flex:1 1 200px}
+button,.btn{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.dan{color:var(--rouge);border-color:var(--rouge)}
+button.sm{min-height:34px;padding:5px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input,select,textarea{font:16px system-ui,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
+label>span{display:block;margin-bottom:3px}
+.f2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:var(--soft)}
+.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.g{background:var(--vert-bg);color:var(--vert)}.pill.o{background:var(--orange-bg);color:var(--orange)}
+.pill.r{background:var(--rouge-bg);color:var(--rouge)}.pill.x{background:var(--rouge);color:#fff}.pill.n{background:var(--soft);color:var(--mute)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot.g{background:var(--vert)}.dot.o{background:var(--orange)}.dot.r{background:var(--rouge)}.dot.x{background:#000;border:2px solid var(--rouge)}
+tr.lg td:first-child{box-shadow:inset 5px 0 var(--vert)}tr.lo td:first-child{box-shadow:inset 5px 0 var(--orange)}
+tr.lr td:first-child{box-shadow:inset 5px 0 var(--rouge)}tr.lx td:first-child{box-shadow:inset 5px 0 #000}
+tr.lo{background:var(--orange-bg)}tr.lr,tr.lx{background:var(--rouge-bg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 10px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.meter{height:8px;border-radius:6px;background:var(--line);overflow:hidden;min-width:80px}.meter>i{display:block;height:100%;background:var(--pri)}
+.muted{color:var(--mute);font-size:14px}
+.acts{white-space:nowrap}.acts button{margin:0 0 4px 4px}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog form{padding:18px}
+dialog h3{margin-top:0}
+dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;position:sticky;bottom:0;background:var(--card);padding-top:8px}
+.info{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14161a;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;max-width:92vw;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){h2{font-size:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:9em;text-align:start!important}
+  .stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.6em;color:var(--mute);font-size:13px;white-space:normal}
+  .stack td:empty{display:none}.stack tr.lo td:first-child,.stack tr.lr td:first-child,.stack tr.lg td:first-child,.stack tr.lx td:first-child{box-shadow:none}
+  .stack tr.lg{box-shadow:inset 5px 0 var(--vert)}.stack tr.lo{box-shadow:inset 5px 0 var(--orange)}.stack tr.lr{box-shadow:inset 5px 0 var(--rouge)}.stack tr.lx{box-shadow:inset 5px 0 #000}}
+@media print{header.top,.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}main{padding:0}.card,.tw{border-color:#999}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i]?.textContent)||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#0b5d63"/></svg>
+    <h1 id="nomClinique">Stock Clinique</h1>
+    <span class="sp"></span>
+    <small id="dateJour"></small>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<main id="vue" tabindex="-1"></main>
+
+<dialog id="dlg"><form id="dlgForm" method="dialog" novalidate></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fichierImport" accept=".json,application/json" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
