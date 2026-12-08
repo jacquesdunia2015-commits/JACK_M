@@ -2,7 +2,7 @@
   "id": "./stock-clinique",
   "name": "Stock Clinique — Gestion des stocks",
   "short_name": "Stock Clinique",
-  "description": "Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements, coûts et recettes.",
+  "description": "Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements par service.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

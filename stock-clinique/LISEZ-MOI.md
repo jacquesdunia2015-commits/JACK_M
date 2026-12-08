@@ -6,10 +6,10 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 
 ## Fonctions
 
-- **Articles** (médicaments, réactifs, consommables, produits) : prix d'achat, prix de vente au patient, seuil d'alerte de stock bas.
-- **Entrées** : chaque livraison avec **numéro de lot**, **date d'expiration**, quantité, prix d'achat, fournisseur.
+- **Articles** (médicaments, réactifs, consommables, produits) : quantité en stock, péremption la plus proche, seuil d'alerte de stock bas.
+- **Entrées** : chaque livraison avec **numéro de lot**, **date d'expiration**, quantité, fournisseur.
 - **Sorties** : rattachées à un lot précis (le lot le plus proche de la péremption est proposé en premier),
-  motif (vente au patient, usage interne, périmé, perte, retour), service, patient.
+  motif (délivré au patient, usage interne, périmé, perte, retour), service, patient.
 - **Péremptions** en couleurs :
   - 🟢 **vert** : expiration à plus de 3 mois (90 jours) ;
   - 🟠 **orange** : il reste 3 mois ou moins ;
@@ -17,10 +17,9 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
   - ⚫ **périmé**. Les seuils sont modifiables dans *Réglages*.
 - **Équipements, appareils, instruments** par service (dentisterie, laboratoire, infirmerie,
   cabinet médical, imagerie médicale, réception, pharmacie, maternité, autre) : marque, n° de série,
-  état, coût d'achat, prix facturé par acte ; enregistrement des actes réalisés.
-- **Finances** : pour chaque article, coût d'achat, recette encaissée, bénéfice, pertes, valeur du stock
-  restant ; pour chaque équipement, recettes générées et part de l'achat déjà rentabilisée.
-  Filtre par période (ce mois, cette année, dates libres).
+  état, quantité, prochaine maintenance ; nombre d'actes réalisés avec chaque appareil.
+- **Aucun montant d'argent** : l'application ne gère que les quantités, les lots et les dates de péremption.
+  Les prix et coûts saisis dans une ancienne version sont effacés automatiquement à l'ouverture.
 - **Exports Excel (CSV)**, impression, **sauvegarde / restauration** (fichier JSON) — c'est aussi le moyen
   de transférer les données d'un ordinateur vers un téléphone.
 
