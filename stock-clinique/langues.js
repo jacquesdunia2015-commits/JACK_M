@@ -341,6 +341,25 @@ const L = {
 "sorti au total": ["issued in total", "byasohotse byose hamwe", "jumla iliyotolewa"],
 "quantité": ["quantity", "ingano", "kiasi"],
 "Remarque (bon de livraison…)": ["Note (delivery note…)", "Icyitonderwa (inyemezabuguzi…)", "Maelezo (hati ya kupokea…)"],
+/* ---- Liste du laboratoire ---- */
+"Toutes sections": ["All sections", "Ibice byose", "Sehemu zote"],
+"Section": ["Section", "Igice", "Sehemu"],
+"Section (ex. Biochimie, Sérologie…)": ["Section (e.g. Biochemistry, Serology…)", "Igice (urugero: Biyoshimi, Serolojiya…)", "Sehemu (mf. Biokemia, Seroloji…)"],
+"Liste du laboratoire": ["Laboratory list", "Urutonde rwa laboratwari", "Orodha ya maabara"],
+"Ajouter la liste du laboratoire": ["Add the laboratory list", "Ongeramo urutonde rwa laboratwari", "Ongeza orodha ya maabara"],
+"Ajoute les {n} intrants et matériels du laboratoire (biochimie, hormonologie, sérologie, microbiologie, phlébotomie, hématologie) comme articles, avec une quantité de 0. Les articles déjà présents (même nom) ne sont pas ajoutés en double.": ["Adds the {n} laboratory supplies and materials (biochemistry, hormonology, serology, microbiology, phlebotomy, haematology) as items, with a quantity of 0. Items already present (same name) are not added twice.", "Yongeramo ibikoresho {n} bya laboratwari (biyoshimi, imisemburo, serolojiya, mikorobiyolojiya, gufata amaraso, hematolojiya) nk'ibicuruzwa, bifite ingano ya 0. Ibisanzwe birimo (izina rimwe) ntibyongerwa kabiri.", "Inaongeza vifaa {n} vya maabara (biokemia, homoni, seroloji, mikrobiolojia, uchukuaji damu, hematolojia) kama bidhaa, vikiwa na kiasi cha 0. Bidhaa zilizopo tayari (jina lilelile) haziongezwi mara mbili."],
+"{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).": ["{n} laboratory items added. Record a stock in for each one when it is received (batch no. and expiry date).", "Ibicuruzwa {n} bya laboratwari byongewemo. Andika ibyinjiye kuri buri kimwe nikimara kwakirwa (nimero ya lo n'itariki yo kurangira).", "Bidhaa {n} za maabara zimeongezwa. Rekodi kilichoingia kwa kila moja inapopokelewa (namba ya bechi na tarehe ya kuisha muda)."],
+"Tous les articles de la liste sont déjà présents.": ["All items in the list are already present.", "Ibicuruzwa byose byo ku rutonde bisanzwe birimo.", "Bidhaa zote za orodha tayari zipo."],
+"Forme : {f}": ["Form: {f}", "Ishusho: {f}", "Umbo: {f}"],
+"Quantité demandée : {q}": ["Quantity requested: {q}", "Ingano yasabwe: {q}", "Kiasi kilichoombwa: {q}"],
+"Biochimie": ["Biochemistry", "Biyoshimi", "Biokemia"],
+"Hormonologie": ["Hormonology", "Imisemburo", "Homoni"],
+"Sérologie": ["Serology", "Serolojiya", "Seroloji"],
+"Microbiologie": ["Microbiology", "Mikorobiyolojiya", "Mikrobiolojia"],
+"Phlébotomie": ["Phlebotomy", "Gufata amaraso", "Uchukuaji damu"],
+"litre": ["litre", "litiro", "lita"],
+"sachet": ["bag", "agafuka", "mfuko"],
+"Hématologie": ["Haematology", "Hematolojiya", "Hematolojia"],
 };
 const out = {};
 for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };

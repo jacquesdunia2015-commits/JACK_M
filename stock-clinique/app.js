@@ -284,8 +284,9 @@ function tableLots(rows, actions = true) {
 }
 
 VUES.articles = () => {
-  const q = (filtres.art || "").toLowerCase(), cat = filtres.artCat || "", sv = filtres.artSv || "";
-  const liste = D.articles.filter(a => (!q || (a.nom + " " + (a.code || "")).toLowerCase().includes(q)) && (!cat || a.categorie === cat) && (!sv || a.service === sv))
+  const q = (filtres.art || "").toLowerCase(), cat = filtres.artCat || "", sv = filtres.artSv || "", sec = filtres.artSec || "";
+  const sections = [...new Set(D.articles.map(a => a.section).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  const liste = D.articles.filter(a => (!q || [a.nom, a.code, a.section, a.notes].join(" ").toLowerCase().includes(q)) && (!cat || a.categorie === cat) && (!sv || a.service === sv) && (!sec || a.section === sec))
     .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
   return `<h2>Articles & stock</h2>
   <p class="sub">Médicaments, réactifs, consommables et produits : quantité en stock et péremption la plus proche.</p>
@@ -293,16 +294,17 @@ VUES.articles = () => {
     <input class="grow" type="search" placeholder="Rechercher un article…" data-f="art" value="${esc(filtres.art || "")}" aria-label="Rechercher">
     <select data-f="artCat" aria-label="Catégorie" style="width:auto"><option value="">Toutes catégories</option>${opts(CATEGORIES, cat)}</select>
     <select data-f="artSv" aria-label="Service" style="width:auto"><option value="">Tous services</option>${opts(SERVICES, sv)}</select>
+    ${sections.length ? `<select data-f="artSec" aria-label="Section" style="width:auto"><option value="">Toutes sections</option>${opts(sections, sec)}</select>` : ""}
     <button class="pri" data-act="nouvelArticle">+ Nouvel article</button>
     <button data-act="csv" data-id="articles">Exporter (Excel)</button>
   </div>
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th>Service</th><th class="n">En stock</th><th>Péremption la plus proche</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(a => {
     const st = stockArticle(a.id), p = pireStatut(a.id), bas = num(a.seuil) > 0 && st <= num(a.seuil);
-    return `<tr class="${p ? "l" + p.c : ""}"><td><b>${esc(a.nom)}</b>${a.code ? `<div class="muted">${T("Code : {c}", { c: esc(a.code) })}</div>` : ""}</td><td>${esc(a.categorie)}</td><td>${esc(a.service || "—")}</td>
+    return `<tr class="${p ? "l" + p.c : ""}"><td><b>${esc(a.nom)}</b>${a.code ? `<div class="muted">${T("Code : {c}", { c: esc(a.code) })}</div>` : ""}${a.notes ? `<div class="muted">${esc(a.notes)}</div>` : ""}</td><td>${esc(a.categorie)}</td><td>${esc(a.service || "—")}${a.section ? `<div class="muted">${esc(a.section)}</div>` : ""}</td>
     <td class="n">${fmtN(st)} ${esc(a.unite)}${bas ? ` <span class="pill r">Stock bas</span>` : ""}</td><td>${p ? pastille(p) : `<span class="muted">—</span>`}</td>
     <td class="acts noprint"><button class="sm" data-act="ficheArticle" data-id="${a.id}">Lots</button><button class="sm" data-act="editArticle" data-id="${a.id}">Modifier</button></td></tr>`;
-  }).join("")}</tbody></table></div>` : `<div class="card empty">${q || cat || sv ? T("Aucun article ne correspond à ce filtre.") : T("Aucun article pour l'instant.")}</div>`}`;
+  }).join("")}</tbody></table></div>` : `<div class="card empty">${q || cat || sv || sec ? T("Aucun article ne correspond à ce filtre.") : T("Aucun article pour l'instant.")}</div>`}`;
 };
 
 VUES.entrees = () => {
@@ -384,6 +386,9 @@ VUES.reglages = () => {
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
   <h3>Langue</h3>
   <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${Object.entries(LANGUES).map(([k, v]) => `<button class="${k === LANGUE ? "pri" : ""}" data-act="langue" data-id="${k}">${v[0]}</button>`).join("")}</div></div>
+  <h3>Liste du laboratoire</h3>
+  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Ajoute les {n} intrants et matériels du laboratoire (biochimie, hormonologie, sérologie, microbiologie, phlébotomie, hématologie) comme articles, avec une quantité de 0. Les articles déjà présents (même nom) ne sont pas ajoutés en double.", { n: LISTE_LABO.length })}</p>
+  <button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button></div>
   <h3>Sauvegarde</h3>
   <div class="card" style="max-width:720px">
     ${NUAGE ? `<p style="margin-top:0">${T("Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.")}</p>`
@@ -437,13 +442,15 @@ function formArticle(a) {
   <label><span>Code / référence</span><input name="code" value="${esc(a.code)}"></label>
   <label><span>Catégorie</span><select name="categorie">${opts(CATEGORIES, a.categorie)}</select></label>
   <label><span>Service principal</span><select name="service"><option value="">—</option>${opts(SERVICES, a.service)}</select></label>
+  <label><span>Section (ex. Biochimie, Sérologie…)</span><input name="section" value="${esc(a.section)}" list="sections"></label>
   <label><span>Unité</span><input name="unite" value="${esc(a.unite)}" placeholder="comprimé, flacon, boîte, test…" list="unites"></label>
   <label><span>Seuil minimum (alerte stock bas)</span><input name="seuil" type="number" min="0" step="any" value="${esc(a.seuil ?? "")}"></label></div>
   <label><span>Remarques</span><textarea name="notes" rows="2">${esc(a.notes)}</textarea></label>
-  <datalist id="unites"><option>comprimé</option><option>gélule</option><option>flacon</option><option>ampoule</option><option>boîte</option><option>test</option><option>kit</option><option>tube</option><option>paire</option><option>pièce</option><option>ml</option></datalist>`, v => {
+  <datalist id="unites"><option>comprimé</option><option>gélule</option><option>flacon</option><option>ampoule</option><option>boîte</option><option>test</option><option>kit</option><option>tube</option><option>paire</option><option>pièce</option><option>ml</option><option>kit</option><option>litre</option><option>sachet</option></datalist>
+  <datalist id="sections">${[...new Set([...SECTIONS_LABO, ...D.articles.map(x => x.section).filter(Boolean)])].map(x => `<option>${esc(x)}</option>`).join("")}</datalist>`, v => {
     if (!v.nom) return "Le nom de l'article est obligatoire.";
     if (D.articles.some(x => x.id !== a.id && x.nom.toLowerCase() === v.nom.toLowerCase())) return "Un article porte déjà ce nom.";
-    const o = { nom: v.nom, code: v.code, categorie: v.categorie, service: v.service, unite: v.unite || "unité(s)", seuil: num(v.seuil), notes: v.notes };
+    const o = { nom: v.nom, code: v.code, categorie: v.categorie, service: v.service, section: v.section, unite: v.unite || "unité(s)", seuil: num(v.seuil), notes: v.notes };
     if (n) D.articles.push({ id: uid(), ...o }); else { sansArgent(a); Object.assign(a, o); }
     toast(n ? "Article créé." : "Article modifié.");
   });
@@ -605,8 +612,8 @@ function csv(lignes) {
 }
 function exporter(quoi) {
   const d = aujourdhui(); let L;
-  if (quoi === "articles") L = [["Article", "Code", "Catégorie", "Service", "Unité", "Stock", "Seuil", "Péremption la plus proche"],
-    ...D.articles.map(a => { const p = pireStatut(a.id); return [a.nom, a.code, a.categorie, a.service, a.unite, stockArticle(a.id), num(a.seuil), p ? p.t : ""]; })];
+  if (quoi === "articles") L = [["Article", "Code", "Catégorie", "Service", "Section", "Unité", "Stock", "Seuil", "Péremption la plus proche", "Remarques"],
+    ...D.articles.map(a => { const p = pireStatut(a.id); return [a.nom, a.code, a.categorie, a.service, a.section, a.unite, stockArticle(a.id), num(a.seuil), p ? p.t : "", a.notes]; })];
   else if (quoi === "entrees") L = [["Date réception", "Article", "N° lot", "Expiration", "Statut", "Quantité", "Reste", "Fournisseur", "Remarque"],
     ...D.lots.map(l => { const a = article(l.articleId) || {}; return [l.dateEntree, a.nom, l.numero, l.expiration, statut(l.expiration).t, num(l.qte), resteLot(l), l.fournisseur, l.note]; })];
   else if (quoi === "sorties") L = [["Date", "Article", "N° lot", "Expiration lot", "Quantité", "Motif", "Service", "Patient / bénéficiaire"],
@@ -618,6 +625,97 @@ function exporter(quoi) {
   L = L.map((ligne, i) => ligne.map(c => i === 0 || (typeof c === "string" && traduits.has(c)) ? T(c) : c));
   telecharger(`stock-clinique_${quoi}_${d}.csv`, csv(L), "text/csv;charset=utf-8");
   toast("Fichier exporté (s'ouvre avec Excel).");
+}
+
+/* ------------------------------------------------------------------ */
+/* Liste des intrants et du matériel de laboratoire                    */
+/* [section, article, catégorie, unité, forme, quantité demandée]       */
+/* ------------------------------------------------------------------ */
+const LISTE_LABO = [
+  ["Biochimie", "Glycémie", "Réactif", "boîte", "Bandelettes", "5 boîtes"],
+  ["Biochimie", "HbA1c", "Réactif", "boîte", "Cassettes (+ liquide)", "1 boîte"],
+  ["Biochimie", "Potassium (Piccolo chem)", "Réactif", "kit", "Liquide", "1 kit (Piccolo chem)"],
+  ["Biochimie", "Chlore (Piccolo chem)", "Réactif", "kit", "Liquide", "1 kit (Piccolo chem)"],
+  ["Biochimie", "GGT (Erba - Vida pharma)", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "XL Multi calibrator (Erba - Vida pharma)", "Réactif", "kit", "", ""],
+  ["Biochimie", "Contrôle pathologique Erba", "Réactif", "flacon", "", ""],
+  ["Biochimie", "Contrôle pathologique Piccolo Pyramid", "Réactif", "flacon", "", ""],
+  ["Biochimie", "Contrôle normal Piccolo Pyramid", "Réactif", "flacon", "", ""],
+  ["Biochimie", "Contrôle normal Erba", "Réactif", "flacon", "", ""],
+  ["Biochimie", "Seracalibrator Piccolo Pyramid", "Réactif", "flacon", "", ""],
+  ["Biochimie", "ALAT (Erba - Vida pharma)", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "ASAT (Erba - Vida pharma)", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "ALAT (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "ASAT (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "Calibrateur et contrôles (pathologique, normal)", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "Sodium", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "Urée (Erba - Vida pharma)", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "Urée (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "Protéines totales (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "Créatinine (Erba - Vida pharma)", "Réactif", "kit", "Liquide", "1 kit (Erba, Vida pharma)"],
+  ["Biochimie", "Créatinine (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "Acide urique (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "Lipase (Piccolo chem Pyramid)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Biochimie", "Segments (Piccolo chem)", "Consommable", "pièce", "Verre", "50 pièces (Piccolo chem)"],
+  ["Biochimie", "XL Auto wash (Erba)", "Réactif", "kit", "Liquide", "1 kit (Erba)"],
+  ["Biochimie", "Embouts bleus", "Consommable", "sachet", "Plastique", "1 sachet de 1000 pièces"],
+  ["Biochimie", "Embouts jaunes", "Consommable", "sachet", "Plastique", "1 sachet de 1000 pièces"],
+  ["Biochimie", "Eau distillée", "Produit", "litre", "Liquide", "160 litres"],
+  ["Hormonologie", "CA 125", "Réactif", "kit", "", ""],
+  ["Hormonologie", "Œstradiol", "Réactif", "kit", "", ""],
+  ["Hormonologie", "T3", "Réactif", "kit", "", ""],
+  ["Hormonologie", "T4", "Réactif", "kit", "", ""],
+  ["Hormonologie", "TSH", "Réactif", "kit", "", ""],
+  ["Hormonologie", "LH", "Réactif", "kit", "", ""],
+  ["Hormonologie", "FSH", "Réactif", "kit", "Liquide et cassettes", "1 kit"],
+  ["Hormonologie", "PSA", "Réactif", "kit", "Liquide et cassettes", "1 kit"],
+  ["Hormonologie", "Prolactine", "Réactif", "kit", "Liquide et cassettes", "1 kit"],
+  ["Hormonologie", "Bêta-HCG", "Réactif", "kit", "Liquide et cassettes", "1 kit"],
+  ["Sérologie", "HBsAg", "Réactif", "test", "Bandelettes", ""],
+  ["Sérologie", "ASLO", "Réactif", "test", "Bandelettes", ""],
+  ["Sérologie", "Waaler-Rose", "Réactif", "test", "Bandelettes", ""],
+  ["Sérologie", "Rubéole", "Réactif", "test", "Cassettes", ""],
+  ["Sérologie", "Toxoplasmose (test)", "Réactif", "test", "Bandelettes", ""],
+  ["Sérologie", "CRP", "Réactif", "kit", "Liquide", "7 kits"],
+  ["Sérologie", "RF (facteur rhumatoïde)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Sérologie", "HCV", "Réactif", "kit", "Bandelettes", "1 kit"],
+  ["Sérologie", "HIV (Determine)", "Réactif", "kit", "Bandelettes", "1 kit (100 pièces)"],
+  ["Sérologie", "H. pylori (antigène)", "Réactif", "kit", "Cassettes et liquide", "4 kits"],
+  ["Microbiologie", "Eau physiologique", "Produit", "ml", "Liquide", "500 ml"],
+  ["Microbiologie", "Tubes coniques", "Consommable", "pièce", "Plastique", "500 pièces"],
+  ["Microbiologie", "Coloration de Gram (Gram stain)", "Réactif", "kit", "", ""],
+  ["Microbiologie", "Lames", "Consommable", "boîte", "Verre", ""],
+  ["Microbiologie", "Solution de Giemsa", "Réactif", "flacon", "Liquide", ""],
+  ["Microbiologie", "Lamelles", "Consommable", "boîte", "Verre", "1 boîte (1000)"],
+  ["Phlébotomie", "Flacons (selles, urines)", "Consommable", "pièce", "Plastique", "300 pièces"],
+  ["Phlébotomie", "Enveloppes pour selles et urines", "Consommable", "pièce", "", ""],
+  ["Phlébotomie", "Alcool", "Produit", "litre", "Liquide", ""],
+  ["Phlébotomie", "Tubes EDTA (humides)", "Consommable", "pièce", "", ""],
+  ["Phlébotomie", "Tubes secs", "Consommable", "pièce", "", ""],
+  ["Phlébotomie", "Aiguilles G23", "Consommable", "pièce", "", ""],
+  ["Phlébotomie", "Aiguilles Vacutainer + adaptateur", "Consommable", "pièce", "", ""],
+  ["Phlébotomie", "Ouate", "Consommable", "rouleau", "", ""],
+  ["Phlébotomie", "Écouvillons (FV et FU)", "Consommable", "pièce", "", "150 pièces"],
+  ["Phlébotomie", "Agrafes", "Consommable", "boîte", "", "2 boîtes"],
+  ["Phlébotomie", "JIK (eau de Javel)", "Produit", "litre", "Liquide", "5 litres ou 1 boîte"],
+  ["Hématologie", "Cell pack", "Réactif", "litre", "Liquide", "40 litres"],
+  ["Hématologie", "Pipettes de Westergren", "Consommable", "pièce", "", ""],
+  ["Hématologie", "Groupage sanguin (sérums test)", "Réactif", "kit", "Liquide", "1 kit"],
+  ["Hématologie", "Stromatolyser", "Réactif", "litre", "Liquide", "40 litres"],
+  ["Hématologie", "Cleaner solution", "Réactif", "flacon", "Liquide", "1 flacon"],
+];
+const SECTIONS_LABO = [...new Set(LISTE_LABO.map(x => x[0]))];
+/* Ajoute les articles de la liste qui n'existent pas encore (même nom). Renvoie le nombre ajouté. */
+function ajouterListeLabo() {
+  const noms = new Set(D.articles.map(a => a.nom.toLowerCase()));
+  let n = 0;
+  for (const [section, nom, categorie, unite, forme, demande] of LISTE_LABO) {
+    if (noms.has(nom.toLowerCase())) continue;
+    const notes = [forme && T("Forme : {f}", { f: forme }), demande && T("Quantité demandée : {q}", { q: demande })].filter(Boolean).join(" · ");
+    D.articles.push({ id: uid(), nom, code: "", categorie, service: "Laboratoire", section, unite, seuil: 0, notes });
+    noms.add(nom.toLowerCase()); n++;
+  }
+  return n;
 }
 
 /* ------------------------------------------------------------------ */
@@ -691,6 +789,7 @@ document.addEventListener("click", ev => {
     supprEquip: () => { const e = equip(cur); confirmer(T("Supprimer « {a} » et son historique d'actes ?", { a: e.nom }), () => { D.utilisations = D.utilisations.filter(u => u.equipementId !== e.id); D.equipements = D.equipements.filter(x => x.id !== e.id); toast("Équipement supprimé."); }); },
     supprUtil: () => confirmer(T("Supprimer cet enregistrement d'actes ?"), () => { D.utilisations = D.utilisations.filter(u => u.id !== cur); }),
     filtrePer: () => { filtres.perC = id; rendre(); },
+    listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
     imprimer: () => window.print(),
     langue: () => changerLangue(id),
