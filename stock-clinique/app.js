@@ -12,6 +12,7 @@
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockClinique.v1";
+const CLINIQUE_DEFAUT = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
 const TYPES_EQ = ["Appareil", "Équipement", "Instrument", "Mobilier", "Informatique", "Autre"];
@@ -28,9 +29,11 @@ const ONGLETS = [
   ["articles", "Articles & stock"],
   ["entrees", "Entrées"],
   ["sorties", "Sorties"],
+  ["requisitions", "Réquisitions"],
   ["peremptions", "Péremptions"],
   ["equipements", "Équipements"],
   ["reglages", "Réglages & sauvegarde"],
+  ["guide", "Guide"],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -39,8 +42,8 @@ const ONGLETS = [
 function vide() {
   return {
     version: 1,
-    reglages: { clinique: "Ma clinique", joursRouge: 30, joursOrange: 90, v2: true },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [],
+    reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true },
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [],
   };
 }
 /* L'application ne garde aucun montant d'argent : les anciens prix, coûts et
@@ -67,6 +70,7 @@ function charger() {
       /* Ancien réglage par défaut (2 mois) remplacé par 3 mois pour l'orange */
       if (d.reglages && !d.reglages.v2 && d.reglages.joursOrange === 60) d.reglages.joursOrange = 90;
       d.reglages = Object.assign(base.reglages, d.reglages || {}, { v2: true });
+      if (!d.reglages.clinique || d.reglages.clinique === "Ma clinique") d.reglages.clinique = CLINIQUE_DEFAUT;
       if (nettoyerArgent(d)) try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) { }
       return d;
     }
@@ -315,6 +319,7 @@ VUES.accueil = () => {
     <button class="pri" data-act="nouvelleSortie">− Sortie de stock</button>
     <button data-act="nouvelArticle">+ Article</button>
     <button data-act="nouvelEquip">+ Équipement</button>
+    <button data-act="nouvelleReq">📝 Réquisition</button>
   </div>
   <h3>À surveiller en priorité</h3>
   ${urg.length ? tableLots(urg, false) : `<div class="card empty">${T("Aucun lot n'expire dans les {n} prochains jours.", { n: D.reglages.joursOrange })}</div>`}
@@ -322,6 +327,14 @@ VUES.accueil = () => {
   <div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th class="n">En stock</th><th class="n">Seuil</th></tr></thead><tbody>
   ${bas.map(a => `<tr class="lr"><td>${esc(a.nom)}</td><td>${esc(a.categorie)}</td><td class="n">${fmtN(stockArticle(a.id))} ${esc(a.unite)}</td><td class="n">${fmtN(num(a.seuil))}</td></tr>`).join("")}
   </tbody></table></div>` : ""}`;
+};
+
+VUES.guide = () => {
+  const GS = window.STOCK_GUIDE || {}, G = GS[LANGUE] || GS.fr;
+  if (!G) return "";
+  return `<div class="guide"><h2>📘 ${esc(G.titre)}</h2><p class="sub">${esc(G.intro)}</p>
+  <div class="bar noprint"><button data-act="imprimer">🖨 Imprimer</button></div>
+  ${G.sections.map(x => `<section class="etape"><h3 style="margin:4px 0 6px">${esc(x.t)}</h3><ol>${x.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol></section>`).join("")}</div>`;
 };
 
 function legende() {
@@ -468,6 +481,7 @@ VUES.reglages = () => {
 const dlg = $("#dlg"), dlgForm = $("#dlgForm");
 let surValider = null;
 function ouvrir(html, valider) {
+  dlg.classList.remove("large");
   dlgForm.innerHTML = html + `<div class="foot" id="dlgFoot"></div>`;
   traduire(dlgForm);
   surValider = valider;
@@ -653,6 +667,289 @@ function ficheArticle(a) {
   <h3>Lots</h3>${legende()}
   ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.l.fabrication ? fmtD(x.l.fabrication) : "—"}</td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
   pied(`<button type="button" data-act="entreeArt" data-id="${a.id}">+ Entrée</button>${b.stock > 0 ? `<button type="button" data-act="sortieArt" data-id="${a.id}">− Sortie</button>` : ""}<button type="submit" class="pri">Fermer</button>`);
+}
+
+/* ------------------------------------------------------------------ */
+/* Réquisitions                                                        */
+/* ------------------------------------------------------------------ */
+const sansAccent = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const requisition = id => D.requisitions.find(r => r.id === id);
+function numeroReq(date) {
+  const y = String(date || aujourdhui()).slice(0, 4);
+  let max = 0; for (const r of D.requisitions) { const m = /^REQ-(\d{4})-(\d+)$/.exec(r.numero || ""); if (m && m[1] === y) max = Math.max(max, +m[2]); }
+  return `REQ-${y}-${String(max + 1).padStart(3, "0")}`;
+}
+const nomFichierReq = r => `requisition_${r.numero}`;
+VUES.requisitions = () => {
+  const L = [...D.requisitions].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.numero || "").localeCompare(a.numero || ""));
+  return `<h2>Réquisitions</h2>
+  <p class="sub">Demandez des articles : choisissez-les dans la liste de l'application et/ou ajoutez-en d'autres. Ensuite, téléchargez la réquisition en Word (modifiable) ou en PDF, ou imprimez-la.</p>
+  <div class="bar noprint"><button class="pri" data-act="nouvelleReq">+ Nouvelle réquisition</button></div>
+  ${L.length ? `<div class="tw"><table class="stack"><thead><tr><th>N°</th><th>Date</th><th>Service</th><th>Demandeur</th><th class="n">Articles</th><th>Actions</th></tr></thead><tbody>
+  ${L.map(r => `<tr><td><b>${esc(r.numero)}</b></td><td>${fmtD(r.date)}</td><td>${esc(T(r.service || ""))}</td><td>${esc(r.demandeur || "—")}</td><td class="n">${r.lignes.length}</td>
+  <td class="acts"><button class="sm" data-act="reqWord" data-id="${r.id}">📄 Word</button><button class="sm" data-act="reqPdf" data-id="${r.id}">📕 PDF</button><button class="sm" data-act="reqImprimer" data-id="${r.id}">🖨 Imprimer</button><button class="sm" data-act="editReq" data-id="${r.id}">Modifier</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">Aucune réquisition pour l'instant.</div>`}`;
+};
+const ligneLibre = (l = {}) => `<div class="reqLibre"><input class="lN" placeholder="${esc(T("Nom de l'article"))}" aria-label="${esc(T("Nom de l'article"))}" value="${esc(l.nom)}"><input class="lU" placeholder="${esc(T("Unité"))}" aria-label="${esc(T("Unité"))}" value="${esc(l.unite)}"><input class="lQ" type="number" min="0" step="any" inputmode="decimal" placeholder="${esc(T("Qté"))}" aria-label="${esc(T("Quantité demandée"))}" value="${esc(l.qte)}"><input class="lO" placeholder="${esc(T("Observation"))}" aria-label="${esc(T("Observation"))}" value="${esc(l.obs)}"><button type="button" class="sm" data-act="reqSupprLigne" aria-label="${esc(T("Retirer"))}" title="${esc(T("Retirer"))}">✕</button></div>`;
+function formReq(r) {
+  const n = !r;
+  r = r || { date: aujourdhui(), service: "Laboratoire", dest: T("Pharmacie / Magasin"), lignes: [] };
+  const deApp = new Map(r.lignes.filter(l => l.articleId && article(l.articleId)).map(l => [l.articleId, l]));
+  const libres = r.lignes.filter(l => !(l.articleId && article(l.articleId)));
+  const grp = a => a.section || a.categorie || "";
+  const arts = [...D.articles].sort((a, b) => grp(a).localeCompare(grp(b)) || a.nom.localeCompare(b.nom));
+  const groupes = [...new Set(arts.map(grp))].filter(Boolean);
+  ouvrir(`<h3>${n ? "Nouvelle réquisition" : esc(T("Modifier la réquisition {n}", { n: r.numero }))}</h3>${zoneErr}
+  <div class="f2"><label><span>Date *</span><input name="date" type="date" value="${esc(r.date)}"></label>
+  <label><span>Service demandeur</span><select name="service">${opts(SERVICES, r.service)}</select></label>
+  <label><span>Demandeur (nom)</span><input name="demandeur" value="${esc(r.demandeur)}"></label>
+  <label><span>Adressée à</span><input name="dest" value="${esc(r.dest)}"></label></div>
+  <h4 style="margin:6px 0">${T("1. Articles de l'application")} <span class="muted" id="reqCompte"></span></h4>
+  ${arts.length ? `<p class="muted" style="margin:0 0 6px">${T("Cochez l'article et écrivez la quantité demandée.")}</p>
+  <div class="reqFiltre"><input type="search" id="reqCherche" placeholder="${esc(T("Rechercher un article…"))}" aria-label="${esc(T("Rechercher un article…"))}"><select id="reqSec" aria-label="${esc(T("Section"))}"><option value="">${esc(T("Toutes les sections"))}</option>${groupes.map(g => `<option value="${esc(g)}">${esc(T(g))}</option>`).join("")}</select></div>
+  <div class="reqListe">${arts.map(a => { const l = deApp.get(a.id); return `<div class="reqArt${l ? " on" : ""}" data-q="${esc(sansAccent(a.nom + " " + (a.code || "") + " " + grp(a) + " " + T(grp(a))))}" data-s="${esc(grp(a))}"><label><input type="checkbox" class="reqC" data-id="${a.id}"${l ? " checked" : ""}><span><b>${esc(a.nom)}</b><small>${esc(T(grp(a)))} · ${esc(T("Stock : {q} {u}", { q: fmtN(stockArticle(a.id)), u: a.unite || "" }))}</small></span></label><input type="number" class="reqQ" min="0" step="any" inputmode="decimal" value="${l ? esc(l.qte) : ""}" placeholder="${esc(T("Qté"))}" aria-label="${esc(T("Quantité demandée"))} : ${esc(a.nom)}"></div>`; }).join("")}</div>`
+    : `<p class="muted">${T("Aucun article dans l'application : ajoutez les articles ci-dessous.")}</p>`}
+  <h4 style="margin:14px 0 6px">${T("2. Autres articles (pas encore dans l'application)")}</h4>
+  <div id="reqLibres">${(libres.length || arts.length ? libres : [{}]).map(ligneLibre).join("")}</div>
+  <button type="button" class="sm" data-act="reqLigne">+ Ajouter un autre article</button>
+  <label style="margin-top:12px"><span>Observation</span><textarea name="obs" rows="2">${esc(r.obs)}</textarea></label>`, v => {
+    const lignes = [];
+    for (const row of dlgForm.querySelectorAll(".reqArt")) {
+      const c = row.querySelector(".reqC"); if (!c.checked) continue;
+      const a = article(c.dataset.id), q = num(row.querySelector(".reqQ").value);
+      if (q <= 0) return T("Indiquez la quantité demandée pour « {a} ».", { a: a.nom });
+      lignes.push({ articleId: a.id, nom: a.nom, unite: a.unite || "", stock: stockArticle(a.id), qte: q, obs: (deApp.get(a.id) || {}).obs || "" });
+    }
+    for (const row of dlgForm.querySelectorAll(".reqLibre")) {
+      const g = k => row.querySelector(k).value.trim();
+      const nom = g(".lN"), u = g(".lU"), o = g(".lO"), q = num(g(".lQ"));
+      if (!nom && !u && !o && !g(".lQ")) continue;
+      if (!nom) return "Écrivez le nom de chaque article ajouté.";
+      if (q <= 0) return T("Indiquez la quantité demandée pour « {a} ».", { a: nom });
+      lignes.push({ nom, unite: u, qte: q, obs: o, stock: null });
+    }
+    if (!lignes.length) return "Choisissez au moins un article ou ajoutez-en un.";
+    if (!v.date) return "La date est obligatoire.";
+    const o = { date: v.date, service: v.service, demandeur: v.demandeur, dest: v.dest, obs: v.obs, lignes };
+    if (n) D.requisitions.push({ id: uid(), numero: numeroReq(v.date), ...o }); else Object.assign(r, o);
+    toast(n ? "Réquisition enregistrée. Téléchargez-la en Word ou en PDF, ou imprimez-la." : "Réquisition modifiée.");
+    if (onglet !== "requisitions") setTimeout(() => aller("requisitions"), 0);
+  });
+  pied(boutonsStd(n ? "" : "supprReq"));
+  dlgForm.dataset.id = r.id || "";
+  dlg.classList.add("large");
+  majCompteReq();
+}
+function filtrerReq() {
+  const q = sansAccent($("#reqCherche")?.value).trim(), s = $("#reqSec")?.value || "";
+  for (const r of dlgForm.querySelectorAll(".reqArt")) r.hidden = !!((q && !r.dataset.q.includes(q)) || (s && r.dataset.s !== s));
+}
+function majCompteReq() {
+  const k = dlgForm.querySelectorAll(".reqC:checked").length, z = $("#reqCompte");
+  if (z) z.textContent = k ? T("({n} choisi(s))", { n: k }) : "";
+  for (const r of dlgForm.querySelectorAll(".reqArt")) r.classList.toggle("on", r.querySelector(".reqC").checked);
+}
+dlgForm.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "reqCherche" || t.id === "reqSec") return filtrerReq();
+  if (t.classList.contains("reqQ")) { t.closest(".reqArt").querySelector(".reqC").checked = num(t.value) > 0; majCompteReq(); }
+  if (t.classList.contains("reqC")) { majCompteReq(); const q = t.closest(".reqArt").querySelector(".reqQ"); if (t.checked && !num(q.value)) q.focus(); }
+});
+dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
+
+/* Contenu commun du document (Word, PDF, impression), dans la langue choisie */
+function reqModele(r) {
+  return {
+    clinique: D.reglages.clinique || CLINIQUE_DEFAUT,
+    titre: T("RÉQUISITION D'ARTICLES"), numero: T("N° {n}", { n: r.numero }),
+    infos: [[T("Date"), fmtD(r.date)], [T("Service demandeur"), T(r.service || "")], [T("Demandeur"), r.demandeur || ""], [T("Adressée à"), r.dest || ""]],
+    entetes: [T("N°"), T("Article"), T("Unité"), T("Stock actuel"), T("Quantité demandée"), T("Quantité accordée"), T("Observation")],
+    lignes: r.lignes.map((l, i) => [String(i + 1), l.nom, l.unite || "", l.stock == null ? "—" : fmtN(l.stock), fmtN(num(l.qte)), "", l.obs || ""]),
+    obsTitre: T("Observation"), obs: r.obs || "",
+    signatures: [T("Demandé par"), T("Approuvé par"), T("Reçu par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
+    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), titreDoc: `${T("Réquisition")} ${r.numero}`,
+  };
+}
+const ALIGN_REQ = ["center", "left", "left", "right", "right", "right", "left"];
+
+/* --- Impression --- */
+function htmlReq(m) {
+  const al = i => ` style="text-align:${ALIGN_REQ[i]}"`;
+  return `<div class="docReq"><div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
+  <div class="dq-i">${m.infos.map(([a, b]) => `<div><b>${esc(a)} :</b> ${esc(b)}</div>`).join("")}</div>
+  <table><thead><tr>${m.entetes.map((h, i) => `<th${al(i)}>${esc(h)}</th>`).join("")}</tr></thead>
+  <tbody>${m.lignes.map(l => `<tr>${l.map((c, i) => `<td${al(i)}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+  ${m.obs ? `<p><b>${esc(m.obsTitre)} :</b> ${esc(m.obs)}</p>` : ""}
+  <div class="dq-s">${m.signatures.map(s => `<div><b>${esc(s)}</b>${m.champsSig.map(c => `<p>${esc(c)}</p>`).join("")}</div>`).join("")}</div>
+  <div class="dq-e">${esc(m.edite)}</div></div>`;
+}
+function imprimerReq(r) {
+  const z = $("#impression"); z.innerHTML = htmlReq(reqModele(r));
+  document.body.classList.add("imprReq");
+  const fin = () => { document.body.classList.remove("imprReq"); z.innerHTML = ""; window.removeEventListener("afterprint", fin); };
+  window.addEventListener("afterprint", fin);
+  window.print();
+}
+
+/* --- Word (.docx) : petit fichier ZIP fabriqué ici, sans bibliothèque --- */
+const TABLE_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = TABLE_CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function assembler(parts) { const u = new Uint8Array(parts.reduce((t, p) => t + p.length, 0)); let o = 0; for (const p of parts) { u.set(p, o); o += p.length; } return u; }
+function zipper(fichiers) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const [nom, txt] of fichiers) {
+    const n = enc.encode(nom), data = enc.encode(txt), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + data.length;
+  }
+  const taille = central.reduce((t, p) => t + p.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, fichiers.length, true); e.setUint16(10, fichiers.length, true); e.setUint32(12, taille, true); e.setUint32(16, off, true);
+  return assembler([...parts, ...central, new Uint8Array(e.buffer)]);
+}
+function docxReq(m) {
+  const x = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const run = (t, o = {}) => String(t ?? "").split("\n").map(p => `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b ? "<w:b/>" : ""}${o.c ? `<w:color w:val="${o.c}"/>` : ""}<w:sz w:val="${o.sz || 20}"/></w:rPr><w:t xml:space="preserve">${x(p)}</w:t></w:r>`).join("<w:r><w:br/></w:r>");
+  const para = (runs, o = {}) => `<w:p><w:pPr>${o.bord ? `<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="1450A3"/></w:pBdr>` : ""}<w:spacing w:before="${o.av || 0}" w:after="${o.ap ?? 80}"/>${o.jc ? `<w:jc w:val="${o.jc}"/>` : ""}</w:pPr>${runs}</w:p>`;
+  const bords = v => `<w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(b => `<w:${b} w:val="${v}" w:sz="4" w:space="0" w:color="555555"/>`).join("")}</w:tblBorders>`;
+  const table = (W, lignes) => `<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a, b) => a + b)}" w:type="dxa"/>${bords("single")}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${lignes}</w:tbl>`;
+  const cell = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fond ? `<w:shd w:val="clear" w:color="auto" w:fill="E6F2F3"/>` : ""}</w:tcPr>${para(run(t, { b: o.b, sz: o.sz || 18 }), { jc: o.jc, ap: o.ap ?? 0 })}</w:tc>`;
+  const W = [500, 3000, 1000, 1000, 1150, 1150, 2100];
+  const jc = i => ALIGN_REQ[i] === "right" ? "right" : ALIGN_REQ[i] === "center" ? "center" : "left";
+  const corps = [
+    para(run(m.clinique, { b: true, sz: 30, c: "1450A3" }), { jc: "center", bord: true, ap: 200 }),
+    para(run(m.titre, { b: true, sz: 28 }), { jc: "center", ap: 40 }),
+    para(run(m.numero, { sz: 22 }), { jc: "center", ap: 200 }),
+    ...m.infos.map(([a, b]) => para(run(a + " : ", { b: true, sz: 21 }) + run(b, { sz: 21 }), { ap: 60 })),
+    para("", { ap: 80 }),
+    table(W, `<w:tr><w:trPr><w:tblHeader/></w:trPr>${m.entetes.map((h, i) => cell(h, W[i], { b: true, fond: true, jc: jc(i) })).join("")}</w:tr>`
+      + m.lignes.map(l => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${l.map((c, i) => cell(c, W[i], { jc: jc(i) })).join("")}</w:tr>`).join("")),
+    m.obs ? para(run(m.obsTitre + " : ", { b: true, sz: 21 }) + run(m.obs, { sz: 21 }), { av: 200 }) : "",
+    para("", { ap: 200 }),
+    table([3300, 3300, 3300], `<w:tr><w:trPr><w:cantSplit/></w:trPr>${m.signatures.map(s => `<w:tc><w:tcPr><w:tcW w:w="3300" w:type="dxa"/></w:tcPr>${para(run(s, { b: true }), { ap: 160 })}${m.champsSig.map(c => para(run(c), { ap: 280 })).join("")}</w:tc>`).join("")}</w:tr>`),
+    para(run(m.edite, { sz: 16, c: "555555" }), { av: 160 }),
+  ].join("");
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  return zipper([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
+    ["docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${x(m.titreDoc)}</dc:title><dc:creator>${x(m.clinique)}</dc:creator></cp:coreProperties>`],
+    ["word/document.xml", doc],
+  ]);
+}
+
+/* --- PDF : écrit ici, polices Helvetica standard --- */
+const LARG_N = "278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500".split(",").map(Number), LARG_G = "278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556".split(",").map(Number);
+const WINANSI = { "€": 128, "‚": 130, "ƒ": 131, "„": 132, "…": 133, "†": 134, "‡": 135, "ˆ": 136, "‰": 137, "Š": 138, "‹": 139, "Œ": 140, "Ž": 142, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "˜": 152, "™": 153, "š": 154, "›": 155, "œ": 156, "ž": 158, "Ÿ": 159 };
+function ansi(s) {
+  let o = "";
+  for (const ch of String(s ?? "")) {
+    let c = ch.codePointAt(0);
+    if (c === 0x202f || c === 0xa0 || c === 9) c = 32; else if (WINANSI[ch]) c = WINANSI[ch]; else if (c > 255 || c < 32 || (c >= 127 && c < 160)) c = 63;
+    o += String.fromCharCode(c);
+  }
+  return o;
+}
+function largeur(s, g, t) { let w = 0; for (let i = 0; i < s.length; i++) w += (g ? LARG_G : LARG_N)[s.charCodeAt(i) - 32] || 556; return w * t / 1000; }
+function couper(texte, g, t, max) {
+  const out = [];
+  for (const par of String(texte ?? "").split("\n")) {
+    let ligne = "";
+    for (let mot of ansi(par).split(" ")) {
+      const essai = ligne ? ligne + " " + mot : mot;
+      if (largeur(essai, g, t) <= max) { ligne = essai; continue; }
+      if (ligne) out.push(ligne);
+      while (largeur(mot, g, t) > max && mot.length > 1) { let k = mot.length; while (k > 1 && largeur(mot.slice(0, k), g, t) > max) k--; out.push(mot.slice(0, k)); mot = mot.slice(k); }
+      ligne = mot;
+    }
+    out.push(ligne);
+  }
+  return out;
+}
+const chainePdf = s => "(" + s.replace(/[\\()]/g, "\\$&").replace(/[\x80-\xff]/g, c => "\\" + c.charCodeAt(0).toString(8).padStart(3, "0")) + ")";
+function pdfReq(m) {
+  const PW = 595.28, PH = 841.89, MG = 40, LW = PW - 2 * MG, pages = [];
+  let ops, y;
+  const page = () => { ops = []; pages.push(ops); y = PH - MG; };
+  const f = v => v.toFixed(2);
+  const ecrire = (s, x, yy, t, g) => ops.push(`BT /${g ? "F2" : "F1"} ${t} Tf ${f(x)} ${f(yy)} Td ${chainePdf(s)} Tj ET`);
+  const centre = (s, yy, t, g) => { for (const l of couper(s, g, t, LW)) { ecrire(l, MG + (LW - largeur(l, g, t)) / 2, yy, t, g); yy -= t * 1.25; } return yy; };
+  page();
+  ops.push("0.078 0.314 0.639 rg"); y = centre(m.clinique, y - 14, 15, true); ops.push("0 g");
+  ops.push(`0.078 0.314 0.639 RG 1.5 w ${f(MG)} ${f(y + 6)} m ${f(PW - MG)} ${f(y + 6)} l S 0 G 0.5 w`);
+  y = centre(m.titre, y - 18, 14, true);
+  y = centre(m.numero, y + 2, 11, false) - 10;
+  for (let i = 0; i < m.infos.length; i += 2) {
+    for (let j = 0; j < 2; j++) {
+      const it = m.infos[i + j]; if (!it) continue;
+      const x = MG + j * LW / 2, lab = ansi(it[0] + " : "), lw = largeur(lab, true, 10);
+      ecrire(lab, x, y, 10, true); ecrire(couper(it[1], false, 10, LW / 2 - lw - 10)[0] || "", x + lw, y, 10, false);
+    }
+    y -= 16;
+  }
+  y -= 6;
+  const W = [0.05, 0.29, 0.10, 0.10, 0.12, 0.12, 0.22].map(v => v * LW), TT = 9, HL = 11.5, PAD = 4;
+  const rangee = (cells, g) => {
+    const ls = cells.map((c, i) => couper(c, g, TT, W[i] - 2 * PAD)), h = Math.max(...ls.map(l => l.length)) * HL + 2 * PAD;
+    if (y - h < MG + 24) { page(); if (!g) rangee(m.entetes, true); }
+    if (g) ops.push(`0.902 0.949 0.953 rg ${f(MG)} ${f(y - h)} ${f(LW)} ${f(h)} re f 0 g`);
+    let x = MG;
+    cells.forEach((c, i) => {
+      ops.push(`${f(x)} ${f(y - h)} ${f(W[i])} ${f(h)} re S`);
+      ls[i].forEach((l, k) => { const lw = largeur(l, g, TT); ecrire(l, ALIGN_REQ[i] === "right" ? x + W[i] - PAD - lw : ALIGN_REQ[i] === "center" ? x + (W[i] - lw) / 2 : x + PAD, y - PAD - (k + 1) * HL + 2.8, TT, g); });
+      x += W[i];
+    });
+    y -= h;
+  };
+  rangee(m.entetes, true);
+  m.lignes.forEach(l => rangee(l, false));
+  if (m.obs) {
+    y -= 18; const lab = ansi(m.obsTitre + " : ");
+    const ls = couper(m.obs, false, 10, LW - largeur(lab, true, 10));
+    if (y - ls.length * 13 < MG + 24) { page(); y -= 10; }
+    ecrire(lab, MG, y, 10, true); ls.forEach((l, k) => ecrire(l, MG + largeur(lab, true, 10), y - k * 13, 10, false)); y -= (ls.length - 1) * 13;
+  }
+  y -= 22;
+  if (y - 100 < MG + 20) page();
+  const bw = LW / 3;
+  m.signatures.forEach((s, i) => {
+    const x = MG + i * bw;
+    ops.push(`${f(x)} ${f(y - 100)} ${f(bw)} 100 re S`);
+    ecrire(couper(s, true, 10, bw - 10)[0], x + 6, y - 15, 10, true);
+    m.champsSig.forEach((c, k) => ecrire(couper(c, false, 9.5, bw - 10)[0], x + 6, y - 40 - k * 24, 9.5, false));
+  });
+  pages.forEach((p, i) => {
+    ops = p;
+    ecrire(ansi(m.edite), MG, 24, 8, false);
+    const pg = ansi(T("Page {i} / {n}", { i: i + 1, n: pages.length }));
+    ecrire(pg, PW - MG - largeur(pg, false, 8), 24, 8, false);
+  });
+  const objs = [];
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  objs[5] = `<< /Title ${chainePdf(ansi(m.titreDoc))} /Author ${chainePdf(ansi(m.clinique))} /Producer (Stock Clinique) >>`;
+  const kids = [];
+  pages.forEach((p, i) => {
+    const pid = 6 + 2 * i, cid = pid + 1, s = p.join("\n");
+    kids.push(pid + " 0 R");
+    objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`;
+    objs[cid] = `<< /Length ${s.length} >>\nstream\n${s}\nendstream`;
+  });
+  objs[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${pages.length} >>`;
+  let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"; const pos = [];
+  for (let i = 1; i < objs.length; i++) { pos[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + pos.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const u = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
+  return u;
 }
 
 /* ------------------------------------------------------------------ */
@@ -854,7 +1151,14 @@ document.addEventListener("click", ev => {
     filtrePer: () => { filtres.perC = id; rendre(); },
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
-    imprimer: () => window.print(),
+    imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
+    nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
+    supprReq: () => { const r = requisition(cur); confirmer(T("Supprimer la réquisition {n} ? Cette action est définitive.", { n: r.numero }), () => { D.requisitions = D.requisitions.filter(x => x.id !== r.id); toast("Réquisition supprimée."); }); },
+    reqLigne: () => { $("#reqLibres").insertAdjacentHTML("beforeend", ligneLibre()); const l = [...dlgForm.querySelectorAll(".reqLibre .lN")].pop(); if (l) l.focus(); },
+    reqSupprLigne: () => b.closest(".reqLibre").remove(),
+    reqWord: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".docx", docxReq(reqModele(r)), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Réquisition téléchargée en Word (modifiable)."); },
+    reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pdfReq(reqModele(r)), "application/pdf"); toast("Réquisition téléchargée en PDF."); },
+    reqImprimer: () => imprimerReq(requisition(id)),
     langue: () => changerLangue(id),
     sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
     restaurer: () => $("#fichierImport").click(),
@@ -925,7 +1229,7 @@ document.addEventListener("submit", ev => {
   if (ev.target.id !== "formReglages") return;
   ev.preventDefault();
   const f = new FormData(ev.target), r = D.reglages;
-  r.clinique = String(f.get("clinique") || "").trim() || "Ma clinique";
+  r.clinique = String(f.get("clinique") || "").trim() || CLINIQUE_DEFAUT;
   r.joursRouge = Math.max(1, Math.round(num(f.get("joursRouge"))) || 30);
   r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 90);
   sauver(); rendre(); toast("Réglages enregistrés.");
@@ -995,7 +1299,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
 /* Enregistrement en ligne (quand l'application est ouverte dans Claude) */
 /* ------------------------------------------------------------------ */
 let NUAGE = null, DL = null, attenteNuage = false, enCours = false, relancer = false, minuterie = null;
-const COLS = ["articles", "lots", "sorties", "equipements", "utilisations"];
+const COLS = ["articles", "lots", "sorties", "equipements", "utilisations", "requisitions"];
 const distant = {}; let synchro = {};
 const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
 let dernierEtat = "";
@@ -1035,6 +1339,7 @@ function appliquerNuage() {
   const d = vide();
   const cfg = distant.config && distant.config.get("reglages");
   if (cfg) d.reglages = Object.assign(d.reglages, cfg);
+  const nomChange = !d.reglages.clinique || d.reglages.clinique === "Ma clinique"; if (nomChange) d.reglages.clinique = CLINIQUE_DEFAUT;
   synchro = {};
   if (cfg) synchro["config/reglages"] = stable(cfg);
   for (const c of COLS) for (const [id, x] of distant[c] || []) { d[c].push(Object.assign({}, x)); synchro[c + "/" + id] = stable(x); }
@@ -1042,7 +1347,7 @@ function appliquerNuage() {
   const aNettoyer = nettoyerArgent(D);
   try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
   rendre();
-  if (aNettoyer) planifierSync();
+  if (aNettoyer || nomChange) planifierSync();
 }
 async function demarrerNuage() {
   if (!window.claude || typeof window.claude.use !== "function") return;
@@ -1082,5 +1387,5 @@ demarrerNuage();
 let jour = aujourdhui();
 setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); if (!dlg.open) rendre(); } }, 60000);
 
-window.StockClinique = { donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
+window.StockClinique = { docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
 }

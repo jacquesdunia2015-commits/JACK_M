@@ -98,6 +98,26 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
 header.top .inst{min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;background:#fff;color:var(--pri);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
 .connexion{max-width:420px;margin:6vh auto 0}.connexion form label{display:block}
 body.verrouille #tabs,body.verrouille #btnVerrou{display:none}
+#nomClinique{background:#fff;color:#1450a3;padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:.2px}
+dialog.large{width:min(920px,96vw)}
+.reqFiltre{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
+.reqListe{max-height:min(44vh,420px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.reqArt{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}.reqArt[hidden]{display:none}
+.reqArt>label{flex:1;display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:15px;cursor:pointer}
+.reqArt input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pri)}
+.reqArt small{display:block;color:var(--mute);font-size:13px}.reqArt .reqQ{width:100px;flex:none}.reqArt.on{background:var(--soft)}
+.reqLibre{display:grid;grid-template-columns:2fr 1fr 90px 1.5fr auto;gap:6px;margin-bottom:6px;align-items:center}
+@media(max-width:600px){.reqFiltre{grid-template-columns:1fr}.reqLibre{grid-template-columns:1fr 1fr;padding:8px;border:1px solid var(--line);border-radius:10px}.reqLibre .lN,.reqLibre .lO{grid-column:1/-1}}
+#impression{display:none}
+.docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
+.docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
+.docReq .dq-i{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px}
+.docReq table{border-collapse:collapse;width:100%;font-size:10pt}.docReq th,.docReq td{border:1px solid #555;padding:4px 6px;color:#000;background:#fff;font-size:10pt}
+.docReq th{background:#e6f2f3;font-weight:700}.docReq thead{display:table-header-group}.docReq tr{break-inside:avoid}
+.docReq .dq-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;break-inside:avoid}.docReq .dq-s>div{border:1px solid #555;padding:6px 8px;min-height:110px}.docReq .dq-s p{margin:14px 0 0}
+.docReq .dq-e{font-size:8pt;margin-top:10px;color:#444}
+.guide h3{color:var(--pri)}.guide li{margin:5px 0}.guide .etape{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+@media print{body.imprReq>*:not(#impression){display:none!important}body.imprReq #impression{display:block}#nomClinique{padding:0}}
 @media print{header.top,.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}main{padding:0}.card,.tw{border-color:#999}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i]?.textContent)||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -115,6 +135,7 @@ body.verrouille #tabs,body.verrouille #btnVerrou{display:none}
 <main id="vue" tabindex="-1"></main>
 
 <dialog id="dlg"><form id="dlgForm" method="dialog" novalidate></form></dialog>
+<div id="impression"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fichierImport" accept=".json,application/json" hidden>
 
@@ -499,6 +520,58 @@ const L = {
 "Ouvrez le menu du navigateur (⋮ ou ⋯).": ["Open the browser menu (⋮ or ⋯).", "Fungura menu ya mushakisha (⋮ cyangwa ⋯).", "Fungua menyu ya kivinjari (⋮ au ⋯)."],
 "Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.": ["Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.", "Hitamo <b>« Shyiramo porogaramu »</b> cyangwa <b>« Ongera ku rupapuro rw'ibanze »</b>.", "Chagua <b>“Sakinisha programu”</b> au <b>“Ongeza kwenye Skrini ya Mwanzo”</b>."],
 "Si cette option n'apparaît pas, ouvrez l'adresse avec Google Chrome ou Microsoft Edge (ordinateur, Android) ou Safari (iPhone).": ["If this option does not appear, open the address with Google Chrome or Microsoft Edge (computer, Android) or Safari (iPhone).", "Niba iyi nzira itagaragara, fungura aderesi ukoresheje Google Chrome cyangwa Microsoft Edge (mudasobwa, Android) cyangwa Safari (iPhone).", "Ikiwa chaguo hili halionekani, fungua anwani kwa Google Chrome au Microsoft Edge (kompyuta, Android) au Safari (iPhone)."],
+/* ---- Réquisitions et guide ---- */
+"Réquisitions": ["Requisitions", "Ibisabwa", "Maombi"],
+"Guide": ["Guide", "Imfashanyigisho", "Mwongozo"],
+"📝 Réquisition": ["📝 Requisition", "📝 Ibisabwa", "📝 Ombi"],
+"Réquisition": ["Requisition", "Ibisabwa", "Ombi"],
+"Demandez des articles : choisissez-les dans la liste de l'application et/ou ajoutez-en d'autres. Ensuite, téléchargez la réquisition en Word (modifiable) ou en PDF, ou imprimez-la.": ["Request items: choose them from the app's list and/or add others. Then download the requisition in Word (editable) or PDF, or print it.", "Saba ibicuruzwa: bihitemo ku rutonde rwa porogaramu cyangwa wongeremo ibindi. Hanyuma, kuramo ibisabwa muri Word (bishobora guhindurwa) cyangwa muri PDF, cyangwa ubicape.", "Omba bidhaa: zichague kwenye orodha ya programu na/au ongeza nyingine. Kisha pakua ombi kwa Word (inayoweza kubadilishwa) au PDF, au lichapishe."],
+"+ Nouvelle réquisition": ["+ New requisition", "+ Ibisabwa bishya", "+ Ombi jipya"],
+"Nouvelle réquisition": ["New requisition", "Ibisabwa bishya", "Ombi jipya"],
+"Modifier la réquisition {n}": ["Edit requisition {n}", "Hindura ibisabwa {n}", "Badilisha ombi {n}"],
+"N°": ["No.", "No", "Na."],
+"Demandeur": ["Requested by", "Usaba", "Mwombaji"],
+"Demandeur (nom)": ["Requester (name)", "Usaba (izina)", "Mwombaji (jina)"],
+"Adressée à": ["Addressed to", "Byohererejwe", "Linapelekwa kwa"],
+"Pharmacie / Magasin": ["Pharmacy / Store", "Farumasi / Ububiko", "Famasia / Stoo"],
+"Aucune réquisition pour l'instant.": ["No requisition yet.", "Nta bisabwa birahari.", "Hakuna ombi bado."],
+"📄 Word": ["📄 Word", "📄 Word", "📄 Word"],
+"📕 PDF": ["📕 PDF", "📕 PDF", "📕 PDF"],
+"🖨 Imprimer": ["🖨 Print", "🖨 Capa", "🖨 Chapisha"],
+"1. Articles de l'application": ["1. Items in the app", "1. Ibicuruzwa biri muri porogaramu", "1. Bidhaa zilizo kwenye programu"],
+"Cochez l'article et écrivez la quantité demandée.": ["Tick the item and type the quantity requested.", "Shyira akamenyetso ku gicuruzwa hanyuma wandike umubare usaba.", "Weka alama kwenye bidhaa na uandike kiasi kinachoombwa."],
+"Toutes les sections": ["All sections", "Ibice byose", "Sehemu zote"],
+"Stock : {q} {u}": ["Stock: {q} {u}", "Ububiko: {q} {u}", "Akiba: {q} {u}"],
+"Quantité demandée": ["Quantity requested", "Umubare usabwa", "Kiasi kinachoombwa"],
+"Quantité accordée": ["Quantity granted", "Umubare watanzwe", "Kiasi kilichotolewa"],
+"Stock actuel": ["Current stock", "Ububiko buriho", "Akiba kilichopo"],
+"Aucun article dans l'application : ajoutez les articles ci-dessous.": ["No item in the app: add the items below.", "Nta gicuruzwa kiri muri porogaramu: ongeramo ibicuruzwa hano hasi.", "Hakuna bidhaa kwenye programu: ongeza bidhaa hapa chini."],
+"2. Autres articles (pas encore dans l'application)": ["2. Other items (not yet in the app)", "2. Ibindi bicuruzwa (bitari muri porogaramu)", "2. Bidhaa nyingine (hazipo bado kwenye programu)"],
+"+ Ajouter un autre article": ["+ Add another item", "+ Ongeramo ikindi gicuruzwa", "+ Ongeza bidhaa nyingine"],
+"Nom de l'article": ["Item name", "Izina ry'igicuruzwa", "Jina la bidhaa"],
+"Observation": ["Remark", "Icyitonderwa", "Maelezo"],
+"Retirer": ["Remove", "Kuramo", "Ondoa"],
+"Indiquez la quantité demandée pour « {a} ».": ["Give the quantity requested for « {a} ».", "Andika umubare usabwa kuri « {a} ».", "Andika kiasi kinachoombwa kwa « {a} »."],
+"Écrivez le nom de chaque article ajouté.": ["Type the name of each added item.", "Andika izina rya buri gicuruzwa wongeyeho.", "Andika jina la kila bidhaa uliyoongeza."],
+"Choisissez au moins un article ou ajoutez-en un.": ["Choose at least one item or add one.", "Hitamo nibura igicuruzwa kimwe cyangwa wongeremo kimwe.", "Chagua angalau bidhaa moja au ongeza moja."],
+"La date est obligatoire.": ["The date is required.", "Itariki ni ngombwa.", "Tarehe ni lazima."],
+"Réquisition enregistrée. Téléchargez-la en Word ou en PDF, ou imprimez-la.": ["Requisition saved. Download it in Word or PDF, or print it.", "Ibisabwa byabitswe. Bikuremo muri Word cyangwa PDF, cyangwa ubicape.", "Ombi limehifadhiwa. Lipakue kwa Word au PDF, au lichapishe."],
+"Réquisition modifiée.": ["Requisition updated.", "Ibisabwa byahinduwe.", "Ombi limebadilishwa."],
+"Réquisition supprimée.": ["Requisition deleted.", "Ibisabwa byasibwe.", "Ombi limefutwa."],
+"Supprimer la réquisition {n} ? Cette action est définitive.": ["Delete requisition {n}? This cannot be undone.", "Gusiba ibisabwa {n}? Ntibishobora gusubizwa.", "Futa ombi {n}? Hatua hii haiwezi kurudishwa."],
+"({n} choisi(s))": ["({n} chosen)", "({n} byatoranyijwe)", "({n} zimechaguliwa)"],
+"RÉQUISITION D'ARTICLES": ["REQUISITION OF ITEMS", "URUPAPURO RWO GUSABA IBICURUZWA", "OMBI LA BIDHAA"],
+"N° {n}": ["No. {n}", "No {n}", "Na. {n}"],
+"Demandé par": ["Requested by", "Byasabwe na", "Imeombwa na"],
+"Approuvé par": ["Approved by", "Byemejwe na", "Imeidhinishwa na"],
+"Reçu par": ["Received by", "Byakiriwe na", "Imepokelewa na"],
+"Nom :": ["Name:", "Izina:", "Jina:"],
+"Signature :": ["Signature:", "Umukono:", "Sahihi:"],
+"Date :": ["Date:", "Itariki:", "Tarehe:"],
+"Document édité le {d}": ["Document printed on {d}", "Inyandiko yakozwe ku wa {d}", "Hati imetolewa tarehe {d}"],
+"Page {i} / {n}": ["Page {i} / {n}", "Urupapuro {i} / {n}", "Ukurasa {i} / {n}"],
+"Réquisition téléchargée en Word (modifiable).": ["Requisition downloaded in Word (editable).", "Ibisabwa byakuwe muri Word (bishobora guhindurwa).", "Ombi limepakuliwa kwa Word (linaloweza kubadilishwa)."],
+"Réquisition téléchargée en PDF.": ["Requisition downloaded in PDF.", "Ibisabwa byakuwe muri PDF.", "Ombi limepakuliwa kwa PDF."],
 /* ---- Compte ---- */
 "Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?": ["Online data is shared with the other devices: it will not be erased. Only this device's account is removed; then create a new account. Continue?", "Amakuru ari kuri interineti asangiwe n'ibindi bikoresho: ntazasibwa. Konti yo kuri iki gikoresho yonyine ni yo isibwa; hanyuma fungura konti nshya. Ukomeze?", "Data za mtandaoni zinashirikiwa na vifaa vingine: hazitafutwa. Akaunti ya kifaa hiki pekee ndiyo inafutwa; kisha unda akaunti mpya. Kuendelea?"],
 "Compte supprimé. Créez un nouveau compte.": ["Account removed. Create a new account.", "Konti yasibwe. Fungura konti nshya.", "Akaunti imefutwa. Unda akaunti mpya."],
@@ -540,6 +613,230 @@ window.STOCK_TRADUCTIONS = out;
 
 </script>
 <script>
+/* Guide d'utilisation de Stock Clinique, en 4 langues.
+   Même contenu pour l'onglet « Guide » de l'application et pour les fichiers
+   GUIDE-UTILISATION (Word, PDF, texte). Les mots entre « » sont les boutons. */
+window.STOCK_GUIDE = {
+fr: {
+  titre: "Guide d'utilisation",
+  intro: "Cette application aide à suivre le stock de la clinique : ce qui entre, ce qui sort, les dates de péremption et les appareils. Suivez les étapes ci-dessous, dans l'ordre.",
+  sections: [
+    { t: "1. Ouvrir l'application et se connecter", e: [
+      "La première fois, créez le compte : choisissez un nom d'utilisateur et un mot de passe, écrivez le mot de passe deux fois, puis touchez « Créer le compte ».",
+      "Les fois suivantes, écrivez le nom d'utilisateur et le mot de passe, puis touchez « Se connecter ».",
+      "Pour fermer l'application quand vous partez, touchez le cadenas 🔒 en haut. Elle se ferme aussi seule après 30 minutes sans utilisation.",
+      "Gardez bien le mot de passe. Si vous l'oubliez, il faut effacer les données de l'appareil puis les remettre avec une sauvegarde." ] },
+    { t: "2. Installer l'application sur l'ordinateur ou le téléphone", e: [
+      "Ordinateur ou téléphone Android : ouvrez l'adresse de l'application, touchez « 📲 Installer » en haut, puis confirmez. Une icône apparaît.",
+      "iPhone : ouvrez l'adresse dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».",
+      "Après l'installation, l'application marche même sans internet." ] },
+    { t: "3. Choisir la langue", e: [
+      "En haut de l'écran, choisissez la langue : Français, English, Ikinyarwanda ou Kiswahili." ] },
+    { t: "4. Ajouter les articles", e: [
+      "Un article est un produit que la clinique garde : médicament, réactif, consommable, etc.",
+      "Pour mettre toute la liste du laboratoire d'un coup : « Réglages & sauvegarde », puis « Ajouter la liste du laboratoire ».",
+      "Pour ajouter un seul article : « Articles & stock », puis « + Article ». Écrivez le nom, l'unité et le seuil d'alerte (la quantité minimum), puis « Enregistrer »." ] },
+    { t: "5. Enregistrer ce qui arrive (entrée)", e: [
+      "Quand un produit arrive, allez dans « Entrées », puis « + Nouvelle entrée ».",
+      "Choisissez l'article, écrivez le numéro de lot, la date de fabrication, la date d'expiration et la quantité reçue.",
+      "Touchez « Enregistrer ». Le stock augmente tout seul." ] },
+    { t: "6. Enregistrer ce qui sort (sortie)", e: [
+      "Quand un produit est utilisé ou donné, allez dans « Sorties », puis « − Nouvelle sortie ».",
+      "Choisissez l'article : l'application propose d'abord le lot qui expire le plus tôt.",
+      "Écrivez la quantité et le motif (délivré au patient, usage interne, périmé, perte…), puis « Enregistrer ». Le stock diminue tout seul." ] },
+    { t: "7. Surveiller les dates de péremption", e: [
+      "Vert : le produit expire dans plus de 3 mois. Tout va bien.",
+      "Orange : il reste 3 mois ou moins. Utilisez ce lot en premier.",
+      "Rouge : il reste 1 mois ou moins. Attention, à utiliser tout de suite.",
+      "Noir : le produit est périmé. Ne l'utilisez pas ; enregistrez une sortie avec le motif « Périmé ».",
+      "L'onglet « Péremptions » montre tous les lots par couleur." ] },
+    { t: "8. Les équipements", e: [
+      "Allez dans « Équipements », puis « + Nouvel équipement ». Choisissez le service (laboratoire, dentisterie, maternité…), écrivez le nom, l'état et la date de la prochaine maintenance.",
+      "Pour noter le travail fait avec un appareil, touchez « + Actes réalisés »." ] },
+    { t: "9. Faire une réquisition (demande d'articles)", e: [
+      "Allez dans « Réquisitions », puis « + Nouvelle réquisition ».",
+      "Écrivez la date, le service, votre nom et à qui la demande est adressée.",
+      "Partie 1 : cochez les articles de l'application dont vous avez besoin et écrivez la quantité demandée. Utilisez la recherche pour trouver un article vite.",
+      "Partie 2 : pour un article qui n'est pas dans l'application, touchez « + Ajouter un autre article » et écrivez son nom, l'unité et la quantité.",
+      "Touchez « Enregistrer ». La réquisition reçoit un numéro (par exemple REQ-2026-001).",
+      "Dans la liste, touchez « 📄 Word » pour un fichier que vous pouvez modifier, « 📕 PDF » pour un fichier à envoyer, ou « 🖨 Imprimer ».",
+      "Le document a des cases pour la signature de la personne qui demande, de celle qui approuve et de celle qui reçoit." ] },
+    { t: "10. Sauvegarder les données", e: [
+      "Les données sont gardées dans l'appareil. Une fois par semaine, allez dans « Réglages & sauvegarde » et touchez « Télécharger une sauvegarde ».",
+      "Gardez ce fichier dans un lieu sûr (clé USB, e-mail).",
+      "Pour remettre les données, ou pour les copier sur un autre appareil : « Restaurer une sauvegarde… » et choisissez le fichier." ] },
+    { t: "11. Conseils", e: [
+      "Enregistrez chaque entrée et chaque sortie le jour même.",
+      "Regardez le « Tableau de bord » chaque matin : il montre les produits qui vont expirer et les stocks trop bas.",
+      "« Exporter (Excel) » donne un fichier pour faire un rapport." ] },
+  ],
+},
+en: {
+  titre: "User guide",
+  intro: "This app helps you follow the clinic's stock: what comes in, what goes out, expiry dates and equipment. Follow the steps below, in order.",
+  sections: [
+    { t: "1. Open the app and sign in", e: [
+      "The first time, create the account: choose a username and a password, type the password twice, then tap « Create account ».",
+      "The next times, type the username and the password, then tap « Sign in ».",
+      "To close the app when you leave, tap the padlock 🔒 at the top. It also closes by itself after 30 minutes without use.",
+      "Keep the password safe. If you forget it, the data on the device must be erased and then put back from a backup." ] },
+    { t: "2. Install the app on the computer or the phone", e: [
+      "Computer or Android phone: open the app's address, tap « 📲 Install » at the top, then confirm. An icon appears.",
+      "iPhone: open the address in Safari, tap the Share button, then « Add to Home Screen ».",
+      "Once installed, the app works even without internet." ] },
+    { t: "3. Choose the language", e: [
+      "At the top of the screen, choose the language: Français, English, Ikinyarwanda or Kiswahili." ] },
+    { t: "4. Add the items", e: [
+      "An item is a product the clinic keeps: medicine, reagent, consumable, etc.",
+      "To add the whole laboratory list at once: « Settings & backup », then « Add the laboratory list ».",
+      "To add one item: « Items & stock », then « + Item ». Type the name, the unit and the alert threshold (the minimum quantity), then « Save »." ] },
+    { t: "5. Record what arrives (stock in)", e: [
+      "When a product arrives, go to « Stock in », then « + New stock in ».",
+      "Choose the item, type the batch number, the manufacturing date, the expiry date and the quantity received.",
+      "Tap « Save ». The stock goes up by itself." ] },
+    { t: "6. Record what goes out (stock out)", e: [
+      "When a product is used or given, go to « Stock out », then « − New stock out ».",
+      "Choose the item: the app first suggests the batch that expires soonest.",
+      "Type the quantity and the reason (given to patient, internal use, expired, loss…), then « Save ». The stock goes down by itself." ] },
+    { t: "7. Watch the expiry dates", e: [
+      "Green: the product expires in more than 3 months. All is well.",
+      "Orange: 3 months or less are left. Use this batch first.",
+      "Red: 1 month or less is left. Careful, use it right away.",
+      "Black: the product has expired. Do not use it; record a stock out with the reason « Expired ».",
+      "The « Expiry » tab shows all batches by colour." ] },
+    { t: "8. Equipment", e: [
+      "Go to « Equipment », then « + New equipment ». Choose the department (laboratory, dentistry, maternity…), type the name, the condition and the date of the next maintenance.",
+      "To note the work done with a device, tap « + Procedures done »." ] },
+    { t: "9. Make a requisition (request for items)", e: [
+      "Go to « Requisitions », then « + New requisition ».",
+      "Type the date, the department, your name and who the request is addressed to.",
+      "Part 1: tick the items from the app that you need and type the quantity requested. Use the search to find an item quickly.",
+      "Part 2: for an item that is not in the app, tap « + Add another item » and type its name, the unit and the quantity.",
+      "Tap « Save ». The requisition gets a number (for example REQ-2026-001).",
+      "In the list, tap « 📄 Word » for a file you can edit, « 📕 PDF » for a file to send, or « 🖨 Print ».",
+      "The document has boxes for the signature of the person who requests, the person who approves and the person who receives." ] },
+    { t: "10. Back up the data", e: [
+      "The data is kept on the device. Once a week, go to « Settings & backup » and tap « Download a backup ».",
+      "Keep this file in a safe place (USB key, e-mail).",
+      "To put the data back, or to copy it to another device: « Restore a backup… » and choose the file." ] },
+    { t: "11. Tips", e: [
+      "Record each stock in and each stock out on the same day.",
+      "Look at the « Dashboard » every morning: it shows the products that will expire and the stocks that are too low.",
+      "« Export (Excel) » gives a file to make a report." ] },
+  ],
+},
+rw: {
+  titre: "Imfashanyigisho y'ikoreshwa",
+  intro: "Iyi porogaramu ifasha gukurikirana ububiko bw'ivuriro: ibyinjiye, ibisohotse, amatariki yo kurangira n'ibikoresho. Kurikiza intambwe ziri hano hasi, uko zikurikirana.",
+  sections: [
+    { t: "1. Gufungura porogaramu no kwinjira", e: [
+      "Ubwa mbere, fungura konti: hitamo izina ukoresha n'ijambo ry'ibanga, andika ijambo ry'ibanga kabiri, hanyuma ukande « Fungura konti ».",
+      "Ubutaha, andika izina ukoresha n'ijambo ry'ibanga, hanyuma ukande « Injira ».",
+      "Kugira ngo ufunge porogaramu igihe ugiye, kanda ingufuri 🔒 iri hejuru. Inafunga yonyine nyuma y'iminota 30 idakoreshwa.",
+      "Bika neza ijambo ry'ibanga. Niba uryibagiwe, ugomba gusiba amakuru yo ku gikoresho hanyuma ukayagarura ukoresheje kopi y'ububiko." ] },
+    { t: "2. Gushyira porogaramu kuri mudasobwa cyangwa kuri telefoni", e: [
+      "Mudasobwa cyangwa telefoni ya Android: fungura aderesi ya porogaramu, kanda « 📲 Shyiramo » hejuru, hanyuma wemeze. Ikimenyetso (icone) kiragaragara.",
+      "iPhone: fungura aderesi muri Safari, kanda buto yo Gusangiza (Partager), hanyuma « Sur l'écran d'accueil ».",
+      "Imaze gushyirwamo, porogaramu ikora n'iyo nta interineti ihari." ] },
+    { t: "3. Guhitamo ururimi", e: [
+      "Hejuru kuri ecran, hitamo ururimi: Français, English, Ikinyarwanda cyangwa Kiswahili." ] },
+    { t: "4. Kongeramo ibicuruzwa", e: [
+      "Igicuruzwa ni ikintu ivuriro ribika: umuti, igipimisho (réactif), ibikoreshwa rimwe, n'ibindi.",
+      "Kugira ngo ushyiremo urutonde rwose rwa laboratwari icyarimwe: « Igenamiterere n'ububiko bwa kopi », hanyuma « Ongeramo urutonde rwa laboratwari ».",
+      "Kongeramo igicuruzwa kimwe: « Ibicuruzwa n'ububiko », hanyuma « + Igicuruzwa ». Andika izina, igipimo n'umubare wo kuburira (umubare muto ushoboka), hanyuma « Bika »." ] },
+    { t: "5. Kwandika ibyinjiye", e: [
+      "Iyo igicuruzwa kigeze, jya muri « Ibyinjiye », hanyuma « + Icyinjiye gishya ».",
+      "Hitamo igicuruzwa, andika nimero ya lot, itariki yakorewe, itariki yo kurangira n'umubare wakiriwe.",
+      "Kanda « Bika ». Ububiko bwiyongera bwonyine." ] },
+    { t: "6. Kwandika ibisohotse", e: [
+      "Iyo igicuruzwa gikoreshejwe cyangwa gitanzwe, jya muri « Ibisohotse », hanyuma « − Igisohotse gishya ».",
+      "Hitamo igicuruzwa: porogaramu ibanza kukwereka lot izarangira mbere.",
+      "Andika umubare n'impamvu (cyahawe umurwayi, gukoreshwa imbere, cyarangiye, cyatakaye…), hanyuma « Bika ». Ububiko bugabanuka bwonyine." ] },
+    { t: "7. Gukurikirana amatariki yo kurangira", e: [
+      "Icyatsi: igicuruzwa kizarangira nyuma y'amezi arenga 3. Nta kibazo.",
+      "Orange: hasigaye amezi 3 cyangwa munsi yayo. Banza ukoreshe iyi lot.",
+      "Umutuku: hasigaye ukwezi 1 cyangwa munsi yako. Witondere, gikoreshe ako kanya.",
+      "Umukara: igicuruzwa cyararangiye. Ntugikoreshe; andika igisohotse ufite impamvu « Cyarangiye ».",
+      "Igice « Itariki zo kurangira » cyerekana lot zose hakurikijwe ibara." ] },
+    { t: "8. Ibikoresho", e: [
+      "Jya muri « Ibikoresho », hanyuma « + Igikoresho gishya ». Hitamo serivisi (laboratwari, ubuvuzi bw'amenyo, ububyaza…), andika izina, uko kimeze n'itariki yo kugisuzuma ubutaha.",
+      "Kugira ngo wandike akazi kakozwe n'igikoresho, kanda « + Serivisi zakozwe »." ] },
+    { t: "9. Gukora ibisabwa (gusaba ibicuruzwa)", e: [
+      "Jya muri « Ibisabwa », hanyuma « + Ibisabwa bishya ».",
+      "Andika itariki, serivisi, izina ryawe n'uwo usaba.",
+      "Igice cya 1: shyira akamenyetso ku bicuruzwa byo muri porogaramu ukeneye, hanyuma wandike umubare usaba. Koresha gushakisha kugira ngo ubone igicuruzwa vuba.",
+      "Igice cya 2: ku gicuruzwa kitari muri porogaramu, kanda « + Ongeramo ikindi gicuruzwa », hanyuma wandike izina ryacyo, igipimo n'umubare.",
+      "Kanda « Bika ». Ibisabwa bihabwa nimero (urugero REQ-2026-001).",
+      "Ku rutonde, kanda « 📄 Word » ubone dosiye ushobora guhindura, « 📕 PDF » ubone dosiye yo kohereza, cyangwa « 🖨 Capa ».",
+      "Inyandiko ifite ahantu ho gusinyira usaba, uwemeza n'uwakira." ] },
+    { t: "10. Kubika kopi y'amakuru", e: [
+      "Amakuru abikwa ku gikoresho. Rimwe mu cyumweru, jya muri « Igenamiterere n'ububiko bwa kopi », hanyuma ukande « Kuramo kopi ».",
+      "Bika iyo dosiye ahantu hizewe (flash disk, e-mail).",
+      "Kugarura amakuru, cyangwa kuyashyira ku kindi gikoresho: « Garura kopi… », hanyuma uhitemo dosiye." ] },
+    { t: "11. Inama", e: [
+      "Andika buri cyinjiye na buri gisohotse uwo munsi nyine.",
+      "Reba « Incamake » buri gitondo: yerekana ibicuruzwa bigiye kurangira n'ububiko buri hasi cyane.",
+      "« Kohereza (Excel) » iguha dosiye yo gukora raporo." ] },
+  ],
+},
+sw: {
+  titre: "Mwongozo wa matumizi",
+  intro: "Programu hii inasaidia kufuatilia akiba ya kliniki: kinachoingia, kinachotoka, tarehe za kuisha muda na vifaa. Fuata hatua zilizo hapa chini, kwa mpangilio.",
+  sections: [
+    { t: "1. Kufungua programu na kuingia", e: [
+      "Mara ya kwanza, unda akaunti: chagua jina la mtumiaji na nenosiri, andika nenosiri mara mbili, kisha gusa « Unda akaunti ».",
+      "Mara zinazofuata, andika jina la mtumiaji na nenosiri, kisha gusa « Ingia ».",
+      "Ili kufunga programu unapoondoka, gusa kufuli 🔒 iliyo juu. Pia hujifunga yenyewe baada ya dakika 30 bila kutumika.",
+      "Hifadhi nenosiri vizuri. Ukilisahau, data za kifaa lazima zifutwe kisha zirudishwe kutoka kwa nakala ya akiba." ] },
+    { t: "2. Kusakinisha programu kwenye kompyuta au simu", e: [
+      "Kompyuta au simu ya Android: fungua anwani ya programu, gusa « 📲 Sakinisha » juu, kisha thibitisha. Aikoni inaonekana.",
+      "iPhone: fungua anwani kwenye Safari, gusa kitufe cha Kushiriki (Share), kisha « Add to Home Screen ».",
+      "Baada ya kusakinisha, programu inafanya kazi hata bila intaneti." ] },
+    { t: "3. Kuchagua lugha", e: [
+      "Juu ya skrini, chagua lugha: Français, English, Ikinyarwanda au Kiswahili." ] },
+    { t: "4. Kuongeza bidhaa", e: [
+      "Bidhaa ni kitu ambacho kliniki inahifadhi: dawa, kitendanishi, bidhaa ya matumizi, n.k.",
+      "Kuongeza orodha yote ya maabara mara moja: « Mipangilio na nakala », kisha « Ongeza orodha ya maabara ».",
+      "Kuongeza bidhaa moja: « Bidhaa na akiba », kisha « + Bidhaa ». Andika jina, kipimo na kiwango cha tahadhari (kiasi cha chini kabisa), kisha « Hifadhi »." ] },
+    { t: "5. Kuandika kinachoingia", e: [
+      "Bidhaa inapofika, nenda kwenye « Zilizoingia », kisha « + Upokeaji mpya ».",
+      "Chagua bidhaa, andika namba ya bechi, tarehe ya utengenezaji, tarehe ya kuisha muda na kiasi kilichopokelewa.",
+      "Gusa « Hifadhi ». Akiba inaongezeka yenyewe." ] },
+    { t: "6. Kuandika kinachotoka", e: [
+      "Bidhaa inapotumika au kutolewa, nenda kwenye « Zilizotoka », kisha « − Utoaji mpya ».",
+      "Chagua bidhaa: programu inapendekeza kwanza bechi inayoisha muda mapema zaidi.",
+      "Andika kiasi na sababu (imetolewa kwa mgonjwa, matumizi ya ndani, imeisha muda, imepotea…), kisha « Hifadhi ». Akiba inapungua yenyewe." ] },
+    { t: "7. Kufuatilia tarehe za kuisha muda", e: [
+      "Kijani: bidhaa itaisha muda baada ya zaidi ya miezi 3. Kila kitu kiko sawa.",
+      "Machungwa: imebaki miezi 3 au chini. Tumia bechi hii kwanza.",
+      "Nyekundu: umebaki mwezi 1 au chini. Kuwa makini, itumie mara moja.",
+      "Nyeusi: bidhaa imeisha muda. Usiitumie; andika utoaji wenye sababu « Imeisha muda ».",
+      "Kichupo cha « Kuisha muda » kinaonyesha bechi zote kwa rangi." ] },
+    { t: "8. Vifaa", e: [
+      "Nenda kwenye « Vifaa », kisha « + Kifaa kipya ». Chagua kitengo (maabara, meno, uzazi…), andika jina, hali yake na tarehe ya matengenezo yajayo.",
+      "Kuandika kazi iliyofanywa na kifaa, gusa « + Huduma zilizofanywa »." ] },
+    { t: "9. Kufanya ombi la bidhaa", e: [
+      "Nenda kwenye « Maombi », kisha « + Ombi jipya ».",
+      "Andika tarehe, kitengo, jina lako na ombi linapelekwa kwa nani.",
+      "Sehemu ya 1: weka alama kwenye bidhaa za programu unazohitaji na uandike kiasi kinachoombwa. Tumia utafutaji kupata bidhaa haraka.",
+      "Sehemu ya 2: kwa bidhaa ambayo haipo kwenye programu, gusa « + Ongeza bidhaa nyingine » na uandike jina lake, kipimo na kiasi.",
+      "Gusa « Hifadhi ». Ombi linapewa namba (kwa mfano REQ-2026-001).",
+      "Kwenye orodha, gusa « 📄 Word » kupata faili unayoweza kubadilisha, « 📕 PDF » kupata faili ya kutuma, au « 🖨 Chapisha ».",
+      "Hati ina nafasi za sahihi ya anayeomba, anayeidhinisha na anayepokea." ] },
+    { t: "10. Kuhifadhi nakala ya data", e: [
+      "Data zinahifadhiwa kwenye kifaa. Mara moja kwa wiki, nenda kwenye « Mipangilio na nakala » na ugusa « Pakua nakala ».",
+      "Hifadhi faili hiyo mahali salama (flash, barua pepe).",
+      "Kurudisha data, au kuzinakili kwenye kifaa kingine: « Rejesha nakala… » na uchague faili." ] },
+    { t: "11. Ushauri", e: [
+      "Andika kila kinachoingia na kila kinachotoka siku hiyo hiyo.",
+      "Angalia « Dashibodi » kila asubuhi: inaonyesha bidhaa zitakazoisha muda na akiba iliyo chini sana.",
+      "« Hamisha (Excel) » inakupa faili ya kutengeneza ripoti." ] },
+  ],
+},
+};
+
+</script>
+<script>
 /* Stock Clinique — gestion des stocks d'une clinique médicale
  * (quantités, numéros de lot et dates de péremption ; aucun montant d'argent).
  *
@@ -554,6 +851,7 @@ window.STOCK_TRADUCTIONS = out;
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockClinique.v1";
+const CLINIQUE_DEFAUT = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
 const TYPES_EQ = ["Appareil", "Équipement", "Instrument", "Mobilier", "Informatique", "Autre"];
@@ -570,9 +868,11 @@ const ONGLETS = [
   ["articles", "Articles & stock"],
   ["entrees", "Entrées"],
   ["sorties", "Sorties"],
+  ["requisitions", "Réquisitions"],
   ["peremptions", "Péremptions"],
   ["equipements", "Équipements"],
   ["reglages", "Réglages & sauvegarde"],
+  ["guide", "Guide"],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -581,8 +881,8 @@ const ONGLETS = [
 function vide() {
   return {
     version: 1,
-    reglages: { clinique: "Ma clinique", joursRouge: 30, joursOrange: 90, v2: true },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [],
+    reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true },
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [],
   };
 }
 /* L'application ne garde aucun montant d'argent : les anciens prix, coûts et
@@ -609,6 +909,7 @@ function charger() {
       /* Ancien réglage par défaut (2 mois) remplacé par 3 mois pour l'orange */
       if (d.reglages && !d.reglages.v2 && d.reglages.joursOrange === 60) d.reglages.joursOrange = 90;
       d.reglages = Object.assign(base.reglages, d.reglages || {}, { v2: true });
+      if (!d.reglages.clinique || d.reglages.clinique === "Ma clinique") d.reglages.clinique = CLINIQUE_DEFAUT;
       if (nettoyerArgent(d)) try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) { }
       return d;
     }
@@ -857,6 +1158,7 @@ VUES.accueil = () => {
     <button class="pri" data-act="nouvelleSortie">− Sortie de stock</button>
     <button data-act="nouvelArticle">+ Article</button>
     <button data-act="nouvelEquip">+ Équipement</button>
+    <button data-act="nouvelleReq">📝 Réquisition</button>
   </div>
   <h3>À surveiller en priorité</h3>
   ${urg.length ? tableLots(urg, false) : `<div class="card empty">${T("Aucun lot n'expire dans les {n} prochains jours.", { n: D.reglages.joursOrange })}</div>`}
@@ -864,6 +1166,14 @@ VUES.accueil = () => {
   <div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th class="n">En stock</th><th class="n">Seuil</th></tr></thead><tbody>
   ${bas.map(a => `<tr class="lr"><td>${esc(a.nom)}</td><td>${esc(a.categorie)}</td><td class="n">${fmtN(stockArticle(a.id))} ${esc(a.unite)}</td><td class="n">${fmtN(num(a.seuil))}</td></tr>`).join("")}
   </tbody></table></div>` : ""}`;
+};
+
+VUES.guide = () => {
+  const GS = window.STOCK_GUIDE || {}, G = GS[LANGUE] || GS.fr;
+  if (!G) return "";
+  return `<div class="guide"><h2>📘 ${esc(G.titre)}</h2><p class="sub">${esc(G.intro)}</p>
+  <div class="bar noprint"><button data-act="imprimer">🖨 Imprimer</button></div>
+  ${G.sections.map(x => `<section class="etape"><h3 style="margin:4px 0 6px">${esc(x.t)}</h3><ol>${x.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol></section>`).join("")}</div>`;
 };
 
 function legende() {
@@ -1010,6 +1320,7 @@ VUES.reglages = () => {
 const dlg = $("#dlg"), dlgForm = $("#dlgForm");
 let surValider = null;
 function ouvrir(html, valider) {
+  dlg.classList.remove("large");
   dlgForm.innerHTML = html + `<div class="foot" id="dlgFoot"></div>`;
   traduire(dlgForm);
   surValider = valider;
@@ -1195,6 +1506,289 @@ function ficheArticle(a) {
   <h3>Lots</h3>${legende()}
   ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.l.fabrication ? fmtD(x.l.fabrication) : "—"}</td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
   pied(`<button type="button" data-act="entreeArt" data-id="${a.id}">+ Entrée</button>${b.stock > 0 ? `<button type="button" data-act="sortieArt" data-id="${a.id}">− Sortie</button>` : ""}<button type="submit" class="pri">Fermer</button>`);
+}
+
+/* ------------------------------------------------------------------ */
+/* Réquisitions                                                        */
+/* ------------------------------------------------------------------ */
+const sansAccent = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const requisition = id => D.requisitions.find(r => r.id === id);
+function numeroReq(date) {
+  const y = String(date || aujourdhui()).slice(0, 4);
+  let max = 0; for (const r of D.requisitions) { const m = /^REQ-(\d{4})-(\d+)$/.exec(r.numero || ""); if (m && m[1] === y) max = Math.max(max, +m[2]); }
+  return `REQ-${y}-${String(max + 1).padStart(3, "0")}`;
+}
+const nomFichierReq = r => `requisition_${r.numero}`;
+VUES.requisitions = () => {
+  const L = [...D.requisitions].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.numero || "").localeCompare(a.numero || ""));
+  return `<h2>Réquisitions</h2>
+  <p class="sub">Demandez des articles : choisissez-les dans la liste de l'application et/ou ajoutez-en d'autres. Ensuite, téléchargez la réquisition en Word (modifiable) ou en PDF, ou imprimez-la.</p>
+  <div class="bar noprint"><button class="pri" data-act="nouvelleReq">+ Nouvelle réquisition</button></div>
+  ${L.length ? `<div class="tw"><table class="stack"><thead><tr><th>N°</th><th>Date</th><th>Service</th><th>Demandeur</th><th class="n">Articles</th><th>Actions</th></tr></thead><tbody>
+  ${L.map(r => `<tr><td><b>${esc(r.numero)}</b></td><td>${fmtD(r.date)}</td><td>${esc(T(r.service || ""))}</td><td>${esc(r.demandeur || "—")}</td><td class="n">${r.lignes.length}</td>
+  <td class="acts"><button class="sm" data-act="reqWord" data-id="${r.id}">📄 Word</button><button class="sm" data-act="reqPdf" data-id="${r.id}">📕 PDF</button><button class="sm" data-act="reqImprimer" data-id="${r.id}">🖨 Imprimer</button><button class="sm" data-act="editReq" data-id="${r.id}">Modifier</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">Aucune réquisition pour l'instant.</div>`}`;
+};
+const ligneLibre = (l = {}) => `<div class="reqLibre"><input class="lN" placeholder="${esc(T("Nom de l'article"))}" aria-label="${esc(T("Nom de l'article"))}" value="${esc(l.nom)}"><input class="lU" placeholder="${esc(T("Unité"))}" aria-label="${esc(T("Unité"))}" value="${esc(l.unite)}"><input class="lQ" type="number" min="0" step="any" inputmode="decimal" placeholder="${esc(T("Qté"))}" aria-label="${esc(T("Quantité demandée"))}" value="${esc(l.qte)}"><input class="lO" placeholder="${esc(T("Observation"))}" aria-label="${esc(T("Observation"))}" value="${esc(l.obs)}"><button type="button" class="sm" data-act="reqSupprLigne" aria-label="${esc(T("Retirer"))}" title="${esc(T("Retirer"))}">✕</button></div>`;
+function formReq(r) {
+  const n = !r;
+  r = r || { date: aujourdhui(), service: "Laboratoire", dest: T("Pharmacie / Magasin"), lignes: [] };
+  const deApp = new Map(r.lignes.filter(l => l.articleId && article(l.articleId)).map(l => [l.articleId, l]));
+  const libres = r.lignes.filter(l => !(l.articleId && article(l.articleId)));
+  const grp = a => a.section || a.categorie || "";
+  const arts = [...D.articles].sort((a, b) => grp(a).localeCompare(grp(b)) || a.nom.localeCompare(b.nom));
+  const groupes = [...new Set(arts.map(grp))].filter(Boolean);
+  ouvrir(`<h3>${n ? "Nouvelle réquisition" : esc(T("Modifier la réquisition {n}", { n: r.numero }))}</h3>${zoneErr}
+  <div class="f2"><label><span>Date *</span><input name="date" type="date" value="${esc(r.date)}"></label>
+  <label><span>Service demandeur</span><select name="service">${opts(SERVICES, r.service)}</select></label>
+  <label><span>Demandeur (nom)</span><input name="demandeur" value="${esc(r.demandeur)}"></label>
+  <label><span>Adressée à</span><input name="dest" value="${esc(r.dest)}"></label></div>
+  <h4 style="margin:6px 0">${T("1. Articles de l'application")} <span class="muted" id="reqCompte"></span></h4>
+  ${arts.length ? `<p class="muted" style="margin:0 0 6px">${T("Cochez l'article et écrivez la quantité demandée.")}</p>
+  <div class="reqFiltre"><input type="search" id="reqCherche" placeholder="${esc(T("Rechercher un article…"))}" aria-label="${esc(T("Rechercher un article…"))}"><select id="reqSec" aria-label="${esc(T("Section"))}"><option value="">${esc(T("Toutes les sections"))}</option>${groupes.map(g => `<option value="${esc(g)}">${esc(T(g))}</option>`).join("")}</select></div>
+  <div class="reqListe">${arts.map(a => { const l = deApp.get(a.id); return `<div class="reqArt${l ? " on" : ""}" data-q="${esc(sansAccent(a.nom + " " + (a.code || "") + " " + grp(a) + " " + T(grp(a))))}" data-s="${esc(grp(a))}"><label><input type="checkbox" class="reqC" data-id="${a.id}"${l ? " checked" : ""}><span><b>${esc(a.nom)}</b><small>${esc(T(grp(a)))} · ${esc(T("Stock : {q} {u}", { q: fmtN(stockArticle(a.id)), u: a.unite || "" }))}</small></span></label><input type="number" class="reqQ" min="0" step="any" inputmode="decimal" value="${l ? esc(l.qte) : ""}" placeholder="${esc(T("Qté"))}" aria-label="${esc(T("Quantité demandée"))} : ${esc(a.nom)}"></div>`; }).join("")}</div>`
+    : `<p class="muted">${T("Aucun article dans l'application : ajoutez les articles ci-dessous.")}</p>`}
+  <h4 style="margin:14px 0 6px">${T("2. Autres articles (pas encore dans l'application)")}</h4>
+  <div id="reqLibres">${(libres.length || arts.length ? libres : [{}]).map(ligneLibre).join("")}</div>
+  <button type="button" class="sm" data-act="reqLigne">+ Ajouter un autre article</button>
+  <label style="margin-top:12px"><span>Observation</span><textarea name="obs" rows="2">${esc(r.obs)}</textarea></label>`, v => {
+    const lignes = [];
+    for (const row of dlgForm.querySelectorAll(".reqArt")) {
+      const c = row.querySelector(".reqC"); if (!c.checked) continue;
+      const a = article(c.dataset.id), q = num(row.querySelector(".reqQ").value);
+      if (q <= 0) return T("Indiquez la quantité demandée pour « {a} ».", { a: a.nom });
+      lignes.push({ articleId: a.id, nom: a.nom, unite: a.unite || "", stock: stockArticle(a.id), qte: q, obs: (deApp.get(a.id) || {}).obs || "" });
+    }
+    for (const row of dlgForm.querySelectorAll(".reqLibre")) {
+      const g = k => row.querySelector(k).value.trim();
+      const nom = g(".lN"), u = g(".lU"), o = g(".lO"), q = num(g(".lQ"));
+      if (!nom && !u && !o && !g(".lQ")) continue;
+      if (!nom) return "Écrivez le nom de chaque article ajouté.";
+      if (q <= 0) return T("Indiquez la quantité demandée pour « {a} ».", { a: nom });
+      lignes.push({ nom, unite: u, qte: q, obs: o, stock: null });
+    }
+    if (!lignes.length) return "Choisissez au moins un article ou ajoutez-en un.";
+    if (!v.date) return "La date est obligatoire.";
+    const o = { date: v.date, service: v.service, demandeur: v.demandeur, dest: v.dest, obs: v.obs, lignes };
+    if (n) D.requisitions.push({ id: uid(), numero: numeroReq(v.date), ...o }); else Object.assign(r, o);
+    toast(n ? "Réquisition enregistrée. Téléchargez-la en Word ou en PDF, ou imprimez-la." : "Réquisition modifiée.");
+    if (onglet !== "requisitions") setTimeout(() => aller("requisitions"), 0);
+  });
+  pied(boutonsStd(n ? "" : "supprReq"));
+  dlgForm.dataset.id = r.id || "";
+  dlg.classList.add("large");
+  majCompteReq();
+}
+function filtrerReq() {
+  const q = sansAccent($("#reqCherche")?.value).trim(), s = $("#reqSec")?.value || "";
+  for (const r of dlgForm.querySelectorAll(".reqArt")) r.hidden = !!((q && !r.dataset.q.includes(q)) || (s && r.dataset.s !== s));
+}
+function majCompteReq() {
+  const k = dlgForm.querySelectorAll(".reqC:checked").length, z = $("#reqCompte");
+  if (z) z.textContent = k ? T("({n} choisi(s))", { n: k }) : "";
+  for (const r of dlgForm.querySelectorAll(".reqArt")) r.classList.toggle("on", r.querySelector(".reqC").checked);
+}
+dlgForm.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "reqCherche" || t.id === "reqSec") return filtrerReq();
+  if (t.classList.contains("reqQ")) { t.closest(".reqArt").querySelector(".reqC").checked = num(t.value) > 0; majCompteReq(); }
+  if (t.classList.contains("reqC")) { majCompteReq(); const q = t.closest(".reqArt").querySelector(".reqQ"); if (t.checked && !num(q.value)) q.focus(); }
+});
+dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
+
+/* Contenu commun du document (Word, PDF, impression), dans la langue choisie */
+function reqModele(r) {
+  return {
+    clinique: D.reglages.clinique || CLINIQUE_DEFAUT,
+    titre: T("RÉQUISITION D'ARTICLES"), numero: T("N° {n}", { n: r.numero }),
+    infos: [[T("Date"), fmtD(r.date)], [T("Service demandeur"), T(r.service || "")], [T("Demandeur"), r.demandeur || ""], [T("Adressée à"), r.dest || ""]],
+    entetes: [T("N°"), T("Article"), T("Unité"), T("Stock actuel"), T("Quantité demandée"), T("Quantité accordée"), T("Observation")],
+    lignes: r.lignes.map((l, i) => [String(i + 1), l.nom, l.unite || "", l.stock == null ? "—" : fmtN(l.stock), fmtN(num(l.qte)), "", l.obs || ""]),
+    obsTitre: T("Observation"), obs: r.obs || "",
+    signatures: [T("Demandé par"), T("Approuvé par"), T("Reçu par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
+    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), titreDoc: `${T("Réquisition")} ${r.numero}`,
+  };
+}
+const ALIGN_REQ = ["center", "left", "left", "right", "right", "right", "left"];
+
+/* --- Impression --- */
+function htmlReq(m) {
+  const al = i => ` style="text-align:${ALIGN_REQ[i]}"`;
+  return `<div class="docReq"><div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
+  <div class="dq-i">${m.infos.map(([a, b]) => `<div><b>${esc(a)} :</b> ${esc(b)}</div>`).join("")}</div>
+  <table><thead><tr>${m.entetes.map((h, i) => `<th${al(i)}>${esc(h)}</th>`).join("")}</tr></thead>
+  <tbody>${m.lignes.map(l => `<tr>${l.map((c, i) => `<td${al(i)}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+  ${m.obs ? `<p><b>${esc(m.obsTitre)} :</b> ${esc(m.obs)}</p>` : ""}
+  <div class="dq-s">${m.signatures.map(s => `<div><b>${esc(s)}</b>${m.champsSig.map(c => `<p>${esc(c)}</p>`).join("")}</div>`).join("")}</div>
+  <div class="dq-e">${esc(m.edite)}</div></div>`;
+}
+function imprimerReq(r) {
+  const z = $("#impression"); z.innerHTML = htmlReq(reqModele(r));
+  document.body.classList.add("imprReq");
+  const fin = () => { document.body.classList.remove("imprReq"); z.innerHTML = ""; window.removeEventListener("afterprint", fin); };
+  window.addEventListener("afterprint", fin);
+  window.print();
+}
+
+/* --- Word (.docx) : petit fichier ZIP fabriqué ici, sans bibliothèque --- */
+const TABLE_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = TABLE_CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function assembler(parts) { const u = new Uint8Array(parts.reduce((t, p) => t + p.length, 0)); let o = 0; for (const p of parts) { u.set(p, o); o += p.length; } return u; }
+function zipper(fichiers) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const [nom, txt] of fichiers) {
+    const n = enc.encode(nom), data = enc.encode(txt), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + data.length;
+  }
+  const taille = central.reduce((t, p) => t + p.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, fichiers.length, true); e.setUint16(10, fichiers.length, true); e.setUint32(12, taille, true); e.setUint32(16, off, true);
+  return assembler([...parts, ...central, new Uint8Array(e.buffer)]);
+}
+function docxReq(m) {
+  const x = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const run = (t, o = {}) => String(t ?? "").split("\n").map(p => `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b ? "<w:b/>" : ""}${o.c ? `<w:color w:val="${o.c}"/>` : ""}<w:sz w:val="${o.sz || 20}"/></w:rPr><w:t xml:space="preserve">${x(p)}</w:t></w:r>`).join("<w:r><w:br/></w:r>");
+  const para = (runs, o = {}) => `<w:p><w:pPr>${o.bord ? `<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="1450A3"/></w:pBdr>` : ""}<w:spacing w:before="${o.av || 0}" w:after="${o.ap ?? 80}"/>${o.jc ? `<w:jc w:val="${o.jc}"/>` : ""}</w:pPr>${runs}</w:p>`;
+  const bords = v => `<w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(b => `<w:${b} w:val="${v}" w:sz="4" w:space="0" w:color="555555"/>`).join("")}</w:tblBorders>`;
+  const table = (W, lignes) => `<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a, b) => a + b)}" w:type="dxa"/>${bords("single")}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${lignes}</w:tbl>`;
+  const cell = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fond ? `<w:shd w:val="clear" w:color="auto" w:fill="E6F2F3"/>` : ""}</w:tcPr>${para(run(t, { b: o.b, sz: o.sz || 18 }), { jc: o.jc, ap: o.ap ?? 0 })}</w:tc>`;
+  const W = [500, 3000, 1000, 1000, 1150, 1150, 2100];
+  const jc = i => ALIGN_REQ[i] === "right" ? "right" : ALIGN_REQ[i] === "center" ? "center" : "left";
+  const corps = [
+    para(run(m.clinique, { b: true, sz: 30, c: "1450A3" }), { jc: "center", bord: true, ap: 200 }),
+    para(run(m.titre, { b: true, sz: 28 }), { jc: "center", ap: 40 }),
+    para(run(m.numero, { sz: 22 }), { jc: "center", ap: 200 }),
+    ...m.infos.map(([a, b]) => para(run(a + " : ", { b: true, sz: 21 }) + run(b, { sz: 21 }), { ap: 60 })),
+    para("", { ap: 80 }),
+    table(W, `<w:tr><w:trPr><w:tblHeader/></w:trPr>${m.entetes.map((h, i) => cell(h, W[i], { b: true, fond: true, jc: jc(i) })).join("")}</w:tr>`
+      + m.lignes.map(l => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${l.map((c, i) => cell(c, W[i], { jc: jc(i) })).join("")}</w:tr>`).join("")),
+    m.obs ? para(run(m.obsTitre + " : ", { b: true, sz: 21 }) + run(m.obs, { sz: 21 }), { av: 200 }) : "",
+    para("", { ap: 200 }),
+    table([3300, 3300, 3300], `<w:tr><w:trPr><w:cantSplit/></w:trPr>${m.signatures.map(s => `<w:tc><w:tcPr><w:tcW w:w="3300" w:type="dxa"/></w:tcPr>${para(run(s, { b: true }), { ap: 160 })}${m.champsSig.map(c => para(run(c), { ap: 280 })).join("")}</w:tc>`).join("")}</w:tr>`),
+    para(run(m.edite, { sz: 16, c: "555555" }), { av: 160 }),
+  ].join("");
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  return zipper([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
+    ["docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${x(m.titreDoc)}</dc:title><dc:creator>${x(m.clinique)}</dc:creator></cp:coreProperties>`],
+    ["word/document.xml", doc],
+  ]);
+}
+
+/* --- PDF : écrit ici, polices Helvetica standard --- */
+const LARG_N = "278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500".split(",").map(Number), LARG_G = "278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556".split(",").map(Number);
+const WINANSI = { "€": 128, "‚": 130, "ƒ": 131, "„": 132, "…": 133, "†": 134, "‡": 135, "ˆ": 136, "‰": 137, "Š": 138, "‹": 139, "Œ": 140, "Ž": 142, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "˜": 152, "™": 153, "š": 154, "›": 155, "œ": 156, "ž": 158, "Ÿ": 159 };
+function ansi(s) {
+  let o = "";
+  for (const ch of String(s ?? "")) {
+    let c = ch.codePointAt(0);
+    if (c === 0x202f || c === 0xa0 || c === 9) c = 32; else if (WINANSI[ch]) c = WINANSI[ch]; else if (c > 255 || c < 32 || (c >= 127 && c < 160)) c = 63;
+    o += String.fromCharCode(c);
+  }
+  return o;
+}
+function largeur(s, g, t) { let w = 0; for (let i = 0; i < s.length; i++) w += (g ? LARG_G : LARG_N)[s.charCodeAt(i) - 32] || 556; return w * t / 1000; }
+function couper(texte, g, t, max) {
+  const out = [];
+  for (const par of String(texte ?? "").split("\n")) {
+    let ligne = "";
+    for (let mot of ansi(par).split(" ")) {
+      const essai = ligne ? ligne + " " + mot : mot;
+      if (largeur(essai, g, t) <= max) { ligne = essai; continue; }
+      if (ligne) out.push(ligne);
+      while (largeur(mot, g, t) > max && mot.length > 1) { let k = mot.length; while (k > 1 && largeur(mot.slice(0, k), g, t) > max) k--; out.push(mot.slice(0, k)); mot = mot.slice(k); }
+      ligne = mot;
+    }
+    out.push(ligne);
+  }
+  return out;
+}
+const chainePdf = s => "(" + s.replace(/[\\()]/g, "\\$&").replace(/[\x80-\xff]/g, c => "\\" + c.charCodeAt(0).toString(8).padStart(3, "0")) + ")";
+function pdfReq(m) {
+  const PW = 595.28, PH = 841.89, MG = 40, LW = PW - 2 * MG, pages = [];
+  let ops, y;
+  const page = () => { ops = []; pages.push(ops); y = PH - MG; };
+  const f = v => v.toFixed(2);
+  const ecrire = (s, x, yy, t, g) => ops.push(`BT /${g ? "F2" : "F1"} ${t} Tf ${f(x)} ${f(yy)} Td ${chainePdf(s)} Tj ET`);
+  const centre = (s, yy, t, g) => { for (const l of couper(s, g, t, LW)) { ecrire(l, MG + (LW - largeur(l, g, t)) / 2, yy, t, g); yy -= t * 1.25; } return yy; };
+  page();
+  ops.push("0.078 0.314 0.639 rg"); y = centre(m.clinique, y - 14, 15, true); ops.push("0 g");
+  ops.push(`0.078 0.314 0.639 RG 1.5 w ${f(MG)} ${f(y + 6)} m ${f(PW - MG)} ${f(y + 6)} l S 0 G 0.5 w`);
+  y = centre(m.titre, y - 18, 14, true);
+  y = centre(m.numero, y + 2, 11, false) - 10;
+  for (let i = 0; i < m.infos.length; i += 2) {
+    for (let j = 0; j < 2; j++) {
+      const it = m.infos[i + j]; if (!it) continue;
+      const x = MG + j * LW / 2, lab = ansi(it[0] + " : "), lw = largeur(lab, true, 10);
+      ecrire(lab, x, y, 10, true); ecrire(couper(it[1], false, 10, LW / 2 - lw - 10)[0] || "", x + lw, y, 10, false);
+    }
+    y -= 16;
+  }
+  y -= 6;
+  const W = [0.05, 0.29, 0.10, 0.10, 0.12, 0.12, 0.22].map(v => v * LW), TT = 9, HL = 11.5, PAD = 4;
+  const rangee = (cells, g) => {
+    const ls = cells.map((c, i) => couper(c, g, TT, W[i] - 2 * PAD)), h = Math.max(...ls.map(l => l.length)) * HL + 2 * PAD;
+    if (y - h < MG + 24) { page(); if (!g) rangee(m.entetes, true); }
+    if (g) ops.push(`0.902 0.949 0.953 rg ${f(MG)} ${f(y - h)} ${f(LW)} ${f(h)} re f 0 g`);
+    let x = MG;
+    cells.forEach((c, i) => {
+      ops.push(`${f(x)} ${f(y - h)} ${f(W[i])} ${f(h)} re S`);
+      ls[i].forEach((l, k) => { const lw = largeur(l, g, TT); ecrire(l, ALIGN_REQ[i] === "right" ? x + W[i] - PAD - lw : ALIGN_REQ[i] === "center" ? x + (W[i] - lw) / 2 : x + PAD, y - PAD - (k + 1) * HL + 2.8, TT, g); });
+      x += W[i];
+    });
+    y -= h;
+  };
+  rangee(m.entetes, true);
+  m.lignes.forEach(l => rangee(l, false));
+  if (m.obs) {
+    y -= 18; const lab = ansi(m.obsTitre + " : ");
+    const ls = couper(m.obs, false, 10, LW - largeur(lab, true, 10));
+    if (y - ls.length * 13 < MG + 24) { page(); y -= 10; }
+    ecrire(lab, MG, y, 10, true); ls.forEach((l, k) => ecrire(l, MG + largeur(lab, true, 10), y - k * 13, 10, false)); y -= (ls.length - 1) * 13;
+  }
+  y -= 22;
+  if (y - 100 < MG + 20) page();
+  const bw = LW / 3;
+  m.signatures.forEach((s, i) => {
+    const x = MG + i * bw;
+    ops.push(`${f(x)} ${f(y - 100)} ${f(bw)} 100 re S`);
+    ecrire(couper(s, true, 10, bw - 10)[0], x + 6, y - 15, 10, true);
+    m.champsSig.forEach((c, k) => ecrire(couper(c, false, 9.5, bw - 10)[0], x + 6, y - 40 - k * 24, 9.5, false));
+  });
+  pages.forEach((p, i) => {
+    ops = p;
+    ecrire(ansi(m.edite), MG, 24, 8, false);
+    const pg = ansi(T("Page {i} / {n}", { i: i + 1, n: pages.length }));
+    ecrire(pg, PW - MG - largeur(pg, false, 8), 24, 8, false);
+  });
+  const objs = [];
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  objs[5] = `<< /Title ${chainePdf(ansi(m.titreDoc))} /Author ${chainePdf(ansi(m.clinique))} /Producer (Stock Clinique) >>`;
+  const kids = [];
+  pages.forEach((p, i) => {
+    const pid = 6 + 2 * i, cid = pid + 1, s = p.join("\n");
+    kids.push(pid + " 0 R");
+    objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`;
+    objs[cid] = `<< /Length ${s.length} >>\nstream\n${s}\nendstream`;
+  });
+  objs[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${pages.length} >>`;
+  let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"; const pos = [];
+  for (let i = 1; i < objs.length; i++) { pos[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + pos.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const u = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
+  return u;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1396,7 +1990,14 @@ document.addEventListener("click", ev => {
     filtrePer: () => { filtres.perC = id; rendre(); },
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
-    imprimer: () => window.print(),
+    imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
+    nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
+    supprReq: () => { const r = requisition(cur); confirmer(T("Supprimer la réquisition {n} ? Cette action est définitive.", { n: r.numero }), () => { D.requisitions = D.requisitions.filter(x => x.id !== r.id); toast("Réquisition supprimée."); }); },
+    reqLigne: () => { $("#reqLibres").insertAdjacentHTML("beforeend", ligneLibre()); const l = [...dlgForm.querySelectorAll(".reqLibre .lN")].pop(); if (l) l.focus(); },
+    reqSupprLigne: () => b.closest(".reqLibre").remove(),
+    reqWord: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".docx", docxReq(reqModele(r)), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Réquisition téléchargée en Word (modifiable)."); },
+    reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pdfReq(reqModele(r)), "application/pdf"); toast("Réquisition téléchargée en PDF."); },
+    reqImprimer: () => imprimerReq(requisition(id)),
     langue: () => changerLangue(id),
     sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
     restaurer: () => $("#fichierImport").click(),
@@ -1467,7 +2068,7 @@ document.addEventListener("submit", ev => {
   if (ev.target.id !== "formReglages") return;
   ev.preventDefault();
   const f = new FormData(ev.target), r = D.reglages;
-  r.clinique = String(f.get("clinique") || "").trim() || "Ma clinique";
+  r.clinique = String(f.get("clinique") || "").trim() || CLINIQUE_DEFAUT;
   r.joursRouge = Math.max(1, Math.round(num(f.get("joursRouge"))) || 30);
   r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 90);
   sauver(); rendre(); toast("Réglages enregistrés.");
@@ -1537,7 +2138,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
 /* Enregistrement en ligne (quand l'application est ouverte dans Claude) */
 /* ------------------------------------------------------------------ */
 let NUAGE = null, DL = null, attenteNuage = false, enCours = false, relancer = false, minuterie = null;
-const COLS = ["articles", "lots", "sorties", "equipements", "utilisations"];
+const COLS = ["articles", "lots", "sorties", "equipements", "utilisations", "requisitions"];
 const distant = {}; let synchro = {};
 const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
 let dernierEtat = "";
@@ -1577,6 +2178,7 @@ function appliquerNuage() {
   const d = vide();
   const cfg = distant.config && distant.config.get("reglages");
   if (cfg) d.reglages = Object.assign(d.reglages, cfg);
+  const nomChange = !d.reglages.clinique || d.reglages.clinique === "Ma clinique"; if (nomChange) d.reglages.clinique = CLINIQUE_DEFAUT;
   synchro = {};
   if (cfg) synchro["config/reglages"] = stable(cfg);
   for (const c of COLS) for (const [id, x] of distant[c] || []) { d[c].push(Object.assign({}, x)); synchro[c + "/" + id] = stable(x); }
@@ -1584,7 +2186,7 @@ function appliquerNuage() {
   const aNettoyer = nettoyerArgent(D);
   try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
   rendre();
-  if (aNettoyer) planifierSync();
+  if (aNettoyer || nomChange) planifierSync();
 }
 async function demarrerNuage() {
   if (!window.claude || typeof window.claude.use !== "function") return;
@@ -1624,7 +2226,7 @@ demarrerNuage();
 let jour = aujourdhui();
 setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); if (!dlg.open) rendre(); } }, 60000);
 
-window.StockClinique = { donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
+window.StockClinique = { docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
 }
 
 </script>

@@ -1,4 +1,4 @@
-# Stock Clinique — gestion des stocks d'une clinique médicale
+# Stock Clinique — CLINIQUE LA MEDICALE / NGOMA BRANCH
 
 Application web installable (PWA) : fonctionne sur **ordinateur** (Windows, Mac, Linux)
 et sur **téléphone** (Android, iPhone), **sans internet** une fois ouverte une première fois.
@@ -23,6 +23,13 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
   état, quantité, prochaine maintenance ; nombre d'actes réalisés avec chaque appareil.
 - **Aucun montant d'argent** : l'application ne gère que les quantités, les lots et les dates de péremption.
   Les prix et coûts saisis dans une ancienne version sont effacés automatiquement à l'ouverture.
+- **Réquisitions** (onglet *Réquisitions*) : cocher les articles de l'application et écrire la quantité demandée,
+  et/ou ajouter des articles qui ne sont pas encore dans l'application. Chaque réquisition reçoit un numéro
+  (REQ-2026-001…) et se télécharge en **Word (.docx, modifiable)**, en **PDF**, ou s'imprime directement.
+  Le document contient : nom de la clinique, service, demandeur, tableau (stock actuel, quantité demandée,
+  quantité accordée à remplir, observation) et cases de signature (demandé par, approuvé par, reçu par).
+- **Guide d'utilisation** : onglet *Guide* dans l'application (dans la langue choisie, imprimable), et fichiers
+  `guide/GUIDE-UTILISATION.docx`, `.pdf` et `.md` en français, kinyarwanda, anglais et kiswahili.
 - **Exports Excel (CSV)**, impression, **sauvegarde / restauration** (fichier JSON) — c'est aussi le moyen
   de transférer les données d'un ordinateur vers un téléphone.
 
@@ -31,6 +38,12 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 L'application est disponible en **français, anglais, kinyarwanda et kiswahili** : sélecteur en haut à droite,
 ou *Réglages → Langue*. Le choix est mémorisé sur chaque appareil. Les traductions sont dans `langues.js`
 (clé = texte français) ; les traductions kinyarwanda et kiswahili gagnent à être relues par un locuteur natif.
+
+## Sans internet
+
+Une fois installée (ou ouverte une première fois depuis son adresse), l'application fonctionne **sans internet** :
+tout est enregistré dans l'appareil. Le fichier `StockClinique.html` marche aussi sans internet.
+Seule la version ouverte dans Claude a besoin d'internet (elle partage les données entre appareils).
 
 ## Installer en 2 clics
 
@@ -65,7 +78,7 @@ le bouton 🔒 en haut verrouille tout de suite. *Réglages → Compte* permet d
 
 ## Fichier unique
 
-`StockClinique.html` contient toute l'application dans un seul fichier : il suffit de l'ouvrir par
+`StockClinique.html` contient toute l'application (avec le guide) dans un seul fichier : il suffit de l'ouvrir par
 double-clic, sur n'importe quel ordinateur, sans internet. Il est régénéré à partir de `index.html` et `app.js`.
 
 Ouvert dans Claude (page publiée), il enregistre les données **en ligne** : le même lien donne les mêmes

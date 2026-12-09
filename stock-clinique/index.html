@@ -100,6 +100,26 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
 header.top .inst{min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;background:#fff;color:var(--pri);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
 .connexion{max-width:420px;margin:6vh auto 0}.connexion form label{display:block}
 body.verrouille #tabs,body.verrouille #btnVerrou{display:none}
+#nomClinique{background:#fff;color:#1450a3;padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:.2px}
+dialog.large{width:min(920px,96vw)}
+.reqFiltre{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
+.reqListe{max-height:min(44vh,420px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.reqArt{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}.reqArt[hidden]{display:none}
+.reqArt>label{flex:1;display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:15px;cursor:pointer}
+.reqArt input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pri)}
+.reqArt small{display:block;color:var(--mute);font-size:13px}.reqArt .reqQ{width:100px;flex:none}.reqArt.on{background:var(--soft)}
+.reqLibre{display:grid;grid-template-columns:2fr 1fr 90px 1.5fr auto;gap:6px;margin-bottom:6px;align-items:center}
+@media(max-width:600px){.reqFiltre{grid-template-columns:1fr}.reqLibre{grid-template-columns:1fr 1fr;padding:8px;border:1px solid var(--line);border-radius:10px}.reqLibre .lN,.reqLibre .lO{grid-column:1/-1}}
+#impression{display:none}
+.docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
+.docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
+.docReq .dq-i{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px}
+.docReq table{border-collapse:collapse;width:100%;font-size:10pt}.docReq th,.docReq td{border:1px solid #555;padding:4px 6px;color:#000;background:#fff;font-size:10pt}
+.docReq th{background:#e6f2f3;font-weight:700}.docReq thead{display:table-header-group}.docReq tr{break-inside:avoid}
+.docReq .dq-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;break-inside:avoid}.docReq .dq-s>div{border:1px solid #555;padding:6px 8px;min-height:110px}.docReq .dq-s p{margin:14px 0 0}
+.docReq .dq-e{font-size:8pt;margin-top:10px;color:#444}
+.guide h3{color:var(--pri)}.guide li{margin:5px 0}.guide .etape{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+@media print{body.imprReq>*:not(#impression){display:none!important}body.imprReq #impression{display:block}#nomClinique{padding:0}}
 @media print{header.top,.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}main{padding:0}.card,.tw{border-color:#999}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i]?.textContent)||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -117,10 +137,12 @@ body.verrouille #tabs,body.verrouille #btnVerrou{display:none}
 <main id="vue" tabindex="-1"></main>
 
 <dialog id="dlg"><form id="dlgForm" method="dialog" novalidate></form></dialog>
+<div id="impression"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fichierImport" accept=".json,application/json" hidden>
 
 <script src="langues.js"></script>
+<script src="guide.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
