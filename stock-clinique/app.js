@@ -1715,7 +1715,7 @@ function ouvrirAbonnement(motif) {
   if (mtn.code) moyens.push(momo("MTN Mobile Money (MoMo)", mtn.code, mtn.nom, mtn.ussd));
   if (air.numero) moyens.push(momo("Airtel Money", air.numero, air.nom, air.ussd));
   if (/^https:\/\//.test(carte.lien || "")) moyens.push(`<div class="moyen"><b>${T("Carte Visa / Mastercard")}</b><div><a class="btn" href="${esc(carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div></div>`);
-  const contact = [ABO.telephone && `📞 ${esc(ABO.telephone)}`, ABO.email && `✉ ${esc(ABO.email)}`].filter(Boolean).join(" · ");
+  const contact = [ABO.telephone && `<a href="tel:${esc(String(ABO.telephone).replace(/[^\d+]/g, ""))}">📞 ${esc(ABO.telephone)}</a>`, ABO.email && `✉ ${esc(ABO.email)}`].filter(Boolean).join(" · ");
   const etatTxt = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
   ouvrir(`<h3>💳 ${T("Abonnement")}</h3>${motif ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${esc(T(motif))}</div>` : ""}${zoneErr}
   <p style="margin-top:0"><b>${esc(cl)}</b><br>${esc(etatTxt)} ${a.etat === "expire" ? `<b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>

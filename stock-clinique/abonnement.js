@@ -7,8 +7,8 @@
    ================================================================ */
 window.STOCK_ABONNEMENT = {
   fournisseur: "",          // votre nom ou celui de votre entreprise
-  whatsapp: "",             // votre numéro WhatsApp, format international sans + ni espaces, ex. 250788123456
-  telephone: "",            // numéro à appeler, ex. +250 788 123 456
+  whatsapp: "250789437134", // votre numéro WhatsApp, format international sans + ni espaces, ex. 250788123456
+  telephone: "+250 789 437 134", // numéro à appeler, ex. +250 788 123 456
   email: "",                // facultatif
 
   essaiJours: 30,           // essai gratuit à la première ouverture
