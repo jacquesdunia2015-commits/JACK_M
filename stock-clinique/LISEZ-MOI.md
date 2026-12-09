@@ -46,6 +46,14 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 - **Exports Excel (CSV)**, impression, **sauvegarde / restauration** (fichier JSON) — c'est aussi le moyen
   de transférer les données d'un ordinateur vers un téléphone.
 
+## Guide d'utilisation dans l'application
+
+Le bouton **📘 Guide**, en haut de l'écran (visible même avant la connexion), ouvre le guide :
+choix de la langue (français, kinyarwanda, anglais, swahili), sommaire cliquable, et boutons pour
+**télécharger le guide complet en PDF ou en Word** (les 4 langues). Dans `StockClinique.html`, ces fichiers
+sont intégrés : le téléchargement marche aussi sans internet. Le fichier unique se refait avec
+`python3 fabriquer-fichier-unique.py`.
+
 ## Langues
 
 L'application est disponible en **français, anglais, kinyarwanda et kiswahili** : sélecteur en haut à droite,

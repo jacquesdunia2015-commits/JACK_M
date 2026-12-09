@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Fabrique StockClinique.html : un seul fichier qui marche sans serveur ni internet.
+Il contient index.html, les scripts, l'icône et le guide (PDF et Word) intégrés.
+Usage : python3 fabriquer-fichier-unique.py  (depuis le dossier stock-clinique)"""
+import base64, json, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
+s = open('index.html', encoding='utf-8').read()
+s = s.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace('<link rel="apple-touch-icon" href="icone-192.png">\n', '')
+s = s.replace('<link rel="icon" href="icone.svg" type="image/svg+xml">', '<link rel="icon" href="data:image/svg+xml;base64,' + b64('icone.svg') + '" type="image/svg+xml">')
+guide = {'pdf': b64('guide/GUIDE-UTILISATION.pdf'), 'docx': b64('guide/GUIDE-UTILISATION.docx')}
+for f in ['langues.js', 'guide.js', 'abonnement.js', 'app.js']:
+    a = f'<script src="{f}"></script>'
+    assert a in s, a
+    js = open(f, encoding='utf-8').read().replace('</script', '<\\/script')
+    if f == 'guide.js':
+        js += '\nwindow.GUIDE_FICHIERS = ' + json.dumps(guide) + ';'
+    s = s.replace(a, '<script>\n' + js + '\n</script>')
+open('StockClinique.html', 'w', encoding='utf-8').write(s)
+print('StockClinique.html :', len(s.encode()) // 1024, 'Ko')

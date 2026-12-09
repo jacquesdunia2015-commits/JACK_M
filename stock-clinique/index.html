@@ -129,6 +129,9 @@ table.rap td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .docReq th{background:#e6f2f3;font-weight:700}.docReq thead{display:table-header-group}.docReq tr{break-inside:avoid}
 .docReq .dq-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;break-inside:avoid}.docReq .dq-s>div{border:1px solid #555;padding:6px 8px;min-height:110px}.docReq .dq-s p{margin:14px 0 0}
 .docReq .dq-e{font-size:8pt;margin-top:10px;color:#444}
+.guide .sommaire{margin:10px 0}.guide .sommaire ol{margin:6px 0 0;padding-inline-start:22px;columns:2 260px}.guide .sommaire li{margin:3px 0;break-inside:avoid}
+button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri);text-decoration:underline;cursor:pointer;font:inherit;text-align:start}
+.guide .guideDl{margin:10px 0;border-left:5px solid var(--pri)}.guide .etape{scroll-margin-top:120px}
 .guide h3{color:var(--pri)}.guide li{margin:5px 0}.guide .etape{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
 @media print{body.imprReq>*:not(#impression){display:none!important}body.imprReq #impression{display:block}#nomClinique{padding:0}}
 @media print{header.top,.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}main{padding:0}.card,.tw{border-color:#999}}
@@ -141,7 +144,7 @@ table.rap td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#0b5d63"/></svg>
     <h1 id="nomClinique">Stock Clinique</h1>
     <span class="sp"></span>
-    <small id="etatSync" aria-live="polite"></small><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
+    <small id="etatSync" aria-live="polite"></small><button type="button" id="btnGuide" class="inst" data-act="ouvrirGuide" title="Guide d'utilisation">📘 Guide</button><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
   </div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>

@@ -120,7 +120,7 @@ function dateLongue(d) {
 /* Traduit les textes fixes d'un morceau de page (titres, boutons, colonnes, listes…) */
 function traduire(racine) {
   if (LANGUE === "fr" || !racine) return;
-  const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && /^(TEXTAREA|SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && (/^(TEXTAREA|SCRIPT|STYLE)$/.test(n.parentNode.nodeName) || n.parentNode.closest?.(".notr")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
   for (const n of nodes) {
     const v = n.nodeValue, k = v.trim(); if (!k) continue;
@@ -332,13 +332,39 @@ VUES.accueil = () => {
   </tbody></table></div>` : ""}`;
 };
 
-VUES.guide = () => {
-  const GS = window.STOCK_GUIDE || {}, G = GS[LANGUE] || GS.fr;
+/* Guide : lisible dans les 4 langues, sommaire cliquable, téléchargeable en PDF et Word */
+const LANGUES_GUIDE = [["fr", "Français"], ["rw", "Ikinyarwanda"], ["en", "English"], ["sw", "Kiswahili"]];
+function htmlGuide(dansDialogue) {
+  const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
   if (!G) return "";
-  return `<div class="guide"><h2>📘 ${esc(G.titre)}</h2><p class="sub">${esc(G.intro)}</p>
-  <div class="bar noprint"><button data-act="imprimer">🖨 Imprimer</button></div>
-  ${G.sections.map(x => `<section class="etape"><h3 style="margin:4px 0 6px">${esc(x.t)}</h3><ol>${x.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol></section>`).join("")}</div>`;
-};
+  return `<div class="guide" lang="${l}"><h2>📘 ${esc(G.titre)}</h2>
+  <div class="bar noprint guideLangues">${LANGUES_GUIDE.filter(([k]) => GS[k]).map(([k, n]) => `<button type="button" class="sm${k === l ? " pri" : ""}" data-act="guideLangue" data-id="${k}" lang="${k}">${n}</button>`).join("")}</div>
+  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger le guide complet (4 langues)"))}</b>
+  <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button><button type="button" data-act="guideDl" data-id="docx">📄 Word</button>${dansDialogue ? "" : `<button type="button" data-act="imprimer">🖨 Imprimer</button>`}</div></div>
+  <p class="sub notr">${esc(G.intro)}</p>
+  <nav class="card sommaire noprint notr"><b>${esc(T("Sommaire"))}</b><ol>${G.sections.map((x, i) => `<li><button type="button" class="lien" data-act="guideAller" data-id="${i}">${esc(x.t.replace(/^\d+\.\s*/, ""))}</button></li>`).join("")}</ol></nav>
+  <div class="notr">${G.sections.map((x, i) => `<section class="etape" id="guide-${i}"><h3 style="margin:4px 0 6px">${esc(x.t)}</h3><ol>${x.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol></section>`).join("")}</div></div>`;
+}
+VUES.guide = () => htmlGuide(false);
+function ouvrirGuide() {
+  if (ouvert) return aller("guide");
+  ouvrir(htmlGuide(true), () => true);
+  pied(`<button type="submit" class="pri">Fermer</button>`);
+  dlg.classList.add("large");
+}
+/* Fichiers du guide : intégrés dans le fichier unique (GUIDE_FICHIERS), sinon lus dans le dossier guide/ */
+const TYPES_GUIDE = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+async function telechargerGuide(f) {
+  const nom = "Guide-utilisation-Stock-Clinique." + f;
+  try {
+    let u;
+    const b64 = window.GUIDE_FICHIERS && window.GUIDE_FICHIERS[f];
+    if (b64) { const s = atob(b64); u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); }
+    else { const r = await fetch("guide/GUIDE-UTILISATION." + f); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
+    telecharger(nom, u, TYPES_GUIDE[f]);
+    toast(f === "pdf" ? "Guide téléchargé en PDF." : "Guide téléchargé en Word.");
+  } catch (e) { toast("Le fichier du guide n'est pas disponible ici. Ouvrez l'application avec internet une fois, puis réessayez."); }
+}
 
 function legende() {
   const r = D.reglages;
@@ -1324,7 +1350,7 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-o],[data-act]"); if (!b) return;
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
-  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler"].includes(act) && !(dlg.open && act === "annuler")) return;
+  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl"].includes(act) && !(dlg.open && act === "annuler")) return;
   if (lectureSeule() && !ACTIONS_LECTURE.has(act)) return ouvrirAbonnement("Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.");
   const actions = {
     annuler: fermer,
@@ -1362,6 +1388,10 @@ document.addEventListener("click", ev => {
     reqWord: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".docx", docxReq(reqModele(r)), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Réquisition téléchargée en Word (modifiable)."); },
     reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pdfReq(reqModele(r)), "application/pdf"); toast("Réquisition téléchargée en PDF."); },
     reqImprimer: () => imprimerReq(requisition(id)),
+    ouvrirGuide: () => ouvrirGuide(),
+    guideLangue: () => { filtres.guideL = id; if (dlg.open && !ouvert) { const z = dlgForm.querySelector(".guide"); z.outerHTML = htmlGuide(true); traduire(dlgForm.querySelector(".guide")); } else rendre(); },
+    guideAller: () => { const z = document.getElementById("guide-" + id); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); },
+    guideDl: () => telechargerGuide(id),
     rapAller: () => { filtres.rapT = id; aller("rapports"); },
     rapType: () => { filtres.rapT = id; rendre(); },
     rapPer: () => { filtres.rapK = id; filtres.rapO = 0; rendre(); },
@@ -1711,7 +1741,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }

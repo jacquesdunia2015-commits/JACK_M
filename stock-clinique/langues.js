@@ -571,6 +571,14 @@ const L = {
 "Rapport téléchargé pour Excel.": ["Report downloaded for Excel.", "Raporo yakuwemo ya Excel.", "Ripoti imepakuliwa kwa Excel."],
 "Rapport téléchargé en Word (modifiable).": ["Report downloaded in Word (editable).", "Raporo yakuwemo muri Word (ishobora guhindurwa).", "Ripoti imepakuliwa kwa Word (inayoweza kubadilishwa)."],
 "Rapport téléchargé en PDF.": ["Report downloaded in PDF.", "Raporo yakuwemo muri PDF.", "Ripoti imepakuliwa kwa PDF."],
+/* ---- Guide téléchargeable ---- */
+"📘 Guide": ["📘 Guide", "📘 Imfashanyigisho", "📘 Mwongozo"],
+"Guide d'utilisation": ["User guide", "Imfashanyigisho y'ikoreshwa", "Mwongozo wa matumizi"],
+"Télécharger le guide complet (4 langues)": ["Download the full guide (4 languages)", "Kuramo imfashanyigisho yose (indimi 4)", "Pakua mwongozo kamili (lugha 4)"],
+"Sommaire": ["Contents", "Ibikubiyemo", "Yaliyomo"],
+"Guide téléchargé en PDF.": ["Guide downloaded in PDF.", "Imfashanyigisho yakuwemo muri PDF.", "Mwongozo umepakuliwa kwa PDF."],
+"Guide téléchargé en Word.": ["Guide downloaded in Word.", "Imfashanyigisho yakuwemo muri Word.", "Mwongozo umepakuliwa kwa Word."],
+"Le fichier du guide n'est pas disponible ici. Ouvrez l'application avec internet une fois, puis réessayez.": ["The guide file is not available here. Open the app once with internet, then try again.", "Dosiye y'imfashanyigisho ntiboneka hano. Fungura porogaramu rimwe ufite interineti, hanyuma wongere ugerageze.", "Faili ya mwongozo haipatikani hapa. Fungua programu mara moja ukiwa na intaneti, kisha ujaribu tena."],
 };
 const out = {};
 for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };
