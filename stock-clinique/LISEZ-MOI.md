@@ -32,16 +32,36 @@ L'application est disponible en **français, anglais, kinyarwanda et kiswahili**
 ou *Réglages → Langue*. Le choix est mémorisé sur chaque appareil. Les traductions sont dans `langues.js`
 (clé = texte français) ; les traductions kinyarwanda et kiswahili gagnent à être relues par un locuteur natif.
 
-## Utilisation
+## Installer en 2 clics
 
-- En ligne : une fois la branche fusionnée dans `main`, l'application est publiée à
-  `https://jacquesdunia2015-commits.github.io/JACK_M/stock-clinique/`.
-  Ouvrir ce lien, puis « Ajouter à l'écran d'accueil » (téléphone) ou l'icône d'installation (ordinateur).
-- En local : `python3 -m http.server 8080` dans ce dossier, puis ouvrir `http://localhost:8080`.
-  On peut aussi ouvrir `index.html` directement (double-clic) : tout fonctionne, sauf l'installation en icône.
+Adresse (active une fois la branche fusionnée dans `main`) :
+`https://jacquesdunia2015-commits.github.io/JACK_M/stock-clinique/`
 
-⚠ Les données sont enregistrées dans le navigateur de chaque appareil : faites des sauvegardes régulières
-(*Réglages & sauvegarde → Télécharger une sauvegarde*).
+- **Ordinateur (Chrome, Edge) et téléphone Android** : ouvrir l'adresse, cliquer sur **📲 Installer** en haut,
+  puis confirmer. L'application a ensuite son icône et s'ouvre sans internet.
+- **iPhone / iPad (Safari)** : Apple impose *Partager → Sur l'écran d'accueil* (le bouton 📲 Installer l'explique).
+- **Mac (Safari)** : *Fichier → Ajouter au Dock*.
+- *Réglages → Installer l'application* affiche aussi un **QR code** à scanner avec le téléphone.
+
+En local : `python3 -m http.server 8080` dans ce dossier, puis `http://localhost:8080`.
+On peut aussi ouvrir `index.html` ou `StockClinique.html` par double-clic : tout fonctionne, sauf l'installation en icône.
+
+⚠ Sur la version installée, les données sont enregistrées sur chaque appareil : faites des sauvegardes régulières
+(*Réglages → Télécharger une sauvegarde*) ; elles servent aussi à passer les données d'un appareil à l'autre.
+
+## Nom d'utilisateur et mot de passe
+
+À la première ouverture, l'application demande de **créer un compte** (nom d'utilisateur d'au moins 3 caractères,
+mot de passe d'au moins 6). Ensuite, ils sont demandés **à chaque ouverture** et après **30 minutes sans activité** ;
+le bouton 🔒 en haut verrouille tout de suite. *Réglages → Compte* permet de changer le nom ou le mot de passe.
+
+- Le mot de passe n'est jamais enregistré en clair (empreinte PBKDF2-SHA-256, 150 000 itérations, sel aléatoire).
+- C'est une protection d'accès sur l'appareil, pas un chiffrement des données : une personne experte ayant
+  l'appareil en main pourrait lire les données du navigateur.
+- **Mot de passe oublié** : la seule solution est d'effacer le compte et les données de l'appareil, puis de
+  restaurer une sauvegarde. Dans la version en ligne (Claude), seules les informations du compte de l'appareil
+  sont effacées, les données partagées sont conservées.
+- Chaque appareil a son propre compte.
 
 ## Fichier unique
 

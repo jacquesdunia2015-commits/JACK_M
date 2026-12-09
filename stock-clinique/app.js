@@ -197,6 +197,44 @@ function bilanEquip(e) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Compte : nom d'utilisateur et mot de passe                          */
+/* ------------------------------------------------------------------ */
+/* L'application n'a pas de serveur : le mot de passe est vérifié sur
+   l'appareil. Seule son empreinte (PBKDF2-SHA-256, salée) est gardée, jamais
+   le mot de passe lui-même. Ce verrou empêche un tiers d'ouvrir l'application ;
+   il ne chiffre pas les données enregistrées dans le navigateur. */
+const CLE_COMPTE = "stockClinique.compte", CLE_SESSION = "stockClinique.session";
+const DELAI_VERROU = 30 * 60 * 1000; /* verrouillage après 30 min sans activité */
+const lireCompte = () => { try { const c = JSON.parse(localStorage.getItem(CLE_COMPTE) || "null"); return c && c.user && c.hash ? c : null; } catch (e) { return null; } };
+let ouvert = !!lireCompte() && (() => { try { return sessionStorage.getItem(CLE_SESSION) === lireCompte().hash; } catch (e) { return false; } })();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+async function empreinte(mdp, sel, iter) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sel), iterations: iter }, k, 256));
+}
+async function enregistrerCompte(user, mdp) {
+  const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
+  const c = { user, sel, iter, hash: await empreinte(mdp, sel, iter) };
+  localStorage.setItem(CLE_COMPTE, JSON.stringify(c));
+  return c;
+}
+async function verifier(user, mdp) {
+  const c = lireCompte(); if (!c) return false;
+  return c.user.toLowerCase() === user.trim().toLowerCase() && await empreinte(mdp, c.sel, c.iter) === c.hash;
+}
+function ouvrirSession(c) { ouvert = true; try { sessionStorage.setItem(CLE_SESSION, c.hash); } catch (e) { } activite(); rendre(); }
+function verrouiller() {
+  ouvert = false; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
+  if (dlg.open) { surValider = null; dlg.close(); }
+  rendre(); window.scrollTo(0, 0);
+}
+let minuterieVerrou = null;
+function activite() { clearTimeout(minuterieVerrou); if (ouvert) minuterieVerrou = setTimeout(() => { verrouiller(); toast("Application verrouillée après 30 minutes sans activité."); }, DELAI_VERROU); }
+for (const ev of ["pointerdown", "keydown", "touchstart"]) document.addEventListener(ev, () => { if (ouvert) activite(); }, { passive: true });
+const champsCompte = (user, autoMdp) => `<label><span>Nom d'utilisateur</span><input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(user || "")}"></label>
+  <label><span>Mot de passe</span><input name="mdp" type="password" required autocomplete="${autoMdp}"></label>`;
+
+/* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
 let onglet = "accueil";
@@ -208,6 +246,7 @@ function nav() {
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
   $("#dateJour").textContent = dateLongue(new Date());
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
+  majBoutonInstall();
   document.documentElement.lang = LANGUE;
 }
 function aller(o) {
@@ -216,18 +255,35 @@ function aller(o) {
 }
 function rendre() {
   nav();
-  const f = VUES[onglet] || VUES.accueil;
+  document.body.classList.toggle("verrouille", !ouvert);
+  const f = !ouvert ? (lireCompte() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
   $("#vue").innerHTML = f();
   traduire($("#tabs")); traduire($("#vue"));
   if (dernierEtat) { const z = $("#etatSync"); if (z) z.textContent = T(dernierEtat); }
   const t = document.querySelector('#tabs [aria-selected="true"]');
-  if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });  if (!ouvert && !dlg.open) { const i = $("#vue input"); if (i && document.activeElement?.closest?.("#vue") == null) i.focus({ preventScroll: true }); }
 }
 
 /* ------------------------------------------------------------------ */
 /* Vues                                                                */
 /* ------------------------------------------------------------------ */
 const VUES = {};
+
+VUES.creerCompte = () => `<div class="card connexion">
+  <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
+  <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
+  <form id="formCreerCompte">${champsCompte("", "new-password")}
+  <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label>
+  <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
+  <button class="pri" type="submit" style="width:100%">Créer le compte</button></form>
+  <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p></div>`;
+VUES.connexion = () => `<div class="card connexion">
+  <h2 style="margin-top:0">🔒 Connexion</h2>
+  <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
+  <form id="formConnexion">${champsCompte("", "current-password")}
+  <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
+  <button class="pri" type="submit" style="width:100%">Se connecter</button></form>
+  <p style="margin-bottom:0"><button type="button" class="sm" data-act="mdpOublie">Mot de passe oublié ?</button></p></div>`;
 
 VUES.accueil = () => {
   const act = lotsActifs();
@@ -241,7 +297,7 @@ VUES.accueil = () => {
   <p class="sub">Vue d'ensemble du stock et des péremptions.</p>
   ${debut ? `<div class="card info" style="margin-bottom:14px">
      ${T("<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».")}
-     <div class="bar"><button class="pri" data-act="exemple">Charger des données d'exemple</button><button data-act="nouvelArticle">+ Premier article</button></div></div>` : ""}
+     <div class="bar"><button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button><button data-act="nouvelArticle">+ Premier article</button><button data-act="exemple">Charger des données d'exemple</button></div></div>` : ""}
   <div class="grid">
     <div class="card kpi r"><div class="v">${n("x") + n("r")}</div><div class="l">${T("lots périmés ou expirant dans ≤ {n} jours", { n: D.reglages.joursRouge })}</div></div>
     <div class="card kpi o"><div class="v">${n("o")}</div><div class="l">${T("lots expirant dans ≤ {n} jours", { n: D.reglages.joursOrange })}</div></div>
@@ -384,6 +440,9 @@ VUES.reglages = () => {
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  <h3>Compte</h3>
+  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
+  <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div></div>
   <h3>Langue</h3>
   <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${Object.entries(LANGUES).map(([k, v]) => `<button class="${k === LANGUE ? "pri" : ""}" data-act="langue" data-id="${k}">${v[0]}</button>`).join("")}</div></div>
   <h3>Liste du laboratoire</h3>
@@ -397,8 +456,8 @@ VUES.reglages = () => {
     <p class="muted">${T("{a} articles · {l} entrées (lots) · {s} sorties · {e} équipements · {u} enregistrements d'actes", { a: D.articles.length, l: D.lots.length, s: D.sorties.length, e: D.equipements.length, u: D.utilisations.length })}</p>
   </div>
   <h3>Installer l'application</h3>
-  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("<b>Sur téléphone Android (Chrome)</b> : menu ⋮ → « Ajouter à l'écran d'accueil » / « Installer l'application ».<br><b>Sur iPhone (Safari)</b> : bouton Partager → « Sur l'écran d'accueil ».<br><b>Sur ordinateur (Chrome, Edge)</b> : icône d'installation à droite de la barre d'adresse.<br>Une fois ouverte une première fois, l'application fonctionne <b>sans internet</b>.")}</p>
-  ${installEvt ? `<button class="pri" data-act="installer">Installer maintenant</button>` : ""}</div>
+  <div class="card" style="max-width:720px">${estInstallee() ? `<p style="margin-top:0">${T("✓ L'application est installée sur cet appareil.")}</p>` : `<button class="pri" data-act="installer">📲 Installer l'application</button>`}
+  ${blocAdresse()}</div>
   <h3>Zone sensible</h3>
   <div class="card" style="max-width:720px"><button class="dan" data-act="toutEffacer">Effacer toutes les données de cet appareil</button></div>`;
 };
@@ -765,8 +824,9 @@ function exemple() {
 /* ------------------------------------------------------------------ */
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-o],[data-act]"); if (!b) return;
-  if (b.dataset.o) return aller(b.dataset.o);
+  if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
+  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler"].includes(act) && !(dlg.open && act === "annuler")) return;
   const actions = {
     annuler: fermer,
     exemple: () => { exemple(); sauver(); rendre(); toast("Données d'exemple chargées. Vous pourrez tout effacer dans Réglages."); },
@@ -798,7 +858,16 @@ document.addEventListener("click", ev => {
     langue: () => changerLangue(id),
     sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
     restaurer: () => $("#fichierImport").click(),
-    installer: async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; rendre(); },
+    installer: () => installer(),
+    deconnexion: () => verrouiller(),
+    changerMdp: () => formMdp(),
+    mdpOublie: () => NUAGE ? confirmer(T("Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?"), () => {
+      try { localStorage.removeItem(CLE_COMPTE); } catch (e) { }
+      toast("Compte supprimé. Créez un nouveau compte.");
+    }) : confirmer(T("Sans le mot de passe, l'application ne peut pas être ouverte. La seule solution est d'effacer le compte ET toutes les données de cet appareil, puis de créer un nouveau compte (vous pourrez ensuite restaurer une sauvegarde). Continuer ?"), () => {
+      try { localStorage.removeItem(CLE_COMPTE); localStorage.removeItem(CLE); } catch (e) { }
+      const r = D.reglages; D = vide(); D.reglages = r; toast("Compte et données effacés. Créez un nouveau compte.");
+    }),
     toutEffacer: () => confirmer(T("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant."), () => { const r = D.reglages; D = vide(); D.reglages = r; toast("Données effacées."); }),
   };
   if (actions[act]) { ev.preventDefault(); actions[act](); }
@@ -811,6 +880,47 @@ document.addEventListener("input", ev => {
   const el = document.querySelector(`[data-f="${f}"]`);
   if (el) { el.focus(); if (isText) try { el.setSelectionRange(pos, pos); } catch (e) { } }
 });
+document.addEventListener("submit", async ev => {
+  const id = ev.target.id;
+  if (id !== "formConnexion" && id !== "formCreerCompte") return;
+  ev.preventDefault();
+  const f = new FormData(ev.target), user = String(f.get("user") || "").trim(), mdp = String(f.get("mdp") || "");
+  const err = m => { const z = $("#errCompte"); z.textContent = T(m); z.hidden = false; };
+  if (!window.crypto || !crypto.subtle) return err("Ce navigateur ne permet pas de protéger l'application par mot de passe. Ouvrez-la depuis son adresse https.");
+  const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
+  try {
+    if (id === "formCreerCompte") {
+      if (user.length < 3) return err("Le nom d'utilisateur doit compter au moins 3 caractères.");
+      if (mdp.length < 6) return err("Le mot de passe doit compter au moins 6 caractères.");
+      if (mdp !== String(f.get("mdp2") || "")) return err("Les deux mots de passe ne sont pas identiques.");
+      ouvrirSession(await enregistrerCompte(user, mdp)); toast("Compte créé. Bienvenue !");
+    } else {
+      if (await verifier(user, mdp)) { ouvrirSession(lireCompte()); return; }
+      await new Promise(r => setTimeout(r, 800));
+      err("Nom d'utilisateur ou mot de passe incorrect.");
+      ev.target.elements.mdp.value = ""; ev.target.elements.mdp.focus();
+    }
+  } finally { btn.disabled = false; }
+});
+function formMdp() {
+  const c = lireCompte();
+  ouvrir(`<h3>Changer le nom ou le mot de passe</h3>${zoneErr}
+  <label><span>Mot de passe actuel *</span><input name="ancien" type="password" required autocomplete="current-password"></label>
+  <label><span>Nom d'utilisateur *</span><input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(c?.user)}"></label>
+  <div class="f2"><label><span>Nouveau mot de passe *</span><input name="mdp" type="password" required autocomplete="new-password"></label>
+  <label><span>Confirmer *</span><input name="mdp2" type="password" required autocomplete="new-password"></label></div>`, () => false);
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnMdp">Enregistrer</button>`);
+  $("#btnMdp").addEventListener("click", async () => {
+    const g = n => dlgForm.elements[n].value, v = { ancien: g("ancien"), user: g("user").trim(), mdp: g("mdp"), mdp2: g("mdp2") }, e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    if (!(await verifier(c.user, v.ancien))) return e("Le mot de passe actuel est incorrect.");
+    if (v.user.length < 3) return e("Le nom d'utilisateur doit compter au moins 3 caractères.");
+    if (v.mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
+    if (v.mdp !== v.mdp2) return e("Les deux mots de passe ne sont pas identiques.");
+    const n = await enregistrerCompte(v.user, v.mdp);
+    try { sessionStorage.setItem(CLE_SESSION, n.hash); } catch (er) { }
+    fermer(); rendre(); toast("Nom d'utilisateur et mot de passe modifiés.");
+  });
+}
 document.addEventListener("submit", ev => {
   if (ev.target.id !== "formReglages") return;
   ev.preventDefault();
@@ -835,9 +945,50 @@ $("#fichierImport").addEventListener("change", async ev => {
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h) && h !== onglet) { onglet = h; rendre(); } });
 window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); rendre(); } });
 
-/* Installation (PWA) */
+/* ------------------------------------------------------------------ */
+/* Installation (PWA) : en 2 clics                                     */
+/* ------------------------------------------------------------------ */
+/* Adresse publique (https) d'où l'application s'installe ; les navigateurs
+   refusent d'installer une page ouverte depuis un fichier ou dans Claude. */
+const ADRESSE_INSTALL = "https://jacquesdunia2015-commits.github.io/JACK_M/stock-clinique/";
+const QR_INSTALL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qr" role="img" aria-label="QR"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#14161a" d="M2 2.5h7m1 0h1m2 0h1m3 0h1m3 0h3m3 0h4m1 0h7m-37 1h1m5 0h1m3 0h1m3 0h1m2 0h1m1 0h1m2 0h4m4 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m6 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m4 0h2m2 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m1 0h6m1 0h2m4 0h2m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m8 0h3m1 0h2m1 0h1m1 0h1m-29 1h1m3 0h1m1 0h3m1 0h2m1 0h1m1 0h2m3 0h1m3 0h1m4 0h5m2 0h1m-37 1h6m1 0h3m1 0h1m2 0h1m2 0h3m2 0h1m1 0h6m2 0h1m2 0h1m-31 1h4m1 0h1m4 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h4m1 0h1m-34 1h1m2 0h1m2 0h2m1 0h4m1 0h7m1 0h1m2 0h1m1 0h3m3 0h2m-35 1h2m2 0h4m1 0h5m2 0h1m2 0h3m5 0h4m3 0h2m-37 1h4m3 0h4m1 0h2m1 0h2m3 0h2m1 0h2m1 0h3m3 0h2m2 0h1m-35 1h1m2 0h5m1 0h1m3 0h1m1 0h1m2 0h1m2 0h5m3 0h4m-35 1h3m1 0h2m1 0h1m1 0h2m4 0h5m2 0h2m3 0h1m1 0h1m1 0h2m1 0h3m-36 1h3m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m1 0h1m4 0h2m2 0h2m-35 1h1m2 0h2m4 0h1m1 0h4m1 0h1m2 0h3m2 0h1m1 0h3m3 0h1m2 0h1m-36 1h1m1 0h9m2 0h1m2 0h3m1 0h1m2 0h5m1 0h1m1 0h2m-32 1h2m2 0h1m1 0h1m2 0h1m1 0h2m3 0h1m3 0h1m2 0h1m2 0h1m3 0h2m1 0h2m-36 1h2m1 0h2m1 0h1m5 0h2m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h3m-30 1h1m1 0h2m1 0h1m2 0h4m1 0h4m4 0h2m1 0h3m2 0h2m3 0h1m-37 1h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m3 0h1m2 0h5m-35 1h1m1 0h2m3 0h1m3 0h4m5 0h2m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m-37 1h5m1 0h4m1 0h2m2 0h2m2 0h2m3 0h1m4 0h3m1 0h3m-36 1h1m3 0h1m2 0h3m1 0h1m2 0h1m2 0h3m1 0h4m2 0h1m3 0h2m1 0h1m-33 1h2m1 0h3m4 0h4m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-25 1h1m1 0h1m4 0h4m1 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-35 1h3m1 0h1m1 0h1m3 0h2m1 0h1m3 0h1m3 0h2m4 0h7m2 0h1m-29 1h2m1 0h2m2 0h1m5 0h1m1 0h6m3 0h1m-33 1h7m1 0h2m2 0h1m1 0h4m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m2 0h1m-36 1h1m5 0h1m3 0h2m2 0h1m1 0h3m3 0h1m3 0h1m1 0h1m3 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h2m3 0h1m3 0h1m1 0h1m3 0h8m-36 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h2m2 0h2m1 0h1m-31 1h1m5 0h1m4 0h4m2 0h2m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m-36 1h7m1 0h4m2 0h2m1 0h1m1 0h4m3 0h2m1 0h1m1 0h1m3 0h2"/></svg>';
 let installEvt = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (onglet === "reglages") rendre(); });
+const estInstallee = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
+const estIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const surAdresseInstall = () => location.href.startsWith(ADRESSE_INSTALL);
+function blocAdresse() {
+  return `<div class="qrbloc"><div class="qrimg">${QR_INSTALL}</div><div><p style="margin-top:0">${T("Pour installer sur un <b>autre appareil</b> (téléphone, ordinateur) : scannez ce code avec l'appareil photo du téléphone, ou ouvrez cette adresse :")}</p>
+  <p><a href="${ADRESSE_INSTALL}" target="_blank" rel="noopener" style="word-break:break-all"><b>${ADRESSE_INSTALL}</b></a></p>
+  <p class="muted" style="margin-bottom:0">${T("Une fois installée, l'application s'ouvre depuis son icône et fonctionne <b>sans internet</b>. Les données restent sur chaque appareil : utilisez « Télécharger une sauvegarde » puis « Restaurer » pour les passer d'un appareil à l'autre.")}</p></div></div>`;
+}
+function majBoutonInstall() {
+  const b = $("#btnInstall"); if (!b) return;
+  b.hidden = estInstallee();
+  b.textContent = T("📲 Installer");
+}
+async function installer() {
+  if (installEvt) {
+    installEvt.prompt();
+    const r = await installEvt.userChoice.catch(() => null);
+    installEvt = null;
+    if (r && r.outcome === "accepted") toast("Application installée : retrouvez son icône sur l'écran d'accueil ou le bureau.");
+    majBoutonInstall(); if (onglet === "reglages") rendre();
+    return;
+  }
+  let etapes;
+  if (!surAdresseInstall() && (NUAGE || location.protocol === "file:" || !/github\.io$/.test(location.hostname)))
+    etapes = `<p>${T("Cette page ne peut pas s'installer d'ici. Ouvrez l'adresse ci-dessous sur l'appareil voulu, puis appuyez sur <b>📲 Installer</b> en haut de l'application.")}</p>`;
+  else if (estIOS())
+    etapes = `<ol class="etapes"><li>${T("Touchez le bouton <b>Partager</b> <span class=\"ico\">⬆︎</span> (en bas de Safari, ou en haut sur iPad).")}</li><li>${T("Touchez <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.")}</li></ol><p class="muted">${T("Sur iPhone et iPad, Apple impose ces deux gestes : aucun site ne peut s'installer tout seul. Utilisez Safari.")}</p>`;
+  else if (/safari/i.test(navigator.userAgent) && !/chrome|chromium|edg|crios|android/i.test(navigator.userAgent))
+    etapes = `<ol class="etapes"><li>${T("Dans le menu <b>Fichier</b> de Safari, choisissez <b>« Ajouter au Dock… »</b>.")}</li><li>${T("Cliquez sur <b>Ajouter</b>.")}</li></ol>`;
+  else
+    etapes = `<ol class="etapes"><li>${T("Ouvrez le menu du navigateur (⋮ ou ⋯).")}</li><li>${T("Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.")}</li></ol><p class="muted">${T("Si cette option n'apparaît pas, ouvrez l'adresse avec Google Chrome ou Microsoft Edge (ordinateur, Android) ou Safari (iPhone).")}</p>`;
+  ouvrir(`<h3>${esc(T("Installer l'application"))}</h3>${etapes}${blocAdresse()}`, () => true);
+  pied(`<button type="submit" class="pri">Fermer</button>`);
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; majBoutonInstall(); if (onglet === "reglages") rendre(); });
+window.addEventListener("appinstalled", () => { installEvt = null; majBoutonInstall(); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => { });
 
 /* ------------------------------------------------------------------ */
