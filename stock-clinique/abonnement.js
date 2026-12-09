@@ -25,7 +25,7 @@ window.STOCK_ABONNEMENT = {
   mtn: {                    // MTN Mobile Money (MoMo Pay)
     code: "+250 789 437 134", // votre code marchand MoMo Pay, ou votre numéro MoMo
     nom: "",                // nom qui s'affiche au client quand il paie
-    ussd: "",               // facultatif : code à composer, ex. "*182*8*1*{code}*{montant}#" (vérifiez-le auprès de MTN)
+    ussd: "*182*1*1*{code}*{montant}#", // code MoMo « envoyer de l'argent » (numéro au format 07…) ; à vérifier auprès de MTN
   },
   airtel: {                 // Airtel Money
     numero: "",             // votre numéro ou code marchand Airtel Money

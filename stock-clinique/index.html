@@ -99,7 +99,7 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
 .etapes{padding-left:1.3em;line-height:1.7}.etapes li{margin:4px 0}.ico{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px}
 header.top .inst{min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;background:#fff;color:var(--pri);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
 .connexion{max-width:420px;margin:6vh auto 0}.connexion form label{display:block}
-body.verrouille #tabs,body.verrouille #btnVerrou{display:none}
+body.verrouille #tabs,body.verrouille #btnVerrou,body.verrouille #btnAbo{display:none}
 #drapeau{width:96px;height:64px;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 2px 3px #0005)}
 @media(max-width:600px){#drapeau{width:72px;height:48px}}@media print{#drapeau{display:none}}
 #nomClinique{background:#fff;color:#1450a3;padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:.2px}
@@ -117,6 +117,7 @@ dialog.large{width:min(920px,96vw)}
 .formules{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .formule{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;color:var(--ink);cursor:pointer}
 .formule input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--pri)}.formule small{display:block;color:var(--mute)}
+.moyen a.payer{display:inline-flex;margin:6px 8px 4px 0;font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}.moyen .sm{vertical-align:middle}
 .moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
 a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
@@ -147,7 +148,7 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
     <h1 id="nomClinique">Stock Clinique</h1>
     <canvas id="drapeau" width="96" height="64" role="img" aria-label="Drapeau du Rwanda" title="Rwanda 🇷🇼"></canvas>
     <span class="sp"></span>
-    <small id="etatSync" aria-live="polite"></small><button type="button" id="btnGuide" class="inst" data-act="ouvrirGuide" title="Guide d'utilisation">📘 Guide</button><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
+    <small id="etatSync" aria-live="polite"></small><button type="button" id="btnGuide" class="inst" data-act="ouvrirGuide" title="Guide d'utilisation">📘 Guide</button><button type="button" id="btnAbo" class="inst" data-act="abonnement">💳 Abonnement</button><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
   </div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>

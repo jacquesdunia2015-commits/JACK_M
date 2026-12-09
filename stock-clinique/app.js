@@ -249,6 +249,7 @@ function nav() {
   $("#tabs").innerHTML = ONGLETS.map(([k, t]) =>
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
+  for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
   $("#dateJour").textContent = dateLongue(new Date());
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
@@ -792,7 +793,8 @@ dlgForm.addEventListener("input", e => {
 dlgForm.addEventListener("change", e => {
   if (e.target.name !== "formule") return;
   const f = (ABO.formules || [])[+e.target.value] || {};
-  for (const u of dlgForm.querySelectorAll(".ussd")) u.textContent = u.dataset.t.replace("{code}", u.dataset.c).replace("{montant}", f.prix || "");
+  for (const u of dlgForm.querySelectorAll(".ussd")) u.textContent = codeUssd(u.dataset.t, u.dataset.c, f);
+  for (const a of dlgForm.querySelectorAll("a.payer")) a.href = lienTel(codeUssd(a.dataset.t, a.dataset.c, f));
 });
 dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
 
@@ -1380,6 +1382,7 @@ document.addEventListener("click", ev => {
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
     abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(),
+    aboCopier: () => { const ok = () => toast(T("Numéro copié : {n}", { n: id })); navigator.clipboard?.writeText(id).then(ok, () => toast(id)) ?? toast(id); },
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
     nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
     supprReq: () => { const r = requisition(cur); confirmer(T("Supprimer la réquisition {n} ? Cette action est définitive.", { n: r.numero }), () => { D.requisitions = D.requisitions.filter(x => x.id !== r.id); toast("Réquisition supprimée."); }); },
@@ -1691,14 +1694,26 @@ function banniereAbo() {
   else { cl = "dan"; txt = T("Abonnement terminé le {d}. L'application est en lecture seule : vous pouvez consulter, imprimer et sauvegarder, mais pas ajouter ni modifier. Renouvelez l'abonnement pour continuer.", { d: fin }); }
   return `<div class="abo-ban ${cl} noprint" role="status"><span>${esc(txt)}</span>${btn}</div>`;
 }
+/* +250 789 437 134 → 0789437134 (format demandé par les codes USSD au Rwanda) */
+const numLocal = n => { const d = String(n || "").replace(/\D/g, ""); return /^250\d{9}$/.test(d) ? "0" + d.slice(3) : d; };
+const codeUssd = (u, code, f) => u ? u.replace("{code}", code || "").replace(/\*?\{montant\}/, f && f.prix ? m => m.replace("{montant}", f.prix) : "") : "";
+const lienTel = code => "tel:" + code.replace(/#/g, "%23");
 const prixFormule = f => f.prix ? `${fmtN(f.prix)} ${ABO.devise}` : T("prix à demander au fournisseur");
 function ouvrirAbonnement(motif) {
   const a = etatAbo(), cl = D.reglages.clinique || CLINIQUE_DEFAUT, F = ABO.formules || [];
   const mtn = ABO.mtn || {}, air = ABO.airtel || {}, carte = ABO.carte || {};
-  const ussd = (u, code, f) => u ? u.replace("{code}", code || "").replace("{montant}", f && f.prix ? f.prix : "") : "";
+  /* Bloc d'un moyen Mobile Money : numéro, bouton « Payer » qui ouvre le composeur du téléphone
+     avec le code déjà écrit (tel:), et bouton « Copier le numéro » */
+  const momo = (titre, num, nom, u) => {
+    const loc = numLocal(num), code = codeUssd(u, loc, F[0]);
+    return `<div class="moyen"><b>${titre}</b><div>${T("Numéro : <b>{c}</b>", { c: esc(num) })}${nom ? ` · ${esc(nom)}` : ""}</div>
+    ${u ? `<a class="btn pri payer" href="${esc(lienTel(code))}" data-t="${esc(u)}" data-c="${esc(loc)}">📲 ${T("Payer maintenant")}</a>` : ""}
+    <button type="button" class="sm" data-act="aboCopier" data-id="${esc(num)}">📋 ${T("Copier le numéro")}</button>
+    ${u ? `<div class="muted">${T("Code composé :")} <b class="ussd" data-t="${esc(u)}" data-c="${esc(loc)}">${esc(code)}</b></div>` : ""}</div>`;
+  };
   const moyens = [];
-  if (mtn.code) moyens.push(`<div class="moyen"><b>MTN Mobile Money (MoMo Pay)</b><div>${T("Code marchand / numéro : <b>{c}</b>", { c: esc(mtn.code) })}${mtn.nom ? ` · ${esc(mtn.nom)}` : ""}</div>${mtn.ussd ? `<div class="muted">${T("Composez :")} <b class="ussd" data-t="${esc(mtn.ussd)}" data-c="${esc(mtn.code)}">${esc(ussd(mtn.ussd, mtn.code, F[0]))}</b></div>` : ""}</div>`);
-  if (air.numero) moyens.push(`<div class="moyen"><b>Airtel Money</b><div>${T("Code marchand / numéro : <b>{c}</b>", { c: esc(air.numero) })}${air.nom ? ` · ${esc(air.nom)}` : ""}</div>${air.ussd ? `<div class="muted">${T("Composez :")} <b class="ussd" data-t="${esc(air.ussd)}" data-c="${esc(air.numero)}">${esc(ussd(air.ussd, air.numero, F[0]))}</b></div>` : ""}</div>`);
+  if (mtn.code) moyens.push(momo("MTN Mobile Money (MoMo)", mtn.code, mtn.nom, mtn.ussd));
+  if (air.numero) moyens.push(momo("Airtel Money", air.numero, air.nom, air.ussd));
   if (/^https:\/\//.test(carte.lien || "")) moyens.push(`<div class="moyen"><b>${T("Carte Visa / Mastercard")}</b><div><a class="btn" href="${esc(carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div></div>`);
   const contact = [ABO.telephone && `📞 ${esc(ABO.telephone)}`, ABO.email && `✉ ${esc(ABO.email)}`].filter(Boolean).join(" · ");
   const etatTxt = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
@@ -1708,7 +1723,7 @@ function ouvrirAbonnement(motif) {
   <h4>${T("1. Choisissez la formule")}</h4>
   <div class="formules">${F.map((f, i) => `<label class="formule"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}</b><small>${esc(prixFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
   <h4>${T("2. Payez")}</h4>
-  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div><p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.")}</p>`}
+  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.")}</p>`}
   <h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
   ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
@@ -1741,7 +1756,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }

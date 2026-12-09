@@ -579,6 +579,14 @@ const L = {
 "Guide téléchargé en PDF.": ["Guide downloaded in PDF.", "Imfashanyigisho yakuwemo muri PDF.", "Mwongozo umepakuliwa kwa PDF."],
 "Guide téléchargé en Word.": ["Guide downloaded in Word.", "Imfashanyigisho yakuwemo muri Word.", "Mwongozo umepakuliwa kwa Word."],
 "Le fichier du guide n'est pas disponible ici. Ouvrez l'application avec internet une fois, puis réessayez.": ["The guide file is not available here. Open the app once with internet, then try again.", "Dosiye y'imfashanyigisho ntiboneka hano. Fungura porogaramu rimwe ufite interineti, hanyuma wongere ugerageze.", "Faili ya mwongozo haipatikani hapa. Fungua programu mara moja ukiwa na intaneti, kisha ujaribu tena."],
+/* ---- Paiement Mobile Money ---- */
+"💳 Abonnement": ["💳 Subscription", "💳 Ifatabuguzi", "💳 Usajili"],
+"Numéro : <b>{c}</b>": ["Number: <b>{c}</b>", "Nimero: <b>{c}</b>", "Namba: <b>{c}</b>"],
+"Payer maintenant": ["Pay now", "Ishyura ubu", "Lipa sasa"],
+"Copier le numéro": ["Copy the number", "Koporora nimero", "Nakili namba"],
+"Code composé :": ["Code dialled:", "Kode ikandwa:", "Msimbo unaopigwa:"],
+"Numéro copié : {n}": ["Number copied: {n}", "Nimero yakoporowe: {n}", "Namba imenakiliwa: {n}"],
+"Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué.": ["On a phone, « Pay now » opens the dialler with the Mobile Money code already typed (number and amount): press Call, check the recipient's name, then confirm with your PIN. On a computer, send the money from your phone to the number shown.", "Kuri telefone, « Ishyura ubu » ifungura guhamagara kode ya Mobile Money yanditse (nimero n'amafaranga): kanda Hamagara, genzura izina ry'uwakira, hanyuma wemeze ukoresheje umubare w'ibanga. Kuri mudasobwa, ohereza amafaranga ukoresheje telefone yawe kuri nimero yagaragajwe.", "Kwenye simu, « Lipa sasa » hufungua kupiga simu na msimbo wa Mobile Money ukiwa umeandikwa (namba na kiasi): bonyeza Piga, hakikisha jina la mpokeaji, kisha thibitisha kwa PIN yako. Kwenye kompyuta, tuma pesa kutoka kwenye simu yako kwa namba iliyoonyeshwa."],
 };
 const out = {};
 for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };
