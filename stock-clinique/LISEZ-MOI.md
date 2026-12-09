@@ -10,7 +10,7 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
 - **Liste du laboratoire** (*Réglages → Liste du laboratoire*) : ajoute en un clic 71 intrants et matériels
   (biochimie, hormonologie, sérologie, microbiologie, phlébotomie, hématologie), avec leur section, leur forme
   et la quantité demandée. Chaque article peut être filtré par **section**.
-- **Entrées** : chaque livraison avec **numéro de lot**, **date d'expiration**, quantité, fournisseur.
+- **Entrées** : chaque livraison avec **numéro de lot**, **date de fabrication**, **date d'expiration**, quantité, fournisseur.
 - **Sorties** : rattachées à un lot précis (le lot le plus proche de la péremption est proposé en premier),
   motif (délivré au patient, usage interne, périmé, perte, retour), service, patient.
 - **Péremptions** en couleurs :

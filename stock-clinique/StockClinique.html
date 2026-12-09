@@ -447,7 +447,6 @@ const L = {
 "équipements enregistrés": ["equipment registered", "ibikoresho byanditswe", "vifaa vilivyosajiliwa"],
 "équipements à réviser ou en panne": ["equipment needing servicing or broken", "ibikoresho bikeneye gusuzumwa cyangwa byapfuye", "vifaa vinavyohitaji matengenezo au vilivyoharibika"],
 "Médicaments, réactifs, consommables et produits : quantité en stock et péremption la plus proche.": ["Medicines, reagents, consumables and products: quantity in stock and nearest expiry.", "Imiti, réactifs, ibikoreshwa n'ibicuruzwa: ingano iri mu bubiko n'itariki yo kurangira yegereje.", "Dawa, vitendanishi, vifaa vya matumizi na bidhaa: kiasi kilicho kwenye akiba na tarehe ya karibu ya kuisha muda."],
-"Chaque livraison reçue, avec son numéro de lot, sa date d'expiration et sa quantité.": ["Each delivery received, with its batch number, expiry date and quantity.", "Buri kintu cyakiriwe, na nimero ya lo yacyo, itariki yo kurangira n'ingano yacyo.", "Kila mzigo uliopokelewa, pamoja na namba ya bechi, tarehe ya kuisha muda na kiasi chake."],
 "Chaque sortie est rattachée à un lot précis, avec sa quantité et son motif.": ["Each issue is linked to a specific batch, with its quantity and reason.", "Buri gisohoka gifitanye isano na lo runaka, n'ingano yacyo n'impamvu yacyo.", "Kila utoaji umeunganishwa na bechi maalum, pamoja na kiasi na sababu yake."],
 "Délivré au patient": ["Given to patient", "Byahawe umurwayi", "Imetolewa kwa mgonjwa"],
 "Usage interne": ["Internal use", "Gukoreshwa imbere", "Matumizi ya ndani"],
@@ -476,6 +475,14 @@ const L = {
 "litre": ["litre", "litiro", "lita"],
 "sachet": ["bag", "agafuka", "mfuko"],
 "Hématologie": ["Haematology", "Hematolojiya", "Hematolojia"],
+/* ---- Date de fabrication ---- */
+"Fabrication": ["Manufactured", "Yakozwe", "Utengenezaji"],
+"Date de fabrication": ["Manufacturing date", "Itariki yakorewe", "Tarehe ya utengenezaji"],
+"fab. {d}": ["mfd. {d}", "yakozwe {d}", "imetengenezwa {d}"],
+"Fabrication lot": ["Batch manufacturing date", "Itariki lo yakorewe", "Tarehe ya utengenezaji wa bechi"],
+"La date de fabrication ne peut pas être dans le futur.": ["The manufacturing date cannot be in the future.", "Itariki yakorewe ntishobora kuba mu gihe kizaza.", "Tarehe ya utengenezaji haiwezi kuwa ya baadaye."],
+"La date de fabrication doit être avant la date d'expiration.": ["The manufacturing date must be before the expiry date.", "Itariki yakorewe igomba kubanziriza itariki yo kurangira.", "Tarehe ya utengenezaji lazima iwe kabla ya tarehe ya kuisha muda."],
+"Chaque livraison reçue, avec son numéro de lot, ses dates de fabrication et d'expiration et sa quantité.": ["Each delivery received, with its batch number, manufacturing and expiry dates and quantity.", "Buri kintu cyakiriwe, na nimero ya lo yacyo, itariki cyakorewe n'iyo kirangiriraho n'ingano yacyo.", "Kila mzigo uliopokelewa, pamoja na namba ya bechi, tarehe za utengenezaji na kuisha muda na kiasi chake."],
 };
 const out = {};
 for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };
@@ -762,8 +769,8 @@ function legende() {
   <span><span class="dot x"></span>Périmé</span></div>`;
 }
 function tableLots(rows, actions = true) {
-  return `<div class="tw"><table class="stack"><thead><tr><th>Article</th><th>N° de lot</th><th>Expiration</th><th>État</th><th class="n">Reste</th><th>Service</th>${actions ? `<th class="noprint"></th>` : ""}</tr></thead><tbody>
-  ${rows.map(({ l, a, reste, s }) => `<tr class="l${s.c}"><td><b>${esc(a.nom)}</b><div class="muted">${esc(a.categorie)}</div></td><td>${esc(l.numero)}</td><td>${fmtD(l.expiration)}</td>
+  return `<div class="tw"><table class="stack"><thead><tr><th>Article</th><th>N° de lot</th><th>Fabrication</th><th>Expiration</th><th>État</th><th class="n">Reste</th><th>Service</th>${actions ? `<th class="noprint"></th>` : ""}</tr></thead><tbody>
+  ${rows.map(({ l, a, reste, s }) => `<tr class="l${s.c}"><td><b>${esc(a.nom)}</b><div class="muted">${esc(a.categorie)}</div></td><td>${esc(l.numero)}</td><td>${l.fabrication ? fmtD(l.fabrication) : "—"}</td><td>${fmtD(l.expiration)}</td>
   <td>${pastille(s)}</td><td class="n">${fmtN(reste)} ${esc(a.unite)}</td><td>${esc(a.service || "")}</td>
   ${actions ? `<td class="acts noprint"><button class="sm" data-act="sortieLot" data-id="${l.id}">Sortir</button>${s.c === "x" ? `<button class="sm dan" data-act="detruire" data-id="${l.id}">Déclarer périmé</button>` : ""}</td>` : ""}</tr>`).join("")}
   </tbody></table></div>`;
@@ -798,11 +805,11 @@ VUES.entrees = () => {
   const liste = D.lots.map(l => ({ l, a: article(l.articleId) })).filter(x => x.a && (!q || (x.a.nom + " " + x.l.numero + " " + (x.l.fournisseur || "")).toLowerCase().includes(q)))
     .sort((x, y) => (y.l.dateEntree || "").localeCompare(x.l.dateEntree || ""));
   return `<h2>Entrées de stock</h2>
-  <p class="sub">Chaque livraison reçue, avec son numéro de lot, sa date d'expiration et sa quantité.</p>
+  <p class="sub">Chaque livraison reçue, avec son numéro de lot, ses dates de fabrication et d'expiration et sa quantité.</p>
   <div class="bar noprint"><input class="grow" type="search" placeholder="Rechercher (article, lot, fournisseur)…" data-f="ent" value="${esc(filtres.ent || "")}" aria-label="Rechercher">
   <button class="pri" data-act="nouvelleEntree">+ Nouvelle entrée</button><button data-act="csv" data-id="entrees">Exporter (Excel)</button></div>
-  ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th>Expiration</th><th class="n">Quantité</th><th>Fournisseur</th><th class="noprint"></th></tr></thead><tbody>
-  ${liste.map(({ l, a }) => { const s = statut(l.expiration); return `<tr><td>${fmtD(l.dateEntree)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l.numero)}</td><td>${pastille(s)}<div class="muted">${fmtD(l.expiration)}</div></td>
+  ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Quantité</th><th>Fournisseur</th><th class="noprint"></th></tr></thead><tbody>
+  ${liste.map(({ l, a }) => { const s = statut(l.expiration); return `<tr><td>${fmtD(l.dateEntree)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l.numero)}</td><td>${l.fabrication ? fmtD(l.fabrication) : "—"}</td><td>${pastille(s)}<div class="muted">${fmtD(l.expiration)}</div></td>
   <td class="n">${fmtN(num(l.qte))} ${esc(a.unite)}<div class="muted">${T("reste {n}", { n: fmtN(resteLot(l)) })}</div></td><td>${esc(l.fournisseur || "—")}</td>
   <td class="acts noprint"><button class="sm" data-act="editEntree" data-id="${l.id}">Modifier</button></td></tr>`; }).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune entrée enregistrée.</div>`}`;
@@ -819,7 +826,7 @@ VUES.sorties = () => {
   <select data-f="sorM" style="width:auto" aria-label="Motif"><option value="">Tous motifs</option>${Object.entries(MOTIFS).map(([k, v]) => `<option value="${k}"${k === m ? " selected" : ""}>${v}</option>`).join("")}</select>
   <button class="pri" data-act="nouvelleSortie">− Nouvelle sortie</button><button data-act="csv" data-id="sorties">Exporter (Excel)</button></div>
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th class="n">Quantité</th><th>Motif</th><th>Service / patient</th><th class="noprint"></th></tr></thead><tbody>
-  ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
+  ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${l.fabrication ? T("fab. {d}", { d: fmtD(l.fabrication) }) + " · " : ""}${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
   <td class="n">${fmtN(num(s.qte))} ${esc(a.unite)}</td><td>${s.motif === "vente" ? `<span class="pill g">Patient</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
   <td>${esc(s.service || "")}${s.beneficiaire ? `<div class="muted">${esc(s.beneficiaire)}</div>` : ""}</td>
   <td class="acts noprint"><button class="sm" data-act="editSortie" data-id="${s.id}">Modifier</button></td></tr>`).join("")}
@@ -951,8 +958,9 @@ function formEntree(l, articleId) {
   ouvrir(`<h3>${n ? "Nouvelle entrée de stock" : "Modifier l'entrée"}</h3>${zoneErr}
   <label><span>Article *</span><select name="articleId" id="selArt" required><option value="">— choisir —</option>${D.articles.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === l.articleId ? " selected" : ""}>${esc(a.nom)} (${esc(T(a.categorie))})</option>`).join("")}</select></label>
   <div class="f2"><label><span>Numéro de lot *</span><input name="numero" required value="${esc(l.numero)}"></label>
-  <label><span>Date d'expiration *</span><input name="expiration" type="date" required value="${esc(l.expiration)}"></label>
   <label><span>Quantité reçue *</span><input name="qte" type="number" min="0" step="any" required value="${esc(l.qte ?? "")}"></label>
+  <label><span>Date de fabrication</span><input name="fabrication" type="date" max="${aujourdhui()}" value="${esc(l.fabrication)}"></label>
+  <label><span>Date d'expiration *</span><input name="expiration" type="date" required value="${esc(l.expiration)}"></label>
   <label><span>Date de réception</span><input name="dateEntree" type="date" value="${esc(l.dateEntree)}"></label>
   <label><span>Fournisseur</span><input name="fournisseur" value="${esc(l.fournisseur)}" list="fourn"></label></div>
   <label><span>Remarque (bon de livraison…)</span><input name="note" value="${esc(l.note)}"></label>
@@ -961,10 +969,12 @@ function formEntree(l, articleId) {
     if (!v.articleId) return "Choisissez l'article.";
     if (!v.numero) return "Le numéro de lot est obligatoire.";
     if (!v.expiration) return "La date d'expiration est obligatoire.";
+    if (v.fabrication && v.fabrication > aujourdhui()) return "La date de fabrication ne peut pas être dans le futur.";
+    if (v.fabrication && v.fabrication >= v.expiration) return "La date de fabrication doit être avant la date d'expiration.";
     if (num(v.qte) <= 0) return "La quantité doit être supérieure à 0.";
     if (!n && num(v.qte) < sortiDuLot(l.id)) return T("Impossible : {n} unités de ce lot sont déjà sorties.", { n: fmtN(sortiDuLot(l.id)) });
     if (!n && v.articleId !== l.articleId && sortiDuLot(l.id) > 0) return "Ce lot a déjà des sorties : l'article ne peut plus être changé.";
-    const o = { articleId: v.articleId, numero: v.numero, expiration: v.expiration, qte: num(v.qte), dateEntree: v.dateEntree || aujourdhui(), fournisseur: v.fournisseur, note: v.note };
+    const o = { articleId: v.articleId, numero: v.numero, fabrication: v.fabrication, expiration: v.expiration, qte: num(v.qte), dateEntree: v.dateEntree || aujourdhui(), fournisseur: v.fournisseur, note: v.note };
     if (n) D.lots.push({ id: uid(), ...o }); else { sansArgent(l); Object.assign(l, o); }
     toast(n ? "Entrée enregistrée." : "Entrée modifiée.");
   });
@@ -1003,7 +1013,7 @@ function formSortie(s, preset) {
   const remplirLots = (garder) => {
     const a = article(selA.value);
     const ls = a ? lotsDe(a.id).map(l => ({ l, r: resteLot(l, s.id), st: statut(l.expiration) })).filter(x => x.r > 0 || x.l.id === s.lotId).sort((x, y) => x.st.j - y.st.j) : [];
-    selL.innerHTML = ls.length ? ls.map(x => `<option value="${x.l.id}"${x.l.id === (garder || s.lotId) ? " selected" : ""}>${esc(T("Lot {l} — exp. {d} — reste {n}", { l: x.l.numero, d: fmtD(x.l.expiration), n: fmtN(x.r) }))}${x.st.c === "x" ? " — " + esc(T("PÉRIMÉ")) : x.st.c === "r" ? " — " + esc(T("expire bientôt")) : ""}</option>`).join("") : `<option value="">${esc(T("Aucun lot disponible"))}</option>`;
+    selL.innerHTML = ls.length ? ls.map(x => `<option value="${x.l.id}"${x.l.id === (garder || s.lotId) ? " selected" : ""}>${esc(T("Lot {l} — exp. {d} — reste {n}", { l: x.l.numero + (x.l.fabrication ? " — " + T("fab. {d}", { d: fmtD(x.l.fabrication) }) : ""), d: fmtD(x.l.expiration), n: fmtN(x.r) }))}${x.st.c === "x" ? " — " + esc(T("PÉRIMÉ")) : x.st.c === "r" ? " — " + esc(T("expire bientôt")) : ""}</option>`).join("") : `<option value="">${esc(T("Aucun lot disponible"))}</option>`;
     total();
   };
   const total = () => {
@@ -1075,7 +1085,7 @@ function ficheArticle(a) {
   ouvrir(`<h3>${esc(a.nom)}</h3><p class="muted" style="margin-top:0"><span>${esc(a.categorie)}</span>${a.service ? ` · <span>${esc(a.service)}</span>` : ""}</p>
   <div class="grid"><div class="card kpi"><div class="v">${fmtN(b.stock)}</div><div class="l">${esc(a.unite)} ${esc(T("en stock"))}</div></div><div class="card kpi"><div class="v">${fmtN(b.qEnt)}</div><div class="l">reçu au total</div></div><div class="card kpi p"><div class="v">${fmtN(b.qSor)}</div><div class="l">sorti au total</div></div></div>
   <h3>Lots</h3>${legende()}
-  ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
+  ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.l.fabrication ? fmtD(x.l.fabrication) : "—"}</td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
   pied(`<button type="button" data-act="entreeArt" data-id="${a.id}">+ Entrée</button>${b.stock > 0 ? `<button type="button" data-act="sortieArt" data-id="${a.id}">− Sortie</button>` : ""}<button type="submit" class="pri">Fermer</button>`);
 }
 
@@ -1100,10 +1110,10 @@ function exporter(quoi) {
   const d = aujourdhui(); let L;
   if (quoi === "articles") L = [["Article", "Code", "Catégorie", "Service", "Section", "Unité", "Stock", "Seuil", "Péremption la plus proche", "Remarques"],
     ...D.articles.map(a => { const p = pireStatut(a.id); return [a.nom, a.code, a.categorie, a.service, a.section, a.unite, stockArticle(a.id), num(a.seuil), p ? p.t : "", a.notes]; })];
-  else if (quoi === "entrees") L = [["Date réception", "Article", "N° lot", "Expiration", "Statut", "Quantité", "Reste", "Fournisseur", "Remarque"],
-    ...D.lots.map(l => { const a = article(l.articleId) || {}; return [l.dateEntree, a.nom, l.numero, l.expiration, statut(l.expiration).t, num(l.qte), resteLot(l), l.fournisseur, l.note]; })];
-  else if (quoi === "sorties") L = [["Date", "Article", "N° lot", "Expiration lot", "Quantité", "Motif", "Service", "Patient / bénéficiaire"],
-    ...D.sorties.map(s => { const a = article(s.articleId) || {}, l = lot(s.lotId) || {}; return [s.date, a.nom, l.numero, l.expiration, num(s.qte), MOTIFS[s.motif] || s.motif, s.service, s.beneficiaire]; })];
+  else if (quoi === "entrees") L = [["Date réception", "Article", "N° lot", "Date de fabrication", "Expiration", "Statut", "Quantité", "Reste", "Fournisseur", "Remarque"],
+    ...D.lots.map(l => { const a = article(l.articleId) || {}; return [l.dateEntree, a.nom, l.numero, l.fabrication, l.expiration, statut(l.expiration).t, num(l.qte), resteLot(l), l.fournisseur, l.note]; })];
+  else if (quoi === "sorties") L = [["Date", "Article", "N° lot", "Fabrication lot", "Expiration lot", "Quantité", "Motif", "Service", "Patient / bénéficiaire"],
+    ...D.sorties.map(s => { const a = article(s.articleId) || {}, l = lot(s.lotId) || {}; return [s.date, a.nom, l.numero, l.fabrication, l.expiration, num(s.qte), MOTIFS[s.motif] || s.motif, s.service, s.beneficiaire]; })];
   else if (quoi === "equipements") L = [["Nom", "Type", "Service", "État", "Marque/modèle", "N° série", "Quantité", "Date achat", "Actes", "Prochaine maintenance"],
     ...D.equipements.map(e => { const b = bilanEquip(e); return [e.nom, e.type, e.service, e.etat, e.marque, e.serie, num(e.quantite), e.dateAchat, b.actes, e.maintenance]; })];
   if (!L) return;
@@ -1211,7 +1221,7 @@ function exemple() {
   const t = dateLocale(aujourdhui());
   const j = n => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const A = (nom, categorie, service, unite, seuil) => { const a = { id: uid(), nom, categorie, service, unite: T(unite), seuil }; D.articles.push(a); return a; };
-  const L = (a, numero, exp, qte, entree, fournisseur) => { const l = { id: uid(), articleId: a.id, numero, expiration: j(exp), qte, dateEntree: j(entree), fournisseur }; D.lots.push(l); return l; };
+  const L = (a, numero, exp, qte, entree, fournisseur) => { const l = { id: uid(), articleId: a.id, numero, fabrication: j(Math.min(exp - 730, entree - 30)), expiration: j(exp), qte, dateEntree: j(entree), fournisseur }; D.lots.push(l); return l; };
   const S = (a, l, qte, motif, date, service, benef) => D.sorties.push({ id: uid(), articleId: a.id, lotId: l.id, qte, motif, date: j(date), service, beneficiaire: benef || "" });
   const para = A("Paracétamol 500 mg", "Médicament", "Pharmacie", "comprimé", 200);
   const amox = A("Amoxicilline 500 mg", "Médicament", "Pharmacie", "gélule", 100);

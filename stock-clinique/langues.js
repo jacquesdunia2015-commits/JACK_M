@@ -331,7 +331,6 @@ const L = {
 "équipements enregistrés": ["equipment registered", "ibikoresho byanditswe", "vifaa vilivyosajiliwa"],
 "équipements à réviser ou en panne": ["equipment needing servicing or broken", "ibikoresho bikeneye gusuzumwa cyangwa byapfuye", "vifaa vinavyohitaji matengenezo au vilivyoharibika"],
 "Médicaments, réactifs, consommables et produits : quantité en stock et péremption la plus proche.": ["Medicines, reagents, consumables and products: quantity in stock and nearest expiry.", "Imiti, réactifs, ibikoreshwa n'ibicuruzwa: ingano iri mu bubiko n'itariki yo kurangira yegereje.", "Dawa, vitendanishi, vifaa vya matumizi na bidhaa: kiasi kilicho kwenye akiba na tarehe ya karibu ya kuisha muda."],
-"Chaque livraison reçue, avec son numéro de lot, sa date d'expiration et sa quantité.": ["Each delivery received, with its batch number, expiry date and quantity.", "Buri kintu cyakiriwe, na nimero ya lo yacyo, itariki yo kurangira n'ingano yacyo.", "Kila mzigo uliopokelewa, pamoja na namba ya bechi, tarehe ya kuisha muda na kiasi chake."],
 "Chaque sortie est rattachée à un lot précis, avec sa quantité et son motif.": ["Each issue is linked to a specific batch, with its quantity and reason.", "Buri gisohoka gifitanye isano na lo runaka, n'ingano yacyo n'impamvu yacyo.", "Kila utoaji umeunganishwa na bechi maalum, pamoja na kiasi na sababu yake."],
 "Délivré au patient": ["Given to patient", "Byahawe umurwayi", "Imetolewa kwa mgonjwa"],
 "Usage interne": ["Internal use", "Gukoreshwa imbere", "Matumizi ya ndani"],
@@ -360,6 +359,14 @@ const L = {
 "litre": ["litre", "litiro", "lita"],
 "sachet": ["bag", "agafuka", "mfuko"],
 "Hématologie": ["Haematology", "Hematolojiya", "Hematolojia"],
+/* ---- Date de fabrication ---- */
+"Fabrication": ["Manufactured", "Yakozwe", "Utengenezaji"],
+"Date de fabrication": ["Manufacturing date", "Itariki yakorewe", "Tarehe ya utengenezaji"],
+"fab. {d}": ["mfd. {d}", "yakozwe {d}", "imetengenezwa {d}"],
+"Fabrication lot": ["Batch manufacturing date", "Itariki lo yakorewe", "Tarehe ya utengenezaji wa bechi"],
+"La date de fabrication ne peut pas être dans le futur.": ["The manufacturing date cannot be in the future.", "Itariki yakorewe ntishobora kuba mu gihe kizaza.", "Tarehe ya utengenezaji haiwezi kuwa ya baadaye."],
+"La date de fabrication doit être avant la date d'expiration.": ["The manufacturing date must be before the expiry date.", "Itariki yakorewe igomba kubanziriza itariki yo kurangira.", "Tarehe ya utengenezaji lazima iwe kabla ya tarehe ya kuisha muda."],
+"Chaque livraison reçue, avec son numéro de lot, ses dates de fabrication et d'expiration et sa quantité.": ["Each delivery received, with its batch number, manufacturing and expiry dates and quantity.", "Buri kintu cyakiriwe, na nimero ya lo yacyo, itariki cyakorewe n'iyo kirangiriraho n'ingano yacyo.", "Kila mzigo uliopokelewa, pamoja na namba ya bechi, tarehe za utengenezaji na kuisha muda na kiasi chake."],
 };
 const out = {};
 for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };
