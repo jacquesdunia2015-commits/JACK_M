@@ -110,6 +110,13 @@ dialog.large{width:min(920px,96vw)}
 .reqArt small{display:block;color:var(--mute);font-size:13px}.reqArt .reqQ{width:100px;flex:none}.reqArt.on{background:var(--soft)}
 .reqLibre{display:grid;grid-template-columns:2fr 1fr 90px 1.5fr auto;gap:6px;margin-bottom:6px;align-items:center}
 @media(max-width:600px){.reqFiltre{grid-template-columns:1fr}.reqLibre{grid-template-columns:1fr 1fr;padding:8px;border:1px solid var(--line);border-radius:10px}.reqLibre .lN,.reqLibre .lO{grid-column:1/-1}}
+.abo-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;border:1px solid var(--line);background:var(--soft)}
+.abo-ban span{flex:1 1 260px}.abo-ban.warn{background:var(--orange-bg);border-color:var(--orange)}.abo-ban.dan{background:var(--rouge-bg);border-color:var(--rouge);font-weight:600}
+.formules{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.formule{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;color:var(--ink);cursor:pointer}
+.formule input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--pri)}.formule small{display:block;color:var(--mute)}
+.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
 .docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
 .docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
@@ -143,6 +150,7 @@ dialog.large{width:min(920px,96vw)}
 
 <script src="langues.js"></script>
 <script src="guide.js"></script>
+<script src="abonnement.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

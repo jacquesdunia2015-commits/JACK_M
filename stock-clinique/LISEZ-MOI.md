@@ -30,6 +30,11 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
   quantité accordée à remplir, observation) et cases de signature (demandé par, approuvé par, reçu par).
 - **Guide d'utilisation** : onglet *Guide* dans l'application (dans la langue choisie, imprimable), et fichiers
   `guide/GUIDE-UTILISATION.docx`, `.pdf` et `.md` en français, kinyarwanda, anglais et kiswahili.
+- **Abonnement** : essai gratuit, puis paiement (MTN MoMo, Airtel Money, carte Visa / Mastercard) et
+  **code d'activation signé** par le fournisseur, vérifié par l'application même sans internet.
+  À la fin de l'abonnement : rappel, quelques jours de grâce, puis lecture seule (aucune donnée effacée).
+  Réglages du fournisseur : `abonnement.js` ; outil pour créer les codes : `fournisseur/index.html` ;
+  explications : `ABONNEMENT-FOURNISSEUR.md`.
 - **Exports Excel (CSV)**, impression, **sauvegarde / restauration** (fichier JSON) — c'est aussi le moyen
   de transférer les données d'un ordinateur vers un téléphone.
 

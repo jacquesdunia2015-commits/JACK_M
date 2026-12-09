@@ -261,7 +261,7 @@ function rendre() {
   nav();
   document.body.classList.toggle("verrouille", !ouvert);
   const f = !ouvert ? (lireCompte() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
-  $("#vue").innerHTML = f();
+  $("#vue").innerHTML = (ouvert ? banniereAbo() : "") + f();
   traduire($("#tabs")); traduire($("#vue"));
   if (dernierEtat) { const z = $("#etatSync"); if (z) z.textContent = T(dernierEtat); }
   const t = document.querySelector('#tabs [aria-selected="true"]');
@@ -453,6 +453,7 @@ VUES.reglages = () => {
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  ${blocAbo()}
   <h3>Compte</h3>
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
   <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div></div>
@@ -758,6 +759,11 @@ dlgForm.addEventListener("input", e => {
   if (t.id === "reqCherche" || t.id === "reqSec") return filtrerReq();
   if (t.classList.contains("reqQ")) { t.closest(".reqArt").querySelector(".reqC").checked = num(t.value) > 0; majCompteReq(); }
   if (t.classList.contains("reqC")) { majCompteReq(); const q = t.closest(".reqArt").querySelector(".reqQ"); if (t.checked && !num(q.value)) q.focus(); }
+});
+dlgForm.addEventListener("change", e => {
+  if (e.target.name !== "formule") return;
+  const f = (ABO.formules || [])[+e.target.value] || {};
+  for (const u of dlgForm.querySelectorAll(".ussd")) u.textContent = u.dataset.t.replace("{code}", u.dataset.c).replace("{montant}", f.prix || "");
 });
 dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
 
@@ -1128,6 +1134,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
   if (!ouvert && !["langue", "installer", "mdpOublie", "annuler"].includes(act) && !(dlg.open && act === "annuler")) return;
+  if (lectureSeule() && !ACTIONS_LECTURE.has(act)) return ouvrirAbonnement("Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.");
   const actions = {
     annuler: fermer,
     exemple: () => { exemple(); sauver(); rendre(); toast("Données d'exemple chargées. Vous pourrez tout effacer dans Réglages."); },
@@ -1155,6 +1162,7 @@ document.addEventListener("click", ev => {
     filtrePer: () => { filtres.perC = id; rendre(); },
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
+    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(),
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
     nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
     supprReq: () => { const r = requisition(cur); confirmer(T("Supprimer la réquisition {n} ? Cette action est définitive.", { n: r.numero }), () => { D.requisitions = D.requisitions.filter(x => x.id !== r.id); toast("Réquisition supprimée."); }); },
@@ -1353,6 +1361,7 @@ function appliquerNuage() {
   try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
   rendre();
   if (aNettoyer || nomChange) planifierSync();
+  initAbo();
 }
 async function demarrerNuage() {
   if (!window.claude || typeof window.claude.use !== "function") return;
@@ -1384,13 +1393,133 @@ async function demarrerNuage() {
   rendre();
 }
 
+/* ------------------------------------------------------------------ */
+/* Abonnement : essai gratuit, codes d'activation signés par le        */
+/* fournisseur (vérifiés ici, même sans internet), renouvellement.      */
+/* ------------------------------------------------------------------ */
+const ABO = Object.assign({ essaiJours: 30, rappelJours: 14, graceJours: 7, devise: "RWF", formules: [], mtn: {}, airtel: {}, carte: {} }, window.STOCK_ABONNEMENT || {});
+const CLE_JOUR = "stockClinique.jourVu";
+let LIC = null, licVerifiee = null;
+function ajouterJours(s, n) { const d = dateLocale(s); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function ecartJours(a, b) { return Math.round((dateLocale(b) - dateLocale(a)) / 86400000); }
+/* Date du jour protégée : si l'horloge de l'appareil est reculée, on garde la date la plus récente déjà vue. */
+function jourFiable() {
+  const a = aujourdhui(); let v = ""; try { v = localStorage.getItem(CLE_JOUR) || ""; } catch (e) { }
+  if (D.reglages.jourVu && D.reglages.jourVu > v) v = D.reglages.jourVu;
+  if (a >= v) { try { localStorage.setItem(CLE_JOUR, a); } catch (e) { } return a; }
+  return v;
+}
+const nomNormal = t => sansAccent(t).replace(/\s+/g, " ").trim().toUpperCase();
+const b64u = { dec: t => { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return Uint8Array.from(atob(t), c => c.charCodeAt(0)); } };
+async function lireCode(code) {
+  code = String(code || "").replace(/\s+/g, "");
+  const m = /^SC1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(code);
+  if (!m) throw "Ce code n'est pas un code d'activation valide. Vérifiez qu'il est copié en entier.";
+  if (!crypto.subtle || !ABO.clePublique) throw "Ce navigateur ne permet pas de vérifier le code. Ouvrez l'application depuis son adresse https.";
+  const cle = await crypto.subtle.importKey("jwk", ABO.clePublique, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  let ok = false; try { ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u.dec(m[2]), new TextEncoder().encode(m[1])); } catch (e) { ok = false; }
+  if (!ok) throw "Ce code n'est pas valide (signature incorrecte). Demandez un nouveau code au fournisseur.";
+  const p = JSON.parse(new TextDecoder().decode(b64u.dec(m[1])));
+  if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.d || "") || !p.c) throw "Ce code n'est pas valide.";
+  return p;
+}
+async function verifierLicenceEnregistree() {
+  const code = D.reglages.licence || "";
+  if (code === licVerifiee) return;
+  licVerifiee = code; LIC = null;
+  if (code) try { LIC = await lireCode(code); } catch (e) { LIC = null; }
+  if (ouvert && !dlg.open) rendre();
+}
+function initAbo() {
+  let change = false;
+  if (!D.reglages.essaiDebut) { D.reglages.essaiDebut = aujourdhui(); change = true; }
+  const j = jourFiable(); if (!D.reglages.jourVu || D.reglages.jourVu < j) { D.reglages.jourVu = j; change = true; }
+  if (change) sauver();
+  verifierLicenceEnregistree();
+}
+function etatAbo() {
+  const j = jourFiable();
+  const finEssai = ajouterJours(D.reglages.essaiDebut || j, ABO.essaiJours - 1);
+  const licOk = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.clinique);
+  const abonne = licOk && LIC.d >= finEssai;
+  const fin = abonne ? LIC.d : finEssai, reste = ecartJours(j, fin);
+  const r = { type: abonne ? "abonne" : "essai", fin, reste, formule: abonne ? LIC.f : "", autreNom: LIC && !licOk ? LIC.c : "" };
+  r.etat = reste >= 0 ? (reste < ABO.rappelJours ? "bientot" : "actif") : (-reste <= ABO.graceJours ? "grace" : "expire");
+  r.finGrace = ajouterJours(fin, ABO.graceJours);
+  return r;
+}
+const lectureSeule = () => ouvert && etatAbo().etat === "expire";
+function banniereAbo() {
+  const a = etatAbo(), fin = fmtD(a.fin);
+  if (a.etat === "actif" && a.type === "abonne") return "";
+  const btn = `<button class="${a.etat === "actif" ? "sm" : "pri sm"}" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button>`;
+  let txt, cl;
+  if (a.etat === "actif") { cl = "info"; txt = T("Essai gratuit : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fin }); }
+  else if (a.etat === "bientot") { cl = "warn"; txt = a.type === "abonne" ? T("Votre abonnement se termine le {d} (dans {n} jour(s)). Pensez à le renouveler.", { d: fin, n: a.reste + 1 }) : T("Essai gratuit : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fin }); }
+  else if (a.etat === "grace") { cl = "warn"; txt = T("Abonnement terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis l'application passera en lecture seule.", { d: fin, g: fmtD(a.finGrace) }); }
+  else { cl = "dan"; txt = T("Abonnement terminé le {d}. L'application est en lecture seule : vous pouvez consulter, imprimer et sauvegarder, mais pas ajouter ni modifier. Renouvelez l'abonnement pour continuer.", { d: fin }); }
+  return `<div class="abo-ban ${cl} noprint" role="status"><span>${esc(txt)}</span>${btn}</div>`;
+}
+const prixFormule = f => f.prix ? `${fmtN(f.prix)} ${ABO.devise}` : T("prix à demander au fournisseur");
+function ouvrirAbonnement(motif) {
+  const a = etatAbo(), cl = D.reglages.clinique || CLINIQUE_DEFAUT, F = ABO.formules || [];
+  const mtn = ABO.mtn || {}, air = ABO.airtel || {}, carte = ABO.carte || {};
+  const ussd = (u, code, f) => u ? u.replace("{code}", code || "").replace("{montant}", f && f.prix ? f.prix : "") : "";
+  const moyens = [];
+  if (mtn.code) moyens.push(`<div class="moyen"><b>MTN Mobile Money (MoMo Pay)</b><div>${T("Code marchand / numéro : <b>{c}</b>", { c: esc(mtn.code) })}${mtn.nom ? ` · ${esc(mtn.nom)}` : ""}</div>${mtn.ussd ? `<div class="muted">${T("Composez :")} <b class="ussd" data-t="${esc(mtn.ussd)}" data-c="${esc(mtn.code)}">${esc(ussd(mtn.ussd, mtn.code, F[0]))}</b></div>` : ""}</div>`);
+  if (air.numero) moyens.push(`<div class="moyen"><b>Airtel Money</b><div>${T("Code marchand / numéro : <b>{c}</b>", { c: esc(air.numero) })}${air.nom ? ` · ${esc(air.nom)}` : ""}</div>${air.ussd ? `<div class="muted">${T("Composez :")} <b class="ussd" data-t="${esc(air.ussd)}" data-c="${esc(air.numero)}">${esc(ussd(air.ussd, air.numero, F[0]))}</b></div>` : ""}</div>`);
+  if (/^https:\/\//.test(carte.lien || "")) moyens.push(`<div class="moyen"><b>${T("Carte Visa / Mastercard")}</b><div><a class="btn" href="${esc(carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div></div>`);
+  const contact = [ABO.telephone && `📞 ${esc(ABO.telephone)}`, ABO.email && `✉ ${esc(ABO.email)}`].filter(Boolean).join(" · ");
+  const etatTxt = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
+  ouvrir(`<h3>💳 ${T("Abonnement")}</h3>${motif ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${esc(T(motif))}</div>` : ""}${zoneErr}
+  <p style="margin-top:0"><b>${esc(cl)}</b><br>${esc(etatTxt)} ${a.etat === "expire" ? `<b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
+  ${a.autreNom ? `<div class="info">${esc(T("Le code enregistré est pour « {n} », pas pour le nom de cette clinique. Vérifiez le nom dans Réglages.", { n: a.autreNom }))}</div>` : ""}
+  <h4>${T("1. Choisissez la formule")}</h4>
+  <div class="formules">${F.map((f, i) => `<label class="formule"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}</b><small>${esc(prixFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
+  <h4>${T("2. Payez")}</h4>
+  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div><p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.")}</p>`}
+  <h4>${T("3. Envoyez la preuve de paiement")}</h4>
+  <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
+  ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
+  ${contact ? `<p>${T("Fournisseur")} ${ABO.fournisseur ? `<b>${esc(ABO.fournisseur)}</b>` : ""} : ${contact}</p>` : ""}
+  <h4>${T("4. Entrez le code d'activation")}</h4>
+  <label><span>${T("Code d'activation")}</span><textarea name="code" rows="3" autocomplete="off" spellcheck="false" placeholder="SC1.…"></textarea></label>`, () => {
+    const code = dlgForm.elements.code.value;
+    const err = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    if (!code.trim()) { err("Collez le code d'activation reçu du fournisseur."); return null; }
+    lireCode(code).then(p => {
+      if (nomNormal(p.c) !== nomNormal(D.reglages.clinique)) return err(T("Ce code est pour « {n} ». Le nom de cette clinique doit être exactement le même (Réglages).", { n: p.c }));
+      if (LIC && nomNormal(LIC.c) === nomNormal(p.c) && p.d < LIC.d) return err(T("Ce code se termine le {d}, avant l'abonnement actuel. Utilisez le code le plus récent.", { d: fmtD(p.d) }));
+      D.reglages.licence = code.replace(/\s+/g, ""); LIC = p; licVerifiee = D.reglages.licence;
+      sauver(); fermer(); rendre(); toast(T("Abonnement activé jusqu'au {d}. Merci !", { d: fmtD(p.d) }));
+    }).catch(m => err(typeof m === "string" ? m : "Ce code n'est pas valide."));
+    return null;
+  });
+  pied(`<button type="button" data-act="annuler">Fermer</button><button type="submit" class="pri">${T("Activer")}</button>`);
+  dlg.classList.add("large");
+}
+function whatsappAbo() {
+  const F = ABO.formules || [], i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
+  const tr = ($("#aboTrans")?.value || "").trim();
+  const msg = `Bonjour, je souhaite activer / renouveler l'abonnement Stock Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
+  window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+function blocAbo() {
+  const a = etatAbo();
+  const t = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
+  return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
+  <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
+}
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
+
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
+initAbo();
 rendre();
 demarrerNuage();
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
-setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); if (!dlg.open) rendre(); } }, 60000);
+setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); initAbo(); if (!dlg.open) rendre(); } }, 60000);
 
-window.StockClinique = { docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
+window.StockClinique = { etatAbo, lireCode, docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
 }

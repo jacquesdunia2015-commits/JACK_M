@@ -54,6 +54,12 @@ fr: {
       "Enregistrez chaque entrée et chaque sortie le jour même.",
       "Regardez le « Tableau de bord » chaque matin : il montre les produits qui vont expirer et les stocks trop bas.",
       "« Exporter (Excel) » donne un fichier pour faire un rapport." ] },
+    { t: "12. L'abonnement", e: [
+      "Au début, l'application est gratuite pendant une période d'essai. Le haut de l'écran montre combien de jours il reste.",
+      "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par MTN Mobile Money, Airtel Money ou carte Visa / Mastercard.",
+      "Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.",
+      "Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.",
+      "Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées." ] },
   ],
 },
 en: {
@@ -108,6 +114,12 @@ en: {
       "Record each stock in and each stock out on the same day.",
       "Look at the « Dashboard » every morning: it shows the products that will expire and the stocks that are too low.",
       "« Export (Excel) » gives a file to make a report." ] },
+    { t: "12. The subscription", e: [
+      "At first, the app is free for a trial period. The top of the screen shows how many days are left.",
+      "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by MTN Mobile Money, Airtel Money or Visa / Mastercard card.",
+      "Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.",
+      "Paste this code in « Activation code » and tap « Activate ». The code works even without internet.",
+      "Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased." ] },
   ],
 },
 rw: {
@@ -162,6 +174,12 @@ rw: {
       "Andika buri cyinjiye na buri gisohotse uwo munsi nyine.",
       "Reba « Incamake » buri gitondo: yerekana ibicuruzwa bigiye kurangira n'ububiko buri hasi cyane.",
       "« Kohereza (Excel) » iguha dosiye yo gukora raporo." ] },
+    { t: "12. Ifatabuguzi", e: [
+      "Mu ntangiriro, porogaramu ni ubuntu mu gihe cy'igerageza. Hejuru kuri ecran herekana iminsi isigaye.",
+      "Kwishyura: kanda « Kwiyandikisha » (cyangwa « Kongera ifatabuguzi »), hitamo ifatabuguzi, hanyuma wishyure ukoresheje MTN Mobile Money, Airtel Money cyangwa ikarita ya Visa / Mastercard.",
+      "Oherereza utanga serivisi nimero y'igikorwa wakiriye kuri SMS (buto ya WhatsApp). Azakoherereza kode yo gufungura.",
+      "Shyira iyo kode muri « Kode yo gufungura » hanyuma ukande « Fungura ». Kode ikora n'iyo nta interineti ihari.",
+      "Mbere y'uko rirangira, porogaramu irakuburira. Iyo ifatabuguzi rirangiye, uba ugifite iminsi mike; nyuma yaho, ushobora kureba, gucapa no kubika kopi gusa, kugeza ryongerewe. Amakuru ntajya asibwa." ] },
   ],
 },
 sw: {
@@ -216,6 +234,12 @@ sw: {
       "Andika kila kinachoingia na kila kinachotoka siku hiyo hiyo.",
       "Angalia « Dashibodi » kila asubuhi: inaonyesha bidhaa zitakazoisha muda na akiba iliyo chini sana.",
       "« Hamisha (Excel) » inakupa faili ya kutengeneza ripoti." ] },
+    { t: "12. Usajili", e: [
+      "Mwanzoni, programu ni bure kwa kipindi cha majaribio. Juu ya skrini inaonyesha siku zilizobaki.",
+      "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa MTN Mobile Money, Airtel Money au kadi ya Visa / Mastercard.",
+      "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.",
+      "Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.",
+      "Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe." ] },
   ],
 },
 };

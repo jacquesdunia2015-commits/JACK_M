@@ -108,6 +108,13 @@ dialog.large{width:min(920px,96vw)}
 .reqArt small{display:block;color:var(--mute);font-size:13px}.reqArt .reqQ{width:100px;flex:none}.reqArt.on{background:var(--soft)}
 .reqLibre{display:grid;grid-template-columns:2fr 1fr 90px 1.5fr auto;gap:6px;margin-bottom:6px;align-items:center}
 @media(max-width:600px){.reqFiltre{grid-template-columns:1fr}.reqLibre{grid-template-columns:1fr 1fr;padding:8px;border:1px solid var(--line);border-radius:10px}.reqLibre .lN,.reqLibre .lO{grid-column:1/-1}}
+.abo-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;border:1px solid var(--line);background:var(--soft)}
+.abo-ban span{flex:1 1 260px}.abo-ban.warn{background:var(--orange-bg);border-color:var(--orange)}.abo-ban.dan{background:var(--rouge-bg);border-color:var(--rouge);font-weight:600}
+.formules{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.formule{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;color:var(--ink);cursor:pointer}
+.formule input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--pri)}.formule small{display:block;color:var(--mute)}
+.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
 .docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
 .docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
@@ -520,6 +527,45 @@ const L = {
 "Ouvrez le menu du navigateur (⋮ ou ⋯).": ["Open the browser menu (⋮ or ⋯).", "Fungura menu ya mushakisha (⋮ cyangwa ⋯).", "Fungua menyu ya kivinjari (⋮ au ⋯)."],
 "Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.": ["Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.", "Hitamo <b>« Shyiramo porogaramu »</b> cyangwa <b>« Ongera ku rupapuro rw'ibanze »</b>.", "Chagua <b>“Sakinisha programu”</b> au <b>“Ongeza kwenye Skrini ya Mwanzo”</b>."],
 "Si cette option n'apparaît pas, ouvrez l'adresse avec Google Chrome ou Microsoft Edge (ordinateur, Android) ou Safari (iPhone).": ["If this option does not appear, open the address with Google Chrome or Microsoft Edge (computer, Android) or Safari (iPhone).", "Niba iyi nzira itagaragara, fungura aderesi ukoresheje Google Chrome cyangwa Microsoft Edge (mudasobwa, Android) cyangwa Safari (iPhone).", "Ikiwa chaguo hili halionekani, fungua anwani kwa Google Chrome au Microsoft Edge (kompyuta, Android) au Safari (iPhone)."],
+/* ---- Abonnement ---- */
+"Abonnement": ["Subscription", "Ifatabuguzi", "Usajili"],
+"S'abonner": ["Subscribe", "Kwiyandikisha", "Jisajili"],
+"Renouveler l'abonnement": ["Renew the subscription", "Kongera ifatabuguzi", "Fanya upya usajili"],
+"Entrer un code d'activation": ["Enter an activation code", "Andika kode yo gufungura", "Weka msimbo wa kuwezesha"],
+"Essai gratuit : encore {n} jour(s), jusqu'au {d}.": ["Free trial: {n} day(s) left, until {d}.", "Igerageza ry'ubuntu: hasigaye umunsi/iminsi {n}, kugeza ku wa {d}.", "Majaribio ya bure: zimebaki siku {n}, hadi {d}."],
+"Votre abonnement se termine le {d} (dans {n} jour(s)). Pensez à le renouveler.": ["Your subscription ends on {d} (in {n} day(s)). Remember to renew it.", "Ifatabuguzi ryawe rirangira ku wa {d} (mu munsi/iminsi {n}). Ibuka kuryongera.", "Usajili wako unaisha tarehe {d} (baada ya siku {n}). Kumbuka kuufanya upya."],
+"Abonnement terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis l'application passera en lecture seule.": ["Subscription ended on {d}. You can still work until {g}, then the app will become read-only.", "Ifatabuguzi ryarangiye ku wa {d}. Uracyashobora gukora kugeza ku wa {g}, hanyuma porogaramu izaba iyo gusoma gusa.", "Usajili uliisha tarehe {d}. Bado unaweza kufanya kazi hadi {g}, kisha programu itakuwa ya kusoma tu."],
+"Abonnement terminé le {d}. L'application est en lecture seule : vous pouvez consulter, imprimer et sauvegarder, mais pas ajouter ni modifier. Renouvelez l'abonnement pour continuer.": ["Subscription ended on {d}. The app is read-only: you can view, print and back up, but not add or edit. Renew the subscription to continue.", "Ifatabuguzi ryarangiye ku wa {d}. Porogaramu ni iyo gusoma gusa: ushobora kureba, gucapa no kubika kopi, ariko ntushobora kongeramo cyangwa guhindura. Ongera ifatabuguzi kugira ngo ukomeze.", "Usajili uliisha tarehe {d}. Programu ni ya kusoma tu: unaweza kuangalia, kuchapisha na kuhifadhi nakala, lakini si kuongeza wala kubadilisha. Fanya upya usajili ili uendelee."],
+"Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.": ["Subscription ended: the app is read-only. Renew the subscription to add or edit.", "Ifatabuguzi ryarangiye: porogaramu ni iyo gusoma gusa. Ongera ifatabuguzi kugira ngo wongeremo cyangwa uhindure.", "Usajili umeisha: programu ni ya kusoma tu. Fanya upya usajili ili kuongeza au kubadilisha."],
+"prix à demander au fournisseur": ["price on request from the provider", "igiciro usaba utanga serivisi", "bei uliza kwa mtoa huduma"],
+"Code marchand / numéro : <b>{c}</b>": ["Merchant code / number: <b>{c}</b>", "Kode y'umucuruzi / nimero: <b>{c}</b>", "Msimbo wa mfanyabiashara / namba: <b>{c}</b>"],
+"Composez :": ["Dial:", "Kanda:", "Piga:"],
+"Carte Visa / Mastercard": ["Visa / Mastercard card", "Ikarita ya Visa / Mastercard", "Kadi ya Visa / Mastercard"],
+"Payer par carte": ["Pay by card", "Kwishyura ukoresheje ikarita", "Lipa kwa kadi"],
+"Abonné ({f}) jusqu'au {d}.": ["Subscribed ({f}) until {d}.", "Wariyandikishije ({f}) kugeza ku wa {d}.", "Umesajiliwa ({f}) hadi {d}."],
+"Essai gratuit jusqu'au {d}.": ["Free trial until {d}.", "Igerageza ry'ubuntu kugeza ku wa {d}.", "Majaribio ya bure hadi {d}."],
+"Terminé.": ["Ended.", "Byarangiye.", "Imeisha."],
+"Le code enregistré est pour « {n} », pas pour le nom de cette clinique. Vérifiez le nom dans Réglages.": ["The saved code is for « {n} », not for this clinic's name. Check the name in Settings.", "Kode yabitswe ni iya « {n} », si iy'izina ry'iri vuriro. Reba izina mu Igenamiterere.", "Msimbo uliohifadhiwa ni wa « {n} », si wa jina la kliniki hii. Angalia jina kwenye Mipangilio."],
+"1. Choisissez la formule": ["1. Choose the plan", "1. Hitamo ifatabuguzi", "1. Chagua mpango"],
+"Formules : à demander au fournisseur.": ["Plans: ask the provider.", "Amafatabuguzi: baza utanga serivisi.", "Mipango: uliza mtoa huduma."],
+"2. Payez": ["2. Pay", "2. Ishyura", "2. Lipa"],
+"Mettez comme référence ou motif du paiement : {c}": ["Use as payment reference or reason: {c}", "Shyiramo nk'impamvu y'ubwishyu: {c}", "Weka kama kumbukumbu au sababu ya malipo: {c}"],
+"Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.": ["The provider has not yet given the payment methods (MTN MoMo, Airtel Money, card). Contact them.", "Utanga serivisi ntaratanga uburyo bwo kwishyura (MTN MoMo, Airtel Money, ikarita). Muvugishe.", "Mtoa huduma bado hajaweka njia za malipo (MTN MoMo, Airtel Money, kadi). Wasiliana naye."],
+"3. Envoyez la preuve de paiement": ["3. Send the proof of payment", "3. Ohereza gihamya cy'ubwishyu", "3. Tuma uthibitisho wa malipo"],
+"Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.": ["Send the provider the transaction number received by SMS. They will reply with an activation code.", "Oherereza utanga serivisi nimero y'igikorwa wakiriye kuri SMS. Azagusubiza akoherereza kode yo gufungura.", "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS. Atakujibu kwa msimbo wa kuwezesha."],
+"N° de transaction (SMS de paiement)": ["Transaction number (payment SMS)", "Nimero y'igikorwa (SMS y'ubwishyu)", "Namba ya muamala (SMS ya malipo)"],
+"Envoyer par WhatsApp": ["Send by WhatsApp", "Ohereza kuri WhatsApp", "Tuma kwa WhatsApp"],
+"4. Entrez le code d'activation": ["4. Enter the activation code", "4. Andika kode yo gufungura", "4. Weka msimbo wa kuwezesha"],
+"Code d'activation": ["Activation code", "Kode yo gufungura", "Msimbo wa kuwezesha"],
+"Collez le code d'activation reçu du fournisseur.": ["Paste the activation code received from the provider.", "Shyiramo kode yo gufungura wahawe n'utanga serivisi.", "Bandika msimbo wa kuwezesha uliopokea kutoka kwa mtoa huduma."],
+"Ce code est pour « {n} ». Le nom de cette clinique doit être exactement le même (Réglages).": ["This code is for « {n} ». This clinic's name must be exactly the same (Settings).", "Iyi kode ni iya « {n} ». Izina ry'iri vuriro rigomba kuba rimwe neza (Igenamiterere).", "Msimbo huu ni wa « {n} ». Jina la kliniki hii lazima liwe sawa kabisa (Mipangilio)."],
+"Ce code se termine le {d}, avant l'abonnement actuel. Utilisez le code le plus récent.": ["This code ends on {d}, before the current subscription. Use the most recent code.", "Iyi kode irangira ku wa {d}, mbere y'ifatabuguzi ririho. Koresha kode iheruka.", "Msimbo huu unaisha tarehe {d}, kabla ya usajili wa sasa. Tumia msimbo wa karibuni zaidi."],
+"Abonnement activé jusqu'au {d}. Merci !": ["Subscription activated until {d}. Thank you!", "Ifatabuguzi ryafunguwe kugeza ku wa {d}. Murakoze!", "Usajili umewezeshwa hadi {d}. Asante!"],
+"Activer": ["Activate", "Fungura", "Wezesha"],
+"Ce code n'est pas un code d'activation valide. Vérifiez qu'il est copié en entier.": ["This is not a valid activation code. Check that it was copied in full.", "Iyi si kode yo gufungura yemewe. Reba ko yakopowe yose.", "Huu si msimbo halali wa kuwezesha. Hakikisha umeunakili wote."],
+"Ce navigateur ne permet pas de vérifier le code. Ouvrez l'application depuis son adresse https.": ["This browser cannot check the code. Open the app from its https address.", "Iyi mushakisha ntishobora kugenzura kode. Fungura porogaramu uhereye kuri aderesi yayo ya https.", "Kivinjari hiki hakiwezi kuhakiki msimbo. Fungua programu kutoka anwani yake ya https."],
+"Ce code n'est pas valide (signature incorrecte). Demandez un nouveau code au fournisseur.": ["This code is not valid (wrong signature). Ask the provider for a new code.", "Iyi kode ntiyemewe (umukono si wo). Saba utanga serivisi indi kode.", "Msimbo huu si halali (sahihi si sahihi). Omba msimbo mpya kwa mtoa huduma."],
+"Ce code n'est pas valide.": ["This code is not valid.", "Iyi kode ntiyemewe.", "Msimbo huu si halali."],
 /* ---- Réquisitions et guide ---- */
 "Réquisitions": ["Requisitions", "Ibisabwa", "Maombi"],
 "Guide": ["Guide", "Imfashanyigisho", "Mwongozo"],
@@ -669,6 +715,12 @@ fr: {
       "Enregistrez chaque entrée et chaque sortie le jour même.",
       "Regardez le « Tableau de bord » chaque matin : il montre les produits qui vont expirer et les stocks trop bas.",
       "« Exporter (Excel) » donne un fichier pour faire un rapport." ] },
+    { t: "12. L'abonnement", e: [
+      "Au début, l'application est gratuite pendant une période d'essai. Le haut de l'écran montre combien de jours il reste.",
+      "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par MTN Mobile Money, Airtel Money ou carte Visa / Mastercard.",
+      "Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.",
+      "Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.",
+      "Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées." ] },
   ],
 },
 en: {
@@ -723,6 +775,12 @@ en: {
       "Record each stock in and each stock out on the same day.",
       "Look at the « Dashboard » every morning: it shows the products that will expire and the stocks that are too low.",
       "« Export (Excel) » gives a file to make a report." ] },
+    { t: "12. The subscription", e: [
+      "At first, the app is free for a trial period. The top of the screen shows how many days are left.",
+      "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by MTN Mobile Money, Airtel Money or Visa / Mastercard card.",
+      "Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.",
+      "Paste this code in « Activation code » and tap « Activate ». The code works even without internet.",
+      "Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased." ] },
   ],
 },
 rw: {
@@ -777,6 +835,12 @@ rw: {
       "Andika buri cyinjiye na buri gisohotse uwo munsi nyine.",
       "Reba « Incamake » buri gitondo: yerekana ibicuruzwa bigiye kurangira n'ububiko buri hasi cyane.",
       "« Kohereza (Excel) » iguha dosiye yo gukora raporo." ] },
+    { t: "12. Ifatabuguzi", e: [
+      "Mu ntangiriro, porogaramu ni ubuntu mu gihe cy'igerageza. Hejuru kuri ecran herekana iminsi isigaye.",
+      "Kwishyura: kanda « Kwiyandikisha » (cyangwa « Kongera ifatabuguzi »), hitamo ifatabuguzi, hanyuma wishyure ukoresheje MTN Mobile Money, Airtel Money cyangwa ikarita ya Visa / Mastercard.",
+      "Oherereza utanga serivisi nimero y'igikorwa wakiriye kuri SMS (buto ya WhatsApp). Azakoherereza kode yo gufungura.",
+      "Shyira iyo kode muri « Kode yo gufungura » hanyuma ukande « Fungura ». Kode ikora n'iyo nta interineti ihari.",
+      "Mbere y'uko rirangira, porogaramu irakuburira. Iyo ifatabuguzi rirangiye, uba ugifite iminsi mike; nyuma yaho, ushobora kureba, gucapa no kubika kopi gusa, kugeza ryongerewe. Amakuru ntajya asibwa." ] },
   ],
 },
 sw: {
@@ -831,8 +895,60 @@ sw: {
       "Andika kila kinachoingia na kila kinachotoka siku hiyo hiyo.",
       "Angalia « Dashibodi » kila asubuhi: inaonyesha bidhaa zitakazoisha muda na akiba iliyo chini sana.",
       "« Hamisha (Excel) » inakupa faili ya kutengeneza ripoti." ] },
+    { t: "12. Usajili", e: [
+      "Mwanzoni, programu ni bure kwa kipindi cha majaribio. Juu ya skrini inaonyesha siku zilizobaki.",
+      "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa MTN Mobile Money, Airtel Money au kadi ya Visa / Mastercard.",
+      "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.",
+      "Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.",
+      "Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe." ] },
   ],
 },
+};
+
+</script>
+<script>
+/* ================================================================
+   ABONNEMENT — réglages du FOURNISSEUR (à remplir par vous)
+   ----------------------------------------------------------------
+   Modifiez seulement les valeurs entre guillemets "" ou les nombres.
+   Laissez "" pour un moyen de paiement que vous n'utilisez pas :
+   il ne sera pas affiché aux clients.
+   ================================================================ */
+window.STOCK_ABONNEMENT = {
+  fournisseur: "",          // votre nom ou celui de votre entreprise
+  whatsapp: "",             // votre numéro WhatsApp, format international sans + ni espaces, ex. 250788123456
+  telephone: "",            // numéro à appeler, ex. +250 788 123 456
+  email: "",                // facultatif
+
+  essaiJours: 30,           // essai gratuit à la première ouverture
+  rappelJours: 14,          // rappel affiché X jours avant la fin
+  graceJours: 7,            // jours d'utilisation encore permis après la fin
+
+  devise: "RWF",
+  formules: [               // prix : mettez un nombre, ex. 15000 ; null = « prix à demander »
+    { nom: "1 mois",  jours: 31,  prix: null },
+    { nom: "3 mois",  jours: 92,  prix: null },
+    { nom: "12 mois", jours: 366, prix: null },
+  ],
+
+  mtn: {                    // MTN Mobile Money (MoMo Pay)
+    code: "",               // votre code marchand MoMo Pay, ou votre numéro MoMo
+    nom: "",                // nom qui s'affiche au client quand il paie
+    ussd: "",               // facultatif : code à composer, ex. "*182*8*1*{code}*{montant}#" (vérifiez-le auprès de MTN)
+  },
+  airtel: {                 // Airtel Money
+    numero: "",             // votre numéro ou code marchand Airtel Money
+    nom: "",
+    ussd: "",               // facultatif, à vérifier auprès d'Airtel
+  },
+  carte: {                  // Visa / Mastercard (lien de paiement IremboPay, Stripe Payment Link, Flutterwave…)
+    lien: "",               // doit commencer par https://
+  },
+
+  /* Clé publique : sert à vérifier les codes d'activation que VOUS signez
+     avec votre clé privée (outil fournisseur). Ne la changez que si vous
+     créez une nouvelle paire de clés. */
+  clePublique: {"kty":"EC","crv":"P-256","x":"KPeUUVGvWf29-EGXF6vOyy_Kn0ax2msN4MEXhNxn0LY","y":"Dw0fymUOuEYRbrDoUK1ObOM-TvsJoqO382ZFoGfU1rw"},
 };
 
 </script>
@@ -1100,7 +1216,7 @@ function rendre() {
   nav();
   document.body.classList.toggle("verrouille", !ouvert);
   const f = !ouvert ? (lireCompte() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
-  $("#vue").innerHTML = f();
+  $("#vue").innerHTML = (ouvert ? banniereAbo() : "") + f();
   traduire($("#tabs")); traduire($("#vue"));
   if (dernierEtat) { const z = $("#etatSync"); if (z) z.textContent = T(dernierEtat); }
   const t = document.querySelector('#tabs [aria-selected="true"]');
@@ -1292,6 +1408,7 @@ VUES.reglages = () => {
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  ${blocAbo()}
   <h3>Compte</h3>
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
   <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div></div>
@@ -1597,6 +1714,11 @@ dlgForm.addEventListener("input", e => {
   if (t.id === "reqCherche" || t.id === "reqSec") return filtrerReq();
   if (t.classList.contains("reqQ")) { t.closest(".reqArt").querySelector(".reqC").checked = num(t.value) > 0; majCompteReq(); }
   if (t.classList.contains("reqC")) { majCompteReq(); const q = t.closest(".reqArt").querySelector(".reqQ"); if (t.checked && !num(q.value)) q.focus(); }
+});
+dlgForm.addEventListener("change", e => {
+  if (e.target.name !== "formule") return;
+  const f = (ABO.formules || [])[+e.target.value] || {};
+  for (const u of dlgForm.querySelectorAll(".ussd")) u.textContent = u.dataset.t.replace("{code}", u.dataset.c).replace("{montant}", f.prix || "");
 });
 dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
 
@@ -1967,6 +2089,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
   if (!ouvert && !["langue", "installer", "mdpOublie", "annuler"].includes(act) && !(dlg.open && act === "annuler")) return;
+  if (lectureSeule() && !ACTIONS_LECTURE.has(act)) return ouvrirAbonnement("Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.");
   const actions = {
     annuler: fermer,
     exemple: () => { exemple(); sauver(); rendre(); toast("Données d'exemple chargées. Vous pourrez tout effacer dans Réglages."); },
@@ -1994,6 +2117,7 @@ document.addEventListener("click", ev => {
     filtrePer: () => { filtres.perC = id; rendre(); },
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
+    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(),
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
     nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
     supprReq: () => { const r = requisition(cur); confirmer(T("Supprimer la réquisition {n} ? Cette action est définitive.", { n: r.numero }), () => { D.requisitions = D.requisitions.filter(x => x.id !== r.id); toast("Réquisition supprimée."); }); },
@@ -2192,6 +2316,7 @@ function appliquerNuage() {
   try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
   rendre();
   if (aNettoyer || nomChange) planifierSync();
+  initAbo();
 }
 async function demarrerNuage() {
   if (!window.claude || typeof window.claude.use !== "function") return;
@@ -2223,15 +2348,135 @@ async function demarrerNuage() {
   rendre();
 }
 
+/* ------------------------------------------------------------------ */
+/* Abonnement : essai gratuit, codes d'activation signés par le        */
+/* fournisseur (vérifiés ici, même sans internet), renouvellement.      */
+/* ------------------------------------------------------------------ */
+const ABO = Object.assign({ essaiJours: 30, rappelJours: 14, graceJours: 7, devise: "RWF", formules: [], mtn: {}, airtel: {}, carte: {} }, window.STOCK_ABONNEMENT || {});
+const CLE_JOUR = "stockClinique.jourVu";
+let LIC = null, licVerifiee = null;
+function ajouterJours(s, n) { const d = dateLocale(s); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function ecartJours(a, b) { return Math.round((dateLocale(b) - dateLocale(a)) / 86400000); }
+/* Date du jour protégée : si l'horloge de l'appareil est reculée, on garde la date la plus récente déjà vue. */
+function jourFiable() {
+  const a = aujourdhui(); let v = ""; try { v = localStorage.getItem(CLE_JOUR) || ""; } catch (e) { }
+  if (D.reglages.jourVu && D.reglages.jourVu > v) v = D.reglages.jourVu;
+  if (a >= v) { try { localStorage.setItem(CLE_JOUR, a); } catch (e) { } return a; }
+  return v;
+}
+const nomNormal = t => sansAccent(t).replace(/\s+/g, " ").trim().toUpperCase();
+const b64u = { dec: t => { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return Uint8Array.from(atob(t), c => c.charCodeAt(0)); } };
+async function lireCode(code) {
+  code = String(code || "").replace(/\s+/g, "");
+  const m = /^SC1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(code);
+  if (!m) throw "Ce code n'est pas un code d'activation valide. Vérifiez qu'il est copié en entier.";
+  if (!crypto.subtle || !ABO.clePublique) throw "Ce navigateur ne permet pas de vérifier le code. Ouvrez l'application depuis son adresse https.";
+  const cle = await crypto.subtle.importKey("jwk", ABO.clePublique, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  let ok = false; try { ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u.dec(m[2]), new TextEncoder().encode(m[1])); } catch (e) { ok = false; }
+  if (!ok) throw "Ce code n'est pas valide (signature incorrecte). Demandez un nouveau code au fournisseur.";
+  const p = JSON.parse(new TextDecoder().decode(b64u.dec(m[1])));
+  if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.d || "") || !p.c) throw "Ce code n'est pas valide.";
+  return p;
+}
+async function verifierLicenceEnregistree() {
+  const code = D.reglages.licence || "";
+  if (code === licVerifiee) return;
+  licVerifiee = code; LIC = null;
+  if (code) try { LIC = await lireCode(code); } catch (e) { LIC = null; }
+  if (ouvert && !dlg.open) rendre();
+}
+function initAbo() {
+  let change = false;
+  if (!D.reglages.essaiDebut) { D.reglages.essaiDebut = aujourdhui(); change = true; }
+  const j = jourFiable(); if (!D.reglages.jourVu || D.reglages.jourVu < j) { D.reglages.jourVu = j; change = true; }
+  if (change) sauver();
+  verifierLicenceEnregistree();
+}
+function etatAbo() {
+  const j = jourFiable();
+  const finEssai = ajouterJours(D.reglages.essaiDebut || j, ABO.essaiJours - 1);
+  const licOk = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.clinique);
+  const abonne = licOk && LIC.d >= finEssai;
+  const fin = abonne ? LIC.d : finEssai, reste = ecartJours(j, fin);
+  const r = { type: abonne ? "abonne" : "essai", fin, reste, formule: abonne ? LIC.f : "", autreNom: LIC && !licOk ? LIC.c : "" };
+  r.etat = reste >= 0 ? (reste < ABO.rappelJours ? "bientot" : "actif") : (-reste <= ABO.graceJours ? "grace" : "expire");
+  r.finGrace = ajouterJours(fin, ABO.graceJours);
+  return r;
+}
+const lectureSeule = () => ouvert && etatAbo().etat === "expire";
+function banniereAbo() {
+  const a = etatAbo(), fin = fmtD(a.fin);
+  if (a.etat === "actif" && a.type === "abonne") return "";
+  const btn = `<button class="${a.etat === "actif" ? "sm" : "pri sm"}" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button>`;
+  let txt, cl;
+  if (a.etat === "actif") { cl = "info"; txt = T("Essai gratuit : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fin }); }
+  else if (a.etat === "bientot") { cl = "warn"; txt = a.type === "abonne" ? T("Votre abonnement se termine le {d} (dans {n} jour(s)). Pensez à le renouveler.", { d: fin, n: a.reste + 1 }) : T("Essai gratuit : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fin }); }
+  else if (a.etat === "grace") { cl = "warn"; txt = T("Abonnement terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis l'application passera en lecture seule.", { d: fin, g: fmtD(a.finGrace) }); }
+  else { cl = "dan"; txt = T("Abonnement terminé le {d}. L'application est en lecture seule : vous pouvez consulter, imprimer et sauvegarder, mais pas ajouter ni modifier. Renouvelez l'abonnement pour continuer.", { d: fin }); }
+  return `<div class="abo-ban ${cl} noprint" role="status"><span>${esc(txt)}</span>${btn}</div>`;
+}
+const prixFormule = f => f.prix ? `${fmtN(f.prix)} ${ABO.devise}` : T("prix à demander au fournisseur");
+function ouvrirAbonnement(motif) {
+  const a = etatAbo(), cl = D.reglages.clinique || CLINIQUE_DEFAUT, F = ABO.formules || [];
+  const mtn = ABO.mtn || {}, air = ABO.airtel || {}, carte = ABO.carte || {};
+  const ussd = (u, code, f) => u ? u.replace("{code}", code || "").replace("{montant}", f && f.prix ? f.prix : "") : "";
+  const moyens = [];
+  if (mtn.code) moyens.push(`<div class="moyen"><b>MTN Mobile Money (MoMo Pay)</b><div>${T("Code marchand / numéro : <b>{c}</b>", { c: esc(mtn.code) })}${mtn.nom ? ` · ${esc(mtn.nom)}` : ""}</div>${mtn.ussd ? `<div class="muted">${T("Composez :")} <b class="ussd" data-t="${esc(mtn.ussd)}" data-c="${esc(mtn.code)}">${esc(ussd(mtn.ussd, mtn.code, F[0]))}</b></div>` : ""}</div>`);
+  if (air.numero) moyens.push(`<div class="moyen"><b>Airtel Money</b><div>${T("Code marchand / numéro : <b>{c}</b>", { c: esc(air.numero) })}${air.nom ? ` · ${esc(air.nom)}` : ""}</div>${air.ussd ? `<div class="muted">${T("Composez :")} <b class="ussd" data-t="${esc(air.ussd)}" data-c="${esc(air.numero)}">${esc(ussd(air.ussd, air.numero, F[0]))}</b></div>` : ""}</div>`);
+  if (/^https:\/\//.test(carte.lien || "")) moyens.push(`<div class="moyen"><b>${T("Carte Visa / Mastercard")}</b><div><a class="btn" href="${esc(carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div></div>`);
+  const contact = [ABO.telephone && `📞 ${esc(ABO.telephone)}`, ABO.email && `✉ ${esc(ABO.email)}`].filter(Boolean).join(" · ");
+  const etatTxt = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
+  ouvrir(`<h3>💳 ${T("Abonnement")}</h3>${motif ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${esc(T(motif))}</div>` : ""}${zoneErr}
+  <p style="margin-top:0"><b>${esc(cl)}</b><br>${esc(etatTxt)} ${a.etat === "expire" ? `<b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
+  ${a.autreNom ? `<div class="info">${esc(T("Le code enregistré est pour « {n} », pas pour le nom de cette clinique. Vérifiez le nom dans Réglages.", { n: a.autreNom }))}</div>` : ""}
+  <h4>${T("1. Choisissez la formule")}</h4>
+  <div class="formules">${F.map((f, i) => `<label class="formule"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}</b><small>${esc(prixFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
+  <h4>${T("2. Payez")}</h4>
+  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div><p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.")}</p>`}
+  <h4>${T("3. Envoyez la preuve de paiement")}</h4>
+  <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
+  ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
+  ${contact ? `<p>${T("Fournisseur")} ${ABO.fournisseur ? `<b>${esc(ABO.fournisseur)}</b>` : ""} : ${contact}</p>` : ""}
+  <h4>${T("4. Entrez le code d'activation")}</h4>
+  <label><span>${T("Code d'activation")}</span><textarea name="code" rows="3" autocomplete="off" spellcheck="false" placeholder="SC1.…"></textarea></label>`, () => {
+    const code = dlgForm.elements.code.value;
+    const err = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    if (!code.trim()) { err("Collez le code d'activation reçu du fournisseur."); return null; }
+    lireCode(code).then(p => {
+      if (nomNormal(p.c) !== nomNormal(D.reglages.clinique)) return err(T("Ce code est pour « {n} ». Le nom de cette clinique doit être exactement le même (Réglages).", { n: p.c }));
+      if (LIC && nomNormal(LIC.c) === nomNormal(p.c) && p.d < LIC.d) return err(T("Ce code se termine le {d}, avant l'abonnement actuel. Utilisez le code le plus récent.", { d: fmtD(p.d) }));
+      D.reglages.licence = code.replace(/\s+/g, ""); LIC = p; licVerifiee = D.reglages.licence;
+      sauver(); fermer(); rendre(); toast(T("Abonnement activé jusqu'au {d}. Merci !", { d: fmtD(p.d) }));
+    }).catch(m => err(typeof m === "string" ? m : "Ce code n'est pas valide."));
+    return null;
+  });
+  pied(`<button type="button" data-act="annuler">Fermer</button><button type="submit" class="pri">${T("Activer")}</button>`);
+  dlg.classList.add("large");
+}
+function whatsappAbo() {
+  const F = ABO.formules || [], i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
+  const tr = ($("#aboTrans")?.value || "").trim();
+  const msg = `Bonjour, je souhaite activer / renouveler l'abonnement Stock Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
+  window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+function blocAbo() {
+  const a = etatAbo();
+  const t = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
+  return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
+  <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
+}
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
+
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
+initAbo();
 rendre();
 demarrerNuage();
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
-setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); if (!dlg.open) rendre(); } }, 60000);
+setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); initAbo(); if (!dlg.open) rendre(); } }, 60000);
 
-window.StockClinique = { docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
+window.StockClinique = { etatAbo, lireCode, docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
 }
 
 </script>
