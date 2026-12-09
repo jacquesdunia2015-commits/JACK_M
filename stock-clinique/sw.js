@@ -1,7 +1,7 @@
 // Service worker de Stock Clinique : rend l'application installable et
 // utilisable HORS LIGNE. Les données restent dans le navigateur (localStorage),
 // jamais dans ce cache.
-const CACHE = "stock-clinique-v14";
+const CACHE = "stock-clinique-v15";
 const FICHIERS = ["./", "./index.html", "./langues.js", "./guide.js", "./abonnement.js", "./app.js", "./guide/GUIDE-UTILISATION.pdf", "./guide/GUIDE-UTILISATION.docx", "./manifest.webmanifest", "./icone.svg", "./icone-192.png", "./icone-512.png", "./logo.png", "./logo-embleme.png"];
 
 self.addEventListener("install", e => {

@@ -12,7 +12,7 @@
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockClinique.v1";
-const VERSION_APP = "9 décembre 2026 (v14)";
+const VERSION_APP = "9 décembre 2026 (v15)";
 const CLINIQUE_DEFAUT = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
@@ -251,7 +251,7 @@ function nav() {
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
-  $("#dateJour").textContent = dateLongue(new Date()) + " · v14";
+  $("#dateJour").textContent = dateLongue(new Date()) + " · v15";
   $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
@@ -342,7 +342,7 @@ const LANGUES_GUIDE = [["fr", "Français"], ["rw", "Ikinyarwanda"], ["en", "Engl
 function htmlGuide(dansDialogue) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
   if (!G) return "";
-  return `<div class="guide" lang="${l}"><h2>📘 ${esc(G.titre)}</h2>
+  return `<div class="guide" lang="${l}"><img class="logoGuide" src="${LOGO_URL}" alt="Logo de la clinique"><h2>📘 ${esc(G.titre)}</h2>
   <div class="bar noprint guideLangues">${LANGUES_GUIDE.filter(([k]) => GS[k]).map(([k, n]) => `<button type="button" class="sm${k === l ? " pri" : ""}" data-act="guideLangue" data-id="${k}" lang="${k}">${n}</button>`).join("")}</div>
   <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger le guide complet (4 langues)"))}</b>
   <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button><button type="button" data-act="guideDl" data-id="docx">📄 Word</button>${dansDialogue ? "" : `<button type="button" data-act="imprimer">🖨 Imprimer</button>`}</div></div>
