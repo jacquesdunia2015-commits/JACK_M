@@ -1185,6 +1185,7 @@ window.STOCK_ABONNEMENT = {
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockClinique.v1";
+const VERSION_APP = "9 décembre 2026 (v12)";
 const CLINIQUE_DEFAUT = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
@@ -1423,7 +1424,8 @@ function nav() {
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
-  $("#dateJour").textContent = dateLongue(new Date());
+  $("#dateJour").textContent = dateLongue(new Date()) + " · v12";
+  $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
   document.documentElement.lang = LANGUE;
@@ -1659,7 +1661,8 @@ VUES.reglages = () => {
   ${blocAbo()}
   <h3>Compte</h3>
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
-  <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div></div>
+  <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div>
+  <p class="muted" style="margin-bottom:0">Version : ${esc(VERSION_APP)}</p></div>
   <h3>Langue</h3>
   <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${Object.entries(LANGUES).map(([k, v]) => `<button class="${k === LANGUE ? "pri" : ""}" data-act="langue" data-id="${k}">${v[0]}</button>`).join("")}</div></div>
   <h3>Liste du laboratoire</h3>
