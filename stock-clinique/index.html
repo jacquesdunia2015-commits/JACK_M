@@ -100,6 +100,8 @@ dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin
 header.top .inst{min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;background:#fff;color:var(--pri);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
 .connexion{max-width:420px;margin:6vh auto 0}.connexion form label{display:block}
 body.verrouille #tabs,body.verrouille #btnVerrou{display:none}
+#drapeau{width:96px;height:64px;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 2px 3px #0005)}
+@media(max-width:600px){#drapeau{width:72px;height:48px}}@media print{#drapeau{display:none}}
 #nomClinique{background:#fff;color:#1450a3;padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:.2px}
 dialog.large{width:min(920px,96vw)}
 .reqFiltre{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
@@ -143,6 +145,7 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
   <div class="brand">
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#0b5d63"/></svg>
     <h1 id="nomClinique">Stock Clinique</h1>
+    <canvas id="drapeau" width="96" height="64" role="img" aria-label="Drapeau du Rwanda" title="Rwanda 🇷🇼"></canvas>
     <span class="sp"></span>
     <small id="etatSync" aria-live="polite"></small><button type="button" id="btnGuide" class="inst" data-act="ouvrirGuide" title="Guide d'utilisation">📘 Guide</button><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
   </div>
@@ -155,6 +158,63 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fichierImport" accept=".json,application/json" hidden>
 
+<script>
+/* Drapeau du Rwanda qui flotte. Souris ou doigt dessus = coup de vent ; toucher = rafale. */
+(function () {
+  const cv = document.getElementById("drapeau"); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d"), W = 300, H = 200, src = document.createElement("canvas");
+  src.width = W; src.height = H;
+  const s = src.getContext("2d");
+  s.fillStyle = "#00A1DE"; s.fillRect(0, 0, W, H / 2);
+  s.fillStyle = "#FAD201"; s.fillRect(0, H / 2, W, H / 4);
+  s.fillStyle = "#20603D"; s.fillRect(0, H * 3 / 4, W, H / 4);
+  const cx = W * 0.79, cy = H * 0.25, r0 = H * 0.088, r1 = H * 0.105, r2 = H * 0.19;
+  s.fillStyle = "#E5BE01"; s.beginPath();
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12, d = Math.PI / 24;
+    s.moveTo(cx + r1 * 0.9 * Math.cos(a - d), cy + r1 * 0.9 * Math.sin(a - d));
+    s.lineTo(cx + r2 * Math.cos(a), cy + r2 * Math.sin(a));
+    s.lineTo(cx + r1 * 0.9 * Math.cos(a + d), cy + r1 * 0.9 * Math.sin(a + d));
+  }
+  s.fill();
+  s.fillStyle = "#00A1DE"; s.beginPath(); s.arc(cx, cy, r1, 0, 7); s.fill();
+  s.fillStyle = "#E5BE01"; s.beginPath(); s.arc(cx, cy, r0, 0, 7); s.fill();
+
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let vent = 1, cible = 1, t = 0, dernier = 0, dpr = 0;
+  function dessiner(temps) {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    if (d !== dpr) { dpr = d; cv.width = 96 * d; cv.height = 64 * d; }
+    const CW = cv.width, CH = cv.height;
+    const dt = dernier ? Math.min(0.05, (temps - dernier) / 1000) : 0; dernier = temps;
+    vent += (cible - vent) * Math.min(1, dt * 3); cible += (1 - cible) * Math.min(1, dt * 0.8);
+    t += dt * (2.2 + 1.6 * vent);
+    ctx.clearRect(0, 0, CW, CH);
+    const mat = CW * 0.05, fx = mat + CW * 0.02, fw = CW - fx - CW * 0.03, fh = fw * 2 / 3, fy = CH * 0.08;
+    /* mât */
+    const g = ctx.createLinearGradient(0, 0, mat, 0);
+    g.addColorStop(0, "#8a8f94"); g.addColorStop(0.5, "#f4f6f8"); g.addColorStop(1, "#6b7075");
+    ctx.fillStyle = g; ctx.fillRect(mat * 0.2, fy * 0.6, mat * 0.6, CH - fy * 0.6);
+    ctx.fillStyle = "#FAD201"; ctx.beginPath(); ctx.arc(mat * 0.5, fy * 0.55, mat * 0.55, 0, 7); ctx.fill();
+    /* tissu : tranches verticales décalées par une vague qui grandit loin du mât */
+    const n = Math.ceil(fw / Math.max(1, d)), amp = fh * (0.06 + 0.07 * (vent - 1)) + fh * 0.05;
+    for (let i = 0; i < n; i++) {
+      const u = i / n, ph = u * 7 - t, k = Math.pow(u, 0.9);
+      const dy = Math.sin(ph) * amp * k, pente = Math.cos(ph) * k;
+      const x = fx + u * fw - k * fw * 0.04 * (vent - 1) * 0.5;
+      ctx.drawImage(src, u * W, 0, W / n + 0.6, H, x, fy + dy, fw / n + 0.6, fh);
+      ctx.fillStyle = pente > 0 ? `rgba(255,255,255,${0.22 * pente})` : `rgba(0,0,0,${-0.28 * pente})`;
+      ctx.fillRect(x, fy + dy, fw / n + 0.6, fh);
+    }
+    if (!calme && !document.hidden) requestAnimationFrame(dessiner);
+  }
+  const rafale = f => { cible = Math.min(3.2, Math.max(cible, f)); if (calme) { t += 1; dessiner(performance.now()); } };
+  cv.addEventListener("pointermove", () => rafale(2.2));
+  cv.addEventListener("pointerdown", () => rafale(3.2));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !calme) { dernier = 0; requestAnimationFrame(dessiner); } });
+  requestAnimationFrame(dessiner);
+})();
+</script>
 <script src="langues.js"></script>
 <script src="guide.js"></script>
 <script src="abonnement.js"></script>
