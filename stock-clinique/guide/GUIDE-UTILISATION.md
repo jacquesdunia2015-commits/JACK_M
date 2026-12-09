@@ -1,5 +1,3 @@
-<p align="center"><img src="../logo.png" alt="Logo" height="160"></p>
-
 # CLINIQUE LA MEDICALE / NGOMA BRANCH
 
 **Stock Clinique** — Guide d'utilisation · Imfashanyigisho y'ikoreshwa · User guide · Mwongozo wa matumizi
