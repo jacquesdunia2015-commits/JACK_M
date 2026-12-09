@@ -38,6 +38,7 @@ header.top{background:var(--pri);color:var(--pri-ink);padding:calc(10px + env(sa
 .brand .logo,.connexion .logoGrand{animation:logoTourne 6s linear infinite;backface-visibility:visible}
 @keyframes logoTourne{from{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}
 @media (prefers-reduced-motion:reduce){.brand .logo,.connexion .logoGrand{animation:none}}
+.brand .emblemes{display:inline-flex;align-items:center;gap:8px;flex:none}
 .brand h1{font-size:20px;margin:0;line-height:1.2}
 .brand small{opacity:.85;font-size:13px}
 .brand .sp{flex:1}
@@ -131,7 +132,7 @@ a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 button.kpi.rapSv{text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}button.kpi.rapSv:hover{border-color:var(--pri)}
 label.inl{display:inline-flex;align-items:center;gap:6px;margin:0}label.inl span{margin:0}
 table.rap td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
+.docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-logo{display:block;margin:0 auto 4px;height:2.2cm;width:auto}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
 .docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
 .docReq .dq-i{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px}
 .docReq table{border-collapse:collapse;width:100%;font-size:10pt}.docReq th,.docReq td{border:1px solid #555;padding:4px 6px;color:#000;background:#fff;font-size:10pt}
@@ -150,9 +151,11 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <body>
 <header class="top">
   <div class="brand">
-    <img id="logoClinique" class="logo" src="logo-embleme.png" alt="Logo de la clinique" width="44" height="44">
+    <span class="emblemes">
+      <img id="logoClinique" class="logo" src="logo-embleme.png" alt="Logo de la clinique" width="44" height="44">
+      <canvas id="drapeau" width="96" height="64" role="img" aria-label="Drapeau du Rwanda" title="Rwanda 🇷🇼"></canvas>
+    </span>
     <h1 id="nomClinique">Stock Clinique</h1>
-    <canvas id="drapeau" width="96" height="64" role="img" aria-label="Drapeau du Rwanda" title="Rwanda 🇷🇼"></canvas>
     <span class="sp"></span>
     <small id="etatSync" aria-live="polite"></small><button type="button" id="btnGuide" class="inst" data-act="ouvrirGuide" title="Guide d'utilisation">📘 Guide</button><button type="button" id="btnAbo" class="inst" data-act="abonnement">💳 Abonnement</button><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
   </div>

@@ -12,7 +12,7 @@
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockClinique.v1";
-const VERSION_APP = "9 décembre 2026 (v13)";
+const VERSION_APP = "9 décembre 2026 (v14)";
 const CLINIQUE_DEFAUT = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
@@ -251,7 +251,7 @@ function nav() {
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
-  $("#dateJour").textContent = dateLongue(new Date()) + " · v13";
+  $("#dateJour").textContent = dateLongue(new Date()) + " · v14";
   $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
@@ -278,7 +278,7 @@ function rendre() {
 const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
-  <img class="logoGrand" src="logo.png" alt="Logo de la clinique">
+  <img class="logoGrand" src="${LOGO_URL}" alt="Logo de la clinique">
   <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
   <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
   <form id="formCreerCompte">${champsCompte("", "new-password")}
@@ -287,7 +287,7 @@ VUES.creerCompte = () => `<div class="card connexion">
   <button class="pri" type="submit" style="width:100%">Créer le compte</button></form>
   <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p></div>`;
 VUES.connexion = () => `<div class="card connexion">
-  <img class="logoGrand" src="logo.png" alt="Logo de la clinique">
+  <img class="logoGrand" src="${LOGO_URL}" alt="Logo de la clinique">
   <h2 style="margin-top:0">🔒 Connexion</h2>
   <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
   <form id="formConnexion">${champsCompte("", "current-password")}
@@ -803,6 +803,24 @@ dlgForm.addEventListener("change", e => {
 });
 dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
 
+/* Logo de la clinique pour les documents : préparé une fois en JPEG (fond blanc) pour Word et PDF */
+const LOGO_URL = "logo.png";
+let LOGO_DOC = null; // { bin: chaîne binaire JPEG, u8, w, h }
+(function preparerLogo() {
+  const im = new Image();
+  im.onload = () => {
+    try {
+      const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0);
+      const bin = atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]), u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      LOGO_DOC = { bin, u8, w: c.width, h: c.height };
+    } catch (e) { LOGO_DOC = null; }
+  };
+  im.src = LOGO_URL;
+})();
+const LOGO_H_PT = 62; // hauteur du logo sur les documents (points)
+
 /* Contenu commun du document (Word, PDF, impression), dans la langue choisie */
 function reqModele(r) {
   return {
@@ -821,7 +839,7 @@ const ALIGN_REQ = ["center", "left", "left", "right", "right", "right", "left"];
 /* --- Impression --- */
 function htmlReq(m) {
   const A = m.align || ALIGN_REQ, al = i => ` style="text-align:${A[i]}"`;
-  return `<div class="docReq"><div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
+  return `<div class="docReq"><img class="dq-logo" src="${LOGO_URL}" alt=""><div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
   <div class="dq-i">${m.infos.map(([a, b]) => `<div><b>${esc(a)} :</b> ${esc(b)}</div>`).join("")}</div>
   <table><thead><tr>${m.entetes.map((h, i) => `<th${al(i)}>${esc(h)}</th>`).join("")}</tr></thead>
   <tbody>${m.lignes.map(l => `<tr>${l.map((c, i) => `<td${al(i)}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
@@ -847,7 +865,7 @@ function zipper(fichiers) {
   const enc = new TextEncoder(), parts = [], central = []; let off = 0;
   const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
   for (const [nom, txt] of fichiers) {
-    const n = enc.encode(nom), data = enc.encode(txt), crc = crc32(data);
+    const n = enc.encode(nom), data = typeof txt === "string" ? enc.encode(txt) : txt, crc = crc32(data);
     const h = new DataView(new ArrayBuffer(30));
     h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
     h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, n.length, true);
@@ -871,7 +889,10 @@ function docxReq(m) {
   const cell = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fond ? `<w:shd w:val="clear" w:color="auto" w:fill="E6F2F3"/>` : ""}</w:tcPr>${para(run(t, { b: o.b, sz: o.sz || 18 }), { jc: o.jc, ap: o.ap ?? 0 })}</w:tc>`;
   const W = m.W ? m.W.map(v => Math.round(v * 9900)) : [500, 3000, 1000, 1000, 1150, 1150, 2100], A = m.align || ALIGN_REQ, SW = Math.floor(9900 / m.signatures.length);
   const jc = i => A[i] === "right" ? "right" : A[i] === "center" ? "center" : "left";
+  const L = LOGO_DOC, cy = LOGO_H_PT * 12700, cx = L ? Math.round(cy * L.w / L.h) : 0;
+  const logo = L ? `<w:p><w:pPr><w:spacing w:before="0" w:after="60"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>` : "";
   const corps = [
+    logo,
     para(run(m.clinique, { b: true, sz: 30, c: "1450A3" }), { jc: "center", bord: true, ap: 200 }),
     para(run(m.titre, { b: true, sz: 28 }), { jc: "center", ap: 40 }),
     para(run(m.numero, { sz: 22 }), { jc: "center", ap: 200 }),
@@ -885,12 +906,13 @@ function docxReq(m) {
     table(m.signatures.map(() => SW), `<w:tr><w:trPr><w:cantSplit/></w:trPr>${m.signatures.map(s => `<w:tc><w:tcPr><w:tcW w:w="${SW}" w:type="dxa"/></w:tcPr>${para(run(s, { b: true }), { ap: 160 })}${m.champsSig.map(c => para(run(c), { ap: 280 })).join("")}</w:tc>`).join("")}</w:tr>`),
     para(run(m.edite, { sz: 16, c: "555555" }), { av: 160 }),
   ].join("");
-  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   return zipper([
-    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
     ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
     ["docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${x(m.titreDoc)}</dc:title><dc:creator>${x(m.clinique)}</dc:creator></cp:coreProperties>`],
     ["word/document.xml", doc],
+    ...(L ? [["word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.jpg"/></Relationships>`], ["word/media/logo.jpg", L.u8]] : []),
   ]);
 }
 
@@ -931,6 +953,8 @@ function pdfReq(m) {
   const ecrire = (s, x, yy, t, g) => ops.push(`BT /${g ? "F2" : "F1"} ${t} Tf ${f(x)} ${f(yy)} Td ${chainePdf(s)} Tj ET`);
   const centre = (s, yy, t, g) => { for (const l of couper(s, g, t, LW)) { ecrire(l, MG + (LW - largeur(l, g, t)) / 2, yy, t, g); yy -= t * 1.25; } return yy; };
   page();
+  const L = LOGO_DOC;
+  if (L) { const lh = LOGO_H_PT, lw = lh * L.w / L.h; ops.push(`q ${f(lw)} 0 0 ${f(lh)} ${f((PW - lw) / 2)} ${f(y - lh)} cm /Im1 Do Q`); y -= lh + 4; }
   ops.push("0.078 0.314 0.639 rg"); y = centre(m.clinique, y - 14, 15, true); ops.push("0 g");
   ops.push(`0.078 0.314 0.639 RG 1.5 w ${f(MG)} ${f(y + 6)} m ${f(PW - MG)} ${f(y + 6)} l S 0 G 0.5 w`);
   y = centre(m.titre, y - 18, 14, true);
@@ -986,11 +1010,12 @@ function pdfReq(m) {
   objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
   objs[5] = `<< /Title ${chainePdf(ansi(m.titreDoc))} /Author ${chainePdf(ansi(m.clinique))} /Producer (Stock Clinique) >>`;
-  const kids = [];
+  const kids = [], imId = 6 + 2 * pages.length;
+  if (L) objs[imId] = `<< /Type /XObject /Subtype /Image /Width ${L.w} /Height ${L.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${L.bin.length} >>\nstream\n${L.bin}\nendstream`;
   pages.forEach((p, i) => {
     const pid = 6 + 2 * i, cid = pid + 1, s = p.join("\n");
     kids.push(pid + " 0 R");
-    objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`;
+    objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${L ? ` /XObject << /Im1 ${imId} 0 R >>` : ""} >> /Contents ${cid} 0 R >>`;
     objs[cid] = `<< /Length ${s.length} >>\nstream\n${s}\nendstream`;
   });
   objs[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${pages.length} >>`;
