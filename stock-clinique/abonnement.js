@@ -36,6 +36,11 @@ window.STOCK_ABONNEMENT = {
     lien: "",               // doit commencer par https://
   },
 
+  /* Paiement AUTOMATIQUE : adresse de votre serveur d'abonnement (dossier serveur-abonnement),
+     ex. "https://stock-abonnement.onrender.com". Laissez "" tant qu'il n'est pas en ligne :
+     seule la méthode manuelle (payer puis envoyer la preuve) sera proposée. */
+  serveur: "",
+
   /* Clé publique : sert à vérifier les codes d'activation que VOUS signez
      avec votre clé privée (outil fournisseur). Ne la changez que si vous
      créez une nouvelle paire de clés. */

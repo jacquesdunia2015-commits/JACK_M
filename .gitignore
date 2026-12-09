@@ -6,3 +6,4 @@ CLE-PRIVEE-CREATEUR*.json
 
 # Clé privée du fournisseur Stock Clinique : ne jamais publier
 CLE-PRIVEE-*.json
+stock-clinique/serveur-abonnement/donnees/

@@ -1381,7 +1381,7 @@ document.addEventListener("click", ev => {
     filtrePer: () => { filtres.perC = id; rendre(); },
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
-    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(),
+    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(), aboAuto: () => payerAuto(),
     aboCopier: () => { const ok = () => toast(T("Numéro copié : {n}", { n: id })); navigator.clipboard?.writeText(id).then(ok, () => toast(id)) ?? toast(id); },
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
     nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
@@ -1670,6 +1670,7 @@ function initAbo() {
   const j = jourFiable(); if (!D.reglages.jourVu || D.reglages.jourVu < j) { D.reglages.jourVu = j; change = true; }
   if (change) sauver();
   verifierLicenceEnregistree();
+  setTimeout(reprendrePaiement, 1500);
 }
 function etatAbo() {
   const j = jourFiable();
@@ -1723,6 +1724,12 @@ function ouvrirAbonnement(motif) {
   <h4>${T("1. Choisissez la formule")}</h4>
   <div class="formules">${F.map((f, i) => `<label class="formule"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}</b><small>${esc(prixFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
   <h4>${T("2. Payez")}</h4>
+  ${urlServeur() ? `<div class="moyen auto"><b>⚡ ${T("Paiement automatique (MTN MoMo)")}</b>
+    <label style="margin:6px 0"><span>${T("Votre numéro MTN Mobile Money")}</span><input id="aboTel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" value="${esc(D.reglages.telMomo || "")}"></label>
+    <button type="button" class="pri" id="btnAuto" data-act="aboAuto">⚡ ${T("Payer et activer automatiquement")}</button>
+    <div class="info" id="aboAutoEtat" role="status" aria-live="polite" ${D.reglages.paiementEnCours ? "" : "hidden"}>${D.reglages.paiementEnCours ? esc(T("Un paiement est en cours de vérification…")) : ""}</div>
+    <p class="muted" style="margin:6px 0 0">${T("Une demande de paiement arrive sur ce téléphone : tapez votre code secret MoMo pour confirmer. L'abonnement s'active tout seul, sans code à recopier.")}</p></div>
+    ${moyens.length ? `<p style="margin:12px 0 6px"><b>${T("Ou payez vous-même, puis envoyez la preuve (étape 3) :")}</b></p>` : ""}` : ""}
   ${moyens.length ? `<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.")}</p>`}
   <h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
@@ -1733,16 +1740,74 @@ function ouvrirAbonnement(motif) {
     const code = dlgForm.elements.code.value;
     const err = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
     if (!code.trim()) { err("Collez le code d'activation reçu du fournisseur."); return null; }
-    lireCode(code).then(p => {
-      if (nomNormal(p.c) !== nomNormal(D.reglages.clinique)) return err(T("Ce code est pour « {n} ». Le nom de cette clinique doit être exactement le même (Réglages).", { n: p.c }));
-      if (LIC && nomNormal(LIC.c) === nomNormal(p.c) && p.d < LIC.d) return err(T("Ce code se termine le {d}, avant l'abonnement actuel. Utilisez le code le plus récent.", { d: fmtD(p.d) }));
-      D.reglages.licence = code.replace(/\s+/g, ""); LIC = p; licVerifiee = D.reglages.licence;
-      sauver(); fermer(); rendre(); toast(T("Abonnement activé jusqu'au {d}. Merci !", { d: fmtD(p.d) }));
-    }).catch(m => err(typeof m === "string" ? m : "Ce code n'est pas valide."));
+    activerCode(code).catch(m => err(typeof m === "string" ? m : "Ce code n'est pas valide."));
     return null;
   });
   pied(`<button type="button" data-act="annuler">Fermer</button><button type="submit" class="pri">${T("Activer")}</button>`);
   dlg.classList.add("large");
+  if (D.reglages.paiementEnCours && urlServeur()) suivrePaiement(D.reglages.paiementEnCours.ref);
+}
+/* Enregistre un code d'activation vérifié (saisi à la main ou reçu du serveur de paiement) */
+async function activerCode(code) {
+  const p = await lireCode(code);
+  if (nomNormal(p.c) !== nomNormal(D.reglages.clinique)) throw T("Ce code est pour « {n} ». Le nom de cette clinique doit être exactement le même (Réglages).", { n: p.c });
+  if (LIC && nomNormal(LIC.c) === nomNormal(p.c) && p.d < LIC.d) throw T("Ce code se termine le {d}, avant l'abonnement actuel. Utilisez le code le plus récent.", { d: fmtD(p.d) });
+  D.reglages.licence = String(code).replace(/\s+/g, ""); LIC = p; licVerifiee = D.reglages.licence;
+  sauver(); if (dlg.open) fermer(); rendre(); toast(T("Abonnement activé jusqu'au {d}. Merci !", { d: fmtD(p.d) }));
+  return p;
+}
+/* --- Paiement automatique : le serveur envoie la demande MTN MoMo, puis renvoie le code signé --- */
+const urlServeur = () => String(ABO.serveur || "").trim().replace(/\/+$/, "");
+let suiviPaiement = null;
+/* Message du paiement automatique : dans la fenêtre Abonnement si elle est ouverte, sinon en bas de l'écran */
+function montrer(t, ko) {
+  const z = dlg.open && $("#aboAutoEtat");
+  if (!z) { if (ko) toast(t); return; }
+  z.hidden = false; z.style.background = ko ? "var(--rouge-bg)" : ""; z.style.color = ko ? "var(--rouge)" : ""; z.textContent = t;
+}
+async function payerAuto() {
+  const tel = ($("#aboTel")?.value || "").trim(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0);
+  if (!/\d{9}/.test(tel.replace(/\D/g, ""))) return montrer(T("Écrivez votre numéro MTN Mobile Money (ex. 078 123 4567)."), true);
+  D.reglages.telMomo = tel; sauver();
+  const b = $("#btnAuto"); if (b) b.disabled = true;
+  montrer(T("Envoi de la demande de paiement…"));
+  try {
+    const r = await fetch(urlServeur() + "/api/payer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clinique: D.reglages.clinique, formule: i, telephone: tel, licence: D.reglages.licence || "" }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ref) { if (b) b.disabled = false; return montrer(T(j.erreur || "Le service de paiement ne répond pas. Réessayez plus tard ou payez par la méthode manuelle."), true); }
+    D.reglages.paiementEnCours = { ref: j.ref, depuis: new Date().toISOString() }; sauver();
+    montrer(T("Demande envoyée : {m} {d}. Regardez votre téléphone et confirmez avec votre code secret MoMo. L'abonnement s'activera tout seul.", { m: fmtN(j.montant), d: j.devise }));
+    suivrePaiement(j.ref);
+  } catch (e) { if (b) b.disabled = false; montrer(T("Pas de connexion au service de paiement. Vérifiez internet, ou payez par la méthode manuelle ci-dessous."), true); }
+}
+let refSuivie = null;
+function suivrePaiement(ref) {
+  if (refSuivie === ref) return;
+  clearTimeout(suiviPaiement); refSuivie = ref;
+  const debut = Date.now(), dire = montrer;
+  const tour = async () => {
+    if (refSuivie !== ref) return;
+    let j = { statut: "attente" };
+    try { const r = await fetch(urlServeur() + "/api/statut/" + ref); if (r.ok || r.status === 404) j = await r.json(); if (r.status === 404) j.statut = "echec"; } catch (e) { }
+    if (j.statut !== "attente") refSuivie = null;
+    if (j.statut === "paye") {
+      delete D.reglages.paiementEnCours; sauver();
+      try { await activerCode(j.code); } catch (m) { dire(typeof m === "string" ? m : T("Ce code n'est pas valide."), true); }
+    } else if (j.statut === "echec") {
+      delete D.reglages.paiementEnCours; sauver();
+      dire(T("Paiement non abouti ({r}). Vous pouvez réessayer.", { r: j.raison || j.erreur || "—" }), true);
+      const b = $("#btnAuto"); if (b) b.disabled = false;
+    } else if (Date.now() - debut < 5 * 60e3) suiviPaiement = setTimeout(tour, 4000);
+    else { refSuivie = null; dire(T("Toujours en attente de confirmation. Si vous avez payé, rouvrez « Abonnement » plus tard : l'activation se fera toute seule.")); const b = $("#btnAuto"); if (b) b.disabled = false; }
+  };
+  tour();
+}
+/* À l'ouverture : un paiement confirmé pendant que l'application était fermée est récupéré */
+function reprendrePaiement() {
+  const p = D.reglages.paiementEnCours;
+  if (!p || !urlServeur()) return;
+  if (Date.now() - Date.parse(p.depuis) > 3 * 86400e3) { delete D.reglages.paiementEnCours; sauver(); return; }
+  suivrePaiement(p.ref);
 }
 function whatsappAbo() {
   const F = ABO.formules || [], i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
@@ -1756,7 +1821,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }

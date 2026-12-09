@@ -88,3 +88,12 @@ les codes d'activation.
 
 Dans l'outil, « Créer une nouvelle paire de clés » : la nouvelle clé publique doit être mise dans
 `abonnement.js`, l'application republiée, et chaque client doit recevoir un nouveau code.
+
+## Activation automatique après paiement
+
+Le dossier `serveur-abonnement/` contient un petit serveur qui rend l'abonnement **automatique** :
+le client paie avec MTN MoMo depuis l'application (demande de paiement sur son téléphone, il tape
+son code secret) et l'abonnement s'active tout seul dès que MTN confirme le paiement. Il faut un
+compte API MTN MoMo (Collections) et un hébergement. Tout est expliqué dans
+`serveur-abonnement/LISEZ-MOI.md`. Tant que `serveur` est vide dans `abonnement.js`,
+seule la méthode manuelle est proposée.
