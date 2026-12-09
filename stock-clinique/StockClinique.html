@@ -6,7 +6,7 @@
 <title>Stock Clinique — Gestion des stocks</title>
 <meta name="description" content="Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements par service. Fonctionne hors ligne sur ordinateur et téléphone.">
 <meta name="theme-color" content="#0b5d63">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMGI1ZDYzIi8+PHJlY3QgeD0iOTYiIHk9IjMwMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTMyIiB5PSIzMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjMWU4ZTNlIi8+PHJlY3QgeD0iMjIxIiB5PSIzMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjZDk3NzA2Ii8+PHJlY3QgeD0iMzEwIiB5PSIzMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjZDkzMDI1Ii8+PHBhdGggZD0iTTIxNCA3Mmg4NHY4NGg4NHY4NGgtODR2MEgyMTR2MGgtODR2LTg0aDg0eiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPgo=">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMGI1ZDYzIi8+PHJlY3QgeD0iOTYiIHk9IjMwMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTMyIiB5PSIzMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjMWU4ZTNlIi8+PHJlY3QgeD0iMjIxIiB5PSIzMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjZDk3NzA2Ii8+PHJlY3QgeD0iMzEwIiB5PSIzMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjZDkzMDI1Ii8+PHBhdGggZD0iTTIxNCA3Mmg4NHY4NGg4NHY4NGgtODR2MEgyMTR2MGgtODR2LTg0aDg0eiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPgo=" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stock Clinique">
@@ -116,6 +116,10 @@ dialog.large{width:min(920px,96vw)}
 .moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
 a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
+.rapTypes button{font-weight:600}.rapNav{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.rapNav b{min-width:9em;text-align:center}
+button.kpi.rapSv{text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}button.kpi.rapSv:hover{border-color:var(--pri)}
+label.inl{display:inline-flex;align-items:center;gap:6px;margin:0}label.inl span{margin:0}
+table.rap td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
 .docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
 .docReq .dq-i{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px}
@@ -651,6 +655,75 @@ const L = {
 "Nom d'utilisateur ou mot de passe incorrect.": ["Incorrect username or password.", "Izina ukoresha cyangwa ijambo ry'ibanga si byo.", "Jina la mtumiaji au nenosiri si sahihi."],
 "Le mot de passe actuel est incorrect.": ["The current password is incorrect.", "Ijambo ry'ibanga risanzwe si ryo.", "Nenosiri la sasa si sahihi."],
 "Nom d'utilisateur et mot de passe modifiés.": ["Username and password changed.", "Izina ukoresha n'ijambo ry'ibanga byahinduwe.", "Jina la mtumiaji na nenosiri vimebadilishwa."],
+/* ---- Rapports ---- */
+"Rapports": ["Reports", "Raporo", "Ripoti"],
+"📊 Rapports": ["📊 Reports", "📊 Raporo", "📊 Ripoti"],
+"📝 Réquisition proposée": ["📝 Suggested requisition", "📝 Ibisabwa byateganyijwe", "📝 Ombi lililopendekezwa"],
+"Calculés automatiquement à partir des entrées et des sorties enregistrées. Choisissez le rapport, puis la période.": ["Calculated automatically from the recorded stock in and stock out. Choose the report, then the period.", "Bibarwa ubwabyo hashingiwe ku byinjiye n'ibisohotse byanditswe. Hitamo raporo, hanyuma igihe.", "Huhesabiwa kiotomatiki kutokana na bidhaa zilizoingia na kutoka zilizorekodiwa. Chagua ripoti, kisha kipindi."],
+"📉 Consommation": ["📉 Consumption", "📉 Ibyakoreshejwe", "📉 Matumizi"],
+"📥 Entrées reçues": ["📥 Items received", "📥 Ibyakiriwe", "📥 Bidhaa zilizopokelewa"],
+"⚖️ Entrées et sorties": ["⚖️ In and out", "⚖️ Ibyinjiye n'ibisohotse", "⚖️ Zilizoingia na kutoka"],
+"📝 Réquisition mensuelle proposée": ["📝 Suggested monthly requisition", "📝 Ibisabwa bya buri kwezi byateganyijwe", "📝 Ombi la mwezi lililopendekezwa"],
+"Semaine": ["Week", "Icyumweru", "Wiki"],
+"Mois": ["Month", "Ukwezi", "Mwezi"],
+"Trimestre": ["Quarter", "Igihembwe", "Robo mwaka"],
+"Année": ["Year", "Umwaka", "Mwaka"],
+"Semaine du {d} au {f}": ["Week of {d} to {f}", "Icyumweru cyo kuva {d} kugeza {f}", "Wiki ya {d} hadi {f}"],
+"Trimestre {n} de {a}": ["Quarter {n} of {a}", "Igihembwe cya {n} cya {a}", "Robo {n} ya {a}"],
+"Année {a}": ["Year {a}", "Umwaka wa {a}", "Mwaka {a}"],
+"Période précédente": ["Previous period", "Igihe kibanziriza", "Kipindi kilichopita"],
+"Période suivante": ["Next period", "Igihe gikurikira", "Kipindi kijacho"],
+"Période en cours": ["Current period", "Igihe turimo", "Kipindi cha sasa"],
+"Période": ["Period", "Igihe", "Kipindi"],
+"Non précisé": ["Not specified", "Ntibyagaragajwe", "Haijabainishwa"],
+"Tous les services": ["All departments", "Serivisi zose", "Vitengo vyote"],
+"Tous les fournisseurs": ["All suppliers", "Abatanga bose", "Wasambazaji wote"],
+"Fournisseur / dépôt": ["Supplier / depot", "Uwabitanze / depo", "Msambazaji / bohari"],
+"Établi par": ["Prepared by", "Byateguwe na", "Imeandaliwa na"],
+"Vérifié par": ["Checked by", "Byagenzuwe na", "Imekaguliwa na"],
+"RAPPORT DE CONSOMMATION": ["CONSUMPTION REPORT", "RAPORO Y'IBYAKORESHEJWE", "RIPOTI YA MATUMIZI"],
+"RAPPORT DES ENTRÉES (ARTICLES REÇUS)": ["STOCK IN REPORT (ITEMS RECEIVED)", "RAPORO Y'IBYINJIYE (IBYAKIRIWE)", "RIPOTI YA BIDHAA ZILIZOINGIA (ZILIZOPOKELEWA)"],
+"BILAN DES ENTRÉES ET DES SORTIES": ["STOCK IN AND OUT SUMMARY", "INCAMAKE Y'IBYINJIYE N'IBISOHOTSE", "MUHTASARI WA ZILIZOINGIA NA KUTOKA"],
+"RÉQUISITION MENSUELLE PROPOSÉE": ["SUGGESTED MONTHLY REQUISITION", "IBISABWA BYA BURI KWEZI BYATEGANYIJWE", "OMBI LA MWEZI LILILOPENDEKEZWA"],
+"Aucune sortie pendant cette période.": ["No stock out during this period.", "Nta bisohotse muri iki gihe.", "Hakuna bidhaa zilizotoka katika kipindi hiki."],
+"Aucune entrée pendant cette période.": ["No stock in during this period.", "Nta byinjiye muri iki gihe.", "Hakuna bidhaa zilizoingia katika kipindi hiki."],
+"Aucun mouvement pendant cette période.": ["No movement during this period.", "Nta cyinjiye cyangwa ngo gisohoke muri iki gihe.", "Hakuna harakati katika kipindi hiki."],
+"Aucune consommation enregistrée pendant les 3 derniers mois.": ["No consumption recorded in the last 3 months.", "Nta byakoreshejwe byanditswe mu mezi 3 ashize.", "Hakuna matumizi yaliyorekodiwa katika miezi 3 iliyopita."],
+"Quantité consommée": ["Quantity used", "Ingano yakoreshejwe", "Kiasi kilichotumika"],
+"Périmés, pertes, retours": ["Expired, lost, returned", "Ibyarangiye, ibyatakaye, ibyasubijwe", "Zilizoisha muda, zilizopotea, zilizorudishwa"],
+"Nombre de sorties": ["Number of stock outs", "Umubare w'ibisohotse", "Idadi ya utoaji"],
+"Consommation = délivré au patient + usage interne. Les périmés, pertes et retours au fournisseur sont comptés à part.": ["Consumption = given to patients + internal use. Expired, lost and items returned to the supplier are counted separately.", "Ibyakoreshejwe = ibyahawe abarwayi + ibyakoreshejwe imbere. Ibyarangiye, ibyatakaye n'ibyasubijwe uwabitanze bibarwa ukwabyo.", "Matumizi = zilizotolewa kwa wagonjwa + matumizi ya ndani. Zilizoisha muda, zilizopotea na zilizorudishwa kwa msambazaji huhesabiwa peke yake."],
+"Quantité reçue": ["Quantity received", "Ingano yakiriwe", "Kiasi kilichopokelewa"],
+"Nombre de livraisons (lots)": ["Number of deliveries (batches)", "Umubare w'ibyagejejwe (lots)", "Idadi ya mapokezi (beti)"],
+"Articles": ["Items", "Ibicuruzwa", "Bidhaa"],
+"Stock au début": ["Opening stock", "Ububiko bwo gutangira", "Akiba cha mwanzo"],
+"Consommé": ["Used", "Byakoreshejwe", "Kilichotumika"],
+"Stock à la fin": ["Closing stock", "Ububiko bwo gusoza", "Akiba cha mwisho"],
+"Stock à la fin = stock au début + entrées − consommé − périmés, pertes et retours.": ["Closing stock = opening stock + stock in − used − expired, lost and returned.", "Ububiko bwo gusoza = ububiko bwo gutangira + ibyinjiye − ibyakoreshejwe − ibyarangiye, ibyatakaye n'ibyasubijwe.", "Akiba cha mwisho = akiba cha mwanzo + zilizoingia − kilichotumika − zilizoisha muda, zilizopotea na zilizorudishwa."],
+"Calculée le {d}": ["Calculated on {d}", "Byabazwe ku wa {d}", "Imehesabiwa tarehe {d}"],
+"Pour": ["For", "Kuri", "Kwa"],
+"Basée sur": ["Based on", "Bishingiye kuri", "Kulingana na"],
+"À couvrir": ["To cover", "Igihe kigomba kuzuzwa", "Muda wa kutosheleza"],
+"Toute la clinique (commande au dépôt)": ["Whole clinic (order from the depot)", "Ivuriro ryose (gutumiza kuri depo)", "Kliniki nzima (agizo kutoka bohari)"],
+"Moyenne par mois": ["Average per month", "Impuzandengo ku kwezi", "Wastani kwa mwezi"],
+"Stock utilisable": ["Usable stock", "Ububiko bushobora gukoreshwa", "Akiba kinachotumika"],
+"Quantité proposée": ["Suggested quantity", "Ingano iteganyijwe", "Kiasi kilichopendekezwa"],
+"Stock suffisant": ["Enough stock", "Ububiko burahagije", "Akiba kinatosha"],
+"Quantité proposée = moyenne mensuelle × mois à couvrir (le stock est gardé à la pharmacie / au magasin).": ["Suggested quantity = monthly average × months to cover (the stock is kept at the pharmacy / store).", "Ingano iteganyijwe = impuzandengo ya buri kwezi × amezi agomba kuzuzwa (ububiko bubikwa muri farumasi / mu bubiko).", "Kiasi kilichopendekezwa = wastani wa mwezi × miezi ya kutosheleza (akiba kinahifadhiwa kwenye famasia / stoo)."],
+"Quantité proposée = moyenne mensuelle × mois à couvrir − stock utilisable (lots non périmés).": ["Suggested quantity = monthly average × months to cover − usable stock (non-expired batches).", "Ingano iteganyijwe = impuzandengo ya buri kwezi × amezi agomba kuzuzwa − ububiko bushobora gukoreshwa (lots zitarangiye).", "Kiasi kilichopendekezwa = wastani wa mwezi × miezi ya kutosheleza − akiba kinachotumika (beti ambazo hazijaisha muda)."],
+"Basée sur la consommation de {p}.": ["Based on consumption from {p}.", "Bishingiye ku byakoreshejwe muri {p}.", "Kulingana na matumizi ya {p}."],
+"Résumé par service": ["Summary by department", "Incamake kuri buri serivisi", "Muhtasari kwa kila kitengo"],
+"{n} sorties, {a} articles": ["{n} stock outs, {a} items", "ibisohotse {n}, ibicuruzwa {a}", "utoaji {n}, bidhaa {a}"],
+"Détail par service et par article": ["Details by department and item", "Ibisobanuro kuri buri serivisi n'igicuruzwa", "Maelezo kwa kitengo na bidhaa"],
+"Moyenne : {m} / mois": ["Average: {m} / month", "Impuzandengo: {m} / ukwezi", "Wastani: {m} / mwezi"],
+"Dépôt pharmaceutique": ["Pharmaceutical depot", "Depo ya farumasi", "Bohari la dawa"],
+"Proposition calculée sur la consommation de {p} ({n} mois à couvrir).": ["Suggestion calculated from consumption in {p} ({n} month(s) to cover).", "Byateganyijwe hashingiwe ku byakoreshejwe muri {p} (amezi {n} agomba kuzuzwa).", "Pendekezo limehesabiwa kutokana na matumizi ya {p} (miezi {n} ya kutosheleza)."],
+"📝 Créer la réquisition": ["📝 Create the requisition", "📝 Kora ibisabwa", "📝 Tengeneza ombi"],
+"Excel": ["Excel", "Excel", "Excel"],
+"Le stock suffit : aucune quantité à demander.": ["Stock is sufficient: nothing to request.", "Ububiko burahagije: nta cyo gusaba.", "Akiba kinatosha: hakuna cha kuomba."],
+"Rapport téléchargé pour Excel.": ["Report downloaded for Excel.", "Raporo yakuwemo ya Excel.", "Ripoti imepakuliwa kwa Excel."],
+"Rapport téléchargé en Word (modifiable).": ["Report downloaded in Word (editable).", "Raporo yakuwemo muri Word (ishobora guhindurwa).", "Ripoti imepakuliwa kwa Word (inayoweza kubadilishwa)."],
+"Rapport téléchargé en PDF.": ["Report downloaded in PDF.", "Raporo yakuwemo muri PDF.", "Ripoti imepakuliwa kwa PDF."],
 };
 const out = {};
 for (const k in L) out[k] = { en: L[k][0], rw: L[k][1], sw: L[k][2] };
@@ -721,6 +794,16 @@ fr: {
       "Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.",
       "Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.",
       "Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées." ] },
+    { t: "13. Les rapports et la réquisition proposée", e: [
+      "Allez dans « Rapports ». Tout est calculé seul à partir des entrées et des sorties que vous avez enregistrées.",
+      "Choisissez le rapport : « 📉 Consommation » (ce qui a été utilisé), « 📥 Entrées reçues » (ce qui est venu des dépôts et fournisseurs), « ⚖️ Entrées et sorties » (stock au début, entrées, sorties, stock à la fin).",
+      "Choisissez la période : « Semaine », « Mois », « Trimestre » ou « Année ». Les flèches ◀ ▶ montrent la période d'avant ou d'après.",
+      "Pour la consommation d'un seul service, choisissez le service dans la liste. Avec « Tous les services », vous voyez aussi un résumé par service.",
+      "Pour les entrées d'un seul dépôt ou fournisseur, choisissez-le dans la liste.",
+      "« 📝 Réquisition mensuelle proposée » : l'application regarde la consommation des 3 derniers mois complets, calcule la moyenne par mois et propose la quantité à demander.",
+      "Choisissez « Toute la clinique (commande au dépôt) » pour commander au dépôt : le stock encore utilisable est déduit. Ou choisissez un service pour sa demande à la pharmacie.",
+      "Touchez « 📝 Créer la réquisition » : le formulaire s'ouvre déjà rempli. Vérifiez et changez les quantités si besoin, puis « Enregistrer » ou « 🖨 Imprimer ».",
+      "Chaque rapport se télécharge en « Excel », « 📄 Word » ou « 📕 PDF », ou s'imprime avec « 🖨 Imprimer »." ] },
   ],
 },
 en: {
@@ -781,6 +864,16 @@ en: {
       "Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.",
       "Paste this code in « Activation code » and tap « Activate ». The code works even without internet.",
       "Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased." ] },
+    { t: "13. Reports and the suggested requisition", e: [
+      "Go to « Reports ». Everything is calculated automatically from the stock in and stock out you recorded.",
+      "Choose the report: « 📉 Consumption » (what was used), « 📥 Items received » (what came from depots and suppliers), « ⚖️ In and out » (opening stock, stock in, stock out, closing stock).",
+      "Choose the period: « Week », « Month », « Quarter » or « Year ». The arrows ◀ ▶ show the period before or after.",
+      "For the consumption of one department only, choose the department in the list. With « All departments », you also see a summary by department.",
+      "For the stock in from one depot or supplier only, choose it in the list.",
+      "« 📝 Suggested monthly requisition »: the app looks at the consumption of the last 3 full months, calculates the average per month and suggests the quantity to request.",
+      "Choose « Whole clinic (order from the depot) » to order from the depot: the stock still usable is subtracted. Or choose a department for its request to the pharmacy.",
+      "Touch « 📝 Create the requisition »: the form opens already filled in. Check and change the quantities if needed, then « Save » or « 🖨 Print ».",
+      "Each report can be downloaded in « Excel », « 📄 Word » or « 📕 PDF », or printed with « 🖨 Print »." ] },
   ],
 },
 rw: {
@@ -841,6 +934,16 @@ rw: {
       "Oherereza utanga serivisi nimero y'igikorwa wakiriye kuri SMS (buto ya WhatsApp). Azakoherereza kode yo gufungura.",
       "Shyira iyo kode muri « Kode yo gufungura » hanyuma ukande « Fungura ». Kode ikora n'iyo nta interineti ihari.",
       "Mbere y'uko rirangira, porogaramu irakuburira. Iyo ifatabuguzi rirangiye, uba ugifite iminsi mike; nyuma yaho, ushobora kureba, gucapa no kubika kopi gusa, kugeza ryongerewe. Amakuru ntajya asibwa." ] },
+    { t: "13. Raporo n'ibisabwa byateganyijwe", e: [
+      "Jya kuri « Raporo ». Byose bibarwa ubwabyo hashingiwe ku byinjiye n'ibisohotse mwanditse.",
+      "Hitamo raporo: « 📉 Ibyakoreshejwe », « 📥 Ibyakiriwe » (ibyaturutse kuri depo n'abatanga), « ⚖️ Ibyinjiye n'ibisohotse » (ububiko bwo gutangira, ibyinjiye, ibisohotse, ububiko bwo gusoza).",
+      "Hitamo igihe: « Icyumweru », « Ukwezi », « Igihembwe » cyangwa « Umwaka ». Imyambi ◀ ▶ yerekana igihe kibanziriza cyangwa gikurikira.",
+      "Ku byakoreshejwe na serivisi imwe gusa, hitamo serivisi ku rutonde. Uhisemo « Serivisi zose », ubona n'incamake kuri buri serivisi.",
+      "Ku byinjiye biturutse kuri depo imwe cyangwa uwabitanze umwe, muhitemo ku rutonde.",
+      "« 📝 Ibisabwa bya buri kwezi byateganyijwe »: porogaramu ireba ibyakoreshejwe mu mezi 3 yuzuye ashize, ikabara impuzandengo ya buri kwezi, ikagaragaza ingano yo gusaba.",
+      "Hitamo « Ivuriro ryose (gutumiza kuri depo) » kugira ngo utumize kuri depo: ububiko bugishobora gukoreshwa buravanwamo. Cyangwa hitamo serivisi ku byo isaba farumasi.",
+      "Kanda « 📝 Kora ibisabwa »: ifishi ifunguka yuzuye. Genzura uhindure ingano niba bikenewe, hanyuma « Bika » cyangwa « 🖨 Capa ».",
+      "Buri raporo ishobora gukurwamo muri « Excel », « 📄 Word » cyangwa « 📕 PDF », cyangwa igacapwa na « 🖨 Capa »." ] },
   ],
 },
 sw: {
@@ -901,6 +1004,16 @@ sw: {
       "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.",
       "Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.",
       "Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe." ] },
+    { t: "13. Ripoti na ombi lililopendekezwa", e: [
+      "Nenda kwenye « Ripoti ». Kila kitu huhesabiwa kiotomatiki kutokana na bidhaa zilizoingia na kutoka ulizorekodi.",
+      "Chagua ripoti: « 📉 Matumizi » (kilichotumika), « 📥 Bidhaa zilizopokelewa » (zilizotoka kwenye bohari na wasambazaji), « ⚖️ Zilizoingia na kutoka » (akiba cha mwanzo, zilizoingia, zilizotoka, akiba cha mwisho).",
+      "Chagua kipindi: « Wiki », « Mwezi », « Robo mwaka » au « Mwaka ». Mishale ◀ ▶ inaonyesha kipindi kilichopita au kijacho.",
+      "Kwa matumizi ya kitengo kimoja tu, chagua kitengo kwenye orodha. Ukichagua « Vitengo vyote », unaona pia muhtasari kwa kila kitengo.",
+      "Kwa bidhaa zilizoingia kutoka bohari au msambazaji mmoja tu, mchague kwenye orodha.",
+      "« 📝 Ombi la mwezi lililopendekezwa »: programu inaangalia matumizi ya miezi 3 kamili iliyopita, inahesabu wastani kwa mwezi na kupendekeza kiasi cha kuomba.",
+      "Chagua « Kliniki nzima (agizo kutoka bohari) » kuagiza kutoka bohari: akiba kinachoweza kutumika bado kinatolewa. Au chagua kitengo kwa ombi lake kwa famasia.",
+      "Gusa « 📝 Tengeneza ombi »: fomu inafunguka ikiwa imejazwa. Kagua na ubadilishe kiasi ikiwa inahitajika, kisha « Hifadhi » au « 🖨 Chapisha ».",
+      "Kila ripoti inaweza kupakuliwa kwa « Excel », « 📄 Word » au « 📕 PDF », au kuchapishwa kwa « 🖨 Chapisha »." ] },
   ],
 },
 };
@@ -985,6 +1098,7 @@ const ONGLETS = [
   ["entrees", "Entrées"],
   ["sorties", "Sorties"],
   ["requisitions", "Réquisitions"],
+  ["rapports", "Rapports"],
   ["peremptions", "Péremptions"],
   ["equipements", "Équipements"],
   ["reglages", "Réglages & sauvegarde"],
@@ -1275,6 +1389,8 @@ VUES.accueil = () => {
     <button data-act="nouvelArticle">+ Article</button>
     <button data-act="nouvelEquip">+ Équipement</button>
     <button data-act="nouvelleReq">📝 Réquisition</button>
+    <button data-act="rapAller" data-id="conso">📊 Rapports</button>
+    <button data-act="rapAller" data-id="prop">📝 Réquisition proposée</button>
   </div>
   <h3>À surveiller en priorité</h3>
   ${urg.length ? tableLots(urg, false) : `<div class="card empty">${T("Aucun lot n'expire dans les {n} prochains jours.", { n: D.reglages.joursOrange })}</div>`}
@@ -1648,9 +1764,9 @@ VUES.requisitions = () => {
   </tbody></table></div>` : `<div class="card empty">Aucune réquisition pour l'instant.</div>`}`;
 };
 const ligneLibre = (l = {}) => `<div class="reqLibre"><input class="lN" placeholder="${esc(T("Nom de l'article"))}" aria-label="${esc(T("Nom de l'article"))}" value="${esc(l.nom)}"><input class="lU" placeholder="${esc(T("Unité"))}" aria-label="${esc(T("Unité"))}" value="${esc(l.unite)}"><input class="lQ" type="number" min="0" step="any" inputmode="decimal" placeholder="${esc(T("Qté"))}" aria-label="${esc(T("Quantité demandée"))}" value="${esc(l.qte)}"><input class="lO" placeholder="${esc(T("Observation"))}" aria-label="${esc(T("Observation"))}" value="${esc(l.obs)}"><button type="button" class="sm" data-act="reqSupprLigne" aria-label="${esc(T("Retirer"))}" title="${esc(T("Retirer"))}">✕</button></div>`;
-function formReq(r) {
+function formReq(r, preset) {
   const n = !r;
-  r = r || { date: aujourdhui(), service: "Laboratoire", dest: T("Pharmacie / Magasin"), lignes: [] };
+  r = r || preset || { date: aujourdhui(), service: "Laboratoire", dest: T("Pharmacie / Magasin"), lignes: [] };
   const deApp = new Map(r.lignes.filter(l => l.articleId && article(l.articleId)).map(l => [l.articleId, l]));
   const libres = r.lignes.filter(l => !(l.articleId && article(l.articleId)));
   const grp = a => a.section || a.categorie || "";
@@ -1739,17 +1855,19 @@ const ALIGN_REQ = ["center", "left", "left", "right", "right", "right", "left"];
 
 /* --- Impression --- */
 function htmlReq(m) {
-  const al = i => ` style="text-align:${ALIGN_REQ[i]}"`;
+  const A = m.align || ALIGN_REQ, al = i => ` style="text-align:${A[i]}"`;
   return `<div class="docReq"><div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
   <div class="dq-i">${m.infos.map(([a, b]) => `<div><b>${esc(a)} :</b> ${esc(b)}</div>`).join("")}</div>
   <table><thead><tr>${m.entetes.map((h, i) => `<th${al(i)}>${esc(h)}</th>`).join("")}</tr></thead>
   <tbody>${m.lignes.map(l => `<tr>${l.map((c, i) => `<td${al(i)}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
   ${m.obs ? `<p><b>${esc(m.obsTitre)} :</b> ${esc(m.obs)}</p>` : ""}
-  <div class="dq-s">${m.signatures.map(s => `<div><b>${esc(s)}</b>${m.champsSig.map(c => `<p>${esc(c)}</p>`).join("")}</div>`).join("")}</div>
+  ${m.notes ? m.notes.map(t => `<p style="font-size:9pt">${esc(t)}</p>`).join("") : ""}
+  <div class="dq-s" style="grid-template-columns:repeat(${m.signatures.length},1fr)">${m.signatures.map(s => `<div><b>${esc(s)}</b>${m.champsSig.map(c => `<p>${esc(c)}</p>`).join("")}</div>`).join("")}</div>
   <div class="dq-e">${esc(m.edite)}</div></div>`;
 }
-function imprimerReq(r) {
-  const z = $("#impression"); z.innerHTML = htmlReq(reqModele(r));
+function imprimerReq(r) { imprimerModele(reqModele(r)); }
+function imprimerModele(m) {
+  const z = $("#impression"); z.innerHTML = htmlReq(m);
   document.body.classList.add("imprReq");
   const fin = () => { document.body.classList.remove("imprReq"); z.innerHTML = ""; window.removeEventListener("afterprint", fin); };
   window.addEventListener("afterprint", fin);
@@ -1786,8 +1904,8 @@ function docxReq(m) {
   const bords = v => `<w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(b => `<w:${b} w:val="${v}" w:sz="4" w:space="0" w:color="555555"/>`).join("")}</w:tblBorders>`;
   const table = (W, lignes) => `<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a, b) => a + b)}" w:type="dxa"/>${bords("single")}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${lignes}</w:tbl>`;
   const cell = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fond ? `<w:shd w:val="clear" w:color="auto" w:fill="E6F2F3"/>` : ""}</w:tcPr>${para(run(t, { b: o.b, sz: o.sz || 18 }), { jc: o.jc, ap: o.ap ?? 0 })}</w:tc>`;
-  const W = [500, 3000, 1000, 1000, 1150, 1150, 2100];
-  const jc = i => ALIGN_REQ[i] === "right" ? "right" : ALIGN_REQ[i] === "center" ? "center" : "left";
+  const W = m.W ? m.W.map(v => Math.round(v * 9900)) : [500, 3000, 1000, 1000, 1150, 1150, 2100], A = m.align || ALIGN_REQ, SW = Math.floor(9900 / m.signatures.length);
+  const jc = i => A[i] === "right" ? "right" : A[i] === "center" ? "center" : "left";
   const corps = [
     para(run(m.clinique, { b: true, sz: 30, c: "1450A3" }), { jc: "center", bord: true, ap: 200 }),
     para(run(m.titre, { b: true, sz: 28 }), { jc: "center", ap: 40 }),
@@ -1797,8 +1915,9 @@ function docxReq(m) {
     table(W, `<w:tr><w:trPr><w:tblHeader/></w:trPr>${m.entetes.map((h, i) => cell(h, W[i], { b: true, fond: true, jc: jc(i) })).join("")}</w:tr>`
       + m.lignes.map(l => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${l.map((c, i) => cell(c, W[i], { jc: jc(i) })).join("")}</w:tr>`).join("")),
     m.obs ? para(run(m.obsTitre + " : ", { b: true, sz: 21 }) + run(m.obs, { sz: 21 }), { av: 200 }) : "",
+    ...(m.notes || []).map((t, i) => para(run(t, { sz: 17 }), { av: i ? 0 : 160, ap: 40 })),
     para("", { ap: 200 }),
-    table([3300, 3300, 3300], `<w:tr><w:trPr><w:cantSplit/></w:trPr>${m.signatures.map(s => `<w:tc><w:tcPr><w:tcW w:w="3300" w:type="dxa"/></w:tcPr>${para(run(s, { b: true }), { ap: 160 })}${m.champsSig.map(c => para(run(c), { ap: 280 })).join("")}</w:tc>`).join("")}</w:tr>`),
+    table(m.signatures.map(() => SW), `<w:tr><w:trPr><w:cantSplit/></w:trPr>${m.signatures.map(s => `<w:tc><w:tcPr><w:tcW w:w="${SW}" w:type="dxa"/></w:tcPr>${para(run(s, { b: true }), { ap: 160 })}${m.champsSig.map(c => para(run(c), { ap: 280 })).join("")}</w:tc>`).join("")}</w:tr>`),
     para(run(m.edite, { sz: 16, c: "555555" }), { av: 160 }),
   ].join("");
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
@@ -1817,7 +1936,7 @@ function ansi(s) {
   let o = "";
   for (const ch of String(s ?? "")) {
     let c = ch.codePointAt(0);
-    if (c === 0x202f || c === 0xa0 || c === 9) c = 32; else if (WINANSI[ch]) c = WINANSI[ch]; else if (c > 255 || c < 32 || (c >= 127 && c < 160)) c = 63;
+    if (c === 0x202f || c === 0xa0 || c === 9) c = 32; else if (c === 0x2212) c = 45; else if (WINANSI[ch]) c = WINANSI[ch]; else if (c > 255 || c < 32 || (c >= 127 && c < 160)) c = 63;
     o += String.fromCharCode(c);
   }
   return o;
@@ -1860,7 +1979,7 @@ function pdfReq(m) {
     y -= 16;
   }
   y -= 6;
-  const W = [0.05, 0.29, 0.10, 0.10, 0.12, 0.12, 0.22].map(v => v * LW), TT = 9, HL = 11.5, PAD = 4;
+  const W = (m.W || [0.05, 0.29, 0.10, 0.10, 0.12, 0.12, 0.22]).map(v => v * LW), A = m.align || ALIGN_REQ, TT = 9, HL = 11.5, PAD = 4;
   const rangee = (cells, g) => {
     const ls = cells.map((c, i) => couper(c, g, TT, W[i] - 2 * PAD)), h = Math.max(...ls.map(l => l.length)) * HL + 2 * PAD;
     if (y - h < MG + 24) { page(); if (!g) rangee(m.entetes, true); }
@@ -1868,7 +1987,7 @@ function pdfReq(m) {
     let x = MG;
     cells.forEach((c, i) => {
       ops.push(`${f(x)} ${f(y - h)} ${f(W[i])} ${f(h)} re S`);
-      ls[i].forEach((l, k) => { const lw = largeur(l, g, TT); ecrire(l, ALIGN_REQ[i] === "right" ? x + W[i] - PAD - lw : ALIGN_REQ[i] === "center" ? x + (W[i] - lw) / 2 : x + PAD, y - PAD - (k + 1) * HL + 2.8, TT, g); });
+      ls[i].forEach((l, k) => { const lw = largeur(l, g, TT); ecrire(l, A[i] === "right" ? x + W[i] - PAD - lw : A[i] === "center" ? x + (W[i] - lw) / 2 : x + PAD, y - PAD - (k + 1) * HL + 2.8, TT, g); });
       x += W[i];
     });
     y -= h;
@@ -1881,9 +2000,10 @@ function pdfReq(m) {
     if (y - ls.length * 13 < MG + 24) { page(); y -= 10; }
     ecrire(lab, MG, y, 10, true); ls.forEach((l, k) => ecrire(l, MG + largeur(lab, true, 10), y - k * 13, 10, false)); y -= (ls.length - 1) * 13;
   }
+  for (const t of m.notes || []) for (const l of couper(t, false, 8.5, LW)) { y -= 12; if (y < MG + 30) { page(); y -= 10; } ecrire(l, MG, y, 8.5, false); }
   y -= 22;
   if (y - 100 < MG + 20) page();
-  const bw = LW / 3;
+  const bw = LW / m.signatures.length;
   m.signatures.forEach((s, i) => {
     const x = MG + i * bw;
     ops.push(`${f(x)} ${f(y - 100)} ${f(bw)} 100 re S`);
@@ -1915,6 +2035,190 @@ function pdfReq(m) {
   out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + pos.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
   const u = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
   return u;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rapports : consommation, entrées, bilan, réquisition proposée       */
+/* ------------------------------------------------------------------ */
+/* « Consommation » = ce qui a été utilisé (délivré au patient + usage interne).
+   Les périmés, pertes et retours sont comptés à part. */
+const CONSO = new Set(["vente", "interne"]);
+const PERIODES = [["s", "Semaine"], ["m", "Mois"], ["t", "Trimestre"], ["a", "Année"]];
+const TYPES_RAP = [["conso", "📉 Consommation"], ["entrees", "📥 Entrées reçues"], ["bilan", "⚖️ Entrées et sorties"], ["prop", "📝 Réquisition mensuelle proposée"]];
+const isoJ = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function nomMois(d) {
+  if (LANGUE === "rw") return `${RW_MOIS[d.getMonth()]} ${d.getFullYear()}`;
+  const t = enLocale(l => d.toLocaleDateString(l, { month: "long", year: "numeric" }));
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+/* Début, fin et nom d'une période ; o = décalage (0 = en cours, -1 = précédente…) */
+function periode(k, o) {
+  const t = dateLocale(aujourdhui()); let d, f, lib;
+  if (k === "s") { d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (t.getDay() + 6) % 7 + 7 * o); f = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6); }
+  else if (k === "m") { d = new Date(t.getFullYear(), t.getMonth() + o, 1); f = new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+  else if (k === "t") { d = new Date(t.getFullYear(), Math.floor(t.getMonth() / 3) * 3 + 3 * o, 1); f = new Date(d.getFullYear(), d.getMonth() + 3, 0); }
+  else { d = new Date(t.getFullYear() + o, 0, 1); f = new Date(d.getFullYear(), 11, 31); }
+  const D1 = isoJ(d), F1 = isoJ(f);
+  if (k === "s") lib = T("Semaine du {d} au {f}", { d: fmtD(D1), f: fmtD(F1) });
+  else if (k === "m") lib = nomMois(d);
+  else if (k === "t") lib = T("Trimestre {n} de {a}", { n: d.getMonth() / 3 + 1, a: d.getFullYear() }) + ` (${fmtD(D1)} – ${fmtD(F1)})`;
+  else lib = T("Année {a}", { a: d.getFullYear() });
+  return { d: D1, f: F1, lib };
+}
+const dansPer = (x, p) => !!x && x >= p.d && x <= p.f;
+const svNom = s => s || "Non précisé";
+const parNom = (a, b) => a.localeCompare(b, "fr");
+/* Stock à une date (au début du jour) : entré avant − sorti avant */
+function stockAvant(aid, date) {
+  const e = D.lots.filter(l => l.articleId === aid && (l.dateEntree || "") < date).reduce((t, l) => t + num(l.qte), 0);
+  const s = D.sorties.filter(x => x.articleId === aid && (x.date || "") < date).reduce((t, x) => t + num(x.qte), 0);
+  return e - s;
+}
+/* Stock encore utilisable aujourd'hui (lots non périmés) */
+const stockUtilisable = aid => lotsDe(aid).filter(l => statut(l.expiration).c !== "x").reduce((t, l) => t + Math.max(0, resteLot(l)), 0);
+
+function rapConso(p, sv) {
+  const g = new Map();
+  for (const s of D.sorties) {
+    const a = article(s.articleId); if (!a || !dansPer(s.date, p) || (sv && s.service !== sv)) continue;
+    const k = svNom(s.service) + "|" + a.id;
+    const o = g.get(k) || g.set(k, { sv: svNom(s.service), a, c: 0, p: 0, n: 0 }).get(k);
+    if (CONSO.has(s.motif)) o.c += num(s.qte); else o.p += num(s.qte);
+    o.n++;
+  }
+  return [...g.values()].sort((x, y) => parNom(T(x.sv), T(y.sv)) || parNom(x.a.nom, y.a.nom));
+}
+function rapEntrees(p, fo) {
+  const g = new Map();
+  for (const l of D.lots) {
+    const a = article(l.articleId), f = l.fournisseur || "Non précisé";
+    if (!a || !dansPer(l.dateEntree, p) || (fo && f !== fo)) continue;
+    const k = f + "|" + a.id;
+    const o = g.get(k) || g.set(k, { f, a, q: 0, n: 0 }).get(k);
+    o.q += num(l.qte); o.n++;
+  }
+  return [...g.values()].sort((x, y) => parNom(x.f, y.f) || parNom(x.a.nom, y.a.nom));
+}
+function rapBilan(p) {
+  const fin = isoJ(new Date(dateLocale(p.f).getTime() + 86400000));
+  return D.articles.map(a => {
+    const deb = stockAvant(a.id, p.d), ent = D.lots.filter(l => l.articleId === a.id && dansPer(l.dateEntree, p)).reduce((t, l) => t + num(l.qte), 0);
+    const so = D.sorties.filter(s => s.articleId === a.id && dansPer(s.date, p));
+    const c = so.filter(s => CONSO.has(s.motif)).reduce((t, s) => t + num(s.qte), 0), au = so.filter(s => !CONSO.has(s.motif)).reduce((t, s) => t + num(s.qte), 0);
+    return { a, deb, ent, c, au, fin: stockAvant(a.id, fin) };
+  }).filter(x => x.deb || x.ent || x.c || x.au || x.fin).sort((x, y) => parNom(x.a.nom, y.a.nom));
+}
+/* Réquisition proposée : consommation des 3 mois complets précédents.
+   Pour toute la clinique (commande au dépôt), le stock utilisable est déduit. */
+function rapProp(sv, couv) {
+  const M = [-3, -2, -1].map(o => periode("m", o));
+  const L = [];
+  for (const a of D.articles) {
+    const c = M.map(p => D.sorties.filter(s => s.articleId === a.id && CONSO.has(s.motif) && dansPer(s.date, p) && (!sv || s.service === sv)).reduce((t, s) => t + num(s.qte), 0));
+    const moy = (c[0] + c[1] + c[2]) / 3; if (!moy) continue;
+    const st = stockUtilisable(a.id), q = Math.max(0, Math.ceil(moy * couv - (sv ? 0 : st) - 1e-9));
+    L.push({ a, c, moy, st, q });
+  }
+  return { M, L: L.sort((x, y) => parNom(x.a.nom, y.a.nom)) };
+}
+function etatRap() {
+  return { t: filtres.rapT || "conso", k: filtres.rapK || "m", o: +filtres.rapO || 0, sv: filtres.rapSv || "", fo: filtres.rapF || "", psv: filtres.rapPSv || "", couv: num(filtres.rapCouv) || 1 };
+}
+/* Un même modèle sert à l'écran, au Word, au PDF, à l'impression et à Excel */
+function rapModele() {
+  const e = etatRap(), p = periode(e.k, e.o), u = a => T(a.unite || "");
+  const base = {
+    clinique: D.reglages.clinique || CLINIQUE_DEFAUT, numero: p.lib, obsTitre: T("Observation"), obs: "", notes: [],
+    signatures: [T("Établi par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
+    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), p,
+  };
+  if (e.t === "conso") {
+    const L = rapConso(p, e.sv);
+    return Object.assign(base, {
+      titre: T("RAPPORT DE CONSOMMATION"), colArt: 1, vide: "Aucune sortie pendant cette période.", L,
+      infos: [[T("Période"), p.lib], [T("Service"), e.sv ? T(e.sv) : T("Tous les services")]],
+      entetes: [T("Service"), T("Article"), T("Unité"), T("Quantité consommée"), T("Périmés, pertes, retours"), T("Nombre de sorties")],
+      align: ["left", "left", "left", "right", "right", "right"], W: [0.16, 0.30, 0.12, 0.14, 0.16, 0.12],
+      lignes: L.map(x => [T(x.sv), x.a.nom, u(x.a), fmtN(x.c), x.p ? fmtN(x.p) : "—", String(x.n)]),
+      notes: [T("Consommation = délivré au patient + usage interne. Les périmés, pertes et retours au fournisseur sont comptés à part.")],
+      fichier: `rapport_consommation_${p.d}_${p.f}`,
+    });
+  }
+  if (e.t === "entrees") {
+    const L = rapEntrees(p, e.fo);
+    return Object.assign(base, {
+      titre: T("RAPPORT DES ENTRÉES (ARTICLES REÇUS)"), colArt: 1, vide: "Aucune entrée pendant cette période.", L,
+      infos: [[T("Période"), p.lib], [T("Fournisseur / dépôt"), e.fo ? T(e.fo) : T("Tous les fournisseurs")]],
+      entetes: [T("Fournisseur / dépôt"), T("Article"), T("Unité"), T("Quantité reçue"), T("Nombre de livraisons (lots)")],
+      align: ["left", "left", "left", "right", "right"], W: [0.22, 0.32, 0.12, 0.15, 0.19],
+      lignes: L.map(x => [T(x.f), x.a.nom, u(x.a), fmtN(x.q), String(x.n)]),
+      fichier: `rapport_entrees_${p.d}_${p.f}`,
+    });
+  }
+  if (e.t === "bilan") {
+    const L = rapBilan(p);
+    return Object.assign(base, {
+      titre: T("BILAN DES ENTRÉES ET DES SORTIES"), colArt: 0, vide: "Aucun mouvement pendant cette période.", L,
+      infos: [[T("Période"), p.lib], [T("Articles"), String(L.length)]],
+      entetes: [T("Article"), T("Unité"), T("Stock au début"), T("Entrées"), T("Consommé"), T("Périmés, pertes, retours"), T("Stock à la fin")],
+      align: ["left", "left", "right", "right", "right", "right", "right"], W: [0.28, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+      lignes: L.map(x => [x.a.nom, u(x.a), fmtN(x.deb), fmtN(x.ent), fmtN(x.c), x.au ? fmtN(x.au) : "—", fmtN(x.fin)]),
+      notes: [T("Stock à la fin = stock au début + entrées − consommé − périmés, pertes et retours.")],
+      fichier: `bilan_entrees_sorties_${p.d}_${p.f}`,
+    });
+  }
+  const { M, L } = rapProp(e.psv, e.couv);
+  const per = `${M[0].lib} – ${M[2].lib}`;
+  return Object.assign(base, {
+    titre: T("RÉQUISITION MENSUELLE PROPOSÉE"), colArt: 0, numero: T("Calculée le {d}", { d: fmtD(aujourdhui()) }), vide: "Aucune consommation enregistrée pendant les 3 derniers mois.", L, M, per,
+    infos: [[T("Pour"), e.psv ? T(e.psv) : T("Toute la clinique (commande au dépôt)")], [T("Basée sur"), per], [T("À couvrir"), T("{n} mois", { n: fmtN(e.couv) })]],
+    entetes: [T("Article"), T("Unité"), ...M.map(x => x.d.slice(5, 7) + "/" + x.d.slice(0, 4)), T("Moyenne par mois"), T("Stock utilisable"), T("Quantité proposée")],
+    align: ["left", "left", "right", "right", "right", "right", "right", "right"], W: [0.24, 0.12, 0.09, 0.09, 0.09, 0.12, 0.12, 0.13],
+    lignes: L.map(x => [x.a.nom, u(x.a), fmtN(x.c[0]), fmtN(x.c[1]), fmtN(x.c[2]), fmtN(x.moy), fmtN(x.st), x.q ? fmtN(x.q) : T("Stock suffisant")]),
+    notes: [e.psv ? T("Quantité proposée = moyenne mensuelle × mois à couvrir (le stock est gardé à la pharmacie / au magasin).") : T("Quantité proposée = moyenne mensuelle × mois à couvrir − stock utilisable (lots non périmés).")],
+    fichier: `requisition_proposee_${aujourdhui()}`,
+  });
+}
+function tableModele(m) {
+  return `<div class="tw"><table class="stack rap"><thead><tr>${m.entetes.map((h, i) => `<th${m.align[i] === "right" ? ' class="n"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>
+  ${m.lignes.map(l => `<tr>${l.map((c, i) => `<td${m.align[i] === "right" ? ' class="n"' : ""} data-l="${esc(m.entetes[i])}">${i === m.colArt ? `<b>${esc(c)}</b>` : esc(c)}</td>`).join("")}</tr>`).join("")}
+  </tbody></table></div>`;
+}
+VUES.rapports = () => {
+  const e = etatRap(), m = rapModele();
+  const bt = (act, id, txt, on) => `<button class="sm${on ? " pri" : ""}" data-act="${act}" data-id="${id}">${esc(T(txt))}</button>`;
+  const fourn = [...new Set(D.lots.map(l => l.fournisseur || "Non précisé"))].sort(parNom);
+  let resume = "";
+  if (e.t === "conso" && !e.sv && m.L.length) {
+    const g = new Map(); for (const x of m.L) { const o = g.get(x.sv) || g.set(x.sv, { n: 0, a: 0 }).get(x.sv); o.n += x.n; o.a++; }
+    resume = `<h3>${esc(T("Résumé par service"))}</h3><div class="grid">${[...g].map(([s, o]) => `<button class="card kpi rapSv" data-act="rapVoirSv" data-id="${esc(s === "Non précisé" ? "" : s)}"><div class="v">${o.n}</div><div class="l">${esc(T(s))} · ${esc(T("{n} sorties, {a} articles", { n: o.n, a: o.a }))}</div></button>`).join("")}</div>`;
+  }
+  return `<h2>Rapports</h2>
+  <p class="sub">Calculés automatiquement à partir des entrées et des sorties enregistrées. Choisissez le rapport, puis la période.</p>
+  <div class="bar noprint rapTypes">${TYPES_RAP.map(([k, t]) => bt("rapType", k, t, e.t === k)).join("")}</div>
+  ${e.t !== "prop" ? `<div class="bar noprint">${PERIODES.map(([k, t]) => bt("rapPer", k, t, e.k === k)).join("")}
+    <span class="rapNav"><button class="sm" data-act="rapNav" data-id="-1" aria-label="${esc(T("Période précédente"))}" title="${esc(T("Période précédente"))}">◀</button><b>${esc(m.p.lib)}</b><button class="sm" data-act="rapNav" data-id="1" aria-label="${esc(T("Période suivante"))}" title="${esc(T("Période suivante"))}">▶</button>${e.o ? `<button class="sm" data-act="rapNav" data-id="0">${esc(T("Période en cours"))}</button>` : ""}</span></div>` : ""}
+  <div class="bar noprint">
+  ${e.t === "conso" ? `<select data-f="rapSv" aria-label="Service" style="width:auto"><option value="">${esc(T("Tous les services"))}</option>${SERVICES.map(s => `<option value="${esc(s)}"${s === e.sv ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select>` : ""}
+  ${e.t === "entrees" ? `<select data-f="rapF" aria-label="${esc(T("Fournisseur / dépôt"))}" style="width:auto"><option value="">${esc(T("Tous les fournisseurs"))}</option>${fourn.map(f => `<option value="${esc(f)}"${f === e.fo ? " selected" : ""}>${esc(T(f))}</option>`).join("")}</select>` : ""}
+  ${e.t === "prop" ? `<label class="inl"><span>Pour</span><select data-f="rapPSv" style="width:auto"><option value="">${esc(T("Toute la clinique (commande au dépôt)"))}</option>${SERVICES.map(s => `<option value="${esc(s)}"${s === e.psv ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select></label>
+    <label class="inl"><span>À couvrir</span><select data-f="rapCouv" style="width:auto">${[1, 1.5, 2, 3].map(v => `<option value="${v}"${v === e.couv ? " selected" : ""}>${esc(T("{n} mois", { n: fmtN(v) }))}</option>`).join("")}</select></label>` : ""}
+  <span class="grow"></span>
+  ${e.t === "prop" && m.L.some(x => x.q) ? `<button class="pri" data-act="rapCreerReq">📝 Créer la réquisition</button>` : ""}
+  ${m.L.length ? `<button data-act="rapExcel">Excel</button><button data-act="rapWord">📄 Word</button><button data-act="rapPdf">📕 PDF</button><button data-act="rapImprimer">🖨 Imprimer</button>` : ""}</div>
+  ${e.t === "prop" ? `<div class="card info" style="margin-bottom:12px">${esc(T("Basée sur la consommation de {p}.", { p: m.per }))} ${esc(m.notes[0])}</div>` : ""}
+  ${resume}
+  ${e.t === "conso" && !e.sv && m.L.length ? `<h3>${esc(T("Détail par service et par article"))}</h3>` : ""}
+  ${m.L.length ? tableModele(m) : `<div class="card empty">${esc(T(m.vide))}</div>`}
+  ${m.L.length && e.t !== "prop" ? m.notes.map(t => `<p class="muted">${esc(t)}</p>`).join("") : ""}`;
+};
+function rapCsv(m) { return csv([[m.titre], [m.numero], ...m.infos.map(([a, b]) => [a, b]), [], m.entetes, ...m.lignes, [], ...m.notes.map(t => [t])]); }
+/* Ouvre le formulaire de réquisition déjà rempli avec les quantités proposées */
+function creerReqProposee() {
+  const e = etatRap(), { M, L } = rapProp(e.psv, e.couv), per = `${M[0].lib} – ${M[2].lib}`;
+  const lignes = L.filter(x => x.q > 0).map(x => ({ articleId: x.a.id, nom: x.a.nom, unite: x.a.unite || "", qte: x.q, obs: T("Moyenne : {m} / mois", { m: fmtN(x.moy) }) }));
+  if (!lignes.length) return toast("Le stock suffit : aucune quantité à demander.");
+  formReq(null, { date: aujourdhui(), service: e.psv || "Pharmacie", dest: e.psv ? T("Pharmacie / Magasin") : T("Dépôt pharmaceutique"), lignes, obs: T("Proposition calculée sur la consommation de {p} ({n} mois à couvrir).", { p: per, n: fmtN(e.couv) }) });
 }
 
 /* ------------------------------------------------------------------ */
@@ -2126,6 +2430,16 @@ document.addEventListener("click", ev => {
     reqWord: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".docx", docxReq(reqModele(r)), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Réquisition téléchargée en Word (modifiable)."); },
     reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pdfReq(reqModele(r)), "application/pdf"); toast("Réquisition téléchargée en PDF."); },
     reqImprimer: () => imprimerReq(requisition(id)),
+    rapAller: () => { filtres.rapT = id; aller("rapports"); },
+    rapType: () => { filtres.rapT = id; rendre(); },
+    rapPer: () => { filtres.rapK = id; filtres.rapO = 0; rendre(); },
+    rapNav: () => { filtres.rapO = id === "0" ? 0 : (+filtres.rapO || 0) + +id; rendre(); },
+    rapVoirSv: () => { filtres.rapSv = id; rendre(); },
+    rapExcel: () => { const m = rapModele(); telecharger(m.fichier + ".csv", rapCsv(m), "text/csv;charset=utf-8"); toast("Rapport téléchargé pour Excel."); },
+    rapWord: () => { const m = rapModele(); telecharger(m.fichier + ".docx", docxReq(Object.assign(m, { titreDoc: m.titre })), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Rapport téléchargé en Word (modifiable)."); },
+    rapPdf: () => { const m = rapModele(); telecharger(m.fichier + ".pdf", pdfReq(Object.assign(m, { titreDoc: m.titre })), "application/pdf"); toast("Rapport téléchargé en PDF."); },
+    rapImprimer: () => imprimerModele(rapModele()),
+    rapCreerReq: () => creerReqProposee(),
     reqEnregImprimer: () => { imprimerApres = true; dlgForm.requestSubmit(); imprimerApres = false; },
     langue: () => changerLangue(id),
     sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
@@ -2465,7 +2779,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
@@ -2476,7 +2790,7 @@ demarrerNuage();
 let jour = aujourdhui();
 setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); initAbo(); if (!dlg.open) rendre(); } }, 60000);
 
-window.StockClinique = { etatAbo, lireCode, docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
+window.StockClinique = { rapModele, rapProp, periode, etatAbo, lireCode, docxReq, pdfReq, reqModele, requisition, donnees: () => D, statut, bilanArticle, bilanEquip, stockArticle };
 }
 
 </script>

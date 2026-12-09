@@ -28,6 +28,14 @@ Aucune installation de logiciel, aucun serveur : les données restent sur l'appa
   (REQ-2026-001…) et se télécharge en **Word (.docx, modifiable)**, en **PDF**, ou s'imprime directement.
   Le document contient : nom de la clinique, service, demandeur, tableau (stock actuel, quantité demandée,
   quantité accordée à remplir, observation) et cases de signature (demandé par, approuvé par, reçu par).
+- **Rapports** (onglet *Rapports*), calculés automatiquement à partir des entrées et des sorties :
+  - **Consommation** par semaine, mois, trimestre ou année, pour toute la clinique avec un résumé par service,
+    ou pour un seul service (consommation = délivré au patient + usage interne ; périmés, pertes et retours à part) ;
+  - **Entrées reçues** des dépôts pharmaceutiques et fournisseurs, par période et par fournisseur ;
+  - **Entrées et sorties** : stock au début, entrées, consommé, périmés/pertes, stock à la fin ;
+  - **Réquisition mensuelle proposée** : moyenne des 3 derniers mois complets × mois à couvrir
+    (moins le stock utilisable quand on commande au dépôt) ; le bouton *Créer la réquisition* ouvre le formulaire déjà rempli ;
+  - chaque rapport se télécharge en Excel, Word, PDF, ou s'imprime.
 - **Guide d'utilisation** : onglet *Guide* dans l'application (dans la langue choisie, imprimable), et fichiers
   `guide/GUIDE-UTILISATION.docx`, `.pdf` et `.md` en français, kinyarwanda, anglais et kiswahili.
 - **Abonnement** : essai gratuit, puis paiement (MTN MoMo, Airtel Money, carte Visa / Mastercard) et

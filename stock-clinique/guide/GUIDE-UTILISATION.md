@@ -92,6 +92,18 @@ Cette application aide à suivre le stock de la clinique : ce qui entre, ce qui 
 4. Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.
 5. Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées.
 
+### 13. Les rapports et la réquisition proposée
+
+1. Allez dans « Rapports ». Tout est calculé seul à partir des entrées et des sorties que vous avez enregistrées.
+2. Choisissez le rapport : « 📉 Consommation » (ce qui a été utilisé), « 📥 Entrées reçues » (ce qui est venu des dépôts et fournisseurs), « ⚖️ Entrées et sorties » (stock au début, entrées, sorties, stock à la fin).
+3. Choisissez la période : « Semaine », « Mois », « Trimestre » ou « Année ». Les flèches ◀ ▶ montrent la période d'avant ou d'après.
+4. Pour la consommation d'un seul service, choisissez le service dans la liste. Avec « Tous les services », vous voyez aussi un résumé par service.
+5. Pour les entrées d'un seul dépôt ou fournisseur, choisissez-le dans la liste.
+6. « 📝 Réquisition mensuelle proposée » : l'application regarde la consommation des 3 derniers mois complets, calcule la moyenne par mois et propose la quantité à demander.
+7. Choisissez « Toute la clinique (commande au dépôt) » pour commander au dépôt : le stock encore utilisable est déduit. Ou choisissez un service pour sa demande à la pharmacie.
+8. Touchez « 📝 Créer la réquisition » : le formulaire s'ouvre déjà rempli. Vérifiez et changez les quantités si besoin, puis « Enregistrer » ou « 🖨 Imprimer ».
+9. Chaque rapport se télécharge en « Excel », « 📄 Word » ou « 📕 PDF », ou s'imprime avec « 🖨 Imprimer ».
+
 ---
 
 <a id="rw"></a>
@@ -176,6 +188,18 @@ Iyi porogaramu ifasha gukurikirana ububiko bw'ivuriro: ibyinjiye, ibisohotse, am
 3. Oherereza utanga serivisi nimero y'igikorwa wakiriye kuri SMS (buto ya WhatsApp). Azakoherereza kode yo gufungura.
 4. Shyira iyo kode muri « Kode yo gufungura » hanyuma ukande « Fungura ». Kode ikora n'iyo nta interineti ihari.
 5. Mbere y'uko rirangira, porogaramu irakuburira. Iyo ifatabuguzi rirangiye, uba ugifite iminsi mike; nyuma yaho, ushobora kureba, gucapa no kubika kopi gusa, kugeza ryongerewe. Amakuru ntajya asibwa.
+
+### 13. Raporo n'ibisabwa byateganyijwe
+
+1. Jya kuri « Raporo ». Byose bibarwa ubwabyo hashingiwe ku byinjiye n'ibisohotse mwanditse.
+2. Hitamo raporo: « 📉 Ibyakoreshejwe », « 📥 Ibyakiriwe » (ibyaturutse kuri depo n'abatanga), « ⚖️ Ibyinjiye n'ibisohotse » (ububiko bwo gutangira, ibyinjiye, ibisohotse, ububiko bwo gusoza).
+3. Hitamo igihe: « Icyumweru », « Ukwezi », « Igihembwe » cyangwa « Umwaka ». Imyambi ◀ ▶ yerekana igihe kibanziriza cyangwa gikurikira.
+4. Ku byakoreshejwe na serivisi imwe gusa, hitamo serivisi ku rutonde. Uhisemo « Serivisi zose », ubona n'incamake kuri buri serivisi.
+5. Ku byinjiye biturutse kuri depo imwe cyangwa uwabitanze umwe, muhitemo ku rutonde.
+6. « 📝 Ibisabwa bya buri kwezi byateganyijwe »: porogaramu ireba ibyakoreshejwe mu mezi 3 yuzuye ashize, ikabara impuzandengo ya buri kwezi, ikagaragaza ingano yo gusaba.
+7. Hitamo « Ivuriro ryose (gutumiza kuri depo) » kugira ngo utumize kuri depo: ububiko bugishobora gukoreshwa buravanwamo. Cyangwa hitamo serivisi ku byo isaba farumasi.
+8. Kanda « 📝 Kora ibisabwa »: ifishi ifunguka yuzuye. Genzura uhindure ingano niba bikenewe, hanyuma « Bika » cyangwa « 🖨 Capa ».
+9. Buri raporo ishobora gukurwamo muri « Excel », « 📄 Word » cyangwa « 📕 PDF », cyangwa igacapwa na « 🖨 Capa ».
 
 ---
 
@@ -262,6 +286,18 @@ This app helps you follow the clinic's stock: what comes in, what goes out, expi
 4. Paste this code in « Activation code » and tap « Activate ». The code works even without internet.
 5. Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased.
 
+### 13. Reports and the suggested requisition
+
+1. Go to « Reports ». Everything is calculated automatically from the stock in and stock out you recorded.
+2. Choose the report: « 📉 Consumption » (what was used), « 📥 Items received » (what came from depots and suppliers), « ⚖️ In and out » (opening stock, stock in, stock out, closing stock).
+3. Choose the period: « Week », « Month », « Quarter » or « Year ». The arrows ◀ ▶ show the period before or after.
+4. For the consumption of one department only, choose the department in the list. With « All departments », you also see a summary by department.
+5. For the stock in from one depot or supplier only, choose it in the list.
+6. « 📝 Suggested monthly requisition »: the app looks at the consumption of the last 3 full months, calculates the average per month and suggests the quantity to request.
+7. Choose « Whole clinic (order from the depot) » to order from the depot: the stock still usable is subtracted. Or choose a department for its request to the pharmacy.
+8. Touch « 📝 Create the requisition »: the form opens already filled in. Check and change the quantities if needed, then « Save » or « 🖨 Print ».
+9. Each report can be downloaded in « Excel », « 📄 Word » or « 📕 PDF », or printed with « 🖨 Print ».
+
 ---
 
 <a id="sw"></a>
@@ -346,3 +382,15 @@ Programu hii inasaidia kufuatilia akiba ya kliniki: kinachoingia, kinachotoka, t
 3. Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.
 4. Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.
 5. Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe.
+
+### 13. Ripoti na ombi lililopendekezwa
+
+1. Nenda kwenye « Ripoti ». Kila kitu huhesabiwa kiotomatiki kutokana na bidhaa zilizoingia na kutoka ulizorekodi.
+2. Chagua ripoti: « 📉 Matumizi » (kilichotumika), « 📥 Bidhaa zilizopokelewa » (zilizotoka kwenye bohari na wasambazaji), « ⚖️ Zilizoingia na kutoka » (akiba cha mwanzo, zilizoingia, zilizotoka, akiba cha mwisho).
+3. Chagua kipindi: « Wiki », « Mwezi », « Robo mwaka » au « Mwaka ». Mishale ◀ ▶ inaonyesha kipindi kilichopita au kijacho.
+4. Kwa matumizi ya kitengo kimoja tu, chagua kitengo kwenye orodha. Ukichagua « Vitengo vyote », unaona pia muhtasari kwa kila kitengo.
+5. Kwa bidhaa zilizoingia kutoka bohari au msambazaji mmoja tu, mchague kwenye orodha.
+6. « 📝 Ombi la mwezi lililopendekezwa »: programu inaangalia matumizi ya miezi 3 kamili iliyopita, inahesabu wastani kwa mwezi na kupendekeza kiasi cha kuomba.
+7. Chagua « Kliniki nzima (agizo kutoka bohari) » kuagiza kutoka bohari: akiba kinachoweza kutumika bado kinatolewa. Au chagua kitengo kwa ombi lake kwa famasia.
+8. Gusa « 📝 Tengeneza ombi »: fomu inafunguka ikiwa imejazwa. Kagua na ubadilishe kiasi ikiwa inahitajika, kisha « Hifadhi » au « 🖨 Chapisha ».
+9. Kila ripoti inaweza kupakuliwa kwa « Excel », « 📄 Word » au « 📕 PDF », au kuchapishwa kwa « 🖨 Chapisha ».
