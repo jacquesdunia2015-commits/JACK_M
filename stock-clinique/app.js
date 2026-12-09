@@ -673,6 +673,7 @@ function ficheArticle(a) {
 /* Réquisitions                                                        */
 /* ------------------------------------------------------------------ */
 const sansAccent = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let imprimerApres = false;
 const requisition = id => D.requisitions.find(r => r.id === id);
 function numeroReq(date) {
   const y = String(date || aujourdhui()).slice(0, 4);
@@ -728,14 +729,17 @@ function formReq(r) {
       if (q <= 0) return T("Indiquez la quantité demandée pour « {a} ».", { a: nom });
       lignes.push({ nom, unite: u, qte: q, obs: o, stock: null });
     }
+    const imp = imprimerApres; imprimerApres = false;
     if (!lignes.length) return "Choisissez au moins un article ou ajoutez-en un.";
     if (!v.date) return "La date est obligatoire.";
     const o = { date: v.date, service: v.service, demandeur: v.demandeur, dest: v.dest, obs: v.obs, lignes };
-    if (n) D.requisitions.push({ id: uid(), numero: numeroReq(v.date), ...o }); else Object.assign(r, o);
+    let rr = r;
+    if (n) { rr = { id: uid(), numero: numeroReq(v.date), ...o }; D.requisitions.push(rr); } else Object.assign(r, o);
+    if (imp) setTimeout(() => imprimerReq(rr), 80);
     toast(n ? "Réquisition enregistrée. Téléchargez-la en Word ou en PDF, ou imprimez-la." : "Réquisition modifiée.");
     if (onglet !== "requisitions") setTimeout(() => aller("requisitions"), 0);
   });
-  pied(boutonsStd(n ? "" : "supprReq"));
+  pied(boutonsStd(n ? "" : "supprReq").replace('<button type="submit" class="pri">', '<button type="button" data-act="reqEnregImprimer">🖨 Imprimer</button><button type="submit" class="pri">'));
   dlgForm.dataset.id = r.id || "";
   dlg.classList.add("large");
   majCompteReq();
@@ -1159,6 +1163,7 @@ document.addEventListener("click", ev => {
     reqWord: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".docx", docxReq(reqModele(r)), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Réquisition téléchargée en Word (modifiable)."); },
     reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pdfReq(reqModele(r)), "application/pdf"); toast("Réquisition téléchargée en PDF."); },
     reqImprimer: () => imprimerReq(requisition(id)),
+    reqEnregImprimer: () => { imprimerApres = true; dlgForm.requestSubmit(); imprimerApres = false; },
     langue: () => changerLangue(id),
     sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
     restaurer: () => $("#fichierImport").click(),
