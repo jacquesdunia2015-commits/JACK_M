@@ -33,6 +33,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
   padding-bottom:env(safe-area-inset-bottom)}
 header.top{background:var(--pri);color:var(--pri-ink);padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 0}
 .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand .logo{width:44px;height:44px;background:#fff;border-radius:10px;padding:3px;box-sizing:border-box;flex:none;box-shadow:0 1px 4px #0003}
+.connexion .logoGrand{display:block;margin:0 auto 12px;width:150px;max-width:60%;height:auto;background:#fff}
+.brand .logo,.connexion .logoGrand{animation:logoTourne 6s linear infinite;backface-visibility:visible}
+@keyframes logoTourne{from{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.brand .logo,.connexion .logoGrand{animation:none}}
 .brand h1{font-size:20px;margin:0;line-height:1.2}
 .brand small{opacity:.85;font-size:13px}
 .brand .sp{flex:1}
@@ -145,7 +150,7 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <body>
 <header class="top">
   <div class="brand">
-    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#0b5d63"/></svg>
+    <img id="logoClinique" class="logo" src="logo-embleme.png" alt="Logo de la clinique" width="44" height="44">
     <h1 id="nomClinique">Stock Clinique</h1>
     <canvas id="drapeau" width="96" height="64" role="img" aria-label="Drapeau du Rwanda" title="Rwanda 🇷🇼"></canvas>
     <span class="sp"></span>

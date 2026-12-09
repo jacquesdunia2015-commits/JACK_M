@@ -12,7 +12,7 @@
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockClinique.v1";
-const VERSION_APP = "9 décembre 2026 (v12)";
+const VERSION_APP = "9 décembre 2026 (v13)";
 const CLINIQUE_DEFAUT = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
@@ -251,7 +251,7 @@ function nav() {
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
-  $("#dateJour").textContent = dateLongue(new Date()) + " · v12";
+  $("#dateJour").textContent = dateLongue(new Date()) + " · v13";
   $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
@@ -278,6 +278,7 @@ function rendre() {
 const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
+  <img class="logoGrand" src="logo.png" alt="Logo de la clinique">
   <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
   <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
   <form id="formCreerCompte">${champsCompte("", "new-password")}
@@ -286,6 +287,7 @@ VUES.creerCompte = () => `<div class="card connexion">
   <button class="pri" type="submit" style="width:100%">Créer le compte</button></form>
   <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p></div>`;
 VUES.connexion = () => `<div class="card connexion">
+  <img class="logoGrand" src="logo.png" alt="Logo de la clinique">
   <h2 style="margin-top:0">🔒 Connexion</h2>
   <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
   <form id="formConnexion">${champsCompte("", "current-password")}
