@@ -22,7 +22,7 @@ function rFX(){if(!FXD)return;const T=window.KTX||{};
   const it=CUR.filter(k=>FXD.a[k.toLowerCase()]).map(k=>{const l=k.toLowerCase(),v=FXD.a[l];const c=FXD.b&&FXD.b[l]?FXD.b[l]/v-1:null; // >0 : la monnaie s'apprécie face au dollar
     const n=new Intl.NumberFormat(loc(),{maximumFractionDigits:v>=100?0:v>=1?2:4}).format(v);return `<span>1 USD = <b class="${cls(c)}">${n}</b> ${k}${tag(c)}</span>`}).join('');
   put('tkFx',it,`<span><em>${esc(T.tkFxN||'')}</em></span>`)}
-async function bx(){try{const j=await json(BXU);if(j&&j.i&&j.i.length){BX=j;rBX()}}catch(e){}}
+async function bx(){for(const u of [BXU,'app/bourses.json']){try{const j=await json(u);if(j&&j.i&&j.i.length&&(!BX||j.t>=BX.t)){BX=j;rBX()}if(BX&&u===BXU&&Date.now()-BX.t*1000<216e5)break}catch(e){}}}
 function rBX(){if(!BX)return;const T=window.KTX||{};const nf=new Intl.NumberFormat(loc(),{maximumFractionDigits:2,minimumFractionDigits:2});
   const it=BX.i.map(x=>`<span>${flagE(x.c)} ${esc(x.n)} <b class="${cls(x.ch)}">${nf.format(x.v)}</b>${tag(x.ch)}</span>`).join('');
   const d=new Date(BX.t*1000).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
