@@ -1,0 +1,558 @@
+0|Budżet domowy
+1|Dochody, wydatki domowe i oszczędności na Twoje projekty, liczone automatycznie.
+2|Język
+3|Waluta
+4|Zapisano na tym urządzeniu
+5|Zobacz subskrypcję
+6|Dochody miesięcznie
+7|Wydatki miesięcznie
+8|Zostaje do oszczędzenia
+9|Podsumowanie
+10|Budżet
+11|Dziennik
+12|Oszczędności
+13|Długi
+14|Porady
+15|Subskrypcja
+16|Pokazane kwoty to przykład. Zastąp je własnymi albo zacznij od pustego budżetu.
+17|Zacznij od pustego budżetu
+18|Ile możesz oszczędzić co miesiąc
+19|Cel oszczędnościowy
+20|Kondycja finansowa
+21|Porada dnia
+22|Wszystkie porady
+23|Na co idą Twoje miesięczne dochody
+24|Każda pozycja jako procent dochodów; ostatnia, w kolorze cegły, to część na oszczędności.
+25|Sumy według okresu
+26|Dziennie
+27|Miesięcznie
+28|Kwartalnie
+29|Rocznie
+30|Twoje dochody
+31|Pensja, wynajmowane domy, firma lub inne wpływy. Wybierz częstotliwość: aplikacja przeliczy wszystko na kwotę miesięczną.
+32|Źródło
+33|Rodzaj
+34|Członek
+35|Kwota
+36|Jak często
+37|Suma dochodów
+38|Dodaj dochód
+39|Budżet we dwoje: sprawiedliwy podział
+40|Każda osoba dokłada się do kosztów domu według tego, ile zarabia. To metoda, która najlepiej zapobiega kłótniom, gdy dochody się różnią.
+41|Twoje wydatki
+42|Wydatki dzienne (jedzenie, woda, transport), miesięczne (czynsz, pomoc domowa, prąd), kwartalne (czesne) lub roczne (podróże).
+43|Kategoria
+44|Szczegóły
+45|Suma wydatków
+46|Dodaj wydatek
+47|Zapisz zakup
+48|Data
+49|Opis
+50|Targ, doładowanie, taksówka…
+51|Dodaj do dziennika
+52|Pokazany miesiąc
+53|Wydano w tym miesiącu
+54|wydano
+55|zaplanowano w budżecie
+56|zostało
+57|Rzeczywiste wydatki w tym miesiącu w porównaniu z miesięcznym budżetem każdej kategorii.
+58|Twoje oszczędności za 1, 3 i 5 lat
+59|Wpisz, ile naprawdę oszczędziłeś w pierwszych dwóch miesiącach: aplikacja weźmie średnią i wyliczy resztę.
+60|Już posiadane oszczędności
+61|Oszczędności w 1. miesiącu
+62|Oszczędności w 2. miesiącu
+63|Roczny zysk (%)
+64|Roczny wzrost oszczędności (%)
+65|Użyj mojej wyliczonej zdolności oszczędzania
+66|Wzrost oszczędności przez 5 lat
+67|Koniec roku
+68|Wpłacono (z kwotą początkową)
+69|Odsetki
+70|Suma oszczędności
+71|Podziel oszczędności między swoje projekty
+72|Przypisz każdemu projektowi procent miesięcznych oszczędności i kwotę docelową: aplikacja policzy, ile trafia do każdego i ile czasu zajmie jego osiągnięcie.
+73|Projekt
+74|Udział (%)
+75|Kwota docelowa
+76|Po 5 latach
+77|Osiągnięte za
+78|Razem
+79|Dodaj projekt
+80|Fundusz awaryjny = 3 miesiące wydatków
+81|Kopia zapasowa
+82|Skopiuj swoje dane, aby przechować je gdzie indziej, albo wklej kopię, aby je przywrócić.
+83|Dane w formacie JSON
+84|Kopiuj moje dane
+85|Przywróć z wklejonego tekstu
+86|Długi i pożyczki
+87|Zapisz pieniądze, które jesteś winien, i te, które są winne Tobie, nawet w rodzinie. Co zapisane, nie zostanie zapomniane.
+88|Osoba lub instytucja
+89|Bank, kuzyn, spółdzielnia…
+90|Kierunek
+91|Jestem winien
+92|Są mi winni
+93|Termin
+94|Dodaj
+95|Osoba
+96|Spłacone
+97|Podsumowanie długów
+98|jestem winien
+99|są mi winni
+100|saldo
+101|Porady, jak dobrze zarządzać pieniędzmi domowymi
+102|Proste, sprawdzone zasady do wprowadzania po kolei. Otwórz temat.
+103|Twoja subskrypcja
+104|Budżet domowy, plan miesięczny
+105|Nieograniczone dochody i wydatki, dziennie, miesięcznie, kwartalnie lub rocznie
+106|Dziennik codziennych wydatków
+107|Zalecane oszczędności, projekty i prognozy na 1, 3 i 5 lat
+108|Działa bez internetu, na telefonie, tablecie i komputerze
+109|Subskrybuj
+110|Przywróć moją subskrypcję
+111|Możesz anulować w dowolnym momencie w Google Play lub App Store (Ustawienia, Subskrypcje). Subskrypcja odnawia się co miesiąc, chyba że zostanie anulowana co najmniej 24 godziny przed końcem okresu.
+112|Zainstaluj aplikację
+113|Ikona na ekranie głównym, otwiera się na pełnym ekranie, działa offline.
+114|Zainstaluj jednym dotknięciem
+115|Aplikacja zainstalowana
+116|Android (Chrome)
+117|Dotknij „Zainstaluj jednym dotknięciem” powyżej albo menu ⋮, a potem „Zainstaluj aplikację”.
+118|Potwierdź: ikona pojawi się na ekranie głównym.
+119|iPhone i iPad (Safari)
+120|Dotknij przycisku Udostępnij (kwadrat ze strzałką).
+121|Wybierz „Do ekranu początkowego”, a potem „Dodaj”.
+122|Komputer (Chrome, Edge)
+123|Kliknij ikonę instalacji po prawej stronie paska adresu albo „Zainstaluj jednym dotknięciem”.
+124|Instrukcja obsługi
+125|· Punkt odniesienia: zasada 50/30/20 (potrzeby, przyjemności, oszczędności). Średni miesiąc = 30,4 dnia. Prognozy są szacunkami, bez gwarancji zysku.
+126|Twój bezpłatny okres próbny się skończył
+127|Twoje dane pozostają widoczne. Aby dalej je edytować i dodawać wydatki, wykup miesięczną subskrypcję.
+128|Później
+129|Cofnij
+130|dziennie
+131|tygodniowo
+132|miesięcznie
+133|kwartalnie
+134|półrocznie
+135|rocznie
+136|Jedzenie
+137|Woda pitna
+138|Komunikacja
+139|Prąd
+140|Czynsz / mieszkanie
+141|Pomoc domowa
+142|Czesne
+143|Ubrania
+144|Transport
+145|Zdrowie
+146|Podróże
+147|Pomoc dla rodziny
+148|Dobroczynność / potrzebujący
+149|Inne wydatki
+150|Ja
+151|Małżonek
+152|Inny członek
+153|Pensja
+154|Otrzymany czynsz
+155|Firma
+156|Inne
+157|Wynajmowany dom
+158|Mały sklep
+159|Spółdzielnia oszczędnościowa
+160|Targ i gotowanie
+161|Woda pitna
+162|Doładowanie i internet
+163|Rachunek
+164|Czynsz za dom
+165|2 osoby pomocy domowej
+166|3 dzieci
+167|Ubrania rodziny
+168|Taksówka i paliwo
+169|Leczenie i leki
+170|Wakacje
+171|Rodzice
+172|Potrzebujący
+173|Targ
+174|Taksówka
+175|Kanistry wody
+176|Chleb i mleko
+177|Doładowanie
+178|Apteka
+179|Doładowanie
+180|Fundusz awaryjny
+181|Założyć firmę
+182|Studia
+183|Pojazd
+184|Dom
+185|Zapisano na Twoim koncie
+186|Zapisano tylko na tym urządzeniu
+187|Konto niedostępne, zapisano na tym urządzeniu
+188|Członek gospodarstwa
+189|Usuń
+190|Brak dochodów. Dodaj pensję, otrzymany czynsz lub firmę.
+191|Brak wydatków.
+192|Udział w procentach
+193|Brak projektów.
+194|Dochód usunięty
+195|Wydatek usunięty
+196|Projekt usunięty
+197|{n} lat
+198|{n} rok
+199|nigdy (udział zero)
+200|{n} mies.
+201|ponad 50 lat
+202|Wpłacone przez Ciebie (ciemne)
+203|odsetki (cegła)
+204|Nic nie zapisano w tym miesiącu.
+205|Wydano w {m}
+206|Brak danych.
+207|Twoje wydatki są wyższe niż dochody
+208|Zacznij od wpisania dochodów w zakładce Budżet.
+209|Co miesiąc brakuje {x}. Zmniejsz wydatki, zanim zaczniesz oszczędzać.
+210|To {p} Twoich dochodów. Zalecane oszczędności przy {t}: {m} miesięcznie, {y} rocznie.
+211|Aby osiągnąć {t}, musisz uwolnić {x} miesięcznie.
+212|Pomysł: {l}.
+213|Jesteś {x} miesięcznie powyżej celu: oszczędzaj też tę nadwyżkę, to przyspieszy Twoje projekty.
+214|Poniżej 10% oszczędności są kruche: najpierw celuj w 10% ({x}), potem wyżej.
+215|Mieszkanie pochłania {p} dochodów; powyżej 30% obciąża oszczędności.
+216|Najpierw odłóż fundusz awaryjny na 3 do 6 miesięcy wydatków: od {a} do {b}.
+217|Przy {m} miesięcznie, zaczynając od {d}, będziesz mieć około {a} po 1 roku, {b} po 3 latach i {c} po 5 latach.
+218|Przy {m} miesięcznie będziesz mieć około {a} po 1 roku, {b} po 3 latach i {c} po 5 latach.
+219|Możliwe oszczędności
+220|Dochody
+221|Wydatki
+222|Zalecane oszczędności ({t})
+223|Użyta średnia: {x} miesięcznie
+224|Nie wpisano kwoty: użyto wyliczonej zdolności ({x} miesięcznie)
+225|Za 5 lat Twoje oszczędności mogą osiągnąć {x}
+226|po 1 roku
+227|po 3 latach
+228|po 5 latach
+229|Rok {n}
+230|(łącznie musi dać 100%)
+231|Przykład usunięty
+232|Skopiowano.
+233|Tekst zaznaczony: skopiuj go przez Ctrl+C.
+234|Dane przywrócone.
+235|Nie rozpoznano tekstu: wklej kopię skopiowaną z tej aplikacji.
+236|{p} dochodów
+237|/ mies.
+238|Każda osoba wpłaca swoją część do wspólnej puli (ostatnia kolumna); reszta to pieniądze osobiste i oszczędności.
+239|Wpisz dochody, aby zobaczyć swój wynik.
+240|Oszczędzaj co najmniej 20% dochodów.
+241|Zbuduj fundusz awaryjny na 3 miesiące wydatków ({x}).
+242|Obniż koszty mieszkania poniżej 30% dochodów.
+243|Spłacaj długi, zaczynając od najmniejszego.
+244|W tym miesiącu rzeczywiste wydatki wyprzedzają zaplanowane tempo.
+245|Zapisz dzisiejsze wydatki w Dzienniku.
+246|Kondycja finansowa: {l}
+247|do poprawy
+248|Aby zyskać punkty: {x}
+249|Wszystkie wskaźniki są zielone. Tak trzymaj.
+250|Brak zapisanych długów. Brawo, albo dodaj jeden powyżej.
+251|Twoje długi to {p} miesięcznych dochodów. Spłacaj najpierw najmniejszy: każdy spłacony dług uwalnia pieniądze na następny.
+252|Uprzejmie przypominaj dłużnikom o terminach, na piśmie (SMS, WhatsApp).
+253|Pożyczaj rodzinie tylko tyle, ile możesz stracić; w przeciwnym razie zaplanuj pozycję „Pomoc dla rodziny” w budżecie.
+254|Dług usunięty
+255|Podstawy budżetu
+256|Najpierw zapłać sobie: w dniu wypłaty odłóż oszczędności przed innymi wydatkami.
+257|Zapisuj wszystkie wydatki przez 30 dni. Drobne wydatki (doładowania, taksówki, napoje) często stanowią 15–25% budżetu, a nikt tego nie zauważa.
+258|Stosuj zasadę 50/30/20: 50% na potrzeby, 30% na przyjemności, 20% na oszczędności i długi.
+259|Przed nieplanowanym zakupem odczekaj 48 godzin. Jeśli ochota minęła, była to zachcianka, a nie potrzeba.
+260|Kupuj produkty podstawowe (ryż, olej, mydło, mąkę) hurtowo, gdy ceny są niskie.
+261|Na początku każdego miesiąca przygotuj budżet od nowa, w 15 minut.
+262|Oszczędzać bez bólu
+263|Najpierw zbuduj fundusz awaryjny na 3 do 6 miesięcy wydatków: chroni przed chorobą, utratą pracy lub naprawami.
+264|Trzymaj oszczędności na osobnym, trudno dostępnym koncie (konto oszczędnościowe, zablokowane oszczędności mobilne).
+265|Przy każdej podwyżce oszczędzaj co najmniej połowę wzrostu.
+266|Nadaj każdemu projektowi nazwę, kwotę i datę: „Motocykl, 1500 $, za 18 miesięcy”. Konkretny cel motywuje.
+267|Grupy oszczędnościowe (likelemba, chilimba) pomagają w dyscyplinie: wybierz zaufanych członków i spisz zasady.
+268|Zacznij od małych kwot: 5% to lepiej niż nic. Zwiększaj o 1% co miesiąc.
+269|Długi i kredyty
+270|Nigdy nie pożyczaj na konsumpcję (imprezy, telefon, ubrania). Pożyczaj tylko na to, co zarabia pieniądze lub Cię chroni.
+271|Łączne raty nie powinny przekraczać 30% miesięcznych dochodów.
+272|Metoda kuli śnieżnej: wszędzie płać minimum, a resztę na najmniejszy dług. Gdy go spłacisz, przejdź do następnego.
+273|Zapisuj każdą pożyczkę, nawet w rodzinie: kwotę, datę, termin. To zapobiega nieporozumieniom.
+274|Uważaj na szybkie pożyczki przez telefon: ich opłaty są często bardzo wysokie.
+275|Pieniądze w związku
+276|Rozmawiajcie o pieniądzach wcześnie i często: 30-minutowe spotkanie budżetowe co miesiąc, w spokojnej chwili.
+277|Bądźcie przejrzyści: każde zna dochody, długi i zobowiązania rodzinne drugiego.
+278|Używajcie trzech pul: wspólnej na dom, osobistych pieniędzy dla każdego i wspólnych oszczędności na projekty.
+279|Dzielcie wspólne koszty według dochodów: aplikacja liczy to w zakładce Budżet.
+280|Każde zachowuje trochę pieniędzy osobistych, które wydaje bez tłumaczenia się. To zapobiega wielu kłótniom.
+281|Ustalcie razem kwotę, powyżej której każdy wydatek decydujecie wspólnie.
+282|Wyznaczcie wspólne projekty (dom, edukacja dzieci): pary kłócą się mniej, gdy idą do tego samego celu.
+283|Chroń współmałżonka: dokumenty uporządkowane i znane obojgu, ubezpieczenie i akt własności domu na gospodarstwo.
+284|Dzieci i czesne
+285|Co miesiąc odkładaj jedną trzecią kwartalnego czesnego: nowy semestr nie będzie już niespodzianką.
+286|Zacznij oszczędzać na nowy rok szkolny (mundurki, przybory) trzy miesiące wcześniej.
+287|Naucz dzieci trzech skarbonek: wydawać, oszczędzać, dzielić się.
+288|Dawaj małe, stałe kieszonkowe: dziecko uczy się wybierać i czekać.
+289|Rodzina i solidarność
+290|Ustal miesięczny budżet „pomocy dla rodziny”. Gdy się wyczerpie, odmawiaj uprzejmie: „w tym miesiącu mój budżet pomocy jest wykorzystany”.
+291|Wybieraj pomoc, która usamodzielnia (szkolenie, mały kapitał na handel), zamiast pomocy powtarzanej co miesiąc.
+292|Zaplanuj stałą część dla potrzebujących (np. 2–5% dochodów): lepiej się daje, gdy jest to zaplanowane.
+293|Przy pogrzebie lub weselu ustal kwotę swojego udziału, zanim się zobowiążesz.
+294|Biznes i inwestycje
+295|Nie zakładaj firmy za fundusz awaryjny: użyj przeznaczonych na to oszczędności.
+296|Oddziel pieniądze firmy od pieniędzy domu. Wypłacaj sobie z firmy stałą pensję.
+297|Zacznij od małej skali, sprawdź popyt, potem reinwestuj zyski.
+298|Buduj kilka źródeł dochodu: pensja, czynsz, drobny handel. Jeśli jedno ustanie, pozostałe wytrzymają.
+299|Uciekaj od obietnic szybkiego zysku („podwój pieniądze w miesiąc”): to prawie zawsze oszustwa.
+300|Dom, pojazd i duże zakupy
+301|Czynsz nie powinien przekraczać 30% dochodów gospodarstwa.
+302|Pojazd kosztuje co roku 10–15% swojej ceny (paliwo, serwis, ubezpieczenie): zaplanuj to przed zakupem.
+303|Buduj etapami płaconymi gotówką (działka, fundamenty, ściany, dach), zamiast brać duży dług.
+304|Przed każdym dużym zakupem porównaj co najmniej trzy ceny i negocjuj.
+305|Subskrypcja aktywna
+306|Odnowienie {d}.
+307|Dziękujemy za wsparcie.
+308|Bezpłatny okres próbny: zostało {n} dni
+309|Bezpłatny okres próbny: został 1 dzień
+310|Wszystkie funkcje są dostępne w okresie próbnym.
+311|Okres próbny zakończony
+312|Twoje dane pozostają widoczne; subskrypcja pozwala dalej je edytować.
+313|{n} dni bezpłatnie, potem {p}.
+314|Okres próbny: zostało tylko {n} dni.
+315|Okres próbny: został tylko 1 dzień.
+316|Okres próbny zakończony: Twoje dane są tylko do odczytu.
+317|Nie znaleziono produktu w sklepie. Sprawdź połączenie i spróbuj ponownie.
+318|Zakup nie został zrealizowany: {e}.
+319|anulowano
+320|Strona płatności otworzy się w nowej karcie.
+321|Subskrypcję wykupuje się w aplikacji zainstalowanej z Google Play lub App Store.
+322|Sprawdzono w sklepie.
+323|Przywracanie odbywa się w aplikacji zainstalowanej z Google Play lub App Store.
+324|doskonała
+325|dobra
+326|słaba
+327|Po terminie: oddaj {x} dla {w} ({d}).
+328|Wkrótce: oddaj {x} dla {w} ({d}).
+329|Po terminie: odbierz {x} od {w} ({d}).
+330|Wkrótce: odbierz {x} od {w} ({d}).
+331|Kursy dnia
+332|Kursy przybliżone, offline
+333|Zaktualizowano {d}
+334|Model budżetu
+335|Wybierz, jak podzielić dochody. Cel oszczędnościowy dopasuje się do wybranego modelu.
+336|Własny
+337|Potrzeby
+338|Przyjemności
+339|Dary i rodzina
+340|Codzienne wydatki
+341|Cel
+342|Rzeczywiste
+343|{n} tygodni bezpłatnie, potem {p}.
+344|Przelicznik walut
+345|Zamień
+346|Grupa oszczędnościowa
+347|Grupy oszczędnościowe: likelemba, chilimba, ikimina
+348|Zorganizuj swoją grupę oszczędnościową: członków, kolejność tur i wpłaty w każdej turze. Ta część jest oddzielona od budżetu.
+349|Nazwa grupy
+350|Wpłata na członka
+351|Data 1. tury
+352|Utwórz grupę
+353|Brak grupy oszczędnościowej. Utwórz ją powyżej.
+354|Usuń tę grupę
+355|Członkowie i kolejność tur
+356|Imię członka
+357|Dodaj członka
+358|Wylosuj kolejność
+359|Tura
+360|Pula tej tury
+361|zebrano
+362|zostało do wpłaty
+363|Poprzednia tura
+364|Następna tura
+365|Osiedlowa grupa oszczędnościowa
+366|Otrzymano
+367|W górę
+368|W dół
+369|Dodaj co najmniej dwóch członków.
+370|Tura {n} z {m}
+371|Otrzymuje: {w}
+372|Wpłacono: {n} z {m}
+373|Grupa usunięta
+374|Członek usunięty
+375|Kolejność wylosowana
+376|Z
+377|Na
+378|Inwestuj
+379|Inwestowanie na giełdzie
+380|Informacje do nauki, nie osobista porada: ceny rosną i spadają, a możesz stracić część zainwestowanych pieniędzy. Inwestuj tylko pieniądze, których nie będziesz potrzebować przez 5 lat, po zbudowaniu funduszu awaryjnego.
+381|Symulator inwestycji
+382|Kwota początkowa
+383|Wpłata miesięczna
+384|Okres (lata)
+385|Szacowana wartość końcowa
+386|Łącznie wpłacono
+387|Szacowany zysk
+388|Kalkulator zakupu akcji
+389|Cena jednej akcji
+390|Liczba akcji
+391|Prowizja maklera (%)
+392|Dywidenda na akcję rocznie
+393|Docelowa cena sprzedaży
+394|Całkowity koszt zakupu
+395|Dywidendy rocznie
+396|Stopa dywidendy
+397|Zysk lub strata przy sprzedaży
+398|Giełdy świata
+399|Najpierw Twój region. Linki otwierają oficjalną stronę każdej giełdy: dzisiejsze notowania, spółki, licencjonowani maklerzy.
+400|Jak wybrać spółkę
+401|Inwestuj w to, co rozumiesz: jak spółka zarabia pieniądze?
+402|Sprawdź, czy sprzedaż i zyski rosną od kilku lat.
+403|Spółka z małym zadłużeniem, która regularnie wypłaca dywidendę, jest zwykle silniejsza.
+404|Nie wkładaj wszystkiego w jedną spółkę: rozłóż środki na kilka spółek i sektorów albo kup fundusz indeksowy.
+405|Korzystaj tylko z maklera licencjonowanego przez urząd nadzoru rynku w Twoim kraju.
+406|Myśl długoterminowo (5 lat lub więcej) i inwestuj trochę co miesiąc, nawet gdy ceny spadają.
+407|Uciekaj od obietnic gwarantowanych zysków i nigdy nie pożyczaj na zakup akcji.
+408|Kraje
+409|Wzrost
+410|Spadek
+411|Zielony: waluta rośnie. Czerwony: spada (w ciągu dnia).
+412|Witamy w Kibo
+413|Wybierz język i lokalną walutę. Wszystkie kwoty będą w tej walucie. Możesz ją zmienić w każdej chwili u góry ekranu.
+414|Lokalna waluta
+415|Zaczynamy
+416|Proponowana dla Twojego kraju: {c}
+417|Moje konto
+418|Utwórz konto z nazwą użytkownika i hasłem: będą potrzebne do otwarcia Kibo. Twoje dane są szyfrowane na tym urządzeniu.
+419|Utwórz moje konto
+420|Blokuje się automatycznie po 5 minutach nieobecności.
+421|Zablokuj
+422|Zmień hasło
+423|Usuń to konto
+424|Twoja przeglądarka nie obsługuje szyfrowania: otwórz Kibo przez https lub zainstaluj aplikację.
+425|Nazwa użytkownika
+426|Obecne hasło
+427|Kod odzyskiwania
+428|Hasło
+429|Potwierdź hasło
+430|Pokaż
+431|Nie pamiętasz hasła?
+432|Utwórz nowe konto
+433|Wstecz
+434|Zapisz swój kod odzyskiwania
+435|Jeśli zapomnisz hasła, ten kod jest jedynym sposobem odzyskania danych. Zapisz go i przechowuj w bezpiecznym miejscu.
+436|Kopiuj
+437|Zapisałem ten kod w bezpiecznym miejscu
+438|Dalej
+439|Logowanie
+440|Chroń swój budżet
+441|Nowe hasło
+442|Zaloguj się
+443|Utwórz konto
+444|Usunąć to konto i wszystkie jego dane z tego urządzenia? Wpisz hasło, aby potwierdzić.
+445|Proszę czekać…
+446|Nieprawidłowa nazwa użytkownika lub hasło.
+447|Nazwa użytkownika musi mieć od 3 do 30 znaków.
+448|Ta nazwa użytkownika już istnieje na tym urządzeniu.
+449|Hasło musi mieć co najmniej 8 znaków.
+450|Hasła nie są identyczne.
+451|Nieprawidłowy kod odzyskiwania.
+452|Skopiowano
+453|Konto utworzone. Twoje dane są chronione.
+454|Hasło zmienione.
+455|Zalogowano: {u}
+456|Okazje biznesowe w pobliżu
+457|Najnowsze wiadomości i oficjalne źródła dla Twojego kraju, aktualizowane na bieżąco.
+458|Zobacz okazje w moim kraju
+459|Wiadomości na żywo
+460|Szukaj branży
+461|Szukaj branży (np. rolnictwo, energia słoneczna, transport)
+462|Szukaj
+463|Oficjalne źródła
+464|Zawsze sprawdź okazję w oficjalnym źródle, zanim wyślesz jakiekolwiek pieniądze. Uważaj na „gwarantowane” zyski.
+465|okazje biznesowe
+466|przetargi
+467|inwestycje
+468|założenie firmy
+469|Promocja inwestycji
+470|Założenie firmy
+471|Przetargi publiczne
+472|Finansowanie firm
+473|Handel zagraniczny
+474|Poziom regionalny
+475|Pomysły na inwestycje w Twoim regionie
+476|Branże, które często dobrze radzą sobie w Twoim regionie. Zacznij od małej skali, sprawdź, potem rozwijaj. To nie jest osobista porada.
+477|Zobacz wszystkie pomysły
+478|Pokaż mniej
+479|Wiadomości o tej branży
+480|Mały kapitał
+481|Średni kapitał
+482|Duży kapitał
+483|Niskie ryzyko
+484|Średnie ryzyko
+485|Wysokie ryzyko
+486|Rolnictwo i przetwórstwo
+487|Przetwarzanie lokalnych produktów (mąka, soki, olej, kawa) przynosi więcej niż sprzedaż surowca.
+488|Hodowla (drób, świnie, ryby)
+489|Duży popyt w miastach. Zacznij od małej partii, aby nauczyć się fachu.
+490|Energia słoneczna
+491|Sprzedaż i montaż zestawów solarnych tam, gdzie prądu brakuje lub jest drogi.
+492|Agent płatności mobilnych
+493|Prowizje od wpłat, wypłat i przelewów. Mały kapitał, ale trzeba zarządzać gotówką.
+494|Transport i dostawy
+495|Mototaksówki, dostawy paczek i posiłków: popyt rośnie wraz z miastami.
+496|Sklep osiedlowy
+497|Sklep, produkty podstawowe, doładowania: małe marże, ale stała sprzedaż.
+498|Nieruchomości na wynajem
+499|Budować lub kupować, aby wynajmować: stały dochód, ale duży kapitał i długi horyzont.
+500|Edukacja i szkolenia
+501|Kursy wieczorowe, języki, informatyka, żłobek: rodziny inwestują w dzieci.
+502|Zdrowie i apteka
+503|Apteka, laboratorium, opieka domowa: stałe potrzeby, ale wymagane są licencje.
+504|Usługi cyfrowe
+505|Naprawa telefonów, tworzenie stron, sprzedaż online, kafejka internetowa.
+506|Turystyka i gastronomia
+507|Noclegi, restauracja, przewodnictwo: zarabia na gościach, ale zależy od sezonu.
+508|Fundusze indeksowe (ETF)
+509|Kupujesz cały rynek naraz, tanio: podstawa długoterminowego oszczędzania.
+510|Bony skarbowe i obligacje
+511|Pożyczasz państwu po stałym oprocentowaniu: najbezpieczniejsza inwestycja w Twojej walucie.
+512|Spółdzielnia oszczędnościowa (SKOK)
+513|Oszczędzacie razem, pożyczacie tanio i otrzymujecie część zysków.
+514|Szacunkowe kwoty startowe dla Twojego kraju, do sprawdzenia lokalnie.
+515|Kroki
+516|Wymagania
+517|Koszt i czas
+518|Koszty i zasady się zmieniają: zawsze sprawdź w oficjalnym punkcie obsługi przedsiębiorców w swoim kraju, zanim cokolwiek zapłacisz.
+519|Od ≈ {v}
+520|Typowe kroki · {c}
+521|Wybierz działalność i formę prawną: jednoosobowa działalność albo spółka.
+522|Sprawdź, czy nazwa jest wolna, i zarezerwuj ją.
+523|Zarejestruj firmę w rejestrze, często online lub w punkcie obsługi.
+524|Uzyskaj numer podatkowy i zarejestruj się do podatków (VAT, jeśli trzeba).
+525|Wystąp o koncesje i zezwolenia: żywność, zdrowie, transport itd.
+526|Otwórz konto bankowe lub mobilne na firmę.
+527|Zgłoś pracowników do ubezpieczeń społecznych i prowadź prostą księgowość.
+528|Ważny dokument tożsamości (paszport dla cudzoziemca).
+529|Adres firmy (umowa najmu lub zaświadczenie).
+530|Minimalny kapitał: często brak przy działalności jednoosobowej, czasem wymagany przy spółce.
+531|Dla cudzoziemca: zezwolenie na pobyt lub wiza inwestorska, a czasem minimalna kwota inwestycji.
+532|Rejestracja
+533|Bezpłatnie
+534|Spółka (online)
+535|Spółka federalna (online)
+536|LLC (zależy od stanu)
+537|Mikroprzedsiębiorstwo
+538|Spółka (SAS, SARL)
+539|Jednoosobowa działalność
+540|Minimalny kapitał (GmbH)
+541|Opłaty notarialne
+542|Mała firma (Udyam)
+543|Czas
+544|≈ 1 dzień
+545|od {a} do {b} dni
+546|Koszt zależy od formy prawnej: sprawdź w oficjalnym punkcie obsługi poniżej.
+547|Zainstaluj Kibo na tym urządzeniu
+548|W Safari: dotknij Udostępnij, a potem „Do ekranu początkowego”.
+549|Notowania opóźnione o około 15 minut
+550|Witaj {u} w aplikacji Kibo!
+551|Twoje konto jest gotowe. Śledź budżet, oszczędzaj na swoje projekty i odkrywaj okazje w swoim kraju.
+552|Witaj ponownie, {u}!
+553|Co najmniej 8 znaków
+554|cyfra
+555|znak specjalny (* # @ ! …)
+556|Hasło musi zawierać co najmniej jedną cyfrę.
+557|Hasło musi zawierać co najmniej jeden znak specjalny, np. * # @ lub !.
