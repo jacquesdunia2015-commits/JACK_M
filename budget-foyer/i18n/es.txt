@@ -1,0 +1,550 @@
+0|Presupuesto del hogar
+1|Ingresos, gastos del hogar y ahorro para tus proyectos, calculados automáticamente.
+2|Idioma
+3|Moneda
+4|Guardado en este dispositivo
+5|Ver la suscripción
+6|Ingresos al mes
+7|Gastos al mes
+8|Queda para ahorrar
+9|Resumen
+10|Presupuesto
+11|Diario
+12|Ahorro
+13|Deudas
+14|Consejos
+15|Suscripción
+16|Las cifras mostradas son un ejemplo. Sustitúyelas por las tuyas o empieza con un presupuesto vacío.
+17|Empezar con un presupuesto vacío
+18|Lo que puedes ahorrar cada mes
+19|Objetivo de ahorro
+20|Salud financiera
+21|Consejo del día
+22|Todos los consejos
+23|A dónde van tus ingresos del mes
+24|Cada línea en porcentaje de tus ingresos; la última, en rojo ladrillo, es lo que queda para ahorrar.
+25|Totales por periodo
+26|Por día
+27|Por mes
+28|Por trimestre
+29|Por año
+30|Tus ingresos
+31|Salario, casas alquiladas, negocio o cualquier otra entrada de dinero. Elige la frecuencia: la aplicación lo convierte todo en importe mensual.
+32|Origen
+33|Tipo
+34|Miembro
+35|Importe
+36|Frecuencia
+37|Total de ingresos
+38|Añadir un ingreso
+39|Presupuesto en pareja: reparto justo
+40|Cada persona aporta a los gastos de la casa según lo que gana. Es el método que evita más discusiones cuando los ingresos son distintos.
+41|Tus gastos
+42|Gastos diarios (comida, agua, transporte), mensuales (alquiler, empleados domésticos, electricidad), trimestrales (colegio) o anuales (viajes).
+43|Categoría
+44|Detalle
+45|Total de gastos
+46|Añadir un gasto
+47|Anotar una compra
+48|Fecha
+49|Descripción
+50|Mercado, saldo, taxi…
+51|Añadir al diario
+52|Mes mostrado
+53|Gastado este mes
+54|gastado
+55|previsto en el presupuesto
+56|queda
+57|Gasto real del mes comparado con el presupuesto mensual de cada categoría.
+58|Tu ahorro a 1, 3 y 5 años
+59|Indica lo que realmente ahorraste los dos primeros meses: la aplicación calcula la media y proyecta el resto.
+60|Ahorro ya disponible
+61|Ahorro del 1.er mes
+62|Ahorro del 2.º mes
+63|Rentabilidad anual (%)
+64|Aumento anual del ahorro (%)
+65|Usar mi capacidad de ahorro calculada
+66|Evolución del ahorro en 5 años
+67|Fin del año
+68|Aportado (con el inicial)
+69|Intereses
+70|Ahorro total
+71|Reparte tu ahorro entre tus proyectos
+72|Da a cada proyecto un porcentaje de tu ahorro mensual y un importe objetivo: la aplicación calcula lo que va a cada uno y el tiempo para alcanzarlo.
+73|Proyecto
+74|Parte (%)
+75|Importe objetivo
+76|A los 5 años
+77|Se alcanza en
+78|Total
+79|Añadir un proyecto
+80|Fondo de emergencia = 3 meses de gastos
+81|Copia de seguridad
+82|Copia tus datos para guardarlos en otro lugar, o pega una copia para restaurarlos.
+83|Datos en formato JSON
+84|Copiar mis datos
+85|Restaurar desde el texto pegado
+86|Deudas y préstamos
+87|Anota el dinero que debes y el que te deben, incluso en la familia. Lo escrito no se olvida.
+88|Persona u organismo
+89|Banco, primo, cooperativa…
+90|Sentido
+91|Yo debo
+92|Me deben
+93|Vencimiento
+94|Añadir
+95|Persona
+96|Pagada
+97|Resumen de deudas
+98|yo debo
+99|me deben
+100|saldo
+101|Consejos para gestionar bien el dinero del hogar
+102|Reglas sencillas y probadas, para aplicar de una en una. Abre un tema.
+103|Tu suscripción
+104|Presupuesto del hogar, plan mensual
+105|Ingresos y gastos ilimitados, por día, mes, trimestre o año
+106|Diario de gastos del día a día
+107|Ahorro recomendado, proyectos y proyecciones a 1, 3 y 5 años
+108|Funciona sin internet, en teléfono, tableta y ordenador
+109|Suscribirse
+110|Restaurar mi suscripción
+111|Cancelable en cualquier momento desde Google Play o la App Store (Ajustes, Suscripciones). La suscripción se renueva cada mes salvo cancelación al menos 24 h antes del final del periodo.
+112|Instalar la aplicación
+113|Un icono en la pantalla de inicio, se abre a pantalla completa, funciona sin conexión.
+114|Instalar con un toque
+115|Aplicación instalada
+116|Android (Chrome)
+117|Toca «Instalar con un toque» arriba, o el menú ⋮ y luego «Instalar aplicación».
+118|Confirma: el icono aparece en tu pantalla de inicio.
+119|iPhone y iPad (Safari)
+120|Toca el botón Compartir (cuadrado con una flecha).
+121|Elige «Añadir a pantalla de inicio» y luego «Añadir».
+122|Ordenador (Chrome, Edge)
+123|Haz clic en el icono de instalación a la derecha de la barra de direcciones, o en «Instalar con un toque».
+124|Guía de uso
+125|· Referencia: la regla 50/30/20 (necesidades, deseos, ahorro). Mes medio = 30,4 días. Proyecciones orientativas, sin rentabilidad garantizada.
+126|Tu prueba gratuita ha terminado
+127|Tus datos siguen visibles. Para seguir modificándolos y añadiendo gastos, contrata la suscripción mensual.
+128|Más tarde
+129|Deshacer
+130|por día
+131|por semana
+132|por mes
+133|por trimestre
+134|por semestre
+135|por año
+136|Alimentación
+137|Agua potable
+138|Comunicación
+139|Electricidad
+140|Alquiler / vivienda
+141|Empleados domésticos
+142|Gastos escolares
+143|Ropa
+144|Transporte
+145|Salud
+146|Viajes
+147|Ayuda a la familia
+148|Ayuda social / necesitados
+149|Otros gastos
+150|Yo
+151|Cónyuge
+152|Otro miembro
+153|Salario
+154|Alquileres cobrados
+155|Negocio
+156|Otro
+157|Casa alquilada
+158|Tienda
+159|Cooperativa de ahorro
+160|Mercado y cocina
+161|Agua potable
+162|Saldo e internet
+163|Factura
+164|Alquiler de la casa
+165|2 empleados domésticos
+166|3 hijos
+167|Ropa de la familia
+168|Taxi y combustible
+169|Cuidados y medicinas
+170|Vacaciones
+171|Padres
+172|Personas necesitadas
+173|Mercado
+174|Taxi
+175|Garrafas de agua
+176|Pan y leche
+177|Saldo
+178|Farmacia
+179|Recarga
+180|Fondo de emergencia
+181|Montar un negocio
+182|Estudios
+183|Vehículo
+184|Casa
+185|Guardado en tu cuenta
+186|Guardado solo en este dispositivo
+187|Cuenta inaccesible, guardado en este dispositivo
+188|Miembro del hogar
+189|Eliminar
+190|Aún no hay ingresos. Añade tu salario, tus alquileres o tu negocio.
+191|Aún no hay gastos.
+192|Reparto en porcentaje
+193|Aún no hay proyectos.
+194|Ingreso eliminado
+195|Gasto eliminado
+196|Proyecto eliminado
+197|{n} años
+198|{n} año
+199|nunca (parte nula)
+200|{n} meses
+201|más de 50 años
+202|Aportado por ti (oscuro)
+203|intereses (ladrillo)
+204|Nada anotado este mes.
+205|Gastado en {m}
+206|Sin datos.
+207|Tus gastos superan tus ingresos
+208|Empieza anotando tus ingresos en la pestaña Presupuesto.
+209|Faltan {x} cada mes. Reduce tus gastos antes de poder ahorrar.
+210|Es el {p} de tus ingresos. Ahorro recomendado al {t}: {m} al mes, {y} al año.
+211|Para llegar al {t}, debes liberar {x} al mes.
+212|Idea: {l}.
+213|Estás {x} al mes por encima del objetivo: ahorra también ese extra, acelera tus proyectos.
+214|Por debajo del 10 %, el ahorro es frágil: apunta primero al 10 % ({x}) y luego sube.
+215|La vivienda se lleva el {p} de los ingresos; por encima del 30 % pesa sobre el ahorro.
+216|Primero aparta un fondo de emergencia de 3 a 6 meses de gastos: de {a} a {b}.
+217|Con {m} al mes partiendo de {d}, tendrás unos {a} en 1 año, {b} en 3 años y {c} en 5 años.
+218|Con {m} al mes, tendrás unos {a} en 1 año, {b} en 3 años y {c} en 5 años.
+219|Ahorro posible
+220|Ingresos
+221|Gastos
+222|Ahorro recomendado ({t})
+223|Media usada: {x} al mes
+224|Ningún importe indicado: se usa la capacidad calculada ({x} al mes)
+225|En 5 años, tu ahorro puede llegar a {x}
+226|al cabo de 1 año
+227|al cabo de 3 años
+228|al cabo de 5 años
+229|Año {n}
+230|(debe sumar 100 %)
+231|Ejemplo borrado
+232|Copiado.
+233|Texto seleccionado: cópialo con Ctrl+C.
+234|Datos restaurados.
+235|Texto no reconocido: pega una copia hecha desde esta aplicación.
+236|{p} de los ingresos
+237|/ mes
+238|Cada persona pone su parte en la caja común (última columna); lo que queda es para su dinero personal y su ahorro.
+239|Indica tus ingresos para obtener tu puntuación.
+240|Ahorra al menos el 20 % de tus ingresos.
+241|Crea un fondo de emergencia de 3 meses de gastos ({x}).
+242|Baja la vivienda por debajo del 30 % de los ingresos.
+243|Paga tus deudas, la más pequeña primero.
+244|Este mes, tus gastos reales van por delante del ritmo previsto.
+245|Anota los gastos de hoy en el Diario.
+246|Salud financiera: {l}
+247|por mejorar
+248|Para ganar puntos: {x}
+249|Todos los indicadores están en verde. Sigue así.
+250|Ninguna deuda anotada. ¡Bravo! O añade una arriba.
+251|Tus deudas equivalen al {p} de un mes de ingresos. Paga primero la más pequeña: cada deuda saldada libera dinero para la siguiente.
+252|Recuerda con amabilidad las fechas a quienes te deben, por escrito (SMS, WhatsApp).
+253|Presta a la familia solo lo que aceptarías perder; si no, prevé mejor una línea «Ayuda a la familia» en el presupuesto.
+254|Deuda eliminada
+255|Lo básico del presupuesto
+256|Págate primero: el día de cobro, aparta el ahorro antes de cualquier otro gasto.
+257|Anota todos tus gastos durante 30 días. Las pequeñas salidas (saldo, taxi, bebidas) suelen ser del 15 al 25 % del presupuesto sin que nadie lo note.
+258|Sigue la regla 50/30/20: 50 % para necesidades, 30 % para deseos, 20 % para ahorro y deudas.
+259|Antes de una compra no prevista, espera 48 horas. Si las ganas se han pasado, era un deseo, no una necesidad.
+260|Compra los productos básicos (arroz, aceite, jabón, harina) al por mayor cuando los precios están bajos.
+261|Rehaz tu presupuesto al principio de cada mes, en 15 minutos.
+262|Ahorrar sin sufrir
+263|Crea primero un fondo de emergencia de 3 a 6 meses de gastos: protege contra la enfermedad, la pérdida de empleo o las averías.
+264|Guarda el ahorro en una cuenta aparte y difícil de tocar (cuenta de ahorro, ahorro bloqueado en dinero móvil).
+265|Con cada subida de sueldo, ahorra al menos la mitad del aumento.
+266|Da a cada proyecto un nombre, un importe y una fecha: «Moto, 1500 $, en 18 meses». Un objetivo preciso motiva.
+267|Los grupos de ahorro (likelemba, chilimba) ayudan a ser disciplinado: elige miembros de confianza y escribe las reglas.
+268|Empieza poco a poco: 5 % es mejor que nada. Súbelo un 1 % cada mes.
+269|Deudas y créditos
+270|Nunca pidas prestado para consumir (fiestas, teléfono, ropa). Pide prestado solo para lo que genera dinero o te protege.
+271|El total de cuotas no debería superar el 30 % de tus ingresos mensuales.
+272|Método bola de nieve: paga el mínimo en todas partes y todo lo demás en la deuda más pequeña. Cuando esté saldada, pasa a la siguiente.
+273|Anota cada préstamo, incluso en la familia: importe, fecha, vencimiento. Evita malentendidos.
+274|Cuidado con los préstamos rápidos por teléfono: sus comisiones suelen ser muy altas.
+275|El dinero en pareja
+276|Hablad de dinero pronto y a menudo: una reunión de presupuesto de 30 minutos al mes, en un momento tranquilo.
+277|Sed transparentes: cada uno conoce los ingresos, las deudas y los compromisos familiares del otro.
+278|Usad tres cajas: una caja común para el hogar, dinero personal para cada uno y un ahorro común para los proyectos.
+279|Repartid los gastos comunes según los ingresos: la aplicación lo calcula en la pestaña Presupuesto.
+280|Que cada uno guarde un poco de dinero personal para gastar sin dar explicaciones. Evita muchas discusiones.
+281|Fijad juntos un importe a partir del cual todo gasto se decide entre los dos.
+282|Fijad proyectos comunes (casa, estudios de los hijos): las parejas discuten menos cuando avanzan hacia la misma meta.
+283|Protege a tu cónyuge: papeles ordenados y conocidos por los dos, seguros y escrituras de la casa a nombre del hogar.
+284|Hijos y gastos escolares
+285|Aparta cada mes un tercio de los gastos escolares del trimestre: la vuelta al colegio deja de ser una sorpresa.
+286|Prevé la vuelta al colegio (uniformes, material) con tres meses de antelación.
+287|Enseña a los niños las tres huchas: gastar, ahorrar, compartir.
+288|Da una pequeña paga fija: el niño aprende a elegir y a esperar.
+289|Familia y solidaridad
+290|Fija un presupuesto mensual de «ayuda a la familia». Cuando se acabe, di que no con cariño: «este mes, mi presupuesto de ayuda está agotado».
+291|Prefiere la ayuda que hace autónomo (formación, pequeño capital para comerciar) a la ayuda que se repite cada mes.
+292|Prevé una parte fija para los necesitados (por ejemplo del 2 al 5 % de los ingresos): se da mejor cuando está previsto.
+293|Para un funeral o una boda, decide el importe de tu contribución antes de comprometerte.
+294|Negocio e inversión
+295|No montes un negocio con el fondo de emergencia: usa un ahorro dedicado.
+296|Separa la caja del negocio de la del hogar. Págate un sueldo fijo del negocio.
+297|Empieza en pequeño, prueba la demanda y luego reinvierte los beneficios.
+298|Crea varias fuentes de ingresos: salario, alquileres, pequeño comercio. Si una se para, las otras aguantan.
+299|Huye de las promesas de ganancias rápidas («duplica tu dinero en un mes»): casi siempre son estafas.
+300|Casa, vehículo y grandes compras
+301|El alquiler no debería superar el 30 % de los ingresos del hogar.
+302|Un vehículo cuesta cada año del 10 al 15 % de su precio (combustible, mantenimiento, seguro): tenlo en cuenta antes de comprar.
+303|Para construir, avanza por etapas pagadas al contado (terreno, cimientos, muros, tejado) en lugar de con una gran deuda.
+304|Compara al menos tres precios antes de cualquier compra grande y negocia.
+305|Suscripción activa
+306|Se renueva el {d}.
+307|Gracias por tu apoyo.
+308|Prueba gratuita: quedan {n} días
+309|Prueba gratuita: queda 1 día
+310|Todas las funciones están abiertas durante la prueba.
+311|Prueba terminada
+312|Tus datos siguen visibles; la suscripción permite seguir modificándolos.
+313|Prueba gratuita de {n} días, luego {p}.
+314|Prueba gratuita: solo quedan {n} días.
+315|Prueba gratuita: solo queda 1 día.
+316|Prueba gratuita terminada: tus datos son de solo lectura.
+317|Producto no encontrado en la tienda. Comprueba tu conexión e inténtalo de nuevo.
+318|Compra no completada: {e}.
+319|cancelada
+320|La página de pago se abre en una pestaña nueva.
+321|La suscripción se contrata en la aplicación instalada desde Google Play o la App Store.
+322|Verificado con la tienda.
+323|La restauración se hace desde la aplicación instalada a través de Google Play o la App Store.
+324|excelente
+325|buena
+326|frágil
+327|Con retraso: devolver {x} a {w} ({d}).
+328|Pronto: devolver {x} a {w} ({d}).
+329|Con retraso: cobrar {x} a {w} ({d}).
+330|Pronto: cobrar {x} a {w} ({d}).
+331|Tipos de cambio de hoy
+332|Tipos aproximados, sin conexión
+333|Actualizado el {d}
+334|Modelo de presupuesto
+335|Elige cómo repartir tus ingresos. El objetivo de ahorro sigue el modelo elegido.
+336|Personalizado
+337|Necesidades
+338|Deseos
+339|Donaciones y familia
+340|Gastos corrientes
+341|Objetivo
+342|Real
+343|{n} semanas de prueba gratuita, luego {p}.
+344|Conversor de monedas
+345|Invertir
+346|Tanda
+347|Tandas: likelemba, chilimba, ikimina
+348|Organice su grupo de ahorro: los miembros, el orden de los turnos y las cuotas de cada turno. Esta parte es independiente de su presupuesto.
+349|Nombre del grupo
+350|Cuota por miembro
+351|Fecha del 1.er turno
+352|Crear la tanda
+353|Todavía no hay tandas. Cree una arriba.
+354|Borrar esta tanda
+355|Miembros y orden de los turnos
+356|Nombre del miembro
+357|Añadir el miembro
+358|Sortear el orden
+359|Turno
+360|Bolsa del turno
+361|recaudado
+362|falta por pagar
+363|Turno anterior
+364|Turno siguiente
+365|Tanda del barrio
+366|Recibido
+367|Subir
+368|Bajar
+369|Añada al menos dos miembros.
+370|Turno {n} de {m}
+371|Recibe: {w}
+372|Han pagado: {n} de {m}
+373|Tanda borrada
+374|Miembro borrado
+375|Orden sorteado
+376|De
+377|A
+378|Invertir
+379|Invertir en bolsa
+380|Información para aprender, no consejos personalizados: los precios suben y bajan, y puede perder parte del dinero invertido. Invierta solo el dinero que no necesitará antes de 5 años, después de tener su fondo de emergencia.
+381|Simulador de inversión
+382|Importe inicial
+383|Aporte mensual
+384|Duración (años)
+385|Valor estimado al final
+386|Total aportado
+387|Ganancias estimadas
+388|Calculadora de compra de acciones
+389|Precio de una acción
+390|Número de acciones
+391|Comisión del bróker (%)
+392|Dividendo por acción al año
+393|Precio de venta previsto
+394|Costo total de la compra
+395|Dividendos al año
+396|Rentabilidad por dividendo
+397|Ganancia o pérdida en la venta
+398|Bolsas del mundo
+399|Su región primero. Los enlaces abren el sitio oficial de cada bolsa: precios del día, empresas cotizadas, brókers autorizados.
+400|Cómo elegir una empresa
+401|Invierta en lo que entiende: ¿cómo gana dinero la empresa?
+402|Mire si las ventas y los beneficios suben desde hace varios años.
+403|Una empresa poco endeudada que paga un dividendo regular suele ser más sólida.
+404|No lo ponga todo en una sola empresa: reparta entre varias empresas y sectores, o compre un fondo indexado.
+405|Use solo un bróker autorizado por la autoridad de mercados de su país.
+406|Piense a largo plazo (5 años o más) e invierta un poco cada mes, incluso cuando bajan los precios.
+407|Huya de las promesas de ganancias garantizadas y nunca pida prestado para comprar acciones.
+408|Países
+409|Sube
+410|Baja
+411|Verde: la moneda sube. Rojo: baja (en un día).
+412|Bienvenido a Kibo
+413|Elija su idioma y su moneda local. Todos sus importes estarán en esta moneda. Puede cambiarla en cualquier momento, arriba en la pantalla.
+414|Moneda local
+415|Empezar
+416|Sugerida según su país: {c}
+417|Mi cuenta
+418|Cree una cuenta con un nombre de usuario y una contraseña: los necesitará para abrir Kibo. Sus datos se cifran en este dispositivo.
+419|Crear mi cuenta
+420|Bloqueo automático tras 5 minutos de ausencia.
+421|Bloquear
+422|Cambiar la contraseña
+423|Eliminar esta cuenta
+424|Su navegador no permite el cifrado: abra Kibo en https o instale la aplicación.
+425|Nombre de usuario
+426|Contraseña actual
+427|Código de recuperación
+428|Contraseña
+429|Confirmar la contraseña
+430|Mostrar
+431|¿Olvidó su contraseña?
+432|Crear una cuenta nueva
+433|Volver
+434|Anote su código de recuperación
+435|Si olvida su contraseña, este código es la única forma de recuperar sus datos. Escríbalo y guárdelo en un lugar seguro.
+436|Copiar
+437|He anotado este código en un lugar seguro
+438|Continuar
+439|Iniciar sesión
+440|Proteja su presupuesto
+441|Nueva contraseña
+442|Iniciar sesión
+443|Crear la cuenta
+444|¿Eliminar esta cuenta y todos sus datos de este dispositivo? Escriba su contraseña para confirmar.
+445|Espere…
+446|Nombre de usuario o contraseña incorrectos.
+447|El nombre de usuario debe tener entre 3 y 30 caracteres.
+448|Este nombre de usuario ya existe en este dispositivo.
+449|La contraseña debe tener al menos 8 caracteres.
+450|Las dos contraseñas no coinciden.
+451|Código de recuperación incorrecto.
+452|Copiado
+453|Cuenta creada. Sus datos están protegidos.
+454|Contraseña cambiada.
+455|Conectado: {u}
+456|Oportunidades de negocio cerca de usted
+457|Las últimas noticias y las fuentes oficiales de su país, actualizadas continuamente.
+458|Ver las oportunidades de mi país
+459|Noticias en directo
+460|Buscar un sector
+461|Buscar un sector (p. ej. agricultura, solar, transporte)
+462|Buscar
+463|Fuentes oficiales
+464|Verifique siempre una oportunidad con una fuente oficial antes de enviar dinero. Desconfíe de las ganancias «garantizadas».
+465|oportunidades de negocio
+466|licitaciones
+467|inversión
+468|creación de empresas
+469|Promoción de inversiones
+470|Crear su empresa
+471|Contratación pública
+472|Financiación de empresas
+473|Comercio exterior
+474|Nivel regional
+475|Ideas de inversión para su región
+476|Sectores que suelen funcionar bien en su región. Empiece pequeño, pruebe y luego crezca. No son consejos personalizados.
+477|Ver todas las ideas
+478|Ver menos
+479|Noticias de este sector
+480|Poco capital
+481|Capital medio
+482|Mucho capital
+483|Riesgo bajo
+484|Riesgo medio
+485|Riesgo alto
+486|Agricultura y transformación
+487|Transformar los productos locales (harina, zumo, aceite, café) rinde más que venderlos en bruto.
+488|Ganadería (aves, cerdos, peces)
+489|Fuerte demanda en la ciudad. Empiece con un lote pequeño para aprender el oficio.
+490|Energía solar
+491|Venta e instalación de kits solares donde falta la electricidad o es cara.
+492|Agente de dinero móvil
+493|Comisiones por depósitos, retiros y transferencias. Poco capital, pero hay que manejar efectivo.
+494|Transporte y reparto
+495|Mototaxi, reparto de paquetes y comidas: la demanda crece con las ciudades.
+496|Comercio de barrio
+497|Tienda, productos básicos, recargas: márgenes pequeños pero ventas regulares.
+498|Inmuebles en alquiler
+499|Construir o comprar para alquilar: ingreso regular, pero mucho capital y largo plazo.
+500|Educación y formación
+501|Clases nocturnas, idiomas, informática, guardería: las familias invierten en sus hijos.
+502|Salud y farmacia
+503|Farmacia, laboratorio, cuidados a domicilio: necesidades constantes, pero se exigen licencias.
+504|Servicios digitales
+505|Reparación de teléfonos, creación de webs, venta en línea, cibercafé.
+506|Turismo y restauración
+507|Alojamiento, restaurante, guía: aprovecha a los visitantes, pero depende de la temporada.
+508|Fondos indexados (ETF)
+509|Comprar todo un mercado de una vez, con bajos costes: la base del ahorro a largo plazo.
+510|Letras y bonos del Tesoro
+511|Prestar al Estado a tipo fijo: la inversión más segura en su moneda.
+512|Cooperativa de ahorro
+513|Ahorrar juntos, pedir préstamos a bajo interés y recibir parte de los beneficios.
+514|Importes iniciales estimados para su país, a verificar en el lugar.
+515|Los pasos
+516|Los requisitos
+517|Coste y plazo
+518|Los costes y las normas cambian: consulte siempre la ventanilla oficial de su país antes de pagar nada.
+519|Desde ≈ {v}
+520|Trámites habituales · {c}
+521|Elegir la actividad y la forma: empresa individual o sociedad.
+522|Comprobar que el nombre está libre y reservarlo.
+523|Inscribir la empresa en el registro mercantil, a menudo en línea o en la ventanilla única.
+524|Obtener el número fiscal y darse de alta en impuestos (IVA si es necesario).
+525|Solicitar las licencias del oficio: alimentación, salud, transporte, etc.
+526|Abrir una cuenta bancaria o de dinero móvil a nombre de la empresa.
+527|Dar de alta a los empleados en la seguridad social y llevar una contabilidad sencilla.
+528|Un documento de identidad válido (pasaporte para un extranjero).
+529|Una dirección para la actividad (contrato de alquiler o certificado).
+530|Un capital mínimo: a menudo ninguno para una empresa individual, a veces exigido para una sociedad.
+531|Para un extranjero: permiso de residencia o visado de inversor, y a veces una inversión mínima.
+532|Inscripción
+533|Gratis
+534|Sociedad (en línea)
+535|Sociedad federal (en línea)
+536|LLC (según el estado)
+537|Microempresa
+538|Sociedad (SAS, SARL)
+539|Empresa individual
+540|Capital mínimo (GmbH)
+541|Gastos de notaría
+542|Pequeña empresa (Udyam)
+543|Plazo
+544|≈ 1 día
+545|{a} a {b} días
+546|El coste depende de la forma elegida: consulte la ventanilla oficial más abajo.
+547|Instalar Kibo en este dispositivo
+548|En Safari: toque Compartir y luego «Añadir a pantalla de inicio».
+549|Cotizaciones con unos 15 minutos de retraso
