@@ -112,8 +112,12 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-size:14px;
 .tk-w{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .tk{display:inline-flex;white-space:nowrap;animation:tk var(--tkd,60s) linear infinite;will-change:transform}
 .tk span{padding-inline-end:34px}
-.tk b{background:linear-gradient(90deg,#ffcf66,#fff6d8,#ffcf66);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tks 3s linear infinite;font-weight:700}
-.tk em{font-style:normal;opacity:.7}
+.tk span{text-shadow:0 0 6px #fff6}
+.tk b{background:linear-gradient(90deg,#ffcf66,#fffbe8,#ffcf66);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tks 3s linear infinite;font-weight:800;filter:drop-shadow(0 0 4px #ffcf6699)}
+.tk b.up{background-image:linear-gradient(90deg,#2bff88,#d9ffe9,#2bff88);filter:drop-shadow(0 0 5px #2bff88aa)}
+.tk b.dn{background-image:linear-gradient(90deg,#ff4d5e,#ffe0e3,#ff4d5e);filter:drop-shadow(0 0 5px #ff4d5eaa)}
+.tk s{text-decoration:none;font-weight:700;font-size:.92em;margin-inline-start:6px}.tk s.up{color:#2bff88;text-shadow:0 0 6px #2bff88}.tk s.dn{color:#ff6b78;text-shadow:0 0 6px #ff4d5e}
+.tk em{font-style:normal;opacity:.85}
 .ticker:hover .tk,.ticker:focus-within .tk{animation-play-state:paused}
 [dir=rtl] .tk{animation-name:tkr}
 @keyframes tk{to{transform:translateX(-50%)}}
@@ -148,6 +152,7 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-size:14px;
 .ton-me td:first-child{font-weight:700}
 tr.ton-now td{background:color-mix(in srgb,var(--brick) 10%,transparent)}
 @media (prefers-reduced-motion:reduce){.tk{animation:none}.tk-w{overflow-x:auto}.tk b{animation:none}}
+.ticker{color:#fff}
 .range input{flex:1;width:auto}
 input[type=range]{accent-color:var(--brick);padding:0;border:0;background:transparent}
 .over{color:var(--brick);font-weight:700}
@@ -590,6 +595,7 @@ const TZC={Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:
  Tokyo:'JP',Seoul:'KR',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Helsinki:'FI'};
 /* taux du jour : téléchargés quand il y a internet, gardés pour le hors-ligne ; sinon taux approximatifs ci-dessus */
 const FXK='budget-foyer-taux';let FX=null;try{FX=JSON.parse(localStorage.getItem(FXK))}catch(e){}
+const TRK='budget-foyer-tendance';let TR=null;try{TR=JSON.parse(localStorage.getItem(TRK))}catch(e){}
 const rate=k=>(FX&&FX.r&&FX.r[k])||(CUR[k]||CUR.USD)[1];
 let TZ='';try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 const COUNTRY=(()=>{const c=TZC[TZ.split('/').pop()];if(c)return c;for(const x of navigator.languages||[navigator.language||'']){const m=/[-_]([A-Za-z]{2})$/.exec(x);if(m&&CC[m[1].toUpperCase()])return m[1].toUpperCase()}return ''})();
@@ -796,17 +802,32 @@ function rTicker(){
   const base=S.cur,mine=curList(LANG)[0];
   const list=[...new Set(['USD','EUR',...mine,'GBP','CNY','CDF','RWF','BIF','TZS','KES','UGX','XAF','XOF','NGN','ZAR','INR','AED'])].filter(k=>k!==base&&CUR[k]);
   const nf=v=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:v>=100?0:v>=1?2:4}).format(v);
-  const it=list.map(k=>{const v=rate(base)/rate(k);return v<1?`<span>1 ${base} = <b>${nf(1/v)}</b> ${k}</span>`:`<span>1 ${k} = <b>${nf(v)}</b> ${esc(CUR[base][0])}</span>`}).join('');
-  const st=`<span><em>${esc(FX&&FX.t?T('Mis à jour le {d}',{d:dfmt(new Date(FX.t),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})+' · open.er-api.com':T('Taux approximatifs, hors connexion'))}</em></span>`;
+  const pf=new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:2,minimumFractionDigits:2,style:'percent',signDisplay:'never'});
+  /* Variation sur 1 jour du nombre affiché : en hausse = la monnaie de gauche s'est appréciée (vert), en baisse = dépréciée (rouge). */
+  const ch=(a,b)=>{const g=k=>TR&&TR.d&&TR.d[k]||(FX&&FX.p&&FX.r&&FX.p[k]&&FX.r[k]?FX.r[k]/FX.p[k]:0);const x=g(a),y=g(b);return x&&y?y/x-1:null};
+  const tag=c=>c===null||Math.abs(c)<5e-5?['','']:c>0?['up',`<s class="up" title="${esc(T('En hausse'))}">▲ ${pf.format(c)}</s>`]:['dn',`<s class="dn" title="${esc(T('En baisse'))}">▼ ${pf.format(-c)}</s>`];
+  const it=list.map(k=>{const v=rate(base)/rate(k);let l,n,r,c;if(v<1){l=base;n=nf(1/v);r=k;c=ch(l,k)}else{l=k;n=nf(v);r=esc(CUR[base][0]);c=ch(l,base)}const [cl,tg]=tag(c);return `<span>1 ${l} = <b class="${cl}">${n}</b> ${r}${tg}</span>`}).join('');
+  const leg=(TR&&TR.d)||(FX&&FX.p)?`<span><em><s class="up">▲</s> / <s class="dn">▼</s> ${esc(T('Vert : la monnaie monte. Rouge : elle baisse (sur un jour).'))}</em></span>`:'';
+  const st=leg+`<span><em>${esc(FX&&FX.t?T('Mis à jour le {d}',{d:dfmt(new Date(FX.t),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})+' · open.er-api.com':T('Taux approximatifs, hors connexion'))}</em></span>`;
   $('tk').innerHTML=it+st+it+st;$('tk').style.setProperty('--tkd',Math.max(30,list.length*4)+'s');
   $('tkDot').className=FX&&FX.t&&Date.now()-FX.t<36e5*48&&navigator.onLine!==false?'':'off';
+}
+/* Tendance sur 1 jour : cours d'aujourd'hui et d'hier (même source), pour colorer le bandeau. */
+async function getTrend(){
+  const today=new Date().toISOString().slice(0,10);if(TR&&TR.chk===today)return;
+  const U=v=>[`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${v}/v1/currencies/usd.json`,`https://${v}.currency-api.pages.dev/v1/currencies/usd.json`];
+  const get=async v=>{for(const u of U(v)){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.usd)return j}}catch(e){}}return null};
+  const a=await get('latest');if(!a||!a.date)return;
+  const y=new Date(a.date+'T12:00:00Z');y.setUTCDate(y.getUTCDate()-1);const b=await get(y.toISOString().slice(0,10));if(!b)return;
+  const d={};for(const k of Object.keys(CUR)){const q=k.toLowerCase(),n=+a.usd[q],o=+b.usd[q];if(n>0&&o>0)d[k]=n/o}d.USD=1;
+  TR={chk:today,day:a.date,d};try{localStorage.setItem(TRK,JSON.stringify(TR))}catch(e){}rTicker();
 }
 async function getFX(force){
   if(!force&&FX&&FX.got&&Date.now()-FX.got<36e5)return;
   try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();
-    if(j&&j.result==='success'&&j.rates){FX={t:(j.time_last_update_unix||0)*1000||Date.now(),got:Date.now(),r:j.rates};try{localStorage.setItem(FXK,JSON.stringify(FX))}catch(e){}rTicker();cvCalc()}}catch(e){}
+    if(j&&j.result==='success'&&j.rates){const t=(j.time_last_update_unix||0)*1000||Date.now();const p=FX&&FX.r&&FX.t&&FX.t!==t?FX.r:FX&&FX.p;FX={t,got:Date.now(),r:j.rates,p};try{localStorage.setItem(FXK,JSON.stringify(FX))}catch(e){}rTicker();cvCalc()}}catch(e){}
 }
-addEventListener('online',()=>getFX(true));setInterval(getFX,36e5);
+addEventListener('online',()=>{getFX(true);getTrend()});setInterval(()=>{getFX();getTrend()},36e5);
 ['m1','m2','rate','grow','dispo'].forEach(k=>$(k).addEventListener('input',e=>{S.proj[k]=num(e.target.value);S.sample=false;save();refresh()}));
 $('useCap').onclick=()=>{const c=Math.max(0,Math.round(totals().cap));S.proj.m1=c;S.proj.m2=c;save();renderAll()};
 $('clearSample').onclick=()=>{const old=S;S=blank(S.cur);save();renderAll();toast(T('Exemple effacé'),()=>{S=old})};
@@ -1028,7 +1049,7 @@ $('flags').onclick=e=>{const b=e.target.closest('[data-fl]');if(!b)return;const 
   rFlags();$('flags').querySelector(`[data-fl="${k}"]`)?.focus();};
 $('lang').value=LANG;$('lang').onchange=e=>setLang(e.target.value);
 applyStatic();rModelOpts();rTips();
-renderAll();route();rFlags();getFX();
+renderAll();route();rFlags();getFX();getTrend();
 
 /* ---- abonnement ----
    Réglages à adapter avant publication (voir PUBLICATION.md). */

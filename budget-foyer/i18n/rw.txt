@@ -407,3 +407,6 @@
 406|Tekereza igihe kirekire (imyaka 5 no kurenga) kandi ushore bike buri kwezi, n'iyo ibiciro bimanutse.
 407|Hunga amasezerano y'inyungu yizewe, kandi ntukigere uguza ngo ugure imigabane.
 408|Ibihugu
+409|Byazamutse
+410|Byamanutse
+411|Icyatsi: ifaranga ryazamutse. Umutuku: ryamanutse (mu munsi umwe).

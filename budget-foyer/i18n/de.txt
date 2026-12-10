@@ -407,3 +407,6 @@
 406|Denken Sie langfristig (5 Jahre und mehr) und legen Sie jeden Monat etwas an, auch wenn die Kurse fallen.
 407|Meiden Sie Versprechen garantierter Gewinne und leihen Sie nie Geld, um Aktien zu kaufen.
 408|Länder
+409|Gestiegen
+410|Gefallen
+411|Grün: die Währung steigt. Rot: sie fällt (an einem Tag).

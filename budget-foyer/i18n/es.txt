@@ -407,3 +407,6 @@
 406|Piense a largo plazo (5 años o más) e invierta un poco cada mes, incluso cuando bajan los precios.
 407|Huya de las promesas de ganancias garantizadas y nunca pida prestado para comprar acciones.
 408|Países
+409|Sube
+410|Baja
+411|Verde: la moneda sube. Rojo: baja (en un día).

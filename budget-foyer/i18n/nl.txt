@@ -407,3 +407,6 @@
 406|Denk op lange termijn (5 jaar of meer) en beleg elke maand een beetje, ook als de koersen dalen.
 407|Vlucht voor beloftes van gegarandeerde winst en leen nooit geld om aandelen te kopen.
 408|Landen
+409|Gestegen
+410|Gedaald
+411|Groen: de munt stijgt. Rood: hij daalt (over één dag).

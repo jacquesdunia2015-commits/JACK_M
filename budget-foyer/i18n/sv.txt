@@ -407,3 +407,6 @@
 406|Tänk långsiktigt (5 år eller mer) och investera lite varje månad, även när kurserna faller.
 407|Fly från löften om garanterad vinst och låna aldrig för att köpa aktier.
 408|Länder
+409|Upp
+410|Ned
+411|Grönt: valutan stiger. Rött: den faller (under en dag).

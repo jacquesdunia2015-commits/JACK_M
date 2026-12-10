@@ -407,3 +407,6 @@
 406|Pensa a lungo termine (5 anni o più) e investi un po' ogni mese, anche quando i prezzi scendono.
 407|Fuggi dalle promesse di guadagni garantiti e non prendere mai soldi in prestito per comprare azioni.
 408|Paesi
+409|In rialzo
+410|In ribasso
+411|Verde: la valuta sale. Rosso: scende (in un giorno).

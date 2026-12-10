@@ -407,3 +407,6 @@
 406|Pense a longo prazo (5 anos ou mais) e invista um pouco todos os meses, mesmo quando as cotações descem.
 407|Fuja de promessas de ganhos garantidos e nunca peça emprestado para comprar ações.
 408|Países
+409|Sobe
+410|Desce
+411|Verde: a moeda sobe. Vermelho: desce (num dia).

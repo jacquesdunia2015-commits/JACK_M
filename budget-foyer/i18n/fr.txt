@@ -407,3 +407,6 @@
 406|Pensez long terme (5 ans et plus) et investissez un peu chaque mois, même quand les cours baissent.
 407|Fuyez les promesses de gains garantis et n'empruntez jamais pour acheter des actions.
 408|Pays
+409|En hausse
+410|En baisse
+411|Vert : la monnaie monte. Rouge : elle baisse (sur un jour).

@@ -407,3 +407,6 @@
 406|Tænk langsigtet (5 år eller mere), og investér lidt hver måned, også når kurserne falder.
 407|Hold dig fra løfter om garanteret gevinst, og lån aldrig penge til at købe aktier.
 408|Lande
+409|Op
+410|Ned
+411|Grøn: valutaen stiger. Rød: den falder (over én dag).
