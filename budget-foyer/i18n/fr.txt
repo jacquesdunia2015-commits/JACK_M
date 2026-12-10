@@ -473,3 +473,75 @@
 472|Financement des entreprises
 473|Commerce extérieur
 474|Échelle régionale
+475|Idées d'investissement pour votre région
+476|Secteurs qui marchent souvent bien dans votre région. Commencez petit, testez, puis grandissez. Ce ne sont pas des conseils personnalisés.
+477|Voir toutes les idées
+478|Voir moins
+479|Actualité de ce secteur
+480|Petit capital
+481|Capital moyen
+482|Gros capital
+483|Risque faible
+484|Risque moyen
+485|Risque élevé
+486|Agriculture et transformation
+487|Transformer les produits locaux (farine, jus, huile, café) rapporte plus que les vendre bruts.
+488|Élevage (volaille, porcs, poissons)
+489|Demande forte en ville. Commencez par un petit lot pour apprendre le métier.
+490|Énergie solaire
+491|Vente et installation de kits solaires là où le courant manque ou coûte cher.
+492|Agent de mobile money
+493|Commissions sur les dépôts, retraits et transferts. Petit capital, mais il faut gérer le liquide.
+494|Transport et livraison
+495|Moto-taxi, livraison de colis et de repas : la demande suit la croissance des villes.
+496|Commerce de quartier
+497|Boutique, produits de base, recharges : petites marges mais ventes régulières.
+498|Immobilier locatif
+499|Construire ou acheter pour louer : revenu régulier, mais gros capital et longue durée.
+500|Éducation et formation
+501|Cours du soir, langues, informatique, crèche : les familles investissent dans leurs enfants.
+502|Santé et pharmacie
+503|Pharmacie, laboratoire, soins à domicile : besoins constants, mais autorisations obligatoires.
+504|Services numériques
+505|Réparation de téléphones, création de sites, vente en ligne, cybercafé.
+506|Tourisme et restauration
+507|Hébergement, restaurant, guide : profite des visiteurs, mais dépend des saisons.
+508|Fonds indiciels (ETF)
+509|Acheter tout un marché en une fois, à bas frais : la base de l'épargne à long terme.
+510|Bons et obligations du Trésor
+511|Prêter à l'État à taux fixe : le placement le plus sûr dans votre monnaie.
+512|Coopérative d'épargne (SACCO)
+513|Épargner ensemble, emprunter à taux bas et recevoir une part des bénéfices.
+514|Montants de départ estimés pour votre pays, à vérifier sur place.
+515|Les étapes
+516|Les conditions
+517|Coût et délai
+518|Les coûts et les règles changent : vérifiez toujours auprès du guichet officiel de votre pays avant de payer quoi que ce soit.
+519|Dès ≈ {v}
+520|Démarches habituelles · {c}
+521|Choisir l'activité et la forme : entreprise individuelle ou société.
+522|Vérifier que le nom est libre et le réserver.
+523|Immatriculer l'entreprise au registre du commerce, souvent en ligne ou au guichet unique.
+524|Obtenir le numéro fiscal et s'inscrire aux impôts (TVA si nécessaire).
+525|Demander les licences du métier : alimentation, santé, transport, etc.
+526|Ouvrir un compte bancaire ou mobile money au nom de l'entreprise.
+527|Déclarer les employés à la sécurité sociale et tenir une comptabilité simple.
+528|Une pièce d'identité valide (passeport pour un étranger).
+529|Une adresse pour l'activité (contrat de bail ou attestation).
+530|Un capital minimum : souvent aucun pour une entreprise individuelle, parfois exigé pour une société.
+531|Pour un étranger : titre de séjour ou visa d'investisseur, et parfois un montant minimum d'investissement.
+532|Immatriculation
+533|Gratuit
+534|Société (en ligne)
+535|Société fédérale (en ligne)
+536|LLC (selon l'État)
+537|Micro-entreprise
+538|Société (SAS, SARL)
+539|Entreprise individuelle
+540|Capital minimum (GmbH)
+541|Frais de notaire
+542|Petite entreprise (Udyam)
+543|Délai
+544|≈ 1 jour
+545|{a} à {b} jours
+546|Le coût dépend de la forme choisie : consultez le guichet officiel ci-dessous.

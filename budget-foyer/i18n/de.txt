@@ -473,3 +473,75 @@
 472|Unternehmensfinanzierung
 473|Außenhandel
 474|Regionale Ebene
+475|Investitionsideen für Ihre Region
+476|Branchen, die in Ihrer Region oft gut laufen. Klein anfangen, testen, dann wachsen. Keine persönliche Beratung.
+477|Alle Ideen ansehen
+478|Weniger anzeigen
+479|Nachrichten zu dieser Branche
+480|Kleines Kapital
+481|Mittleres Kapital
+482|Großes Kapital
+483|Geringes Risiko
+484|Mittleres Risiko
+485|Hohes Risiko
+486|Landwirtschaft und Verarbeitung
+487|Lokale Produkte zu verarbeiten (Mehl, Saft, Öl, Kaffee) bringt mehr, als sie roh zu verkaufen.
+488|Tierhaltung (Geflügel, Schweine, Fische)
+489|Hohe Nachfrage in der Stadt. Mit einer kleinen Menge anfangen, um das Handwerk zu lernen.
+490|Solarenergie
+491|Verkauf und Installation von Solaranlagen, wo Strom fehlt oder teuer ist.
+492|Mobile-Money-Agent
+493|Provisionen auf Einzahlungen, Auszahlungen und Überweisungen. Wenig Kapital, aber Bargeld muss verwaltet werden.
+494|Transport und Lieferung
+495|Motorradtaxi, Paket- und Essenslieferung: Die Nachfrage wächst mit den Städten.
+496|Laden im Viertel
+497|Laden, Grundnahrungsmittel, Guthaben: kleine Margen, aber regelmäßiger Umsatz.
+498|Mietimmobilien
+499|Bauen oder kaufen, um zu vermieten: regelmäßiges Einkommen, aber viel Kapital und lange Dauer.
+500|Bildung und Weiterbildung
+501|Abendkurse, Sprachen, Informatik, Kita: Familien investieren in ihre Kinder.
+502|Gesundheit und Apotheke
+503|Apotheke, Labor, häusliche Pflege: ständiger Bedarf, aber Genehmigungen sind Pflicht.
+504|Digitale Dienste
+505|Handyreparatur, Webseiten, Onlinehandel, Internetcafé.
+506|Tourismus und Gastronomie
+507|Unterkunft, Restaurant, Führungen: lebt von Besuchern, hängt aber von der Saison ab.
+508|Indexfonds (ETF)
+509|Einen ganzen Markt auf einmal kaufen, zu niedrigen Kosten: die Basis für langfristiges Sparen.
+510|Staatsanleihen
+511|Dem Staat zu einem festen Zins leihen: die sicherste Anlage in Ihrer Währung.
+512|Spargenossenschaft
+513|Gemeinsam sparen, günstig leihen und am Gewinn beteiligt werden.
+514|Geschätzte Startbeträge für Ihr Land, vor Ort zu prüfen.
+515|Die Schritte
+516|Die Voraussetzungen
+517|Kosten und Dauer
+518|Kosten und Regeln ändern sich: Prüfen Sie immer bei der offiziellen Anlaufstelle Ihres Landes, bevor Sie etwas bezahlen.
+519|Ab ≈ {v}
+520|Übliche Schritte · {c}
+521|Tätigkeit und Rechtsform wählen: Einzelunternehmen oder Gesellschaft.
+522|Prüfen, ob der Name frei ist, und ihn reservieren.
+523|Das Unternehmen im Handelsregister eintragen, oft online oder bei der einheitlichen Anlaufstelle.
+524|Steuernummer beantragen und beim Finanzamt anmelden (USt. falls nötig).
+525|Gewerbliche Genehmigungen beantragen: Lebensmittel, Gesundheit, Transport usw.
+526|Ein Bank- oder Mobile-Money-Konto auf den Namen des Unternehmens eröffnen.
+527|Mitarbeiter bei der Sozialversicherung anmelden und eine einfache Buchhaltung führen.
+528|Ein gültiger Ausweis (Reisepass für Ausländer).
+529|Eine Geschäftsadresse (Mietvertrag oder Bescheinigung).
+530|Mindestkapital: für ein Einzelunternehmen oft keins, für eine Gesellschaft manchmal vorgeschrieben.
+531|Für Ausländer: Aufenthaltstitel oder Investorenvisum, manchmal eine Mindestinvestition.
+532|Anmeldung
+533|Kostenlos
+534|Gesellschaft (online)
+535|Bundesgesellschaft (online)
+536|LLC (je nach Bundesstaat)
+537|Kleinstunternehmen
+538|Gesellschaft (SAS, SARL)
+539|Einzelunternehmen
+540|Mindestkapital (GmbH)
+541|Notarkosten
+542|Kleinunternehmen (Udyam)
+543|Dauer
+544|≈ 1 Tag
+545|{a} bis {b} Tage
+546|Die Kosten hängen von der Rechtsform ab: Fragen Sie bei der offiziellen Anlaufstelle unten nach.

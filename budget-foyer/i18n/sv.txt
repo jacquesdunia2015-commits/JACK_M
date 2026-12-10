@@ -473,3 +473,75 @@
 472|Företagsfinansiering
 473|Utrikeshandel
 474|Regional nivå
+475|Investeringsidéer för din region
+476|Branscher som ofta går bra i din region. Börja smått, testa och väx sedan. Detta är inga personliga råd.
+477|Visa alla idéer
+478|Visa färre
+479|Nyheter om branschen
+480|Litet kapital
+481|Medelstort kapital
+482|Stort kapital
+483|Låg risk
+484|Medelrisk
+485|Hög risk
+486|Jordbruk och förädling
+487|Att förädla lokala råvaror (mjöl, juice, olja, kaffe) ger mer än att sälja dem obearbetade.
+488|Djurhållning (fjäderfä, grisar, fisk)
+489|Stor efterfrågan i städerna. Börja med en liten omgång för att lära dig yrket.
+490|Solenergi
+491|Försäljning och installation av solpaket där el saknas eller är dyr.
+492|Mobilpengaombud
+493|Provision på insättningar, uttag och överföringar. Litet kapital, men kontanter måste hanteras.
+494|Transport och leverans
+495|Mc-taxi, paket- och matleverans: efterfrågan växer med städerna.
+496|Kvarterbutik
+497|Butik, baslivsmedel, laddning: små marginaler men jämn försäljning.
+498|Hyresfastigheter
+499|Bygga eller köpa för att hyra ut: jämn inkomst, men stort kapital och lång tid.
+500|Utbildning
+501|Kvällskurser, språk, data, förskola: familjer investerar i sina barn.
+502|Hälsa och apotek
+503|Apotek, laboratorium, hemtjänst: konstant behov, men tillstånd krävs.
+504|Digitala tjänster
+505|Mobilreparation, webbsidor, e-handel, internetkafé.
+506|Turism och restaurang
+507|Boende, restaurang, guidning: tjänar på besökare, men beror på säsongen.
+508|Indexfonder (ETF)
+509|Köp en hel marknad på en gång till låg kostnad: grunden för långsiktigt sparande.
+510|Statsskuldväxlar och statsobligationer
+511|Låna ut till staten till fast ränta: den säkraste placeringen i din valuta.
+512|Sparkooperativ
+513|Spara tillsammans, låna till låg ränta och få del av vinsten.
+514|Uppskattade startbelopp för ditt land, kontrollera på plats.
+515|Stegen
+516|Villkoren
+517|Kostnad och tid
+518|Kostnader och regler ändras: kontrollera alltid hos ditt lands officiella kontaktpunkt innan du betalar något.
+519|Från ≈ {v}
+520|Vanliga steg · {c}
+521|Välj verksamhet och företagsform: enskild firma eller bolag.
+522|Kontrollera att namnet är ledigt och reservera det.
+523|Registrera företaget i handelsregistret, ofta online eller hos den samlade kontaktpunkten.
+524|Skaffa skattenummer och registrera dig för skatt (moms vid behov).
+525|Ansök om tillstånd för verksamheten: livsmedel, hälsa, transport osv.
+526|Öppna ett bank- eller mobilpengakonto i företagets namn.
+527|Anmäl anställda till socialförsäkringen och för en enkel bokföring.
+528|Giltig legitimation (pass för utländska medborgare).
+529|En adress för verksamheten (hyresavtal eller intyg).
+530|Minimikapital: ofta inget för enskild firma, ibland krav för bolag.
+531|För utländska medborgare: uppehållstillstånd eller investerarvisum, ibland en minsta investering.
+532|Registrering
+533|Gratis
+534|Bolag (online)
+535|Federalt bolag (online)
+536|LLC (beror på delstat)
+537|Mikroföretag
+538|Bolag (SAS, SARL)
+539|Enskild firma
+540|Minimikapital (GmbH)
+541|Notariekostnader
+542|Småföretag (Udyam)
+543|Tid
+544|≈ 1 dag
+545|{a} till {b} dagar
+546|Kostnaden beror på vald form: se den officiella kontaktpunkten nedan.

@@ -473,3 +473,75 @@
 472|Mikopo kwa biashara
 473|Biashara ya nje
 474|Ngazi ya kanda
+475|Mawazo ya uwekezaji kwa eneo lako
+476|Sekta ambazo mara nyingi hufanya vizuri katika eneo lako. Anza kidogo, jaribu, kisha kua. Huu si ushauri binafsi.
+477|Ona mawazo yote
+478|Ona machache
+479|Habari za sekta hii
+480|Mtaji mdogo
+481|Mtaji wa kati
+482|Mtaji mkubwa
+483|Hatari ndogo
+484|Hatari ya kati
+485|Hatari kubwa
+486|Kilimo na usindikaji
+487|Kusindika mazao ya hapa (unga, juisi, mafuta, kahawa) kunaleta faida zaidi kuliko kuyauza ghafi.
+488|Ufugaji (kuku, nguruwe, samaki)
+489|Mahitaji makubwa mijini. Anza na kundi dogo ili ujifunze kazi.
+490|Nishati ya jua
+491|Kuuza na kufunga vifaa vya sola mahali umeme haupo au ni ghali.
+492|Wakala wa pesa kwa simu
+493|Kamisheni kwa kuweka, kutoa na kutuma pesa. Mtaji mdogo, lakini lazima usimamie pesa taslimu.
+494|Usafiri na usafirishaji
+495|Bodaboda, kusafirisha vifurushi na chakula: mahitaji hukua pamoja na miji.
+496|Duka la mtaani
+497|Duka, bidhaa za msingi, vocha: faida ndogo lakini mauzo ya kila siku.
+498|Nyumba za kupangisha
+499|Kujenga au kununua ili kupangisha: kipato cha kudumu, lakini mtaji mkubwa na muda mrefu.
+500|Elimu na mafunzo
+501|Masomo ya jioni, lugha, kompyuta, kituo cha watoto: familia huwekeza kwa watoto wao.
+502|Afya na duka la dawa
+503|Duka la dawa, maabara, huduma nyumbani: mahitaji ya kudumu, lakini leseni ni lazima.
+504|Huduma za kidijitali
+505|Kutengeneza simu, kutengeneza tovuti, kuuza mtandaoni, mgahawa wa intaneti.
+506|Utalii na migahawa
+507|Malazi, mgahawa, kiongozi wa watalii: faida kutoka kwa wageni, lakini hutegemea msimu.
+508|Mifuko ya faharisi (ETF)
+509|Kununua soko zima kwa mara moja kwa gharama ndogo: msingi wa akiba ya muda mrefu.
+510|Hati fungani na dhamana za Serikali
+511|Kuikopesha Serikali kwa riba isiyobadilika: uwekezaji salama zaidi kwa sarafu yako.
+512|Chama cha ushirika cha akiba (SACCO)
+513|Kuweka akiba pamoja, kukopa kwa riba nafuu na kupata gawio la faida.
+514|Makadirio ya kiasi cha kuanzia kwa nchi yako, hakikisha mahali ulipo.
+515|Hatua
+516|Masharti
+517|Gharama na muda
+518|Gharama na kanuni hubadilika: hakikisha kila mara kwenye dirisha rasmi la nchi yako kabla ya kulipa chochote.
+519|Kuanzia ≈ {v}
+520|Hatua za kawaida · {c}
+521|Chagua shughuli na muundo: biashara binafsi au kampuni.
+522|Hakikisha jina halijachukuliwa na ulihifadhi.
+523|Sajili biashara kwenye daftari la biashara, mara nyingi mtandaoni au kwenye dirisha moja.
+524|Pata namba ya mlipakodi na ujisajili kwa kodi (VAT ikihitajika).
+525|Omba leseni za kazi: chakula, afya, usafiri, n.k.
+526|Fungua akaunti ya benki au ya pesa kwa simu kwa jina la biashara.
+527|Sajili wafanyakazi kwenye hifadhi ya jamii na uweke hesabu rahisi.
+528|Kitambulisho halali (pasipoti kwa mgeni).
+529|Anwani ya biashara (mkataba wa pango au barua ya uthibitisho).
+530|Mtaji wa chini: mara nyingi hakuna kwa biashara binafsi, wakati mwingine unahitajika kwa kampuni.
+531|Kwa mgeni: kibali cha ukaazi au viza ya mwekezaji, na wakati mwingine kiasi cha chini cha uwekezaji.
+532|Usajili
+533|Bure
+534|Kampuni (mtandaoni)
+535|Kampuni ya shirikisho (mtandaoni)
+536|LLC (kulingana na jimbo)
+537|Biashara ndogo sana
+538|Kampuni (SAS, SARL)
+539|Biashara binafsi
+540|Mtaji wa chini (GmbH)
+541|Ada za wakili wa umma
+542|Biashara ndogo (Udyam)
+543|Muda
+544|≈ siku 1
+545|siku {a} hadi {b}
+546|Gharama inategemea muundo uliouchagua: angalia dirisha rasmi hapa chini.

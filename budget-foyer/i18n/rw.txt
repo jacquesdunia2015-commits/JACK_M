@@ -473,3 +473,75 @@
 472|Inguzanyo ku bucuruzi
 473|Ubucuruzi mpuzamahanga
 474|Ku rwego rw'akarere
+475|Ibitekerezo by'ishoramari mu karere kawe
+476|Ibikorwa bikunze kugenda neza mu karere kawe. Tangira buhoro, ugerageze, hanyuma ukure. Iyi si inama yihariye.
+477|Reba ibitekerezo byose
+478|Reba bike
+479|Amakuru y'uru rwego
+480|Igishoro gito
+481|Igishoro giciriritse
+482|Igishoro kinini
+483|Ibyago bike
+484|Ibyago biringaniye
+485|Ibyago byinshi
+486|Ubuhinzi no gutunganya umusaruro
+487|Gutunganya umusaruro waho (ifu, imitobe, amavuta, ikawa) byunguka kuruta kuwugurisha ari mbisi.
+488|Ubworozi (inkoko, ingurube, amafi)
+489|Bikenewe cyane mu mijyi. Tangira n'umubare muto kugira ngo wige umwuga.
+490|Ingufu z'izuba
+491|Kugurisha no gushyiraho ibikoresho by'imirasire y'izuba aho amashanyarazi abuze cyangwa ahenze.
+492|Umukozi wa mobile money
+493|Komisiyo ku kubitsa, kubikuza no kohereza amafaranga. Igishoro gito, ariko ugomba gucunga amafaranga.
+494|Ubwikorezi no kugeza ibintu
+495|Moto, kugeza amapaki n'ibiryo: icyifuzo kizamuka uko imijyi ikura.
+496|Iduka ryo mu gace
+497|Iduka, ibicuruzwa by'ibanze, amayinite: inyungu nto ariko kugurisha buri munsi.
+498|Inzu zikodeshwa
+499|Kubaka cyangwa kugura ngo ukodeshe: amafaranga ahoraho, ariko igishoro kinini n'igihe kirekire.
+500|Uburezi n'amahugurwa
+501|Amasomo ya nimugoroba, indimi, mudasobwa, irerero: imiryango ishora mu bana.
+502|Ubuzima na farumasi
+503|Farumasi, laboratwari, kwita ku barwayi mu rugo: bikenewe buri gihe, ariko ibyangombwa ni itegeko.
+504|Serivisi z'ikoranabuhanga
+505|Gukora telefoni, gukora imbuga, kugurisha kuri interineti, cyber café.
+506|Ubukerarugendo na resitora
+507|Amacumbi, resitora, kuyobora ba mukerarugendo: byunguka ku bashyitsi, ariko biterwa n'ibihe.
+508|Ikigega gikurikira isoko (ETF)
+509|Kugura isoko ryose icyarimwe ku giciro gito: ishingiro ry'ubwizigame bw'igihe kirekire.
+510|Impapuro mvunjwafaranga za Leta
+511|Kuguriza Leta ku nyungu idahinduka: ishoramari ryizewe kurusha ayandi mu ifaranga ryawe.
+512|Koperative yo kuzigama (SACCO)
+513|Kuzigama hamwe, kuguza ku nyungu nto no guhabwa umugabane ku nyungu.
+514|Amafaranga yo gutangira agereranyijwe ku gihugu cyawe, ugomba kubigenzura aho uri.
+515|Intambwe
+516|Ibisabwa
+517|Igiciro n'igihe
+518|Ibiciro n'amategeko birahinduka: buri gihe banza ubaze ku rubuga rwemewe rw'igihugu cyawe mbere yo kwishyura ikintu icyo ari cyo cyose.
+519|Guhera ≈ {v}
+520|Inzira zisanzwe · {c}
+521|Guhitamo igikorwa n'ubwoko: ubucuruzi bw'umuntu ku giti cye cyangwa sosiyete.
+522|Kugenzura ko izina ritafashwe no kuribika.
+523|Kwandikisha ubucuruzi mu gitabo cy'ubucuruzi, akenshi kuri interineti cyangwa ku rubuga rumwe.
+524|Gufata nimero y'umusoreshwa no kwiyandikisha ku misoro (TVA bibaye ngombwa).
+525|Gusaba impushya z'umwuga: ibiribwa, ubuzima, ubwikorezi, n'ibindi.
+526|Gufungura konti ya banki cyangwa ya mobile money mu izina ry'ubucuruzi.
+527|Kwandikisha abakozi mu bwiteganyirize no gukora ibaruramari ryoroshye.
+528|Indangamuntu yemewe (pasiporo ku munyamahanga).
+529|Aderesi y'igikorwa (amasezerano y'ubukode cyangwa icyemezo).
+530|Igishoro gito ntarengwa: akenshi nta cyo ku bucuruzi bw'umuntu ku giti cye, rimwe na rimwe gisabwa kuri sosiyete.
+531|Ku munyamahanga: uruhushya rwo gutura cyangwa viza y'umushoramari, rimwe na rimwe n'amafaranga make ntarengwa y'ishoramari.
+532|Kwiyandikisha
+533|Ni ubuntu
+534|Sosiyete (kuri interineti)
+535|Sosiyete ya federasiyo (kuri interineti)
+536|LLC (bitewe na leta)
+537|Ubucuruzi buciriritse cyane
+538|Sosiyete (SAS, SARL)
+539|Ubucuruzi bw'umuntu ku giti cye
+540|Igishoro ntarengwa (GmbH)
+541|Amafaranga ya noteri
+542|Ubucuruzi buto (Udyam)
+543|Igihe
+544|≈ umunsi 1
+545|iminsi {a} kugeza kuri {b}
+546|Igiciro giterwa n'ubwoko wahisemo: reba urubuga rwemewe hepfo.

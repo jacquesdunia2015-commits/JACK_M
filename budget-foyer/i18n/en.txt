@@ -473,3 +473,75 @@
 472|Business financing
 473|Foreign trade
 474|Regional level
+475|Investment ideas for your region
+476|Sectors that often do well in your region. Start small, test, then grow. This is not personal advice.
+477|See all ideas
+478|See fewer
+479|News on this sector
+480|Small capital
+481|Medium capital
+482|Large capital
+483|Low risk
+484|Medium risk
+485|High risk
+486|Farming and processing
+487|Processing local produce (flour, juice, oil, coffee) earns more than selling it raw.
+488|Livestock (poultry, pigs, fish)
+489|Strong demand in towns. Start with a small batch to learn the trade.
+490|Solar energy
+491|Selling and installing solar kits where power is missing or expensive.
+492|Mobile money agent
+493|Commissions on deposits, withdrawals and transfers. Small capital, but you must manage cash.
+494|Transport and delivery
+495|Motorbike taxis, parcel and meal delivery: demand grows with the cities.
+496|Neighbourhood shop
+497|Shop, basic goods, airtime: small margins but steady sales.
+498|Rental property
+499|Build or buy to rent out: steady income, but large capital and a long time frame.
+500|Education and training
+501|Evening classes, languages, computing, daycare: families invest in their children.
+502|Health and pharmacy
+503|Pharmacy, lab, home care: constant needs, but licences are required.
+504|Digital services
+505|Phone repair, website building, online selling, internet café.
+506|Tourism and food
+507|Lodging, restaurant, guiding: earns from visitors, but depends on the seasons.
+508|Index funds (ETF)
+509|Buy a whole market at once, at low cost: the basis of long-term saving.
+510|Treasury bills and bonds
+511|Lend to the government at a fixed rate: the safest investment in your currency.
+512|Savings cooperative (SACCO)
+513|Save together, borrow at low rates and receive a share of the profits.
+514|Estimated starting amounts for your country, to check locally.
+515|The steps
+516|The requirements
+517|Cost and time
+518|Costs and rules change: always check with your country's official one-stop shop before paying anything.
+519|From ≈ {v}
+520|Usual steps · {c}
+521|Choose the activity and the legal form: sole proprietorship or company.
+522|Check that the name is free and reserve it.
+523|Register the business with the trade registry, often online or at the one-stop shop.
+524|Get a tax number and register for taxes (VAT if needed).
+525|Apply for trade licences: food, health, transport, etc.
+526|Open a bank or mobile money account in the business's name.
+527|Register employees with social security and keep simple accounts.
+528|A valid ID (passport for a foreigner).
+529|An address for the business (lease or certificate).
+530|Minimum capital: often none for a sole proprietorship, sometimes required for a company.
+531|For a foreigner: residence permit or investor visa, and sometimes a minimum investment amount.
+532|Registration
+533|Free
+534|Company (online)
+535|Federal corporation (online)
+536|LLC (depends on the state)
+537|Micro-enterprise
+538|Company (SAS, SARL)
+539|Sole proprietorship
+540|Minimum capital (GmbH)
+541|Notary fees
+542|Small business (Udyam)
+543|Time
+544|≈ 1 day
+545|{a} to {b} days
+546|Cost depends on the legal form: check the official one-stop shop below.

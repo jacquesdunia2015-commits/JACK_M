@@ -473,3 +473,75 @@
 472|Finanziamento delle imprese
 473|Commercio estero
 474|Livello regionale
+475|Idee di investimento per la tua regione
+476|Settori che spesso vanno bene nella tua regione. Parti in piccolo, prova, poi cresci. Non sono consigli personalizzati.
+477|Vedi tutte le idee
+478|Vedi meno
+479|Notizie su questo settore
+480|Piccolo capitale
+481|Capitale medio
+482|Grande capitale
+483|Rischio basso
+484|Rischio medio
+485|Rischio alto
+486|Agricoltura e trasformazione
+487|Trasformare i prodotti locali (farina, succhi, olio, caffè) rende più che venderli grezzi.
+488|Allevamento (pollame, maiali, pesci)
+489|Forte domanda in città. Inizia con un piccolo lotto per imparare il mestiere.
+490|Energia solare
+491|Vendita e installazione di kit solari dove l'elettricità manca o costa cara.
+492|Agente di mobile money
+493|Commissioni su depositi, prelievi e trasferimenti. Poco capitale, ma serve gestire il contante.
+494|Trasporti e consegne
+495|Moto-taxi, consegna di pacchi e pasti: la domanda cresce con le città.
+496|Negozio di quartiere
+497|Negozio, beni di base, ricariche: margini piccoli ma vendite regolari.
+498|Immobili in affitto
+499|Costruire o comprare per affittare: reddito regolare, ma grande capitale e lungo periodo.
+500|Istruzione e formazione
+501|Corsi serali, lingue, informatica, asilo: le famiglie investono nei figli.
+502|Salute e farmacia
+503|Farmacia, laboratorio, assistenza a domicilio: bisogni costanti, ma servono autorizzazioni.
+504|Servizi digitali
+505|Riparazione di telefoni, creazione di siti, vendita online, internet point.
+506|Turismo e ristorazione
+507|Alloggio, ristorante, guida: sfrutta i visitatori, ma dipende dalle stagioni.
+508|Fondi indicizzati (ETF)
+509|Comprare un intero mercato in una volta, a costi bassi: la base del risparmio a lungo termine.
+510|Buoni e obbligazioni del Tesoro
+511|Prestare allo Stato a tasso fisso: l'investimento più sicuro nella tua valuta.
+512|Cooperativa di risparmio
+513|Risparmiare insieme, prendere prestiti a basso tasso e ricevere una parte degli utili.
+514|Importi iniziali stimati per il tuo paese, da verificare sul posto.
+515|Le tappe
+516|I requisiti
+517|Costo e tempi
+518|Costi e regole cambiano: verifica sempre presso lo sportello ufficiale del tuo paese prima di pagare qualsiasi cosa.
+519|Da ≈ {v}
+520|Procedure abituali · {c}
+521|Scegliere l'attività e la forma: ditta individuale o società.
+522|Verificare che il nome sia libero e riservarlo.
+523|Iscrivere l'impresa al registro delle imprese, spesso online o allo sportello unico.
+524|Ottenere la partita IVA e iscriversi al fisco.
+525|Richiedere le licenze del mestiere: alimentare, sanità, trasporti, ecc.
+526|Aprire un conto bancario o di mobile money a nome dell'impresa.
+527|Iscrivere i dipendenti alla previdenza sociale e tenere una contabilità semplice.
+528|Un documento d'identità valido (passaporto per uno straniero).
+529|Un indirizzo per l'attività (contratto d'affitto o attestato).
+530|Un capitale minimo: spesso nessuno per una ditta individuale, a volte richiesto per una società.
+531|Per uno straniero: permesso di soggiorno o visto per investitori, e a volte un investimento minimo.
+532|Iscrizione
+533|Gratis
+534|Società (online)
+535|Società federale (online)
+536|LLC (secondo lo Stato)
+537|Microimpresa
+538|Società (SAS, SARL)
+539|Ditta individuale
+540|Capitale minimo (GmbH)
+541|Spese notarili
+542|Piccola impresa (Udyam)
+543|Tempi
+544|≈ 1 giorno
+545|da {a} a {b} giorni
+546|Il costo dipende dalla forma scelta: consulta lo sportello ufficiale qui sotto.

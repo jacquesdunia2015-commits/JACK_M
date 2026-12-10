@@ -473,3 +473,75 @@
 472|Bedrijfsfinanciering
 473|Buitenlandse handel
 474|Regionaal niveau
+475|Investeringsideeën voor uw regio
+476|Sectoren die het in uw regio vaak goed doen. Begin klein, test en groei dan. Dit is geen persoonlijk advies.
+477|Alle ideeën bekijken
+478|Minder tonen
+479|Nieuws over deze sector
+480|Klein kapitaal
+481|Gemiddeld kapitaal
+482|Groot kapitaal
+483|Laag risico
+484|Gemiddeld risico
+485|Hoog risico
+486|Landbouw en verwerking
+487|Lokale producten verwerken (meel, sap, olie, koffie) levert meer op dan ze onbewerkt verkopen.
+488|Veeteelt (pluimvee, varkens, vis)
+489|Grote vraag in de stad. Begin met een kleine partij om het vak te leren.
+490|Zonne-energie
+491|Verkoop en installatie van zonnepanelen waar stroom ontbreekt of duur is.
+492|Mobile-money-agent
+493|Commissie op stortingen, opnames en overboekingen. Weinig kapitaal, maar u beheert contant geld.
+494|Vervoer en bezorging
+495|Brommertaxi, pakket- en maaltijdbezorging: de vraag groeit met de steden.
+496|Buurtwinkel
+497|Winkel, basisproducten, beltegoed: kleine marges maar vaste verkoop.
+498|Huurwoningen
+499|Bouwen of kopen om te verhuren: vast inkomen, maar veel kapitaal en lange termijn.
+500|Onderwijs en opleiding
+501|Avondlessen, talen, computerles, kinderopvang: gezinnen investeren in hun kinderen.
+502|Gezondheid en apotheek
+503|Apotheek, laboratorium, thuiszorg: constante vraag, maar vergunningen verplicht.
+504|Digitale diensten
+505|Telefoonreparatie, websites maken, online verkoop, internetcafé.
+506|Toerisme en horeca
+507|Logies, restaurant, gids: verdient aan bezoekers, maar hangt af van het seizoen.
+508|Indexfondsen (ETF)
+509|Een hele markt in één keer kopen, tegen lage kosten: de basis van sparen op lange termijn.
+510|Schatkistpapier en staatsobligaties
+511|Tegen vaste rente lenen aan de staat: de veiligste belegging in uw munt.
+512|Spaarcoöperatie
+513|Samen sparen, goedkoop lenen en een deel van de winst ontvangen.
+514|Geschatte startbedragen voor uw land, ter plaatse te controleren.
+515|De stappen
+516|De voorwaarden
+517|Kosten en duur
+518|Kosten en regels veranderen: controleer altijd bij het officiële loket van uw land voordat u iets betaalt.
+519|Vanaf ≈ {v}
+520|Gebruikelijke stappen · {c}
+521|De activiteit en rechtsvorm kiezen: eenmanszaak of vennootschap.
+522|Controleren of de naam vrij is en hem reserveren.
+523|Het bedrijf inschrijven in het handelsregister, vaak online of bij het ondernemersloket.
+524|Een fiscaal nummer aanvragen en zich aanmelden voor belastingen (btw indien nodig).
+525|Vergunningen voor het vak aanvragen: voeding, gezondheid, transport, enz.
+526|Een bank- of mobile-money-rekening openen op naam van het bedrijf.
+527|Werknemers aanmelden bij de sociale zekerheid en een eenvoudige boekhouding bijhouden.
+528|Een geldig identiteitsbewijs (paspoort voor een buitenlander).
+529|Een adres voor de activiteit (huurcontract of verklaring).
+530|Een minimumkapitaal: vaak geen voor een eenmanszaak, soms verplicht voor een vennootschap.
+531|Voor een buitenlander: verblijfsvergunning of investeerdersvisum, en soms een minimale investering.
+532|Inschrijving
+533|Gratis
+534|Vennootschap (online)
+535|Federale vennootschap (online)
+536|LLC (afhankelijk van de staat)
+537|Micro-onderneming
+538|Vennootschap (SAS, SARL)
+539|Eenmanszaak
+540|Minimumkapitaal (GmbH)
+541|Notariskosten
+542|Klein bedrijf (Udyam)
+543|Duur
+544|≈ 1 dag
+545|{a} tot {b} dagen
+546|De kosten hangen af van de gekozen vorm: raadpleeg het officiële loket hieronder.

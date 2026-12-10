@@ -473,3 +473,75 @@
 472|Bedriftsfinansiering
 473|Utenrikshandel
 474|Regionalt nivå
+475|Investeringsideer for din region
+476|Bransjer som ofte går bra i din region. Start smått, test, og voks deretter. Dette er ikke personlige råd.
+477|Se alle ideene
+478|Vis færre
+479|Nyheter om bransjen
+480|Lite kapital
+481|Middels kapital
+482|Mye kapital
+483|Lav risiko
+484|Middels risiko
+485|Høy risiko
+486|Landbruk og foredling
+487|Å foredle lokale råvarer (mel, juice, olje, kaffe) gir mer enn å selge dem ubearbeidet.
+488|Husdyrhold (fjørfe, gris, fisk)
+489|Stor etterspørsel i byene. Start med et lite parti for å lære faget.
+490|Solenergi
+491|Salg og installasjon av solcellepakker der strøm mangler eller er dyr.
+492|Mobilpengeagent
+493|Provisjon på innskudd, uttak og overføringer. Lite kapital, men kontanter må håndteres.
+494|Transport og levering
+495|Motorsykkeltaxi, pakke- og matlevering: etterspørselen vokser med byene.
+496|Nærbutikk
+497|Butikk, basisvarer, påfyll: små marginer, men jevnt salg.
+498|Utleieeiendom
+499|Bygge eller kjøpe for å leie ut: jevn inntekt, men mye kapital og lang tid.
+500|Utdanning og opplæring
+501|Kveldskurs, språk, data, barnehage: familier investerer i barna.
+502|Helse og apotek
+503|Apotek, laboratorium, hjemmetjenester: konstant behov, men tillatelser kreves.
+504|Digitale tjenester
+505|Mobilreparasjon, nettsider, netthandel, internettkafé.
+506|Turisme og servering
+507|Overnatting, restaurant, guiding: tjener på besøkende, men avhenger av sesongen.
+508|Indeksfond (ETF)
+509|Kjøp et helt marked på én gang til lav kostnad: grunnlaget for langsiktig sparing.
+510|Statskasseveksler og statsobligasjoner
+511|Lån ut til staten til fast rente: den tryggeste plasseringen i din valuta.
+512|Sparekooperativ
+513|Spar sammen, lån til lav rente og få en del av overskuddet.
+514|Anslåtte startbeløp for ditt land, sjekk lokalt.
+515|Stegene
+516|Vilkårene
+517|Kostnad og tid
+518|Kostnader og regler endres: sjekk alltid med landets offisielle kontaktpunkt før du betaler noe.
+519|Fra ≈ {v}
+520|Vanlige steg · {c}
+521|Velg virksomhet og organisasjonsform: enkeltpersonforetak eller aksjeselskap.
+522|Sjekk at navnet er ledig og reserver det.
+523|Registrer foretaket i handelsregisteret, ofte på nett eller hos felles kontaktpunkt.
+524|Skaff skattenummer og registrer deg for skatt (mva ved behov).
+525|Søk om tillatelser for bransjen: mat, helse, transport osv.
+526|Åpne en bank- eller mobilpengekonto i foretakets navn.
+527|Meld ansatte til trygdesystemet og før et enkelt regnskap.
+528|Gyldig legitimasjon (pass for utlendinger).
+529|En adresse for virksomheten (leiekontrakt eller bekreftelse).
+530|Minstekapital: ofte ingen for enkeltpersonforetak, noen ganger påkrevd for selskap.
+531|For utlendinger: oppholdstillatelse eller investorvisum, noen ganger et minstebeløp for investering.
+532|Registrering
+533|Gratis
+534|Selskap (på nett)
+535|Føderalt selskap (på nett)
+536|LLC (avhenger av delstaten)
+537|Mikroforetak
+538|Selskap (SAS, SARL)
+539|Enkeltpersonforetak
+540|Minstekapital (GmbH)
+541|Notarkostnader
+542|Småbedrift (Udyam)
+543|Tid
+544|≈ 1 dag
+545|{a} til {b} dager
+546|Kostnaden avhenger av valgt form: se det offisielle kontaktpunktet nedenfor.

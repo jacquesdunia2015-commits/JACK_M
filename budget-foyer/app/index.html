@@ -300,6 +300,14 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 .op-live a i{width:8px;height:8px;border-radius:50%;background:#e01e37;box-shadow:0 0 0 0 #e01e3799;animation:tkp 1.8s infinite;flex:none}
 .op-s{display:flex;gap:8px;margin-top:10px;max-width:40em}.op-s input{flex:1}
 .exch a em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--navy) 12%,transparent);color:var(--navy);margin-top:4px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:12px;margin-top:12px}
+.idea{background:var(--wash);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;border-inline-start:5px solid var(--c,#0a3161)}
+.idea b{font-size:17px}.idea p{margin:0;font-size:15px}
+.idea .tags{display:flex;flex-wrap:wrap;gap:6px}.idea .tags span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel)}
+.idea .tags .r1{color:#138808}.idea .tags .r2{color:#b36b00}.idea .tags .r3{color:var(--fred)}
+.idea .mc{font-weight:700;color:var(--fred)}
+.idea a{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:var(--fblue);font-weight:700;text-decoration:none;min-height:36px}
+.idea a i{width:8px;height:8px;border-radius:50%;background:#e01e37;animation:tkp 1.8s infinite;flex:none}
 </style>
 </head>
 <body>
@@ -520,6 +528,23 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 <div class="exch" id="opOff"></div>
 <p class="warn" style="margin-top:14px">Vérifiez toujours une opportunité auprès d'une source officielle avant d'envoyer de l'argent. Méfiez-vous des gains « garantis ».</p>
 </div>
+</div>
+<div class="panel" style="margin-top:20px">
+<h2>Idées d'investissement pour votre région</h2>
+<p class="note" id="idInt">Secteurs qui marchent souvent bien dans votre région. Commencez petit, testez, puis grandissez. Ce ne sont pas des conseils personnalisés.</p>
+<div class="ideas" id="ideas"></div>
+<div class="bar"><button class="ghost" id="idMore" type="button">Voir toutes les idées</button></div>
+<p class="note">Montants de départ estimés pour votre pays, à vérifier sur place.</p>
+</div>
+<div class="panel" style="margin-top:20px" id="bizP">
+<h2>Créer son entreprise</h2>
+<p class="note" id="bizC"></p>
+<div class="grid2b" style="margin-top:4px">
+<div><h3>Les étapes</h3><ol class="steps" id="bizS"></ol></div>
+<div><h3>Les conditions</h3><ul class="steps" id="bizK"></ul><h3 style="margin-top:14px">Coût et délai</h3><div id="bizF"></div></div>
+</div>
+<div class="exch" id="bizL"></div>
+<p class="warn" style="margin-top:14px">Les coûts et les règles changent : vérifiez toujours auprès du guichet officiel de votre pays avant de payer quoi que ce soit.</p>
 </div>
 <div class="grid2b" style="margin-top:20px">
 <div class="panel">
@@ -907,7 +932,7 @@ function rTicker(){
 }
 /* Tendance sur 1 jour : cours d'aujourd'hui et d'hier (même source), pour colorer le bandeau. */
 async function getTrend(){
-  const today=new Date().toISOString().slice(0,10);if(TR&&TR.chk===today)return;
+  const now=new Date(),today=now.toISOString().slice(0,13)+(now.getUTCMinutes()<30?'a':'b');if(TR&&TR.chk===today)return;
   const U=v=>[`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${v}/v1/currencies/usd.json`,`https://${v}.currency-api.pages.dev/v1/currencies/usd.json`];
   const get=async v=>{for(const u of U(v)){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.usd)return j}}catch(e){}}return null};
   const a=await get('latest');if(!a||!a.date)return;
@@ -920,7 +945,7 @@ async function getFX(force){
   try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();
     if(j&&j.result==='success'&&j.rates){const t=(j.time_last_update_unix||0)*1000||Date.now();const p=FX&&FX.r&&FX.t&&FX.t!==t?FX.r:FX&&FX.p;FX={t,got:Date.now(),r:j.rates,p};try{localStorage.setItem(FXK,JSON.stringify(FX))}catch(e){}rTicker();cvCalc()}}catch(e){}
 }
-addEventListener('online',()=>{getFX(true);getTrend()});setInterval(()=>{getFX();getTrend()},36e5);
+addEventListener('online',()=>{getFX(true);getTrend()});setInterval(()=>{if(navigator.onLine!==false){getFX();getTrend()}},18e5);
 ['m1','m2','rate','grow','dispo'].forEach(k=>$(k).addEventListener('input',e=>{S.proj[k]=num(e.target.value);S.sample=false;save();refresh()}));
 $('useCap').onclick=()=>{const c=Math.max(0,Math.round(totals().cap));S.proj.m1=c;S.proj.m2=c;save();renderAll()};
 $('clearSample').onclick=()=>{const old=S;S=blank(S.cur);save();renderAll();toast(T('Exemple effacé'),()=>{S=old})};
@@ -1093,7 +1118,7 @@ function setLang(l){
   LANG=l;try{localStorage.setItem(LK,l)}catch(e){}
   if(S.sample&&!S.touched)S=sample(curFor(l));
   rCur();
-  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();rFlags();if(!$('opBox').hidden)rOpp();
+  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();rFlags();if(!$('opBox').hidden)rOpp();rIdeas();rBiz();
 }
 
 /* Drapeaux : 20 premiers pays + pays d'origine. Un clic choisit la langue et la monnaie du pays. */
@@ -1201,8 +1226,58 @@ function rOpp(){
   else off.push(['inv','World Bank – B-READY','worldbank.org/en/businessready']);
   $('opOff').innerHTML=off.map(([t,n,d])=>`<a href="https://${esc(d)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span><br><em>${esc(T(OPT[t]))}</em></a>`).join('');
 }
+
+/* ---- idées d'investissement par région (éducatif) + actualité en direct de chaque secteur ---- */
+let idAll=false;
+function rIdeas(){
+  const I={agri:['Agriculture et transformation','Transformer les produits locaux (farine, jus, huile, café) rapporte plus que les vendre bruts.',2,2,'#138808'],
+  elev:['Élevage (volaille, porcs, poissons)','Demande forte en ville. Commencez par un petit lot pour apprendre le métier.',1,2,'#6b4e2e'],
+  sol:['Énergie solaire','Vente et installation de kits solaires là où le courant manque ou coûte cher.',2,2,'#ffb000'],
+  mm:['Agent de mobile money','Commissions sur les dépôts, retraits et transferts. Petit capital, mais il faut gérer le liquide.',1,1,'#00a1de'],
+  tr:['Transport et livraison','Moto-taxi, livraison de colis et de repas : la demande suit la croissance des villes.',2,2,'#0055a4'],
+  shop:['Commerce de quartier','Boutique, produits de base, recharges : petites marges mais ventes régulières.',1,1,'#ff9933'],
+  immo:['Immobilier locatif','Construire ou acheter pour louer : revenu régulier, mais gros capital et longue durée.',3,2,'#7b3fa0'],
+  edu:['Éducation et formation','Cours du soir, langues, informatique, crèche : les familles investissent dans leurs enfants.',1,1,'#009246'],
+  sante:['Santé et pharmacie','Pharmacie, laboratoire, soins à domicile : besoins constants, mais autorisations obligatoires.',3,2,'#c8102e'],
+  num:['Services numériques','Réparation de téléphones, création de sites, vente en ligne, cybercafé.',1,2,'#0a3161'],
+  tour:['Tourisme et restauration','Hébergement, restaurant, guide : profite des visiteurs, mais dépend des saisons.',2,3,'#ef4135'],
+  etf:['Fonds indiciels (ETF)','Acheter tout un marché en une fois, à bas frais : la base de l\'épargne à long terme.',1,2,'#000000'],
+  bons:['Bons et obligations du Trésor','Prêter à l\'État à taux fixe : le placement le plus sûr dans votre monnaie.',1,1,'#ffcd00'],
+  coop:['Coopérative d\'épargne (SACCO)','Épargner ensemble, emprunter à taux bas et recevoir une part des bénéfices.',1,1,'#1eb53a']};
+  const R={AF:'bons agri elev mm sol tr coop edu num shop sante immo tour etf',EU:'etf bons immo num edu tour sante shop sol tr agri elev',NA:'etf bons immo num edu sante tour shop sol tr agri elev',
+  LA:'bons agri etf elev tr num tour sol immo edu shop sante',AS:'etf bons num agri tr edu sante sol tour immo shop elev',ME:'etf bons immo sol tour sante num edu shop tr agri elev'};
+  const c=opC||COUNTRY||'RW';
+  const reg=AFR.includes(c)?'AF':['US','CA'].includes(c)?'NA':'MX BR AR CO CL PE VE EC BO PY UY GT HN SV NI CR PA CU DO HT JM'.split(' ').includes(c)?'LA':'AE SA QA KW BH OM JO LB IQ IL TR IR YE SY PS'.split(' ').includes(c)?'ME':'JP KR CN IN ID PH TH SG HK PK BD VN MY LK NP MM KH TW'.split(' ').includes(c)?'AS':'EU';
+  const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();const cn=dn?dn.of(c):c;
+  const hl=GNL[LANG]||'en';
+  const ks=R[reg].split(' ').slice(0,idAll?99:6);
+  const CAP=['','Petit capital','Capital moyen','Gros capital'],RSK=['','Risque faible','Risque moyen','Risque élevé'];
+  const BASE={agri:500,elev:300,sol:800,mm:400,tr:1200,shop:300,immo:15000,edu:300,sante:5000,num:300,tour:3000,etf:-10,bons:-100,coop:-10};
+  const MUL={AF:1,AS:1.6,LA:1.8,ME:3.5,EU:5,NA:6}[reg];const cur=CC[c]&&CUR[CC[c]]?CC[c]:S.cur;
+  const sig=v=>{const e=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-(v<1000?0:1)));return Math.round(v/e)*e};
+  const minC=k=>{const b=BASE[k],usd=b<0?-b:b*MUL;return new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:0}).format(sig(usd*rate(cur)))+' '+CUR[cur][0]};
+  $('ideas').innerHTML=ks.map(k=>{const [t,d,cp,rk,col]=I[k];const u=`https://news.google.com/search?q=${encodeURIComponent(T(t)+' '+cn)}&hl=${hl}&gl=${c}&ceid=${c}:${hl.split('-')[0]}`;
+    return `<div class="idea" style="--c:${col}"><b>${esc(T(t))}</b><p>${esc(T(d))}</p><div class="tags"><span>${esc(T(CAP[cp]))}</span><span class="r${rk}">${esc(T(RSK[rk]))}</span></div><p class="mc">${esc(T('Dès ≈ {v}',{v:minC(k)}))}</p><a href="${esc(u)}" target="_blank" rel="noopener"><i></i>${esc(T('Actualité de ce secteur'))} · ${esc(cn)}</a></div>`}).join('');
+  $('idMore').textContent=T(idAll?'Voir moins':'Voir toutes les idées');
+}
+
+/* ---- créer son entreprise : étapes, conditions, coût et délai (indicatifs), guichets officiels ---- */
+function rBiz(){
+  const c=opC||COUNTRY||'RW';const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();const cn=dn?dn.of(c):c;
+  $('bizC').textContent=T('Démarches habituelles · {c}',{c:cn});
+  $('bizS').innerHTML=["Choisir l'activité et la forme : entreprise individuelle ou société.","Vérifier que le nom est libre et le réserver.","Immatriculer l'entreprise au registre du commerce, souvent en ligne ou au guichet unique.","Obtenir le numéro fiscal et s'inscrire aux impôts (TVA si nécessaire).","Demander les licences du métier : alimentation, santé, transport, etc.","Ouvrir un compte bancaire ou mobile money au nom de l'entreprise.","Déclarer les employés à la sécurité sociale et tenir une comptabilité simple."].map(x=>`<li>${esc(T(x))}</li>`).join('');
+  $('bizK').innerHTML=["Une pièce d'identité valide (passeport pour un étranger).","Une adresse pour l'activité (contrat de bail ou attestation).","Un capital minimum : souvent aucun pour une entreprise individuelle, parfois exigé pour une société.","Pour un étranger : titre de séjour ou visa d'investisseur, et parfois un montant minimum d'investissement."].map(x=>`<li>${esc(T(x))}</li>`).join('');
+  const KN={RW:[[['Immatriculation','Gratuit']],1,1],GB:[[['Société (en ligne)','£50']],1,1],CA:[[['Société fédérale (en ligne)','200 CA$']],1,2],US:[[["LLC (selon l'État)",'50–500 $']],1,10],
+    FR:[[['Micro-entreprise','Gratuit'],['Société (SAS, SARL)','≈ 200–300 €']],7,14],DE:[[['Entreprise individuelle','≈ 20–60 €'],['Capital minimum (GmbH)','25 000 € (UG : 1 €)'],['Frais de notaire','≈ 300–800 €']],7,21],IN:[[['Petite entreprise (Udyam)','Gratuit']],1,3]};
+  const k=KN[c];
+  $('bizF').innerHTML=k?`<table><tbody>${k[0].map(([l,v])=>`<tr><td>${esc(T(l))}</td><td class="n"><b>${esc(v==='Gratuit'?T(v):v)}</b></td></tr>`).join('')}<tr><td>${esc(T('Délai'))}</td><td class="n"><b>${esc(k[1]===k[2]?T('≈ 1 jour'):T('{a} à {b} jours',{a:k[1],b:k[2]}))}</b></td></tr></tbody></table>`
+    :`<p class="note">${esc(T('Le coût dépend de la forme choisie : consultez le guichet officiel ci-dessous.'))}</p>`;
+  const L=(OPP[c]||[]).filter(x=>x[0]==='cre'||x[0]==='inv');
+  $('bizL').innerHTML=L.map(([t,n,d])=>`<a href="https://${esc(d)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span><br><em>${esc(T(OPT[t]))}</em></a>`).join('');
+}
+$('idMore').onclick=()=>{idAll=!idAll;rIdeas()};
 $('opBtn').onclick=()=>{const o=$('opBox').hidden;$('opBox').hidden=!o;$('opBtn').setAttribute('aria-expanded',String(o));if(o){rOpp();$('opBox').scrollIntoView({behavior:'smooth',block:'nearest'})}};
-$('opC').onchange=e=>{opC=e.target.value;rOpp()};
+$('opC').onchange=e=>{opC=e.target.value;rOpp();rIdeas();rBiz()};
 $('opS').onsubmit=e=>{e.preventDefault();const q=$('opQ').value.trim();if(!q)return;const cn=$('opC').selectedOptions[0]?.textContent||'';const hl=GNL[LANG]||'en';
   window.open(`https://news.google.com/search?q=${encodeURIComponent(q+' '+cn)}&hl=${hl}&gl=${opC}&ceid=${opC}:${hl.split('-')[0]}`,'_blank','noopener')};
 /* ---- comptes : écrans ---- */
@@ -1263,7 +1338,7 @@ const lockNow=()=>{if(ACC)location.reload()};
 $('accNew').onclick=()=>openLk('create');$('accLock').onclick=lockNow;$('lockBtn').onclick=lockNow;
 $('accPw').onclick=()=>openLk('change');$('accDel').onclick=()=>openLk('del');
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(ACC&&hidAt&&Date.now()-hidAt>5*60e3)lockNow()});
-updAcc();
+updAcc();rIdeas();rBiz();
 if(ACCS.list.length)openLk('login');else cloudInit();
 
 /* Premier lancement : l'utilisateur confirme ou choisit sa langue et sa monnaie locale (proposées selon son pays). */

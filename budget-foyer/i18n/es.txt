@@ -473,3 +473,75 @@
 472|Financiación de empresas
 473|Comercio exterior
 474|Nivel regional
+475|Ideas de inversión para su región
+476|Sectores que suelen funcionar bien en su región. Empiece pequeño, pruebe y luego crezca. No son consejos personalizados.
+477|Ver todas las ideas
+478|Ver menos
+479|Noticias de este sector
+480|Poco capital
+481|Capital medio
+482|Mucho capital
+483|Riesgo bajo
+484|Riesgo medio
+485|Riesgo alto
+486|Agricultura y transformación
+487|Transformar los productos locales (harina, zumo, aceite, café) rinde más que venderlos en bruto.
+488|Ganadería (aves, cerdos, peces)
+489|Fuerte demanda en la ciudad. Empiece con un lote pequeño para aprender el oficio.
+490|Energía solar
+491|Venta e instalación de kits solares donde falta la electricidad o es cara.
+492|Agente de dinero móvil
+493|Comisiones por depósitos, retiros y transferencias. Poco capital, pero hay que manejar efectivo.
+494|Transporte y reparto
+495|Mototaxi, reparto de paquetes y comidas: la demanda crece con las ciudades.
+496|Comercio de barrio
+497|Tienda, productos básicos, recargas: márgenes pequeños pero ventas regulares.
+498|Inmuebles en alquiler
+499|Construir o comprar para alquilar: ingreso regular, pero mucho capital y largo plazo.
+500|Educación y formación
+501|Clases nocturnas, idiomas, informática, guardería: las familias invierten en sus hijos.
+502|Salud y farmacia
+503|Farmacia, laboratorio, cuidados a domicilio: necesidades constantes, pero se exigen licencias.
+504|Servicios digitales
+505|Reparación de teléfonos, creación de webs, venta en línea, cibercafé.
+506|Turismo y restauración
+507|Alojamiento, restaurante, guía: aprovecha a los visitantes, pero depende de la temporada.
+508|Fondos indexados (ETF)
+509|Comprar todo un mercado de una vez, con bajos costes: la base del ahorro a largo plazo.
+510|Letras y bonos del Tesoro
+511|Prestar al Estado a tipo fijo: la inversión más segura en su moneda.
+512|Cooperativa de ahorro
+513|Ahorrar juntos, pedir préstamos a bajo interés y recibir parte de los beneficios.
+514|Importes iniciales estimados para su país, a verificar en el lugar.
+515|Los pasos
+516|Los requisitos
+517|Coste y plazo
+518|Los costes y las normas cambian: consulte siempre la ventanilla oficial de su país antes de pagar nada.
+519|Desde ≈ {v}
+520|Trámites habituales · {c}
+521|Elegir la actividad y la forma: empresa individual o sociedad.
+522|Comprobar que el nombre está libre y reservarlo.
+523|Inscribir la empresa en el registro mercantil, a menudo en línea o en la ventanilla única.
+524|Obtener el número fiscal y darse de alta en impuestos (IVA si es necesario).
+525|Solicitar las licencias del oficio: alimentación, salud, transporte, etc.
+526|Abrir una cuenta bancaria o de dinero móvil a nombre de la empresa.
+527|Dar de alta a los empleados en la seguridad social y llevar una contabilidad sencilla.
+528|Un documento de identidad válido (pasaporte para un extranjero).
+529|Una dirección para la actividad (contrato de alquiler o certificado).
+530|Un capital mínimo: a menudo ninguno para una empresa individual, a veces exigido para una sociedad.
+531|Para un extranjero: permiso de residencia o visado de inversor, y a veces una inversión mínima.
+532|Inscripción
+533|Gratis
+534|Sociedad (en línea)
+535|Sociedad federal (en línea)
+536|LLC (según el estado)
+537|Microempresa
+538|Sociedad (SAS, SARL)
+539|Empresa individual
+540|Capital mínimo (GmbH)
+541|Gastos de notaría
+542|Pequeña empresa (Udyam)
+543|Plazo
+544|≈ 1 día
+545|{a} a {b} días
+546|El coste depende de la forma elegida: consulte la ventanilla oficial más abajo.

@@ -473,3 +473,75 @@
 472|Kodefa mbongo na mombongo
 473|Mombongo na bikolo mosusu
 474|Na mokili ya zone
+475|Makanisi ya kotia mbongo na etuka na yo
+476|Misala oyo ekendaka malamu mingi na etuka na yo. Banda moke, meka, sima kola. Oyo ezali toli ya moto moko te.
+477|Tala makanisi nyonso
+478|Tala moke
+479|Sango ya mosala oyo
+480|Mbongo moke ya kobanda
+481|Mbongo ya katikati
+482|Mbongo mingi ya kobanda
+483|Likama moke
+484|Likama ya katikati
+485|Likama monene
+486|Bilanga mpe kobongisa biloko
+487|Kobongisa biloko ya mboka (farini, jus, mafuta, kawa) ezwisaka mingi koleka koteka yango mobesu.
+488|Kobokola nyama (nsoso, ngulu, mbisi)
+489|Bato mingi basengaka yango na bingumba. Banda na moke mpo na koyekola mosala.
+490|Nguya ya moi
+491|Koteka mpe kotia biloko ya nguya ya moi esika kura ezali te to ezali ntalo.
+492|Agent ya mobile money
+493|Komisio na kotia, kobimisa mpe kotinda mbongo. Mbongo moke, kasi esengeli kobatela mbongo ya maboko.
+494|Transport mpe komema biloko
+495|Taxi-moto, komema bapaki mpe bilei: bosenga ekolaka elongo na bingumba.
+496|Butiki ya quartier
+497|Butiki, biloko ya ntina, ba unités: litomba moke kasi koteka mikolo nyonso.
+498|Bandako ya kofutela
+499|Kotonga to kosomba mpo na kofutisa: mbongo ekoya ntango nyonso, kasi mbongo mingi mpe ntango molai.
+500|Mateya mpe formation
+501|Mateya ya mpokwa, minoko, ordinatɛ, crèche: mabota etiaka mbongo na bana.
+502|Kolongono mpe farmasi
+503|Farmasi, laboratoire, kosalisa na ndako: bosenga ntango nyonso, kasi mikanda ya ndingisa esengeli.
+504|Misala ya numérique
+505|Kobongisa ba téléphones, kosala ba sites, koteka na internet, cybercafé.
+506|Tourisme mpe restaurant
+507|Kolala, restaurant, guide: litomba na bapaya, kasi etali bileko.
+508|Ba fonds indiciels (ETF)
+509|Kosomba zando mobimba mbala moko na ntalo moke: moboko ya kobomba mbongo ya ntango molai.
+510|Ba bons mpe ba obligations ya Leta
+511|Kodefisa Leta na intérêt oyo ebongwanaka te: kotia mbongo oyo ezali na libateli koleka na mbongo na yo.
+512|Coopérative ya kobomba mbongo
+513|Kobomba mbongo elongo, kodefa na intérêt moke mpe kozwa eteni ya litomba.
+514|Mbongo ya kobanda oyo bakanisi mpo na mboka na yo, tala yango malamu esika ozali.
+515|Matambe
+516|Masengami
+517|Ntalo mpe ntango
+518|Ntalo mpe mibeko ebongwanaka: tala ntango nyonso na guichet ya Leta ya mboka na yo liboso ya kofuta eloko nyonso.
+519|Kobanda ≈ {v}
+520|Matambe ya momesano · {c}
+521|Kopona mosala mpe lolenge: entreprise ya moto moko to société.
+522|Kotala soki kombo ezwami te mpe kobomba yango.
+523|Kokomisa entreprise na registre ya mombongo, mbala mingi na internet to na guichet unique.
+524|Kozwa numéro fiscal mpe komikomisa na mpako (TVA soki esengeli).
+525|Kosenga ba licences ya mosala: bilei, kolongono, transport, bongo na bongo.
+526|Kofungola compte ya banki to ya mobile money na kombo ya entreprise.
+527|Kokomisa basali na sécurité sociale mpe kobomba comptabilité ya pete.
+528|Mokanda ya identité oyo ezali malamu (passeport mpo na mopaya).
+529|Adresse ya mosala (contrat ya location to attestation).
+530|Capital ya minimum: mbala mingi ezali te mpo na entreprise ya moto moko, ntango mosusu esengeli mpo na société.
+531|Mpo na mopaya: carte ya kofanda to visa ya investisseur, mpe ntango mosusu mbongo ya minimum ya kotia.
+532|Kokomisa
+533|Ofele
+534|Société (na internet)
+535|Société fédérale (na internet)
+536|LLC (engebene État)
+537|Micro-entreprise
+538|Société (SAS, SARL)
+539|Entreprise ya moto moko
+540|Capital ya minimum (GmbH)
+541|Mbongo ya notaire
+542|Entreprise moke (Udyam)
+543|Ntango
+544|≈ mokolo 1
+545|mikolo {a} kino {b}
+546|Ntalo etali lolenge oponi: tala guichet ya Leta awa na nse.
