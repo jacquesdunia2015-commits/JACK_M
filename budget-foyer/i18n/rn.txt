@@ -415,3 +415,61 @@
 414|Ifaranga ryo mu gihugu
 415|Tangura
 416|Ryatowe hakurikijwe igihugu cawe: {c}
+417|Konte yanje
+418|Ugurura konte ukoresheje izina ry'ukoresha n'ijambo ry'ibanga: uzobikenera kugira ngo wugurure Kibo. Amakuru yawe abitswe mu ibanga kuri ico gikoresho.
+419|Ugurura konte yanje
+420|Iriyugara yonyene inyuma y'iminota 5 udahari.
+421|Yugara
+422|Hindura ijambo ry'ibanga
+423|Futa iyi konte
+424|Umurondozi wawe ntashobora kubika amakuru mu ibanga: ugurure Kibo kuri https canke ushiremwo porogarama.
+425|Izina ry'ukoresha
+426|Ijambo ry'ibanga ukoresha ubu
+427|Kode yo gusubirana
+428|Ijambo ry'ibanga
+429|Emeza ijambo ry'ibanga
+430|Erekana
+431|Wibagiye ijambo ry'ibanga?
+432|Ugurura konte nshasha
+433|Subira inyuma
+434|Andika kode yawe yo gusubirana
+435|Niwibagira ijambo ry'ibanga, iyi kode ni yo nzira yonyene yo gusubirana amakuru yawe. Yandike uyibike ahantu hizigirwa.
+436|Kopora
+437|Nanditse iyi kode ahantu hizigirwa
+438|Bandanya
+439|Injira
+440|Rinda ingengo y'amahera yawe
+441|Ijambo ry'ibanga rishasha
+442|Injira
+443|Ugurura konte
+444|Gufuta iyi konte n'amakuru yayo yose kuri ico gikoresho? Andika ijambo ry'ibanga ngo wemeze.
+445|Rindira…
+446|Izina ry'ukoresha canke ijambo ry'ibanga si vyo.
+447|Izina ry'ukoresha ritegerezwa kugira indome 3 gushika 30.
+448|Iri zina ry'ukoresha risanzwe riri kuri ico gikoresho.
+449|Ijambo ry'ibanga ritegerezwa kugira n'imiburiburi indome 8.
+450|Amajambo y'ibanga yompi ntahuye.
+451|Kode yo gusubirana si yo.
+452|Vyakoporowe
+453|Konte yuguruwe. Amakuru yawe arakingiwe.
+454|Ijambo ry'ibanga ryahinduwe.
+455|Winjiye: {u}
+456|Uturyo tw'ubudandaji hafi yawe
+457|Amakuru mashasha n'inzego zemewe zo mu gihugu cawe, ahora asubirwamwo.
+458|Raba uturyo two mu gihugu canje
+459|Amakuru y'ubu nyene
+460|Rondera urwego
+461|Rondera urwego (akarorero: uburimyi, ingufu z'izuba, ingendo)
+462|Rondera
+463|Inzego zemewe
+464|Imisi yose banza usuzume akaryo ku rwego rwemewe imbere yo kurungika amahera. Iyubare inyungu "zizewe".
+465|uturyo tw'ubudandaji
+466|amasoko ya Leta
+467|ishoramari
+468|gutangura ubudandaji
+469|Guteza imbere ishoramari
+470|Tangura ubudandaji
+471|Amasoko ya Leta
+472|Ingurane ku budandaji
+473|Ubudandaji n'amahanga
+474|Ku rwego rw'akarere

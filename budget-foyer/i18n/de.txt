@@ -415,3 +415,61 @@
 414|Landeswährung
 415|Los geht's
 416|Vorgeschlagen für Ihr Land: {c}
+417|Mein Konto
+418|Erstellen Sie ein Konto mit Benutzername und Passwort: Sie brauchen beides, um Kibo zu öffnen. Ihre Daten werden auf diesem Gerät verschlüsselt.
+419|Mein Konto erstellen
+420|Automatische Sperre nach 5 Minuten Abwesenheit.
+421|Sperren
+422|Passwort ändern
+423|Dieses Konto löschen
+424|Ihr Browser unterstützt keine Verschlüsselung: Öffnen Sie Kibo über https oder installieren Sie die App.
+425|Benutzername
+426|Aktuelles Passwort
+427|Wiederherstellungscode
+428|Passwort
+429|Passwort bestätigen
+430|Anzeigen
+431|Passwort vergessen?
+432|Neues Konto erstellen
+433|Zurück
+434|Notieren Sie Ihren Wiederherstellungscode
+435|Wenn Sie Ihr Passwort vergessen, ist dieser Code der einzige Weg zurück zu Ihren Daten. Schreiben Sie ihn auf und bewahren Sie ihn sicher auf.
+436|Kopieren
+437|Ich habe diesen Code sicher notiert
+438|Weiter
+439|Anmelden
+440|Schützen Sie Ihr Budget
+441|Neues Passwort
+442|Anmelden
+443|Konto erstellen
+444|Dieses Konto und alle seine Daten von diesem Gerät löschen? Geben Sie zur Bestätigung Ihr Passwort ein.
+445|Bitte warten…
+446|Falscher Benutzername oder falsches Passwort.
+447|Der Benutzername muss 3 bis 30 Zeichen lang sein.
+448|Dieser Benutzername existiert auf diesem Gerät bereits.
+449|Das Passwort muss mindestens 8 Zeichen lang sein.
+450|Die beiden Passwörter stimmen nicht überein.
+451|Falscher Wiederherstellungscode.
+452|Kopiert
+453|Konto erstellt. Ihre Daten sind geschützt.
+454|Passwort geändert.
+455|Angemeldet: {u}
+456|Geschäftsmöglichkeiten in Ihrer Nähe
+457|Aktuelle Nachrichten und offizielle Quellen Ihres Landes, laufend aktualisiert.
+458|Möglichkeiten in meinem Land ansehen
+459|Live-Nachrichten
+460|Branche suchen
+461|Branche suchen (z. B. Landwirtschaft, Solar, Transport)
+462|Suchen
+463|Offizielle Quellen
+464|Prüfen Sie eine Gelegenheit immer bei einer offiziellen Stelle, bevor Sie Geld senden. Vorsicht bei „garantierten“ Gewinnen.
+465|Geschäftsmöglichkeiten
+466|Ausschreibungen
+467|Investitionen
+468|Unternehmensgründung
+469|Investitionsförderung
+470|Unternehmen gründen
+471|Öffentliche Ausschreibungen
+472|Unternehmensfinanzierung
+473|Außenhandel
+474|Regionale Ebene

@@ -415,3 +415,61 @@
 414|Valuta locale
 415|Inizia
 416|Proposta in base al tuo paese: {c}
+417|Il mio account
+418|Crea un account con nome utente e password: ti serviranno per aprire Kibo. I tuoi dati sono cifrati su questo dispositivo.
+419|Crea il mio account
+420|Blocco automatico dopo 5 minuti di assenza.
+421|Blocca
+422|Cambia password
+423|Elimina questo account
+424|Il tuo browser non supporta la cifratura: apri Kibo in https o installa l'app.
+425|Nome utente
+426|Password attuale
+427|Codice di recupero
+428|Password
+429|Conferma la password
+430|Mostra
+431|Password dimenticata?
+432|Crea un nuovo account
+433|Indietro
+434|Annota il tuo codice di recupero
+435|Se dimentichi la password, questo codice è l'unico modo per recuperare i tuoi dati. Scrivilo e conservalo in un posto sicuro.
+436|Copia
+437|Ho annotato questo codice in un posto sicuro
+438|Continua
+439|Accedi
+440|Proteggi il tuo budget
+441|Nuova password
+442|Accedi
+443|Crea l'account
+444|Eliminare questo account e tutti i suoi dati da questo dispositivo? Digita la password per confermare.
+445|Attendi…
+446|Nome utente o password errati.
+447|Il nome utente deve avere da 3 a 30 caratteri.
+448|Questo nome utente esiste già su questo dispositivo.
+449|La password deve avere almeno 8 caratteri.
+450|Le due password non coincidono.
+451|Codice di recupero errato.
+452|Copiato
+453|Account creato. I tuoi dati sono protetti.
+454|Password cambiata.
+455|Connesso: {u}
+456|Opportunità d'affari vicino a te
+457|Le ultime notizie e le fonti ufficiali del tuo paese, aggiornate di continuo.
+458|Vedi le opportunità del mio paese
+459|Notizie in diretta
+460|Cerca un settore
+461|Cerca un settore (es. agricoltura, solare, trasporti)
+462|Cerca
+463|Fonti ufficiali
+464|Verifica sempre un'opportunità con una fonte ufficiale prima di inviare denaro. Diffida dei guadagni «garantiti».
+465|opportunità d'affari
+466|gare d'appalto
+467|investimenti
+468|creazione d'impresa
+469|Promozione degli investimenti
+470|Avviare un'impresa
+471|Appalti pubblici
+472|Finanziamento delle imprese
+473|Commercio estero
+474|Livello regionale

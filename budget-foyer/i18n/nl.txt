@@ -415,3 +415,61 @@
 414|Lokale munt
 415|Beginnen
 416|Voorgesteld voor uw land: {c}
+417|Mijn account
+418|Maak een account met een gebruikersnaam en een wachtwoord: u hebt ze nodig om Kibo te openen. Uw gegevens worden op dit apparaat versleuteld.
+419|Mijn account maken
+420|Automatisch vergrendeld na 5 minuten afwezigheid.
+421|Vergrendelen
+422|Wachtwoord wijzigen
+423|Dit account verwijderen
+424|Uw browser ondersteunt geen versleuteling: open Kibo via https of installeer de app.
+425|Gebruikersnaam
+426|Huidig wachtwoord
+427|Herstelcode
+428|Wachtwoord
+429|Wachtwoord bevestigen
+430|Tonen
+431|Wachtwoord vergeten?
+432|Nieuw account maken
+433|Terug
+434|Noteer uw herstelcode
+435|Als u uw wachtwoord vergeet, is deze code de enige manier om uw gegevens terug te krijgen. Schrijf hem op en bewaar hem op een veilige plek.
+436|Kopiëren
+437|Ik heb deze code op een veilige plek genoteerd
+438|Doorgaan
+439|Inloggen
+440|Bescherm uw budget
+441|Nieuw wachtwoord
+442|Inloggen
+443|Account maken
+444|Dit account en al zijn gegevens van dit apparaat verwijderen? Typ uw wachtwoord om te bevestigen.
+445|Even geduld…
+446|Onjuiste gebruikersnaam of wachtwoord.
+447|De gebruikersnaam moet 3 tot 30 tekens lang zijn.
+448|Deze gebruikersnaam bestaat al op dit apparaat.
+449|Het wachtwoord moet minstens 8 tekens lang zijn.
+450|De twee wachtwoorden komen niet overeen.
+451|Onjuiste herstelcode.
+452|Gekopieerd
+453|Account gemaakt. Uw gegevens zijn beschermd.
+454|Wachtwoord gewijzigd.
+455|Ingelogd: {u}
+456|Zakelijke kansen bij u in de buurt
+457|Het laatste nieuws en officiële bronnen van uw land, voortdurend bijgewerkt.
+458|Kansen in mijn land bekijken
+459|Live nieuws
+460|Een sector zoeken
+461|Een sector zoeken (bv. landbouw, zonne-energie, transport)
+462|Zoeken
+463|Officiële bronnen
+464|Controleer een kans altijd bij een officiële bron voordat u geld stuurt. Wees op uw hoede voor „gegarandeerde” winsten.
+465|zakelijke kansen
+466|aanbestedingen
+467|investeringen
+468|een bedrijf starten
+469|Investeringsbevordering
+470|Een bedrijf starten
+471|Overheidsopdrachten
+472|Bedrijfsfinanciering
+473|Buitenlandse handel
+474|Regionaal niveau

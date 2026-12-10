@@ -415,3 +415,61 @@
 414|Monnaie locale
 415|Commencer
 416|Proposée selon votre pays : {c}
+417|Mon compte
+418|Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil.
+419|Créer mon compte
+420|Verrouillage automatique après 5 minutes d'absence.
+421|Verrouiller
+422|Changer le mot de passe
+423|Supprimer ce compte
+424|Votre navigateur ne permet pas le chiffrement : ouvrez Kibo en https ou installez l'application.
+425|Nom d'utilisateur
+426|Mot de passe actuel
+427|Code de secours
+428|Mot de passe
+429|Confirmer le mot de passe
+430|Afficher
+431|Mot de passe oublié ?
+432|Créer un nouveau compte
+433|Retour
+434|Notez votre code de secours
+435|Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.
+436|Copier
+437|J'ai noté ce code dans un endroit sûr
+438|Continuer
+439|Connexion
+440|Protégez votre budget
+441|Nouveau mot de passe
+442|Se connecter
+443|Créer le compte
+444|Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.
+445|Patientez…
+446|Nom d'utilisateur ou mot de passe incorrect.
+447|Le nom d'utilisateur doit contenir de 3 à 30 caractères.
+448|Ce nom d'utilisateur existe déjà sur cet appareil.
+449|Le mot de passe doit contenir au moins 8 caractères.
+450|Les deux mots de passe ne sont pas identiques.
+451|Code de secours incorrect.
+452|Copié
+453|Compte créé. Vos données sont protégées.
+454|Mot de passe modifié.
+455|Connecté : {u}
+456|Opportunités d'affaires près de chez vous
+457|Les dernières nouvelles et les sources officielles de votre pays, mises à jour en continu.
+458|Voir les opportunités de mon pays
+459|Actualités en direct
+460|Rechercher un secteur
+461|Rechercher un secteur (ex. agriculture, solaire, transport)
+462|Chercher
+463|Sources officielles
+464|Vérifiez toujours une opportunité auprès d'une source officielle avant d'envoyer de l'argent. Méfiez-vous des gains « garantis ».
+465|opportunités d'affaires
+466|appels d'offres
+467|investissement
+468|création d'entreprise
+469|Promotion des investissements
+470|Créer son entreprise
+471|Marchés publics
+472|Financement des entreprises
+473|Commerce extérieur
+474|Échelle régionale

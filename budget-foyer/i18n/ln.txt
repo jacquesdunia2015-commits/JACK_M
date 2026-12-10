@@ -415,3 +415,61 @@
 414|Mbongo ya mboka
 415|Banda
 416|Eponami engebene mboka na yo: {c}
+417|Konti na ngai
+418|Fungola konti na nkombo ya mosaleli mpe liloba ya sekele: okosɛnga yango mpo na kofungola Kibo. Bansango na yo ebombami na sekele na esaleli oyo.
+419|Fungola konti na ngai
+420|Ekokanga yango moko sima ya miniti 5 ozali te.
+421|Kanga
+422|Bongola liloba ya sekele
+423|Longola konti oyo
+424|Navigatɛ na yo ekoki kobomba na sekele te: fungola Kibo na https to tia application.
+425|Nkombo ya mosaleli
+426|Liloba ya sekele ya sikawa
+427|Kode ya kozwa lisusu
+428|Liloba ya sekele
+429|Ndimisa liloba ya sekele
+430|Lakisa
+431|Obosani liloba ya sekele?
+432|Fungola konti ya sika
+433|Zonga
+434|Koma kode na yo ya kozwa lisusu
+435|Soki obosani liloba ya sekele, kode oyo ezali kaka nzela moko ya kozwa lisusu bansango na yo. Koma yango mpe bomba yango esika ya kobatelama.
+436|Kopi
+437|Nakomi kode oyo esika ya kobatelama
+438|Kokoba
+439|Kokɔta
+440|Batela bozwi na yo
+441|Liloba ya sekele ya sika
+442|Kokɔta
+443|Fungola konti
+444|Kolongola konti oyo mpe bansango na yango nyonso na esaleli oyo? Koma liloba ya sekele mpo na kondimisa.
+445|Zela…
+446|Nkombo ya mosaleli to liloba ya sekele ezali malamu te.
+447|Nkombo ya mosaleli esengeli kozala na balɛtrɛ 3 kino 30.
+448|Nkombo oyo ya mosaleli ezali kala na esaleli oyo.
+449|Liloba ya sekele esengeli kozala na balɛtrɛ 8 to koleka.
+450|Maloba mibale ya sekele ekokani te.
+451|Kode ya kozwa lisusu ezali malamu te.
+452|Ekopiami
+453|Konti efungwami. Bansango na yo ebatelami.
+454|Liloba ya sekele ebongwani.
+455|Okɔti: {u}
+456|Mabaku ya mombongo pene na yo
+457|Sango ya sika mpe biteni ya leta ya mboka na yo, ezongisami sika ntango nyonso.
+458|Tala mabaku ya mboka na ngai
+459|Sango ya sikawa
+460|Luka etuluku ya mosala
+461|Luka etuluku ya mosala (ndakisa: bilanga, moi, motuka)
+462|Luka
+463|Biteni ya leta
+464|Ntango nyonso tala liboso likambo na esika ya leta liboso ya kotinda mbongo. Keba na litomba oyo "endimami".
+465|mabaku ya mombongo
+466|mabenga ya mombongo ya leta
+467|kotia mbongo
+468|kofungola mombongo
+469|Kopusa kotia mbongo
+470|Fungola mombongo
+471|Mabenga ya leta
+472|Kodefa mbongo na mombongo
+473|Mombongo na bikolo mosusu
+474|Na mokili ya zone

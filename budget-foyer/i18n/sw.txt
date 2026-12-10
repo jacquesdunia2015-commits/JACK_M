@@ -415,3 +415,61 @@
 414|Sarafu ya nchi
 415|Anza
 416|Imependekezwa kulingana na nchi yako: {c}
+417|Akaunti yangu
+418|Fungua akaunti kwa jina la mtumiaji na nenosiri: utavihitaji kufungua Kibo. Data yako imesimbwa kwenye kifaa hiki.
+419|Fungua akaunti yangu
+420|Hufungwa yenyewe baada ya dakika 5 bila kutumika.
+421|Funga
+422|Badilisha nenosiri
+423|Futa akaunti hii
+424|Kivinjari chako hakiwezi kusimba data: fungua Kibo kupitia https au sakinisha programu.
+425|Jina la mtumiaji
+426|Nenosiri la sasa
+427|Msimbo wa dharura
+428|Nenosiri
+429|Thibitisha nenosiri
+430|Onyesha
+431|Umesahau nenosiri?
+432|Fungua akaunti mpya
+433|Rudi
+434|Andika msimbo wako wa dharura
+435|Ukisahau nenosiri, msimbo huu ndiyo njia pekee ya kurejesha data yako. Uandike na uuweke mahali salama.
+436|Nakili
+437|Nimeandika msimbo huu mahali salama
+438|Endelea
+439|Ingia
+440|Linda bajeti yako
+441|Nenosiri jipya
+442|Ingia
+443|Fungua akaunti
+444|Futa akaunti hii na data yake yote kwenye kifaa hiki? Andika nenosiri lako kuthibitisha.
+445|Subiri…
+446|Jina la mtumiaji au nenosiri si sahihi.
+447|Jina la mtumiaji liwe na herufi 3 hadi 30.
+448|Jina hili la mtumiaji tayari lipo kwenye kifaa hiki.
+449|Nenosiri liwe na angalau herufi 8.
+450|Manenosiri mawili hayafanani.
+451|Msimbo wa dharura si sahihi.
+452|Imenakiliwa
+453|Akaunti imefunguliwa. Data yako imelindwa.
+454|Nenosiri limebadilishwa.
+455|Umeingia: {u}
+456|Fursa za biashara karibu nawe
+457|Habari za karibuni na vyanzo rasmi vya nchi yako, vinavyosasishwa kila mara.
+458|Ona fursa za nchi yangu
+459|Habari za moja kwa moja
+460|Tafuta sekta
+461|Tafuta sekta (k.m. kilimo, nishati ya jua, usafiri)
+462|Tafuta
+463|Vyanzo rasmi
+464|Kila mara thibitisha fursa kwa chanzo rasmi kabla ya kutuma pesa. Jihadhari na faida "zilizohakikishwa".
+465|fursa za biashara
+466|zabuni
+467|uwekezaji
+468|kuanzisha biashara
+469|Kukuza uwekezaji
+470|Anzisha biashara
+471|Ununuzi wa umma
+472|Mikopo kwa biashara
+473|Biashara ya nje
+474|Ngazi ya kanda

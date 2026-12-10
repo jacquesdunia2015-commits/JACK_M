@@ -415,3 +415,61 @@
 414|Local currency
 415|Start
 416|Suggested for your country: {c}
+417|My account
+418|Create an account with a username and a password: you will need them to open Kibo. Your data is encrypted on this device.
+419|Create my account
+420|Locks automatically after 5 minutes away.
+421|Lock
+422|Change password
+423|Delete this account
+424|Your browser does not support encryption: open Kibo over https or install the app.
+425|Username
+426|Current password
+427|Recovery code
+428|Password
+429|Confirm password
+430|Show
+431|Forgot your password?
+432|Create a new account
+433|Back
+434|Write down your recovery code
+435|If you forget your password, this code is the only way to get your data back. Write it down and keep it somewhere safe.
+436|Copy
+437|I have written this code down somewhere safe
+438|Continue
+439|Sign in
+440|Protect your budget
+441|New password
+442|Sign in
+443|Create account
+444|Delete this account and all its data from this device? Type your password to confirm.
+445|Please wait…
+446|Wrong username or password.
+447|The username must be 3 to 30 characters long.
+448|This username already exists on this device.
+449|The password must be at least 8 characters long.
+450|The two passwords do not match.
+451|Wrong recovery code.
+452|Copied
+453|Account created. Your data is protected.
+454|Password changed.
+455|Signed in: {u}
+456|Business opportunities near you
+457|The latest news and official sources for your country, updated continuously.
+458|See opportunities in my country
+459|Live news
+460|Search a sector
+461|Search a sector (e.g. farming, solar, transport)
+462|Search
+463|Official sources
+464|Always check an opportunity with an official source before sending any money. Beware of "guaranteed" gains.
+465|business opportunities
+466|tenders
+467|investment
+468|starting a business
+469|Investment promotion
+470|Start a business
+471|Public tenders
+472|Business financing
+473|Foreign trade
+474|Regional level

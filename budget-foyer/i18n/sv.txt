@@ -415,3 +415,61 @@
 414|Lokal valuta
 415|Börja
 416|Föreslagen för ditt land: {c}
+417|Mitt konto
+418|Skapa ett konto med användarnamn och lösenord: du behöver dem för att öppna Kibo. Dina uppgifter krypteras på den här enheten.
+419|Skapa mitt konto
+420|Låses automatiskt efter 5 minuters frånvaro.
+421|Lås
+422|Byt lösenord
+423|Radera det här kontot
+424|Din webbläsare stöder inte kryptering: öppna Kibo via https eller installera appen.
+425|Användarnamn
+426|Nuvarande lösenord
+427|Återställningskod
+428|Lösenord
+429|Bekräfta lösenordet
+430|Visa
+431|Glömt lösenordet?
+432|Skapa ett nytt konto
+433|Tillbaka
+434|Skriv ner din återställningskod
+435|Om du glömmer lösenordet är den här koden enda sättet att få tillbaka dina uppgifter. Skriv ner den och förvara den säkert.
+436|Kopiera
+437|Jag har skrivit ner koden på ett säkert ställe
+438|Fortsätt
+439|Logga in
+440|Skydda din budget
+441|Nytt lösenord
+442|Logga in
+443|Skapa konto
+444|Radera det här kontot och alla dess uppgifter från enheten? Skriv ditt lösenord för att bekräfta.
+445|Vänta…
+446|Fel användarnamn eller lösenord.
+447|Användarnamnet måste vara 3–30 tecken.
+448|Användarnamnet finns redan på den här enheten.
+449|Lösenordet måste ha minst 8 tecken.
+450|Lösenorden stämmer inte överens.
+451|Fel återställningskod.
+452|Kopierad
+453|Kontot har skapats. Dina uppgifter är skyddade.
+454|Lösenordet har ändrats.
+455|Inloggad: {u}
+456|Affärsmöjligheter nära dig
+457|Senaste nytt och officiella källor i ditt land, uppdateras löpande.
+458|Se möjligheter i mitt land
+459|Nyheter i realtid
+460|Sök en bransch
+461|Sök en bransch (t.ex. jordbruk, solenergi, transport)
+462|Sök
+463|Officiella källor
+464|Kontrollera alltid en möjlighet hos en officiell källa innan du skickar pengar. Se upp för ”garanterade” vinster.
+465|affärsmöjligheter
+466|upphandlingar
+467|investeringar
+468|starta företag
+469|Investeringsfrämjande
+470|Starta företag
+471|Offentlig upphandling
+472|Företagsfinansiering
+473|Utrikeshandel
+474|Regional nivå

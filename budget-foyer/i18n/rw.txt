@@ -415,3 +415,61 @@
 414|Ifaranga ryo mu gihugu
 415|Tangira
 416|Ryatoranyijwe hakurikijwe igihugu cyawe: {c}
+417|Konti yanjye
+418|Fungura konti ukoresheje izina ukoresha n'ijambo ry'ibanga: uzabikenera kugira ngo ufungure Kibo. Amakuru yawe abitswe mu ibanga kuri iki gikoresho.
+419|Fungura konti yanjye
+420|Rwifunga ubwarwo nyuma y'iminota 5 udahari.
+421|Funga
+422|Hindura ijambo ry'ibanga
+423|Siba iyi konti
+424|Mushakisha yawe ntishobora kubika amakuru mu ibanga: fungura Kibo kuri https cyangwa ushyireho porogaramu.
+425|Izina ukoresha
+426|Ijambo ry'ibanga usanzwe ukoresha
+427|Kode yo kugarura
+428|Ijambo ry'ibanga
+429|Emeza ijambo ry'ibanga
+430|Erekana
+431|Wibagiwe ijambo ry'ibanga?
+432|Fungura konti nshya
+433|Subira inyuma
+434|Andika kode yawe yo kugarura
+435|Niwibagirwa ijambo ry'ibanga, iyi kode ni yo nzira yonyine yo kugarura amakuru yawe. Yandike uyibike ahantu hizewe.
+436|Koporora
+437|Nanditse iyi kode ahantu hizewe
+438|Komeza
+439|Injira
+440|Rinda ingengo y'imari yawe
+441|Ijambo ry'ibanga rishya
+442|Injira
+443|Fungura konti
+444|Gusiba iyi konti n'amakuru yayo yose kuri iki gikoresho? Andika ijambo ry'ibanga ngo wemeze.
+445|Tegereza…
+446|Izina ukoresha cyangwa ijambo ry'ibanga si byo.
+447|Izina ukoresha rigomba kugira inyuguti 3 kugeza kuri 30.
+448|Iri zina ukoresha risanzwe riri kuri iki gikoresho.
+449|Ijambo ry'ibanga rigomba kugira nibura inyuguti 8.
+450|Amagambo y'ibanga yombi ntahuye.
+451|Kode yo kugarura si yo.
+452|Byakoporowe
+453|Konti yafunguwe. Amakuru yawe arinzwe.
+454|Ijambo ry'ibanga ryahinduwe.
+455|Winjiye: {u}
+456|Amahirwe y'ubucuruzi hafi yawe
+457|Amakuru mashya n'inzego zemewe zo mu gihugu cyawe, ahora avugururwa.
+458|Reba amahirwe yo mu gihugu cyanjye
+459|Amakuru y'ako kanya
+460|Shakisha urwego
+461|Shakisha urwego (urugero: ubuhinzi, ingufu z'izuba, ubwikorezi)
+462|Shakisha
+463|Inzego zemewe
+464|Buri gihe banza ugenzure amahirwe ku rwego rwemewe mbere yo kohereza amafaranga. Witondere inyungu "zizewe ijana ku ijana".
+465|amahirwe y'ubucuruzi
+466|amasoko ya Leta
+467|ishoramari
+468|gutangiza ubucuruzi
+469|Guteza imbere ishoramari
+470|Tangiza ubucuruzi
+471|Amasoko ya Leta
+472|Inguzanyo ku bucuruzi
+473|Ubucuruzi mpuzamahanga
+474|Ku rwego rw'akarere

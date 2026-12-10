@@ -282,6 +282,24 @@ tfoot td{border-top-color:var(--navy)}
 @media(prefers-reduced-motion:reduce){.logo3d,.logo3d img,.logo3d::after,.globe,.globe i{animation:none}}
 .wl{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 .w-strip{display:block;height:6px;margin:-22px -22px 8px;background:var(--f-world)}
+[hidden]{display:none!important}
+button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+#lock .in,#codeD .in{width:min(420px,88vw)}
+#lock.full::backdrop{background:var(--bg)}
+.lk-brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}.lk-brand img{border-radius:10px}
+.lk-err{color:var(--fred);min-height:1.3em;margin:0;font-weight:700;font-size:15px}
+.lk-show{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}.lk-show input{width:20px;min-height:20px}
+.lk-links{display:flex;flex-wrap:wrap;gap:0 18px}
+button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height:36px;text-decoration:underline;font-size:14px}
+.code{display:block;font:700 clamp(18px,5vw,24px)/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--wash);padding:14px;border-radius:8px;text-align:center;user-select:all;border:2px dashed var(--gold)}
+.lockb{min-height:36px;padding:4px 10px;font-size:14px}
+.opp #opBtn{font-size:17px;font-weight:700;padding:12px 20px;background:linear-gradient(90deg,#0a3161,#138808);border:0;box-shadow:0 4px 14px #0a316144}
+.op-live{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.op-live a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--wash);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;min-height:44px}
+.op-live a:hover{border-color:var(--fred)}
+.op-live a i{width:8px;height:8px;border-radius:50%;background:#e01e37;box-shadow:0 0 0 0 #e01e3799;animation:tkp 1.8s infinite;flex:none}
+.op-s{display:flex;gap:8px;margin-top:10px;max-width:40em}.op-s input{flex:1}
+.exch a em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--navy) 12%,transparent);color:var(--navy);margin-top:4px}
 </style>
 </head>
 <body>
@@ -296,7 +314,7 @@ tfoot td{border-top-color:var(--navy)}
 <div class="bar" style="margin:0">
 <label for="lang">Langue <select id="lang" style="width:auto"></select></label>
 <label for="cur">Monnaie <select id="cur" style="width:auto"></select></label>
-<span class="note" id="sync">Enregistré sur cet appareil</span>
+<span class="note" id="sync">Enregistré sur cet appareil</span><button class="ghost lockb" id="lockBtn" type="button" hidden title="Verrouiller" aria-label="Verrouiller">🔒 <span id="lockU"></span></button>
 </div>
 </div>
 </div>
@@ -489,6 +507,20 @@ tfoot td{border-top-color:var(--navy)}
 <h2>Investir en bourse</h2>
 <p class="warn">Informations pour apprendre, pas des conseils personnalisés : les cours montent et descendent, et vous pouvez perdre une partie de l'argent placé. N'investissez que l'argent dont vous n'aurez pas besoin avant 5 ans, après avoir constitué votre fonds d'urgence.</p>
 </div>
+<div class="panel opp" style="margin-top:20px">
+<h2>Opportunités d'affaires près de chez vous</h2>
+<p class="note">Les dernières nouvelles et les sources officielles de votre pays, mises à jour en continu.</p>
+<div class="bar"><button id="opBtn" type="button" aria-expanded="false" aria-controls="opBox"><span aria-hidden="true">🌍</span> Voir les opportunités de mon pays</button></div>
+<div id="opBox" hidden>
+<label class="wl" style="max-width:22em;margin-top:12px">Pays <select id="opC"></select></label>
+<h3 style="margin-top:16px">Actualités en direct</h3>
+<div class="op-live" id="opLive"></div>
+<form class="op-s" id="opS"><input id="opQ" type="search" aria-label="Rechercher un secteur" placeholder="Rechercher un secteur (ex. agriculture, solaire, transport)"><button type="submit">Chercher</button></form>
+<h3 style="margin-top:16px">Sources officielles</h3>
+<div class="exch" id="opOff"></div>
+<p class="warn" style="margin-top:14px">Vérifiez toujours une opportunité auprès d'une source officielle avant d'envoyer de l'argent. Méfiez-vous des gains « garantis ».</p>
+</div>
+</div>
 <div class="grid2b" style="margin-top:20px">
 <div class="panel">
 <h2>Simulateur de placement</h2>
@@ -532,6 +564,12 @@ tfoot td{border-top-color:var(--navy)}
 </section>
 
 <section id="compte" hidden>
+<div class="panel" id="accP" style="margin-top:20px">
+<h2>Mon compte</h2>
+<div id="accNo"><p>Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil.</p><div class="bar"><button id="accNew" type="button">Créer mon compte</button></div></div>
+<div id="accYes" hidden><p class="state ok" id="accWho"></p><p class="note">Verrouillage automatique après 5 minutes d'absence.</p><div class="bar"><button id="accLock" type="button">Verrouiller</button><button class="ghost" id="accPw" type="button">Changer le mot de passe</button><button class="ghost" id="accDel" type="button">Supprimer ce compte</button></div></div>
+<p class="note" id="accNoCry" hidden>Votre navigateur ne permet pas le chiffrement : ouvrez Kibo en https ou installez l'application.</p>
+</div>
 <div class="grid2b">
 <div class="panel">
 <h2>Votre abonnement</h2>
@@ -569,6 +607,20 @@ tfoot td{border-top-color:var(--navy)}
 </div>
 </main>
 <dialog id="welcome"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Bienvenue sur Kibo</h2><p>Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.</p><label class="wl">Langue <select id="wLang"></select></label><label class="wl">Monnaie locale <select id="wCur"></select></label><p class="note" id="wDet"></p><div class="bar"><button id="wGo">Commencer</button></div></div></dialog>
+<dialog id="lock"><form class="in" id="lkF" novalidate><span class="w-strip" aria-hidden="true"></span>
+<div class="lk-brand"><img src="icons/icon.svg" width="40" height="40" alt="">Kibo</div>
+<h2 id="lkH"></h2><p class="note" id="lkP"></p>
+<label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
+<label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
+<label class="wl" id="lkRL">Code de secours <input id="lkR" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+<label class="wl" id="lkWL"><span id="lkWT">Mot de passe</span> <input id="lkW" type="password" autocomplete="current-password"></label>
+<label class="wl" id="lkCL">Confirmer le mot de passe <input id="lkC" type="password" autocomplete="new-password"></label>
+<label class="lk-show"><input type="checkbox" id="lkS"> Afficher</label>
+<p class="lk-err" id="lkE" role="alert"></p>
+<div class="bar"><button id="lkGo" type="submit"></button><button type="button" class="ghost" id="lkX"></button></div>
+<div class="lk-links"><button type="button" class="link" id="lkForgot">Mot de passe oublié ?</button><button type="button" class="link" id="lkNew">Créer un nouveau compte</button><button type="button" class="link" id="lkBack">Retour</button></div>
+</form></dialog>
+<dialog id="codeD"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Notez votre code de secours</h2><p>Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.</p><output class="code" id="cdV"></output><div class="bar"><button class="ghost" id="cdCopy" type="button">Copier</button></div><label class="lk-show"><input type="checkbox" id="cdOk"> J'ai noté ce code dans un endroit sûr</label><div class="bar"><button id="cdGo" type="button" disabled>Continuer</button></div></div></dialog>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
 <div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Annuler</button></div>
 
@@ -670,8 +722,27 @@ function sample(cur){cur=CUR[cur]?cur:curFor(LANG);const L=v=>loc(v,cur);
 }
 function blank(cur){return {v:1,sample:false,cur:cur||curFor(LANG),target:20,model:S&&S.model||'50/30/20',custom:S&&S.custom,updated:Date.now(),inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:0,freq:'mois'}],exp:CAT.slice(0,8).map(([cat])=>({id:uid(),cat,name:'',amt:0,freq:cat==='nourriture'||cat==='eau'?'jour':cat==='scolarite'?'trimestre':'mois'})),jr:[],debts:[],ton:S&&S.ton||[],goals:[['Fonds d\'urgence',30,0],['Business',25,0],['Études',15,0],['Véhicule',15,0],['Maison',15,0]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),proj:{m1:0,m2:0,rate:0,grow:0,dispo:0}}}
 function norm(s){const d=sample();if(!s||typeof s!=='object')return d;for(const k of ['inc','exp','jr','goals','debts','ton'])if(!Array.isArray(s[k]))s[k]=[];s.proj=Object.assign({m1:0,m2:0,rate:0,grow:0,dispo:0},s.proj||{});s.inv=Object.assign({a:0,m:0,r:7,y:10,p:0,n:0,c:1,d:0,s:0},s.inv||{});if(!CUR[s.cur])s.cur=curFor(LANG);if(!(s.target>0))s.target=20;if(!s.model)s.model='50/30/20';return s}
-let FIRSTRUN=false;try{FIRSTRUN=!localStorage.getItem(KEY)&&!localStorage.getItem('budget-foyer-accueil')}catch(e){}
-let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=sample()}
+/* ---- comptes : nom d'utilisateur + mot de passe ; données chiffrées (AES-GCM) sur l'appareil ---- */
+const ACK='kibo-comptes',DPRE='kibo-donnees-',IT=210000;
+const CRY=!!(window.crypto&&crypto.subtle&&window.isSecureContext!==false);
+let ACCS={list:[],last:''};try{ACCS=Object.assign(ACCS,JSON.parse(localStorage.getItem(ACK))||{})}catch(e){}
+let ACC=null,DK=null,encQ=Promise.resolve();
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let r='';for(const x of new Uint8Array(u))r+=String.fromCharCode(x);return btoa(r)};
+const ub=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function kek(secret,salt,it){const k=await crypto.subtle.importKey('raw',te.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['wrapKey','unwrapKey'])}
+async function wrapK(dk,secret,it){const sa=rnd(16),iv=rnd(12);const w=await crypto.subtle.wrapKey('raw',dk,await kek(secret,sa,it),{name:'AES-GCM',iv});return {s:b64(sa),iv:b64(iv),w:b64(w)}}
+async function unwrapK(o,secret,it){return crypto.subtle.unwrapKey('raw',ub(o.w),await kek(secret,ub(o.s),it),{name:'AES-GCM',iv:ub(o.iv)},{name:'AES-GCM'},true,['encrypt','decrypt'])}
+async function encS(obj){const iv=rnd(12);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},DK,te.encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
+async function decS(o){return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},DK,ub(o.ct))))}
+const saveAccs=()=>{try{localStorage.setItem(ACK,JSON.stringify(ACCS))}catch(e){}};
+const findAcc=u=>ACCS.list.find(a=>a.user.trim().toLowerCase()===String(u).trim().toLowerCase());
+const rcNorm=c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const newRC=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...rnd(16)].map(x=>A[x%32]).join('').match(/.{4}/g).join('-')};
+function persist(){if(ACC&&DK){const id=ACC.id,snap=JSON.parse(JSON.stringify(S));encQ=encQ.then(async()=>{const o=await encS(snap);if(ACC&&ACC.id===id)localStorage.setItem(DPRE+id,JSON.stringify(o))}).catch(()=>{})}else if(!ACCS.list.length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+let FIRSTRUN=false;try{FIRSTRUN=!localStorage.getItem(KEY)&&!localStorage.getItem('budget-foyer-accueil')&&!ACCS.list.length}catch(e){}
+let S;try{S=ACCS.list.length?sample():norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=sample()}
 if(!S.inc.length&&!S.exp.length&&S.sample!==false)S=sample();
 
 const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
@@ -688,22 +759,22 @@ function saveAmt(){const p=S.proj;const a=(num(p.m1)+num(p.m2))/((num(p.m1)&&num
 
 /* ---- persistence ---- */
 let db=null,ref=null,ready=false,busy=false,again=false,timer=0;
-function save(){S.updated=Date.now();S.touched=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,800)}
-async function push(){if(!ready||!ref)return;if(busy){again=true;return}busy=true;try{await ref.set({json:JSON.stringify(S),updated:S.updated});$('sync').textContent=T('Enregistré dans votre compte')}catch(e){$('sync').textContent=T('Enregistré sur cet appareil seulement')}busy=false;if(again){again=false;push()}}
-(async()=>{try{
+function save(){S.updated=Date.now();S.touched=true;persist();clearTimeout(timer);timer=setTimeout(push,800)}
+async function push(){if(!ready||!ref)return;if(busy){again=true;return}busy=true;try{await ref.set(ACC&&DK?{enc:JSON.stringify(await encS(S)),updated:S.updated}:{json:JSON.stringify(S),updated:S.updated});$('sync').textContent=T('Enregistré dans votre compte')}catch(e){$('sync').textContent=T('Enregistré sur cet appareil seulement')}busy=false;if(again){again=false;push()}}
+async function cloudInit(){try{
   if(!window.claude||!window.claude.use)return;
   const u=await window.claude.use('user');db=await window.claude.use('db');if(!db||!u)return;
-  const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/budget');
+  const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/'+(ACC?'kibo-'+ACC.id:'budget'));
   const t=setTimeout(()=>{$('sync').textContent=T('Compte injoignable, enregistré sur cet appareil')},10000);
   const snap=await ref.get();clearTimeout(t);
-  if(snap.exists){const d=snap.data();if(d&&d.json){const s=norm(JSON.parse(d.json));if(!S.touched||(s.updated||0)>=(S.updated||0)){S=s;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll()}}}
+  if(snap.exists){const d=snap.data();const raw=d&&(ACC&&DK?(d.enc?await decS(JSON.parse(d.enc)):null):d.json?JSON.parse(d.json):null);if(raw){const s=norm(raw);if(!S.touched||(s.updated||0)>=(S.updated||0)){S=s;persist();renderAll()}}}
   ready=true;$('sync').textContent=T('Enregistré dans votre compte');
   if(S.touched&&(!snap.exists||(S.updated||0)>((snap.data()||{}).updated||0)))push();
-}catch(e){ready=false}})();
+}catch(e){ready=false}}
 
 /* ---- undo ---- */
 let undoFn=null,tt=0;
-function toast(msg,fn){undoFn=fn;$('toastT').textContent=msg;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undoFn=null},6000)}
+function toast(msg,fn){undoFn=fn;$('undo').hidden=!fn;$('toastT').textContent=msg;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undoFn=null},6000)}
 $('undo').onclick=()=>{if(undoFn){undoFn();save();renderAll()}$('toast').hidden=true};
 function del(list,id,label){const arr=S[list];const i=arr.findIndex(x=>x.id===id);if(i<0)return;const [it]=arr.splice(i,1);save();renderAll();toast(T(label),()=>arr.splice(i,0,it))}
 
@@ -1022,7 +1093,7 @@ function setLang(l){
   LANG=l;try{localStorage.setItem(LK,l)}catch(e){}
   if(S.sample&&!S.touched)S=sample(curFor(l));
   rCur();
-  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();rFlags();
+  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();rFlags();if(!$('opBox').hidden)rOpp();
 }
 
 /* Drapeaux : 20 premiers pays + pays d'origine. Un clic choisit la langue et la monnaie du pays. */
@@ -1078,13 +1149,130 @@ setInterval(()=>{if(document.hidden)return;i=(i+1)%ks.length;const nx=top===a?b:
 $('lang').value=LANG;$('lang').onchange=e=>setLang(e.target.value);
 applyStatic();rModelOpts();rTips();
 renderAll();route();rFlags();getFX();getTrend();
+
+/* ---- opportunités d'affaires locales : actualités en direct + sources officielles ---- */
+const OPT={inv:'Promotion des investissements',cre:'Créer son entreprise',ten:'Marchés publics',fin:'Financement des entreprises',exp:'Commerce extérieur',reg:'Échelle régionale'};
+const OPP={
+RW:[['inv','Rwanda Development Board','rdb.rw'],['ten','Umucyo (e-procurement)','umucyo.gov.rw'],['fin','Development Bank of Rwanda','brd.rw'],['cre','Private Sector Federation','psf.org.rw']],
+CD:[['inv','ANAPI','investindrc.cd'],['cre','Guichet unique de création d\'entreprise','guichetunique.cd'],['ten','ARMP','armp-rdc.org']],
+BI:[['inv','Agence de développement du Burundi','investburundi.bi']],
+KE:[['inv','KenInvest','invest.go.ke'],['cre','Business Registration Service','brs.go.ke'],['ten','Public Procurement Information Portal','tenders.go.ke'],['fin','KEPSA','kepsa.or.ke']],
+TZ:[['inv','Tanzania Investment Centre','tic.go.tz'],['cre','BRELA','brela.go.tz'],['ten','NeST','nest.go.tz']],
+UG:[['inv','Uganda Investment Authority','ugandainvest.go.ug'],['cre','URSB','ursb.go.ug']],
+NG:[['inv','NIPC','nipc.gov.ng'],['cre','Corporate Affairs Commission','cac.gov.ng'],['ten','Bureau of Public Procurement','bpp.gov.ng']],
+SN:[['inv','APIX','investinsenegal.com']],CI:[['inv','CEPICI','cepici.gouv.ci']],
+ZA:[['inv','InvestSA','investsa.gov.za'],['cre','CIPC','cipc.co.za'],['ten','eTenders','etenders.gov.za']],
+FR:[['inv','Business France','businessfrance.fr'],['fin','Bpifrance','bpifrance.fr'],['cre','Guichet des formalités','formalites.entreprises.gouv.fr'],['ten','BOAMP','boamp.fr']],
+BE:[['inv','hub.brussels','hub.brussels'],['inv','Flanders Investment & Trade','flandersinvestmentandtrade.com'],['exp','AWEX','awex.be']],
+DE:[['inv','Germany Trade & Invest','gtai.de'],['cre','Existenzgründungsportal','existenzgruender.de'],['ten','service.bund.de','service.bund.de']],
+GB:[['inv','great.gov.uk','great.gov.uk'],['cre','Set up a business','gov.uk/set-up-business'],['ten','Find a Tender','find-tender.service.gov.uk']],
+US:[['cre','U.S. Small Business Administration','sba.gov'],['inv','SelectUSA','selectusa.gov'],['ten','SAM.gov','sam.gov']],
+CA:[['inv','Invest in Canada','investcanada.ca'],['fin','BDC','bdc.ca'],['ten','CanadaBuys','canadabuys.canada.ca']],
+CN:[['inv','Invest in China (MOFCOM)','fdi.gov.cn'],['exp','CCPIT','ccpit.org']],
+IN:[['inv','Invest India','investindia.gov.in'],['cre','Startup India','startupindia.gov.in'],['ten','GeM','gem.gov.in']],
+JP:[['inv','JETRO','jetro.go.jp']],KR:[['inv','Invest Korea','investkorea.org']],
+CH:[['inv','Switzerland Global Enterprise','s-ge.com'],['cre','EasyGov','easygov.swiss'],['ten','simap.ch','simap.ch']],
+NL:[['inv','RVO','rvo.nl'],['cre','KVK','kvk.nl'],['ten','TenderNed','tenderned.nl']],
+IT:[['exp','ICE','ice.it'],['inv','Invitalia','invitalia.it']],
+ES:[['exp','ICEX','icex.es'],['inv','Invest in Spain','investinspain.org']],
+SE:[['exp','Business Sweden','business-sweden.com'],['cre','Verksamt','verksamt.se']],
+NO:[['fin','Innovation Norway','innovasjonnorge.no'],['cre','Altinn','altinn.no']],
+DK:[['inv','Invest in Denmark','investindk.com'],['cre','Virk','virk.dk']],
+AE:[['inv','Invest in Dubai','investindubai.gov.ae'],['inv','ADIO Abu Dhabi','investinabudhabi.ae']],
+SA:[['inv','Ministry of Investment','misa.gov.sa'],['ten','Etimad','etimad.sa']],
+BR:[['exp','ApexBrasil','apexbrasil.com.br'],['cre','Sebrae','sebrae.com.br'],['ten','Compras.gov.br','compras.gov.br']],
+MX:[['inv','Secretaría de Economía','gob.mx/se'],['fin','Nacional Financiera','nafin.com']],
+AU:[['inv','Austrade','austrade.gov.au'],['cre','business.gov.au','business.gov.au'],['ten','AusTender','tenders.gov.au']]};
+const AFR='CD CG CM GA TD CF GQ SN CI ML BF NE TG BJ GW GN RW BI TZ KE UG NG ZA GH ET MW ZM ZW MZ AO MG SS SD SO DJ ER MA DZ TN EG LY MR LR SL GM CV ST NA BW LS SZ KM SC MU'.split(' ');
+const EAC='RW BI TZ KE UG SS CD SO'.split(' ');
+const GNL={fr:'fr',en:'en',es:'es',pt:'pt-BR',it:'it',de:'de',nl:'nl',ru:'ru',zh:'zh-CN',hi:'hi',ar:'ar',ja:'ja',ko:'ko',sv:'sv',nb:'no',da:'da',sw:'sw',rw:'en',rn:'fr',ln:'fr'};
+let opC=COUNTRY||'';
+function rOpp(){
+  const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();const nm=k=>dn?dn.of(k):k;
+  const all=[...new Set([...Object.keys(OPP),...Object.keys(CC).filter(k=>/^[A-Z]{2}$/.test(k))])].sort((a,b)=>nm(a).localeCompare(nm(b)));
+  if(!opC||!all.includes(opC))opC=all.includes(COUNTRY)?COUNTRY:'RW';
+  $('opC').innerHTML=all.map(k=>`<option value="${k}">${esc(nm(k))}</option>`).join('');$('opC').value=opC;
+  const hl=GNL[LANG]||'en',gl=opC,cn=nm(opC);
+  const news=q=>`https://news.google.com/search?q=${encodeURIComponent(q+' '+cn)}&hl=${hl}&gl=${gl}&ceid=${gl}:${hl.split('-')[0]}`;
+  $('opLive').innerHTML=[["opportunités d'affaires"],["appels d'offres"],['investissement'],['création d\'entreprise']].map(([q])=>`<a href="${esc(news(T(q)))}" target="_blank" rel="noopener"><i></i>${esc(T(q))} · ${esc(cn)}</a>`).join('');
+  $('opS').dataset.u=news('');
+  let off=(OPP[opC]||[]).slice();
+  if(AFR.includes(opC)){if(EAC.includes(opC))off.push(['reg','East African Community','eac.int']);off.push(['reg','AfCFTA / ZLECAf','au-afcfta.org'],['fin','Afreximbank','afreximbank.com'],['fin','African Development Bank','afdb.org'])}
+  else off.push(['inv','World Bank – B-READY','worldbank.org/en/businessready']);
+  $('opOff').innerHTML=off.map(([t,n,d])=>`<a href="https://${esc(d)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span><br><em>${esc(T(OPT[t]))}</em></a>`).join('');
+}
+$('opBtn').onclick=()=>{const o=$('opBox').hidden;$('opBox').hidden=!o;$('opBtn').setAttribute('aria-expanded',String(o));if(o){rOpp();$('opBox').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+$('opC').onchange=e=>{opC=e.target.value;rOpp()};
+$('opS').onsubmit=e=>{e.preventDefault();const q=$('opQ').value.trim();if(!q)return;const cn=$('opC').selectedOptions[0]?.textContent||'';const hl=GNL[LANG]||'en';
+  window.open(`https://news.google.com/search?q=${encodeURIComponent(q+' '+cn)}&hl=${hl}&gl=${opC}&ceid=${opC}:${hl.split('-')[0]}`,'_blank','noopener')};
+/* ---- comptes : écrans ---- */
+let LKM='login',LKO={};
+const LKF=['lkUL','lkOL','lkRL','lkWL','lkCL'];
+function openLk(m,o={}){LKM=m;LKO=o;const D=$('lock');$('lkE').textContent='';['lkU','lkO','lkR','lkW','lkC'].forEach(k=>$(k).value='');$('lkS').checked=false;['lkO','lkW','lkC'].forEach(k=>$(k).type='password');
+  const show={login:['lkUL','lkWL'],create:['lkUL','lkWL','lkCL'],forgot:['lkUL','lkRL','lkWL','lkCL'],change:['lkOL','lkWL','lkCL'],del:['lkOL']}[m];
+  LKF.forEach(k=>$(k).hidden=!show.includes(k));
+  $('lkH').textContent=T({login:'Connexion',create:o.intro?'Protégez votre budget':'Créer un nouveau compte',forgot:'Mot de passe oublié ?',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
+  $('lkP').textContent=m==='create'?T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil."):m==='del'?T('Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.'):'';
+  $('lkWT').textContent=T(m==='login'?'Mot de passe':m==='create'?'Mot de passe':'Nouveau mot de passe');
+  $('lkW').autocomplete=m==='login'?'current-password':'new-password';
+  $('lkGo').textContent=T({login:'Se connecter',create:'Créer le compte',forgot:'Changer le mot de passe',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
+  const locked=!ACC&&ACCS.list.length>0;
+  $('lkX').hidden=locked;$('lkX').textContent=T(o.intro||m==='create'?'Plus tard':'Annuler');
+  $('lkForgot').hidden=m!=='login';$('lkNew').hidden=m!=='login';$('lkBack').hidden=!(locked&&m!=='login');
+  D.classList.toggle('full',locked);
+  if(m==='login'||m==='forgot'){const a=ACCS.list.find(x=>x.id===ACCS.last)||ACCS.list[0];if(a)$('lkU').value=a.user}
+  if(!CRY)$('lkE').textContent=T("Votre navigateur ne permet pas le chiffrement : ouvrez Kibo en https ou installez l'application.");
+  if(!D.open)D.showModal();
+  setTimeout(()=>{const f=[...D.querySelectorAll('label:not([hidden]) input')].find(i=>!i.value);(f||$('lkGo')).focus()},30);
+}
+$('lock').addEventListener('cancel',e=>{if(!ACC&&ACCS.list.length)e.preventDefault()});
+$('lkX').onclick=()=>$('lock').close();
+$('lkForgot').onclick=()=>openLk('forgot');$('lkNew').onclick=()=>openLk('create');$('lkBack').onclick=()=>openLk('login');
+$('lkS').onchange=e=>['lkO','lkW','lkC'].forEach(k=>$(k).type=e.target.checked?'text':'password');
+function pwOk(){const w=$('lkW').value;if(w.length<8)return T('Le mot de passe doit contenir au moins 8 caractères.');if(w!==$('lkC').value)return T('Les deux mots de passe ne sont pas identiques.');return ''}
+async function enter(a){ACC=a;const raw=localStorage.getItem(DPRE+a.id);S=raw?norm(await decS(JSON.parse(raw))):sample();ACCS.last=a.id;saveAccs();renderAll();updAcc();cloudInit()}
+function showCode(rc){return new Promise(res=>{$('cdV').textContent=rc;$('cdOk').checked=false;$('cdGo').disabled=true;$('codeD').showModal();$('cdGo').onclick=()=>{$('codeD').close();res()}})}
+$('codeD').addEventListener('cancel',e=>e.preventDefault());
+$('cdOk').onchange=e=>$('cdGo').disabled=!e.target.checked;
+$('cdCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('cdV').textContent);$('cdCopy').textContent=T('Copié')}catch(e){}};
+$('lkF').onsubmit=async e=>{e.preventDefault();if(!CRY)return;const E=$('lkE'),G=$('lkGo'),lab=G.textContent;E.textContent='';G.disabled=true;G.textContent=T('Patientez…');
+  try{
+  if(LKM==='login'){const a=findAcc($('lkU').value);let dk=null;if(a){try{dk=await unwrapK(a.p,$('lkW').value,a.it)}catch(x){}}
+    if(!dk){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}DK=dk;$('lock').close();await enter(a)}
+  else if(LKM==='create'){const u=$('lkU').value.trim();if(u.length<3||u.length>30){E.textContent=T("Le nom d'utilisateur doit contenir de 3 à 30 caractères.");return}
+    if(findAcc(u)){E.textContent=T("Ce nom d'utilisateur existe déjà sur cet appareil.");return}const er=pwOk();if(er){E.textContent=er;return}
+    const migrate=!ACC&&!ACCS.list.length,dk=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),rc=newRC();
+    const a={id:uid(),user:u,it:IT,p:await wrapK(dk,$('lkW').value,IT),r:await wrapK(dk,rcNorm(rc),IT),created:Date.now()};
+    ACCS.list.push(a);ACCS.last=a.id;saveAccs();$('lock').close();DK=dk;ACC=a;
+    if(!migrate)S=sample(curFor(LANG));persist();await encQ;if(migrate){try{localStorage.removeItem(KEY)}catch(x){}}
+    renderAll();updAcc();await showCode(rc);toast(T('Compte créé. Vos données sont protégées.'));cloudInit()}
+  else if(LKM==='forgot'){const a=findAcc($('lkU').value);let dk=null;if(a){try{dk=await unwrapK(a.r,rcNorm($('lkR').value),a.it)}catch(x){}}
+    if(!dk){E.textContent=T('Code de secours incorrect.');return}const er=pwOk();if(er){E.textContent=er;return}
+    a.p=await wrapK(dk,$('lkW').value,a.it);saveAccs();DK=dk;$('lock').close();await enter(a);toast(T('Mot de passe modifié.'))}
+  else if(LKM==='change'){let ok=false;try{await unwrapK(ACC.p,$('lkO').value,ACC.it);ok=true}catch(x){}
+    if(!ok){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}const er=pwOk();if(er){E.textContent=er;return}
+    ACC.p=await wrapK(DK,$('lkW').value,ACC.it);saveAccs();$('lock').close();toast(T('Mot de passe modifié.'))}
+  else if(LKM==='del'){let ok=false;try{await unwrapK(ACC.p,$('lkO').value,ACC.it);ok=true}catch(x){}
+    if(!ok){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}
+    try{localStorage.removeItem(DPRE+ACC.id)}catch(x){}ACCS.list=ACCS.list.filter(x=>x.id!==ACC.id);if(ACCS.last===ACC.id)ACCS.last='';saveAccs();location.reload()}
+  }catch(x){E.textContent=String(x&&x.message||x)}finally{G.disabled=false;if(G.textContent===T('Patientez…'))G.textContent=lab}
+};
+function updAcc(){const y=!!ACC;$('accNo').hidden=y||!CRY;$('accYes').hidden=!y;$('accNoCry').hidden=CRY;$('lockBtn').hidden=!y;
+  if(y){$('accWho').textContent=T('Connecté : {u}',{u:ACC.user});$('lockU').textContent=ACC.user}}
+const lockNow=()=>{if(ACC)location.reload()};
+$('accNew').onclick=()=>openLk('create');$('accLock').onclick=lockNow;$('lockBtn').onclick=lockNow;
+$('accPw').onclick=()=>openLk('change');$('accDel').onclick=()=>openLk('del');
+let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(ACC&&hidAt&&Date.now()-hidAt>5*60e3)lockNow()});
+updAcc();
+if(ACCS.list.length)openLk('login');else cloudInit();
+
 /* Premier lancement : l'utilisateur confirme ou choisit sa langue et sa monnaie locale (proposées selon son pays). */
 (()=>{const W=$('welcome');if(!FIRSTRUN||!W.showModal)return;
 const fill=()=>{$('wLang').innerHTML=$('lang').innerHTML;$('wLang').value=LANG;$('wCur').innerHTML=$('cur').innerHTML;$('wCur').value=S.cur;
   const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();
   $('wDet').textContent=COUNTRY&&CC[COUNTRY]?T('Proposée selon votre pays : {c}',{c:(dn?dn.of(COUNTRY):COUNTRY)+' · '+CC[COUNTRY]}):''};
 $('wLang').onchange=e=>{$('lang').value=e.target.value;setLang(e.target.value);fill()};
-$('wGo').onclick=()=>{const c=$('wCur').value;if(c&&CUR[c]&&c!==S.cur){$('cur').value=c;$('cur').onchange({target:$('cur')})}try{localStorage.setItem('budget-foyer-accueil','1')}catch(e){}W.close()};
+$('wGo').onclick=()=>{const c=$('wCur').value;if(c&&CUR[c]&&c!==S.cur){$('cur').value=c;$('cur').onchange({target:$('cur')})}try{localStorage.setItem('budget-foyer-accueil','1')}catch(e){}W.close();if(CRY&&!ACCS.list.length)openLk('create',{intro:true})};
 W.addEventListener('cancel',()=>{try{localStorage.setItem('budget-foyer-accueil','1')}catch(e){}});
 fill();W.showModal()})();
 

@@ -415,3 +415,61 @@
 414|Moneda local
 415|Empezar
 416|Sugerida según su país: {c}
+417|Mi cuenta
+418|Cree una cuenta con un nombre de usuario y una contraseña: los necesitará para abrir Kibo. Sus datos se cifran en este dispositivo.
+419|Crear mi cuenta
+420|Bloqueo automático tras 5 minutos de ausencia.
+421|Bloquear
+422|Cambiar la contraseña
+423|Eliminar esta cuenta
+424|Su navegador no permite el cifrado: abra Kibo en https o instale la aplicación.
+425|Nombre de usuario
+426|Contraseña actual
+427|Código de recuperación
+428|Contraseña
+429|Confirmar la contraseña
+430|Mostrar
+431|¿Olvidó su contraseña?
+432|Crear una cuenta nueva
+433|Volver
+434|Anote su código de recuperación
+435|Si olvida su contraseña, este código es la única forma de recuperar sus datos. Escríbalo y guárdelo en un lugar seguro.
+436|Copiar
+437|He anotado este código en un lugar seguro
+438|Continuar
+439|Iniciar sesión
+440|Proteja su presupuesto
+441|Nueva contraseña
+442|Iniciar sesión
+443|Crear la cuenta
+444|¿Eliminar esta cuenta y todos sus datos de este dispositivo? Escriba su contraseña para confirmar.
+445|Espere…
+446|Nombre de usuario o contraseña incorrectos.
+447|El nombre de usuario debe tener entre 3 y 30 caracteres.
+448|Este nombre de usuario ya existe en este dispositivo.
+449|La contraseña debe tener al menos 8 caracteres.
+450|Las dos contraseñas no coinciden.
+451|Código de recuperación incorrecto.
+452|Copiado
+453|Cuenta creada. Sus datos están protegidos.
+454|Contraseña cambiada.
+455|Conectado: {u}
+456|Oportunidades de negocio cerca de usted
+457|Las últimas noticias y las fuentes oficiales de su país, actualizadas continuamente.
+458|Ver las oportunidades de mi país
+459|Noticias en directo
+460|Buscar un sector
+461|Buscar un sector (p. ej. agricultura, solar, transporte)
+462|Buscar
+463|Fuentes oficiales
+464|Verifique siempre una oportunidad con una fuente oficial antes de enviar dinero. Desconfíe de las ganancias «garantizadas».
+465|oportunidades de negocio
+466|licitaciones
+467|inversión
+468|creación de empresas
+469|Promoción de inversiones
+470|Crear su empresa
+471|Contratación pública
+472|Financiación de empresas
+473|Comercio exterior
+474|Nivel regional
