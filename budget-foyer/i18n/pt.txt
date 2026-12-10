@@ -410,3 +410,8 @@
 409|Sobe
 410|Desce
 411|Verde: a moeda sobe. Vermelho: desce (num dia).
+412|Bem-vindo ao Kibo
+413|Escolha o seu idioma e a sua moeda local. Todos os seus valores ficarão nesta moeda. Pode alterá-la a qualquer momento, no topo do ecrã.
+414|Moeda local
+415|Começar
+416|Sugerida para o seu país: {c}

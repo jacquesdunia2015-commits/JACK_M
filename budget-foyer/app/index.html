@@ -280,6 +280,8 @@ tfoot td{border-top-color:var(--navy)}
 [dir=rtl] .globe i{animation-direction:reverse}
 @media(max-width:600px){.logo3d,.logo3d img,.globe{width:44px;height:44px}.globe i{background-size:66px 100%}@keyframes groll{to{background-position:-66px 0}}}
 @media(prefers-reduced-motion:reduce){.logo3d,.logo3d img,.logo3d::after,.globe,.globe i{animation:none}}
+.wl{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.w-strip{display:block;height:6px;margin:-22px -22px 8px;background:var(--f-world)}
 </style>
 </head>
 <body>
@@ -566,6 +568,7 @@ tfoot td{border-top-color:var(--navy)}
 <footer style="margin-top:28px"><a href="guide.html" id="guideLink" style="color:var(--ink);font-weight:700">Guide d'utilisation</a> · Repère utilisé : la règle 50/30/20 (besoins, envies, épargne). Mois moyen = 30,4 jours. Projections indicatives, sans garantie de rendement.</footer>
 </div>
 </main>
+<dialog id="welcome"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Bienvenue sur Kibo</h2><p>Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.</p><label class="wl">Langue <select id="wLang"></select></label><label class="wl">Monnaie locale <select id="wCur"></select></label><p class="note" id="wDet"></p><div class="bar"><button id="wGo">Commencer</button></div></div></dialog>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
 <div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Annuler</button></div>
 
@@ -616,7 +619,8 @@ const TRK='budget-foyer-tendance';let TR=null;try{TR=JSON.parse(localStorage.get
 const rate=k=>(FX&&FX.r&&FX.r[k])||(CUR[k]||CUR.USD)[1];
 let TZ='';try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 const COUNTRY=(()=>{const c=TZC[TZ.split('/').pop()];if(c)return c;for(const x of navigator.languages||[navigator.language||'']){const m=/[-_]([A-Za-z]{2})$/.exec(x);if(m&&CC[m[1].toUpperCase()])return m[1].toUpperCase()}return ''})();
-function curFor(l){const r=LREG[l]||LREG.fr;if(COUNTRY&&r.c.split(' ').includes(COUNTRY))return CC[COUNTRY];return CC[TZ.startsWith('Africa/')&&r.a?r.a:r.w]}
+const CPK='budget-foyer-monnaie';
+function curFor(l){try{const v=localStorage.getItem(CPK);if(v&&CUR[v])return v}catch(e){}const r=LREG[l]||LREG.fr;if(COUNTRY&&r.c.split(' ').includes(COUNTRY))return CC[COUNTRY];return CC[TZ.startsWith('Africa/')&&r.a?r.a:r.w]}
 // monnaies de la langue en premier dans le menu
 function curList(l){const r=LREG[l]||LREG.fr;const mine=[...new Set(r.c.split(' ').map(c=>CC[c]))];return [mine,Object.keys(CUR).filter(k=>!mine.includes(k))]}
 // adapte un montant de l'exemple (en $) à la monnaie : 2 chiffres significatifs
@@ -666,6 +670,7 @@ function sample(cur){cur=CUR[cur]?cur:curFor(LANG);const L=v=>loc(v,cur);
 }
 function blank(cur){return {v:1,sample:false,cur:cur||curFor(LANG),target:20,model:S&&S.model||'50/30/20',custom:S&&S.custom,updated:Date.now(),inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:0,freq:'mois'}],exp:CAT.slice(0,8).map(([cat])=>({id:uid(),cat,name:'',amt:0,freq:cat==='nourriture'||cat==='eau'?'jour':cat==='scolarite'?'trimestre':'mois'})),jr:[],debts:[],ton:S&&S.ton||[],goals:[['Fonds d\'urgence',30,0],['Business',25,0],['Études',15,0],['Véhicule',15,0],['Maison',15,0]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),proj:{m1:0,m2:0,rate:0,grow:0,dispo:0}}}
 function norm(s){const d=sample();if(!s||typeof s!=='object')return d;for(const k of ['inc','exp','jr','goals','debts','ton'])if(!Array.isArray(s[k]))s[k]=[];s.proj=Object.assign({m1:0,m2:0,rate:0,grow:0,dispo:0},s.proj||{});s.inv=Object.assign({a:0,m:0,r:7,y:10,p:0,n:0,c:1,d:0,s:0},s.inv||{});if(!CUR[s.cur])s.cur=curFor(LANG);if(!(s.target>0))s.target=20;if(!s.model)s.model='50/30/20';return s}
+let FIRSTRUN=false;try{FIRSTRUN=!localStorage.getItem(KEY)&&!localStorage.getItem('budget-foyer-accueil')}catch(e){}
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=sample()}
 if(!S.inc.length&&!S.exp.length&&S.sample!==false)S=sample();
 
@@ -809,7 +814,7 @@ function refresh(){
 }
 function renderAll(){if(!Array.isArray(S.ton))S.ton=[];S.inv=Object.assign({a:0,m:0,r:7,y:10,p:0,n:0,c:1,d:0,s:0},S.inv||{});$('cur').value=S.cur;rTicker();['m1','m2','rate','grow','dispo'].forEach(k=>$(k).value=S.proj[k]||'');rDebts();rTon();rInv();rInc();rExp();rGoals();rConv();refresh()}
 
-$('cur').onchange=e=>{if(S.sample&&!S.touched){S=sample(e.target.value);renderAll()}else{S.cur=e.target.value;save();refresh();rTicker()}};
+$('cur').onchange=e=>{try{localStorage.setItem(CPK,e.target.value)}catch(_){}if(S.sample&&!S.touched){S=sample(e.target.value);renderAll()}else{S.cur=e.target.value;save();refresh();rTicker()}};
 $('target').oninput=e=>{const v=+e.target.value;if(S.model!=='perso'){const c={besoins:0,envies:0,epargne:0,dons:0};for(const [k,p] of model())c[k==='courant'?'besoins':k]+=p;S.custom=c;S.model='perso'}
   const c=S.custom;c.epargne=v;c.besoins=Math.max(0,100-v-num(c.envies)-num(c.dons));S.target=v;save();refresh()};
 $('model').onchange=e=>{S.model=e.target.value;if(S.model==='perso'&&!S.custom)S.custom=Object.assign({},CUSTOM0);S.target=(model().find(x=>x[0]==='epargne')||[0,20])[1]||5;save();refresh()};
@@ -1073,6 +1078,16 @@ setInterval(()=>{if(document.hidden)return;i=(i+1)%ks.length;const nx=top===a?b:
 $('lang').value=LANG;$('lang').onchange=e=>setLang(e.target.value);
 applyStatic();rModelOpts();rTips();
 renderAll();route();rFlags();getFX();getTrend();
+/* Premier lancement : l'utilisateur confirme ou choisit sa langue et sa monnaie locale (proposées selon son pays). */
+(()=>{const W=$('welcome');if(!FIRSTRUN||!W.showModal)return;
+const fill=()=>{$('wLang').innerHTML=$('lang').innerHTML;$('wLang').value=LANG;$('wCur').innerHTML=$('cur').innerHTML;$('wCur').value=S.cur;
+  const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();
+  $('wDet').textContent=COUNTRY&&CC[COUNTRY]?T('Proposée selon votre pays : {c}',{c:(dn?dn.of(COUNTRY):COUNTRY)+' · '+CC[COUNTRY]}):''};
+$('wLang').onchange=e=>{$('lang').value=e.target.value;setLang(e.target.value);fill()};
+$('wGo').onclick=()=>{const c=$('wCur').value;if(c&&CUR[c]&&c!==S.cur){$('cur').value=c;$('cur').onchange({target:$('cur')})}try{localStorage.setItem('budget-foyer-accueil','1')}catch(e){}W.close()};
+W.addEventListener('cancel',()=>{try{localStorage.setItem('budget-foyer-accueil','1')}catch(e){}});
+fill();W.showModal()})();
+
 
 /* ---- abonnement ----
    Réglages à adapter avant publication (voir PUBLICATION.md). */

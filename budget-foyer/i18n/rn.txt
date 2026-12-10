@@ -410,3 +410,8 @@
 409|Vyaduze
 410|Vyamanutse
 411|Icatsi kibisi: ifaranga riraduga. Umutuku: riramanuka (mu musi umwe).
+412|Murakaza neza kuri Kibo
+413|Hitamwo ururimi rwawe n'ifaranga ryo mu gihugu cawe. Amahera yawe yose azoba ari muri iryo faranga. Urashobora kurihindura igihe cose, hejuru kuri ekara.
+414|Ifaranga ryo mu gihugu
+415|Tangura
+416|Ryatowe hakurikijwe igihugu cawe: {c}

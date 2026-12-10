@@ -410,3 +410,8 @@
 409|Byazamutse
 410|Byamanutse
 411|Icyatsi: ifaranga ryazamutse. Umutuku: ryamanutse (mu munsi umwe).
+412|Murakaza neza kuri Kibo
+413|Hitamo ururimi rwawe n'ifaranga ryo mu gihugu cyawe. Amafaranga yawe yose azaba ari muri iryo faranga. Ushobora kurihindura igihe icyo ari cyo cyose, hejuru kuri ecran.
+414|Ifaranga ryo mu gihugu
+415|Tangira
+416|Ryatoranyijwe hakurikijwe igihugu cyawe: {c}

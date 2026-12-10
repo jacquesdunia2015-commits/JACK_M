@@ -410,3 +410,8 @@
 409|Op
 410|Ned
 411|Grøn: valutaen stiger. Rød: den falder (over én dag).
+412|Velkommen til Kibo
+413|Vælg dit sprog og din lokale valuta. Alle beløb vises i denne valuta. Du kan ændre den når som helst øverst på skærmen.
+414|Lokal valuta
+415|Start
+416|Foreslået for dit land: {c}

@@ -410,3 +410,8 @@
 409|Imepanda
 410|Imeshuka
 411|Kijani: sarafu inapanda. Nyekundu: inashuka (kwa siku moja).
+412|Karibu Kibo
+413|Chagua lugha yako na sarafu ya nchi yako. Kiasi chako chote kitakuwa katika sarafu hii. Unaweza kuibadilisha wakati wowote, juu ya skrini.
+414|Sarafu ya nchi
+415|Anza
+416|Imependekezwa kulingana na nchi yako: {c}

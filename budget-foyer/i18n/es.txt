@@ -410,3 +410,8 @@
 409|Sube
 410|Baja
 411|Verde: la moneda sube. Rojo: baja (en un día).
+412|Bienvenido a Kibo
+413|Elija su idioma y su moneda local. Todos sus importes estarán en esta moneda. Puede cambiarla en cualquier momento, arriba en la pantalla.
+414|Moneda local
+415|Empezar
+416|Sugerida según su país: {c}

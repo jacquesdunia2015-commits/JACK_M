@@ -410,3 +410,8 @@
 409|Gestiegen
 410|Gefallen
 411|Grün: die Währung steigt. Rot: sie fällt (an einem Tag).
+412|Willkommen bei Kibo
+413|Wählen Sie Ihre Sprache und Ihre Landeswährung. Alle Beträge werden in dieser Währung angezeigt. Sie können sie jederzeit oben auf dem Bildschirm ändern.
+414|Landeswährung
+415|Los geht's
+416|Vorgeschlagen für Ihr Land: {c}

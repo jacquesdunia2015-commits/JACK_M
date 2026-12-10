@@ -410,3 +410,8 @@
 409|In rialzo
 410|In ribasso
 411|Verde: la valuta sale. Rosso: scende (in un giorno).
+412|Benvenuto su Kibo
+413|Scegli la tua lingua e la tua valuta locale. Tutti i tuoi importi saranno in questa valuta. Puoi cambiarla in qualsiasi momento, in alto sullo schermo.
+414|Valuta locale
+415|Inizia
+416|Proposta in base al tuo paese: {c}

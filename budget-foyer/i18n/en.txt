@@ -410,3 +410,8 @@
 409|Up
 410|Down
 411|Green: the currency is rising. Red: it is falling (over one day).
+412|Welcome to Kibo
+413|Choose your language and your local currency. All your amounts will be in this currency. You can change it at any time at the top of the screen.
+414|Local currency
+415|Start
+416|Suggested for your country: {c}

@@ -410,3 +410,8 @@
 409|Emati
 410|Ekiti
 411|Langi ya mayi ya pondu: mbongo ezali komata. Motane: ezali kokita (na mokolo moko).
+412|Boyei malamu na Kibo
+413|Pona monoko na yo mpe mbongo ya mboka na yo. Mitango na yo nyonso ekozala na mbongo oyo. Okoki kobongola yango ntango nyonso, likolo ya ekrani.
+414|Mbongo ya mboka
+415|Banda
+416|Eponami engebene mboka na yo: {c}

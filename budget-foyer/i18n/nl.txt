@@ -410,3 +410,8 @@
 409|Gestegen
 410|Gedaald
 411|Groen: de munt stijgt. Rood: hij daalt (over één dag).
+412|Welkom bij Kibo
+413|Kies uw taal en uw lokale munt. Al uw bedragen staan in deze munt. U kunt hem altijd bovenaan het scherm wijzigen.
+414|Lokale munt
+415|Beginnen
+416|Voorgesteld voor uw land: {c}
