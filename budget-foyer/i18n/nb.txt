@@ -548,3 +548,43 @@
 547|Installer Kibo på denne enheten
 548|I Safari: trykk på Del og deretter «Legg til på Hjem-skjerm».
 549|Kurser forsinket omtrent 15 minutter
+550|Velkommen {u} til Kibo-appen!
+551|Kontoen din er klar. Følg budsjettet ditt, spar til prosjektene dine og oppdag mulighetene i landet ditt.
+552|Velkommen tilbake, {u}!
+553|Minst 8 tegn
+554|et tall
+555|et spesialtegn (* # @ ! …)
+556|Passordet må inneholde minst ett tall.
+557|Passordet må inneholde minst ett spesialtegn, for eksempel * # @ eller !.
+558|Rapport
+559|Rapporter
+560|Gjør opp status for en periode og eksporter den til Word eller PDF, eller skriv den ut.
+561|Periode
+562|Ukentlig
+563|Månedlig
+564|Kvartalsvis
+565|Halvårlig
+566|Årlig
+567|Dato i perioden
+568|Skriv ut
+569|Eksporter til PDF
+570|Eksporter til Word
+571|Budsjettrapport
+572|Fra {a} til {b}
+573|Utarbeidet {d}
+574|Sammendrag
+575|Planlagte inntekter
+576|Planlagte utgifter
+577|Planlagt sparing
+578|Faktiske utgifter (journal)
+579|Avvik (planlagt − faktisk)
+580|Utgifter per kategori
+581|Planlagt
+582|Avvik
+583|Detaljer om journalutgiftene
+584|Utestående gjeld
+585|Spareprosjekter
+586|For perioden
+587|Planlagte beløp er regnet ut fra månedsbudsjettet og omregnet til perioden. Faktiske utgifter kommer fra journalen.
+588|Filen er klar.
+589|Utskrift er ikke tilgjengelig her: eksporter til PDF.

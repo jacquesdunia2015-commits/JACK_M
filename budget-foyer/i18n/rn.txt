@@ -548,3 +548,43 @@
 547|Shira Kibo kuri iki gikoresho
 548|Muri Safari: fyonda Sangiza, hanyuma « Shira ku rupapuro rw'intango ».
 549|Ibiciro birateba nk'iminota 15
+550|Kaze neza {u} muri porogarama ya Kibo!
+551|Konte yawe iteguye. Kurikirana ingengo y'imari yawe, uzigame ku migambi yawe kandi umenye uturyo tw'igihugu cawe.
+552|Kaze kandi, {u}!
+553|Nibura indome 8
+554|igiharuro kimwe
+555|ikimenyetso kimwe (* # @ ! …)
+556|Ijambo ry'ibanga ritegerezwa kugira nibura igiharuro kimwe.
+557|Ijambo ry'ibanga ritegerezwa kugira nibura ikimenyetso kimwe, nka * # @ canke !.
+558|Raporo
+559|Raporo
+560|Gira isuzuma ry'igihe kanaka hanyuma uyirungike muri Word canke PDF, canke uyisohore.
+561|Igihe
+562|Buri ndwi
+563|Buri kwezi
+564|Buri mezi atatu
+565|Buri mezi atandatu
+566|Buri mwaka
+567|Itarike iri muri ico gihe
+568|Sohora
+569|Rungika muri PDF
+570|Rungika muri Word
+571|Raporo y'ingengo y'imari
+572|Kuva {a} gushika {b}
+573|Yakozwe ku wa {d}
+574|Incamake
+575|Amafaranga yinjira ateganijwe
+576|Amafaranga asohoka ateganijwe
+577|Kuzigama guteganijwe
+578|Amafaranga yakoreshejwe koko (ikayi)
+579|Itandukaniro (vyateganijwe − vyabaye)
+580|Amafaranga asohoka ku mugwi
+581|Vyateganijwe
+582|Itandukaniro
+583|Ibisobanuro vy'amafaranga yo mu ikayi
+584|Amadeni atararihwa
+585|Imigambi yo kuzigama
+586|Kuri ico gihe
+587|Amafaranga ateganijwe aharurwa ahereye ku ngengo y'imari y'ukwezi, agahuzwa n'igihe. Ayakoreshejwe koko ava mu ikayi.
+588|Idosiye iriteguye.
+589|Gusohora ntibishoboka ng'aha: rungika muri PDF.

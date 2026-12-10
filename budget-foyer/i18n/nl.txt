@@ -548,3 +548,43 @@
 547|Kibo op dit apparaat installeren
 548|In Safari: tik op Deel en daarna op ‘Zet op beginscherm’.
 549|Koersen ongeveer 15 minuten vertraagd
+550|Welkom {u} in de Kibo-app!
+551|Je account is klaar. Volg je budget, spaar voor je projecten en ontdek de kansen in jouw land.
+552|Welkom terug, {u}!
+553|Minimaal 8 tekens
+554|een cijfer
+555|een symbool (* # @ ! …)
+556|Het wachtwoord moet minstens één cijfer bevatten.
+557|Het wachtwoord moet minstens één symbool bevatten, bijvoorbeeld * # @ of !.
+558|Rapport
+559|Rapporten
+560|Maak de balans op van een periode en exporteer die naar Word of PDF, of druk hem af.
+561|Periode
+562|Wekelijks
+563|Maandelijks
+564|Per kwartaal
+565|Halfjaarlijks
+566|Jaarlijks
+567|Datum in de periode
+568|Afdrukken
+569|Exporteren naar PDF
+570|Exporteren naar Word
+571|Budgetrapport
+572|Van {a} tot {b}
+573|Opgesteld op {d}
+574|Samenvatting
+575|Geplande inkomsten
+576|Geplande uitgaven
+577|Gepland sparen
+578|Werkelijke uitgaven (journaal)
+579|Verschil (gepland − werkelijk)
+580|Uitgaven per categorie
+581|Gepland
+582|Verschil
+583|Details van de journaaluitgaven
+584|Openstaande schulden
+585|Spaarprojecten
+586|Voor de periode
+587|Geplande bedragen worden berekend uit het maandbudget en omgerekend naar de periode. Werkelijke uitgaven komen uit het journaal.
+588|Bestand klaar.
+589|Afdrukken is hier niet beschikbaar: exporteer naar PDF.

@@ -318,17 +318,32 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 .idea a i{width:8px;height:8px;border-radius:50%;background:#e01e37;animation:tkp 1.8s infinite;flex:none}
 .instfab{position:fixed;inset-inline:12px;bottom:14px;z-index:60;max-width:520px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#0a3161;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:4px solid transparent;border-image:var(--f-world) 1;border-image-slice:1 0 0 0}.instfab span{flex:1 1 200px}.instfab span:empty{display:none}.instfab #instGo{flex:1;background:#ffcd00;color:#0a3161;font-weight:700}.instfab .ghost{color:#fff;border-color:#fff6}
 .ecog{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0 6px}.ecoc{border:1px solid var(--line,#ddd);border-inline-start:5px solid var(--c,#0055a4);border-radius:12px;padding:12px 14px}.ecoc b{display:block;margin-bottom:4px}.ecoc p{margin:0;font-size:14.5px;color:var(--soft)}.ecoh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.ecoh h3{margin:0}
+.lk-hint{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted,#666);margin-top:6px}.lk-hint i{font-style:normal}.lk-hint i::before{content:"○ "}.lk-hint i.ok{color:#1a7f37}.lk-hint i.ok::before{content:"✓ "}
+header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
+.brand small.kibo-bf{-webkit-text-fill-color:currentColor;font-size:.62em;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;text-shadow:0 0 1px #0007,0 0 10px #fff9,0 2px 12px #0004;animation:kbglow 2.4s ease-in-out infinite}
+@keyframes kbglow{50%{filter:brightness(1.35) saturate(1.2)}}
+@media(prefers-reduced-motion:reduce){.brand small.kibo-bf{animation:none}}
+.rp-ctl label,.rp-act{flex-wrap:wrap}.rp-act{gap:8px;align-items:center}
+.rp-out{overflow-x:auto}.rp h1{font-size:22px;margin:0 0 2px}.rp .rp-sub{color:var(--soft);margin:0 0 14px}.rp h3{font-size:16px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--navy,#0a3161)}
+.rp table{width:100%;border-collapse:collapse;font-size:14px}.rp th,.rp td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:start}.rp th{background:color-mix(in srgb,var(--navy,#0a3161) 8%,transparent)}.rp td.n,.rp th.n{text-align:end;white-space:nowrap}.rp tfoot td{font-weight:700}.rp .pos{color:#1a7f37}.rp .neg{color:#c8102e}.rp .rp-note{font-size:12px;color:var(--soft);margin-top:14px}
+#rpPrintBox{display:none}
+@media print{body.rp-printing>*{display:none!important}body.rp-printing>#rpPrintBox{display:block!important;color:#000;background:#fff}#rpPrintBox .rp th{background:#eee}@page{margin:14mm}}
+.hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
 </head>
 <body>
+<header class="band brandbar">
+<div class="wrap">
+<h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small class="kibo-w kibo-bf">Budget du foyer</small></h1>
+</div>
+</header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
 <div class="ticker bxt" id="bxW" role="region" aria-label="Bourses du monde" hidden><span class="tk-l"><i id="bxDot"></i>Bourses du monde</span><div class="tk-w"><div class="tk" id="bx"></div></div></div>
-<header class="band" style="padding-bottom:0">
+<div class="band" style="padding-block:14px 0">
 <div class="wrap">
 <div class="top">
 <div>
-<h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small>Budget du foyer</small></h1>
 <p class="muted">Revenus, dépenses du ménage et épargne pour vos projets, calculés automatiquement.</p>
 <div class="flags" id="flags" role="group" aria-label="Pays"></div>
 </div>
@@ -339,7 +354,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 </div>
 </div>
 </div>
-</header>
+</div>
 <div class="conv"><div class="wrap cv">
 <b class="cv-h">Convertisseur de monnaies</b>
 <input type="number" id="cvA" min="0" step="any" inputmode="decimal" aria-label="Montant">
@@ -359,7 +374,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 <main class="band" style="padding-top:8px">
 <div class="wrap">
 <nav id="tabs">
-<a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#tontine">Tontine</a><a href="#investir">Investir</a><a href="#conseils">Conseils</a><a href="#compte">Abonnement</a>
+<a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#rapport">Rapport</a><a href="#tontine">Tontine</a><a href="#investir">Investir</a><a href="#conseils">Conseils</a><a href="#compte">Abonnement</a>
 </nav>
 <div id="sampleBar" class="sample" hidden><span>Les montants affichés sont un exemple. Remplacez-les par les vôtres, ou partez d'un budget vide.</span><button id="clearSample">Commencer avec un budget vide</button></div>
 
@@ -592,6 +607,23 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 </div>
 </section>
 
+<section id="rapport" hidden>
+<div class="card">
+<h2>Rapports</h2>
+<p class="note">Faites le bilan d'une période et exportez-le en Word ou en PDF, ou imprimez-le.</p>
+<div class="bar rp-ctl">
+<label for="rpType">Période <select id="rpType"><option value="semaine">Hebdomadaire</option><option value="mois" selected>Mensuel</option><option value="trimestre">Trimestriel</option><option value="semestre">Semestriel</option><option value="an">Annuel</option></select></label>
+<label for="rpDate">Date dans la période <input type="date" id="rpDate"></label>
+</div>
+<div class="bar rp-act">
+<button type="button" id="rpPrint"><span aria-hidden="true">🖨️</span> Imprimer</button>
+<button type="button" id="rpPdf"><span aria-hidden="true">📄</span> Exporter en PDF</button>
+<button type="button" id="rpDoc" class="ghost"><span aria-hidden="true">📝</span> Exporter en Word</button>
+<span class="note" id="rpMsg" role="status"></span>
+</div>
+</div>
+<div class="card rp-out" id="rpOut"></div>
+</section>
 <section id="conseils" hidden>
 <div class="panel eco" style="margin-top:20px" id="ecoP"><div class="w-strip"></div>
 <h2 id="ecoT"></h2><p class="note" id="ecoI"></p>
@@ -655,7 +687,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 <label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
 <label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
 <label class="wl" id="lkRL">Code de secours <input id="lkR" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
-<label class="wl" id="lkWL"><span id="lkWT">Mot de passe</span> <input id="lkW" type="password" autocomplete="current-password"></label>
+<label class="wl" id="lkWL"><span id="lkWT">Mot de passe</span> <input id="lkW" type="password" autocomplete="current-password"><small class="lk-hint" id="lkHint"><i data-r="n"></i><i data-r="d"></i><i data-r="s"></i></small></label>
 <label class="wl" id="lkCL">Confirmer le mot de passe <input id="lkC" type="password" autocomplete="new-password"></label>
 <label class="lk-show"><input type="checkbox" id="lkS"> Afficher</label>
 <p class="lk-err" id="lkE" role="alert"></p>
@@ -663,6 +695,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 <div class="lk-links"><button type="button" class="link" id="lkForgot">Mot de passe oublié ?</button><button type="button" class="link" id="lkNew">Créer un nouveau compte</button><button type="button" class="link" id="lkBack">Retour</button></div>
 </form></dialog>
 <dialog id="codeD"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Notez votre code de secours</h2><p>Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.</p><output class="code" id="cdV"></output><div class="bar"><button class="ghost" id="cdCopy" type="button">Copier</button></div><label class="lk-show"><input type="checkbox" id="cdOk"> J'ai noté ce code dans un endroit sûr</label><div class="bar"><button id="cdGo" type="button" disabled>Continuer</button></div></div></dialog>
+<dialog id="hiD"><div class="in hi-in"><span class="w-strip" aria-hidden="true"></span><img class="hi-ic" src="icons/icon.svg" alt="" width="64" height="64"><h2 id="hiT"></h2><p id="hiP"></p><div class="bar"><button id="hiGo" type="button">Commencer</button></div></div></dialog>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
 <div class="instfab" id="instFab" hidden><span id="instT"></span><button id="instGo">Installer Kibo sur cet appareil</button><button class="ghost" id="instX" aria-label="Fermer">✕</button></div>
 <div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Annuler</button></div>
@@ -672,7 +705,8 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 /* ---- langues ---- */
 const LANGS=[['fr','Français','fr-FR','fr-FR'],['en','English','en-US','en-US'],['rw','Ikinyarwanda','rw-RW','fr-FR'],['sw','Kiswahili','sw-TZ','en-US'],['ln','Lingála','ln-CD','fr-FR'],['rn','Ikirundi','rn-BI','fr-FR'],
  ['es','Español','es-ES','es-ES'],['pt','Português','pt-PT','pt-PT'],['it','Italiano','it-IT','it-IT'],['de','Deutsch','de-DE','de-DE'],['nl','Nederlands','nl-NL','nl-NL'],['ru','Русский','ru-RU','ru-RU'],['zh','中文','zh-CN','zh-CN'],['hi','हिन्दी','hi-IN','en-IN'],['ar','العربية','ar-u-nu-latn','ar-u-nu-latn'],
- ['ja','日本語','ja-JP','ja-JP'],['ko','한국어','ko-KR','ko-KR'],['sv','Svenska','sv-SE','sv-SE'],['nb','Norsk','nb-NO','nb-NO'],['da','Dansk','da-DK','da-DK']];
+ ['ja','日本語','ja-JP','ja-JP'],['ko','한국어','ko-KR','ko-KR'],['sv','Svenska','sv-SE','sv-SE'],['nb','Norsk','nb-NO','nb-NO'],['da','Dansk','da-DK','da-DK'],['pl','Polski','pl-PL','pl-PL'],['tr','Türkçe','tr-TR','tr-TR'],['el','Ελληνικά','el-GR','el-GR'],
+ ['ha','Hausa','ha-NG','en-NG'],['yo','Yorùbá','yo-NG','en-NG'],['wo','Wolof','wo-SN','fr-SN'],['bm','Bamanankan','bm-ML','fr-ML'],['ff','Pulaar','ff-SN','fr-SN']];
 const RTL=['ar'];
 const LK='budget-foyer-langue';
 let LANG;try{LANG=localStorage.getItem(LK)}catch(e){}
@@ -680,8 +714,23 @@ if(!LANGS.some(l=>l[0]===LANG)){const nav=(navigator.languages||[navigator.langu
 const I=window.I18N||{ids:{},fr:{}};
 const T=(s,v)=>{const id=I.ids[s];let r=(id&&I[LANG]&&I[LANG][id])||s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);return r};
 const LOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[2];
+/* langues sans guide ni conseils traduits : langue de repli la plus parlée dans leurs pays */
+const FBL={wo:'fr',bm:'fr',ff:'fr',ha:'en',yo:'en'};
+const GUIDES=['en','rw','sw','ln','rn','es','pt','it','de','nl','ru','zh','hi','ar','ja','ko','sv','nb','da','pl','tr','el','ha','yo','wo','bm','ff'];
 const NUMLOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[3];
-const dfmt=(d,o)=>{try{return d.toLocaleDateString(LOC(),o)}catch(e){return d.toLocaleDateString('fr-FR',o)}};
+/* Noms des mois pour les langues que les navigateurs ne connaissent pas encore bien */
+const MON={ha:['Janairu','Faburairu','Maris','Afirilu','Mayu','Yuni','Yuli','Agusta','Satumba','Oktoba','Nuwamba','Disamba'],
+ yo:['Ṣẹ́rẹ́','Èrèlè','Ẹrẹ̀nà','Ìgbé','Ẹ̀bibi','Òkúdu','Agẹmọ','Ògún','Owewe','Ọ̀wàrà','Bélú','Ọ̀pẹ̀'],
+ wo:['Samwiyee','Fewriyee','Mars','Awril','Me','Suwe','Sulet','Ut','Sattumbar','Oktoobar','Nowàmbar','Desàmbar'],
+ bm:['Zanwuyekalo','Feburuyekalo','Marisikalo','Awirilikalo','Mɛkalo','Zuwɛnkalo','Zuluyekalo','Utikalo','Sɛtanburukalo','Ɔkutɔburukalo','Nowanburukalo','Desanburukalo'],
+ ff:['siilo','colte','mbooy','seeɗto','duujal','korse','morso','juko','siilto','yarkomaa','jolal','bowte']};
+const dfmt=(d,o)=>{const M=MON[LANG];
+  if(M){o=o||{day:'numeric',month:'long',year:'numeric'};const loc=NUMLOC();
+    if(o.month==='long'||o.month==='short'){let m=M[d.getMonth()];if(o.month==='short'&&m.length>5)m=m.slice(0,4)+'.';
+      const s=[o.day?d.getDate():'',m,o.year?d.getFullYear():''].filter(x=>x!=='').join(' ');
+      return o.hour?s+' '+d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'}):s}
+    try{return d.toLocaleDateString(loc,o)}catch(e){}}
+  try{return d.toLocaleDateString(LOC(),o)}catch(e){return d.toLocaleDateString('fr-FR',o)}};
 /* ---- monnaie selon la langue et le pays ----
    CUR : [symbole, unités pour 1 $ (taux approximatif), niveau des prix locaux par rapport à l'exemple en $].
    Ces deux nombres ne servent qu'à adapter les montants de l'exemple ; les calculs utilisent vos propres montants. */
@@ -691,18 +740,18 @@ const CUR={USD:['$',1,1],CDF:['FC',2850,1],EUR:['€',.92,1.7],XAF:['FCFA',600,.
  RUB:['₽',90,.8],CNY:['¥',7.2,.9],INR:['₹',86,.5],SAR:['SAR',3.75,1.5],AED:['AED',3.67,1.6],
  JPY:['¥',150,1.4],KRW:['₩',1380,1.3],SEK:['kr',10.5,1.9],NOK:['kr',10.8,2.1],DKK:['kr',6.9,1.9],
  KWD:['KD',.31,1.5],QAR:['QR',3.64,1.6],JOD:['JD',.71,.8],TRY:['₺',34,.7],ILS:['₪',3.7,1.7],PKR:['Rs',280,.4],BDT:['Tk',120,.4],IDR:['Rp',16000,.5],PHP:['₱',58,.5],THB:['฿',35,.6],SGD:['S$',1.35,1.7],HKD:['HK$',7.8,1.6],NZD:['NZ$',1.65,1.7],
- ETB:['Br',120,.5],MWK:['MK',1750,.6],SSP:['SSP',1300,.6],SDG:['SDG',600,.5],MGA:['Ar',4500,.6],MUR:['Rs',46,.8],SCR:['SR',14,1.2],CVE:['Esc',100,.8],STN:['Db',22,.8],PLN:['zł',4,1],CZK:['Kč',23,1],HUF:['Ft',360,.9],RON:['lei',4.6,.8],UAH:['₴',41,.5]};
+ ETB:['Br',120,.5],MWK:['MK',1750,.6],SSP:['SSP',1300,.6],SDG:['SDG',600,.5],MGA:['Ar',4500,.6],MUR:['Rs',46,.8],SCR:['SR',14,1.2],CVE:['Esc',100,.8],STN:['Db',22,.8],GMD:['D',72,.6],SLE:['Le',23,.5],LRD:['L$',190,.6],MRU:['UM',40,.6],PLN:['zł',4,1],CZK:['Kč',23,1],HUF:['Ft',360,.9],RON:['lei',4.6,.8],UAH:['₴',41,.5]};
 // pays → monnaie
 const CC={CD:'CDF',CG:'XAF',CM:'XAF',GA:'XAF',TD:'XAF',CF:'XAF',GQ:'XAF',SN:'XOF',CI:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',TG:'XOF',BJ:'XOF',GW:'XOF',GN:'GNF',RW:'RWF',BI:'BIF',TZ:'TZS',KE:'KES',UG:'UGX',
  AO:'AOA',MZ:'MZN',NG:'NGN',GH:'GHS',ZA:'ZAR',ZM:'ZMW',ZW:'USD',MA:'MAD',DZ:'DZD',TN:'TND',EG:'EGP',FR:'EUR',BE:'EUR',LU:'EUR',IE:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',DE:'EUR',AT:'EUR',NL:'EUR',
- CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED',JP:'JPY',KR:'KRW',SE:'SEK',NO:'NOK',DK:'DKK',FI:'EUR',KW:'KWD',QA:'QAR',JO:'JOD',TR:'TRY',IL:'ILS',PK:'PKR',BD:'BDT',ID:'IDR',PH:'PHP',TH:'THB',SG:'SGD',HK:'HKD',NZ:'NZD',ET:'ETB',MW:'MWK',SS:'SSP',SD:'SDG',MG:'MGA',MU:'MUR',SC:'SCR',CV:'CVE',ST:'STN',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',UA:'UAH'};
+ CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED',JP:'JPY',KR:'KRW',SE:'SEK',NO:'NOK',DK:'DKK',FI:'EUR',GR:'EUR',CY:'EUR',KW:'KWD',QA:'QAR',JO:'JOD',TR:'TRY',IL:'ILS',PK:'PKR',BD:'BDT',ID:'IDR',PH:'PHP',TH:'THB',SG:'SGD',HK:'HKD',NZ:'NZD',ET:'ETB',MW:'MWK',SS:'SSP',SD:'SDG',MG:'MGA',MU:'MUR',SC:'SCR',CV:'CVE',ST:'STN',PL:'PLN',GM:'GMD',SL:'SLE',LR:'LRD',MR:'MRU',CZ:'CZK',HU:'HUF',RO:'RON',UA:'UAH'};
 // langue → pays où elle est parlée (w : pays par défaut dans le monde, a : pays par défaut en Afrique)
-const LREG={fr:{c:'FR CD CM CI SN CG GA ML BF NE TG BJ GN TD CF GQ RW BI BE CH LU CA MA DZ TN',w:'FR',a:'CD'},en:{c:'US GB NG GH KE UG TZ ZA ZM ZW RW IN CA AU IE',w:'US',a:'KE'},
+const LREG={fr:{c:'FR CD CM CI SN CG GA ML BF NE TG BJ GN TD CF GQ RW BI BE CH LU CA MA DZ TN',w:'FR',a:'CD'},en:{c:'US GB NG GH KE UG TZ ZA ZM ZW RW IN CA AU IE GM SL LR',w:'US',a:'KE'},
  rw:{c:'RW',w:'RW'},sw:{c:'TZ KE UG CD RW BI',w:'TZ'},ln:{c:'CD CG',w:'CD'},rn:{c:'BI',w:'BI'},es:{c:'MX ES CO AR PE CL US GQ',w:'MX',a:'GQ'},pt:{c:'BR PT AO MZ GW',w:'BR',a:'AO'},
- it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD',w:'SA',a:'EG'},
- ja:{c:'JP',w:'JP'},ko:{c:'KR',w:'KR'},sv:{c:'SE FI',w:'SE'},nb:{c:'NO',w:'NO'},da:{c:'DK',w:'DK'}};
+ it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD MR',w:'SA',a:'EG'},
+ ja:{c:'JP',w:'JP'},ko:{c:'KR',w:'KR'},sv:{c:'SE FI',w:'SE'},nb:{c:'NO',w:'NO'},da:{c:'DK',w:'DK'},pl:{c:'PL',w:'PL'},ha:{c:'NG NE GH CM TD',w:'NG'},yo:{c:'NG BJ TG',w:'NG'},wo:{c:'SN GM MR',w:'SN'},bm:{c:'ML BF CI GN',w:'ML'},ff:{c:'GN SN ML NE NG CM BF MR GM GW SL',w:'GN'},tr:{c:'TR CY',w:'TR'},el:{c:'GR CY',w:'GR'}};
 // fuseau horaire → pays (fonctionne sans internet)
-const TZC={Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:'BI',Dar_es_Salaam:'TZ',Nairobi:'KE',Kampala:'UG',Luanda:'AO',Maputo:'MZ',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',
+const TZC={Banjul:'GM',Freetown:'SL',Monrovia:'LR',Nouakchott:'MR',Warsaw:'PL',Istanbul:'TR',Athens:'GR',Nicosia:'CY',Famagusta:'CY',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:'BI',Dar_es_Salaam:'TZ',Nairobi:'KE',Kampala:'UG',Luanda:'AO',Maputo:'MZ',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',
  Lusaka:'ZM',Harare:'ZW',Douala:'CM',Libreville:'GA',Ndjamena:'TD',Bangui:'CF',Malabo:'GQ',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG','Porto-Novo':'BJ',Conakry:'GN',
  Bissau:'GW',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Luxembourg:'LU',Zurich:'CH',Berlin:'DE',Vienna:'AT',Rome:'IT',Madrid:'ES',Lisbon:'PT',Amsterdam:'NL',
  London:'GB',Dublin:'IE',Moscow:'RU',Kolkata:'IN',Calcutta:'IN',Shanghai:'CN',Riyadh:'SA',Dubai:'AE',Sao_Paulo:'BR',Mexico_City:'MX',Bogota:'CO',Buenos_Aires:'AR',Lima:'PE',Santiago:'CL',
@@ -1074,9 +1123,116 @@ function ivCalc(){
 }
 for(const [id,k] of Object.entries(IVK))$(id).addEventListener('input',e=>{S.inv[k]=num(e.target.value);save();ivCalc()});
 
+/* ---- Rapports : semaine, mois, trimestre, semestre, année ; aperçu, impression, Word (.doc) et PDF (fabriqué ici, sans internet) ---- */
+const RPM={semaine:12/52,mois:1,trimestre:3,semestre:6,an:12};
+const RPN={semaine:'Hebdomadaire',mois:'Mensuel',trimestre:'Trimestriel',semestre:'Semestriel',an:'Annuel'};
+function rpRange(type,ref){const d=new Date(ref+'T12:00:00');let a,b;const y=d.getFullYear(),m=d.getMonth();
+  if(type==='semaine'){a=new Date(d);a.setDate(d.getDate()-((d.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}
+  else if(type==='mois'){a=new Date(y,m,1);b=new Date(y,m+1,0)}
+  else if(type==='trimestre'){const q=Math.floor(m/3)*3;a=new Date(y,q,1);b=new Date(y,q+3,0)}
+  else if(type==='semestre'){const h=m<6?0:6;a=new Date(y,h,1);b=new Date(y,h+6,0)}
+  else{a=new Date(y,0,1);b=new Date(y,11,31)}
+  return [a,b]}
+function rpData(){const type=$('rpType').value,ref=$('rpDate').value||dstr(new Date());const [a,b]=rpRange(type,ref),A=dstr(a),B=dstr(b),k=RPM[type],t=totals();
+  const df=d=>dfmt(d,{day:'numeric',month:'long',year:'numeric'});
+  const jr=S.jr.filter(e=>e.date>=A&&e.date<=B).sort((x,y)=>x.date<y.date?-1:1),real={};for(const e of jr)real[e.cat]=(real[e.cat]||0)+num(e.amt);
+  const realT=Object.values(real).reduce((x,y)=>x+y,0),inc=t.inc*k,exp=t.exp*k,cats=[...new Set([...Object.keys(t.by),...Object.keys(real)])];
+  const sav=Math.max(t.cap,0)*k,cl=v=>v<0?'neg':v>0?'pos':'';
+  const bl=[];
+  bl.push({h:T('Résumé')},{kv:[[T('Revenus prévus'),fmt(inc)],[T('Dépenses prévues'),fmt(exp)],[T('Épargne prévue'),fmt(sav),cl(sav)],[T('Dépenses réelles (journal)'),fmt(realT)],[T('Écart (prévu − réel)'),fmt(exp-realT),cl(exp-realT)]]});
+  bl.push({h:T('Revenus')},{tb:{c:[T('Source'),T('Fréquence'),T('Montant')],n:[0,0,1],r:S.inc.filter(x=>num(x.amt)).map(x=>[x.name||T(x.type),T((FQ[x.freq]||FQ.mois)[0]),fmt(mon(x)*k)]),f:[T('Total'),'',fmt(inc)]}});
+  bl.push({h:T('Dépenses par catégorie')},{tb:{c:[T('Catégorie'),T('Prévu'),T('Réel'),T('Écart')],n:[0,1,1,1],r:cats.map(c=>{const p=(t.by[c]||0)*k,r=real[c]||0;return [T(CATN[c]||c),fmt(p),fmt(r),{v:fmt(p-r),c:cl(p-r)}]}),f:[T('Total'),fmt(exp),fmt(realT),{v:fmt(exp-realT),c:cl(exp-realT)}]}});
+  bl.push({h:T('Détail des dépenses du journal')},jr.length?{tb:{c:[T('Date'),T('Catégorie'),T('Description'),T('Montant')],n:[0,0,0,1],r:jr.map(e=>[dfmt(new Date(e.date+'T12:00:00'),{day:'2-digit',month:'2-digit',year:'numeric'}),T(CATN[e.cat]||e.cat),e.desc||'',fmt(num(e.amt))]),f:[T('Total'),'','',fmt(realT)]}}:{p:T('Aucune donnée.')});
+  const dl=S.debts.filter(d=>!d.done&&num(d.amt));
+  bl.push({h:T('Dettes en cours')},dl.length?{tb:{c:[T('Personne'),T('Sens'),T('Échéance'),T('Montant')],n:[0,0,0,1],r:dl.map(d=>[d.who,T(d.dir==='dois'?'Je dois':'On me doit'),d.date?dfmt(new Date(d.date+'T12:00:00'),{day:'2-digit',month:'2-digit',year:'numeric'}):'',{v:fmt(num(d.amt)),c:d.dir==='dois'?'neg':'pos'}])}}:{p:T('Aucune donnée.')});
+  const gl=(S.goals||[]).filter(g=>g.name);
+  if(gl.length)bl.push({h:T("Projets d'épargne")},{tb:{c:[T('Projet'),T('Part (%)'),T('Pour la période'),T('Montant visé')],n:[0,1,1,1],r:gl.map(g=>[g.name,pct(num(g.pct)),fmt(sav*num(g.pct)/100),fmt(num(g.target))])}});
+  bl.push({note:T('Montants prévus calculés à partir du budget mensuel, ramenés à la période. Les dépenses réelles viennent du journal.')});
+  return {title:T('Rapport du budget')+' · '+T(RPN[type]),sub:T('Du {a} au {b}',{a:df(a),b:df(b)})+(ACC?' · '+ACC.user:''),made:T('Établi le {d}',{d:df(new Date())})+' · Kibo · '+S.cur,bl,file:'Kibo-'+type+'-'+A+'_'+B}}
+const rpCell=x=>typeof x==='object'&&x?x:{v:String(x??'')};
+function rpHTML(R){let h=`<div class="rp"><h1>${esc(R.title)}</h1><p class="rp-sub">${esc(R.sub)}<br>${esc(R.made)}</p>`;
+  for(const b of R.bl){if(b.h)h+=`<h3>${esc(b.h)}</h3>`;else if(b.p)h+=`<p>${esc(b.p)}</p>`;else if(b.note)h+=`<p class="rp-note">${esc(b.note)}</p>`;
+    else if(b.kv)h+=`<table><tbody>${b.kv.map(([k,v,c])=>`<tr><td>${esc(k)}</td><td class="n ${c||''}"><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table>`;
+    else if(b.tb){const t=b.tb,td=(x,i,tag)=>{const c=rpCell(x);return `<${tag} class="${t.n[i]?'n ':''}${c.c||''}">${esc(c.v)}</${tag}>`};
+      h+=`<table><thead><tr>${t.c.map((x,i)=>td(x,i,'th')).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((x,i)=>td(x,i,'td')).join('')}</tr>`).join('')}</tbody>${t.f?`<tfoot><tr>${t.f.map((x,i)=>td(x,i,'td')).join('')}</tr></tfoot>`:''}</table>`}}
+  return h+'</div>'}
+function rRep(){if(!$('rpDate').value)$('rpDate').value=dstr(new Date());$('rpOut').innerHTML=rpHTML(rpData())}
+$('rpType').onchange=rRep;$('rpDate').onchange=rRep;
+const rpMsg=m=>{$('rpMsg').textContent=m;clearTimeout(rpMsg.t);rpMsg.t=setTimeout(()=>$('rpMsg').textContent='',5000)};
+const DLQ=(()=>{try{return window.claude&&typeof claude.use==='function'?Promise.resolve(claude.use('downloads')).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
+async function rpSave(blob,name){const dl=await Promise.race([DLQ,new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(dl){try{await dl.save({filename:name,data:blob});rpMsg(T('Fichier prêt.'))}catch(e){if(!e||e.code!=='declined')rpMsg(String(e&&e.message||e&&e.code||e))}return}
+const file=(()=>{try{return new File([blob],name,{type:blob.type})}catch(e){return null}})();
+  if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});rpMsg(T('Fichier prêt.'));return}catch(e){if(e&&e.name==='AbortError')return}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);rpMsg(T('Fichier prêt.'))}
+$('rpPrint').onclick=()=>{const R=rpData(),B=$('rpPrintBox');B.innerHTML=rpHTML(R);B.dir=document.documentElement.dir;document.body.classList.add('rp-printing');
+  const done=()=>{document.body.classList.remove('rp-printing');B.innerHTML=''};try{window.print()}catch(e){rpMsg(T("L'impression n'est pas disponible ici : exportez en PDF."))}setTimeout(done,500)};
+/* Word : vrai fichier .docx (zip fabriqué ici, sans compression) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return u=>{let c=~0;for(let i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return (~c)>>>0}})();
+function zip(files){const enc=new TextEncoder(),out=[],cd=[];let off=0;const le=(n,b)=>{const a=new Uint8Array(b);for(let i=0;i<b;i++)a[i]=(n>>>(8*i))&255;return a};
+  for(const [name,txt] of files){const nm=enc.encode(name),d=enc.encode(txt),crc=CRC(d);
+    const h=[le(0x04034b50,4),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(d.length,4),le(d.length,4),le(nm.length,2),le(0,2),nm];
+    cd.push([le(0x02014b50,4),le(20,2),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(d.length,4),le(d.length,4),le(nm.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(off,4),nm]);
+    for(const p of [...h,d]){out.push(p);off+=p.length}}
+  let cs=0;for(const r of cd)for(const p of r){out.push(p);cs+=p.length}
+  out.push(le(0x06054b50,4),le(0,2),le(0,2),le(files.length,2),le(files.length,2),le(cs,4),le(off,4),le(0,2));
+  return new Blob(out,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function rpDOCX(R){const rtl=document.documentElement.dir==='rtl',x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const COL={neg:'C8102E',pos:'1A7F37'},bi=rtl?'<w:bidi/>':'';
+  const run=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/><w:bCs/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${rtl?'<w:rtl/>':''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const para=(t,o={})=>`<w:p><w:pPr>${bi}${o.sp?`<w:spacing w:before="${o.sp}" w:after="80"/>`:'<w:spacing w:after="60"/>'}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="1" w:color="0A3161"/></w:pBdr>':''}${o.end?`<w:jc w:val="${rtl?'left':'right'}"/>`:''}</w:pPr>${run(t,o)}</w:p>`;
+  const B='<w:top w:val="single" w:sz="4" w:color="BBBBBB"/><w:bottom w:val="single" w:sz="4" w:color="BBBBBB"/><w:left w:val="single" w:sz="4" w:color="BBBBBB"/><w:right w:val="single" w:sz="4" w:color="BBBBBB"/><w:insideH w:val="single" w:sz="4" w:color="BBBBBB"/><w:insideV w:val="single" w:sz="4" w:color="BBBBBB"/>';
+  const table=tb=>{const row=(r,k)=>`<w:tr>${r.map((v,i)=>{const c=rpCell(v);return `<w:tc><w:tcPr>${k==='h'?'<w:shd w:val="clear" w:color="auto" w:fill="E8EDF5"/>':''}</w:tcPr>${para(c.v,{b:k||c.b,c:COL[c.c],end:tb.n[i],sz:20})}</w:tc>`}).join('')}</w:tr>`;
+    return `<w:tbl><w:tblPr>${rtl?'<w:bidiVisual/>':''}<w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${B}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>${tb.c?row(tb.c,'h'):''}${tb.r.map(r=>row(r,'')).join('')}${tb.f?row(tb.f,'f'):''}</w:tbl>`};
+  let b=para(R.title,{b:1,sz:36,c:'0A3161'})+para(R.sub,{c:'444444'})+para(R.made,{c:'777777',sz:18});
+  for(const k of R.bl){if(k.h)b+=para(k.h,{b:1,sz:26,c:'0A3161',sp:280,line:1});else if(k.p)b+=para(k.p);else if(k.note)b+=para(k.note,{sz:16,c:'666666',sp:200});
+    else if(k.kv)b+=table({c:null,n:[0,1],r:k.kv.map(([a,v,c])=>[a,{v,c,b:1}])});else if(k.tb)b+=table(k.tb)}
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>${rtl?'<w:bidi/>':''}</w:sectPr></w:body></w:document>`;
+  const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial" w:eastAsia="Microsoft YaHei"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="${x(LOC())}" w:bidi="${rtl?x(LOC()):'ar-SA'}"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
+  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml',doc],['word/styles.xml',sty]])}
+$('rpDoc').onclick=()=>{const R=rpData();rpSave(rpDOCX(R),R.file+'.docx')};
+/* PDF : chaque page A4 est dessinée sur un canevas (toutes les écritures), puis assemblée en PDF (images JPEG). */
+function rpCanvasPages(R){const W=1240,H=1754,M=90,rtl=document.documentElement.dir==='rtl',FF=getComputedStyle(document.body).fontFamily||'sans-serif';const pages=[];let c,x,y;
+  const np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.direction=rtl?'rtl':'ltr';pages.push(c);y=M;
+    x.fillStyle='#0a3161';x.fillRect(0,0,W,14);x.font=`22px ${FF}`;x.fillStyle='#888';x.textAlign=rtl?'left':'right';x.fillText('Kibo · '+pages.length,rtl?M:W-M,H-45)};
+  const X=v=>rtl?W-v:v,TA=(al)=>al==='end'?(rtl?'left':'right'):(rtl?'right':'left');
+  const wrap=(t,w)=>{const out=[];let line='';for(const wd of String(t).split(/(\s+)/)){const tt=line+wd;if(x.measureText(tt).width>w&&line.trim()){out.push(line.trim());line=wd.trimStart()}else line=tt}if(line.trim())out.push(line.trim());return out.length?out:['']};
+  const need=h=>{if(y+h>H-M)np()};
+  const text=(t,size,color,bold,gap)=>{x.font=`${bold?'700 ':''}${size}px ${FF}`;x.fillStyle=color;x.textAlign=TA('start');for(const l of wrap(t,W-2*M)){need(size*1.4);y+=size*1.15;x.fillText(l,X(M),y);y+=size*.3}y+=gap||0};
+  np();text(R.title,46,'#0a3161',1,4);text(R.sub,24,'#444',0,0);text(R.made,20,'#777',0,18);
+  for(const b of R.bl){
+    if(b.h){need(90);y+=22;text(b.h,30,'#0a3161',1,0);x.fillStyle='#0a3161';x.fillRect(M,y,W-2*M,3);y+=14}
+    else if(b.p)text(b.p,22,'#333',0,8);
+    else if(b.note){y+=12;text(b.note,19,'#777',0,0)}
+    else{const tb=b.kv?{c:null,n:[0,1],r:b.kv.map(([k,v,c])=>[k,{v,c,b:1}])}:b.tb;const nc=(tb.c||tb.r[0]||[0,0]).length,fs=21;x.font=`${fs}px ${FF}`;
+      const wid=[];for(let i=0;i<nc;i++){let m=0;for(const r of [tb.c,...tb.r,tb.f].filter(Boolean)){const v=rpCell(r[i]).v;m=Math.max(m,tb.n[i]?x.measureText(v).width:Math.min(x.measureText(v).width,420))}wid.push(m+28)}
+      const tot=wid.reduce((a,b)=>a+b,0),av=W-2*M;if(tot>av){const fix=wid.map((w,i)=>tb.n[i]?w:0).reduce((a,b)=>a+b,0),fl=wid.map((w,i)=>tb.n[i]?0:w).reduce((a,b)=>a+b,0)||1;for(let i=0;i<nc;i++)if(!tb.n[i])wid[i]=Math.max(80,wid[i]*(av-fix)/fl)}else{const extra=av-tot;const fi=wid.findIndex((w,i)=>!tb.n[i]);wid[fi<0?0:fi]+=extra}
+      const row=(r,kind)=>{x.font=`${kind?'700 ':''}${fs}px ${FF}`;const cells=r.map((v,i)=>{const c=rpCell(v);return {c,l:tb.n[i]?[c.v]:wrap(c.v,wid[i]-24)}});const h=Math.max(...cells.map(c=>c.l.length))*fs*1.3+16;need(h);
+        if(kind==='h'){x.fillStyle='#e8edf5';x.fillRect(M,y,av,h)}let cx=M;cells.forEach(({c,l},i)=>{x.font=`${kind||c.b?'700 ':''}${fs}px ${FF}`;x.fillStyle=c.c==='neg'?'#c8102e':c.c==='pos'?'#1a7f37':'#111';const end=tb.n[i];x.textAlign=TA(end?'end':'start');
+          l.forEach((ln,j)=>x.fillText(ln,X(end?cx+wid[i]-12:cx+12),y+8+fs*1.05+j*fs*1.3));cx+=wid[i]});
+        y+=h;x.fillStyle=kind==='f'?'#0a3161':'#d5d9e0';x.fillRect(M,y-(kind==='f'?2:1),av,kind==='f'?2:1)};
+      if(tb.c)row(tb.c,'h');for(const r of tb.r)row(r,'');if(tb.f)row(tb.f,'f');y+=6}}
+  return pages}
+function rpPDF(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=p=>{const u=typeof p==='string'?enc.encode(p):p;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{offs[n]=len;add(n+' 0 obj\n');body();add('\nendobj\n')};const n=pages.length,kids=[];
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'.replace(/[\xE2\xE3\xCF\xD3]/g,'')+'%Kibo\n');
+  for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`));
+  pages.forEach((c,i)=>{const b=3+i*3,bin=atob(c.toDataURL('image/jpeg',.9).split(',')[1]),img=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)img[k]=bin.charCodeAt(k);
+    const cs=`q 595.28 0 0 841.89 0 0 cm /Im${i} Do Q`;
+    obj(b,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${b+2} 0 R >> >> /Contents ${b+1} 0 R >>`));
+    obj(b+1,()=>{add(`<< /Length ${cs.length} >>\nstream\n`);add(cs);add('\nendstream')});
+    obj(b+2,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);add(img);add('\nendstream')})});
+  const xr=len,tot=3+n*3;let x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(let i=1;i<tot;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(x+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'})}
+$('rpPdf').onclick=async()=>{const B=$('rpPdf'),lab=B.innerHTML;B.disabled=true;B.textContent=T('Patientez…');try{await (document.fonts&&document.fonts.ready);const R=rpData();await rpSave(rpPDF(rpCanvasPages(R)),R.file+'.pdf')}catch(e){rpMsg(String(e&&e.message||e))}finally{B.disabled=false;B.innerHTML=lab}};
+
 /* ---- tabs ---- */
-const TABS=['bilan','budget','journal','epargne','dettes','tontine','investir','conseils','compte'];const SEC={budget:['revenus','depenses']};const ALIAS={revenus:'budget',depenses:'budget'};
-function route(){const h0=location.hash.slice(1);const h=ALIAS[h0]||h0;const cur=TABS.includes(h)?h:'bilan';const show=SEC[cur]||[cur];for(const t of ['bilan','revenus','depenses','journal','epargne','dettes','tontine','investir','conseils','compte'])$(t).hidden=!show.includes(t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(cur==='epargne')requestAnimationFrame(drawP)}
+const TABS=['bilan','budget','journal','epargne','dettes','rapport','tontine','investir','conseils','compte'];const SEC={budget:['revenus','depenses']};const ALIAS={revenus:'budget',depenses:'budget'};
+function route(){const h0=location.hash.slice(1);const h=ALIAS[h0]||h0;const cur=TABS.includes(h)?h:'bilan';const show=SEC[cur]||[cur];for(const t of ['bilan','revenus','depenses','journal','epargne','dettes','rapport','tontine','investir','conseils','compte'])$(t).hidden=!show.includes(t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(cur==='epargne')requestAnimationFrame(drawP);if(cur==='rapport')rRep()}
 window.addEventListener('hashchange',route);
 $('jDate').value=dstr(new Date());$('jMonth').value=dstr(new Date()).slice(0,7);
 
@@ -1144,7 +1300,7 @@ function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
   document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title='Kibo · '+T('Budget du foyer');
-  $('guideLink').href=LANG==='fr'?'guide.html':'guide-'+LANG+'.html';
+  $('guideLink').href=GUIDES.includes(LANG)?'guide-'+LANG+'.html':LANG==='fr'||FBL[LANG]==='fr'?'guide.html':'guide-en.html';
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){
@@ -1184,11 +1340,44 @@ CD:r(0,0,30,20,'#007fff')+'<path d="M-2 22L32 -2" stroke="#f7d618" stroke-width=
 RW:r(0,0,30,10,'#00a1de')+r(0,10,30,5,'#fad201')+r(0,15,30,5,'#20603d')+'<circle cx="24" cy="5" r="2.4" fill="#fad201"/>',
 BI:'<polygon points="0,0 30,0 15,10" fill="#ce1126"/><polygon points="0,20 30,20 15,10" fill="#ce1126"/><polygon points="0,0 0,20 15,10" fill="#1eb53a"/><polygon points="30,0 30,20 15,10" fill="#1eb53a"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="2.4"/><circle cx="15" cy="10" r="4.5" fill="#fff"/>'+st(15,8,1.1,'#ce1126')+st(13,11.3,1.1,'#ce1126')+st(17,11.3,1.1,'#ce1126'),
 KE:r(0,0,30,20,'#fff')+r(0,0,30,6,'#000')+r(0,7,30,6,'#bb0000')+r(0,14,30,6,'#006600')+'<ellipse cx="15" cy="10" rx="2.6" ry="5" fill="#bb0000" stroke="#000" stroke-width=".6"/>',
+PL:r(0,0,30,10,'#fff')+r(0,10,30,10,'#dc143c'),
+GR:(()=>{let g='';for(let i=0;i<9;i++)g+=r(0,i*20/9,30,20/9+.02,i%2?'#fff':'#0d5eaf');return g+r(0,0,11.1,11.1,'#0d5eaf')+r(4.44,0,2.22,11.1,'#fff')+r(0,4.44,11.1,2.22,'#fff')})(),
+CY:r(0,0,30,20,'#fff')+'<path d="M7 8.5l3-1.6 4 .4 3.2-1.3 3.4-.6 2.6-.9-1.6 1.9-2.8 1.5-2.4 1.6-2.6.3-1.2 1.2-2.2-.3-2.1.6-1.3-.9z" fill="#d57800"/><path d="M10 14.5q5 3 10 0M11 15.6l-1-1.1M13 16.6l-.6-1.3M17 16.6l.6-1.3M19 15.6l1-1.1" stroke="#4e5b31" stroke-width=".9" fill="none"/>',
+TR:r(0,0,30,20,'#e30a17')+'<circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#e30a17"/>'+st(17.3,10,2.3,'#fff'),
+AT:h('#c8102e','#fff','#c8102e'),
+IE:v('#169b62','#fff','#ff883e'),
+FI:r(0,0,30,20,'#fff')+r(8,0,5,20,'#002f6c')+r(0,7.5,30,5,'#002f6c'),
+LU:h('#ed2939','#fff','#00a1de'),
+CG:'<polygon points="0,0 20,0 0,20" fill="#009543"/><polygon points="30,0 30,20 10,20" fill="#dc241f"/><polygon points="20,0 30,0 10,20 0,20" fill="#fbde4a"/>',
+CM:v('#007a5e','#ce1126','#fcd116')+st(15,10,2.6,'#fcd116'),
+CI:v('#f77f00','#fff','#009e60'),
+SN:v('#00853f','#fdef42','#e31b23')+st(15,10,2.6,'#00853f'),
+NG:v('#008751','#fff','#008751'),
+GH:h('#ce1126','#fcd116','#006b3f')+st(15,10,2.6,'#000'),
+ZA:r(0,0,30,10,'#e03c31')+r(0,10,30,10,'#001489')+'<path d="M0 0L13 10H30M0 20L13 10" stroke="#fff" stroke-width="6.5" fill="none"/><path d="M0 0L13 10H30M0 20L13 10" stroke="#007749" stroke-width="4" fill="none"/><polygon points="0,2.6 9.6,10 0,17.4" fill="#ffb81c"/><polygon points="0,4.2 7.6,10 0,15.8" fill="#000"/>',
+UG:(()=>{let g='';['#000','#fcdc04','#d90000','#000','#fcdc04','#d90000'].forEach((c,i)=>g+=r(0,i*20/6,30,20/6+.02,c));return g+'<circle cx="15" cy="10" r="3.6" fill="#fff"/><circle cx="15" cy="10" r="1.6" fill="#9ca69c"/>'})(),
+EG:h('#ce1126','#fff','#000')+'<circle cx="15" cy="10" r="1.9" fill="#c09300"/>',
+MA:r(0,0,30,20,'#c1272d')+st(15,10,4.6,'none').replace('fill="none"','fill="none" stroke="#006233" stroke-width=".9"'),
+AO:r(0,0,30,10,'#cc092f')+r(0,10,30,10,'#000')+'<path d="M12 6.5a4.2 4.2 0 1 0 6 6" stroke="#ffcb00" stroke-width="1.1" fill="none"/>'+st(15.3,8.2,1.4,'#ffcb00'),
+MZ:r(0,0,30,6.3,'#007168')+r(0,6.3,30,7.4,'#fff')+r(0,7.1,30,5.8,'#000')+r(0,13.7,30,6.3,'#fce100')+'<polygon points="0,0 13,10 0,20" fill="#d21034"/>'+st(5,10,2.6,'#fce100'),
+AR:h('#74acdf','#fff','#74acdf')+'<circle cx="15" cy="10" r="1.9" fill="#f6b40e"/>',
+CO:r(0,0,30,10,'#fcd116')+r(0,10,30,5,'#003893')+r(0,15,30,5,'#ce1126'),
 PT:r(0,0,12,20,'#046a38')+r(12,0,18,20,'#da291c')+'<circle cx="12" cy="10" r="3.6" fill="#ffe900"/><circle cx="12" cy="10" r="2.3" fill="#da291c"/><rect x="11" y="8.4" width="2" height="2.8" rx=".6" fill="#fff"/>',
 RU:h('#fff','#0039a6','#d52b1e'),
+ML:v('#14b53a','#fcd116','#ce1126'),
+BF:r(0,0,30,10,'#ef2b2d')+r(0,10,30,10,'#009e49')+st(15,10,3,'#fcd116'),
+NE:h('#e05206','#fff','#0db02b')+'<circle cx="15" cy="10" r="2.1" fill="#e05206"/>',
+TG:(()=>{let g='';for(let i=0;i<5;i++)g+=r(0,i*4,30,4.02,i%2?'#ffce00':'#006a4e');return g+r(0,0,12,12,'#d21034')+st(6,6,3.4,'#fff')})(),
+BJ:r(0,0,12,20,'#008751')+r(12,0,18,10,'#fcd116')+r(12,10,18,10,'#e8112d'),
+GN:v('#ce1126','#fcd116','#009460'),
+GW:r(0,0,30,10,'#fcd116')+r(0,10,30,10,'#009e49')+r(0,0,10,20,'#ce1126')+st(5,10,2.8,'#000'),
+GM:r(0,0,30,6.5,'#ce1126')+r(0,6.5,30,7,'#fff')+r(0,7.5,30,5,'#0c1c8c')+r(0,13.5,30,6.5,'#3a7728'),
+SL:h('#1eb53a','#fff','#0072c6'),
+LR:(()=>{let g='';for(let i=0;i<11;i++)g+=r(0,i*20/11,30,20/11+.02,i%2?'#fff':'#bf0a30');return g+r(0,0,9.1,9.1,'#002868')+st(4.55,4.55,3,'#fff')})(),
+MR:r(0,0,30,20,'#00622d')+r(0,0,30,3,'#d01c1f')+r(0,17,30,3,'#d01c1f')+'<path d="M9.6 8.2a5.4 5.4 0 0 0 10.8 0a5.4 4.4 0 0 1-10.8 0z" fill="#ffc400"/>'+st(15,7.2,1.9,'#ffc400'),
 TZ:'<polygon points="0,0 30,0 0,20" fill="#1eb53a"/><polygon points="30,0 30,20 0,20" fill="#00a3dd"/><path d="M-2 22L32 -2" stroke="#fcd116" stroke-width="7"/><path d="M-2 22L32 -2" stroke="#000" stroke-width="4.6"/>'
 };
-const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru']};
+const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru'],PL:['pl'],GR:['el'],CY:['el','tr'],TR:['tr'],AT:['de'],IE:['en'],FI:['sv','en'],LU:['fr','de'],CG:['fr','ln'],CM:['fr','en','ff'],CI:['fr','bm'],SN:['wo','fr','ff'],NG:['en','ha','yo'],GH:['en','ha'],ZA:['en'],UG:['en','sw'],EG:['ar'],MA:['ar','fr'],AO:['pt'],MZ:['pt'],AR:['es'],CO:['es'],ML:['bm','fr','ff'],BF:['fr','bm','ff'],NE:['ha','fr','ff'],TG:['fr','yo'],BJ:['fr','yo'],GN:['fr','ff'],GW:['pt','ff'],GM:['en','wo','ff'],SL:['en','ff'],LR:['en'],MR:['ar','ff','wo','fr']};
 return {F,L};})();
 function rFlags(){
   const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();
@@ -1247,7 +1436,7 @@ MX:[['inv','Secretaría de Economía','gob.mx/se'],['fin','Nacional Financiera',
 AU:[['inv','Austrade','austrade.gov.au'],['cre','business.gov.au','business.gov.au'],['ten','AusTender','tenders.gov.au']]};
 const AFR='CD CG CM GA TD CF GQ SN CI ML BF NE TG BJ GW GN RW BI TZ KE UG NG ZA GH ET MW ZM ZW MZ AO MG SS SD SO DJ ER MA DZ TN EG LY MR LR SL GM CV ST NA BW LS SZ KM SC MU'.split(' ');
 const EAC='RW BI TZ KE UG SS CD SO'.split(' ');
-const GNL={fr:'fr',en:'en',es:'es',pt:'pt-BR',it:'it',de:'de',nl:'nl',ru:'ru',zh:'zh-CN',hi:'hi',ar:'ar',ja:'ja',ko:'ko',sv:'sv',nb:'no',da:'da',sw:'sw',rw:'en',rn:'fr',ln:'fr'};
+const GNL={fr:'fr',en:'en',es:'es',pt:'pt-BR',it:'it',de:'de',nl:'nl',ru:'ru',zh:'zh-CN',hi:'hi',ar:'ar',ja:'ja',ko:'ko',sv:'sv',nb:'no',da:'da',sw:'sw',rw:'en',rn:'fr',ln:'fr',pl:'pl',tr:'tr',el:'el',ha:'en',yo:'en',wo:'fr',bm:'fr',ff:'fr'};
 let opC=COUNTRY||'';
 function rOpp(){
   const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();const nm=k=>dn?dn.of(k):k;
@@ -1314,7 +1503,7 @@ function rBiz(){
 }
 /* ---- conseils économico-financiers (conseils-eco.js), adaptés à la région ---- */
 let ecoReg=null;
-function rEco(){const K=window.KECO;if(!K||!$('ecoP'))return;const k=K[LANG]||K.en;const reg=ecoReg||KECO_REG(opC||COUNTRY||'RW');
+function rEco(){const K=window.KECO;if(!K||!$('ecoP'))return;const k=K[LANG]||K[FBL[LANG]]||K.en;const reg=ecoReg||KECO_REG(opC||COUNTRY||'RW');
   const COL=['#0055a4','#138808','#c8102e','#ff9933','#0a3161','#009c3b','#b31942'];
   const card=([t,d],i)=>`<div class="ecoc" style="--c:${COL[i%COL.length]}"><b>${i+1}. ${esc(t)}</b><p>${esc(d)}</p></div>`;
   $('ecoT').textContent=k.t;$('ecoI').textContent=k.i;$('ecoG').textContent=k.g;$('ecoRL').textContent=k.rl;$('ecoN').textContent=k.n;
@@ -1335,7 +1524,7 @@ function openLk(m,o={}){LKM=m;LKO=o;const D=$('lock');$('lkE').textContent='';['
   $('lkH').textContent=T({login:'Connexion',create:o.intro?'Protégez votre budget':'Créer un nouveau compte',forgot:'Mot de passe oublié ?',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
   $('lkP').textContent=m==='create'?T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil."):m==='del'?T('Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.'):'';
   $('lkWT').textContent=T(m==='login'?'Mot de passe':m==='create'?'Mot de passe':'Nouveau mot de passe');
-  $('lkW').autocomplete=m==='login'?'current-password':'new-password';
+  $('lkW').autocomplete=m==='login'?'current-password':'new-password';$('lkHint').hidden=m==='login'||m==='del';pwHint();
   $('lkGo').textContent=T({login:'Se connecter',create:'Créer le compte',forgot:'Changer le mot de passe',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
   const locked=!ACC&&ACCS.list.length>0;
   $('lkX').hidden=locked;$('lkX').textContent=T(o.intro||m==='create'?'Plus tard':'Annuler');
@@ -1350,8 +1539,17 @@ $('lock').addEventListener('cancel',e=>{if(!ACC&&ACCS.list.length)e.preventDefau
 $('lkX').onclick=()=>$('lock').close();
 $('lkForgot').onclick=()=>openLk('forgot');$('lkNew').onclick=()=>openLk('create');$('lkBack').onclick=()=>openLk('login');
 $('lkS').onchange=e=>['lkO','lkW','lkC'].forEach(k=>$(k).type=e.target.checked?'text':'password');
-function pwOk(){const w=$('lkW').value;if(w.length<8)return T('Le mot de passe doit contenir au moins 8 caractères.');if(w!==$('lkC').value)return T('Les deux mots de passe ne sont pas identiques.');return ''}
+/* Mot de passe valide : au moins 8 caractères, dont au moins un chiffre et un signe (* # @ ! …). */
+const PWR={n:w=>[...w].length>=8,d:w=>/\p{Nd}/u.test(w),s:w=>/[^\p{L}\p{N}\s]/u.test(w)};
+function pwHint(){const w=$('lkW').value;$('lkHint').querySelectorAll('i').forEach(i=>{i.textContent=T({n:'8 caractères minimum',d:'un chiffre',s:'un signe (* # @ ! …)'}[i.dataset.r]);i.classList.toggle('ok',PWR[i.dataset.r](w))})}
+$('lkW').addEventListener('input',pwHint);
+function pwOk(){const w=$('lkW').value;if(!PWR.n(w))return T('Le mot de passe doit contenir au moins 8 caractères.');if(!PWR.d(w))return T('Le mot de passe doit contenir au moins un chiffre.');if(!PWR.s(w))return T('Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.');if(w!==$('lkC').value)return T('Les deux mots de passe ne sont pas identiques.');return ''}
 async function enter(a){ACC=a;const raw=localStorage.getItem(DPRE+a.id);S=raw?norm(await decS(JSON.parse(raw))):sample();ACCS.last=a.id;saveAccs();renderAll();updAcc();cloudInit()}
+/* Message de bienvenue au nom de la personne, juste après la création du compte. Le nom est du texte (échappé), « Kibo » prend les couleurs des drapeaux. */
+function sayHi(u){return new Promise(res=>{const D=$('hiD');if(!D||!D.showModal)return res();
+  $('hiT').innerHTML=esc(T("Bienvenue {u} dans l'application Kibo !",{u:'\u0001'})).replace('\u0001','<b>'+esc(u)+'</b>').replace('Kibo','<span class="kibo-w">Kibo</span>');
+  $('hiP').textContent=T('Votre compte est prêt. Suivez votre budget, épargnez pour vos projets et découvrez les opportunités de votre pays.');
+  $('hiGo').textContent=T('Commencer');D.showModal();const done=()=>{D.close();res()};$('hiGo').onclick=done;D.oncancel=e=>{e.preventDefault();done()};$('hiGo').focus()})}
 function showCode(rc){return new Promise(res=>{$('cdV').textContent=rc;$('cdOk').checked=false;$('cdGo').disabled=true;$('codeD').showModal();$('cdGo').onclick=()=>{$('codeD').close();res()}})}
 $('codeD').addEventListener('cancel',e=>e.preventDefault());
 $('cdOk').onchange=e=>$('cdGo').disabled=!e.target.checked;
@@ -1359,14 +1557,14 @@ $('cdCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('cdV').t
 $('lkF').onsubmit=async e=>{e.preventDefault();if(!CRY)return;const E=$('lkE'),G=$('lkGo'),lab=G.textContent;E.textContent='';G.disabled=true;G.textContent=T('Patientez…');
   try{
   if(LKM==='login'){const a=findAcc($('lkU').value);let dk=null;if(a){try{dk=await unwrapK(a.p,$('lkW').value,a.it)}catch(x){}}
-    if(!dk){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}DK=dk;$('lock').close();await enter(a)}
+    if(!dk){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}DK=dk;$('lock').close();await enter(a);toast(T('Bon retour, {u} !',{u:a.user}))}
   else if(LKM==='create'){const u=$('lkU').value.trim();if(u.length<3||u.length>30){E.textContent=T("Le nom d'utilisateur doit contenir de 3 à 30 caractères.");return}
     if(findAcc(u)){E.textContent=T("Ce nom d'utilisateur existe déjà sur cet appareil.");return}const er=pwOk();if(er){E.textContent=er;return}
     const migrate=!ACC&&!ACCS.list.length,dk=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),rc=newRC();
     const a={id:uid(),user:u,it:IT,p:await wrapK(dk,$('lkW').value,IT),r:await wrapK(dk,rcNorm(rc),IT),created:Date.now()};
     ACCS.list.push(a);ACCS.last=a.id;saveAccs();$('lock').close();DK=dk;ACC=a;
     if(!migrate)S=sample(curFor(LANG));persist();await encQ;if(migrate){try{localStorage.removeItem(KEY)}catch(x){}}
-    renderAll();updAcc();await showCode(rc);toast(T('Compte créé. Vos données sont protégées.'));cloudInit()}
+    renderAll();updAcc();await showCode(rc);await sayHi(u);toast(T('Compte créé. Vos données sont protégées.'));cloudInit()}
   else if(LKM==='forgot'){const a=findAcc($('lkU').value);let dk=null;if(a){try{dk=await unwrapK(a.r,rcNorm($('lkR').value),a.it)}catch(x){}}
     if(!dk){E.textContent=T('Code de secours incorrect.');return}const er=pwOk();if(er){E.textContent=er;return}
     a.p=await wrapK(dk,$('lkW').value,a.it);saveAccs();DK=dk;$('lock').close();await enter(a);toast(T('Mot de passe modifié.'))}
@@ -1403,7 +1601,7 @@ fill();W.showModal()})();
 const ABO={
   produit:'budget_foyer_mensuel',   // identifiant du produit d'abonnement dans Google Play Console et App Store Connect
   prixAffiche:(window.KIBO&&KIBO.prix)||'2,99 $',             // prix mensuel affiché tant que la boutique n'a pas donné le prix local
-  essaiJours:98,                    // jours d'essai gratuit (98 = 14 semaines)
+  essaiJours:30,                    // jours d'essai gratuit (30 jours)
   lienWeb:(window.KIBO&&KIBO.paiements&&Object.values(KIBO.paiements).some(Boolean))?'../index.html#tarifs':'', // page de paiement du site (mobile money, carte, PayPal) si un lien est réglé dans config.js
   validateur:''                     // URL de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; vide = vérification locale
 };
@@ -1474,5 +1672,6 @@ $('install').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
+<div id="rpPrintBox"></div>
 </body>
 </html>

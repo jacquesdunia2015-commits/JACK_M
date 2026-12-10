@@ -1,0 +1,590 @@
+0|Ñiiɓirde kaalis galle
+1|Kaalis naatoowo, depaasaaji galle e mooftude ngam eɓɓooje maa, ɗe njaŋtetee e hoore mum.
+2|Ɗemngal
+3|Kaalis
+4|Mooftaama e kaɓirgol ngol
+5|Yiy abonmaa
+6|Kaalis naatoowo e lewru
+7|Depaasaaji e lewru
+8|Ko heddii ngam mooftude
+9|Ɓamtol
+10|Ñiiɓirde
+11|Deftere depaasaaji
+12|Mooftaaɗi
+13|Ñamle
+14|Wasiyaaji
+15|Abonmaa
+16|Limorde ɗe njiyataa ko misaluuji. Waylu ɗe e maaɗe, walla fuɗɗo e ñiiɓirde mehre.
+17|Fuɗɗo e ñiiɓirde mehre
+18|Ko mbaawɗaa mooftude lewru kala
+19|Faandaare mooftude
+20|Cellal kaalis
+21|Wasiya hannde
+22|Wasiyaaji fof
+23|Ɗo kaalis maa lewru yahata
+24|Gorol kala ko teeltu e kaalis maa naatoowo; sakkitorgol ngol, e mbaydi woɗeeri, ko ko heddii ngam mooftude.
+25|Kaɓɓe e sahaa
+26|E ñalnde
+27|E lewru
+28|E lebbi tati
+29|E hitaande
+30|Kaalis maa naatoowo
+31|Njoɓdi, cuuɗi ɗi njimmanɗaa, njulaagu walla kaalis goɗɗo naatoowo. Suɓo no ɗuuɗi: jaaɓnirgal ngal waylay fof e limoore lewru.
+32|Iwdi
+33|Fannu
+34|Tergal
+35|Limoore
+36|No ɗuuɗi
+37|Kaɓɓe kaalis naatoowo
+38|Ɓeydu kaalis naatoowo
+39|Ñiiɓirde yimɓe ɗiɗo: feccere nuunɗunde
+40|Mo kala yoɓat depaasaaji galle no o heɓirta. Ko ndeen laawol ɓurngol haɗde luuke so naatgol kaalis luttondirii.
+41|Depaasaaji maa
+42|Depaasaaji ñalnde kala (ñaamdu, ndiyam, dawol), lewru kala (yimmude, liggotooɓe galle, ladde), lebbi tati (kaalis duɗal) walla hitaande (jahaaɗe).
+43|Fannu
+44|Ɓeyduɗe
+45|Kaɓɓe depaasaaji
+46|Ɓeydu depaasa
+47|Winndu ko soodaa
+48|Ñalnde
+49|Cifol
+50|Jeere, kerdi, taksi…
+51|Ɓeydu e deftere
+52|Lewru njiyataa
+53|Ko depaasaa e ndee lewru
+54|depaasaama
+55|feewnaa e ñiiɓirde
+56|heddii
+57|Depaasaaji goonga ndee lewru e fannu kala, njeeraa e ñiiɓirde lewru.
+58|Mooftaaɗi maa e duuɓi 1, 3 e 5
+59|Winndu ko mooftuɗaa goonga e lebbi ɗiɗi adiiɗi: jaaɓnirgal ngal ɓamay hakkundeeru ngal hiisa ko heddii.
+60|Mooftaaɗi ɗi ngoodi
+61|Mooftaaɗi lewru 1
+62|Mooftaaɗi lewru 2
+63|Riba hitaande kala (%)
+64|Ɓeydagol mooftaaɗi hitaande kala (%)
+65|Huutoro baawal am mooftude hiisaangal
+66|Ɓeydagol mooftaaɗi e duuɓi 5
+67|Gasirde hitaande
+68|Ko naatnaa (e limoore fuɗɗoode)
+69|Riba
+70|Kaɓɓe mooftaaɗi
+71|Feccu mooftaaɗi maa hakkunde eɓɓooje maa
+72|Hokku eɓɓoore kala teeltu e mooftaaɗi maa lewru e limoore faandaaɗe: jaaɓnirgal ngal hiisay ko yahata e kala e no ɗum juutiri.
+73|Eɓɓoore
+74|Geɗal (%)
+75|Limoore faandaaɗe
+76|Caggal duuɓi 5
+77|Heɓoyte e
+78|Kaɓɓe
+79|Ɓeydu eɓɓoore
+80|Kaalis caɗeele = depaasaaji lebbi 3
+81|Mooftugol
+82|Natto keɓe maa ngam mooftude ɗe nokku goo, walla fawo mooftugol ngam artirde ɗe.
+83|Keɓe e mbaydi JSON
+84|Natto keɓe am
+85|Artir iwde e binndol fawaangol
+86|Ñamle e lubaaji
+87|Winndu kaalis mo njogoɗaa e mo njogaa maa, hay e nder ɓesngu. Ko winndaa yejjitaaka.
+88|Neɗɗo walla fedde
+89|Banke, banndiraaɗo, koperatiif…
+90|Ɗo yahata
+91|Mi jogii ñamale
+92|Ñamale jogaama mi
+93|Ñalnde yoɓde
+94|Ɓeydu
+95|Neɗɗo
+96|Yoɓaama
+97|Ɓamtol ñamle
+98|Mi jogii ñamale
+99|ñamale jogaama mi
+100|ko heddii
+101|Wasiyaaji ngam toppitaade kaalis galle no moƴƴiri
+102|Doosɗe koyɗe ɗe ndaraama, gooto e gooto. Uddit hoore goo.
+103|Abonmaa maa
+104|Ñiiɓirde kaalis galle, feewnde lewru
+105|Kaalis naatoowo e depaasaaji ɗi alaa happu, e ñalnde, lewru, lebbi tati walla hitaande
+106|Deftere depaasaaji ñalnde kala
+107|Mooftaaɗi wasiyaaɗi, eɓɓooje e hiisaaji e duuɓi 1, 3 e 5
+108|Ina golla tawa alaa enternet, e telefon, tablet e ordinateer
+109|Winndito
+110|Artir abonmaa am
+111|Haaytu sahaa kala e Google Play walla App Store (Teelte, Abonmaa). Abonmaa o hesɗitinto lewru kala si haaytaaka ko ɓuri waktuuji 24 ado sahaa oo gasude.
+112|Aaf jaaɓnirgal ngal
+113|Maande e yaynirde maa, ina uddita e yaynirde fof, ina golla tawa alaa enternet.
+114|Aaf e meemgol gootol
+115|Jaaɓnirgal ngal aafaama
+116|Android (Chrome)
+117|Meem “Aaf e meemgol gootol” dow, walla menu ⋮ refti “Aaf jaaɓnirgal”.
+118|Teeŋtin: maande ndee feeñoto e yaynirde maa.
+119|iPhone e iPad (Safari)
+120|Meem butoŋ Lollin (karre e fetto).
+121|Suɓo “Ɓeydu e yaynirde galle”, refti “Ɓeydu”.
+122|Ordinateer (Chrome, Edge)
+123|Dobo maande aafgol ndee e ñaamo palal ñiiɓirde, walla “Aaf e meemgol gootol”.
+124|Deftere kuutoragol
+125|· Ɓetirgal huutoraangal: tolno 50/30/20 (haajuuji, yiɗde, mooftude). Lewru hakkundeeru = ñalɗi 30,4. Hiisaaji ko jaŋtorde, alaa riba hoolaaɗo.
+126|Jarribol maa ngol yoɓetaake gasii
+127|Keɓe maa ina njiyee. Ngam waylude ɗe e ɓeydude depaasaaji, ƴettu abonmaa lewru.
+128|Caggal
+129|Firtu
+130|e ñalnde
+131|e yontere
+132|e lewru
+133|e lebbi tati
+134|e lebbi jeegom
+135|e hitaande
+136|Ñaamdu
+137|Ndiyam njaramam
+138|Jokkondiral
+139|Ladde
+140|Yimmude / hoɗorde
+141|Liggotooɓe galle
+142|Kaalis duɗal
+143|Comci
+144|Dawol
+145|Cellal
+146|Jahaaɗe
+147|Ballal ɓesngu
+148|Sadak / ɓe ngonɗi e caɗeele
+149|Depaasaaji goɗɗi
+150|Min
+151|Jom suudu
+152|Tergal goɗɗo
+153|Njoɓdi
+154|Kaalis yimmude heɓaaɗo
+155|Njulaagu
+156|Goɗɗum
+157|Suudu yimmanaandu
+158|Bitik pamaru
+159|Fedde mooftude
+160|Jeere e defgol
+161|Ndiyam njaramam
+162|Kerdi e enternet
+163|Faktiir
+164|Yimmude suudu
+165|Liggotooɓe galle 2
+166|Sukaaɓe 3
+167|Comci ɓesngu
+168|Taksi e esãs
+169|Safrude e lekki
+170|Fooftere
+171|Jinnaaɓe
+172|Ɓe ngonɗi e caɗeele
+173|Jeere
+174|Taksi
+175|Biduŋaaji ndiyam
+176|Mburu e kosam
+177|Kerdi
+178|Farmasi
+179|Ɓeydugol kaalis
+180|Kaalis caɗeele
+181|Fuɗɗo njulaagu
+182|Jaŋde
+183|Oto
+184|Suudu
+185|Mooftaama e konte maa
+186|Mooftaama e kaɓirgol ngol tan
+187|Konte heɓaaka, mooftaama e kaɓirgol ngol
+188|Tergal galle
+189|Momtu
+190|Alaa kaalis naatoowo tawo. Ɓeydu njoɓdi maa, kaalis yimmude walla njulaagu maa.
+191|Alaa depaasa tawo.
+192|Feccu e teeltu
+193|Alaa eɓɓoore tawo.
+194|Kaalis naatoowo momtaama
+195|Depaasa momtaama
+196|Eɓɓoore momtaama
+197|duuɓi {n}
+198|hitaande {n}
+199|abada (geɗal mehre)
+200|lebbi {n}
+201|ko ɓuri duuɓi 50
+202|Ko naatnuɗaa (ɓaleejo)
+203|riba (woɗeejo)
+204|Alaa ko winndaa e ndee lewru.
+205|Depaasaama e {m}
+206|Alaa keɓe.
+207|Depaasaaji maa ɓuri kaalis maa naatoowo
+208|Fuɗɗo e winndude kaalis maa naatoowo e hello Ñiiɓirde.
+209|{x} ina ustoo lewru kala. Ustu depaasaaji ado mbaawaa mooftude.
+210|Ɗum ko {p} e kaalis maa naatoowo. Mooftaaɗi wasiyaaɗi e {t}: {m} e lewru, {y} e hitaande.
+211|Ngam yettaade {t}, ina haani a yaltina {x} e lewru.
+212|Miijo: {l}.
+213|A ɓurii faandaare nde {x} e lewru: moofto ɗum kadi, ina yaawna eɓɓooje maa.
+214|Les 10%, mooftaaɗi ina njayɓi: adan yettaade 10% ({x}), refti ɓeydu.
+215|Hoɗorde ina ƴetta {p} e kaalis naatoowo; ko ɓuri 30% ina teddina mooftaaɗi.
+216|Adan sello kaalis caɗeele depaasaaji lebbi 3 haa 6: {a} haa {b}.
+217|E {m} e lewru fuɗɗoraade {d}, a heɓoto hono {a} e hitaande 1, {b} e duuɓi 3 e {c} e duuɓi 5.
+218|E {m} e lewru, a heɓoto hono {a} e hitaande 1, {b} e duuɓi 3 e {c} e duuɓi 5.
+219|Mooftaaɗi waawɗi
+220|Kaalis naatoowo
+221|Depaasaaji
+222|Mooftaaɗi wasiyaaɗi ({t})
+223|Hakkundeeru huutoraandu: {x} e lewru
+224|Alaa limoore winndaande: baawal hiisaangal huutoraama ({x} e lewru)
+225|E duuɓi 5, mooftaaɗi maa ina mbaawi yettaade {x}
+226|caggal hitaande 1
+227|caggal duuɓi 3
+228|caggal duuɓi 5
+229|Hitaande {n}
+230|(ina haani kaɓɓe ɗee laataa 100%)
+231|Misal momtaama
+232|Nattaama.
+233|Binndol suɓaama: natto ɗum e Ctrl+C.
+234|Keɓe artiraama.
+235|Binndol ngol anndaaka: fawo mooftugol nattaangol e ndee jaaɓnirgal.
+236|{p} e kaalis naatoowo
+237|/ lewru
+238|Mo kala naatnat geɗal mum e kaalis rentaaɗo (gorol sakkitorgol); ko heddii ko ngam kaalis mum e mooftaaɗi.
+239|Winndu kaalis maa naatoowo ngam heɓde noot maa.
+240|Moofto hay 20% e kaalis maa naatoowo.
+241|Sincu kaalis caɗeele depaasaaji lebbi 3 ({x}).
+242|Jippin hoɗorde les 30% e kaalis naatoowo.
+243|Yoɓ ñamle maa, fuɗɗoraade ɗe ɓuri famɗude.
+244|E ndee lewru, depaasaaji maa goonga adii yaawre feewnaande.
+245|Winndu depaasaaji hannde e Deftere depaasaaji.
+246|Cellal kaalis: {l}
+247|ina haani feewnude
+248|Ngam heɓde noot: {x}
+249|Maandeeji fof ko haakeeji. Jokku noon.
+250|Alaa ñamale winndaaɗo. A jaaraama, walla ɓeydu gooto dow.
+251|Ñamle maa ina tolnoo e {p} e kaalis lewru. Yoɓ ɓuri famɗude adan: ñamale kala timmuɗo ina sorna kaalis ngam ɗiɗmo.
+252|Siftin e teddungal ɓe njogii maa ñamle ñalɗi yoɓde, e binndol (SMS, WhatsApp).
+253|Lubal ɓesngu maa ko njaɓataa waasde tan; si wonaa ɗum, feewnu gorol “Ballal ɓesngu” e ñiiɓirde maa.
+254|Ñamale momtaama
+255|Ɗaɗi ñiiɓirde
+256|Yoɓ hoore maa adan: ñalnde njoɓdi, sello mooftaaɗi ado depaasa goɗɗo.
+257|Winndu depaasaaji maa fof ñalɗi 30. Depaasaaji pamari (kerdi, taksi, njaram) ina keewi heɓde 15 haa 25% e ñiiɓirde tawa hay gooto tinaaki.
+258|Tokko tolno 50/30/20: 50% ngam haajuuji, 30% ngam yiɗde, 20% ngam mooftaaɗi e ñamle.
+259|Ado a soodde ko feewnaaki, fadu waktuuji 48. Si yiɗde ndee ɓennii, ko yiɗde, wonaa haajuuji.
+260|Soodu geɗe tiiɗuɗe (maaro, nebam, saabunde, farin) heewɗe so coggu jippii.
+261|Feewnito ñiiɓirde maa fuɗɗoode lewru kala, e hojomaaje 15.
+262|Mooftude tawa alaa muusu
+263|Adan sincu kaalis caɗeele depaasaaji lebbi 3 haa 6: ina reena ma e ñawu, waasde golle walla feewnitaaɗe.
+264|Moofto kaalis maa e konte senngo caɗtunde heɓeede (konte mooftaaɗi, mooftaaɗi kaalis telefon uddaaɗi).
+265|Sahaa kala ɓeydaa njoɓdi, moofto hay feccere ɓeydaari ndi.
+266|Hokku eɓɓoore kala innde, limoore e ñalnde: “Moto, $1,500, e lebbi 18”. Faandaare laaɓnde ina hokka cembe.
+267|Fedde mooftaaɗi (natt, tontin) ina mballa e ɗoftaare: suɓo terɗe hoolaaɗe, winndaa doosɗe.
+268|Fuɗɗo pamaru: 5% ɓuri hay huunde. Ɓeydu 1% lewru kala.
+269|Ñamle e kerdi
+270|Wata a ñamle ngam depaasa (jamaa, telefon, comci). Ñamle tan ngam ko addata kaalis walla ko reenata ma.
+271|Kaɓɓe yoɓde ñamle wata ɓur 30% e kaalis maa naatoowo e lewru.
+272|Laawol baal ŋorlaaɗo: yoɓ ko famɗi fof nokku kala, ko heddii fof e ñamale ɓurɗo famɗude. Si timmii, yah e ɗiɗmo.
+273|Winndu lubal kala, hay e nder ɓesngu: limoore, ñalnde, ñalnde yoɓde. Ina haɗa faamondiral bonngal.
+274|Reentoɗaa lubaaji telefon yaawɗi: coggu mum en ina tiiɗi no feewi.
+275|Kaalis jom suudu e debbo
+276|Ngolwondirée kaalis law e sahaaji keewɗi: batu ñiiɓirde hojomaaje 30 lewru kala, e sahaa deeƴre.
+277|Laaɓee: mo kala ina anndi kaalis naatoowo goɗɗo, ñamle mum e ko o jogii e ɓesngu.
+278|Huutoro bote tati: bote renndo ngam galle, kaalis mum ngam mo kala, e mooftaaɗi renndo ngam eɓɓooje.
+279|Feccee depaasaaji renndo no kaalis naatoowo foti: jaaɓnirgal ngal hiisay ɗum e hello Ñiiɓirde.
+280|Mo kala ina jogii kaalis seeɗa ngam depaasde tawa ɓamtataa. Ina haɗa luuke keewɗe.
+281|Njaɓondiree e limoore nde depaasa kala ɓurɗo ndee ko oon ɗiɗo njaɓdata.
+282|Feewnee eɓɓooje renndo (suudu, jaŋde sukaaɓe): jom suudu e debbo ngaɗataa luuke keewɗe si ina njaha e faandaare wootere.
+283|Reen jom suudu maa: kaayitaaji reenaaɗi ɗi oon ɗiɗo anndi, asiraans, e kaayitaaji suudu e innde ɓesngu.
+284|Sukaaɓe e kaalis duɗal
+285|Sello tataɓal kaalis duɗal lebbi tati lewru kala: fuɗɗoode duɗal hoolnataa ma kadi.
+286|Fuɗɗo mooftude ngam fuɗɗoode duɗal (comci, kaɓirɗe) lebbi tati ado.
+287|Ekkin sukaaɓe bote tati: depaasde, mooftude, renndinde.
+288|Hokku ɓe kaalis poos pamaru tabitiiɗo: cukalel ina ekkitoo suɓaade e fadde.
+289|Ɓesngu e ballondiral
+290|Feewnu ñiiɓirde “ballal ɓesngu” lewru kala. Si gasii, wiy alaa e teddungal: “e ndee lewru, ñiiɓirde ballal am gasii”.
+291|Ɓurnu ballal ngal dartinta yimɓe e hoore mum en (jaŋde golle, kaalis njulaagu pamaru) e ballal ngal artata lewru kala.
+292|Feewnu geɗal tabitiingal ngam ɓe ngonɗi e caɗeele (misal 2 haa 5% e kaalis naatoowo): ina ɓuri moƴƴude rokkude si feewnaama.
+293|Ngam maayde walla dewgal, ñaawo limoore ballal maa ado a fodde.
+294|Njulaagu e naatnude kaalis
+295|Wata fuɗɗo njulaagu e kaalis caɗeele: huutoro mooftaaɗi seertuɗi.
+296|Senndu kaalis njulaagu e kaalis galle. Yoɓ hoore maa njoɓdi tabitiindi e njulaagu ngu.
+297|Fuɗɗo pamaru, ƥeƴƴu yiɗde coodooɓe, refti naatnito riba.
+298|Sincu iwdi kaalis keewɗi: njoɓdi, yimmude, njulaagu pamaru. Si gooto darii, goɗɗi ɗi ina ndara.
+299|Daɗo fodaaji riba yaawɗi (“ɗiɗmin kaalis maa e lewru wootere”): ko ƴoyre e sahaa fof.
+300|Suudu, oto e coodguuji mawɗi
+301|Yimmude wata ɓur 30% e kaalis galle naatoowo.
+302|Oto ina ñaama 10 haa 15% e coggu mum hitaande kala (esãs, haɓɓugol, asiraans): feewnu ɗum ado a soodde.
+303|Ngam mahde, yah yeeso e daraaɗe yoɓaaɗe e kaalis e juuɗe (leydi, ɗaɗi, ɗaɗɗe, dow) ɓuri ñamale mawɗo.
+304|Yeeru hay coggu tati ado a soodde huunde mawnde, haalaa coggu.
+305|Abonmaa ina golla
+306|Hesɗitinto e {d}.
+307|A jaaraama e ballal maa.
+308|Jarribol ngol yoɓetaake: ñalɗi {n} heddii
+309|Jarribol ngol yoɓetaake: ñalnde 1 heddii
+310|Geɗe fof ina udditii e sahaa jarribol.
+311|Jarribol gasii
+312|Keɓe maa ina njiyee; abonmaa ina hokka ma waylude ɗe.
+313|Jarribol ngol yoɓetaake ñalɗi {n}, refti {p}.
+314|Jarribol ngol yoɓetaake: ñalɗi {n} tan heddii.
+315|Jarribol ngol yoɓetaake: ñalnde 1 tan heddii.
+316|Jarribol ngol yoɓetaake gasii: keɓe maa ko ngam janngude tan.
+317|Huunde ndee heɓaaka e bitik. Ƥeƴƴu jokkondiral maa, fuɗɗito.
+318|Coodgu timmaani: {e}.
+319|haaytaama
+320|Hello yoɓde ina uddita e onglet hesere.
+321|Abonmaa ina ƴettee e jaaɓnirgal aafaangal e Google Play walla App Store.
+322|Ƥeƴƴaama e bitik.
+323|Artirgol ina waɗee e jaaɓnirgal aafaangal e Google Play walla App Store.
+324|moƴƴi no feewi
+325|moƴƴi
+326|jayɓi
+327|Sahaa ɓennii: artir {x} e {w} ({d}).
+328|Ɓadiima: artir {x} e {w} ({d}).
+329|Sahaa ɓennii: ƴettu {x} e {w} ({d}).
+330|Ɓadiima: ƴettu {x} e {w} ({d}).
+331|Coggu hannde
+332|Coggu ɓadiiɗi, alaa enternet
+333|Hesɗitinaama {d}
+334|Mbaydi ñiiɓirde
+335|Suɓo no feccirtaa kaalis maa naatoowo. Faandaare mooftude ina tokka mbaydi suɓaandi.
+336|Maa
+337|Haajuuji
+338|Yiɗde
+339|Dokkal e ɓesngu
+340|Depaasaaji ñalnde kala
+341|Faandaare
+342|Goonga
+343|Jarribol ngol yoɓetaake yontere {n}, refti {p}.
+344|Waylorde kaalis
+345|Waylu
+346|Tontin
+347|Tontin: natt, likelemba, ikimina
+348|Yuɓɓin tontin maa: terɗe, dawrugol jontaaji e ko naatnetee e jonte kala. Ngol geɗal ina seertii e ñiiɓirde maa.
+349|Innde fedde
+350|Ko tergal kala naatnata
+351|Ñalnde jonte 1
+352|Sos fedde
+353|Alaa tontin tawo. Sos gooto dow.
+354|Momtu ndee fedde
+355|Terɗe e dawrugol jontaaji
+356|Innde tergal
+357|Ɓeydu tergal
+358|Tegge dawrugol e wiɗto
+359|Jonte
+360|Kaalis ndee jonte
+361|renndinaaɗo
+362|heddii yoɓde
+363|Jonte ɓennunde
+364|Jonte garoyde
+365|Tontin gure
+366|Heɓii
+367|Ƴeewnu
+368|Jippin
+369|Ɓeydu hay terɗe ɗiɗi.
+370|Jonte {n} e {m}
+371|Heɓoowo: {w}
+372|Yoɓaama: {n} e {m}
+373|Fedde momtaama
+374|Tergal momtaama
+375|Dawrugol teggaama e wiɗto
+376|Iwde
+377|Haa
+378|Naatnu kaalis
+379|Naatnude kaalis e bursi
+380|Humpito ngam ekkitaade, wonaa wasiya maa tan: coggu ina ƴeewa ina jippa, a waawii waasde geɗal kaalis mo naatnuɗaa. Naatnu kaalis mo haajotaaɗaa duuɓi 5 tan, caggal sincugol kaalis caɗeele.
+381|Ndaarorde naatnugol kaalis
+382|Limoore fuɗɗoode
+383|Ko naatnetee lewru kala
+384|Juuteendi (duuɓi)
+385|Coggu hiisaangu e gasirde
+386|Kaɓɓe ko naatnaa
+387|Riba hiisaaɗo
+388|Hiisorde coodgu aksiyoŋ
+389|Coggu aksiyoŋ gooto
+390|Limoore aksiyoŋ
+391|Coggu kurtiye (%)
+392|Riba aksiyoŋ kala e hitaande
+393|Coggu yeeyde faandaaɗo
+394|Kaɓɓe coggu coodgu
+395|Riba e hitaande
+396|Teeltu riba
+397|Riba walla ñaawre e yeeyde
+398|Bursiiji aduna
+399|Diiwaan maa adan. Jokkorɗe ɗee ina udditta lowe bursi kala: coggu hannde, kompanii winndaaɗi, kurtiyeeɓe jogiiɓe yamiroore.
+400|No suɓortee kompanii
+401|Naatnu kaalis e ko faamuɗaa: no kompanii oo heɓirta kaalis?
+402|Ƥeƴƴu si coodguuji e riba ina ɓeydoo duuɓi keewɗi.
+403|Kompanii jogiiɗo ñamale pamaro, yoɓoowo riba sahaa fof, ina ɓuri doolnaade.
+404|Wata waɗ fof e kompanii gooto: feccu e kompaniiji e fannuuji keewɗi, walla soodu fonds indice.
+405|Huutoro tan kurtiye mo hooreeɓe jeeyirde leydi maa njamiri.
+406|Miilo e juuteendi (duuɓi 5 walla ko ɓuri) naatnaa seeɗa lewru kala, hay so coggu jippii.
+407|Daɗo fodaaji riba hoolaaɗo, wata a ñamle abada ngam soodde aksiyoŋ.
+408|Leyɗe
+409|Ina ƴeewa
+410|Ina jippa
+411|Haakeejo: kaalis ina ƴeewa. Woɗeejo: ina jippa (e ñalnde wootere).
+412|Bismillaa e Kibo
+413|Suɓo ɗemngal maa e kaalis leydi maa. Limorde maa fof ngonoto e ngal kaalis. A waawii waylude ɗum sahaa kala dow yaynirde.
+414|Kaalis leydi
+415|Fuɗɗo
+416|Wasiyaaɗo ngam leydi maa: {c}
+417|Konte am
+418|Sos konte e innde e finnde: a haajotoo ɗe ngam udditde Kibo. Keɓe maa ina cuuraa e kaɓirgol ngol.
+419|Sos konte am
+420|Ina uddoo e hoore mum caggal hojomaaje 5 tawa a alaa.
+421|Uddu
+422|Waylu finnde
+423|Momtu ndee konte
+424|Joɗorde maa waawaa cuurde: uddit Kibo e https walla aaf jaaɓnirgal ngal.
+425|Innde
+426|Finnde jooni
+427|Kod artirgol
+428|Finnde
+429|Teeŋtin finnde
+430|Hollu
+431|A yejjitii finnde maa?
+432|Sos konte hesere
+433|Rutto
+434|Winndu kod artirgol maa
+435|Si a yejjitii finnde maa, ndee kod tan ko laawol artirde keɓe maa. Winndu nde, reen nde nokku hoolaaɗo.
+436|Natto
+437|Mi winndii ndee kod nokku hoolaaɗo
+438|Jokku
+439|Naat
+440|Reen ñiiɓirde maa
+441|Finnde hesere
+442|Naat
+443|Sos konte
+444|Momtu ndee konte e keɓe mum fof e kaɓirgol ngol? Winndu finnde maa ngam teeŋtinde.
+445|Fadu seeɗa…
+446|Innde walla finnde moƴƴaani.
+447|Innde ina haani wonde alkule 3 haa 30.
+448|Ndee innde ina woodi e kaɓirgol ngol.
+449|Finnde ina haani wonde hay alkule 8.
+450|Finnde ɗiɗi ɗee nanndaani.
+451|Kod artirgol moƴƴaani.
+452|Nattaama
+453|Konte sosaama. Keɓe maa ina reenaa.
+454|Finnde waylaama.
+455|A naatii: {u}
+456|Firsaaji njulaagu ɓadiiɗi e maaɗa
+457|Kabaruuji hesuɗi e iwdi laamu leydi maa, hesɗitinteeɗi sahaa fof.
+458|Yiy firsaaji e leydi am
+459|Kabaruuji jooni
+460|Yiylo fannu
+461|Yiylo fannu (misal ndema, naange, dawol)
+462|Yiylo
+463|Iwdi laamu
+464|Sahaa fof ƥeƴƴu firsa e iwdi laamu ado a neldude kaalis. Reentoɗaa riba “hoolaaɗo”.
+465|firsaaji njulaagu
+466|appel d'offres
+467|naatnugol kaalis
+468|fuɗɗugol njulaagu
+469|Ɓantugol naatnugol kaalis
+470|Fuɗɗo njulaagu
+471|Appel d'offres laamu
+472|Kaalis ngam njulaagu
+473|Njulaagu caggal leydi
+474|Daraja diiwaan
+475|Miijooji naatnugol kaalis ngam diiwaan maa
+476|Fannuuji keewɗi moƴƴude e diiwaan maa. Fuɗɗo pamaru, ƥeƴƴu, refti mawnin. Ɗum wonaa wasiya maa tan.
+477|Yiy miijooji fof
+478|Yiy ko famɗi
+479|Kabaruuji e ngal fannu
+480|Kaalis pamaro
+481|Kaalis hakkundeejo
+482|Kaalis mawɗo
+483|Kulol pamarol
+484|Kulol hakkundeewol
+485|Kulol mawngol
+486|Ndema e defgol ɓamtaare
+487|Defgol ɓamtaare leydi (farin, jus, nebam, kafe) ina ɓuri addude riba e yeeyde ɗum no ngoniri.
+488|Ngaynaaka (gertogal, mbaba-ladde, liƴƴi)
+489|Yiɗde ina mawni e gure mawɗe. Fuɗɗo e kuuɓal pamaral ngam ekkitaade golle ɗee.
+490|Doole naange
+491|Yeeyde e aafde kaɓirɗe naange ɗo ladde alaa walla nde tiiɗi.
+492|Ajaŋ kaalis telefon
+493|Komisiyoŋ e naatnugol, yaltinugol e neldugol. Kaalis pamaro, kono ina haani a toppitoo kaalis e juuɗe.
+494|Dawol e neldugol
+495|Moto taksi, neldugol paket e ñaamdu: yiɗde ina ɓeydoo e mawnugol gure.
+496|Bitik gure
+497|Bitik, geɗe tiiɗuɗe, kerdi: riba pamaro kono yeeygol tabitiingol.
+498|Suudu yimmude
+499|Mahu walla soodu ngam yimmude: kaalis naatoowo tabitiiɗo, kono kaalis mawɗo e juuteendi.
+500|Jaŋde e ekkitinol
+501|Jaŋde jemma, ɗemɗe, ordinateer, reenugol sukaaɓe: ɓesnguuji ina naatna kaalis e ɓiɗɓe mum en.
+502|Cellal e farmasi
+503|Farmasi, laboratuwaar, safrude e galle: haajuuji ɗi ndaraani, kono yamiroore ina haani.
+504|Golle numerik
+505|Feewnude telefon, mahde lowe, yeeyde e enternet, sibeer.
+506|Jahaaɗe e ñaamdu
+507|Hoɗorde, restoraŋ, ardugol: ina heɓa kaalis e koɗɓe, kono ina tufii e sahaaji.
+508|Fonds indice (ETF)
+509|Soodu jeeyirde fof e laawol gootol, e coggu pamaru: ɗaɗi mooftaaɗi juutɗi.
+510|Bons du Trésor e obligasiyoŋ
+511|Lubal laamu e riba tabitiiɗo: naatnugol kaalis ɓurngol hoolaade e kaalis maa.
+512|Koperatiif mooftaaɗi (SACCO)
+513|Mooftee kawrital, ñamlee e riba pamaro, ƴettee geɗal riba.
+514|Limorde fuɗɗoode hiisaaɗe ngam leydi maa, ngam ƥeƴƴude e nokku.
+515|Daraaɗe
+516|Ko ɗaminaa
+517|Coggu e juuteendi
+518|Coggu e doosɗe ina mbayloo: sahaa fof ƥeƴƴu e guichet unique laamu leydi maa ado a yoɓde huunde.
+519|Iwde ≈ {v}
+520|Daraaɗe ganndaaɗe · {c}
+521|Suɓo golle ɗee e mbaydi laawol: njulaagu neɗɗo gooto walla kompanii.
+522|Ƥeƴƴu si innde ndee ƴettaaka, reen nde.
+523|Winndin njulaagu ngu e deftere njulaagu, keewi e enternet walla e guichet unique.
+524|Heɓ limoore lempo, winnditoɗaa ngam lempo (TVA si ina haani).
+525|Ñaagu yamiroore njulaagu: ñaamdu, cellal, dawol, e goɗɗe.
+526|Uddit konte banke walla kaalis telefon e innde njulaagu ngu.
+527|Winndin liggotooɓe e sécurité sociale, njogaa hiisaaji koyɗi.
+528|Kaayit innde moƴƴo (paaspoor ngam jananke).
+529|Ñiiɓirde njulaagu ngu (kontara yimmude walla seedantaagal).
+530|Kaalis famɗuɗo: keewi alaa ngam njulaagu neɗɗo gooto, sahaa goo ina ɗaminaa ngam kompanii.
+531|Ngam jananke: kaayit hoɗgo walla visa naatnoowo kaalis, sahaa goo limoore naatnugol famɗunde.
+532|Winnditagol
+533|Ko yoɓetaake
+534|Kompanii (e enternet)
+535|Kompanii federaal (e enternet)
+536|LLC (ina tufii e laamu diiwaan)
+537|Njulaagu pamaru
+538|Kompanii (SAS, SARL)
+539|Njulaagu neɗɗo gooto
+540|Kaalis famɗuɗo (GmbH)
+541|Coggu noteer
+542|Njulaagu pamaru (Udyam)
+543|Juuteendi
+544|≈ ñalnde 1
+545|Ñalɗi {a} haa {b}
+546|Coggu ina tufii e mbaydi laawol: ƥeƴƴu guichet unique laamu les.
+547|Aaf Kibo e kaɓirgol ngol
+548|E Safari: meem Lollin, refti “Ɓeydu e yaynirde galle”.
+549|Coggu ina leelta hono hojomaaje 15
+550|Bismillaa {u} e jaaɓnirgal Kibo!
+551|Konte maa ina heɓii. Tokko ñiiɓirde maa, moofto ngam eɓɓooje maa, njiytaa firsaaji leydi maa.
+552|Bismillaa e artugol, {u}!
+553|Hay alkule 8
+554|limoore wootere
+555|maande wootere (* # @ ! …)
+556|Finnde ina haani jogaade hay limoore wootere.
+557|Finnde ina haani jogaade hay maande wootere, misal * # @ walla !.
+558|Ciimtol
+559|Ciimte
+560|Ƥeƴƴu sahaa, yaltinaa ɗum e Word walla PDF, walla mbaɗaa ɗum e kaayit.
+561|Sahaa
+562|Yontere kala
+563|Lewru kala
+564|Lebbi tati kala
+565|Lebbi jeegom kala
+566|Hitaande kala
+567|Ñalnde e nder sahaa
+568|Waɗ e kaayit
+569|Yaltin e PDF
+570|Yaltin e Word
+571|Ciimtol ñiiɓirde
+572|Iwde {a} haa {b}
+573|Waɗaa {d}
+574|Ɓamtol
+575|Kaalis naatoowo feewnaaɗo
+576|Depaasaaji feewnaaɗi
+577|Mooftaaɗi feewnaaɗi
+578|Depaasaaji goonga (deftere)
+579|Luttondiral (feewnaaɗo − goonga)
+580|Depaasaaji e fannu
+581|Feewnaaɗo
+582|Luttondiral
+583|Ɓeyduɗe depaasaaji deftere
+584|Ñamle ɗe njoɓaaka
+585|Eɓɓooje mooftaaɗi
+586|Ngam sahaa oo
+587|Limorde feewnaaɗe ina iwa e ñiiɓirde lewru, toɓɓinaa e sahaa oo. Depaasaaji goonga ina iwa e Deftere depaasaaji.
+588|Fiise ina heɓii.
+589|Waɗde e kaayit waawaaka ɗoo: yaltin e PDF.

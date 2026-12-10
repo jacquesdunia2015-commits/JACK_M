@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Zurück zur App</a> · <a href="Guide-Budget-du-foyer-de.pdf">Diese Anleitung als PDF herunterladen</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><b>Deutsch</b><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="Sprache der Anleitung"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><b>Deutsch</b><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Anleitung zum Haushaltsbudget</h1>
 <p>Das Haushaltsbudget zeigt Ihnen, wohin Ihr Geld geht, wie viel Sie jeden Monat sparen können und wie viel Sie in 1, 3 oder 5 Jahren für Ihre Pläne haben: ein Geschäft gründen, eine Ausbildung bezahlen, ein Fahrzeug oder ein Haus kaufen.</p>
 <div class="box"><b>In 3 Schritten:</b> 1. Einnahmen eintragen. 2. Ausgaben eintragen. 3. Die Übersicht ansehen: Die App rechnet den Rest aus.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Loslegen</h2>
 <p>Beim ersten Öffnen zeigt die App <b>eine Beispielfamilie</b>, damit Sie sehen, wie alles funktioniert.</p>
-<ul><li>Um bei null anzufangen: Tippen Sie auf <b>Mit leerem Budget beginnen</b>.</li><li>Wählen Sie oben Ihre <b>Sprache</b>: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. Die App nimmt zuerst die Sprache Ihres Handys.</li><li>Wählen Sie Ihre <b>Währung</b>: Die App schlägt die Ihres Landes vor (Euro, Franken…); Sie können eine andere aus der Liste wählen.</li></ul>
+<ul><li>Um bei null anzufangen: Tippen Sie auf <b>Mit leerem Budget beginnen</b>.</li><li>Wählen Sie oben Ihre <b>Sprache</b>: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. Die App nimmt zuerst die Sprache Ihres Handys.</li><li>Wählen Sie Ihre <b>Währung</b>: Die App schlägt die Ihres Landes vor (Euro, Franken…); Sie können eine andere aus der Liste wählen.</li></ul>
 <p>Der schwarze Streifen oben zeigt immer drei Zahlen: Ihre <b>Einnahmen pro Monat</b>, Ihre <b>Ausgaben pro Monat</b> und was <b>zum Sparen bleibt</b>.</p>
 
 <h2 id="bilan">3. Die Übersicht</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide">Der Reiter <b>Anlegen</b> berechnet automatisch, was aus einer monatlichen Anlage werden kann, die Kosten eines Aktienkaufs (Gebühren, Dividenden, Gewinn beim Verkauf) und nennt die offiziellen Seiten der Börsen der Welt, Ihre Region zuerst (Deutsche Börse, SIX, Euronext, New York…). Das sind Informationen zum Lernen, keine persönliche Beratung.</p>
 
 <h2 id="abonnement">9. Das Abo</h2>
-<ul><li>Sie haben <b>14 Wochen kostenlos zum Testen</b> (etwa 3 Monate) mit allen Funktionen.</li><li>Danach können Sie mit dem Monatsabo Ihre Daten weiter ändern. Ohne Abo <b>bleiben Ihre Daten sichtbar</b>; nichts geht verloren.</li><li>Zum Abonnieren: Reiter <b>Abo</b>, dann <b>Abonnieren</b>. Die Zahlung läuft über Google Play oder den App Store.</li><li>Neues Handy? Tippen Sie auf <b>Mein Abo wiederherstellen</b>.</li><li>Zum Kündigen: Google Play oder App Store, Menü <b>Abos</b>.</li></ul>
+<ul><li>Sie haben <b>30 Tage kostenlos zum Testen</b> (einen Monat) mit allen Funktionen, ohne Karte.</li><li>Danach können Sie mit dem Monatsabo Ihre Daten weiter ändern. Ohne Abo <b>bleiben Ihre Daten sichtbar</b>; nichts geht verloren.</li></ul>
+<h3 id="sabonner">Schritt für Schritt abonnieren</h3>
+<ol><li>Installieren Sie Kibo aus <b>Google Play</b> (Android) oder dem <b>App Store</b> (iPhone): Das Abo schließen Sie in dieser App ab.</li><li>Öffnen Sie den Reiter <b>Abo</b>. Dort sehen Sie die verbleibenden Testtage und den Monatspreis.</li><li>Tippen Sie auf <b>Abonnieren</b>.</li><li>Das Fenster von Google Play oder dem App Store öffnet sich: Preis prüfen, Zahlungsart wählen, dann bestätigen (Fingerabdruck, PIN oder Passwort).</li><li>Zurück in Kibo zeigt der Reiter <b>Abo aktiv</b>. Fertig.</li></ol>
+<h3>Zahlungsarten</h3>
+<p>Google Play oder der App Store kassiert: Bankkarte, PayPal, Mobilfunkrechnung oder Geschenkkarte, je nach Land. Wird keine Zahlungsart angeboten, fügen Sie eine in Ihrem Google-Play-Konto oder in den iPhone-Einstellungen hinzu.</p>
+<h3>Gut zu wissen</h3>
+<ul><li>Das Abo verlängert sich jeden Monat. Zum Beenden mindestens 24 Std. vor Monatsende in Google Play oder im App Store kündigen, Menü <b>Abos</b>.</li><li>Neues Handy? Kibo mit demselben Google- oder Apple-Konto installieren und auf <b>Mein Abo wiederherstellen</b> tippen.</li><li>Im Browser oder mit der APK-Datei zeigt Ihnen die Schaltfläche <b>Abonnieren</b>, wie Sie bezahlen.</li><li>Wenn die Zahlung scheitert, Internetverbindung und Zahlungsart prüfen und erneut auf <b>Abonnieren</b> tippen.</li></ul>
 
 <h2 id="questions">10. Häufige Fragen</h2>
 <h3>Wo werden meine Daten gespeichert?</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>Von 100 verdienten Euro legt man 20 zurück. Wenn das zu schwer ist, fangen Sie mit 5 oder 10 % an und steigern Sie langsam.</p>
 <h3>Sind die Prognosen garantiert?</h3>
 <p>Nein. Es sind Schätzungen, die annehmen, dass Sie jeden Monat gleich viel sparen.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

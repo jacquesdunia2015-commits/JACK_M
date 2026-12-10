@@ -548,3 +548,43 @@
 547|Kibo auf diesem Gerät installieren
 548|In Safari: Teilen antippen, dann „Zum Home-Bildschirm“.
 549|Kurse etwa 15 Minuten verzögert
+550|Willkommen {u} in der Kibo-App!
+551|Ihr Konto ist bereit. Behalten Sie Ihr Budget im Blick, sparen Sie für Ihre Projekte und entdecken Sie die Chancen in Ihrem Land.
+552|Willkommen zurück, {u}!
+553|Mindestens 8 Zeichen
+554|eine Ziffer
+555|ein Sonderzeichen (* # @ ! …)
+556|Das Passwort muss mindestens eine Ziffer enthalten.
+557|Das Passwort muss mindestens ein Sonderzeichen enthalten, zum Beispiel * # @ oder !.
+558|Bericht
+559|Berichte
+560|Ziehen Sie Bilanz über einen Zeitraum und exportieren Sie sie als Word oder PDF, oder drucken Sie sie aus.
+561|Zeitraum
+562|Wöchentlich
+563|Monatlich
+564|Vierteljährlich
+565|Halbjährlich
+566|Jährlich
+567|Datum im Zeitraum
+568|Drucken
+569|Als PDF exportieren
+570|Als Word exportieren
+571|Budgetbericht
+572|Vom {a} bis {b}
+573|Erstellt am {d}
+574|Zusammenfassung
+575|Geplante Einnahmen
+576|Geplante Ausgaben
+577|Geplantes Sparen
+578|Tatsächliche Ausgaben (Journal)
+579|Abweichung (geplant − tatsächlich)
+580|Ausgaben nach Kategorie
+581|Geplant
+582|Abweichung
+583|Einzelheiten der Journalausgaben
+584|Offene Schulden
+585|Sparprojekte
+586|Für den Zeitraum
+587|Geplante Beträge werden aus dem Monatsbudget berechnet und auf den Zeitraum umgerechnet. Tatsächliche Ausgaben stammen aus dem Journal.
+588|Datei bereit.
+589|Drucken ist hier nicht möglich: als PDF exportieren.

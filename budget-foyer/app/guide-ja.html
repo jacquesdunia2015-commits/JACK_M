@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← アプリに戻る</a> · <a href="Guide-Budget-du-foyer-ja.pdf">このガイドを PDF でダウンロード</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><b>日本語</b><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="ガイドの言語"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><b>日本語</b><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>家計簿 使い方ガイド</h1>
 <p>家計簿は、お金がどこに使われているか、毎月いくら貯金できるか、そして 1 年後・3 年後・5 年後に夢のためにいくら貯まるかを教えてくれます。商売を始める、学費を払う、車や家を買う、などです。</p>
 <div class="box"><b>3 ステップ：</b>1. 収入を入力。2. 支出を入力。3.「まとめ」を見る。あとはアプリが計算します。</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. はじめに</h2>
 <p>初めて開くと、使い方がわかるように家族の<b>例</b>が表示されます。</p>
-<ul><li>ゼロから始めるには：<b>空の予算から始める</b>をタップします。</li><li>上で<b>言語</b>を選びます：Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk。最初はスマホの言語が使われます。</li><li><b>通貨</b>を選びます。アプリはお住まいの国の通貨（円など）を提案します。一覧から別の通貨も選べます。</li></ul>
+<ul><li>ゼロから始めるには：<b>空の予算から始める</b>をタップします。</li><li>上で<b>言語</b>を選びます：Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar。最初はスマホの言語が使われます。</li><li><b>通貨</b>を選びます。アプリはお住まいの国の通貨（円など）を提案します。一覧から別の通貨も選べます。</li></ul>
 <p>上の黒い帯には、いつも 3 つの数字が表示されます：<b>月の収入</b>、<b>月の支出</b>、<b>貯金に回せる額</b>。</p>
 
 <h2 id="bilan">3. まとめ</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide"><b>投資</b>タブでは、毎月の積立がどれくらい増えるか、株を買うときの費用（手数料、配当、売却時の損益）を自動で計算し、世界の証券取引所の公式サイトを、お住まいの地域を先頭に表示します（日本取引所グループ、ニューヨークなど）。学ぶための情報であり、個別の投資助言ではありません。</p>
 
 <h2 id="abonnement">9. サブスクリプション</h2>
-<ul><li>すべての機能を <b>14 週間無料</b>（約 3 か月）でお試しできます。</li><li>その後は月額プランで、データの編集を続けられます。登録しなくても、データは<b>見られるまま</b>で、何も消えません。</li><li>登録するには：<b>サブスクリプション</b>タブで<b>登録する</b>。支払いは Google Play または App Store です。</li><li>スマホを替えたら：<b>購入を復元</b>をタップします。</li><li>解約するには：Google Play または App Store の<b>サブスクリプション</b>メニュー。</li></ul>
+<ul><li>すべての機能を <b>30 日間無料</b>（1 か月）でお試しできます。カードは不要です。</li><li>その後は月額プランで、データの編集を続けられます。登録しなくても、データは<b>見られるまま</b>で、何も消えません。</li></ul>
+<h3 id="sabonner">登録の手順</h3>
+<ol><li><b>Google Play</b>（Android）または <b>App Store</b>（iPhone）から Kibo をインストールします。登録はそのアプリ内で行います。</li><li><b>サブスクリプション</b> タブを開きます。残りの試用日数と月額料金が表示されます。</li><li><b>登録する</b> をタップします。</li><li>Google Play または App Store の画面が開きます。料金を確認し、支払い方法を選んで確定します（指紋、PIN、パスワード）。</li><li>Kibo に戻ると、タブに <b>サブスクリプション有効</b> と表示されます。これで完了です。</li></ol>
+<h3>支払い方法</h3>
+<p>支払いは Google Play または App Store が受け付けます。国によって、クレジットカード、PayPal、携帯キャリア決済、ギフトカードが使えます。支払い方法がない場合は、Google Play アカウントか iPhone の設定で追加してください。</p>
+<h3>知っておくと便利</h3>
+<ul><li>サブスクリプションは毎月自動更新されます。止めるには、月末の 24 時間前までに Google Play または App Store の <b>定期購入</b> メニューで解約します。</li><li>新しい端末では、同じ Google または Apple アカウントで Kibo をインストールし、<b>購入を復元</b> をタップします。</li><li>ブラウザや APK ファイルで使っている場合は、<b>登録する</b> ボタンが支払い方法を案内します。</li><li>支払いに失敗したら、インターネット接続と支払い方法を確認し、もう一度 <b>登録する</b> をタップします。</li></ul>
 
 <h2 id="questions">10. よくある質問</h2>
 <h3>データはどこに保存されますか？</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>100 稼いだら 20 を取り分けるということです。むずかしければ 5% か 10% から始め、少しずつ増やしましょう。</p>
 <h3>予測は保証されていますか？</h3>
 <p>いいえ。毎月同じ額を貯金すると仮定した目安です。</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

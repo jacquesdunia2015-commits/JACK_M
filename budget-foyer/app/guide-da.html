@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Tilbage til appen</a> · <a href="Guide-Budget-du-foyer-da.pdf">Hent vejledningen som PDF</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><b>Dansk</b></p>
+<nav class="langs" aria-label="Vejledningens sprog"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><b>Dansk</b><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Brugervejledning til Husholdningsbudget</h1>
 <p>Husholdningsbudget hjælper dig med at se, hvor pengene bliver af, hvor meget du kan spare op hver måned, og hvor meget du har om 1, 3 eller 5 år til dine planer: starte en virksomhed, betale uddannelse, købe bil eller hus.</p>
 <div class="box"><b>I 3 trin:</b> 1. skriv dine indtægter. 2. skriv dine udgifter. 3. se på Overblikket: appen regner resten ud.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Kom i gang</h2>
 <p>Første gang viser appen <b>et eksempel</b> på en familie, så du kan se, hvordan det hele virker.</p>
-<ul><li>For at starte fra nul: tryk på <b>Start med et tomt budget</b>.</li><li>Vælg <b>sprog</b> øverst: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. Appen bruger først telefonens sprog.</li><li>Vælg <b>valuta</b>: appen foreslår dit lands valuta (kroner…); du kan vælge en anden på listen.</li></ul>
+<ul><li>For at starte fra nul: tryk på <b>Start med et tomt budget</b>.</li><li>Vælg <b>sprog</b> øverst: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. Appen bruger først telefonens sprog.</li><li>Vælg <b>valuta</b>: appen foreslår dit lands valuta (kroner…); du kan vælge en anden på listen.</li></ul>
 <p>Den sorte bjælke øverst viser altid tre tal: <b>indtægt pr. måned</b>, <b>udgifter pr. måned</b> og hvad der er <b>tilbage til opsparing</b>.</p>
 
 <h2 id="bilan">3. Overblikket</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide">Fanen <b>Investér</b> regner automatisk ud, hvad en månedlig opsparing kan vokse til, hvad et aktiekøb koster (kurtage, udbytte, gevinst ved salg), og viser de officielle hjemmesider for verdens børser, din region først (Nasdaq København, New York…). Det er information til at lære, ikke personlig rådgivning.</p>
 
 <h2 id="abonnement">9. Abonnementet</h2>
-<ul><li>Du får <b>14 ugers gratis prøveperiode</b> (cirka 3 måneder) med alle funktioner.</li><li>Derefter giver månedsabonnementet dig lov til at fortsætte med at ændre dine data. Uden abonnement <b>er dine data stadig synlige</b>; intet går tabt.</li><li>For at abonnere: fanen <b>Abonnement</b>, derefter <b>Abonner</b>. Betalingen går via Google Play eller App Store.</li><li>Ny telefon? Tryk på <b>Gendan mine køb</b>.</li><li>For at opsige: Google Play eller App Store, menuen <b>Abonnementer</b>.</li></ul>
+<ul><li>Du får <b>30 dages gratis prøveperiode</b> (én måned) med alle funktioner, uden kort.</li><li>Derefter giver månedsabonnementet dig lov til at fortsætte med at ændre dine data. Uden abonnement <b>er dine data stadig synlige</b>; intet går tabt.</li></ul>
+<h3 id="sabonner">Abonnér trin for trin</h3>
+<ol><li>Installér Kibo fra <b>Google Play</b> (Android) eller <b>App Store</b> (iPhone): abonnementet tegnes i den app.</li><li>Åbn fanen <b>Abonnement</b>. Her ser du de resterende prøvedage og prisen pr. måned.</li><li>Tryk på <b>Abonner</b>.</li><li>Vinduet fra Google Play eller App Store åbner: tjek prisen, vælg betalingsmåde og bekræft (fingeraftryk, kode eller adgangskode).</li><li>Tilbage i Kibo viser fanen <b>Abonnement aktivt</b>. Færdig.</li></ol>
+<h3>Betalingsmåder</h3>
+<p>Google Play eller App Store opkræver betalingen: betalingskort, PayPal, mobilregning eller gavekort, afhængigt af land. Er der ingen betalingsmåde, så tilføj en i din Google Play-konto eller i iPhonens indstillinger.</p>
+<h3>Godt at vide</h3>
+<ul><li>Abonnementet fornyes hver måned. Opsig mindst 24 timer før månedens udgang i Google Play eller App Store, menuen <b>Abonnementer</b>.</li><li>Ny telefon? Installér Kibo med samme Google- eller Apple-konto og tryk på <b>Gendan mine køb</b>.</li><li>I en browser eller med APK-filen viser knappen <b>Abonner</b>, hvordan du betaler.</li><li>Mislykkes betalingen, så tjek internet og betalingsmåde og tryk på <b>Abonner</b> igen.</li></ul>
 
 <h2 id="questions">10. Ofte stillede spørgsmål</h2>
 <h3>Hvor gemmes mine data?</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>Af 100 kroner, du tjener, lægger du 20 til side. Er det for svært, så start med 5 eller 10 % og øg lidt ad gangen.</p>
 <h3>Er prognoserne garanteret?</h3>
 <p>Nej. Det er skøn, som går ud fra, at du sparer det samme op hver måned.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

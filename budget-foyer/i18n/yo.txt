@@ -1,0 +1,590 @@
+0|Ìnáwó ilé
+1|Owó tó ń wọlé, ìnáwó ilé àti ìfowópamọ́ fún àwọn iṣẹ́ àkànṣe rẹ, tí a ń ṣírò fúnra rẹ̀.
+2|Èdè
+3|Owó
+4|A ti fi pamọ́ sórí ẹ̀rọ yìí
+5|Wo ìforúkọsílẹ̀
+6|Owó tó ń wọlé lóṣù
+7|Ìnáwó lóṣù
+8|Ohun tó kù láti fi pamọ́
+9|Àkópọ̀
+10|Ètò ìnáwó
+11|Ìwé ìnáwó
+12|Ìfowópamọ́
+13|Gbèsè
+14|Ìmọ̀ràn
+15|Ìforúkọsílẹ̀
+16|Àwọn iye tí a fi hàn jẹ́ àpẹẹrẹ. Fi tìrẹ rọ́pò wọn, tàbí bẹ̀rẹ̀ pẹ̀lú ètò ìnáwó òfìfo.
+17|Bẹ̀rẹ̀ pẹ̀lú ètò ìnáwó òfìfo
+18|Ohun tí o lè fi pamọ́ lóṣooṣù
+19|Àfojúsùn ìfowópamọ́
+20|Ìlera owó
+21|Ìmọ̀ràn ti òní
+22|Gbogbo ìmọ̀ràn
+23|Ibi tí owó oṣù rẹ ń lọ
+24|Ìlà kọ̀ọ̀kan ní ìpín nínú owó tó ń wọlé; èyí tó kẹ́yìn, ní àwọ̀ pupa bíríkì, ni ohun tó kù fún ìfowópamọ́.
+25|Àpapọ̀ ní àkókò
+26|Lójoojúmọ́
+27|Lóṣù
+28|Ní oṣù mẹ́ta
+29|Lọ́dún
+30|Owó tó ń wọlé fún ọ
+31|Owó oṣù, ilé tí o ń yá, òwò tàbí owó mìíràn tó ń wọlé. Yan ìgbà mélòó: ìṣàfilọ́lẹ̀ náà ń yí gbogbo rẹ̀ padà sí iye oṣù kan.
+32|Orísun
+33|Irú
+34|Ọmọ ẹgbẹ́
+35|Iye
+36|Ìgbà mélòó
+37|Àpapọ̀ owó tó ń wọlé
+38|Fi owó tó ń wọlé kún un
+39|Ètò ìnáwó fún méjì: pínpín tó tọ́
+40|Ẹnì kọ̀ọ̀kan ń san owó ilé gẹ́gẹ́ bí ohun tó ń rí. Ọ̀nà yìí ló ń dènà ìjà jù lọ nígbà tí owó tó ń wọlé bá yàtọ̀.
+41|Ìnáwó rẹ
+42|Ìnáwó ojoojúmọ́ (oúnjẹ, omi, ìrìnnà), ti oṣù (owó ilé, òṣìṣẹ́ ilé, iná mànàmáná), ti oṣù mẹ́ta (owó ilé ìwé) tàbí ti ọdún (ìrìn àjò).
+43|Ẹ̀ka
+44|Àlàyé
+45|Àpapọ̀ ìnáwó
+46|Fi ìnáwó kún un
+47|Kọ ohun tí o rà sílẹ̀
+48|Ọjọ́
+49|Àpèjúwe
+50|Ọjà, káàdì fóònù, takisí…
+51|Fi kún ìwé
+52|Oṣù tí a fi hàn
+53|Ohun tí a ná lóṣù yìí
+54|a ti ná
+55|a ṣètò nínú ìnáwó
+56|ó kù
+57|Ìnáwó gidi oṣù yìí ní ìfiwéra pẹ̀lú ètò ìnáwó oṣù ẹ̀ka kọ̀ọ̀kan.
+58|Ìfowópamọ́ rẹ ní ọdún 1, 3 àti 5
+59|Tẹ ohun tí o fi pamọ́ ní tòótọ́ ní oṣù méjì àkọ́kọ́: ìṣàfilọ́lẹ̀ náà ń mú ìwọ̀n àárín, ó sì ń ṣe àsọtẹ́lẹ̀ ìyókù.
+60|Ìfowópamọ́ tó ti wà
+61|Ìfowópamọ́ oṣù 1
+62|Ìfowópamọ́ oṣù 2
+63|Èrè ọdọọdún (%)
+64|Àfikún ìfowópamọ́ lọ́dọọdún (%)
+65|Lo agbára ìfowópamọ́ tí a ṣírò
+66|Ìdàgbàsókè ìfowópamọ́ ní ọdún 5
+67|Òpin ọdún
+68|Tí a san (pẹ̀lú iye ìbẹ̀rẹ̀)
+69|Èlé
+70|Àpapọ̀ ìfowópamọ́
+71|Pín ìfowópamọ́ rẹ sáàárín àwọn iṣẹ́ àkànṣe rẹ
+72|Fún iṣẹ́ àkànṣe kọ̀ọ̀kan ní ìpín nínú ìfowópamọ́ oṣù rẹ àti iye àfojúsùn: ìṣàfilọ́lẹ̀ náà ń ṣírò ohun tó ń lọ sí ọ̀kọ̀ọ̀kan àti bí ó ṣe pẹ́ tó láti dé ibẹ̀.
+73|Iṣẹ́ àkànṣe
+74|Ìpín (%)
+75|Iye àfojúsùn
+76|Lẹ́yìn ọdún 5
+77|Yóò tó ní
+78|Àpapọ̀
+79|Fi iṣẹ́ àkànṣe kún un
+80|Owó pàjáwìrì = ìnáwó oṣù mẹ́ta
+81|Ẹ̀dà ìpamọ́
+82|Ṣe ẹ̀dà dátà rẹ láti fi pamọ́ síbòmíì, tàbí lẹ ẹ̀dà ìpamọ́ láti mú un padà.
+83|Dátà ní ọ̀nà JSON
+84|Ṣe ẹ̀dà dátà mi
+85|Mú padà láti inú ọ̀rọ̀ tí a lẹ̀
+86|Gbèsè àti awin
+87|Kọ owó tí o jẹ àti owó tí wọ́n jẹ ọ́ sílẹ̀, kódà nínú ẹbí. Ohun tí a kọ sílẹ̀ kì í gbàgbé.
+88|Ènìyàn tàbí àjọ
+89|Báǹkì, ìbátan, àjọ ìfowósowọ́pọ̀…
+90|Ìtọ́sọ́nà
+91|Mo jẹ gbèsè
+92|Wọ́n jẹ mí
+93|Ọjọ́ ìsanpadà
+94|Fi kún un
+95|Ènìyàn
+96|Ti san
+97|Àkópọ̀ gbèsè
+98|Mo jẹ gbèsè
+99|wọ́n jẹ mí
+100|ìyókù
+101|Ìmọ̀ràn fún ṣíṣàkóso owó ilé dáadáa
+102|Àwọn òfin rírọrùn tí a ti dán wò, ọ̀kan lẹ́yìn èkejì. Ṣí kókó kan.
+103|Ìforúkọsílẹ̀ rẹ
+104|Ìnáwó ilé, ètò oṣooṣù
+105|Owó tó ń wọlé àti ìnáwó láìlópin, lójoojúmọ́, lóṣù, ní oṣù mẹ́ta tàbí lọ́dún
+106|Ìwé ìnáwó ojoojúmọ́
+107|Ìfowópamọ́ tí a dámọ̀ràn, iṣẹ́ àkànṣe àti àsọtẹ́lẹ̀ ní ọdún 1, 3 àti 5
+108|Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì, lórí fóònù, tablet àti kọ̀ǹpútà
+109|Forúkọsílẹ̀
+110|Mú ìforúkọsílẹ̀ mi padà
+111|Fagilé nígbàkígbà láti Google Play tàbí App Store (Ètò, Ìforúkọsílẹ̀). Ìforúkọsílẹ̀ ń sọ ara rẹ̀ dọ̀tun lóṣooṣù àyàfi tí a bá fagilé e ní ó kéré tán wákàtí 24 ṣáájú òpin àkókò náà.
+112|Fi ìṣàfilọ́lẹ̀ sórí ẹ̀rọ
+113|Àmì kan lójú ìbòjú ilé, ó ń ṣí ní ìbòjú kíkún, ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.
+114|Fi sórí ẹ̀rọ pẹ̀lú ìfọwọ́kan kan
+115|A ti fi ìṣàfilọ́lẹ̀ sórí ẹ̀rọ
+116|Android (Chrome)
+117|Tẹ “Fi sórí ẹ̀rọ pẹ̀lú ìfọwọ́kan kan” lókè, tàbí àkójọ ⋮ lẹ́yìn náà “Fi ìṣàfilọ́lẹ̀ sórí ẹ̀rọ”.
+118|Fìdí rẹ̀ múlẹ̀: àmì náà yóò hàn lójú ìbòjú ilé rẹ.
+119|iPhone àti iPad (Safari)
+120|Tẹ bọ́tìnnì Pín (onígun mẹ́rin pẹ̀lú ọfà).
+121|Yan “Fi kún Ìbòjú Ilé”, lẹ́yìn náà “Fi kún un”.
+122|Kọ̀ǹpútà (Chrome, Edge)
+123|Tẹ àmì ìfisórí ẹ̀rọ ní apá ọ̀tún ọ̀pá àdírẹ́sì, tàbí “Fi sórí ẹ̀rọ pẹ̀lú ìfọwọ́kan kan”.
+124|Ìtọ́sọ́nà ìlò
+125|· Òṣùwọ̀n tí a lò: òfin 50/30/20 (àìní, ìfẹ́, ìfowópamọ́). Oṣù àárín = ọjọ́ 30.4. Àsọtẹ́lẹ̀ jẹ́ ìdíyelé, kò sí èrè tí a fọwọ́ sọ̀yà.
+126|Ìdánwò ọ̀fẹ́ rẹ ti parí
+127|Dátà rẹ ṣì hàn. Láti máa tún un ṣe àti láti máa fi ìnáwó kún un, gba ìforúkọsílẹ̀ oṣooṣù.
+128|Lẹ́yìn náà
+129|Padà sẹ́yìn
+130|lójoojúmọ́
+131|lọ́sọ̀ọ̀sẹ̀
+132|lóṣooṣù
+133|ní oṣù mẹ́ta
+134|ní oṣù mẹ́fà
+135|lọ́dọọdún
+136|Oúnjẹ
+137|Omi mímu
+138|Ìbánisọ̀rọ̀
+139|Iná mànàmáná
+140|Owó ilé / ibùgbé
+141|Òṣìṣẹ́ ilé
+142|Owó ilé ìwé
+143|Aṣọ
+144|Ìrìnnà
+145|Ìlera
+146|Ìrìn àjò
+147|Ìrànlọ́wọ́ fún ẹbí
+148|Àánú / àwọn aláìní
+149|Ìnáwó mìíràn
+150|Èmi
+151|Ọkọ tàbí aya
+152|Ọmọ ẹgbẹ́ mìíràn
+153|Owó oṣù
+154|Owó ilé tí a gbà
+155|Òwò
+156|Òmíràn
+157|Ilé tí a yá
+158|Ṣọ́ọ̀bù kékeré
+159|Àjọ ìfowópamọ́
+160|Ọjà àti oúnjẹ sísè
+161|Omi mímu
+162|Káàdì fóònù àti íńtánẹ́ẹ̀tì
+163|Owó iná
+164|Owó ilé
+165|Òṣìṣẹ́ ilé méjì
+166|Ọmọ mẹ́ta
+167|Aṣọ ẹbí
+168|Takisí àti epo
+169|Ìtọ́jú àti oògùn
+170|Ìsinmi
+171|Òbí
+172|Àwọn aláìní
+173|Ọjà
+174|Takisí
+175|Ike omi
+176|Búrẹ́dì àti wàrà
+177|Káàdì fóònù
+178|Ilé oògùn
+179|Ìgbéwọlé owó
+180|Owó pàjáwìrì
+181|Bẹ̀rẹ̀ òwò
+182|Ẹ̀kọ́
+183|Ọkọ̀
+184|Ilé
+185|A ti fi pamọ́ sínú àkáǹtì rẹ
+186|A fi pamọ́ sórí ẹ̀rọ yìí nìkan
+187|A kò rí àkáǹtì, a fi pamọ́ sórí ẹ̀rọ yìí
+188|Ọmọ ẹgbẹ́ ilé
+189|Pa rẹ́
+190|Kò sí owó tó ń wọlé síbẹ̀. Fi owó oṣù rẹ, owó ilé tí o gbà tàbí òwò rẹ kún un.
+191|Kò sí ìnáwó síbẹ̀.
+192|Pín ní ìpín
+193|Kò sí iṣẹ́ àkànṣe síbẹ̀.
+194|A ti pa owó tó ń wọlé rẹ́
+195|A ti pa ìnáwó rẹ́
+196|A ti pa iṣẹ́ àkànṣe rẹ́
+197|ọdún {n}
+198|ọdún {n}
+199|láéláé (ìpín òdo)
+200|oṣù {n}
+201|ju ọdún 50 lọ
+202|Ohun tí o san (dúdú)
+203|èlé (pupa)
+204|Kò sí ohun tí a kọ sílẹ̀ lóṣù yìí.
+205|Tí a ná ní {m}
+206|Kò sí dátà.
+207|Ìnáwó rẹ ju owó tó ń wọlé lọ
+208|Bẹ̀rẹ̀ nípa títẹ owó tó ń wọlé sí ojú-ewé Ètò ìnáwó.
+209|{x} ń dín lóṣooṣù. Dín ìnáwó kù kí o tó lè fi owó pamọ́.
+210|Ìyẹn jẹ́ {p} nínú owó tó ń wọlé. Ìfowópamọ́ tí a dámọ̀ràn ní {t}: {m} lóṣù, {y} lọ́dún.
+211|Láti dé {t}, o ní láti dá {x} sílẹ̀ lóṣù.
+212|Èrò: {l}.
+213|O ti kọjá àfojúsùn pẹ̀lú {x} lóṣù: fi àfikún yìí pamọ́ pẹ̀lú, ó ń mú àwọn iṣẹ́ àkànṣe rẹ yára.
+214|Nísàlẹ̀ 10%, ìfowópamọ́ kò lágbára: kọ́kọ́ dé 10% ({x}), lẹ́yìn náà lọ sókè.
+215|Ibùgbé ń gba {p} nínú owó tó ń wọlé; ju 30% lọ ó ń wúwo lórí ìfowópamọ́.
+216|Kọ́kọ́ ya owó pàjáwìrì sọ́tọ̀ tó jẹ́ ìnáwó oṣù 3 sí 6: {a} sí {b}.
+217|Pẹ̀lú {m} lóṣù bẹ̀rẹ̀ láti {d}, o máa ní nǹkan bí {a} ní ọdún 1, {b} ní ọdún 3 àti {c} ní ọdún 5.
+218|Pẹ̀lú {m} lóṣù, o máa ní nǹkan bí {a} ní ọdún 1, {b} ní ọdún 3 àti {c} ní ọdún 5.
+219|Ìfowópamọ́ tó ṣeé ṣe
+220|Owó tó ń wọlé
+221|Ìnáwó
+222|Ìfowópamọ́ tí a dámọ̀ràn ({t})
+223|Ìwọ̀n àárín tí a lò: {x} lóṣù
+224|Kò sí iye tí a tẹ̀: a lo agbára tí a ṣírò ({x} lóṣù)
+225|Ní ọdún 5, ìfowópamọ́ rẹ lè dé {x}
+226|lẹ́yìn ọdún 1
+227|lẹ́yìn ọdún 3
+228|lẹ́yìn ọdún 5
+229|Ọdún {n}
+230|(gbọ́dọ̀ jẹ́ 100% lápapọ̀)
+231|A ti pa àpẹẹrẹ rẹ́
+232|A ti ṣe ẹ̀dà rẹ̀.
+233|A ti yan ọ̀rọ̀: ṣe ẹ̀dà rẹ̀ pẹ̀lú Ctrl+C.
+234|A ti mú dátà padà.
+235|A kò dá ọ̀rọ̀ náà mọ̀: lẹ ẹ̀dà ìpamọ́ tí a ṣe láti inú ìṣàfilọ́lẹ̀ yìí.
+236|{p} nínú owó tó ń wọlé
+237|/ oṣù
+238|Ẹnì kọ̀ọ̀kan ń fi ìpín tirẹ̀ sínú àpò àpapọ̀ (ìlà tó kẹ́yìn); ohun tó kù wà fún owó ti ara ẹni àti ìfowópamọ́.
+239|Tẹ owó tó ń wọlé láti rí máàkì rẹ.
+240|Fi ó kéré tán 20% nínú owó tó ń wọlé pamọ́.
+241|Kọ́ owó pàjáwìrì tó jẹ́ ìnáwó oṣù 3 ({x}).
+242|Mú ibùgbé wá sísàlẹ̀ 30% nínú owó tó ń wọlé.
+243|San gbèsè rẹ, bẹ̀rẹ̀ láti èyí tó kéré jù.
+244|Lóṣù yìí, ìnáwó gidi rẹ ti yára ju ìwọ̀n tí a ṣètò lọ.
+245|Kọ ìnáwó òní sínú Ìwé ìnáwó.
+246|Ìlera owó: {l}
+247|ó nílò àtúnṣe
+248|Láti gba máàkì: {x}
+249|Gbogbo àmì jẹ́ àwọ̀ ewé. Máa bá a lọ bẹ́ẹ̀.
+250|Kò sí gbèsè tí a kọ sílẹ̀. Kú iṣẹ́, tàbí fi ọ̀kan kún un lókè.
+251|Gbèsè rẹ tó {p} nínú owó oṣù kan. San èyí tó kéré jù lọ́kọ́kọ́: gbèsè kọ̀ọ̀kan tí a parí ń tú owó sílẹ̀ fún èyí tó kàn.
+252|Fi tọ̀wọ̀tọ̀wọ̀ rán àwọn tó jẹ ọ́ létí ọjọ́ ìsanpadà, ní kíkọ (SMS, WhatsApp).
+253|Yá ẹbí ní ohun tí o lè gbà láti pàdánù nìkan; bí bẹ́ẹ̀ kọ́, ṣètò ìlà “Ìrànlọ́wọ́ fún ẹbí” nínú ètò ìnáwó rẹ.
+254|A ti pa gbèsè rẹ́
+255|Ìpìlẹ̀ ètò ìnáwó
+256|Kọ́kọ́ san fún ara rẹ: ní ọjọ́ owó oṣù, ya ìfowópamọ́ sọ́tọ̀ ṣáájú ìnáwó mìíràn.
+257|Kọ gbogbo ìnáwó rẹ sílẹ̀ fún ọjọ́ 30. Àwọn ìnáwó kékeré (káàdì fóònù, takisí, ohun mímu) sábà máa ń jẹ́ 15 sí 25% nínú ètò ìnáwó láìsí ẹni tó kíyèsí.
+258|Tẹ̀lé òfin 50/30/20: 50% fún àìní, 30% fún ìfẹ́, 20% fún ìfowópamọ́ àti gbèsè.
+259|Kí o tó ra ohun tí o kò ṣètò, dúró wákàtí 48. Bí ìfẹ́ náà bá ti kọjá, ìfẹ́ ni, kì í ṣe àìní.
+260|Ra àwọn ohun èlò pàtàkì (ìrẹsì, epo, ọṣẹ, ìyẹ̀fun) ní ọ̀pọ̀ nígbà tí iye owó bá lọ sílẹ̀.
+261|Tún ètò ìnáwó rẹ ṣe ní ìbẹ̀rẹ̀ oṣù kọ̀ọ̀kan, ní ìṣẹ́jú 15.
+262|Ìfowópamọ́ láìsí ìrora
+263|Kọ́kọ́ kọ́ owó pàjáwìrì tó jẹ́ ìnáwó oṣù 3 sí 6: ó ń dáàbò bò ọ́ lọ́wọ́ àìsàn, pípàdánù iṣẹ́ tàbí àtúnṣe.
+264|Fi ìfowópamọ́ sínú àkáǹtì ọ̀tọ̀ tó ṣòro láti dé (àkáǹtì ìfowópamọ́, ìfowópamọ́ owó fóònù tí a tì pa).
+265|Nígbàkúùgbà tí owó oṣù rẹ bá pọ̀ sí i, fi ó kéré tán ìdajì àfikún náà pamọ́.
+266|Fún iṣẹ́ àkànṣe kọ̀ọ̀kan ní orúkọ, iye àti ọjọ́: “Ọ̀kadà, $1,500, ní oṣù 18”. Àfojúsùn tó ṣe kedere ń fúnni ní ìwúrí.
+267|Àwọn ẹgbẹ́ ìfowópamọ́ (àjọ, èsúsú) ń ranni lọ́wọ́ nínú ìbáwí: yan àwọn ọmọ ẹgbẹ́ tí o fọkàn tán, kí o sì kọ àwọn òfin sílẹ̀.
+268|Bẹ̀rẹ̀ kékeré: 5% sàn ju òfo lọ. Fi 1% kún un lóṣooṣù.
+269|Gbèsè àti awin
+270|Má ṣe yá owó láti ná (àríyá, fóònù, aṣọ). Yá owó fún ohun tó ń mówó wọlé tàbí tó ń dáàbò bò ọ́ nìkan.
+271|Àpapọ̀ ìsanpadà kò gbọdọ̀ ju 30% nínú owó oṣù rẹ lọ.
+272|Ọ̀nà bọ́ọ̀lù yìnyín: san ìwọ̀n tó kéré jù níbi gbogbo, kí o sì fi gbogbo ìyókù sí gbèsè tó kéré jù. Nígbà tí o bá parí rẹ̀, lọ sí èyí tó kàn.
+273|Kọ gbogbo awin sílẹ̀, kódà nínú ẹbí: iye, ọjọ́, ọjọ́ ìsanpadà. Ó ń dènà àìgbọ́ra-ẹni-yé.
+274|Ṣọ́ra fún awin fóònù kíákíá: owó iṣẹ́ wọn sábà máa ń ga jù.
+275|Owó láàárín tọkọtaya
+276|Ẹ máa sọ̀rọ̀ nípa owó ní kùtùkùtù àti léraléra: ìpàdé ètò ìnáwó ìṣẹ́jú 30 lóṣooṣù, ní àkókò ìbàlẹ̀ ọkàn.
+277|Ẹ jẹ́ olóòótọ́: ẹnì kọ̀ọ̀kan mọ owó tó ń wọlé fún èkejì, gbèsè àti ojúṣe ẹbí rẹ̀.
+278|Lo àpò mẹ́ta: àpò àpapọ̀ fún ilé, owó ti ara ẹni fún ẹnì kọ̀ọ̀kan, àti ìfowópamọ́ àjọṣe fún iṣẹ́ àkànṣe.
+279|Pín owó àpapọ̀ gẹ́gẹ́ bí owó tó ń wọlé: ìṣàfilọ́lẹ̀ náà ń ṣírò rẹ̀ ní ojú-ewé Ètò ìnáwó.
+280|Ẹnì kọ̀ọ̀kan ń pa owó díẹ̀ mọ́ fún ara rẹ̀ láti ná láìsí àlàyé. Ó ń dènà ọ̀pọ̀ ìjà.
+281|Ẹ gbà pọ̀ lórí iye kan tí ìnáwó tó bá kọjá rẹ̀ ní láti jẹ́ ìpinnu ẹ̀yin méjèèjì.
+282|Ẹ ṣètò iṣẹ́ àkànṣe àjọṣe (ilé, ẹ̀kọ́ àwọn ọmọ): tọkọtaya kì í jà púpọ̀ nígbà tí wọ́n bá ń lọ sí àfojúsùn kan náà.
+283|Dáàbò bo ọkọ tàbí aya rẹ: ìwé tí a tọ́jú tí ẹ̀yin méjèèjì mọ̀, ìbánigbófò, àti ìwé ilé ní orúkọ ìdílé.
+284|Àwọn ọmọ àti owó ilé ìwé
+285|Ya ìdámẹ́ta owó ilé ìwé oṣù mẹ́ta sọ́tọ̀ lóṣooṣù: sáà tuntun kò ní jẹ́ ìyàlẹ́nu mọ́.
+286|Bẹ̀rẹ̀ sí í fi owó pamọ́ fún ọdún ilé ìwé tuntun (aṣọ ilé ìwé, ohun èlò) ní oṣù mẹ́ta ṣáájú.
+287|Kọ́ àwọn ọmọ ní àpótí mẹ́ta: láti ná, láti fi pamọ́, láti pín.
+288|Fún wọn ní owó àpò kékeré tó dúró: ọmọ ń kọ́ láti yan àti láti dúró.
+289|Ẹbí àti ìfọwọ́sowọ́pọ̀
+290|Ṣètò ìnáwó “ìrànlọ́wọ́ fún ẹbí” lóṣooṣù. Nígbà tí ó bá tán, sọ pé rárá pẹ̀lú ìwà rere: “lóṣù yìí, owó ìrànlọ́wọ́ mi ti tán”.
+291|Yan ìrànlọ́wọ́ tó ń jẹ́ kí ènìyàn dá dúró (ẹ̀kọ́ iṣẹ́, owó ìdókòwò kékeré) ju ìrànlọ́wọ́ tó ń tún ṣe lóṣooṣù.
+292|Ṣètò ìpín tó dúró fún àwọn aláìní (fún àpẹẹrẹ 2 sí 5% nínú owó tó ń wọlé): a máa ń fúnni dáadáa jù nígbà tí a bá ṣètò rẹ̀.
+293|Fún ìsìnkú tàbí ìgbéyàwó, pinnu iye ìdáwó rẹ kí o tó ṣèlérí.
+294|Òwò àti ìdókòwò
+295|Má ṣe bẹ̀rẹ̀ òwò pẹ̀lú owó pàjáwìrì: lo ìfowópamọ́ tí a yà sọ́tọ̀ fún un.
+296|Ya owó òwò sọ́tọ̀ sí owó ilé. San owó oṣù tó dúró fún ara rẹ láti inú òwò náà.
+297|Bẹ̀rẹ̀ kékeré, dán ìbéèrè wò, lẹ́yìn náà tún èrè náà dókòwò.
+298|Kọ́ ọ̀pọ̀ orísun owó: owó oṣù, owó ilé, òwò kékeré. Bí ọ̀kan bá dúró, àwọn yòókù ń dì í mú.
+299|Sá fún ìlérí èrè kíákíá (“ṣe owó rẹ ní ìlọ́po méjì ní oṣù kan”): wọ́n fẹ́rẹ̀ẹ́ máa jẹ́ jìbìtì nígbà gbogbo.
+300|Ilé, ọkọ̀ àti àwọn ohun ńlá tí a ń rà
+301|Owó ilé kò gbọdọ̀ ju 30% nínú owó tó ń wọlé sí ilé lọ.
+302|Ọkọ̀ ń náni ní 10 sí 15% nínú iye rẹ̀ lọ́dọọdún (epo, ìtọ́jú, ìbánigbófò): ṣètò fún un kí o tó rà á.
+303|Láti kọ́lé, tẹ̀síwájú ní ìpele tí a ń san lọ́wọ́ (ilẹ̀, ìpìlẹ̀, ògiri, òrùlé) dípò gbèsè ńlá.
+304|Fi ó kéré tán iye owó mẹ́ta wéra kí o tó ra ohun ńlá, kí o sì ná a.
+305|Ìforúkọsílẹ̀ ń ṣiṣẹ́
+306|Yóò sọ ara rẹ̀ dọ̀tun ní {d}.
+307|A dúpẹ́ fún ìtìlẹ́yìn rẹ.
+308|Ìdánwò ọ̀fẹ́: ọjọ́ {n} ló kù
+309|Ìdánwò ọ̀fẹ́: ọjọ́ 1 ló kù
+310|Gbogbo ẹ̀yà ló ṣí sílẹ̀ nígbà ìdánwò.
+311|Ìdánwò ti parí
+312|Dátà rẹ ṣì hàn; ìforúkọsílẹ̀ ń jẹ́ kí o máa tún un ṣe.
+313|Ìdánwò ọ̀fẹ́ ọjọ́ {n}, lẹ́yìn náà {p}.
+314|Ìdánwò ọ̀fẹ́: ọjọ́ {n} péré ló kù.
+315|Ìdánwò ọ̀fẹ́: ọjọ́ 1 péré ló kù.
+316|Ìdánwò ọ̀fẹ́ ti parí: dátà rẹ jẹ́ fún kíkà nìkan.
+317|A kò rí ọjà náà nínú ilé ìtajà. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.
+318|Ìrajà kò parí: {e}.
+319|a ti fagilé
+320|Ojú-ewé ìsanwó ń ṣí ní táàbù tuntun.
+321|Ìforúkọsílẹ̀ ni a ń ṣe nínú ìṣàfilọ́lẹ̀ tí a fi sórí ẹ̀rọ láti Google Play tàbí App Store.
+322|A ti ṣàyẹ̀wò pẹ̀lú ilé ìtajà.
+323|Ìmúpadà ni a ń ṣe láti inú ìṣàfilọ́lẹ̀ tí a fi sórí ẹ̀rọ láti Google Play tàbí App Store.
+324|ó dára jù
+325|ó dára
+326|kò lágbára
+327|Ó ti kọjá àkókò: dá {x} padà fún {w} ({d}).
+328|Láìpẹ́: dá {x} padà fún {w} ({d}).
+329|Ó ti kọjá àkókò: gba {x} lọ́wọ́ {w} ({d}).
+330|Láìpẹ́: gba {x} lọ́wọ́ {w} ({d}).
+331|Iye owó òní
+332|Iye owó ìṣirò, láìsí íńtánẹ́ẹ̀tì
+333|A ṣe àfikún {d}
+334|Àwòṣe ètò ìnáwó
+335|Yan bí o ṣe máa pín owó tó ń wọlé. Àfojúsùn ìfowópamọ́ ń tẹ̀lé àwòṣe tí o yàn.
+336|Tìrẹ
+337|Àìní
+338|Ìfẹ́
+339|Ẹ̀bùn àti ẹbí
+340|Ìnáwó ojoojúmọ́
+341|Àfojúsùn
+342|Gidi
+343|Ìdánwò ọ̀fẹ́ ọ̀sẹ̀ {n}, lẹ́yìn náà {p}.
+344|Ẹ̀rọ ìyípadà owó
+345|Yí padà
+346|Ẹgbẹ́ ìfowópamọ́
+347|Àwọn ẹgbẹ́ ìfowópamọ́: àjọ, èsúsú, likelemba
+348|Ṣètò ẹgbẹ́ ìfowópamọ́ rẹ: àwọn ọmọ ẹgbẹ́, ètò ìyípo àti ìdáwó fún ìyípo kọ̀ọ̀kan. Apá yìí yàtọ̀ sí ètò ìnáwó rẹ.
+349|Orúkọ ẹgbẹ́
+350|Ìdáwó ọmọ ẹgbẹ́ kọ̀ọ̀kan
+351|Ọjọ́ ìyípo àkọ́kọ́
+352|Dá ẹgbẹ́ náà sílẹ̀
+353|Kò sí ẹgbẹ́ ìfowópamọ́ síbẹ̀. Dá ọ̀kan sílẹ̀ lókè.
+354|Pa ẹgbẹ́ yìí rẹ́
+355|Àwọn ọmọ ẹgbẹ́ àti ètò ìyípo
+356|Orúkọ ọmọ ẹgbẹ́
+357|Fi ọmọ ẹgbẹ́ kún un
+358|Ṣẹ́ gègé fún ètò
+359|Ìyípo
+360|Owó ìyípo yìí
+361|tí a ti gbà
+362|tí ó kù láti san
+363|Ìyípo tó kọjá
+364|Ìyípo tó kàn
+365|Ẹgbẹ́ ìfowópamọ́ àdúgbò
+366|Ti gbà
+367|Gbé sókè
+368|Gbé sísàlẹ̀
+369|Fi ó kéré tán ọmọ ẹgbẹ́ méjì kún un.
+370|Ìyípo {n} nínú {m}
+371|Ẹni tó ń gbà: {w}
+372|Ti san: {n} nínú {m}
+373|A ti pa ẹgbẹ́ rẹ́
+374|A ti pa ọmọ ẹgbẹ́ rẹ́
+375|A ti ṣẹ́ gègé fún ètò
+376|Láti
+377|Sí
+378|Ìdókòwò
+379|Ìdókòwò ní ọjà ìpín
+380|Ìsọfúnni láti kọ́, kì í ṣe ìmọ̀ràn ti ara ẹni: iye owó ń gòkè, ó sì ń sọ̀kalẹ̀, o sì lè pàdánù apá kan owó tí o dókòwò. Dókòwò owó tí o kò ní nílò fún ọdún 5 nìkan, lẹ́yìn tí o ti kọ́ owó pàjáwìrì.
+381|Ẹ̀rọ àfarawé ìdókòwò
+382|Iye ìbẹ̀rẹ̀
+383|Ìdáwó oṣooṣù
+384|Àkókò (ọdún)
+385|Iye tí a fojú díwọ̀n ní òpin
+386|Àpapọ̀ tí a san
+387|Èrè tí a fojú díwọ̀n
+388|Ẹ̀rọ ìṣirò ìrajà ìpín
+389|Iye owó ìpín kan
+390|Iye ìpín
+391|Owó alágbàtà (%)
+392|Èrè ìpín kọ̀ọ̀kan lọ́dún
+393|Iye títà tí a fojú sí
+394|Àpapọ̀ iye ìrajà
+395|Èrè ìpín lọ́dún
+396|Ìwọ̀n èrè ìpín
+397|Èrè tàbí àdánù nígbà títà
+398|Àwọn ọjà ìpín àgbáyé
+399|Agbègbè rẹ lọ́kọ́kọ́. Àwọn ìjápọ̀ ń ṣí ojú òpó ìjọba ọjà kọ̀ọ̀kan: iye owó òní, ilé iṣẹ́ tí a tò, àwọn alágbàtà tó ní ìwé àṣẹ.
+400|Bí a ṣe ń yan ilé iṣẹ́
+401|Dókòwò sínú ohun tí o yé ọ: báwo ni ilé iṣẹ́ náà ṣe ń rí owó?
+402|Ṣàyẹ̀wò bóyá ìtajà àti èrè ti ń pọ̀ sí i fún ọ̀pọ̀ ọdún.
+403|Ilé iṣẹ́ tí gbèsè rẹ̀ kéré tí ó sì ń san èrè ìpín déédéé sábà máa ń lágbára jù.
+404|Má ṣe fi gbogbo rẹ̀ sínú ilé iṣẹ́ kan: pín in sí ọ̀pọ̀ ilé iṣẹ́ àti ẹ̀ka, tàbí ra owó àkójọ atọ́ka.
+405|Lo alágbàtà tí àjọ ọjà orílẹ̀-èdè rẹ fún ní ìwé àṣẹ nìkan.
+406|Ronú fún ìgbà pípẹ́ (ọdún 5 tàbí jù bẹ́ẹ̀ lọ), kí o sì máa dókòwò díẹ̀ lóṣooṣù, kódà nígbà tí iye owó bá ṣubú.
+407|Sá fún ìlérí èrè tí a fọwọ́ sọ̀yà, má sì ṣe yá owó láti ra ìpín láéláé.
+408|Àwọn orílẹ̀-èdè
+409|Ń gòkè
+410|Ń sọ̀kalẹ̀
+411|Ewé: owó náà ń gòkè. Pupa: ó ń sọ̀kalẹ̀ (ní ọjọ́ kan).
+412|Káàbọ̀ sí Kibo
+413|Yan èdè rẹ àti owó orílẹ̀-èdè rẹ. Gbogbo iye rẹ yóò wà nínú owó yìí. O lè yí i padà nígbàkígbà ní òkè ìbòjú.
+414|Owó orílẹ̀-èdè
+415|Bẹ̀rẹ̀
+416|A dábàá fún orílẹ̀-èdè rẹ: {c}
+417|Àkáǹtì mi
+418|Ṣẹ̀dá àkáǹtì pẹ̀lú orúkọ olùlò àti ọ̀rọ̀ aṣínà: o máa nílò wọn láti ṣí Kibo. A ti ṣe àkọsílẹ̀ àṣírí dátà rẹ sórí ẹ̀rọ yìí.
+419|Ṣẹ̀dá àkáǹtì mi
+420|Ó ń tì ara rẹ̀ lẹ́yìn ìṣẹ́jú 5 tí o kò sí.
+421|Tì í
+422|Yí ọ̀rọ̀ aṣínà padà
+423|Pa àkáǹtì yìí rẹ́
+424|Aṣàwákiri rẹ kò ṣe àtìlẹ́yìn fún àkọsílẹ̀ àṣírí: ṣí Kibo ní https tàbí fi ìṣàfilọ́lẹ̀ sórí ẹ̀rọ.
+425|Orúkọ olùlò
+426|Ọ̀rọ̀ aṣínà lọ́wọ́lọ́wọ́
+427|Kóòdù ìmúpadà
+428|Ọ̀rọ̀ aṣínà
+429|Fìdí ọ̀rọ̀ aṣínà múlẹ̀
+430|Fi hàn
+431|O gbàgbé ọ̀rọ̀ aṣínà rẹ?
+432|Ṣẹ̀dá àkáǹtì tuntun
+433|Padà
+434|Kọ kóòdù ìmúpadà rẹ sílẹ̀
+435|Bí o bá gbàgbé ọ̀rọ̀ aṣínà rẹ, kóòdù yìí nìkan ni ọ̀nà láti rí dátà rẹ padà. Kọ ọ́ sílẹ̀ kí o sì pa á mọ́ síbi ààbò.
+436|Ṣe ẹ̀dà
+437|Mo ti kọ kóòdù yìí sílẹ̀ síbi ààbò
+438|Tẹ̀síwájú
+439|Wọlé
+440|Dáàbò bo ètò ìnáwó rẹ
+441|Ọ̀rọ̀ aṣínà tuntun
+442|Wọlé
+443|Ṣẹ̀dá àkáǹtì
+444|Pa àkáǹtì yìí àti gbogbo dátà rẹ̀ rẹ́ kúrò lórí ẹ̀rọ yìí? Tẹ ọ̀rọ̀ aṣínà rẹ láti fìdí rẹ̀ múlẹ̀.
+445|Jọ̀wọ́ dúró…
+446|Orúkọ olùlò tàbí ọ̀rọ̀ aṣínà kò tọ̀nà.
+447|Orúkọ olùlò gbọ́dọ̀ ní lẹ́tà 3 sí 30.
+448|Orúkọ olùlò yìí ti wà lórí ẹ̀rọ yìí.
+449|Ọ̀rọ̀ aṣínà gbọ́dọ̀ ní ó kéré tán lẹ́tà 8.
+450|Ọ̀rọ̀ aṣínà méjèèjì kò bára mu.
+451|Kóòdù ìmúpadà kò tọ̀nà.
+452|A ti ṣe ẹ̀dà
+453|A ti ṣẹ̀dá àkáǹtì. Dátà rẹ wà ní ààbò.
+454|A ti yí ọ̀rọ̀ aṣínà padà.
+455|O ti wọlé: {u}
+456|Àǹfààní òwò nítòsí rẹ
+457|Ìròyìn tuntun àti orísun ìjọba fún orílẹ̀-èdè rẹ, tí a ń ṣe àfikún wọn nígbà gbogbo.
+458|Wo àǹfààní ní orílẹ̀-èdè mi
+459|Ìròyìn lọ́wọ́lọ́wọ́
+460|Wá ẹ̀ka kan
+461|Wá ẹ̀ka kan (bí àgbẹ̀, oòrùn, ìrìnnà)
+462|Wá
+463|Orísun ìjọba
+464|Máa ṣàyẹ̀wò àǹfààní pẹ̀lú orísun ìjọba kí o tó fi owó kankan ránṣẹ́. Ṣọ́ra fún èrè “tí a fọwọ́ sọ̀yà”.
+465|àǹfààní òwò
+466|àdéhùn iṣẹ́
+467|ìdókòwò
+468|bíbẹ̀rẹ̀ òwò
+469|Ìgbélárugẹ ìdókòwò
+470|Bẹ̀rẹ̀ òwò
+471|Àdéhùn iṣẹ́ ìjọba
+472|Ìnáwó fún òwò
+473|Òwò òkèèrè
+474|Ìpele agbègbè
+475|Èrò ìdókòwò fún agbègbè rẹ
+476|Àwọn ẹ̀ka tó sábà máa ń ṣe dáadáa ní agbègbè rẹ. Bẹ̀rẹ̀ kékeré, dán an wò, lẹ́yìn náà dàgbà. Èyí kì í ṣe ìmọ̀ràn ti ara ẹni.
+477|Wo gbogbo èrò
+478|Wo díẹ̀
+479|Ìròyìn lórí ẹ̀ka yìí
+480|Owó ìdókòwò kékeré
+481|Owó ìdókòwò àárín
+482|Owó ìdókòwò ńlá
+483|Ewu kékeré
+484|Ewu àárín
+485|Ewu ńlá
+486|Iṣẹ́ àgbẹ̀ àti ìṣiṣẹ́ èso oko
+487|Ṣíṣe ọjà ìbílẹ̀ (ìyẹ̀fun, oje, epo, kọfí) ń mówó wọlé ju títà á ní tútù lọ.
+488|Ọ̀sìn ẹran (adìyẹ, ẹlẹ́dẹ̀, ẹja)
+489|Ìbéèrè tó lágbára nínú ìlú. Bẹ̀rẹ̀ pẹ̀lú ẹgbẹ́ kékeré láti kọ́ iṣẹ́ náà.
+490|Agbára oòrùn
+491|Títà àti fífi ohun èlò oòrùn sílẹ̀ níbi tí iná kò ti sí tàbí tí ó ti wọ́n.
+492|Aṣojú owó fóònù
+493|Owó iṣẹ́ lórí ìfipamọ́, ìyọkúrò àti ìfiránṣẹ́. Owó ìdókòwò kékeré, ṣùgbọ́n o gbọ́dọ̀ ṣàkóso owó lọ́wọ́.
+494|Ìrìnnà àti ìfijíṣẹ́
+495|Ọ̀kadà, ìfijíṣẹ́ ẹrù àti oúnjẹ: ìbéèrè ń pọ̀ sí i pẹ̀lú àwọn ìlú.
+496|Ṣọ́ọ̀bù àdúgbò
+497|Ṣọ́ọ̀bù, ohun èlò pàtàkì, káàdì fóònù: èrè kékeré ṣùgbọ́n títà déédéé.
+498|Ilé àyálò
+499|Kọ́ tàbí ra láti yá: owó tó ń wọlé déédéé, ṣùgbọ́n owó ìdókòwò ńlá àti àkókò gígùn.
+500|Ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́
+501|Kíláàsì alẹ́, èdè, kọ̀ǹpútà, ìtọ́jú ọmọdé: àwọn ẹbí ń dókòwò sínú àwọn ọmọ wọn.
+502|Ìlera àti ilé oògùn
+503|Ilé oògùn, yàrá àyẹ̀wò, ìtọ́jú nílé: àìní tí kò dáwọ́ dúró, ṣùgbọ́n a nílò ìwé àṣẹ.
+504|Iṣẹ́ ẹ̀rọ ayélujára
+505|Àtúnṣe fóònù, kíkọ́ ojú òpó wẹ́ẹ̀bù, títà lórí ayélujára, ṣọ́ọ̀bù íńtánẹ́ẹ̀tì.
+506|Ìrìn àjò afẹ́ àti oúnjẹ
+507|Ibùgbé, ilé oúnjẹ, ìtọ́sọ́nà: ó ń mówó wọlé láti ọ̀dọ̀ àlejò, ṣùgbọ́n ó dá lórí àsìkò.
+508|Owó àkójọ atọ́ka (ETF)
+509|Ra gbogbo ọjà lẹ́ẹ̀kan, ní owó kékeré: ìpìlẹ̀ ìfowópamọ́ ìgbà pípẹ́.
+510|Ìwé owó ìjọba àti ìdè
+511|Yá ìjọba ní owó ní èlé tó dúró: ìdókòwò tó ní ààbò jù nínú owó rẹ.
+512|Àjọ ìfowósowọ́pọ̀ ìfowópamọ́ (SACCO)
+513|Ẹ jọ fi owó pamọ́, ẹ yá owó ní èlé kékeré, kí ẹ sì gba ìpín nínú èrè.
+514|Iye ìbẹ̀rẹ̀ tí a fojú díwọ̀n fún orílẹ̀-èdè rẹ, láti ṣàyẹ̀wò ní àdúgbò.
+515|Àwọn ìgbésẹ̀
+516|Àwọn ohun tí a nílò
+517|Iye owó àti àkókò
+518|Iye owó àti òfin ń yí padà: máa ṣàyẹ̀wò pẹ̀lú ọ́fíìsì ìjọba orílẹ̀-èdè rẹ kí o tó san ohunkóhun.
+519|Láti ≈ {v}
+520|Ìgbésẹ̀ tí a sábà ń gbé · {c}
+521|Yan iṣẹ́ àti irú òfin: òwò ẹnì kan tàbí ilé iṣẹ́.
+522|Ṣàyẹ̀wò pé orúkọ náà kò tíì sí, kí o sì fi pamọ́.
+523|Forúkọ òwò náà sílẹ̀ ní ibi ìforúkọsílẹ̀ òwò, nígbà púpọ̀ lórí ayélujára tàbí ní ọ́fíìsì àpapọ̀.
+524|Gba nọ́mbà owó orí kí o sì forúkọ sílẹ̀ fún owó orí (VAT bí ó bá yẹ).
+525|Béèrè fún ìwé àṣẹ òwò: oúnjẹ, ìlera, ìrìnnà, àti bẹ́ẹ̀ bẹ́ẹ̀ lọ.
+526|Ṣí àkáǹtì báǹkì tàbí owó fóònù ní orúkọ òwò náà.
+527|Forúkọ àwọn òṣìṣẹ́ sílẹ̀ fún ààbò àwùjọ, kí o sì máa ṣe ìṣirò owó rírọrùn.
+528|Káàdì ìdánimọ̀ tó ṣiṣẹ́ (ìwé ìrìnnà fún àjèjì).
+529|Àdírẹ́sì fún òwò náà (àdéhùn ilé tàbí ìwé ẹ̀rí).
+530|Owó ìdókòwò tó kéré jù: kò sí nígbà púpọ̀ fún òwò ẹnì kan, a máa ń béèrè rẹ̀ nígbà mìíràn fún ilé iṣẹ́.
+531|Fún àjèjì: ìwé àṣẹ ibùgbé tàbí físà olùdókòwò, àti nígbà mìíràn iye ìdókòwò tó kéré jù.
+532|Ìforúkọsílẹ̀
+533|Ọ̀fẹ́
+534|Ilé iṣẹ́ (lórí ayélujára)
+535|Ilé iṣẹ́ àpapọ̀ (lórí ayélujára)
+536|LLC (ó dá lórí ìpínlẹ̀)
+537|Òwò kékeré jù
+538|Ilé iṣẹ́ (SAS, SARL)
+539|Òwò ẹnì kan
+540|Owó ìdókòwò tó kéré jù (GmbH)
+541|Owó notary
+542|Òwò kékeré (Udyam)
+543|Àkókò
+544|≈ ọjọ́ 1
+545|Ọjọ́ {a} sí {b}
+546|Iye owó dá lórí irú òfin: ṣàyẹ̀wò ọ́fíìsì ìjọba nísàlẹ̀.
+547|Fi Kibo sórí ẹ̀rọ yìí
+548|Nínú Safari: tẹ Pín, lẹ́yìn náà “Fi kún Ìbòjú Ilé”.
+549|Iye owó ń pẹ́ ní nǹkan bí ìṣẹ́jú 15
+550|Káàbọ̀ {u} sí ìṣàfilọ́lẹ̀ Kibo!
+551|Àkáǹtì rẹ ti ṣetán. Tọpinpin ètò ìnáwó rẹ, fi owó pamọ́ fún àwọn iṣẹ́ àkànṣe rẹ, kí o sì ṣàwárí àǹfààní ní orílẹ̀-èdè rẹ.
+552|Káàbọ̀ padà, {u}!
+553|Ó kéré tán lẹ́tà 8
+554|nọ́mbà kan
+555|àmì kan (* # @ ! …)
+556|Ọ̀rọ̀ aṣínà gbọ́dọ̀ ní ó kéré tán nọ́mbà kan.
+557|Ọ̀rọ̀ aṣínà gbọ́dọ̀ ní ó kéré tán àmì kan, fún àpẹẹrẹ * # @ tàbí !.
+558|Ìròyìn
+559|Àwọn ìròyìn
+560|Ṣàyẹ̀wò àkókò kan kí o sì gbé e jáde sí Word tàbí PDF, tàbí tẹ̀ ẹ́ jáde.
+561|Àkókò
+562|Ọlọ́sọ̀ọ̀sẹ̀
+563|Olóṣooṣù
+564|Oní-oṣù-mẹ́ta
+565|Oní-oṣù-mẹ́fà
+566|Ọlọ́dọọdún
+567|Ọjọ́ nínú àkókò náà
+568|Tẹ̀ jáde
+569|Gbé jáde sí PDF
+570|Gbé jáde sí Word
+571|Ìròyìn ètò ìnáwó
+572|Láti {a} sí {b}
+573|A pèsè ní {d}
+574|Àkópọ̀
+575|Owó tó ń wọlé tí a ṣètò
+576|Ìnáwó tí a ṣètò
+577|Ìfowópamọ́ tí a ṣètò
+578|Ìnáwó gidi (ìwé)
+579|Ìyàtọ̀ (ètò − gidi)
+580|Ìnáwó ní ẹ̀ka
+581|Tí a ṣètò
+582|Ìyàtọ̀
+583|Àlàyé ìnáwó inú ìwé
+584|Gbèsè tí a kò tíì san
+585|Iṣẹ́ àkànṣe ìfowópamọ́
+586|Fún àkókò náà
+587|Iye tí a ṣètò wá láti inú ètò ìnáwó oṣù, tí a mú bá àkókò náà mu. Ìnáwó gidi wá láti inú Ìwé ìnáwó.
+588|Fáìlì ti ṣetán.
+589|Ìtẹ̀jáde kò sí níbí: gbé e jáde sí PDF.
