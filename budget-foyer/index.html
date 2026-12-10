@@ -238,13 +238,14 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <script src="site-i18n.js"></script>
 <script src="site-i18n2.js"></script>
 <script src="site-i18n3.js"></script>
+<script src="site-i18n4.js"></script>
 <script src="app/conseils-eco.js"></script>
 <script src="app/conseils-eco-a.js"></script>
 <script src="app/conseils-eco-b.js"></script>
 <script src="app/kibo-couleurs.js" defer></script>
 <script>
 const K=window.KIBO||{};
-const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk',pl:'Polski',tr:'Türkçe',el:'Ελληνικά'};
+const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk',pl:'Polski',tr:'Türkçe',el:'Ελληνικά',ha:'Hausa',yo:'Yorùbá',wo:'Wolof',bm:'Bamanankan',ff:'Pulaar'};
 const TX={
 fr:{tkFx:'Monnaies',tkBx:'Bourses du monde',tkFxN:'Vert : la monnaie monte face au dollar. Rouge : elle baisse (sur un jour).',tkBxN:"Mis à jour le {d} · cours différés d'environ 15 minutes",nOpp:'Opportunités',nEco:'Conseils',
 f2:[['📒','Journal quotidien','Notez chaque dépense en deux secondes, même au marché ou dans le bus.','#6b4e2e'],['💳','Dettes maîtrisées','Suivez crédits et remboursements, et voyez le jour où vous serez libre.','#c8102e'],['📈','Bourses du monde','CAC 40, Dow Jones, Nikkei, Bovespa… en vert quand elles montent, en rouge quand elles baissent.','#0055a4'],['🏢','Créer son entreprise','Étapes, conditions, coûts et délais pour ouvrir votre affaire dans votre pays.','#ff9933']],
@@ -332,16 +333,16 @@ function render(){
   document.title='Kibo · '+(t.kick.split(' · ')[0]);
 }
 const $=id=>document.getElementById(id);
-const CTRY='RW BI CD CG CM GA SN CI ML BF NE TG BJ GN TD CF KE UG TZ ET NG GH ZA ZM ZW MW MZ AO MG MA DZ TN EG FR BE CH LU DE GB IE NL IT ES PT SE NO DK FI PL AT US CA MX BR AR CO CL PE CN IN JP KR ID PH VN TH MY SG PK BD AU NZ AE SA QA TR IL RU UA HT GR CY'.split(' ');
-const TZC={Warsaw:'PL',Istanbul:'TR',Athens:'GR',Nicosia:'CY',Kigali:'RW',Bujumbura:'BI',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Douala:'CM',Libreville:'GA',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG',Porto_Novo:'BJ',Conakry:'GN',Nairobi:'KE',Kampala:'UG',Dar_es_Salaam:'TZ',Addis_Ababa:'ET',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Berlin:'DE',London:'GB',Amsterdam:'NL',Rome:'IT',Madrid:'ES',Lisbon:'PT',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Toronto:'CA',Montreal:'CA',Vancouver:'CA',New_York:'US',Chicago:'US',Los_Angeles:'US',Sao_Paulo:'BR',Mexico_City:'MX',Shanghai:'CN',Kolkata:'IN',Tokyo:'JP',Seoul:'KR',Dubai:'AE',Riyadh:'SA',Moscow:'RU',Sydney:'AU'};
+const CTRY='RW BI CD CG CM GA SN CI ML BF NE TG BJ GN GW GM SL LR MR TD CF KE UG TZ ET NG GH ZA ZM ZW MW MZ AO MG MA DZ TN EG FR BE CH LU DE GB IE NL IT ES PT SE NO DK FI PL AT US CA MX BR AR CO CL PE CN IN JP KR ID PH VN TH MY SG PK BD AU NZ AE SA QA TR IL RU UA HT GR CY'.split(' ');
+const TZC={Bissau:'GW',Banjul:'GM',Freetown:'SL',Monrovia:'LR',Nouakchott:'MR',Warsaw:'PL',Istanbul:'TR',Athens:'GR',Nicosia:'CY',Kigali:'RW',Bujumbura:'BI',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Douala:'CM',Libreville:'GA',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG',Porto_Novo:'BJ',Conakry:'GN',Nairobi:'KE',Kampala:'UG',Dar_es_Salaam:'TZ',Addis_Ababa:'ET',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Berlin:'DE',London:'GB',Amsterdam:'NL',Rome:'IT',Madrid:'ES',Lisbon:'PT',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Toronto:'CA',Montreal:'CA',Vancouver:'CA',New_York:'US',Chicago:'US',Los_Angeles:'US',Sao_Paulo:'BR',Mexico_City:'MX',Shanghai:'CN',Kolkata:'IN',Tokyo:'JP',Seoul:'KR',Dubai:'AE',Riyadh:'SA',Moscow:'RU',Sydney:'AU'};
 let OC=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop();if(TZC[z])return TZC[z]}catch(e){}const r=(navigator.language||'').split('-')[1];return r&&CTRY.includes(r.toUpperCase())?r.toUpperCase():'RW'})();
 let ER=null;
-const GH={zh:'zh-CN',pt:'pt-BR',nb:'no',rw:'en',rn:'fr',ln:'fr',sw:'en'};
-function cname(c){try{return new Intl.DisplayNames([L],{type:'region'}).of(c)}catch(e){return c}}
+const GH={zh:'zh-CN',pt:'pt-BR',nb:'no',rw:'en',rn:'fr',ln:'fr',sw:'en',ha:'en',yo:'en',wo:'fr',bm:'fr',ff:'fr'};
+function cname(c){try{return new Intl.DisplayNames([{ha:'en',yo:'en',wo:'fr',bm:'fr',ff:'fr'}[L]||L],{type:'region'}).of(c)}catch(e){return c}}
 function rCountries(){const o=$('oC');const list=CTRY.map(c=>[c,cname(c)]).sort((a,b)=>a[1].localeCompare(b[1],L));o.innerHTML=list.map(([c,n])=>`<option value="${c}"${c===OC?' selected':''}>${esc(n)}</option>`).join('');o.setAttribute('aria-label',tx().nOpp||'')}
 function rOpps(){const t=tx(),oL=t.oL||TX.en.oL,go=t.oGo||TX.en.oGo,hl=GH[L]||L,cn=cname(OC);
   $('opps').innerHTML=oL.map(([lab,q],i)=>`<a class="card" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(q+' '+cn)}&hl=${hl}&gl=${OC}&ceid=${OC}:${hl.split('-')[0]}"><h3>${['💼','📑','🏗️','📈'][i]} ${esc(lab)}</h3><p>${esc(cn)}</p><span>${esc(go)}</span></a>`).join('')}
-function rEcoS(){const K=window.KECO;if(!K)return;const k=K[L]||K.en,reg=ER||KECO_REG(OC);const COL=['#0055a4','#138808','#c8102e','#ff9933','#0a3161','#009c3b','#b31942'];
+function rEcoS(){const K=window.KECO;if(!K)return;const k=K[L]||K[{wo:'fr',bm:'fr',ff:'fr'}[L]]||K.en,reg=ER||KECO_REG(OC);const COL=['#0055a4','#138808','#c8102e','#ff9933','#0a3161','#009c3b','#b31942'];
   const card=([a,b],i)=>`<div class="card" style="--c:${COL[i%7]}"><b>${i+1}. ${esc(a)}</b><p>${esc(b)}</p></div>`;
   $('eT').textContent=k.t;$('eI').textContent=k.i;$('eG').textContent=k.g;$('eRL').textContent=k.rl;$('eN').textContent=k.n;
   $('eU').innerHTML=k.u.map(card).join('');$('eRg').innerHTML=(k.r[reg]||[]).map(card).join('');

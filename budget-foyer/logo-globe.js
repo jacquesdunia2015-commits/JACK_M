@@ -53,9 +53,20 @@ AR:h('#74acdf','#fff','#74acdf')+'<circle cx="15" cy="10" r="1.9" fill="#f6b40e"
 CO:r(0,0,30,10,'#fcd116')+r(0,10,30,5,'#003893')+r(0,15,30,5,'#ce1126'),
 PT:r(0,0,12,20,'#046a38')+r(12,0,18,20,'#da291c')+'<circle cx="12" cy="10" r="3.6" fill="#ffe900"/><circle cx="12" cy="10" r="2.3" fill="#da291c"/><rect x="11" y="8.4" width="2" height="2.8" rx=".6" fill="#fff"/>',
 RU:h('#fff','#0039a6','#d52b1e'),
+ML:v('#14b53a','#fcd116','#ce1126'),
+BF:r(0,0,30,10,'#ef2b2d')+r(0,10,30,10,'#009e49')+st(15,10,3,'#fcd116'),
+NE:h('#e05206','#fff','#0db02b')+'<circle cx="15" cy="10" r="2.1" fill="#e05206"/>',
+TG:(()=>{let g='';for(let i=0;i<5;i++)g+=r(0,i*4,30,4.02,i%2?'#ffce00':'#006a4e');return g+r(0,0,12,12,'#d21034')+st(6,6,3.4,'#fff')})(),
+BJ:r(0,0,12,20,'#008751')+r(12,0,18,10,'#fcd116')+r(12,10,18,10,'#e8112d'),
+GN:v('#ce1126','#fcd116','#009460'),
+GW:r(0,0,30,10,'#fcd116')+r(0,10,30,10,'#009e49')+r(0,0,10,20,'#ce1126')+st(5,10,2.8,'#000'),
+GM:r(0,0,30,6.5,'#ce1126')+r(0,6.5,30,7,'#fff')+r(0,7.5,30,5,'#0c1c8c')+r(0,13.5,30,6.5,'#3a7728'),
+SL:h('#1eb53a','#fff','#0072c6'),
+LR:(()=>{let g='';for(let i=0;i<11;i++)g+=r(0,i*20/11,30,20/11+.02,i%2?'#fff':'#bf0a30');return g+r(0,0,9.1,9.1,'#002868')+st(4.55,4.55,3,'#fff')})(),
+MR:r(0,0,30,20,'#00622d')+r(0,0,30,3,'#d01c1f')+r(0,17,30,3,'#d01c1f')+'<path d="M9.6 8.2a5.4 5.4 0 0 0 10.8 0a5.4 4.4 0 0 1-10.8 0z" fill="#ffc400"/>'+st(15,7.2,1.9,'#ffc400'),
 TZ:'<polygon points="0,0 30,0 0,20" fill="#1eb53a"/><polygon points="30,0 30,20 0,20" fill="#00a3dd"/><path d="M-2 22L32 -2" stroke="#fcd116" stroke-width="7"/><path d="M-2 22L32 -2" stroke="#000" stroke-width="4.6"/>'
 };
-const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru'],PL:['pl'],GR:['el'],CY:['el','tr'],TR:['tr'],AT:['de'],IE:['en'],FI:['sv','en'],LU:['fr','de'],CG:['fr','ln'],CM:['fr','en'],CI:['fr'],SN:['fr'],NG:['en'],GH:['en'],ZA:['en'],UG:['en','sw'],EG:['ar'],MA:['ar','fr'],AO:['pt'],MZ:['pt'],AR:['es'],CO:['es']};
+const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru'],PL:['pl'],GR:['el'],CY:['el','tr'],TR:['tr'],AT:['de'],IE:['en'],FI:['sv','en'],LU:['fr','de'],CG:['fr','ln'],CM:['fr','en','ff'],CI:['fr','bm'],SN:['wo','fr','ff'],NG:['en','ha','yo'],GH:['en','ha'],ZA:['en'],UG:['en','sw'],EG:['ar'],MA:['ar','fr'],AO:['pt'],MZ:['pt'],AR:['es'],CO:['es'],ML:['bm','fr','ff'],BF:['fr','bm','ff'],NE:['ha','fr','ff'],TG:['fr','yo'],BJ:['fr','yo'],GN:['fr','ff'],GW:['pt','ff'],GM:['en','wo','ff'],SL:['en','ff'],LR:['en'],MR:['ar','ff','wo','fr']};
 return {F,L};})();
 (()=>{const G=$('globe');if(!G)return;const ks=['US','CA','FR','BE','DE','GB','CN','IN','JP','KR','CH','NL','SE','NO','DK','AE','SA','BR','ES','IT','MX','AU','RW','CD','BI','KE'];for(const k of Object.keys(FLAGS.F))if(!ks.includes(k))ks.push(k);
 const svgU=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`,NS='xmlns="http://www.w3.org/2000/svg"';

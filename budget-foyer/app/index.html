@@ -705,7 +705,8 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 /* ---- langues ---- */
 const LANGS=[['fr','Français','fr-FR','fr-FR'],['en','English','en-US','en-US'],['rw','Ikinyarwanda','rw-RW','fr-FR'],['sw','Kiswahili','sw-TZ','en-US'],['ln','Lingála','ln-CD','fr-FR'],['rn','Ikirundi','rn-BI','fr-FR'],
  ['es','Español','es-ES','es-ES'],['pt','Português','pt-PT','pt-PT'],['it','Italiano','it-IT','it-IT'],['de','Deutsch','de-DE','de-DE'],['nl','Nederlands','nl-NL','nl-NL'],['ru','Русский','ru-RU','ru-RU'],['zh','中文','zh-CN','zh-CN'],['hi','हिन्दी','hi-IN','en-IN'],['ar','العربية','ar-u-nu-latn','ar-u-nu-latn'],
- ['ja','日本語','ja-JP','ja-JP'],['ko','한국어','ko-KR','ko-KR'],['sv','Svenska','sv-SE','sv-SE'],['nb','Norsk','nb-NO','nb-NO'],['da','Dansk','da-DK','da-DK'],['pl','Polski','pl-PL','pl-PL'],['tr','Türkçe','tr-TR','tr-TR'],['el','Ελληνικά','el-GR','el-GR']];
+ ['ja','日本語','ja-JP','ja-JP'],['ko','한국어','ko-KR','ko-KR'],['sv','Svenska','sv-SE','sv-SE'],['nb','Norsk','nb-NO','nb-NO'],['da','Dansk','da-DK','da-DK'],['pl','Polski','pl-PL','pl-PL'],['tr','Türkçe','tr-TR','tr-TR'],['el','Ελληνικά','el-GR','el-GR'],
+ ['ha','Hausa','ha-NG','en-NG'],['yo','Yorùbá','yo-NG','en-NG'],['wo','Wolof','wo-SN','fr-SN'],['bm','Bamanankan','bm-ML','fr-ML'],['ff','Pulaar','ff-SN','fr-SN']];
 const RTL=['ar'];
 const LK='budget-foyer-langue';
 let LANG;try{LANG=localStorage.getItem(LK)}catch(e){}
@@ -713,9 +714,23 @@ if(!LANGS.some(l=>l[0]===LANG)){const nav=(navigator.languages||[navigator.langu
 const I=window.I18N||{ids:{},fr:{}};
 const T=(s,v)=>{const id=I.ids[s];let r=(id&&I[LANG]&&I[LANG][id])||s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);return r};
 const LOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[2];
+/* langues sans guide ni conseils traduits : langue de repli la plus parlée dans leurs pays */
+const FBL={wo:'fr',bm:'fr',ff:'fr',ha:'en',yo:'en'};
 const GUIDES=['en','rw','sw','ln','rn','es','pt','it','de','nl','ru','zh','hi','ar','ja','ko','sv','nb','da'];
 const NUMLOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[3];
-const dfmt=(d,o)=>{try{return d.toLocaleDateString(LOC(),o)}catch(e){return d.toLocaleDateString('fr-FR',o)}};
+/* Noms des mois pour les langues que les navigateurs ne connaissent pas encore bien */
+const MON={ha:['Janairu','Faburairu','Maris','Afirilu','Mayu','Yuni','Yuli','Agusta','Satumba','Oktoba','Nuwamba','Disamba'],
+ yo:['Ṣẹ́rẹ́','Èrèlè','Ẹrẹ̀nà','Ìgbé','Ẹ̀bibi','Òkúdu','Agẹmọ','Ògún','Owewe','Ọ̀wàrà','Bélú','Ọ̀pẹ̀'],
+ wo:['Samwiyee','Fewriyee','Mars','Awril','Me','Suwe','Sulet','Ut','Sattumbar','Oktoobar','Nowàmbar','Desàmbar'],
+ bm:['Zanwuyekalo','Feburuyekalo','Marisikalo','Awirilikalo','Mɛkalo','Zuwɛnkalo','Zuluyekalo','Utikalo','Sɛtanburukalo','Ɔkutɔburukalo','Nowanburukalo','Desanburukalo'],
+ ff:['siilo','colte','mbooy','seeɗto','duujal','korse','morso','juko','siilto','yarkomaa','jolal','bowte']};
+const dfmt=(d,o)=>{const M=MON[LANG];
+  if(M){o=o||{day:'numeric',month:'long',year:'numeric'};const loc=NUMLOC();
+    if(o.month==='long'||o.month==='short'){let m=M[d.getMonth()];if(o.month==='short'&&m.length>5)m=m.slice(0,4)+'.';
+      const s=[o.day?d.getDate():'',m,o.year?d.getFullYear():''].filter(x=>x!=='').join(' ');
+      return o.hour?s+' '+d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'}):s}
+    try{return d.toLocaleDateString(loc,o)}catch(e){}}
+  try{return d.toLocaleDateString(LOC(),o)}catch(e){return d.toLocaleDateString('fr-FR',o)}};
 /* ---- monnaie selon la langue et le pays ----
    CUR : [symbole, unités pour 1 $ (taux approximatif), niveau des prix locaux par rapport à l'exemple en $].
    Ces deux nombres ne servent qu'à adapter les montants de l'exemple ; les calculs utilisent vos propres montants. */
@@ -725,18 +740,18 @@ const CUR={USD:['$',1,1],CDF:['FC',2850,1],EUR:['€',.92,1.7],XAF:['FCFA',600,.
  RUB:['₽',90,.8],CNY:['¥',7.2,.9],INR:['₹',86,.5],SAR:['SAR',3.75,1.5],AED:['AED',3.67,1.6],
  JPY:['¥',150,1.4],KRW:['₩',1380,1.3],SEK:['kr',10.5,1.9],NOK:['kr',10.8,2.1],DKK:['kr',6.9,1.9],
  KWD:['KD',.31,1.5],QAR:['QR',3.64,1.6],JOD:['JD',.71,.8],TRY:['₺',34,.7],ILS:['₪',3.7,1.7],PKR:['Rs',280,.4],BDT:['Tk',120,.4],IDR:['Rp',16000,.5],PHP:['₱',58,.5],THB:['฿',35,.6],SGD:['S$',1.35,1.7],HKD:['HK$',7.8,1.6],NZD:['NZ$',1.65,1.7],
- ETB:['Br',120,.5],MWK:['MK',1750,.6],SSP:['SSP',1300,.6],SDG:['SDG',600,.5],MGA:['Ar',4500,.6],MUR:['Rs',46,.8],SCR:['SR',14,1.2],CVE:['Esc',100,.8],STN:['Db',22,.8],PLN:['zł',4,1],CZK:['Kč',23,1],HUF:['Ft',360,.9],RON:['lei',4.6,.8],UAH:['₴',41,.5]};
+ ETB:['Br',120,.5],MWK:['MK',1750,.6],SSP:['SSP',1300,.6],SDG:['SDG',600,.5],MGA:['Ar',4500,.6],MUR:['Rs',46,.8],SCR:['SR',14,1.2],CVE:['Esc',100,.8],STN:['Db',22,.8],GMD:['D',72,.6],SLE:['Le',23,.5],LRD:['L$',190,.6],MRU:['UM',40,.6],PLN:['zł',4,1],CZK:['Kč',23,1],HUF:['Ft',360,.9],RON:['lei',4.6,.8],UAH:['₴',41,.5]};
 // pays → monnaie
 const CC={CD:'CDF',CG:'XAF',CM:'XAF',GA:'XAF',TD:'XAF',CF:'XAF',GQ:'XAF',SN:'XOF',CI:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',TG:'XOF',BJ:'XOF',GW:'XOF',GN:'GNF',RW:'RWF',BI:'BIF',TZ:'TZS',KE:'KES',UG:'UGX',
  AO:'AOA',MZ:'MZN',NG:'NGN',GH:'GHS',ZA:'ZAR',ZM:'ZMW',ZW:'USD',MA:'MAD',DZ:'DZD',TN:'TND',EG:'EGP',FR:'EUR',BE:'EUR',LU:'EUR',IE:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',DE:'EUR',AT:'EUR',NL:'EUR',
- CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED',JP:'JPY',KR:'KRW',SE:'SEK',NO:'NOK',DK:'DKK',FI:'EUR',GR:'EUR',CY:'EUR',KW:'KWD',QA:'QAR',JO:'JOD',TR:'TRY',IL:'ILS',PK:'PKR',BD:'BDT',ID:'IDR',PH:'PHP',TH:'THB',SG:'SGD',HK:'HKD',NZ:'NZD',ET:'ETB',MW:'MWK',SS:'SSP',SD:'SDG',MG:'MGA',MU:'MUR',SC:'SCR',CV:'CVE',ST:'STN',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',UA:'UAH'};
+ CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED',JP:'JPY',KR:'KRW',SE:'SEK',NO:'NOK',DK:'DKK',FI:'EUR',GR:'EUR',CY:'EUR',KW:'KWD',QA:'QAR',JO:'JOD',TR:'TRY',IL:'ILS',PK:'PKR',BD:'BDT',ID:'IDR',PH:'PHP',TH:'THB',SG:'SGD',HK:'HKD',NZ:'NZD',ET:'ETB',MW:'MWK',SS:'SSP',SD:'SDG',MG:'MGA',MU:'MUR',SC:'SCR',CV:'CVE',ST:'STN',PL:'PLN',GM:'GMD',SL:'SLE',LR:'LRD',MR:'MRU',CZ:'CZK',HU:'HUF',RO:'RON',UA:'UAH'};
 // langue → pays où elle est parlée (w : pays par défaut dans le monde, a : pays par défaut en Afrique)
-const LREG={fr:{c:'FR CD CM CI SN CG GA ML BF NE TG BJ GN TD CF GQ RW BI BE CH LU CA MA DZ TN',w:'FR',a:'CD'},en:{c:'US GB NG GH KE UG TZ ZA ZM ZW RW IN CA AU IE',w:'US',a:'KE'},
+const LREG={fr:{c:'FR CD CM CI SN CG GA ML BF NE TG BJ GN TD CF GQ RW BI BE CH LU CA MA DZ TN',w:'FR',a:'CD'},en:{c:'US GB NG GH KE UG TZ ZA ZM ZW RW IN CA AU IE GM SL LR',w:'US',a:'KE'},
  rw:{c:'RW',w:'RW'},sw:{c:'TZ KE UG CD RW BI',w:'TZ'},ln:{c:'CD CG',w:'CD'},rn:{c:'BI',w:'BI'},es:{c:'MX ES CO AR PE CL US GQ',w:'MX',a:'GQ'},pt:{c:'BR PT AO MZ GW',w:'BR',a:'AO'},
- it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD',w:'SA',a:'EG'},
- ja:{c:'JP',w:'JP'},ko:{c:'KR',w:'KR'},sv:{c:'SE FI',w:'SE'},nb:{c:'NO',w:'NO'},da:{c:'DK',w:'DK'},pl:{c:'PL',w:'PL'},tr:{c:'TR CY',w:'TR'},el:{c:'GR CY',w:'GR'}};
+ it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD MR',w:'SA',a:'EG'},
+ ja:{c:'JP',w:'JP'},ko:{c:'KR',w:'KR'},sv:{c:'SE FI',w:'SE'},nb:{c:'NO',w:'NO'},da:{c:'DK',w:'DK'},pl:{c:'PL',w:'PL'},ha:{c:'NG NE GH CM TD',w:'NG'},yo:{c:'NG BJ TG',w:'NG'},wo:{c:'SN GM MR',w:'SN'},bm:{c:'ML BF CI GN',w:'ML'},ff:{c:'GN SN ML NE NG CM BF MR GM GW SL',w:'GN'},tr:{c:'TR CY',w:'TR'},el:{c:'GR CY',w:'GR'}};
 // fuseau horaire → pays (fonctionne sans internet)
-const TZC={Warsaw:'PL',Istanbul:'TR',Athens:'GR',Nicosia:'CY',Famagusta:'CY',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:'BI',Dar_es_Salaam:'TZ',Nairobi:'KE',Kampala:'UG',Luanda:'AO',Maputo:'MZ',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',
+const TZC={Banjul:'GM',Freetown:'SL',Monrovia:'LR',Nouakchott:'MR',Warsaw:'PL',Istanbul:'TR',Athens:'GR',Nicosia:'CY',Famagusta:'CY',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:'BI',Dar_es_Salaam:'TZ',Nairobi:'KE',Kampala:'UG',Luanda:'AO',Maputo:'MZ',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',
  Lusaka:'ZM',Harare:'ZW',Douala:'CM',Libreville:'GA',Ndjamena:'TD',Bangui:'CF',Malabo:'GQ',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG','Porto-Novo':'BJ',Conakry:'GN',
  Bissau:'GW',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Luxembourg:'LU',Zurich:'CH',Berlin:'DE',Vienna:'AT',Rome:'IT',Madrid:'ES',Lisbon:'PT',Amsterdam:'NL',
  London:'GB',Dublin:'IE',Moscow:'RU',Kolkata:'IN',Calcutta:'IN',Shanghai:'CN',Riyadh:'SA',Dubai:'AE',Sao_Paulo:'BR',Mexico_City:'MX',Bogota:'CO',Buenos_Aires:'AR',Lima:'PE',Santiago:'CL',
@@ -1285,7 +1300,7 @@ function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
   document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title='Kibo · '+T('Budget du foyer');
-  $('guideLink').href=LANG==='fr'?'guide.html':GUIDES.includes(LANG)?'guide-'+LANG+'.html':'guide-en.html';
+  $('guideLink').href=LANG==='fr'||FBL[LANG]==='fr'?'guide.html':GUIDES.includes(LANG)?'guide-'+LANG+'.html':'guide-en.html';
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){
@@ -1349,9 +1364,20 @@ AR:h('#74acdf','#fff','#74acdf')+'<circle cx="15" cy="10" r="1.9" fill="#f6b40e"
 CO:r(0,0,30,10,'#fcd116')+r(0,10,30,5,'#003893')+r(0,15,30,5,'#ce1126'),
 PT:r(0,0,12,20,'#046a38')+r(12,0,18,20,'#da291c')+'<circle cx="12" cy="10" r="3.6" fill="#ffe900"/><circle cx="12" cy="10" r="2.3" fill="#da291c"/><rect x="11" y="8.4" width="2" height="2.8" rx=".6" fill="#fff"/>',
 RU:h('#fff','#0039a6','#d52b1e'),
+ML:v('#14b53a','#fcd116','#ce1126'),
+BF:r(0,0,30,10,'#ef2b2d')+r(0,10,30,10,'#009e49')+st(15,10,3,'#fcd116'),
+NE:h('#e05206','#fff','#0db02b')+'<circle cx="15" cy="10" r="2.1" fill="#e05206"/>',
+TG:(()=>{let g='';for(let i=0;i<5;i++)g+=r(0,i*4,30,4.02,i%2?'#ffce00':'#006a4e');return g+r(0,0,12,12,'#d21034')+st(6,6,3.4,'#fff')})(),
+BJ:r(0,0,12,20,'#008751')+r(12,0,18,10,'#fcd116')+r(12,10,18,10,'#e8112d'),
+GN:v('#ce1126','#fcd116','#009460'),
+GW:r(0,0,30,10,'#fcd116')+r(0,10,30,10,'#009e49')+r(0,0,10,20,'#ce1126')+st(5,10,2.8,'#000'),
+GM:r(0,0,30,6.5,'#ce1126')+r(0,6.5,30,7,'#fff')+r(0,7.5,30,5,'#0c1c8c')+r(0,13.5,30,6.5,'#3a7728'),
+SL:h('#1eb53a','#fff','#0072c6'),
+LR:(()=>{let g='';for(let i=0;i<11;i++)g+=r(0,i*20/11,30,20/11+.02,i%2?'#fff':'#bf0a30');return g+r(0,0,9.1,9.1,'#002868')+st(4.55,4.55,3,'#fff')})(),
+MR:r(0,0,30,20,'#00622d')+r(0,0,30,3,'#d01c1f')+r(0,17,30,3,'#d01c1f')+'<path d="M9.6 8.2a5.4 5.4 0 0 0 10.8 0a5.4 4.4 0 0 1-10.8 0z" fill="#ffc400"/>'+st(15,7.2,1.9,'#ffc400'),
 TZ:'<polygon points="0,0 30,0 0,20" fill="#1eb53a"/><polygon points="30,0 30,20 0,20" fill="#00a3dd"/><path d="M-2 22L32 -2" stroke="#fcd116" stroke-width="7"/><path d="M-2 22L32 -2" stroke="#000" stroke-width="4.6"/>'
 };
-const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru'],PL:['pl'],GR:['el'],CY:['el','tr'],TR:['tr'],AT:['de'],IE:['en'],FI:['sv','en'],LU:['fr','de'],CG:['fr','ln'],CM:['fr','en'],CI:['fr'],SN:['fr'],NG:['en'],GH:['en'],ZA:['en'],UG:['en','sw'],EG:['ar'],MA:['ar','fr'],AO:['pt'],MZ:['pt'],AR:['es'],CO:['es']};
+const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru'],PL:['pl'],GR:['el'],CY:['el','tr'],TR:['tr'],AT:['de'],IE:['en'],FI:['sv','en'],LU:['fr','de'],CG:['fr','ln'],CM:['fr','en','ff'],CI:['fr','bm'],SN:['wo','fr','ff'],NG:['en','ha','yo'],GH:['en','ha'],ZA:['en'],UG:['en','sw'],EG:['ar'],MA:['ar','fr'],AO:['pt'],MZ:['pt'],AR:['es'],CO:['es'],ML:['bm','fr','ff'],BF:['fr','bm','ff'],NE:['ha','fr','ff'],TG:['fr','yo'],BJ:['fr','yo'],GN:['fr','ff'],GW:['pt','ff'],GM:['en','wo','ff'],SL:['en','ff'],LR:['en'],MR:['ar','ff','wo','fr']};
 return {F,L};})();
 function rFlags(){
   const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();
@@ -1410,7 +1436,7 @@ MX:[['inv','Secretaría de Economía','gob.mx/se'],['fin','Nacional Financiera',
 AU:[['inv','Austrade','austrade.gov.au'],['cre','business.gov.au','business.gov.au'],['ten','AusTender','tenders.gov.au']]};
 const AFR='CD CG CM GA TD CF GQ SN CI ML BF NE TG BJ GW GN RW BI TZ KE UG NG ZA GH ET MW ZM ZW MZ AO MG SS SD SO DJ ER MA DZ TN EG LY MR LR SL GM CV ST NA BW LS SZ KM SC MU'.split(' ');
 const EAC='RW BI TZ KE UG SS CD SO'.split(' ');
-const GNL={fr:'fr',en:'en',es:'es',pt:'pt-BR',it:'it',de:'de',nl:'nl',ru:'ru',zh:'zh-CN',hi:'hi',ar:'ar',ja:'ja',ko:'ko',sv:'sv',nb:'no',da:'da',sw:'sw',rw:'en',rn:'fr',ln:'fr',pl:'pl',tr:'tr',el:'el'};
+const GNL={fr:'fr',en:'en',es:'es',pt:'pt-BR',it:'it',de:'de',nl:'nl',ru:'ru',zh:'zh-CN',hi:'hi',ar:'ar',ja:'ja',ko:'ko',sv:'sv',nb:'no',da:'da',sw:'sw',rw:'en',rn:'fr',ln:'fr',pl:'pl',tr:'tr',el:'el',ha:'en',yo:'en',wo:'fr',bm:'fr',ff:'fr'};
 let opC=COUNTRY||'';
 function rOpp(){
   const dn=(()=>{try{return new Intl.DisplayNames([LANGS.find(x=>x[0]===LANG)?.[2]||LANG],{type:'region'})}catch(e){return null}})();const nm=k=>dn?dn.of(k):k;
@@ -1477,7 +1503,7 @@ function rBiz(){
 }
 /* ---- conseils économico-financiers (conseils-eco.js), adaptés à la région ---- */
 let ecoReg=null;
-function rEco(){const K=window.KECO;if(!K||!$('ecoP'))return;const k=K[LANG]||K.en;const reg=ecoReg||KECO_REG(opC||COUNTRY||'RW');
+function rEco(){const K=window.KECO;if(!K||!$('ecoP'))return;const k=K[LANG]||K[FBL[LANG]]||K.en;const reg=ecoReg||KECO_REG(opC||COUNTRY||'RW');
   const COL=['#0055a4','#138808','#c8102e','#ff9933','#0a3161','#009c3b','#b31942'];
   const card=([t,d],i)=>`<div class="ecoc" style="--c:${COL[i%COL.length]}"><b>${i+1}. ${esc(t)}</b><p>${esc(d)}</p></div>`;
   $('ecoT').textContent=k.t;$('ecoI').textContent=k.i;$('ecoG').textContent=k.g;$('ecoRL').textContent=k.rl;$('ecoN').textContent=k.n;
