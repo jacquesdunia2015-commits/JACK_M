@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<title>Ardoise — carnet de crédit</title>
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ardoise">
+<meta name="description" content="Carnet de crédit pour petites boutiques : qui vous doit combien, rappels WhatsApp, hors ligne.">
+<style>
+  :root {
+    --fond: #f4f6f5; --carte: #ffffff; --texte: #17211e; --doux: #5d6b66; --bord: #dde3e0;
+    --vert: #1f6f5c; --vert-clair: #e3f1ec; --rouge: #b3261e; --rouge-clair: #fbe9e7;
+    --ombre: 0 1px 3px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #111715; --carte: #1b2320; --texte: #e8efec; --doux: #9aa9a3; --bord: #2c3733;
+      --vert: #4fbf9f; --vert-clair: #18332b; --rouge: #ff8a80; --rouge-clair: #3a1d1b;
+      --ombre: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fond); color: var(--texte);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  .app { max-width: 640px; margin: 0 auto; padding: 0 16px 96px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 0 8px; }
+  header h1 { font-size: 1.25rem; margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .icone { background: none; border: 0; padding: 8px; border-radius: 10px; cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .icone:hover { background: var(--bord); }
+  .resume { background: var(--vert); color: #fff; border-radius: 16px; padding: 18px; margin: 8px 0 16px; }
+  @media (prefers-color-scheme: dark) { .resume { color: #0c1a15; } }
+  .resume .lib { opacity: .85; font-size: .9rem; }
+  .resume .gros { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; word-break: break-word; }
+  .champ-recherche { width: 100%; padding: 12px 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); margin-bottom: 12px; }
+  .liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ligne { display: flex; align-items: center; gap: 12px; background: var(--carte); border: 1px solid var(--bord);
+    border-radius: 14px; padding: 12px 14px; cursor: pointer; box-shadow: var(--ombre); width: 100%; text-align: left; }
+  .ligne:hover { border-color: var(--vert); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--vert-clair); color: var(--vert);
+    display: grid; place-items: center; font-weight: 700; flex: none; }
+  .ligne .info { flex: 1; min-width: 0; }
+  .ligne .nom { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ligne .sous { color: var(--doux); font-size: .85rem; }
+  .montant { font-weight: 700; white-space: nowrap; }
+  .doit { color: var(--rouge); }
+  .ajour { color: var(--vert); }
+  .vide { text-align: center; color: var(--doux); padding: 40px 16px; }
+  .fab { position: fixed; right: max(16px, calc(50% - 304px)); bottom: 20px; background: var(--vert); color: #fff;
+    border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .fab { color: #0c1a15; } }
+  .bloc { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .solde-client { text-align: center; }
+  .solde-client .gros { font-size: 2.2rem; font-weight: 700; word-break: break-word; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .bouton { border: 0; border-radius: 12px; padding: 12px; font-weight: 600; cursor: pointer; background: var(--bord); }
+  .bouton.credit { background: var(--rouge-clair); color: var(--rouge); }
+  .bouton.paiement { background: var(--vert-clair); color: var(--vert); }
+  .bouton.plein { background: var(--vert); color: #fff; }
+  @media (prefers-color-scheme: dark) { .bouton.plein { color: #0c1a15; } }
+  .bouton.danger { background: none; color: var(--rouge); border: 1px solid var(--rouge); }
+  .bouton.lien { display: block; text-align: center; text-decoration: none; color: inherit; }
+  .histo { list-style: none; margin: 0; padding: 0; }
+  .histo li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--bord); }
+  .histo li:first-child { border-top: 0; }
+  .histo .info { flex: 1; min-width: 0; }
+  .histo .sous { color: var(--doux); font-size: .85rem; }
+  .suppr { background: none; border: 0; color: var(--doux); cursor: pointer; padding: 6px; border-radius: 8px; }
+  .suppr:hover { color: var(--rouge); background: var(--rouge-clair); }
+  h2 { font-size: 1rem; margin: 0 0 8px; }
+  label { display: block; font-size: .9rem; color: var(--doux); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 12px; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); }
+  input:focus, select:focus, .champ-recherche:focus { outline: 2px solid var(--vert); outline-offset: 1px; }
+  .feuille-fond { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+  .feuille { background: var(--carte); width: 100%; max-width: 640px; border-radius: 20px 20px 0 0; padding: 20px 16px 24px; max-height: 92vh; overflow: auto; }
+  @media (min-width: 700px) { .feuille-fond { align-items: center; } .feuille { border-radius: 20px; } }
+  .feuille h2 { font-size: 1.15rem; }
+  .pied { display: flex; gap: 8px; margin-top: 16px; }
+  .pied .bouton { flex: 1; }
+  .erreur { color: var(--rouge); font-size: .9rem; min-height: 1.2em; margin-top: 8px; }
+  .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--texte); color: var(--fond);
+    padding: 10px 16px; border-radius: 10px; z-index: 20; max-width: calc(100% - 32px); }
+  .rapides { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .rapides button { border: 1px solid var(--bord); background: var(--fond); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .9rem; }
+  .bandeau { display: flex; align-items: center; gap: 10px; background: var(--vert-clair); color: var(--texte); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .bandeau p { margin: 0; flex: 1; font-size: .92rem; }
+  .bandeau .bouton { padding: 8px 12px; }
+  .note-bas { color: var(--doux); font-size: .85rem; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="logique.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
