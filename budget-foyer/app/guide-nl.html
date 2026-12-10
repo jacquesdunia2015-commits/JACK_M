@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Terug naar de app</a> · <a href="Guide-Budget-du-foyer-nl.pdf">Deze handleiding downloaden als pdf</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><b>Nederlands</b><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="Taal van de handleiding"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><b>Nederlands</b><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Handleiding Huishoudbudget</h1>
 <p>Huishoudbudget helpt u te zien waar uw geld heen gaat, hoeveel u elke maand kunt sparen en hoeveel u over 1, 3 of 5 jaar hebt voor uw plannen: een zaak beginnen, een opleiding betalen, een voertuig of een huis kopen.</p>
 <div class="box"><b>In 3 stappen:</b> 1. vul uw inkomen in. 2. vul uw uitgaven in. 3. bekijk het Overzicht: de app rekent de rest uit.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Beginnen</h2>
 <p>De eerste keer toont de app <b>een voorbeeldgezin</b>, zodat u ziet hoe alles werkt.</p>
-<ul><li>Om bij nul te beginnen: tik op <b>Beginnen met een leeg budget</b>.</li><li>Kies bovenaan uw <b>taal</b>: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. De app neemt eerst de taal van uw telefoon.</li><li>Kies uw <b>munteenheid</b>: de app stelt die van uw land voor (euro…); u kunt een andere kiezen uit de lijst.</li></ul>
+<ul><li>Om bij nul te beginnen: tik op <b>Beginnen met een leeg budget</b>.</li><li>Kies bovenaan uw <b>taal</b>: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. De app neemt eerst de taal van uw telefoon.</li><li>Kies uw <b>munteenheid</b>: de app stelt die van uw land voor (euro…); u kunt een andere kiezen uit de lijst.</li></ul>
 <p>De zwarte balk bovenaan toont altijd drie bedragen: uw <b>inkomen per maand</b>, uw <b>uitgaven per maand</b> en wat er <b>overblijft om te sparen</b>.</p>
 
 <h2 id="bilan">3. Het Overzicht</h2>
@@ -108,6 +109,8 @@ b{font-weight:700}
 <p>Van elke 100 die u verdient, zet u er 20 opzij. Is dat te moeilijk, begin dan met 5 of 10% en verhoog beetje bij beetje.</p>
 <h3>Zijn de vooruitblikken gegarandeerd?</h3>
 <p>Nee. Het zijn schattingen die ervan uitgaan dat u elke maand hetzelfde spaart.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

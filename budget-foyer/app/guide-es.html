@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Volver a la aplicación</a> · <a href="Guide-Budget-du-foyer-es.pdf">Descargar esta guía en PDF</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><b>Español</b><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="Idioma de la guía"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><b>Español</b><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Guía de uso del Presupuesto del hogar</h1>
 <p>Presupuesto del hogar le ayuda a saber adónde va su dinero, cuánto puede ahorrar cada mes y cuánto tendrá dentro de 1, 3 o 5 años para sus proyectos: abrir un negocio, pagar estudios, comprar un vehículo o una casa.</p>
 <div class="box"><b>En 3 pasos:</b> 1. escriba sus ingresos. 2. escriba sus gastos. 3. mire el Resumen: la aplicación calcula todo lo demás.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Empezar</h2>
 <p>La primera vez, la aplicación muestra <b>un ejemplo</b> de familia, para que vea cómo funciona todo.</p>
-<ul><li>Para empezar de cero: toque <b>Empezar con un presupuesto vacío</b>.</li><li>Elija su <b>idioma</b> arriba: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. La aplicación usa primero el idioma de su teléfono.</li><li>Elija su <b>moneda</b>: la aplicación propone la de su país (peso, euro, dólar…); puede elegir otra en la lista.</li></ul>
+<ul><li>Para empezar de cero: toque <b>Empezar con un presupuesto vacío</b>.</li><li>Elija su <b>idioma</b> arriba: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. La aplicación usa primero el idioma de su teléfono.</li><li>Elija su <b>moneda</b>: la aplicación propone la de su país (peso, euro, dólar…); puede elegir otra en la lista.</li></ul>
 <p>La franja negra de arriba muestra siempre tres cifras: sus <b>ingresos al mes</b>, sus <b>gastos al mes</b> y lo que <b>queda para ahorrar</b>.</p>
 
 <h2 id="bilan">3. El Resumen</h2>
@@ -108,6 +109,8 @@ b{font-weight:700}
 <p>De cada 100 ganados, se guardan 20. Si es demasiado difícil, empiece con el 5 o el 10 % y suba poco a poco.</p>
 <h3>¿Las proyecciones están garantizadas?</h3>
 <p>No. Son estimaciones que suponen que usted ahorra lo mismo cada mes.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

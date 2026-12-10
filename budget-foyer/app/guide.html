@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Retour à l'application</a> · <a href="Guide-Budget-du-foyer.pdf">Télécharger ce guide en PDF</a></p>
-<p class="langs"><b>Français</b><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="Langue du guide"><b>Français</b><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Guide d'utilisation de Kibo · Budget du foyer</h1>
 <p>Budget du foyer vous aide à savoir où va votre argent, combien vous pouvez épargner chaque mois, et combien vous aurez dans 1, 3 ou 5 ans pour vos projets : ouvrir un business, payer des études, acheter un véhicule ou une maison.</p>
 <div class="box"><b>En 3 étapes :</b> 1. notez vos revenus. 2. notez vos dépenses. 3. regardez le Bilan : l'application calcule tout le reste.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Commencer</h2>
 <p>À la première ouverture, l'application montre <b>un exemple</b> de famille, pour que vous voyiez comment tout fonctionne.</p>
-<ul><li>Pour partir de zéro : appuyez sur <b>Commencer avec un budget vide</b>.</li><li>Choisissez votre <b>langue</b> en haut : Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. L'application prend d'abord la langue de votre téléphone.</li><li>Choisissez votre <b>monnaie</b> : dollar ($), franc congolais (FC), euro (€), franc CFA, franc rwandais ou burundais, shilling tanzanien, kényan ou ougandais.</li></ul>
+<ul><li>Pour partir de zéro : appuyez sur <b>Commencer avec un budget vide</b>.</li><li>Choisissez votre <b>langue</b> en haut : Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. L'application prend d'abord la langue de votre téléphone.</li><li>Choisissez votre <b>monnaie</b> : dollar ($), franc congolais (FC), euro (€), franc CFA, franc rwandais ou burundais, shilling tanzanien, kényan ou ougandais.</li></ul>
 <p>La bande noire en haut montre toujours trois chiffres : vos <b>revenus par mois</b>, vos <b>dépenses par mois</b> et ce qui <b>reste pour épargner</b>.</p>
 
 <h2 id="bilan">3. Le Bilan</h2>
@@ -108,6 +109,8 @@ b{font-weight:700}
 <p>Sur 100 $ gagnés, 20 $ sont mis de côté. Si c'est trop difficile, commencez par 5 ou 10 % et montez petit à petit.</p>
 <h3>Les projections sont-elles garanties ?</h3>
 <p>Non. Ce sont des estimations qui supposent que vous épargnez le même montant chaque mois.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

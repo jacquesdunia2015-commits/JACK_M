@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przewodnik po aplikacji Kibo · Budżet domowy</title>
+<meta name="claude:search" content="Przewodnik prostym językiem po aplikacji Budżet domowy.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#141210,#eee9e2);--soft:light-dark(#5f5951,#a69e94);--brick:light-dark(#c8371e,#e5583c);--wash:light-dark(#f2efea,#221f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;border-top:8px solid transparent;border-image:linear-gradient(90deg,#0a3161 0 8%,#b31942 8% 16%,#d80621 16% 24%,#0055a4 24% 32%,#ef4135 32% 40%,#000 40% 46%,#ffce00 46% 54%,#dd0000 54% 60%,#ee1c25 60% 68%,#ff9933 68% 76%,#138808 76% 84%,#009c3b 84% 92%,#006aa7 92%) 1}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px;padding-top:14px;border-top:3px solid #0a3161}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{margin:.4em 0}
+ol,ul{padding-inline-start:1.3em}
+.box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
+a{color:var(--brick)}
+b{font-weight:700}
+@media print{.toc,.back,.langs{display:none}h2{break-after:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← Powrót do aplikacji</a> · <a href="Guide-Budget-du-foyer-pl.pdf">Pobierz ten przewodnik w PDF</a></p>
+<nav class="langs" aria-label="Język przewodnika"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><b>Polski</b><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
+<h1>Przewodnik po aplikacji Kibo · Budżet domowy</h1>
+<p>Budżet domowy pomaga wiedzieć, na co idą pieniądze, ile możesz oszczędzać co miesiąc i ile będziesz mieć za 1, 3 lub 5 lat na swoje plany: założenie firmy, opłacenie studiów, zakup samochodu lub domu.</p>
+<div class="box"><b>W 3 krokach:</b> 1. wpisz dochody. 2. wpisz wydatki. 3. zajrzyj do Podsumowania: aplikacja policzy całą resztę.</div>
+<nav class="toc"><a href="#installer">Instalacja</a><a href="#commencer">Początek</a><a href="#bilan">Podsumowanie</a><a href="#budget">Budżet</a><a href="#journal">Dziennik</a><a href="#epargne">Oszczędności</a><a href="#dettes">Długi</a><a href="#conseils">Porady</a><a href="#abonnement">Subskrypcja</a><a href="#questions">Pytania</a></nav>
+
+<h2 id="installer">1. Instalacja aplikacji</h2>
+<p>Otwórz adres aplikacji w przeglądarce, a następnie:</p>
+<h3>Na telefonie lub tablecie z Androidem</h3>
+<ol><li>Otwórz kartę <b>Subskrypcja</b> i dotknij <b>Zainstaluj jednym dotknięciem</b>.</li><li>Albo: menu ⋮ w Chrome, potem <b>Zainstaluj aplikację</b>.</li><li>Na ekranie głównym pojawi się czerwona ikona „Kibo”.</li></ol>
+<h3>Na iPhonie lub iPadzie</h3>
+<ol><li>Otwórz adres w <b>Safari</b>.</li><li>Dotknij przycisku <b>Udostępnij</b> (kwadrat ze strzałką w górę).</li><li>Wybierz <b>Do ekranu początkowego</b>, potem <b>Dodaj</b>.</li></ol>
+<h3>Na komputerze</h3>
+<ol><li>W Chrome lub Edge kliknij ikonę instalacji po prawej stronie paska adresu.</li><li>Aplikacja otworzy się w osobnym oknie, jak zwykły program.</li></ol>
+<p>Po instalacji aplikacja <b>działa całkowicie bez internetu</b>: obliczenia, porady, tłumaczenia i ten przewodnik. Internet jest potrzebny tylko do wykupienia lub odnowienia subskrypcji.</p>
+<p>Możesz ją też zainstalować z <b>Google Play</b> lub <b>App Store</b>, gdy zostanie tam opublikowana: wyszukaj „Kibo”.</p>
+
+<h2 id="commencer">2. Pierwsze kroki</h2>
+<p>Przy pierwszym otwarciu aplikacja pokazuje <b>przykładową</b> rodzinę, żebyś zobaczył, jak wszystko działa.</p>
+<ul><li>Aby zacząć od zera: dotknij <b>Zacznij od pustego budżetu</b>.</li><li>Wybierz <b>język</b> u góry: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. Aplikacja najpierw używa języka telefonu.</li><li>Wybierz <b>walutę</b>: złoty (zł), euro (€), dolar ($) lub walutę swojego kraju.</li></ul>
+<p>Czarny pasek u góry zawsze pokazuje trzy liczby: <b>dochody miesięcznie</b>, <b>wydatki miesięcznie</b> i to, co <b>zostaje na oszczędności</b>.</p>
+
+<h2 id="bilan">3. Podsumowanie</h2>
+<p>To główna strona. Zobaczysz na niej:</p>
+<ul><li><b>Ile możesz oszczędzać co miesiąc</b>, w pieniądzach i jako procent dochodów.</li><li><b>Cel oszczędzania</b>: przesuń suwak (zalecane jest 20%). Aplikacja powie, ile brakuje i na czym oszczędzać.</li><li><b>Wskaźnik zdrowia finansowego</b> w skali do 100 i co zrobić, aby go poprawić.</li><li><b>Model budżetu</b>: 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 lub <b>Własny</b>. Tabela porównuje cel i stan rzeczywisty dla każdej części (potrzeby, przyjemności, oszczędności, darowizny).</li><li><b>Poradę dnia</b>.</li><li><b>Na co idą dochody</b>: każdy wydatek w procentach, a oszczędności na czerwono.</li><li><b>Sumy na dzień, miesiąc, kwartał i rok</b>.</li></ul>
+<div class="box">Wskaźnik zdrowia finansowego bierze pod uwagę 5 rzeczy: stopę oszczędzania, fundusz awaryjny, udział czynszu, długi i trzymanie się budżetu w tym miesiącu.</div>
+<p>Pasek u góry przewija <b>dzisiejsze kursy</b> (dolar, euro i waluty Twojego regionu) względem Twojej waluty. Aktualizują się, gdy jest internet; bez internetu aplikacja zachowuje ostatnie kursy. Po zmianie języka przykład przyjmuje walutę kraju, w którym mówi się tym językiem.</p>
+<p class="cv-guide">Tuż poniżej jest <b>przelicznik walut</b>: wpisz kwotę, wybierz dwie waluty (na przykład 10 € w złotych lub 1 $ w funtach), a wynik pojawi się sam. Przyciski 1, 10, 100, 1000 zmieniają kwotę jednym dotknięciem; przyciski po prawej pokazują tę samą kwotę w innych walutach. Przycisk ⇄ zamienia waluty miejscami.</p>
+
+<h2 id="budget">4. Budżet: dochody i wydatki</h2>
+<h3>Dochody</h3>
+<ol><li>Dotknij <b>Dodaj dochód</b>.</li><li>Wpisz źródło: pensja, wynajmowane mieszkanie, sklep, pole…</li><li>Wybierz rodzaj (pensja, czynsz otrzymany, działalność, inne) i <b>członka</b> rodziny, który go zarabia.</li><li>Wpisz kwotę i <b>częstotliwość</b>: dziennie, tygodniowo, miesięcznie, kwartalnie, półrocznie lub rocznie.</li></ol>
+<p>Aplikacja przelicza wszystko na <b>kwotę miesięczną</b>.</p>
+<h3>Budżet we dwoje</h3>
+<p>Jeśli dwie osoby w domu mają dochody („Ja” i „Małżonek”), aplikacja oblicza <b>sprawiedliwy udział</b> każdej z nich w kosztach domu, według tego, ile kto zarabia.</p>
+<h3>Wydatki</h3>
+<p>Dla każdego wydatku: kategoria (jedzenie, woda, telefon i internet, prąd, czynsz, pomoc domowa, opłaty szkolne, ubrania, transport, zdrowie, podróże, pomoc rodzinie, pomoc społeczna…), opis, kwota i częstotliwość.</p>
+<p>Przykłady: jedzenie <b>50 zł dziennie</b>; czynsz <b>2000 zł miesięcznie</b>; opłaty szkolne <b>900 zł na kwartał</b>; podróże <b>3000 zł rocznie</b>.</p>
+<p>Aby usunąć wiersz: dotknij <b>×</b>. Pomyłka? Dotknij <b>Cofnij</b> w komunikacie, który pojawi się na dole.</p>
+
+<h2 id="journal">5. Dziennik wydatków</h2>
+<p>Budżet to to, co <b>planujesz</b>. Dziennik to to, co <b>naprawdę wydajesz</b>.</p>
+<ol><li>Każdego dnia wpisz datę, kategorię, opis i kwotę, a potem <b>Dodaj do dziennika</b>.</li><li>Po prawej widać, ile wydano w tym miesiącu, ile planowano i ile zostało.</li><li>Czerwony pasek oznacza, że kategoria <b>przekracza</b> budżet.</li></ol>
+
+<h2 id="epargne">6. Oszczędności i plany</h2>
+<h3>Prognoza na 1, 3 i 5 lat</h3>
+<ol><li>Wpisz <b>oszczędności już dostępne</b> (to, co już odłożyłeś).</li><li>Wpisz, ile <b>naprawdę zaoszczędziłeś w 1. i 2. miesiącu</b>. Aplikacja liczy średnią.</li><li>Jeśli oszczędności przynoszą odsetki, wpisz <b>roczny zysk</b> (w przeciwnym razie zostaw puste).</li><li>Jeśli planujesz oszczędzać co roku trochę więcej, wpisz <b>wzrost</b> w %.</li></ol>
+<p>Zobaczysz wtedy, ile będziesz mieć <b>po 1 roku, 3 latach i 5 latach</b>, z wykresem i tabelą rok po roku.</p>
+<p>Nie masz jeszcze prawdziwych liczb? Dotknij <b>Użyj mojej wyliczonej zdolności oszczędzania</b>.</p>
+<h3>Podział oszczędności między plany</h3>
+<p>Każdemu planowi (fundusz awaryjny, firma, studia, samochód, dom…) nadaj <b>udział w %</b> i <b>kwotę docelową</b>. Udziały muszą dać razem <b>100%</b>. Aplikacja oblicza dla każdego planu kwotę miesięczną, ile będzie po 5 latach i <b>ile czasu trzeba, by go osiągnąć</b>.</p>
+<p>Przycisk <b>Fundusz awaryjny = 3 miesiące wydatków</b> sam oblicza właściwą kwotę.</p>
+<h3>Kopia zapasowa</h3>
+<p>Dotknij <b>Kopiuj moje dane</b> i wklej tekst w wiadomości do siebie (WhatsApp, e-mail). Aby odzyskać dane na innym urządzeniu: wklej tekst i dotknij <b>Przywróć</b>.</p>
+
+<h2 id="dettes">7. Długi i pożyczki</h2>
+<p>Zapisz pieniądze, które jesteś winien (<b>Jestem winien</b>), i te, które są winni Tobie (<b>Są mi winni</b>), z terminem spłaty. Aplikacja:</p>
+<ul><li>sumuje każdą stronę;</li><li>ostrzega o terminach w ciągu 14 dni i o opóźnieniach;</li><li>radzi, w jakiej kolejności spłacać.</li></ul>
+<p>Gdy dług jest spłacony, zaznacz <b>Spłacone</b>.</p>
+<h3 id="tontine">Grupy oszczędnościowe (likelemba, chilimba, ikimina)</h3>
+<p>Karta <b>Grupa oszczędnościowa</b> prowadzi Twoją grupę, osobno od budżetu: utwórz grupę (nazwa, składka na osobę, częstotliwość, data 1. tury), dodaj członków, a potem ustal kolejność tur strzałkami ↑ ↓ lub przyciskiem <b>Wylosuj kolejność</b>. Dla każdej tury aplikacja pokazuje datę, osobę, która otrzymuje, i pulę; zaznacz każdego, kto zapłacił. Gdy wszyscy zapłacą, tura jest oznaczona jako <b>Otrzymano</b> i aplikacja przechodzi do następnej.</p>
+
+<h2 id="conseils">8. Porady</h2>
+<p>Karta <b>Porady</b> zbiera proste zasady według tematów: podstawy budżetu, oszczędzanie bez wyrzeczeń, długi i kredyty, pieniądze w związku, dzieci i opłaty szkolne, rodzina i solidarność, firma i inwestycje, dom i samochód. Stosuj jedną naraz.</p>
+<p class="iv-guide">Karta <b>Inwestuj</b> sama oblicza, ile może urosnąć miesięczna wpłata, ile kosztuje zakup akcji (prowizje, dywidendy, zysk ze sprzedaży), i podaje oficjalne strony giełd świata, zaczynając od Twojego regionu (GPW w Warszawie, Euronext, Nowy Jork…). To informacje do nauki, a nie osobiste porady.</p>
+
+<h2 id="abonnement">9. Subskrypcja</h2>
+<ul><li>Masz <b>14 tygodni bezpłatnego okresu próbnego</b> (około 3 miesiące) ze wszystkimi funkcjami.</li><li>Potem miesięczna subskrypcja pozwala dalej zmieniać dane. Bez subskrypcji dane <b>pozostają widoczne</b>, nic nie ginie.</li><li>Aby wykupić: karta <b>Subskrypcja</b>, potem <b>Subskrybuj</b>. Płatność przechodzi przez Google Play lub App Store.</li><li>Nowy telefon? Dotknij <b>Przywróć moją subskrypcję</b>.</li><li>Aby zrezygnować: Google Play lub App Store, menu <b>Subskrypcje</b>.</li></ul>
+
+<h2 id="questions">10. Częste pytania</h2>
+<h3>Gdzie są przechowywane moje dane?</h3>
+<p>Na Twoim urządzeniu. Pamiętaj, by co jakiś czas zrobić kopię (<b>Kopiuj moje dane</b>).</p>
+<h3>Moje dochody zmieniają się co miesiąc. Co robić?</h3>
+<p>Wpisz średnią kwotę i popraw ją na początku każdego miesiąca.</p>
+<h3>Co znaczy „20% oszczędności”?</h3>
+<p>Ze 100 zł zarobionych odkładasz 20 zł. Jeśli to za trudne, zacznij od 5 lub 10% i zwiększaj powoli.</p>
+<h3>Czy prognozy są gwarantowane?</h3>
+<p>Nie. To szacunki, które zakładają, że co miesiąc oszczędzasz tę samą kwotę.</p>
+</div>
+</main>
+<script src="guide-outils.js"></script>
+</body>
+</html>

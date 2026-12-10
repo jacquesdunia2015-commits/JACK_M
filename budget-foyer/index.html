@@ -157,7 +157,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </div>
 <div>
 <div class="phone"><iframe id="live" title="Kibo" loading="lazy" data-src="app/index.html"></iframe></div>
-<p class="live note"><b data-k="liveT"></b> <span data-k="liveP"></span><br><a href="app/" data-k="full"></a></p>
+<p class="live note"><b data-k="liveT"></b> <span data-k="liveP"></span><br><a href="app/" data-k="full"></a> · <a id="guideL" href="app/guide.html">📖 <span></span></a></p>
 </div>
 </div></div>
 
@@ -327,6 +327,7 @@ function render(){
   $('steps').innerHTML=g('h').map(([h,p],i)=>`<div class="card" style="--c:${['#0055a4','#138808','#c8102e','#ff9933'][i]}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
   $('world').innerHTML=g('wn').map(([n,l])=>`<div><b>${n}</b>${esc(l)}</div>`).join('');
   rCountries();rOpps();rEcoS();window.KTX={tkFxN:g('tkFxN'),tkBxN:g('tkBxN')};if(window.KiboBandeaux)KiboBandeaux.render();
+  {const G={"fr": "Guide d'utilisation", "en": "User guide", "rw": "Igitabo cy'imikoreshereze", "sw": "Mwongozo wa matumizi", "ln": "Buku ya kosalela", "rn": "Igitabu c'ukuyikoresha", "es": "Guía de uso", "pt": "Guia de utilização", "it": "Guida all'uso", "de": "Benutzerhandbuch", "nl": "Handleiding", "ru": "Руководство пользователя", "zh": "使用指南", "hi": "उपयोग गाइड", "ar": "دليل الاستخدام", "ja": "使い方ガイド", "ko": "사용 설명서", "sv": "Användarguide", "nb": "Brukerveiledning", "da": "Brugervejledning", "pl": "Instrukcja obsługi", "tr": "Kullanım kılavuzu", "el": "Οδηγός χρήσης", "ha": "Jagorar amfani", "yo": "Ìtọ́sọ́nà ìlò", "wo": "Gindikaay", "bm": "Baarakɛcogo gafe", "ff": "Deftere kuutoragol"},a=$('guideL');a.href='app/'+(L==='fr'?'guide.html':G[L]?'guide-'+L+'.html':'guide-en.html');a.lastChild.textContent=G[L]||G.en;a.hreflang=L}
   $('faq').innerHTML=t.q.map(([q,a],i)=>`<details${i?'':' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('cS').innerHTML=t.subj.map(s=>`<option>${esc(s)}</option>`).join('');
   [['gp',K.playStore],['as',K.appStore]].forEach(([id,u])=>{const a=$(id);if(u){a.href=u;a.removeAttribute('aria-disabled');a.target='_blank';a.rel='noopener'}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=(id==='gp'?'Google Play':'App Store')+' · '+t.soon}});

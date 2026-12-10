@@ -716,7 +716,7 @@ const T=(s,v)=>{const id=I.ids[s];let r=(id&&I[LANG]&&I[LANG][id])||s;if(v)r=r.r
 const LOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[2];
 /* langues sans guide ni conseils traduits : langue de repli la plus parlée dans leurs pays */
 const FBL={wo:'fr',bm:'fr',ff:'fr',ha:'en',yo:'en'};
-const GUIDES=['en','rw','sw','ln','rn','es','pt','it','de','nl','ru','zh','hi','ar','ja','ko','sv','nb','da'];
+const GUIDES=['en','rw','sw','ln','rn','es','pt','it','de','nl','ru','zh','hi','ar','ja','ko','sv','nb','da','pl','tr','el','ha','yo','wo','bm','ff'];
 const NUMLOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[3];
 /* Noms des mois pour les langues que les navigateurs ne connaissent pas encore bien */
 const MON={ha:['Janairu','Faburairu','Maris','Afirilu','Mayu','Yuni','Yuli','Agusta','Satumba','Oktoba','Nuwamba','Disamba'],
@@ -1300,7 +1300,7 @@ function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
   document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title='Kibo · '+T('Budget du foyer');
-  $('guideLink').href=LANG==='fr'||FBL[LANG]==='fr'?'guide.html':GUIDES.includes(LANG)?'guide-'+LANG+'.html':'guide-en.html';
+  $('guideLink').href=GUIDES.includes(LANG)?'guide-'+LANG+'.html':LANG==='fr'||FBL[LANG]==='fr'?'guide.html':'guide-en.html';
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){

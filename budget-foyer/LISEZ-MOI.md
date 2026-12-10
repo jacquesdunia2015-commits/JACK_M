@@ -25,7 +25,7 @@ Ce qu'elle fait :
 
 | Document | Contenu |
 |---|---|
-| [app/guide.html](app/guide.html) / [PDF](app/Guide-Budget-du-foyer.pdf) | Guide d'utilisation en français simple, et dans les 19 autres langues de l'application (`guide-en.html`, `Guide-Budget-du-foyer-en.pdf`…). Le lien « Guide » de l'application ouvre le guide de la langue choisie. |
+| [app/guide.html](app/guide.html) / [PDF](app/Guide-Budget-du-foyer.pdf) | Guide d'utilisation en français simple, et dans les 27 autres langues de l'application (`guide-en.html`, `Guide-Budget-du-foyer-en.pdf`…). Chaque page a une barre d'outils (`app/guide-outils.js`) : **Imprimer**, **Modifier le texte** (les changements restent sur l'appareil, bouton « Rétablir » pour revenir au texte d'origine), **Télécharger en Word** (.docx modifiable, changements compris), taille du texte A− / A+, lien « Aller au guide » pour le clavier. Les PDF sont balisés (lisibles par les lecteurs d'écran). Le lien « Guide » de l'application et du site ouvre le guide de la langue choisie. Pour modifier un guide pour tout le monde : `guide/<langue>.html`, puis `python3 guide/build.py`. |
 | [guide/](guide/) | Textes des guides, une page par langue. Après une correction : `python3 guide/build.py` |
 | [MARCHES.md](MARCHES.md) | Cours de bourse en direct : ce qu'il faut (données, coûts, règles) avant de les ajouter |
 | [PARTAGER.md](PARTAGER.md) | Partager Kibo avec des testeurs : lien à envoyer, installation sur téléphone et ordinateur, APK Android |
