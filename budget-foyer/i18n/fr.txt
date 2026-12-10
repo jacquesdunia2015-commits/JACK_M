@@ -341,3 +341,4 @@
 340|Dépenses courantes
 341|Objectif
 342|Réel
+343|{n} semaines d'essai gratuit, puis {p}.

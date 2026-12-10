@@ -45,13 +45,13 @@ Ouvrez `app/index.html` et cherchez `const ABO=`. Vous pouvez modifier :
 |---|---|---|
 | `produit` | identifiant du produit d'abonnement, **identique** dans Google Play Console et App Store Connect | `budget_foyer_mensuel` |
 | `prixAffiche` | prix affiché avant que la boutique donne le prix local | `2,99 $ / mois` |
-| `essaiJours` | durée de l'essai gratuit | `14` |
+| `essaiJours` | durée de l'essai gratuit, en jours | `98` (14 semaines) |
 | `lienWeb` | lien de paiement pour la version navigateur (par exemple un lien de paiement Stripe ou Flutterwave) ; vide = abonnement uniquement via les boutiques | vide |
 | `validateur` | adresse de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; fortement conseillé en production | vide |
 
 Fonctionnement :
 
-- **Essai gratuit** : 14 jours, toutes les fonctions ouvertes.
+- **Essai gratuit** : 14 semaines (98 jours), toutes les fonctions ouvertes. L'essai est géré par l'application elle-même ; l'abonnement payant commence quand la personne s'abonne, après les 14 semaines.
 - **Après l'essai** : les données restent visibles, mais toute modification ouvre la fenêtre d'abonnement.
 - **Dans l'application des boutiques** : le bouton « S'abonner » utilise Google Play Billing ou StoreKit (Apple) via `cordova-plugin-purchase`. « Restaurer mon abonnement » récupère l'achat sur un nouvel appareil.
 - **Sur le web** : si `lienWeb` est rempli, le bouton ouvre ce lien de paiement. Sans serveur, l'activation web ne peut pas être vérifiée automatiquement. Pour cela, il faut un petit serveur, par exemple un webhook Stripe qui délivre un code d'activation.
@@ -77,7 +77,7 @@ npx cap sync
    ```
 3. Dans Android Studio : **Build → Generate Signed App Bundle**. Créez une clé de signature (fichier `.jks`) et **gardez-la précieusement, hors du dépôt**. Vous obtenez un fichier `.aab`.
 4. Dans Play Console : **Créer une application**, nom « Budget du foyer », langue français, application gratuite (avec achats intégrés).
-5. **Monétiser → Produits → Abonnements** : créez l'abonnement avec l'identifiant `budget_foyer_mensuel`, une offre de base mensuelle à renouvellement automatique, et le prix par pays. Vous pouvez aussi y créer l'offre d'essai gratuit de 14 jours.
+5. **Monétiser → Produits → Abonnements** : créez l'abonnement avec l'identifiant `budget_foyer_mensuel`, une offre de base mensuelle à renouvellement automatique, et le prix par pays. Ne créez pas d'offre d'essai dans la boutique : les 14 semaines gratuites sont déjà données par l'application, et le paiement commence dès l'abonnement.
 6. Remplissez la fiche : description, captures d'écran (téléphone et tablette), icône 512 px (`app/icons/icon-512.png`), règles de confidentialité, classification du contenu, section « Sécurité des données » (les données restent sur l'appareil, aucune collecte).
 7. Envoyez le `.aab` en **test interne**, testez l'achat avec un compte testeur, puis passez en production.
 
@@ -92,7 +92,7 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
    npm run ios
    ```
 3. Dans Xcode : onglet **Signing & Capabilities**, choisissez votre équipe, puis ajoutez la capacité **In-App Purchase**. L'identifiant `com.budgetfoyer.app` peut être changé, à condition de le changer aussi dans `capacitor.config.json`.
-4. Sur https://appstoreconnect.apple.com : **Mes apps → +**, puis **Abonnements** : créez un groupe et l'abonnement `budget_foyer_mensuel` (durée 1 mois, prix, offre d'essai gratuit de 2 semaines). Signez l'accord **Paid Apps** et remplissez les informations bancaires et fiscales.
+4. Sur https://appstoreconnect.apple.com : **Mes apps → +**, puis **Abonnements** : créez un groupe et l'abonnement `budget_foyer_mensuel` (durée 1 mois, prix, sans offre d'essai : les 14 semaines gratuites sont gérées par l'application). Signez l'accord **Paid Apps** et remplissez les informations bancaires et fiscales.
 5. Dans Xcode : **Product → Archive → Distribute App → App Store Connect**.
 6. Remplissez la fiche : captures iPhone 6,9" et iPad 13", description, mots-clés, URL de politique de confidentialité, et **conditions d'utilisation (EULA)**, obligatoires pour un abonnement. Testez dans TestFlight, puis soumettez à la revue.
 
@@ -118,13 +118,14 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
 > • En français, anglais, kinyarwanda, kiswahili, lingala et kirundi.
 > • Fonctionne sans internet. Vos données restent sur votre téléphone.
 >
-> 14 jours d'essai gratuit, puis abonnement mensuel, résiliable à tout moment.
+> 14 semaines d'utilisation gratuite, puis abonnement mensuel, résiliable à tout moment.
 
 **Catégorie** : Finance.
 
 ## 7. Avant la mise en ligne
 
-- [ ] Choisir le prix définitif et la durée d'essai (`ABO` dans `app/index.html`, et dans les consoles).
+- [ ] Choisir le prix définitif et la durée d'essai (`ABO` dans `app/index.html`).
+- [ ] Vérifier auprès d'Apple que la période gratuite de 14 semaines gérée par l'application est acceptée à la revue. Si Apple demande d'utiliser sa propre « offre d'introduction », choisir l'essai de 3 mois (Apple propose 3 jours, 1 ou 2 semaines, 1, 2, 3 ou 6 mois, ou 1 an, mais pas 14 semaines).
 - [ ] Publier une politique de confidentialité, par exemple une page `confidentialite.html` : aucune donnée collectée, données stockées sur l'appareil, paiements gérés par Google et Apple.
 - [ ] Brancher un validateur de reçus (`ABO.validateur`), par exemple RevenueCat (gratuit jusqu'à un certain chiffre d'affaires) ou iaptic.
 - [ ] Faire un achat test sur Android (compte testeur) et sur iPhone (Sandbox ou TestFlight).

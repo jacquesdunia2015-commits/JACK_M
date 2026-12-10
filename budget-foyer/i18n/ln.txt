@@ -341,3 +341,4 @@
 340|Mbongo ya mikolo nyonso
 341|Mokano
 342|Ya solo
+343|Poso {n} ya komeka ofele, sima {p}.

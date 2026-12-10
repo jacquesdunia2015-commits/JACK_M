@@ -341,3 +341,4 @@
 340|Ayakoreshwa ry'imisi yose
 341|Intumbero
 342|Ivy'ukuri
+343|Indwi {n} zo kugerageza ku buntu, hanyuma {p}.

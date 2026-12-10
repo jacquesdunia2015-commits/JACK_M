@@ -341,3 +341,4 @@
 340|Lopende uitgaven
 341|Doel
 342|Werkelijk
+343|{n} weken gratis proberen, daarna {p}.

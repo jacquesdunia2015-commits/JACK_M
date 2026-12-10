@@ -341,3 +341,4 @@
 340|Matumizi ya kawaida
 341|Lengo
 342|Halisi
+343|Wiki {n} za majaribio bure, kisha {p}.

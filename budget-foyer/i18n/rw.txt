@@ -341,3 +341,4 @@
 340|Ayakoreshwa buri gihe
 341|Intego
 342|Ibyabaye
+343|Ibyumweru {n} byo kugerageza ku buntu, hanyuma {p}.

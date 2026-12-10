@@ -341,3 +341,4 @@
 340|Laufende Ausgaben
 341|Ziel
 342|Ist
+343|{n} Wochen kostenlos testen, danach {p}.

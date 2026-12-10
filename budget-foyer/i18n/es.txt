@@ -341,3 +341,4 @@
 340|Gastos corrientes
 341|Objetivo
 342|Real
+343|{n} semanas de prueba gratuita, luego {p}.

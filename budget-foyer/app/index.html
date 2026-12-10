@@ -732,7 +732,7 @@ renderAll();route();getFX();
 const ABO={
   produit:'budget_foyer_mensuel',   // identifiant du produit d'abonnement dans Google Play Console et App Store Connect
   prixAffiche:'2,99 $',             // prix mensuel affiché tant que la boutique n'a pas donné le prix local
-  essaiJours:14,                    // jours d'essai gratuit
+  essaiJours:98,                    // jours d'essai gratuit (98 = 14 semaines)
   lienWeb:'',                       // lien de paiement web (ex. Stripe Payment Link) pour la version navigateur ; vide = abonnement via les boutiques
   validateur:''                     // URL de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; vide = vérification locale
 };
@@ -751,8 +751,8 @@ function rAbo(){
   if(actif()){$('aState').textContent=T('Abonnement actif');$('aState').className='state ok';$('aDetail').textContent=A.expire?T('Renouvellement le {d}.',{d:dfmt(new Date(A.expire))}):T('Merci pour votre soutien.');$('aBuy').hidden=true}
   else if(j>0){$('aState').textContent=T(j>1?'Essai gratuit : {n} jours restants':'Essai gratuit : 1 jour restant',{n:j});$('aState').className='state';$('aDetail').textContent=T('Toutes les fonctions sont ouvertes pendant l\'essai.');$('aBuy').hidden=false}
   else{$('aState').textContent=T('Essai terminé');$('aState').className='state ko';$('aDetail').textContent=T('Vos données restent visibles ; l\'abonnement permet de continuer à les modifier.');$('aBuy').hidden=false}
-  $('aTrial').textContent=T('{n} jours d\'essai gratuit, puis {p}.',{n:ABO.essaiJours,p:prixM()});
-  const b=!actif()&&j<=3;$('banner').hidden=!b;
+  $('aTrial').textContent=ABO.essaiJours%7?T('{n} jours d\'essai gratuit, puis {p}.',{n:ABO.essaiJours,p:prixM()}):T('{n} semaines d\'essai gratuit, puis {p}.',{n:ABO.essaiJours/7,p:prixM()});
+  const b=!actif()&&j<=7;$('banner').hidden=!b;
   if(b)$('bannerT').textContent=j>0?T(j>1?'Essai gratuit : plus que {n} jours.':'Essai gratuit : plus qu\'1 jour.',{n:j}):T('Essai gratuit terminé : vos données sont en lecture seule.');
 }
 $('bannerB').onclick=$('payGo').onclick=()=>{try{$('pay').close()}catch(e){}location.hash='compte'};

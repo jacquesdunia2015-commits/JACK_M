@@ -14,7 +14,7 @@ Application de gestion de l'argent de la famille, en français :
 - **Taux du jour** : un bandeau qui défile montre les taux de change par rapport à votre monnaie (source open.er-api.com, mise à jour quotidienne, sans clé). Sans internet, il garde les derniers taux, ou des taux approximatifs, et le voyant passe à l'orange.
 - **Modèle de budget au choix** : 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 ou personnalisé, avec comparaison objectif / réel pour chaque part.
 - **Installable** sur téléphone, tablette et ordinateur ; fonctionne **entièrement sans internet** (police et traductions incluses).
-- **Abonnement mensuel** après 14 jours d'essai (Google Play Billing et App Store).
+- **Abonnement mensuel** après 14 semaines d'utilisation gratuite (Google Play Billing et App Store).
 
 | Document | Contenu |
 |---|---|

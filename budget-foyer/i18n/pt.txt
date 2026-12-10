@@ -341,3 +341,4 @@
 340|Despesas correntes
 341|Meta
 342|Real
+343|{n} semanas de teste gratuito, depois {p}.

@@ -341,3 +341,4 @@
 340|Everyday spending
 341|Target
 342|Actual
+343|{n}-week free trial, then {p}.

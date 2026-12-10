@@ -341,3 +341,4 @@
 340|Spese correnti
 341|Obiettivo
 342|Reale
+343|{n} settimane di prova gratuita, poi {p}.
