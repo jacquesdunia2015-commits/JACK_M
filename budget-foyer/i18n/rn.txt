@@ -548,3 +548,11 @@
 547|Shira Kibo kuri iki gikoresho
 548|Muri Safari: fyonda Sangiza, hanyuma « Shira ku rupapuro rw'intango ».
 549|Ibiciro birateba nk'iminota 15
+550|Kaze neza {u} muri porogarama ya Kibo!
+551|Konte yawe iteguye. Kurikirana ingengo y'imari yawe, uzigame ku migambi yawe kandi umenye uturyo tw'igihugu cawe.
+552|Kaze kandi, {u}!
+553|Nibura indome 8
+554|igiharuro kimwe
+555|ikimenyetso kimwe (* # @ ! …)
+556|Ijambo ry'ibanga ritegerezwa kugira nibura igiharuro kimwe.
+557|Ijambo ry'ibanga ritegerezwa kugira nibura ikimenyetso kimwe, nka * # @ canke !.

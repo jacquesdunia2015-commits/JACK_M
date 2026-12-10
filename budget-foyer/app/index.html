@@ -318,17 +318,27 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 .idea a i{width:8px;height:8px;border-radius:50%;background:#e01e37;animation:tkp 1.8s infinite;flex:none}
 .instfab{position:fixed;inset-inline:12px;bottom:14px;z-index:60;max-width:520px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#0a3161;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:4px solid transparent;border-image:var(--f-world) 1;border-image-slice:1 0 0 0}.instfab span{flex:1 1 200px}.instfab span:empty{display:none}.instfab #instGo{flex:1;background:#ffcd00;color:#0a3161;font-weight:700}.instfab .ghost{color:#fff;border-color:#fff6}
 .ecog{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0 6px}.ecoc{border:1px solid var(--line,#ddd);border-inline-start:5px solid var(--c,#0055a4);border-radius:12px;padding:12px 14px}.ecoc b{display:block;margin-bottom:4px}.ecoc p{margin:0;font-size:14.5px;color:var(--soft)}.ecoh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.ecoh h3{margin:0}
+.lk-hint{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted,#666);margin-top:6px}.lk-hint i{font-style:normal}.lk-hint i::before{content:"○ "}.lk-hint i.ok{color:#1a7f37}.lk-hint i.ok::before{content:"✓ "}
+header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
+.brand small.kibo-bf{-webkit-text-fill-color:currentColor;font-size:.62em;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;text-shadow:0 0 1px #0007,0 0 10px #fff9,0 2px 12px #0004;animation:kbglow 2.4s ease-in-out infinite}
+@keyframes kbglow{50%{filter:brightness(1.35) saturate(1.2)}}
+@media(prefers-reduced-motion:reduce){.brand small.kibo-bf{animation:none}}
+.hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
 </head>
 <body>
+<header class="band brandbar">
+<div class="wrap">
+<h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small class="kibo-w kibo-bf">Budget du foyer</small></h1>
+</div>
+</header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
 <div class="ticker bxt" id="bxW" role="region" aria-label="Bourses du monde" hidden><span class="tk-l"><i id="bxDot"></i>Bourses du monde</span><div class="tk-w"><div class="tk" id="bx"></div></div></div>
-<header class="band" style="padding-bottom:0">
+<div class="band" style="padding-block:14px 0">
 <div class="wrap">
 <div class="top">
 <div>
-<h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small>Budget du foyer</small></h1>
 <p class="muted">Revenus, dépenses du ménage et épargne pour vos projets, calculés automatiquement.</p>
 <div class="flags" id="flags" role="group" aria-label="Pays"></div>
 </div>
@@ -339,7 +349,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 </div>
 </div>
 </div>
-</header>
+</div>
 <div class="conv"><div class="wrap cv">
 <b class="cv-h">Convertisseur de monnaies</b>
 <input type="number" id="cvA" min="0" step="any" inputmode="decimal" aria-label="Montant">
@@ -655,7 +665,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 <label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
 <label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
 <label class="wl" id="lkRL">Code de secours <input id="lkR" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
-<label class="wl" id="lkWL"><span id="lkWT">Mot de passe</span> <input id="lkW" type="password" autocomplete="current-password"></label>
+<label class="wl" id="lkWL"><span id="lkWT">Mot de passe</span> <input id="lkW" type="password" autocomplete="current-password"><small class="lk-hint" id="lkHint"><i data-r="n"></i><i data-r="d"></i><i data-r="s"></i></small></label>
 <label class="wl" id="lkCL">Confirmer le mot de passe <input id="lkC" type="password" autocomplete="new-password"></label>
 <label class="lk-show"><input type="checkbox" id="lkS"> Afficher</label>
 <p class="lk-err" id="lkE" role="alert"></p>
@@ -663,6 +673,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 <div class="lk-links"><button type="button" class="link" id="lkForgot">Mot de passe oublié ?</button><button type="button" class="link" id="lkNew">Créer un nouveau compte</button><button type="button" class="link" id="lkBack">Retour</button></div>
 </form></dialog>
 <dialog id="codeD"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Notez votre code de secours</h2><p>Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.</p><output class="code" id="cdV"></output><div class="bar"><button class="ghost" id="cdCopy" type="button">Copier</button></div><label class="lk-show"><input type="checkbox" id="cdOk"> J'ai noté ce code dans un endroit sûr</label><div class="bar"><button id="cdGo" type="button" disabled>Continuer</button></div></div></dialog>
+<dialog id="hiD"><div class="in hi-in"><span class="w-strip" aria-hidden="true"></span><img class="hi-ic" src="icons/icon.svg" alt="" width="64" height="64"><h2 id="hiT"></h2><p id="hiP"></p><div class="bar"><button id="hiGo" type="button">Commencer</button></div></div></dialog>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
 <div class="instfab" id="instFab" hidden><span id="instT"></span><button id="instGo">Installer Kibo sur cet appareil</button><button class="ghost" id="instX" aria-label="Fermer">✕</button></div>
 <div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Annuler</button></div>
@@ -1335,7 +1346,7 @@ function openLk(m,o={}){LKM=m;LKO=o;const D=$('lock');$('lkE').textContent='';['
   $('lkH').textContent=T({login:'Connexion',create:o.intro?'Protégez votre budget':'Créer un nouveau compte',forgot:'Mot de passe oublié ?',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
   $('lkP').textContent=m==='create'?T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil."):m==='del'?T('Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.'):'';
   $('lkWT').textContent=T(m==='login'?'Mot de passe':m==='create'?'Mot de passe':'Nouveau mot de passe');
-  $('lkW').autocomplete=m==='login'?'current-password':'new-password';
+  $('lkW').autocomplete=m==='login'?'current-password':'new-password';$('lkHint').hidden=m==='login'||m==='del';pwHint();
   $('lkGo').textContent=T({login:'Se connecter',create:'Créer le compte',forgot:'Changer le mot de passe',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
   const locked=!ACC&&ACCS.list.length>0;
   $('lkX').hidden=locked;$('lkX').textContent=T(o.intro||m==='create'?'Plus tard':'Annuler');
@@ -1350,8 +1361,17 @@ $('lock').addEventListener('cancel',e=>{if(!ACC&&ACCS.list.length)e.preventDefau
 $('lkX').onclick=()=>$('lock').close();
 $('lkForgot').onclick=()=>openLk('forgot');$('lkNew').onclick=()=>openLk('create');$('lkBack').onclick=()=>openLk('login');
 $('lkS').onchange=e=>['lkO','lkW','lkC'].forEach(k=>$(k).type=e.target.checked?'text':'password');
-function pwOk(){const w=$('lkW').value;if(w.length<8)return T('Le mot de passe doit contenir au moins 8 caractères.');if(w!==$('lkC').value)return T('Les deux mots de passe ne sont pas identiques.');return ''}
+/* Mot de passe valide : au moins 8 caractères, dont au moins un chiffre et un signe (* # @ ! …). */
+const PWR={n:w=>[...w].length>=8,d:w=>/\p{Nd}/u.test(w),s:w=>/[^\p{L}\p{N}\s]/u.test(w)};
+function pwHint(){const w=$('lkW').value;$('lkHint').querySelectorAll('i').forEach(i=>{i.textContent=T({n:'8 caractères minimum',d:'un chiffre',s:'un signe (* # @ ! …)'}[i.dataset.r]);i.classList.toggle('ok',PWR[i.dataset.r](w))})}
+$('lkW').addEventListener('input',pwHint);
+function pwOk(){const w=$('lkW').value;if(!PWR.n(w))return T('Le mot de passe doit contenir au moins 8 caractères.');if(!PWR.d(w))return T('Le mot de passe doit contenir au moins un chiffre.');if(!PWR.s(w))return T('Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.');if(w!==$('lkC').value)return T('Les deux mots de passe ne sont pas identiques.');return ''}
 async function enter(a){ACC=a;const raw=localStorage.getItem(DPRE+a.id);S=raw?norm(await decS(JSON.parse(raw))):sample();ACCS.last=a.id;saveAccs();renderAll();updAcc();cloudInit()}
+/* Message de bienvenue au nom de la personne, juste après la création du compte. Le nom est du texte (échappé), « Kibo » prend les couleurs des drapeaux. */
+function sayHi(u){return new Promise(res=>{const D=$('hiD');if(!D||!D.showModal)return res();
+  $('hiT').innerHTML=esc(T("Bienvenue {u} dans l'application Kibo !",{u:'\u0001'})).replace('\u0001','<b>'+esc(u)+'</b>').replace('Kibo','<span class="kibo-w">Kibo</span>');
+  $('hiP').textContent=T('Votre compte est prêt. Suivez votre budget, épargnez pour vos projets et découvrez les opportunités de votre pays.');
+  $('hiGo').textContent=T('Commencer');D.showModal();const done=()=>{D.close();res()};$('hiGo').onclick=done;D.oncancel=e=>{e.preventDefault();done()};$('hiGo').focus()})}
 function showCode(rc){return new Promise(res=>{$('cdV').textContent=rc;$('cdOk').checked=false;$('cdGo').disabled=true;$('codeD').showModal();$('cdGo').onclick=()=>{$('codeD').close();res()}})}
 $('codeD').addEventListener('cancel',e=>e.preventDefault());
 $('cdOk').onchange=e=>$('cdGo').disabled=!e.target.checked;
@@ -1359,14 +1379,14 @@ $('cdCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('cdV').t
 $('lkF').onsubmit=async e=>{e.preventDefault();if(!CRY)return;const E=$('lkE'),G=$('lkGo'),lab=G.textContent;E.textContent='';G.disabled=true;G.textContent=T('Patientez…');
   try{
   if(LKM==='login'){const a=findAcc($('lkU').value);let dk=null;if(a){try{dk=await unwrapK(a.p,$('lkW').value,a.it)}catch(x){}}
-    if(!dk){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}DK=dk;$('lock').close();await enter(a)}
+    if(!dk){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}DK=dk;$('lock').close();await enter(a);toast(T('Bon retour, {u} !',{u:a.user}))}
   else if(LKM==='create'){const u=$('lkU').value.trim();if(u.length<3||u.length>30){E.textContent=T("Le nom d'utilisateur doit contenir de 3 à 30 caractères.");return}
     if(findAcc(u)){E.textContent=T("Ce nom d'utilisateur existe déjà sur cet appareil.");return}const er=pwOk();if(er){E.textContent=er;return}
     const migrate=!ACC&&!ACCS.list.length,dk=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),rc=newRC();
     const a={id:uid(),user:u,it:IT,p:await wrapK(dk,$('lkW').value,IT),r:await wrapK(dk,rcNorm(rc),IT),created:Date.now()};
     ACCS.list.push(a);ACCS.last=a.id;saveAccs();$('lock').close();DK=dk;ACC=a;
     if(!migrate)S=sample(curFor(LANG));persist();await encQ;if(migrate){try{localStorage.removeItem(KEY)}catch(x){}}
-    renderAll();updAcc();await showCode(rc);toast(T('Compte créé. Vos données sont protégées.'));cloudInit()}
+    renderAll();updAcc();await showCode(rc);await sayHi(u);toast(T('Compte créé. Vos données sont protégées.'));cloudInit()}
   else if(LKM==='forgot'){const a=findAcc($('lkU').value);let dk=null;if(a){try{dk=await unwrapK(a.r,rcNorm($('lkR').value),a.it)}catch(x){}}
     if(!dk){E.textContent=T('Code de secours incorrect.');return}const er=pwOk();if(er){E.textContent=er;return}
     a.p=await wrapK(dk,$('lkW').value,a.it);saveAccs();DK=dk;$('lock').close();await enter(a);toast(T('Mot de passe modifié.'))}

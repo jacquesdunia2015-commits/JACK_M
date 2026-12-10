@@ -548,3 +548,11 @@
 547|Tia Kibo na esaleli oyo
 548|Na Safari: finá Kokabola, sima « Kobakisa na écran ya ebandeli ».
 549|Ntalo eumelaka soki miniti 15
+550|Boyei malamu {u} na application Kibo!
+551|Compte na yo ezali prêt. Landa budget na yo, bomba mbongo mpo na mikano na yo mpe yeba makoki ya ekolo na yo.
+552|Bozongi malamu, {u}!
+553|Ata bilembo 8
+554|motango moko
+555|elembo moko (* # @ ! …)
+556|Mot de passe esengeli kozala na ata motango moko.
+557|Mot de passe esengeli kozala na ata elembo moko, lokola * # @ to !.

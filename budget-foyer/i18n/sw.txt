@@ -548,3 +548,11 @@
 547|Sakinisha Kibo kwenye kifaa hiki
 548|Kwenye Safari: gusa Shiriki, kisha « Ongeza kwenye skrini ya mwanzo ».
 549|Bei zimechelewa takriban dakika 15
+550|Karibu {u} kwenye programu ya Kibo!
+551|Akaunti yako iko tayari. Fuatilia bajeti yako, weka akiba kwa miradi yako na ugundue fursa za nchi yako.
+552|Karibu tena, {u}!
+553|Angalau herufi 8
+554|tarakimu moja
+555|alama moja (* # @ ! …)
+556|Nenosiri lazima liwe na angalau tarakimu moja.
+557|Nenosiri lazima liwe na angalau alama moja, kwa mfano * # @ au !.

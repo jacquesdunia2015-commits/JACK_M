@@ -548,3 +548,11 @@
 547|Kibo op dit apparaat installeren
 548|In Safari: tik op Deel en daarna op ‘Zet op beginscherm’.
 549|Koersen ongeveer 15 minuten vertraagd
+550|Welkom {u} in de Kibo-app!
+551|Je account is klaar. Volg je budget, spaar voor je projecten en ontdek de kansen in jouw land.
+552|Welkom terug, {u}!
+553|Minimaal 8 tekens
+554|een cijfer
+555|een symbool (* # @ ! …)
+556|Het wachtwoord moet minstens één cijfer bevatten.
+557|Het wachtwoord moet minstens één symbool bevatten, bijvoorbeeld * # @ of !.

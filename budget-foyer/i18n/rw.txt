@@ -548,3 +548,11 @@
 547|Shyira Kibo kuri iki gikoresho
 548|Muri Safari: kanda Sangiza, hanyuma « Ongeraho ku rupapuro rw'itangiriro ».
 549|Ibiciro bitinda nk'iminota 15
+550|Murakaza neza {u} muri porogaramu ya Kibo!
+551|Konti yawe yiteguye. Kurikirana ingengo y'imari yawe, uzigame ku mishinga yawe kandi umenye amahirwe ari mu gihugu cyawe.
+552|Murakaza neza nanone, {u}!
+553|Nibura inyuguti 8
+554|umubare umwe
+555|ikimenyetso kimwe (* # @ ! …)
+556|Ijambo ry'ibanga rigomba kugira nibura umubare umwe.
+557|Ijambo ry'ibanga rigomba kugira nibura ikimenyetso kimwe, nka * # @ cyangwa !.

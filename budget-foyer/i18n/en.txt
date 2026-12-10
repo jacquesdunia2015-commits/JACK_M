@@ -548,3 +548,11 @@
 547|Install Kibo on this device
 548|In Safari: tap Share, then “Add to Home Screen”.
 549|Prices delayed by about 15 minutes
+550|Welcome {u} to the Kibo app!
+551|Your account is ready. Track your budget, save for your projects and discover the opportunities in your country.
+552|Welcome back, {u}!
+553|At least 8 characters
+554|a number
+555|a symbol (* # @ ! …)
+556|The password must contain at least one number.
+557|The password must contain at least one symbol, for example * # @ or !.

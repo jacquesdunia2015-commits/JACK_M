@@ -548,3 +548,11 @@
 547|Kibo auf diesem Gerät installieren
 548|In Safari: Teilen antippen, dann „Zum Home-Bildschirm“.
 549|Kurse etwa 15 Minuten verzögert
+550|Willkommen {u} in der Kibo-App!
+551|Ihr Konto ist bereit. Behalten Sie Ihr Budget im Blick, sparen Sie für Ihre Projekte und entdecken Sie die Chancen in Ihrem Land.
+552|Willkommen zurück, {u}!
+553|Mindestens 8 Zeichen
+554|eine Ziffer
+555|ein Sonderzeichen (* # @ ! …)
+556|Das Passwort muss mindestens eine Ziffer enthalten.
+557|Das Passwort muss mindestens ein Sonderzeichen enthalten, zum Beispiel * # @ oder !.

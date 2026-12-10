@@ -548,3 +548,11 @@
 547|Instalar Kibo en este dispositivo
 548|En Safari: toque Compartir y luego «Añadir a pantalla de inicio».
 549|Cotizaciones con unos 15 minutos de retraso
+550|¡Bienvenido/a {u} a la aplicación Kibo!
+551|Tu cuenta está lista. Sigue tu presupuesto, ahorra para tus proyectos y descubre las oportunidades de tu país.
+552|¡Hola de nuevo, {u}!
+553|Mínimo 8 caracteres
+554|un número
+555|un símbolo (* # @ ! …)
+556|La contraseña debe contener al menos un número.
+557|La contraseña debe contener al menos un símbolo, por ejemplo * # @ o !.

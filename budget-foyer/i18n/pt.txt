@@ -548,3 +548,11 @@
 547|Instalar o Kibo neste dispositivo
 548|No Safari: toque em Partilhar e depois «Adicionar ao ecrã principal».
 549|Cotações com cerca de 15 minutos de atraso
+550|Bem-vindo(a) {u} ao aplicativo Kibo!
+551|Sua conta está pronta. Acompanhe seu orçamento, poupe para seus projetos e descubra as oportunidades do seu país.
+552|Bem-vindo(a) de volta, {u}!
+553|Mínimo de 8 caracteres
+554|um número
+555|um símbolo (* # @ ! …)
+556|A senha deve conter pelo menos um número.
+557|A senha deve conter pelo menos um símbolo, por exemplo * # @ ou !.

@@ -548,3 +548,11 @@
 547|Installer Kibo på denne enhed
 548|I Safari: tryk på Del og derefter »Føj til hjemmeskærm«.
 549|Kurser forsinket cirka 15 minutter
+550|Velkommen {u} til Kibo-appen!
+551|Din konto er klar. Følg dit budget, spar op til dine projekter og opdag mulighederne i dit land.
+552|Velkommen tilbage, {u}!
+553|Mindst 8 tegn
+554|et tal
+555|et specialtegn (* # @ ! …)
+556|Adgangskoden skal indeholde mindst ét tal.
+557|Adgangskoden skal indeholde mindst ét specialtegn, for eksempel * # @ eller !.

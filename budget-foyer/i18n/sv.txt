@@ -548,3 +548,11 @@
 547|Installera Kibo på den här enheten
 548|I Safari: tryck på Dela och sedan ”Lägg till på hemskärmen”.
 549|Kurser fördröjda cirka 15 minuter
+550|Välkommen {u} till Kibo-appen!
+551|Ditt konto är klart. Följ din budget, spara till dina projekt och upptäck möjligheterna i ditt land.
+552|Välkommen tillbaka, {u}!
+553|Minst 8 tecken
+554|en siffra
+555|ett specialtecken (* # @ ! …)
+556|Lösenordet måste innehålla minst en siffra.
+557|Lösenordet måste innehålla minst ett specialtecken, till exempel * # @ eller !.

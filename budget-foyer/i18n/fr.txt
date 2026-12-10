@@ -548,3 +548,11 @@
 547|Installer Kibo sur cet appareil
 548|Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».
 549|Cours différés d'environ 15 minutes
+550|Bienvenue {u} dans l'application Kibo !
+551|Votre compte est prêt. Suivez votre budget, épargnez pour vos projets et découvrez les opportunités de votre pays.
+552|Bon retour, {u} !
+553|8 caractères minimum
+554|un chiffre
+555|un signe (* # @ ! …)
+556|Le mot de passe doit contenir au moins un chiffre.
+557|Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.
