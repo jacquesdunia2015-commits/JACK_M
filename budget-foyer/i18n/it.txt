@@ -556,3 +556,35 @@
 555|un simbolo (* # @ ! …)
 556|La password deve contenere almeno un numero.
 557|La password deve contenere almeno un simbolo, ad esempio * # @ o !.
+558|Rapporto
+559|Rapporti
+560|Fai il bilancio di un periodo ed esportalo in Word o PDF, oppure stampalo.
+561|Periodo
+562|Settimanale
+563|Mensile
+564|Trimestrale
+565|Semestrale
+566|Annuale
+567|Data nel periodo
+568|Stampa
+569|Esporta in PDF
+570|Esporta in Word
+571|Rapporto del budget
+572|Dal {a} al {b}
+573|Redatto il {d}
+574|Riepilogo
+575|Entrate previste
+576|Spese previste
+577|Risparmio previsto
+578|Spese reali (diario)
+579|Scarto (previsto − reale)
+580|Spese per categoria
+581|Previsto
+582|Scarto
+583|Dettaglio delle spese del diario
+584|Debiti in corso
+585|Progetti di risparmio
+586|Per il periodo
+587|Gli importi previsti sono calcolati dal budget mensile e riportati al periodo. Le spese reali provengono dal diario.
+588|File pronto.
+589|La stampa non è disponibile qui: esporta in PDF.

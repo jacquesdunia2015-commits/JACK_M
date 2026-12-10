@@ -556,3 +556,35 @@
 555|bir sembol (* # @ ! …)
 556|Şifre en az bir rakam içermelidir.
 557|Şifre en az bir sembol içermelidir, örneğin * # @ veya !.
+558|Rapor
+559|Raporlar
+560|Bir dönemin dökümünü çıkarın ve Word ya da PDF olarak dışa aktarın veya yazdırın.
+561|Dönem
+562|Haftalık
+563|Aylık
+564|Üç aylık
+565|Altı aylık
+566|Yıllık
+567|Dönem içindeki tarih
+568|Yazdır
+569|PDF olarak dışa aktar
+570|Word olarak dışa aktar
+571|Bütçe raporu
+572|{a} – {b}
+573|Hazırlanma tarihi: {d}
+574|Özet
+575|Planlanan gelirler
+576|Planlanan giderler
+577|Planlanan birikim
+578|Gerçek giderler (defter)
+579|Fark (planlanan − gerçek)
+580|Kategoriye göre giderler
+581|Planlanan
+582|Fark
+583|Defter giderlerinin ayrıntısı
+584|Ödenmemiş borçlar
+585|Birikim projeleri
+586|Dönem için
+587|Planlanan tutarlar aylık bütçeden döneme göre hesaplanır. Gerçek giderler defterden gelir.
+588|Dosya hazır.
+589|Burada yazdırma kullanılamıyor: PDF olarak dışa aktarın.

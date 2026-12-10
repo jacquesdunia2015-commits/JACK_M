@@ -556,3 +556,35 @@
 555|um símbolo (* # @ ! …)
 556|A senha deve conter pelo menos um número.
 557|A senha deve conter pelo menos um símbolo, por exemplo * # @ ou !.
+558|Relatório
+559|Relatórios
+560|Faça o balanço de um período e exporte-o para Word ou PDF, ou imprima-o.
+561|Período
+562|Semanal
+563|Mensal
+564|Trimestral
+565|Semestral
+566|Anual
+567|Data no período
+568|Imprimir
+569|Exportar para PDF
+570|Exportar para Word
+571|Relatório do orçamento
+572|De {a} a {b}
+573|Elaborado em {d}
+574|Resumo
+575|Rendimentos previstos
+576|Despesas previstas
+577|Poupança prevista
+578|Despesas reais (diário)
+579|Diferença (previsto − real)
+580|Despesas por categoria
+581|Previsto
+582|Diferença
+583|Detalhe das despesas do diário
+584|Dívidas pendentes
+585|Projetos de poupança
+586|Para o período
+587|Os valores previstos são calculados a partir do orçamento mensal, ajustados ao período. As despesas reais vêm do diário.
+588|Ficheiro pronto.
+589|A impressão não está disponível aqui: exporte para PDF.

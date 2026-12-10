@@ -556,3 +556,35 @@
 555|znak specjalny (* # @ ! …)
 556|Hasło musi zawierać co najmniej jedną cyfrę.
 557|Hasło musi zawierać co najmniej jeden znak specjalny, np. * # @ lub !.
+558|Raport
+559|Raporty
+560|Podsumuj okres i wyeksportuj go do Worda lub PDF albo wydrukuj.
+561|Okres
+562|Tygodniowy
+563|Miesięczny
+564|Kwartalny
+565|Półroczny
+566|Roczny
+567|Data w okresie
+568|Drukuj
+569|Eksportuj do PDF
+570|Eksportuj do Worda
+571|Raport budżetu
+572|Od {a} do {b}
+573|Sporządzono {d}
+574|Podsumowanie
+575|Planowane dochody
+576|Planowane wydatki
+577|Planowane oszczędności
+578|Rzeczywiste wydatki (dziennik)
+579|Różnica (plan − rzeczywistość)
+580|Wydatki według kategorii
+581|Plan
+582|Różnica
+583|Szczegóły wydatków z dziennika
+584|Bieżące długi
+585|Projekty oszczędnościowe
+586|Na okres
+587|Kwoty planowane wyliczono z budżetu miesięcznego i przeliczono na okres. Rzeczywiste wydatki pochodzą z dziennika.
+588|Plik gotowy.
+589|Drukowanie nie jest tu dostępne: wyeksportuj do PDF.

@@ -323,6 +323,11 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 .brand small.kibo-bf{-webkit-text-fill-color:currentColor;font-size:.62em;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;text-shadow:0 0 1px #0007,0 0 10px #fff9,0 2px 12px #0004;animation:kbglow 2.4s ease-in-out infinite}
 @keyframes kbglow{50%{filter:brightness(1.35) saturate(1.2)}}
 @media(prefers-reduced-motion:reduce){.brand small.kibo-bf{animation:none}}
+.rp-ctl label,.rp-act{flex-wrap:wrap}.rp-act{gap:8px;align-items:center}
+.rp-out{overflow-x:auto}.rp h1{font-size:22px;margin:0 0 2px}.rp .rp-sub{color:var(--soft);margin:0 0 14px}.rp h3{font-size:16px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--navy,#0a3161)}
+.rp table{width:100%;border-collapse:collapse;font-size:14px}.rp th,.rp td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:start}.rp th{background:color-mix(in srgb,var(--navy,#0a3161) 8%,transparent)}.rp td.n,.rp th.n{text-align:end;white-space:nowrap}.rp tfoot td{font-weight:700}.rp .pos{color:#1a7f37}.rp .neg{color:#c8102e}.rp .rp-note{font-size:12px;color:var(--soft);margin-top:14px}
+#rpPrintBox{display:none}
+@media print{body.rp-printing>*{display:none!important}body.rp-printing>#rpPrintBox{display:block!important;color:#000;background:#fff}#rpPrintBox .rp th{background:#eee}@page{margin:14mm}}
 .hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
@@ -369,7 +374,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <main class="band" style="padding-top:8px">
 <div class="wrap">
 <nav id="tabs">
-<a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#tontine">Tontine</a><a href="#investir">Investir</a><a href="#conseils">Conseils</a><a href="#compte">Abonnement</a>
+<a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#rapport">Rapport</a><a href="#tontine">Tontine</a><a href="#investir">Investir</a><a href="#conseils">Conseils</a><a href="#compte">Abonnement</a>
 </nav>
 <div id="sampleBar" class="sample" hidden><span>Les montants affichés sont un exemple. Remplacez-les par les vôtres, ou partez d'un budget vide.</span><button id="clearSample">Commencer avec un budget vide</button></div>
 
@@ -602,6 +607,23 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 </div>
 </section>
 
+<section id="rapport" hidden>
+<div class="card">
+<h2>Rapports</h2>
+<p class="note">Faites le bilan d'une période et exportez-le en Word ou en PDF, ou imprimez-le.</p>
+<div class="bar rp-ctl">
+<label for="rpType">Période <select id="rpType"><option value="semaine">Hebdomadaire</option><option value="mois" selected>Mensuel</option><option value="trimestre">Trimestriel</option><option value="semestre">Semestriel</option><option value="an">Annuel</option></select></label>
+<label for="rpDate">Date dans la période <input type="date" id="rpDate"></label>
+</div>
+<div class="bar rp-act">
+<button type="button" id="rpPrint"><span aria-hidden="true">🖨️</span> Imprimer</button>
+<button type="button" id="rpPdf"><span aria-hidden="true">📄</span> Exporter en PDF</button>
+<button type="button" id="rpDoc" class="ghost"><span aria-hidden="true">📝</span> Exporter en Word</button>
+<span class="note" id="rpMsg" role="status"></span>
+</div>
+</div>
+<div class="card rp-out" id="rpOut"></div>
+</section>
 <section id="conseils" hidden>
 <div class="panel eco" style="margin-top:20px" id="ecoP"><div class="w-strip"></div>
 <h2 id="ecoT"></h2><p class="note" id="ecoI"></p>
@@ -1086,9 +1108,89 @@ function ivCalc(){
 }
 for(const [id,k] of Object.entries(IVK))$(id).addEventListener('input',e=>{S.inv[k]=num(e.target.value);save();ivCalc()});
 
+/* ---- Rapports : semaine, mois, trimestre, semestre, année ; aperçu, impression, Word (.doc) et PDF (fabriqué ici, sans internet) ---- */
+const RPM={semaine:12/52,mois:1,trimestre:3,semestre:6,an:12};
+const RPN={semaine:'Hebdomadaire',mois:'Mensuel',trimestre:'Trimestriel',semestre:'Semestriel',an:'Annuel'};
+function rpRange(type,ref){const d=new Date(ref+'T12:00:00');let a,b;const y=d.getFullYear(),m=d.getMonth();
+  if(type==='semaine'){a=new Date(d);a.setDate(d.getDate()-((d.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}
+  else if(type==='mois'){a=new Date(y,m,1);b=new Date(y,m+1,0)}
+  else if(type==='trimestre'){const q=Math.floor(m/3)*3;a=new Date(y,q,1);b=new Date(y,q+3,0)}
+  else if(type==='semestre'){const h=m<6?0:6;a=new Date(y,h,1);b=new Date(y,h+6,0)}
+  else{a=new Date(y,0,1);b=new Date(y,11,31)}
+  return [a,b]}
+function rpData(){const type=$('rpType').value,ref=$('rpDate').value||dstr(new Date());const [a,b]=rpRange(type,ref),A=dstr(a),B=dstr(b),k=RPM[type],t=totals();
+  const df=d=>dfmt(d,{day:'numeric',month:'long',year:'numeric'});
+  const jr=S.jr.filter(e=>e.date>=A&&e.date<=B).sort((x,y)=>x.date<y.date?-1:1),real={};for(const e of jr)real[e.cat]=(real[e.cat]||0)+num(e.amt);
+  const realT=Object.values(real).reduce((x,y)=>x+y,0),inc=t.inc*k,exp=t.exp*k,cats=[...new Set([...Object.keys(t.by),...Object.keys(real)])];
+  const sav=Math.max(t.cap,0)*k,cl=v=>v<0?'neg':v>0?'pos':'';
+  const bl=[];
+  bl.push({h:T('Résumé')},{kv:[[T('Revenus prévus'),fmt(inc)],[T('Dépenses prévues'),fmt(exp)],[T('Épargne prévue'),fmt(sav),cl(sav)],[T('Dépenses réelles (journal)'),fmt(realT)],[T('Écart (prévu − réel)'),fmt(exp-realT),cl(exp-realT)]]});
+  bl.push({h:T('Revenus')},{tb:{c:[T('Source'),T('Fréquence'),T('Montant')],n:[0,0,1],r:S.inc.filter(x=>num(x.amt)).map(x=>[x.name||T(x.type),T((FQ[x.freq]||FQ.mois)[0]),fmt(mon(x)*k)]),f:[T('Total'),'',fmt(inc)]}});
+  bl.push({h:T('Dépenses par catégorie')},{tb:{c:[T('Catégorie'),T('Prévu'),T('Réel'),T('Écart')],n:[0,1,1,1],r:cats.map(c=>{const p=(t.by[c]||0)*k,r=real[c]||0;return [T(CATN[c]||c),fmt(p),fmt(r),{v:fmt(p-r),c:cl(p-r)}]}),f:[T('Total'),fmt(exp),fmt(realT),{v:fmt(exp-realT),c:cl(exp-realT)}]}});
+  bl.push({h:T('Détail des dépenses du journal')},jr.length?{tb:{c:[T('Date'),T('Catégorie'),T('Description'),T('Montant')],n:[0,0,0,1],r:jr.map(e=>[dfmt(new Date(e.date+'T12:00:00'),{day:'2-digit',month:'2-digit',year:'numeric'}),T(CATN[e.cat]||e.cat),e.desc||'',fmt(num(e.amt))]),f:[T('Total'),'','',fmt(realT)]}}:{p:T('Aucune donnée.')});
+  const dl=S.debts.filter(d=>!d.done&&num(d.amt));
+  bl.push({h:T('Dettes en cours')},dl.length?{tb:{c:[T('Personne'),T('Sens'),T('Échéance'),T('Montant')],n:[0,0,0,1],r:dl.map(d=>[d.who,T(d.dir==='dois'?'Je dois':'On me doit'),d.date?dfmt(new Date(d.date+'T12:00:00'),{day:'2-digit',month:'2-digit',year:'numeric'}):'',{v:fmt(num(d.amt)),c:d.dir==='dois'?'neg':'pos'}])}}:{p:T('Aucune donnée.')});
+  const gl=(S.goals||[]).filter(g=>g.name);
+  if(gl.length)bl.push({h:T("Projets d'épargne")},{tb:{c:[T('Projet'),T('Part (%)'),T('Pour la période'),T('Montant visé')],n:[0,1,1,1],r:gl.map(g=>[g.name,pct(num(g.pct)),fmt(sav*num(g.pct)/100),fmt(num(g.target))])}});
+  bl.push({note:T('Montants prévus calculés à partir du budget mensuel, ramenés à la période. Les dépenses réelles viennent du journal.')});
+  return {title:T('Rapport du budget')+' · '+T(RPN[type]),sub:T('Du {a} au {b}',{a:df(a),b:df(b)})+(ACC?' · '+ACC.user:''),made:T('Établi le {d}',{d:df(new Date())})+' · Kibo · '+S.cur,bl,file:'Kibo-'+type+'-'+A+'_'+B}}
+const rpCell=x=>typeof x==='object'&&x?x:{v:String(x??'')};
+function rpHTML(R){let h=`<div class="rp"><h1>${esc(R.title)}</h1><p class="rp-sub">${esc(R.sub)}<br>${esc(R.made)}</p>`;
+  for(const b of R.bl){if(b.h)h+=`<h3>${esc(b.h)}</h3>`;else if(b.p)h+=`<p>${esc(b.p)}</p>`;else if(b.note)h+=`<p class="rp-note">${esc(b.note)}</p>`;
+    else if(b.kv)h+=`<table><tbody>${b.kv.map(([k,v,c])=>`<tr><td>${esc(k)}</td><td class="n ${c||''}"><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table>`;
+    else if(b.tb){const t=b.tb,td=(x,i,tag)=>{const c=rpCell(x);return `<${tag} class="${t.n[i]?'n ':''}${c.c||''}">${esc(c.v)}</${tag}>`};
+      h+=`<table><thead><tr>${t.c.map((x,i)=>td(x,i,'th')).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((x,i)=>td(x,i,'td')).join('')}</tr>`).join('')}</tbody>${t.f?`<tfoot><tr>${t.f.map((x,i)=>td(x,i,'td')).join('')}</tr></tfoot>`:''}</table>`}}
+  return h+'</div>'}
+function rRep(){if(!$('rpDate').value)$('rpDate').value=dstr(new Date());$('rpOut').innerHTML=rpHTML(rpData())}
+$('rpType').onchange=rRep;$('rpDate').onchange=rRep;
+const rpMsg=m=>{$('rpMsg').textContent=m;clearTimeout(rpMsg.t);rpMsg.t=setTimeout(()=>$('rpMsg').textContent='',5000)};
+async function rpSave(blob,name){const file=(()=>{try{return new File([blob],name,{type:blob.type})}catch(e){return null}})();
+  if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});rpMsg(T('Fichier prêt.'));return}catch(e){if(e&&e.name==='AbortError')return}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);rpMsg(T('Fichier prêt.'))}
+$('rpPrint').onclick=()=>{const R=rpData(),B=$('rpPrintBox');B.innerHTML=rpHTML(R);B.dir=document.documentElement.dir;document.body.classList.add('rp-printing');
+  const done=()=>{document.body.classList.remove('rp-printing');B.innerHTML=''};try{window.print()}catch(e){rpMsg(T("L'impression n'est pas disponible ici : exportez en PDF."))}setTimeout(done,500)};
+$('rpDoc').onclick=()=>{const R=rpData(),rtl=document.documentElement.dir==='rtl';
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(R.title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;direction:${rtl?'rtl':'ltr'}}h1{font-size:18pt;color:#0a3161;margin:0}h3{font-size:13pt;color:#0a3161;border-bottom:1.5pt solid #0a3161;margin:14pt 0 4pt}table{border-collapse:collapse;width:100%}th,td{border:.5pt solid #bbb;padding:3pt 6pt;text-align:${rtl?'right':'left'}}th{background:#e8edf5}.n{text-align:${rtl?'left':'right'}}tfoot td{font-weight:bold}.pos{color:#1a7f37}.neg{color:#c8102e}.rp-sub{color:#555}.rp-note{font-size:9pt;color:#666}</style></head><body>${rpHTML(R)}</body></html>`;
+  rpSave(new Blob(['﻿',html],{type:'application/msword'}),R.file+'.doc')};
+/* PDF : chaque page A4 est dessinée sur un canevas (toutes les écritures), puis assemblée en PDF (images JPEG). */
+function rpCanvasPages(R){const W=1240,H=1754,M=90,rtl=document.documentElement.dir==='rtl',FF=getComputedStyle(document.body).fontFamily||'sans-serif';const pages=[];let c,x,y;
+  const np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.direction=rtl?'rtl':'ltr';pages.push(c);y=M;
+    x.fillStyle='#0a3161';x.fillRect(0,0,W,14);x.font=`22px ${FF}`;x.fillStyle='#888';x.textAlign=rtl?'left':'right';x.fillText('Kibo · '+pages.length,rtl?M:W-M,H-45)};
+  const X=v=>rtl?W-v:v,TA=(al)=>al==='end'?(rtl?'left':'right'):(rtl?'right':'left');
+  const wrap=(t,w)=>{const out=[];let line='';for(const wd of String(t).split(/(\s+)/)){const tt=line+wd;if(x.measureText(tt).width>w&&line.trim()){out.push(line.trim());line=wd.trimStart()}else line=tt}if(line.trim())out.push(line.trim());return out.length?out:['']};
+  const need=h=>{if(y+h>H-M)np()};
+  const text=(t,size,color,bold,gap)=>{x.font=`${bold?'700 ':''}${size}px ${FF}`;x.fillStyle=color;x.textAlign=TA('start');for(const l of wrap(t,W-2*M)){need(size*1.4);y+=size*1.15;x.fillText(l,X(M),y);y+=size*.3}y+=gap||0};
+  np();text(R.title,46,'#0a3161',1,4);text(R.sub,24,'#444',0,0);text(R.made,20,'#777',0,18);
+  for(const b of R.bl){
+    if(b.h){need(90);y+=22;text(b.h,30,'#0a3161',1,0);x.fillStyle='#0a3161';x.fillRect(M,y,W-2*M,3);y+=14}
+    else if(b.p)text(b.p,22,'#333',0,8);
+    else if(b.note){y+=12;text(b.note,19,'#777',0,0)}
+    else{const tb=b.kv?{c:null,n:[0,1],r:b.kv.map(([k,v,c])=>[k,{v,c,b:1}])}:b.tb;const nc=(tb.c||tb.r[0]||[0,0]).length,fs=21;x.font=`${fs}px ${FF}`;
+      const wid=[];for(let i=0;i<nc;i++){let m=0;for(const r of [tb.c,...tb.r,tb.f].filter(Boolean)){const v=rpCell(r[i]).v;m=Math.max(m,tb.n[i]?x.measureText(v).width:Math.min(x.measureText(v).width,420))}wid.push(m+28)}
+      const tot=wid.reduce((a,b)=>a+b,0),av=W-2*M;if(tot>av){const fix=wid.map((w,i)=>tb.n[i]?w:0).reduce((a,b)=>a+b,0),fl=wid.map((w,i)=>tb.n[i]?0:w).reduce((a,b)=>a+b,0)||1;for(let i=0;i<nc;i++)if(!tb.n[i])wid[i]=Math.max(80,wid[i]*(av-fix)/fl)}else{const extra=av-tot;const fi=wid.findIndex((w,i)=>!tb.n[i]);wid[fi<0?0:fi]+=extra}
+      const row=(r,kind)=>{x.font=`${kind?'700 ':''}${fs}px ${FF}`;const cells=r.map((v,i)=>{const c=rpCell(v);return {c,l:tb.n[i]?[c.v]:wrap(c.v,wid[i]-24)}});const h=Math.max(...cells.map(c=>c.l.length))*fs*1.3+16;need(h);
+        if(kind==='h'){x.fillStyle='#e8edf5';x.fillRect(M,y,av,h)}let cx=M;cells.forEach(({c,l},i)=>{x.font=`${kind||c.b?'700 ':''}${fs}px ${FF}`;x.fillStyle=c.c==='neg'?'#c8102e':c.c==='pos'?'#1a7f37':'#111';const end=tb.n[i];x.textAlign=TA(end?'end':'start');
+          l.forEach((ln,j)=>x.fillText(ln,X(end?cx+wid[i]-12:cx+12),y+8+fs*1.05+j*fs*1.3));cx+=wid[i]});
+        y+=h;x.fillStyle=kind==='f'?'#0a3161':'#d5d9e0';x.fillRect(M,y-(kind==='f'?2:1),av,kind==='f'?2:1)};
+      if(tb.c)row(tb.c,'h');for(const r of tb.r)row(r,'');if(tb.f)row(tb.f,'f');y+=6}}
+  return pages}
+function rpPDF(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=p=>{const u=typeof p==='string'?enc.encode(p):p;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{offs[n]=len;add(n+' 0 obj\n');body();add('\nendobj\n')};const n=pages.length,kids=[];
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'.replace(/[\xE2\xE3\xCF\xD3]/g,'')+'%Kibo\n');
+  for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`));
+  pages.forEach((c,i)=>{const b=3+i*3,bin=atob(c.toDataURL('image/jpeg',.9).split(',')[1]),img=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)img[k]=bin.charCodeAt(k);
+    const cs=`q 595.28 0 0 841.89 0 0 cm /Im${i} Do Q`;
+    obj(b,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${b+2} 0 R >> >> /Contents ${b+1} 0 R >>`));
+    obj(b+1,()=>{add(`<< /Length ${cs.length} >>\nstream\n`);add(cs);add('\nendstream')});
+    obj(b+2,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);add(img);add('\nendstream')})});
+  const xr=len,tot=3+n*3;let x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(let i=1;i<tot;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(x+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'})}
+$('rpPdf').onclick=async()=>{const B=$('rpPdf'),lab=B.innerHTML;B.disabled=true;B.textContent=T('Patientez…');try{await (document.fonts&&document.fonts.ready);const R=rpData();await rpSave(rpPDF(rpCanvasPages(R)),R.file+'.pdf')}catch(e){rpMsg(String(e&&e.message||e))}finally{B.disabled=false;B.innerHTML=lab}};
+
 /* ---- tabs ---- */
-const TABS=['bilan','budget','journal','epargne','dettes','tontine','investir','conseils','compte'];const SEC={budget:['revenus','depenses']};const ALIAS={revenus:'budget',depenses:'budget'};
-function route(){const h0=location.hash.slice(1);const h=ALIAS[h0]||h0;const cur=TABS.includes(h)?h:'bilan';const show=SEC[cur]||[cur];for(const t of ['bilan','revenus','depenses','journal','epargne','dettes','tontine','investir','conseils','compte'])$(t).hidden=!show.includes(t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(cur==='epargne')requestAnimationFrame(drawP)}
+const TABS=['bilan','budget','journal','epargne','dettes','rapport','tontine','investir','conseils','compte'];const SEC={budget:['revenus','depenses']};const ALIAS={revenus:'budget',depenses:'budget'};
+function route(){const h0=location.hash.slice(1);const h=ALIAS[h0]||h0;const cur=TABS.includes(h)?h:'bilan';const show=SEC[cur]||[cur];for(const t of ['bilan','revenus','depenses','journal','epargne','dettes','rapport','tontine','investir','conseils','compte'])$(t).hidden=!show.includes(t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(cur==='epargne')requestAnimationFrame(drawP);if(cur==='rapport')rRep()}
 window.addEventListener('hashchange',route);
 $('jDate').value=dstr(new Date());$('jMonth').value=dstr(new Date()).slice(0,7);
 
@@ -1517,5 +1619,6 @@ $('install').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
+<div id="rpPrintBox"></div>
 </body>
 </html>

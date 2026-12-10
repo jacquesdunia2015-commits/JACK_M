@@ -556,3 +556,35 @@
 555|ett specialtecken (* # @ ! …)
 556|Lösenordet måste innehålla minst en siffra.
 557|Lösenordet måste innehålla minst ett specialtecken, till exempel * # @ eller !.
+558|Rapport
+559|Rapporter
+560|Sammanställ en period och exportera den till Word eller PDF, eller skriv ut den.
+561|Period
+562|Veckovis
+563|Månadsvis
+564|Kvartalsvis
+565|Halvårsvis
+566|Årlig
+567|Datum i perioden
+568|Skriv ut
+569|Exportera till PDF
+570|Exportera till Word
+571|Budgetrapport
+572|Från {a} till {b}
+573|Upprättad {d}
+574|Sammanfattning
+575|Planerade inkomster
+576|Planerade utgifter
+577|Planerat sparande
+578|Faktiska utgifter (journal)
+579|Skillnad (planerat − faktiskt)
+580|Utgifter per kategori
+581|Planerat
+582|Skillnad
+583|Detaljer om journalens utgifter
+584|Utestående skulder
+585|Sparprojekt
+586|För perioden
+587|Planerade belopp räknas fram ur månadsbudgeten och omräknas till perioden. Faktiska utgifter kommer från journalen.
+588|Filen är klar.
+589|Utskrift är inte tillgänglig här: exportera till PDF.

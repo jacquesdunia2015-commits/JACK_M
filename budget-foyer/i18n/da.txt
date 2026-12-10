@@ -556,3 +556,35 @@
 555|et specialtegn (* # @ ! …)
 556|Adgangskoden skal indeholde mindst ét tal.
 557|Adgangskoden skal indeholde mindst ét specialtegn, for eksempel * # @ eller !.
+558|Rapport
+559|Rapporter
+560|Gør status over en periode og eksporter den til Word eller PDF, eller udskriv den.
+561|Periode
+562|Ugentlig
+563|Månedlig
+564|Kvartalsvis
+565|Halvårlig
+566|Årlig
+567|Dato i perioden
+568|Udskriv
+569|Eksporter til PDF
+570|Eksporter til Word
+571|Budgetrapport
+572|Fra {a} til {b}
+573|Udarbejdet {d}
+574|Sammenfatning
+575|Planlagte indtægter
+576|Planlagte udgifter
+577|Planlagt opsparing
+578|Faktiske udgifter (journal)
+579|Afvigelse (planlagt − faktisk)
+580|Udgifter pr. kategori
+581|Planlagt
+582|Afvigelse
+583|Detaljer om journalens udgifter
+584|Udestående gæld
+585|Opsparingsprojekter
+586|For perioden
+587|Planlagte beløb er beregnet ud fra månedsbudgettet og omregnet til perioden. Faktiske udgifter kommer fra journalen.
+588|Filen er klar.
+589|Udskrivning er ikke tilgængelig her: eksporter til PDF.

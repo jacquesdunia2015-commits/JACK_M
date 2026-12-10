@@ -556,3 +556,35 @@
 555|a symbol (* # @ ! …)
 556|The password must contain at least one number.
 557|The password must contain at least one symbol, for example * # @ or !.
+558|Report
+559|Reports
+560|Review a period and export it to Word or PDF, or print it.
+561|Period
+562|Weekly
+563|Monthly
+564|Quarterly
+565|Half-yearly
+566|Annual
+567|Date in the period
+568|Print
+569|Export to PDF
+570|Export to Word
+571|Budget report
+572|From {a} to {b}
+573|Prepared on {d}
+574|Summary
+575|Planned income
+576|Planned spending
+577|Planned savings
+578|Actual spending (journal)
+579|Gap (planned − actual)
+580|Spending by category
+581|Planned
+582|Gap
+583|Journal spending details
+584|Outstanding debts
+585|Savings projects
+586|For the period
+587|Planned amounts come from the monthly budget, scaled to the period. Actual spending comes from the journal.
+588|File ready.
+589|Printing is not available here: export to PDF.

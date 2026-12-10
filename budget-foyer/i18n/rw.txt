@@ -556,3 +556,35 @@
 555|ikimenyetso kimwe (* # @ ! …)
 556|Ijambo ry'ibanga rigomba kugira nibura umubare umwe.
 557|Ijambo ry'ibanga rigomba kugira nibura ikimenyetso kimwe, nka * # @ cyangwa !.
+558|Raporo
+559|Raporo
+560|Kora isuzuma ry'igihe runaka maze uryohereze muri Word cyangwa PDF, cyangwa urisohore.
+561|Igihe
+562|Buri cyumweru
+563|Buri kwezi
+564|Buri gihembwe
+565|Buri mezi atandatu
+566|Buri mwaka
+567|Itariki iri muri icyo gihe
+568|Sohora
+569|Ohereza muri PDF
+570|Ohereza muri Word
+571|Raporo y'ingengo y'imari
+572|Kuva {a} kugeza {b}
+573|Yakozwe ku wa {d}
+574|Incamake
+575|Amafaranga yinjira ateganyijwe
+576|Amafaranga asohoka ateganyijwe
+577|Kuzigama guteganyijwe
+578|Amafaranga yakoreshejwe koko (ikayi)
+579|Ikinyuranyo (byateganyijwe − byabaye)
+580|Amafaranga asohoka ku cyiciro
+581|Byateganyijwe
+582|Ikinyuranyo
+583|Ibisobanuro by'amafaranga yo mu ikayi
+584|Imyenda itarishyurwa
+585|Imishinga yo kuzigama
+586|Kuri icyo gihe
+587|Amafaranga ateganyijwe abarwa uhereye ku ngengo y'imari y'ukwezi, agahuzwa n'igihe. Ayakoreshejwe koko ava mu ikayi.
+588|Dosiye yateguwe.
+589|Gusohora ntibishoboka hano: ohereza muri PDF.
