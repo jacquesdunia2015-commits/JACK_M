@@ -547,3 +547,4 @@
 546|Kostnaden beror på vald form: se den officiella kontaktpunkten nedan.
 547|Installera Kibo på den här enheten
 548|I Safari: tryck på Dela och sedan ”Lägg till på hemskärmen”.
+549|Kurser fördröjda cirka 15 minuter

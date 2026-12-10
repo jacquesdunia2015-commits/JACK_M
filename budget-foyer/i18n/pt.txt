@@ -547,3 +547,4 @@
 546|O custo depende da forma escolhida: consulte o balcão oficial abaixo.
 547|Instalar o Kibo neste dispositivo
 548|No Safari: toque em Partilhar e depois «Adicionar ao ecrã principal».
+549|Cotações com cerca de 15 minutos de atraso

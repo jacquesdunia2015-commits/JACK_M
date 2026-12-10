@@ -6,7 +6,7 @@ Le site présente Kibo, contient l'application elle-même, propose le téléchar
 |---|---|
 | Site | https://jacquesdunia2015-commits.github.io/JACK_M/budget-foyer/ |
 | Application (dans le navigateur) | https://jacquesdunia2015-commits.github.io/JACK_M/budget-foyer/app/ |
-| Fichier Android (APK de test) | https://github.com/jacquesdunia2015-commits/JACK_M/releases/download/kibo-test/Kibo-test.apk |
+| Fichier Android (APK de test) | https://github.com/jacquesdunia2015-commits/JACK_M/releases/latest/download/Kibo-test.apk |
 
 ## Comment le site et l'application ne font qu'un
 

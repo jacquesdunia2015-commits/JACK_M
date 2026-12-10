@@ -547,3 +547,4 @@
 546|De kosten hangen af van de gekozen vorm: raadpleeg het officiële loket hieronder.
 547|Kibo op dit apparaat installeren
 548|In Safari: tik op Deel en daarna op ‘Zet op beginscherm’.
+549|Koersen ongeveer 15 minuten vertraagd

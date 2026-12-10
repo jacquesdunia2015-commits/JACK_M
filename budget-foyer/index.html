@@ -30,17 +30,17 @@ header .wrap{display:flex;align-items:center;gap:18px;height:66px}
 @keyframes spin{to{transform:rotateY(360deg)}}@keyframes hue{50%{filter:hue-rotate(160deg) saturate(1.3)}}
 @media (prefers-reduced-motion:reduce){.logo img{animation:none}}
 header nav{display:flex;gap:4px;margin-inline-start:auto}
-header nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--mute)}
+header nav a{padding:8px 9px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--mute)}
 header nav a:hover{background:var(--card);color:var(--ink)}
 select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--navy);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--navy);color:#fff;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(10,49,97,.28)}
 .btn.gold{background:var(--gold);color:var(--navy)}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.sm{padding:9px 16px;font-size:.95rem}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 #menu{display:none}
-@media (max-width:900px){header nav{display:none;position:absolute;top:66px;inset-inline:0;flex-direction:column;background:var(--bg);padding:10px 20px;border-bottom:1px solid var(--line)}header nav.open{display:flex}#menu{display:inline-flex;margin-inline-start:auto}header .hide-s{display:none}}
+@media (max-width:1080px){header nav{display:none;position:absolute;top:66px;inset-inline:0;flex-direction:column;background:var(--bg);padding:10px 20px;border-bottom:1px solid var(--line)}header nav.open{display:flex}#menu{display:inline-flex;margin-inline-start:auto}header .hide-s{display:none}}
 .hero{position:relative;overflow:hidden;padding:64px 0 40px;background:radial-gradient(800px 400px at 10% 0%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),radial-gradient(700px 420px at 95% 10%,color-mix(in srgb,var(--blue) 26%,transparent),transparent 70%),radial-gradient(600px 400px at 60% 100%,color-mix(in srgb,var(--red) 16%,transparent),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .kick{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.92rem}
@@ -93,17 +93,41 @@ textarea{min-height:140px;resize:vertical}
 footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--mute)}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .ios{margin-top:8px}
+.tick{display:flex;align-items:center;gap:12px;background:#0a3161;color:#fff;font-size:14px;padding:7px 20px;overflow:hidden}
+.tick.b2{background:#0b1426;font-size:13.5px}
+.tick>b{flex:none;font-weight:700;display:flex;gap:7px;align-items:center}.tick>b i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:pu 1.8s infinite}
+.tick.b2>b{color:#ffcd00}
+@keyframes pu{0%{box-shadow:0 0 0 0 #3ddc8499}70%{box-shadow:0 0 0 7px #3ddc8400}}
+.tick .w{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tick .r{display:inline-flex;white-space:nowrap;animation:roll 60s linear infinite}.tick:hover .r{animation-play-state:paused}
+[dir=rtl] .tick .r{animation-name:rollr}
+@keyframes roll{to{transform:translateX(-50%)}}@keyframes rollr{to{transform:translateX(50%)}}
+.tick span{padding-inline-end:30px}.tick em{font-style:normal;opacity:.8}
+.tick b.up,.tick s.up{color:#2bff88;text-shadow:0 0 6px #2bff8899}.tick b.dn,.tick s.dn{color:#ff6b78;text-shadow:0 0 6px #ff4d5e99}
+.tick span b{font-weight:800}.tick s{text-decoration:none;font-weight:700;margin-inline-start:6px;font-size:.92em}
+@media (prefers-reduced-motion:reduce){.tick .r{animation:none}.tick .w{overflow-x:auto}}
+.steps{counter-reset:st}.steps .card{padding-top:58px}.steps .card::before{counter-increment:st;content:counter(st);position:absolute;top:16px;inset-inline-start:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--c)}
+.world{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:10px}
+.world div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.world b{display:block;font-size:2.6rem;line-height:1;background:linear-gradient(90deg,#0055a4,#c8102e,#ff9933,#138808);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oppbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.opps a{text-decoration:none;display:flex;flex-direction:column;gap:6px}.opps a:hover{border-color:var(--blue)}
+.opps a span{color:var(--blue);font-weight:700}
+.eco .card{border-inline-start:5px solid var(--c)}.eco .card b{display:block;margin-bottom:6px}
+
 </style>
 </head>
 <body>
 <div class="stripe"></div>
 <header><div class="wrap">
 <a class="logo" href="#top"><img src="app/icons/icon.svg" alt="">Kibo</a>
-<nav id="nav"><a href="#fonctions" data-k="nFeat"></a><a href="#telecharger" data-k="nDl"></a><a href="#tarifs" data-k="nPrice"></a><a href="#questions" data-k="nFaq"></a><a href="#contact" data-k="nContact"></a></nav>
+<nav id="nav"><a href="#fonctions" data-k="nFeat"></a><a href="#telecharger" data-k="nDl"></a><a href="#tarifs" data-k="nPrice"></a><a href="#opportunites" data-k="nOpp"></a><a href="#conseils" data-k="nEco"></a><a href="#questions" data-k="nFaq"></a><a href="#contact" data-k="nContact"></a></nav>
 <select id="lang" class="hide-s" data-ka="lang"></select>
 <a class="btn sm hide-s" href="app/" data-k="open"></a>
 <button class="btn sm line" id="menu" aria-expanded="false" aria-controls="nav">☰</button>
 </div></header>
+<div class="tick" hidden><b><i></i><span data-k="tkFx" style="padding:0"></span></b><div class="w"><div class="r" id="tkFx"></div></div></div>
+<div class="tick b2" hidden><b><i></i><span data-k="tkBx" style="padding:0"></span></b><div class="w"><div class="r" id="tkBx"></div></div></div>
 
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -124,6 +148,31 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <section id="fonctions"><div class="wrap">
 <h2 data-k="fT"></h2><p class="sub" data-k="fP"></p>
 <div class="grid feat" id="feats"></div>
+</div></section>
+
+<section id="fonctionnement" style="padding-top:10px"><div class="wrap">
+<h2 data-k="hT"></h2><p class="sub" data-k="hP"></p>
+<div class="grid steps" id="steps"></div>
+</div></section>
+
+<section id="monde" style="padding-top:10px"><div class="wrap">
+<h2 data-k="wT"></h2><p class="sub" data-k="wP"></p>
+<div class="world" id="world"></div>
+</div></section>
+
+<section id="opportunites" style="padding-top:10px"><div class="wrap">
+<h2 data-k="oT"></h2><p class="sub" data-k="oP"></p>
+<div class="oppbar"><select id="oC"></select></div>
+<div class="grid opps" id="opps"></div>
+<p class="note" data-k="oN" style="margin-top:14px"></p>
+</div></section>
+
+<section id="conseils" style="padding-top:10px"><div class="wrap eco">
+<h2 id="eT"></h2><p class="sub" id="eI"></p>
+<h3 id="eG"></h3><div class="grid" id="eU"></div>
+<div class="oppbar" style="margin-top:26px"><h3 id="eRL" style="margin:0"></h3><select id="eR"></select></div>
+<div class="grid" id="eRg"></div>
+<p class="note" id="eN" style="margin-top:14px"></p>
 </div></section>
 
 <section id="telecharger" style="padding-top:20px"><div class="wrap">
@@ -171,11 +220,20 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 
 <script src="app/config.js"></script>
 <script src="site-i18n.js"></script>
+<script src="app/conseils-eco.js"></script>
 <script>
 const K=window.KIBO||{};
 const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk'};
 const TX={
-fr:{lang:'Langue',nFeat:'Fonctionnalités',nDl:'Télécharger',nPrice:'Tarifs',nFaq:'Questions',nContact:'Contact',open:'Ouvrir Kibo',
+fr:{tkFx:'Monnaies',tkBx:'Bourses du monde',tkFxN:'Vert : la monnaie monte face au dollar. Rouge : elle baisse (sur un jour).',tkBxN:"Mis à jour le {d} · cours différés d'environ 15 minutes",nOpp:'Opportunités',nEco:'Conseils',
+f2:[['📒','Journal quotidien','Notez chaque dépense en deux secondes, même au marché ou dans le bus.','#6b4e2e'],['💳','Dettes maîtrisées','Suivez crédits et remboursements, et voyez le jour où vous serez libre.','#c8102e'],['📈','Bourses du monde','CAC 40, Dow Jones, Nikkei, Bovespa… en vert quand elles montent, en rouge quand elles baissent.','#0055a4'],['🏢','Créer son entreprise','Étapes, conditions, coûts et délais pour ouvrir votre affaire dans votre pays.','#ff9933']],
+hT:'Comment ça marche',hP:'Quatre étapes, cinq minutes : votre argent devient enfin lisible.',
+h:[['Choisissez langue et monnaie',"Kibo s'ouvre dans votre langue et dans la monnaie de votre pays : 20 langues, 66 monnaies."],['Entrez revenus et dépenses','Salaire, commerce, loyer, école, transport… par jour, par mois ou par an.'],['Kibo calcule et conseille','Reste à vivre, épargne conseillée et projections sur 1, 3 et 5 ans, en un instant.'],['Épargnez, investissez, avancez','Tontines, projets, bourses et opportunités locales : chaque mois, un pas de plus vers vos rêves.']],
+wT:'Aucune frontière, aucune barrière de langue',wP:'À Kigali, Kinshasa, Bujumbura, Nairobi, Paris, Bruxelles, Montréal, Mumbai ou São Paulo : Kibo parle votre langue, compte dans votre monnaie et connaît votre marché.',
+wn:[['20','langues'],['66','monnaies'],['51','bourses suivies'],['195','pays, aucun exclu']],
+oT:'Les opportunités de votre pays, mises à jour en continu',oP:"Kibo rassemble l'actualité des affaires, les appels d'offres, les projets d'investissement et la vie de la bourse, pays par pays. Choisissez le vôtre :",
+oL:[["Opportunités d'affaires","opportunités d'affaires"],["Appels d'offres","appels d'offres"],['Investissements','investissement'],['Bourse et marchés','bourse']],oGo:'Voir en direct →',
+oN:"Actualité en direct (Google Actualités). Dans l'application : idées d'investissement avec coût de départ, démarches pour créer son entreprise et 51 bourses.",lang:'Langue',nFeat:'Fonctionnalités',nDl:'Télécharger',nPrice:'Tarifs',nFaq:'Questions',nContact:'Contact',open:'Ouvrir Kibo',
 kick:'Budget du foyer · 20 langues · 66 monnaies',h1:'Votre argent, <em>clair et simple</em>. Partout.',
 lead:"Kibo calcule vos revenus, vos dépenses et votre épargne, suit vos tontines et vous aide à investir près de chez vous. Sur ce site, sur votre téléphone et sur votre ordinateur.",
 use:'Utiliser Kibo maintenant',inst:'Installer sur mon appareil',heroNote:'14 semaines gratuites · sans carte bancaire · fonctionne sans internet',
@@ -197,7 +255,15 @@ qT:'Questions fréquentes',q:[['Mes données sont-elles en sécurité ?',"Elles 
 cT:'Contactez-nous',cP:"Une question, une idée, un partenariat ? Écrivez à l'administrateur de Kibo.",cName:'Votre nom',cMail:'Votre e-mail',cSub:'Sujet',cMsgL:'Message',cSend:'Envoyer',
 subj:['Question','Abonnement','Problème technique','Partenariat'],cOk:'Merci ! Votre message est parti.',cErr:'Envoi impossible. Réessayez plus tard.',cMailto:'Votre messagerie s’ouvre avec le message prêt.',cNone:'Le formulaire ouvrira très bientôt. Merci de votre patience.',
 foot:'Budget du foyer, de Kigali à Montréal.',priv:'Aucune publicité. Aucune revente de données.'},
-en:{lang:'Language',nFeat:'Features',nDl:'Download',nPrice:'Pricing',nFaq:'FAQ',nContact:'Contact',open:'Open Kibo',
+en:{tkFx:'Currencies',tkBx:'World markets',tkFxN:'Green: the currency is rising against the dollar. Red: it is falling (over one day).',tkBxN:'Updated {d} · prices delayed by about 15 minutes',nOpp:'Opportunities',nEco:'Advice',
+f2:[['📒','Daily journal','Note every expense in two seconds, even at the market or on the bus.','#6b4e2e'],['💳','Debt under control','Track loans and repayments, and see the day you will be debt-free.','#c8102e'],['📈','World markets','CAC 40, Dow Jones, Nikkei, Bovespa… green when they rise, red when they fall.','#0055a4'],['🏢','Start a business','Steps, requirements, costs and timelines to open your business in your country.','#ff9933']],
+hT:'How it works',hP:'Four steps, five minutes: your money finally makes sense.',
+h:[['Choose language and currency','Kibo opens in your language and your country’s currency: 20 languages, 66 currencies.'],['Enter income and spending','Salary, trade, rent, school, transport… by day, month or year.'],['Kibo calculates and advises','What is left to live on, suggested savings and projections over 1, 3 and 5 years, instantly.'],['Save, invest, move forward','Savings groups, goals, markets and local opportunities: every month, one step closer to your dreams.']],
+wT:'No borders, no language barrier',wP:'In Kigali, Kinshasa, Bujumbura, Nairobi, Paris, Brussels, Montreal, Mumbai or São Paulo: Kibo speaks your language, counts in your currency and knows your market.',
+wn:[['20','languages'],['66','currencies'],['51','stock exchanges'],['195','countries, none left out']],
+oT:'Opportunities in your country, updated continuously',oP:'Kibo brings together business news, tenders, investment projects and stock market news, country by country. Choose yours:',
+oL:[['Business opportunities','business opportunities'],['Tenders','tenders'],['Investment','investment'],['Stock market','stock market']],oGo:'See it live →',
+oN:'Live news (Google News). In the app: investment ideas with starting costs, steps to start a business and 51 stock exchanges.',lang:'Language',nFeat:'Features',nDl:'Download',nPrice:'Pricing',nFaq:'FAQ',nContact:'Contact',open:'Open Kibo',
 kick:'Household budget · 20 languages · 66 currencies',h1:'Your money, <em>clear and simple</em>. Everywhere.',
 lead:'Kibo works out your income, spending and savings, tracks your savings groups and helps you invest close to home. On this website, on your phone and on your computer.',
 use:'Use Kibo now',inst:'Install on my device',heroNote:'14 weeks free · no card needed · works offline',
@@ -220,7 +286,7 @@ cT:'Contact us',cP:'A question, an idea, a partnership? Write to the Kibo admini
 subj:['Question','Subscription','Technical problem','Partnership'],cOk:'Thank you! Your message has been sent.',cErr:'Could not send. Please try again later.',cMailto:'Your email app opens with the message ready.',cNone:'The form opens very soon. Thank you for your patience.',
 foot:'Household budget, from Kigali to Montreal.',priv:'No ads. No selling of data.'}
 };
-for(const [l,t] of Object.entries(window.TXM||{})){t.f=t.f.map((x,i)=>[TX.fr.f[i][0],x[0],x[1],TX.fr.f[i][3]]);TX[l]=t}
+for(const [l,t] of Object.entries(window.TXM||{})){t.f=t.f.map((x,i)=>[TX.fr.f[i][0],x[0],x[1],TX.fr.f[i][3]]);if(t.f2)t.f2=t.f2.map((x,i)=>[TX.fr.f2[i][0],x[0],x[1],TX.fr.f2[i][3]]);TX[l]=t}
 const FB={};
 const LKEY='budget-foyer-langue';
 let L;try{L=localStorage.getItem(LKEY)}catch(e){}
@@ -229,15 +295,34 @@ const tx=()=>TX[L]||TX[FB[L]||'en']||TX.fr;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(){
   const t=tx();document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
-  document.querySelectorAll('[data-k]').forEach(e=>{const v=t[e.dataset.k];if(v==null)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  document.querySelectorAll('[data-k]').forEach(e=>{const v=t[e.dataset.k]??TX.en[e.dataset.k];if(v==null)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
   document.querySelectorAll('[data-ka]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ka]));
-  $('feats').innerHTML=t.f.map(([i,h,p,c])=>`<div class="card" style="--c:${c}"><div class="ic">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  const g=k=>t[k]??TX.en[k];
+  $('feats').innerHTML=[...t.f,...g('f2')].map(([i,h,p,c])=>`<div class="card" style="--c:${c}"><div class="ic">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('steps').innerHTML=g('h').map(([h,p],i)=>`<div class="card" style="--c:${['#0055a4','#138808','#c8102e','#ff9933'][i]}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('world').innerHTML=g('wn').map(([n,l])=>`<div><b>${n}</b>${esc(l)}</div>`).join('');
+  rCountries();rOpps();rEcoS();window.KTX={tkFxN:g('tkFxN'),tkBxN:g('tkBxN')};if(window.KiboBandeaux)KiboBandeaux.render();
   $('faq').innerHTML=t.q.map(([q,a],i)=>`<details${i?'':' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('cS').innerHTML=t.subj.map(s=>`<option>${esc(s)}</option>`).join('');
   [['gp',K.playStore],['as',K.appStore]].forEach(([id,u])=>{const a=$(id);if(u){a.href=u;a.removeAttribute('aria-disabled');a.target='_blank';a.rel='noopener'}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=(id==='gp'?'Google Play':'App Store')+' · '+t.soon}});
   document.title='Kibo · '+(t.kick.split(' · ')[0]);
 }
 const $=id=>document.getElementById(id);
+const CTRY='RW BI CD CG CM GA SN CI ML BF NE TG BJ GN TD CF KE UG TZ ET NG GH ZA ZM ZW MW MZ AO MG MA DZ TN EG FR BE CH LU DE GB IE NL IT ES PT SE NO DK FI PL AT US CA MX BR AR CO CL PE CN IN JP KR ID PH VN TH MY SG PK BD AU NZ AE SA QA TR IL RU UA HT'.split(' ');
+const TZC={Kigali:'RW',Bujumbura:'BI',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Douala:'CM',Libreville:'GA',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG',Porto_Novo:'BJ',Conakry:'GN',Nairobi:'KE',Kampala:'UG',Dar_es_Salaam:'TZ',Addis_Ababa:'ET',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Berlin:'DE',London:'GB',Amsterdam:'NL',Rome:'IT',Madrid:'ES',Lisbon:'PT',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Toronto:'CA',Montreal:'CA',Vancouver:'CA',New_York:'US',Chicago:'US',Los_Angeles:'US',Sao_Paulo:'BR',Mexico_City:'MX',Shanghai:'CN',Kolkata:'IN',Tokyo:'JP',Seoul:'KR',Dubai:'AE',Riyadh:'SA',Moscow:'RU',Sydney:'AU'};
+let OC=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop();if(TZC[z])return TZC[z]}catch(e){}const r=(navigator.language||'').split('-')[1];return r&&CTRY.includes(r.toUpperCase())?r.toUpperCase():'RW'})();
+let ER=null;
+const GH={zh:'zh-CN',pt:'pt-BR',nb:'no',rw:'en',rn:'fr',ln:'fr',sw:'en'};
+function cname(c){try{return new Intl.DisplayNames([L],{type:'region'}).of(c)}catch(e){return c}}
+function rCountries(){const o=$('oC');const list=CTRY.map(c=>[c,cname(c)]).sort((a,b)=>a[1].localeCompare(b[1],L));o.innerHTML=list.map(([c,n])=>`<option value="${c}"${c===OC?' selected':''}>${esc(n)}</option>`).join('');o.setAttribute('aria-label',tx().nOpp||'')}
+function rOpps(){const t=tx(),oL=t.oL||TX.en.oL,go=t.oGo||TX.en.oGo,hl=GH[L]||L,cn=cname(OC);
+  $('opps').innerHTML=oL.map(([lab,q],i)=>`<a class="card" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(q+' '+cn)}&hl=${hl}&gl=${OC}&ceid=${OC}:${hl.split('-')[0]}"><h3>${['💼','📑','🏗️','📈'][i]} ${esc(lab)}</h3><p>${esc(cn)}</p><span>${esc(go)}</span></a>`).join('')}
+function rEcoS(){const K=window.KECO;if(!K)return;const k=K[L]||K.en,reg=ER||KECO_REG(OC);const COL=['#0055a4','#138808','#c8102e','#ff9933','#0a3161','#009c3b','#b31942'];
+  const card=([a,b],i)=>`<div class="card" style="--c:${COL[i%7]}"><b>${i+1}. ${esc(a)}</b><p>${esc(b)}</p></div>`;
+  $('eT').textContent=k.t;$('eI').textContent=k.i;$('eG').textContent=k.g;$('eRL').textContent=k.rl;$('eN').textContent=k.n;
+  $('eU').innerHTML=k.u.map(card).join('');$('eRg').innerHTML=(k.r[reg]||[]).map(card).join('');
+  $('eR').innerHTML=Object.entries(k.rg).map(([c,n])=>`<option value="${c}"${c===reg?' selected':''}>${esc(n)}</option>`).join('');$('eR').setAttribute('aria-label',k.rl)}
+document.addEventListener('change',e=>{if(e.target.id==='oC'){OC=e.target.value;rOpps();if(!ER)rEcoS()}else if(e.target.id==='eR'){ER=e.target.value;rEcoS()}});
 ['lang','lang2'].forEach(id=>{const s=$(id);s.innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');s.value=L;
   s.onchange=()=>{L=s.value;try{localStorage.setItem(LKEY,L)}catch(e){};$('lang').value=$('lang2').value=L;render();const f=$('live');if(f.src)f.src=f.dataset.src}});
 // drapeaux
@@ -261,5 +346,6 @@ $('cF').onsubmit=async e=>{e.preventDefault();const t=tx(),m=$('cMsg');
   m.textContent=t.cNone};
 render();
 </script>
+<script src="bandeaux.js"></script>
 </body>
 </html>

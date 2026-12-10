@@ -547,3 +547,4 @@
 546|Le coût dépend de la forme choisie : consultez le guichet officiel ci-dessous.
 547|Installer Kibo sur cet appareil
 548|Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».
+549|Cours différés d'environ 15 minutes

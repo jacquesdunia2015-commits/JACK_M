@@ -547,3 +547,4 @@
 546|Die Kosten hängen von der Rechtsform ab: Fragen Sie bei der offiziellen Anlaufstelle unten nach.
 547|Kibo auf diesem Gerät installieren
 548|In Safari: Teilen antippen, dann „Zum Home-Bildschirm“.
+549|Kurse etwa 15 Minuten verzögert

@@ -12,6 +12,6 @@ window.KIBO = {
   playStore: '',
   appStore: '',
   // Fichier Android à installer directement (publié automatiquement par GitHub Actions).
-  apk: 'https://github.com/jacquesdunia2015-commits/JACK_M/releases/download/kibo-test/Kibo-test.apk',
+  apk: 'https://github.com/jacquesdunia2015-commits/JACK_M/releases/latest/download/Kibo-test.apk',
   prix: '2,99 $'
 };

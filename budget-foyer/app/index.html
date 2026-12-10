@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Budget foyer">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="config.js"></script>
+<script src="conseils-eco.js"></script>
 <script src="i18n.js"></script>
 <style>
 /* VOICE work: a money tool for a household, calm and exact
@@ -232,6 +233,7 @@ body{border-top:6px solid transparent;border-image:var(--f-world) 1}
 @media(max-width:600px){.flags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}.flags button{flex:none}}
 .brand{background:linear-gradient(90deg,var(--navy),var(--fred) 55%,var(--saffron));-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{-webkit-text-fill-color:var(--soft)}
 .ticker{background:#0a3161;color:#fff;border-bottom:0}
+.ticker.bxt{background:#0b1426;font-size:13.5px;padding-block:6px}.bxt .tk-l{color:#ffcd00}
 .conv{border-bottom:0;position:relative}
 .conv::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--f-world)}
 .sum{background:linear-gradient(100deg,#8a0f22,#c8102e 60%,#d80621);color:#fff}
@@ -310,6 +312,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 .idea a{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:var(--fblue);font-weight:700;text-decoration:none;min-height:36px}
 .idea a i{width:8px;height:8px;border-radius:50%;background:#e01e37;animation:tkp 1.8s infinite;flex:none}
 .instfab{position:fixed;inset-inline:12px;bottom:14px;z-index:60;max-width:520px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#0a3161;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:4px solid transparent;border-image:var(--f-world) 1;border-image-slice:1 0 0 0}.instfab span{flex:1 1 200px}.instfab span:empty{display:none}.instfab #instGo{flex:1;background:#ffcd00;color:#0a3161;font-weight:700}.instfab .ghost{color:#fff;border-color:#fff6}
+.ecog{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0 6px}.ecoc{border:1px solid var(--line,#ddd);border-inline-start:5px solid var(--c,#0055a4);border-radius:12px;padding:12px 14px}.ecoc b{display:block;margin-bottom:4px}.ecoc p{margin:0;font-size:14.5px;color:var(--soft)}.ecoh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.ecoh h3{margin:0}
 </style>
 </head>
 <body>
@@ -330,6 +333,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 </div>
 </header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
+<div class="ticker bxt" id="bxW" role="region" aria-label="Bourses du monde" hidden><span class="tk-l"><i id="bxDot"></i>Bourses du monde</span><div class="tk-w"><div class="tk" id="bx"></div></div></div>
 <div class="conv"><div class="wrap cv">
 <b class="cv-h">Convertisseur de monnaies</b>
 <input type="number" id="cvA" min="0" step="any" inputmode="decimal" aria-label="Montant">
@@ -583,6 +587,11 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 </section>
 
 <section id="conseils" hidden>
+<div class="panel eco" style="margin-top:20px" id="ecoP"><div class="w-strip"></div>
+<h2 id="ecoT"></h2><p class="note" id="ecoI"></p>
+<h3 id="ecoG"></h3><div class="ecog" id="ecoU"></div>
+<div class="ecoh"><h3 id="ecoRL"></h3><select id="ecoR"></select></div><div class="ecog" id="ecoRg"></div>
+<p class="note" id="ecoN" style="margin-top:12px"></p></div>
 <div class="panel" style="margin-top:20px">
 <h2>Conseils pour bien gérer l'argent du foyer</h2>
 <p class="note">Des règles simples, testées, à appliquer une par une. Ouvrez un thème.</p>
@@ -919,6 +928,18 @@ $('target').oninput=e=>{const v=+e.target.value;if(S.model!=='perso'){const c={b
 $('model').onchange=e=>{S.model=e.target.value;if(S.model==='perso'&&!S.custom)S.custom=Object.assign({},CUSTOM0);S.target=(model().find(x=>x[0]==='epargne')||[0,20])[1]||5;save();refresh()};
 $('mCustom').oninput=e=>{const k=e.target.dataset.mk;if(!k)return;S.custom=Object.assign({},CUSTOM0,S.custom,{[k]:Math.max(0,Math.min(100,num(e.target.value)))});S.target=Math.max(5,Math.min(50,num(S.custom.epargne)||5));save();refresh()};
 /* bandeau des taux du jour */
+/* ---- bandeau des bourses : indices mondiaux publiés toutes les 15 min par GitHub Actions (kibo-bourses.yml) ---- */
+const BXK='budget-foyer-bourses',BXU='https://raw.githubusercontent.com/jacquesdunia2015-commits/JACK_M/kibo-donnees/bourses.json';
+let BX=null;try{BX=JSON.parse(localStorage.getItem(BXK))}catch(e){}
+const flagE=c=>/^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'';
+async function getBX(){try{const r=await fetch(BXU,{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&Array.isArray(j.i)&&j.i.length){BX=j;try{localStorage.setItem(BXK,JSON.stringify(j))}catch(e){}rBX()}}catch(e){}}
+function rBX(){const W=$('bxW');if(!W)return;if(!BX||!Array.isArray(BX.i)||!BX.i.length){W.hidden=true;return}W.hidden=false;
+  const nf=new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:2,minimumFractionDigits:2});
+  const pf=new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:2,minimumFractionDigits:2,style:'percent',signDisplay:'never'});
+  const it=BX.i.map(x=>{const c=+x.ch||0,cl=Math.abs(c)<5e-5?'':c>0?'up':'dn';return `<span>${flagE(x.c)} ${esc(x.n)} <b class="${cl}">${nf.format(x.v)}</b>${cl?`<s class="${cl}">${c>0?'▲':'▼'} ${pf.format(Math.abs(c))}</s>`:''}</span>`}).join('');
+  const st=`<span><em>${esc(T('Mis à jour le {d}',{d:dfmt(new Date(BX.t*1000),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}))} · ${esc(T("Cours différés d'environ 15 minutes"))}</em></span>`;
+  $('bx').innerHTML=it+st+it+st;$('bx').style.setProperty('--tkd',Math.max(40,BX.i.length*5)+'s');
+  $('bxDot').className=Date.now()-BX.t*1000<36e5*4&&navigator.onLine!==false?'':'off'}
 function rTicker(){
   const base=S.cur,mine=curList(LANG)[0];
   const list=[...new Set(['USD','EUR',...mine,'GBP','CNY','CDF','RWF','BIF','TZS','KES','UGX','XAF','XOF','NGN','ZAR','INR','AED'])].filter(k=>k!==base&&CUR[k]);
@@ -930,7 +951,7 @@ function rTicker(){
   const it=list.map(k=>{const v=rate(base)/rate(k);let l,n,r,c;if(v<1){l=base;n=nf(1/v);r=k;c=ch(l,k)}else{l=k;n=nf(v);r=esc(CUR[base][0]);c=ch(l,base)}const [cl,tg]=tag(c);return `<span>1 ${l} = <b class="${cl}">${n}</b> ${r}${tg}</span>`}).join('');
   const leg=(TR&&TR.d)||(FX&&FX.p)?`<span><em><s class="up">▲</s> / <s class="dn">▼</s> ${esc(T('Vert : la monnaie monte. Rouge : elle baisse (sur un jour).'))}</em></span>`:'';
   const st=leg+`<span><em>${esc(FX&&FX.t?T('Mis à jour le {d}',{d:dfmt(new Date(FX.t),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})+' · open.er-api.com':T('Taux approximatifs, hors connexion'))}</em></span>`;
-  $('tk').innerHTML=it+st+it+st;$('tk').style.setProperty('--tkd',Math.max(30,list.length*4)+'s');
+  rBX();$('tk').innerHTML=it+st+it+st;$('tk').style.setProperty('--tkd',Math.max(30,list.length*4)+'s');
   $('tkDot').className=FX&&FX.t&&Date.now()-FX.t<36e5*48&&navigator.onLine!==false?'':'off';
 }
 /* Tendance sur 1 jour : cours d'aujourd'hui et d'hier (même source), pour colorer le bandeau. */
@@ -1121,7 +1142,7 @@ function setLang(l){
   LANG=l;try{localStorage.setItem(LK,l)}catch(e){}
   if(S.sample&&!S.touched)S=sample(curFor(l));
   rCur();
-  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();rFlags();if(!$('opBox').hidden)rOpp();rIdeas();rBiz();
+  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();rFlags();if(!$('opBox').hidden)rOpp();rIdeas();rBiz();rEco();
 }
 
 /* Drapeaux : 20 premiers pays + pays d'origine. Un clic choisit la langue et la monnaie du pays. */
@@ -1176,7 +1197,7 @@ const a=G.querySelector('.g-a'),b=G.querySelector('.g-b');let i=0,top=a;a.style.
 setInterval(()=>{if(document.hidden)return;i=(i+1)%ks.length;const nx=top===a?b:a;nx.style.backgroundImage=url(ks[i]);nx.style.opacity=1;top.style.opacity=0;top=nx;G.dataset.k=ks[i]},2600);})();
 $('lang').value=LANG;$('lang').onchange=e=>setLang(e.target.value);
 applyStatic();rModelOpts();rTips();
-renderAll();route();rFlags();getFX();getTrend();
+renderAll();route();rFlags();getFX();getTrend();getBX();setInterval(()=>{if(navigator.onLine!==false)getBX()},9e5);
 
 /* ---- opportunités d'affaires locales : actualités en direct + sources officielles ---- */
 const OPT={inv:'Promotion des investissements',cre:'Créer son entreprise',ten:'Marchés publics',fin:'Financement des entreprises',exp:'Commerce extérieur',reg:'Échelle régionale'};
@@ -1278,9 +1299,18 @@ function rBiz(){
   const L=(OPP[c]||[]).filter(x=>x[0]==='cre'||x[0]==='inv');
   $('bizL').innerHTML=L.map(([t,n,d])=>`<a href="https://${esc(d)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span><br><em>${esc(T(OPT[t]))}</em></a>`).join('');
 }
+/* ---- conseils économico-financiers (conseils-eco.js), adaptés à la région ---- */
+let ecoReg=null;
+function rEco(){const K=window.KECO;if(!K||!$('ecoP'))return;const k=K[LANG]||K.en;const reg=ecoReg||KECO_REG(opC||COUNTRY||'RW');
+  const COL=['#0055a4','#138808','#c8102e','#ff9933','#0a3161','#009c3b','#b31942'];
+  const card=([t,d],i)=>`<div class="ecoc" style="--c:${COL[i%COL.length]}"><b>${i+1}. ${esc(t)}</b><p>${esc(d)}</p></div>`;
+  $('ecoT').textContent=k.t;$('ecoI').textContent=k.i;$('ecoG').textContent=k.g;$('ecoRL').textContent=k.rl;$('ecoN').textContent=k.n;
+  $('ecoU').innerHTML=k.u.map(card).join('');$('ecoRg').innerHTML=(k.r[reg]||[]).map(card).join('');
+  $('ecoR').innerHTML=Object.entries(k.rg).map(([c,n])=>`<option value="${c}"${c===reg?' selected':''}>${esc(n)}</option>`).join('');$('ecoR').setAttribute('aria-label',k.rl)}
+$('ecoR').onchange=e=>{ecoReg=e.target.value;rEco()};
 $('idMore').onclick=()=>{idAll=!idAll;rIdeas()};
 $('opBtn').onclick=()=>{const o=$('opBox').hidden;$('opBox').hidden=!o;$('opBtn').setAttribute('aria-expanded',String(o));if(o){rOpp();$('opBox').scrollIntoView({behavior:'smooth',block:'nearest'})}};
-$('opC').onchange=e=>{opC=e.target.value;rOpp();rIdeas();rBiz()};
+$('opC').onchange=e=>{opC=e.target.value;rOpp();rIdeas();rBiz();rEco()};
 $('opS').onsubmit=e=>{e.preventDefault();const q=$('opQ').value.trim();if(!q)return;const cn=$('opC').selectedOptions[0]?.textContent||'';const hl=GNL[LANG]||'en';
   window.open(`https://news.google.com/search?q=${encodeURIComponent(q+' '+cn)}&hl=${hl}&gl=${opC}&ceid=${opC}:${hl.split('-')[0]}`,'_blank','noopener')};
 /* ---- comptes : écrans ---- */
@@ -1341,7 +1371,7 @@ const lockNow=()=>{if(ACC)location.reload()};
 $('accNew').onclick=()=>openLk('create');$('accLock').onclick=lockNow;$('lockBtn').onclick=lockNow;
 $('accPw').onclick=()=>openLk('change');$('accDel').onclick=()=>openLk('del');
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(ACC&&hidAt&&Date.now()-hidAt>5*60e3)lockNow()});
-updAcc();rIdeas();rBiz();
+updAcc();rIdeas();rBiz();rEco();
 if(ACCS.list.length)openLk('login');else cloudInit();
 
 /* Premier lancement : l'utilisateur confirme ou choisit sa langue et sa monnaie locale (proposées selon son pays). */
