@@ -237,13 +237,14 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <script src="app/config.js"></script>
 <script src="site-i18n.js"></script>
 <script src="site-i18n2.js"></script>
+<script src="site-i18n3.js"></script>
 <script src="app/conseils-eco.js"></script>
 <script src="app/conseils-eco-a.js"></script>
 <script src="app/conseils-eco-b.js"></script>
 <script src="app/kibo-couleurs.js" defer></script>
 <script>
 const K=window.KIBO||{};
-const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk'};
+const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk',pl:'Polski',tr:'Türkçe',el:'Ελληνικά'};
 const TX={
 fr:{tkFx:'Monnaies',tkBx:'Bourses du monde',tkFxN:'Vert : la monnaie monte face au dollar. Rouge : elle baisse (sur un jour).',tkBxN:"Mis à jour le {d} · cours différés d'environ 15 minutes",nOpp:'Opportunités',nEco:'Conseils',
 f2:[['📒','Journal quotidien','Notez chaque dépense en deux secondes, même au marché ou dans le bus.','#6b4e2e'],['💳','Dettes maîtrisées','Suivez crédits et remboursements, et voyez le jour où vous serez libre.','#c8102e'],['📈','Bourses du monde','CAC 40, Dow Jones, Nikkei, Bovespa… en vert quand elles montent, en rouge quand elles baissent.','#0055a4'],['🏢','Créer son entreprise','Étapes, conditions, coûts et délais pour ouvrir votre affaire dans votre pays.','#ff9933']],
@@ -307,6 +308,9 @@ subj:['Question','Subscription','Technical problem','Partnership'],cOk:'Thank yo
 foot:'Household budget, from Kigali to Montreal.',priv:'No ads. No selling of data.'}
 };
 for(const [l,t] of Object.entries(window.TXM||{})){t.f=t.f.map((x,i)=>[TX.fr.f[i][0],x[0],x[1],TX.fr.f[i][3]]);if(t.f2)t.f2=t.f2.map((x,i)=>[TX.fr.f2[i][0],x[0],x[1],TX.fr.f2[i][3]]);TX[l]=t}
+/* Le nombre de langues affiché suit la liste réelle (LN) : « 20 » devient le bon nombre partout. */
+{const NL=String(Object.keys(LN).length),fx=x=>typeof x==='string'?x.replace(/\b20\b/,NL):x;
+ for(const t of Object.values(TX)){if(t.kick)t.kick=fx(t.kick);if(t.f&&t.f[7])t.f[7][1]=fx(t.f[7][1]);if(t.h&&t.h[0])t.h[0][1]=fx(t.h[0][1]);if(t.wn&&t.wn[0])t.wn[0][0]=NL}}
 const FB={};
 const LKEY='budget-foyer-langue';
 let L;try{L=localStorage.getItem(LKEY)}catch(e){}
@@ -328,8 +332,8 @@ function render(){
   document.title='Kibo · '+(t.kick.split(' · ')[0]);
 }
 const $=id=>document.getElementById(id);
-const CTRY='RW BI CD CG CM GA SN CI ML BF NE TG BJ GN TD CF KE UG TZ ET NG GH ZA ZM ZW MW MZ AO MG MA DZ TN EG FR BE CH LU DE GB IE NL IT ES PT SE NO DK FI PL AT US CA MX BR AR CO CL PE CN IN JP KR ID PH VN TH MY SG PK BD AU NZ AE SA QA TR IL RU UA HT'.split(' ');
-const TZC={Kigali:'RW',Bujumbura:'BI',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Douala:'CM',Libreville:'GA',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG',Porto_Novo:'BJ',Conakry:'GN',Nairobi:'KE',Kampala:'UG',Dar_es_Salaam:'TZ',Addis_Ababa:'ET',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Berlin:'DE',London:'GB',Amsterdam:'NL',Rome:'IT',Madrid:'ES',Lisbon:'PT',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Toronto:'CA',Montreal:'CA',Vancouver:'CA',New_York:'US',Chicago:'US',Los_Angeles:'US',Sao_Paulo:'BR',Mexico_City:'MX',Shanghai:'CN',Kolkata:'IN',Tokyo:'JP',Seoul:'KR',Dubai:'AE',Riyadh:'SA',Moscow:'RU',Sydney:'AU'};
+const CTRY='RW BI CD CG CM GA SN CI ML BF NE TG BJ GN TD CF KE UG TZ ET NG GH ZA ZM ZW MW MZ AO MG MA DZ TN EG FR BE CH LU DE GB IE NL IT ES PT SE NO DK FI PL AT US CA MX BR AR CO CL PE CN IN JP KR ID PH VN TH MY SG PK BD AU NZ AE SA QA TR IL RU UA HT GR CY'.split(' ');
+const TZC={Warsaw:'PL',Istanbul:'TR',Athens:'GR',Nicosia:'CY',Kigali:'RW',Bujumbura:'BI',Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Douala:'CM',Libreville:'GA',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG',Porto_Novo:'BJ',Conakry:'GN',Nairobi:'KE',Kampala:'UG',Dar_es_Salaam:'TZ',Addis_Ababa:'ET',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Berlin:'DE',London:'GB',Amsterdam:'NL',Rome:'IT',Madrid:'ES',Lisbon:'PT',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Toronto:'CA',Montreal:'CA',Vancouver:'CA',New_York:'US',Chicago:'US',Los_Angeles:'US',Sao_Paulo:'BR',Mexico_City:'MX',Shanghai:'CN',Kolkata:'IN',Tokyo:'JP',Seoul:'KR',Dubai:'AE',Riyadh:'SA',Moscow:'RU',Sydney:'AU'};
 let OC=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop();if(TZC[z])return TZC[z]}catch(e){}const r=(navigator.language||'').split('-')[1];return r&&CTRY.includes(r.toUpperCase())?r.toUpperCase():'RW'})();
 let ER=null;
 const GH={zh:'zh-CN',pt:'pt-BR',nb:'no',rw:'en',rn:'fr',ln:'fr',sw:'en'};
