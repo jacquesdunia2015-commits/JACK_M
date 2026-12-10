@@ -29,6 +29,7 @@ Ce qu'elle fait :
 | [guide/](guide/) | Textes des guides, une page par langue. Après une correction : `python3 guide/build.py` |
 | [MARCHES.md](MARCHES.md) | Cours de bourse en direct : ce qu'il faut (données, coûts, règles) avant de les ajouter |
 | [PARTAGER.md](PARTAGER.md) | Partager Kibo avec des testeurs : lien à envoyer, installation sur téléphone et ordinateur, APK Android |
+| [SITE.md](SITE.md) | Le site web de Kibo : adresse, réglages (paiement, e-mail, contact), e-mail professionnel, nom de domaine |
 | [MARKETING.md](MARKETING.md) | Plan marketing pour gagner des utilisateurs et des abonnés |
 | [PUBLICATION.md](PUBLICATION.md) | Mise en ligne : web, Google Play, App Store, abonnement |
 | [i18n/](i18n/) | Textes de chaque langue : une ligne `numéro\|texte` par phrase. Après une correction : `python3 i18n/build.py` |

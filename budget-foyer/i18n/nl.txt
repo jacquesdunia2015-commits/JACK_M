@@ -545,3 +545,5 @@
 544|≈ 1 dag
 545|{a} tot {b} dagen
 546|De kosten hangen af van de gekozen vorm: raadpleeg het officiële loket hieronder.
+547|Kibo op dit apparaat installeren
+548|In Safari: tik op Deel en daarna op ‘Zet op beginscherm’.

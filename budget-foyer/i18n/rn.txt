@@ -545,3 +545,5 @@
 544|≈ umusi 1
 545|imisi {a} gushika {b}
 546|Igiciro kivana n'uburyo wahisemo: raba ikibanza kibifitiye ububasha hepfo.
+547|Shira Kibo kuri iki gikoresho
+548|Muri Safari: fyonda Sangiza, hanyuma « Shira ku rupapuro rw'intango ».

@@ -545,3 +545,5 @@
 544|≈ 1 jour
 545|{a} à {b} jours
 546|Le coût dépend de la forme choisie : consultez le guichet officiel ci-dessous.
+547|Installer Kibo sur cet appareil
+548|Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».

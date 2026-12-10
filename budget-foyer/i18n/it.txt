@@ -545,3 +545,5 @@
 544|≈ 1 giorno
 545|da {a} a {b} giorni
 546|Il costo dipende dalla forma scelta: consulta lo sportello ufficiale qui sotto.
+547|Installa Kibo su questo dispositivo
+548|In Safari: tocca Condividi, poi «Aggiungi alla schermata Home».

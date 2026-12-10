@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Budget foyer">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script src="config.js"></script>
 <script src="i18n.js"></script>
 <style>
 /* VOICE work: a money tool for a household, calm and exact
@@ -308,6 +309,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 .idea .mc{font-weight:700;color:var(--fred)}
 .idea a{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:var(--fblue);font-weight:700;text-decoration:none;min-height:36px}
 .idea a i{width:8px;height:8px;border-radius:50%;background:#e01e37;animation:tkp 1.8s infinite;flex:none}
+.instfab{position:fixed;inset-inline:12px;bottom:14px;z-index:60;max-width:520px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#0a3161;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:4px solid transparent;border-image:var(--f-world) 1;border-image-slice:1 0 0 0}.instfab span{flex:1 1 200px}.instfab span:empty{display:none}.instfab #instGo{flex:1;background:#ffcd00;color:#0a3161;font-weight:700}.instfab .ghost{color:#fff;border-color:#fff6}
 </style>
 </head>
 <body>
@@ -647,6 +649,7 @@ button.link{background:none;border:0;color:var(--fblue);padding:6px 0;min-height
 </form></dialog>
 <dialog id="codeD"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Notez votre code de secours</h2><p>Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.</p><output class="code" id="cdV"></output><div class="bar"><button class="ghost" id="cdCopy" type="button">Copier</button></div><label class="lk-show"><input type="checkbox" id="cdOk"> J'ai noté ce code dans un endroit sûr</label><div class="bar"><button id="cdGo" type="button" disabled>Continuer</button></div></div></dialog>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
+<div class="instfab" id="instFab" hidden><span id="instT"></span><button id="instGo">Installer Kibo sur cet appareil</button><button class="ghost" id="instX" aria-label="Fermer">✕</button></div>
 <div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Annuler</button></div>
 
 <script>
@@ -1356,9 +1359,9 @@ fill();W.showModal()})();
    Réglages à adapter avant publication (voir PUBLICATION.md). */
 const ABO={
   produit:'budget_foyer_mensuel',   // identifiant du produit d'abonnement dans Google Play Console et App Store Connect
-  prixAffiche:'2,99 $',             // prix mensuel affiché tant que la boutique n'a pas donné le prix local
+  prixAffiche:(window.KIBO&&KIBO.prix)||'2,99 $',             // prix mensuel affiché tant que la boutique n'a pas donné le prix local
   essaiJours:98,                    // jours d'essai gratuit (98 = 14 semaines)
-  lienWeb:'',                       // lien de paiement web (ex. Stripe Payment Link) pour la version navigateur ; vide = abonnement via les boutiques
+  lienWeb:(window.KIBO&&KIBO.lienPaiement)||'', // lien de paiement web : réglé dans config.js ; vide = abonnement via les boutiques
   validateur:''                     // URL de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; vide = vérification locale
 };
 const AK='budget-foyer-abo';
@@ -1418,8 +1421,12 @@ rAbo();setInterval(rAbo,36e5);
 let ip=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone||!!window.Capacitor;
 if(standalone())$('installed').hidden=false;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('install').hidden=false});
-window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('installed').hidden=false;ip=null});
+const WANT=/[?&]installer\b/.test(location.search);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('install').hidden=false;if(WANT){$('instT').textContent='';$('instGo').hidden=false;$('instFab').hidden=false}});
+if(WANT&&!standalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$('instT').textContent=T("Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».");$('instGo').hidden=true;$('instFab').hidden=false}
+$('instX').onclick=()=>$('instFab').hidden=true;
+$('instGo').onclick=async()=>{$('instFab').hidden=true;if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
+window.addEventListener('appinstalled',()=>{$('instFab').hidden=true;$('install').hidden=true;$('installed').hidden=false;ip=null});
 $('install').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }

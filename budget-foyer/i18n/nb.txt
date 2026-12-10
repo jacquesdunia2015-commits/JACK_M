@@ -545,3 +545,5 @@
 544|≈ 1 dag
 545|{a} til {b} dager
 546|Kostnaden avhenger av valgt form: se det offisielle kontaktpunktet nedenfor.
+547|Installer Kibo på denne enheten
+548|I Safari: trykk på Del og deretter «Legg til på Hjem-skjerm».

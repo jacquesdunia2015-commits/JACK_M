@@ -545,3 +545,5 @@
 544|≈ umunsi 1
 545|iminsi {a} kugeza kuri {b}
 546|Igiciro giterwa n'ubwoko wahisemo: reba urubuga rwemewe hepfo.
+547|Shyira Kibo kuri iki gikoresho
+548|Muri Safari: kanda Sangiza, hanyuma « Ongeraho ku rupapuro rw'itangiriro ».

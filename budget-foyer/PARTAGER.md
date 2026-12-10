@@ -11,7 +11,7 @@ La mise en ligne se fait toute seule, environ 2 minutes après la fusion (action
 ## Message prêt à envoyer (WhatsApp, SMS, e-mail)
 
 > Bonjour ! Je teste **Kibo**, une application pour gérer le budget de la maison, l'épargne et les tontines. Elle marche sans internet et dans 20 langues.
-> Ouvre ce lien : https://jacquesdunia2015-commits.github.io/JACK_M/budget-foyer/app/
+> Ouvre ce lien : https://jacquesdunia2015-commits.github.io/JACK_M/budget-foyer/
 > Puis installe-la :
 > • **Android** (Chrome) : menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
 > • **iPhone / iPad** (Safari) : bouton Partager (carré avec une flèche) → « Sur l'écran d'accueil » → « Ajouter ».

@@ -3,8 +3,9 @@
 # Play Store : sur le téléphone, il faut accepter « installer des applications
 # de sources inconnues ».
 #
-# Le fichier se télécharge dans l'onglet Actions du dépôt, sur la dernière
-# exécution réussie, rubrique « Artifacts » : Kibo-android-test.
+# Le fichier est publié à une adresse fixe, utilisée par le site web de Kibo :
+# https://github.com/jacquesdunia2015-commits/JACK_M/releases/download/kibo-test/Kibo-test.apk
+# Il se trouve aussi dans l'onglet Actions, rubrique « Artifacts » : Kibo-android-test.
 name: Kibo – APK Android de test
 
 on:
@@ -14,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -46,3 +47,10 @@ jobs:
           name: Kibo-android-test
           path: Kibo-test.apk
           retention-days: 30
+      - name: Publication à l'adresse fixe (pré-version kibo-test)
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view kibo-test >/dev/null 2>&1 || gh release create kibo-test --prerelease --target "$GITHUB_SHA" --title "Kibo – version de test Android" --notes "APK de test de Kibo. Sur le téléphone, autorisez l'installation depuis des sources inconnues."
+          gh release upload kibo-test Kibo-test.apk --clobber

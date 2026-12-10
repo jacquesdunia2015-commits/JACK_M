@@ -545,3 +545,5 @@
 544|≈ 1 day
 545|{a} to {b} days
 546|Cost depends on the legal form: check the official one-stop shop below.
+547|Install Kibo on this device
+548|In Safari: tap Share, then “Add to Home Screen”.

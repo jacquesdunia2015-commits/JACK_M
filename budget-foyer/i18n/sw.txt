@@ -545,3 +545,5 @@
 544|≈ siku 1
 545|siku {a} hadi {b}
 546|Gharama inategemea muundo uliouchagua: angalia dirisha rasmi hapa chini.
+547|Sakinisha Kibo kwenye kifaa hiki
+548|Kwenye Safari: gusa Shiriki, kisha « Ongeza kwenye skrini ya mwanzo ».

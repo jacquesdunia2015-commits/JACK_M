@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>Kibo · Budget du foyer</title>
+<meta name="description" content="Kibo : budget du foyer, épargne, tontines et investissement local. Sur le web, Android, iPhone et ordinateur, en 20 langues.">
+<meta name="theme-color" content="#0a3161">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<meta property="og:title" content="Kibo · Budget du foyer">
+<meta property="og:description" content="Revenus, dépenses, épargne, tontines et investissement local. 14 semaines gratuites.">
+<meta property="og:image" content="app/icons/icon-512.png">
+<link rel="stylesheet" href="app/fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--navy:#0a3161;--blue:#0055a4;--red:#c8102e;--gold:#ffcd00;--green:#138808;--saffron:#ff9933;
+--bg:light-dark(#f6f4f0,#0c1220);--card:light-dark(#fff,#151d30);--ink:light-dark(#141210,#eef1f7);--mute:light-dark(#5b5a57,#a6afc2);--line:light-dark(#e4e0d8,#253049);
+--world:linear-gradient(90deg,#0a3161 0 8%,#b31942 8% 16%,#d80621 16% 24%,#0055a4 24% 32%,#ef4135 32% 40%,#000 40% 46%,#ffce00 46% 54%,#dd0000 54% 60%,#ee1c25 60% 68%,#ff9933 68% 76%,#138808 76% 84%,#009c3b 84% 92%,#006aa7 92%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+.stripe{height:6px;background:var(--world)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem;text-decoration:none}
+.logo img{width:38px;height:38px;animation:spin 9s linear infinite,hue 12s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}@keyframes hue{50%{filter:hue-rotate(160deg) saturate(1.3)}}
+@media (prefers-reduced-motion:reduce){.logo img{animation:none}}
+header nav{display:flex;gap:4px;margin-inline-start:auto}
+header nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--mute)}
+header nav a:hover{background:var(--card);color:var(--ink)}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--navy);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(10,49,97,.28)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{padding:9px 16px;font-size:.95rem}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+#menu{display:none}
+@media (max-width:900px){header nav{display:none;position:absolute;top:66px;inset-inline:0;flex-direction:column;background:var(--bg);padding:10px 20px;border-bottom:1px solid var(--line)}header nav.open{display:flex}#menu{display:inline-flex;margin-inline-start:auto}header .hide-s{display:none}}
+.hero{position:relative;overflow:hidden;padding:64px 0 40px;background:radial-gradient(800px 400px at 10% 0%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),radial-gradient(700px 420px at 95% 10%,color-mix(in srgb,var(--blue) 26%,transparent),transparent 70%),radial-gradient(600px 400px at 60% 100%,color-mix(in srgb,var(--red) 16%,transparent),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kick{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.92rem}
+h1{font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.05;margin:18px 0;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#0055a4,#c8102e 45%,#ff9933 70%,#138808);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.18rem;color:var(--mute);max-width:36em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.note{color:var(--mute);font-size:.92rem}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.flags i{width:30px;height:20px;border-radius:4px;box-shadow:0 0 0 1px #0002;display:block}
+.phone{justify-self:center;width:min(390px,100%);aspect-ratio:9/18.5;border-radius:44px;padding:12px;background:#0b0f19;box-shadow:0 30px 80px rgba(10,49,97,.35),inset 0 0 0 2px #2a3350;position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:12px;background:#0b0f19;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.live{text-align:center;margin-top:12px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{width:min(340px,100%)}}
+section{padding:70px 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:1.08rem;margin:0 0 34px;max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.feat .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:1.12rem}
+.card p{margin:0;color:var(--mute)}
+.dl .card{display:flex;flex-direction:column;gap:12px}
+.dl .card .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.dl .big{font-size:2rem}
+.sync{background:linear-gradient(135deg,#0a3161,#0055a4 60%,#138808);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.sync p{color:#dfe7f5;margin:0}.sync h2{color:#fff}
+.sync .ic{font-size:3.4rem}
+@media (max-width:700px){.sync{grid-template-columns:1fr;padding:28px}}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:820px}
+.price .card{padding:28px}
+.price .hot{border:2px solid var(--gold);box-shadow:0 20px 50px rgba(255,205,0,.18)}
+.price .tag{position:absolute;top:18px;inset-inline-end:18px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.amt{font-size:2.6rem;font-weight:700;margin:10px 0 0}.amt small{font-size:1rem;color:var(--mute);font-weight:500}
+.price ul{padding:0;list-style:none;margin:18px 0 22px}.price li{padding:6px 0 6px 28px;position:relative}.price li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:700}
+.price .btn{width:100%}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--mute);margin:10px 0 0}
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+@media (max-width:800px){.contact{grid-template-columns:1fr}}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-weight:500}
+input,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.two{grid-template-columns:1fr}}
+#cMsg{min-height:1.4em;font-weight:500}
+.mail{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--blue);text-decoration:none;word-break:break-all}
+footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--mute)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.ios{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="app/icons/icon.svg" alt="">Kibo</a>
+<nav id="nav"><a href="#fonctions" data-k="nFeat"></a><a href="#telecharger" data-k="nDl"></a><a href="#tarifs" data-k="nPrice"></a><a href="#questions" data-k="nFaq"></a><a href="#contact" data-k="nContact"></a></nav>
+<select id="lang" class="hide-s" data-ka="lang"></select>
+<a class="btn sm hide-s" href="app/" data-k="open"></a>
+<button class="btn sm line" id="menu" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<span class="kick" data-k="kick"></span>
+<h1 data-k="h1" data-html></h1>
+<p class="lead" data-k="lead"></p>
+<div class="ctas"><a class="btn" href="app/" data-k="use"></a><a class="btn gold" href="#telecharger" data-k="inst"></a></div>
+<p class="note" data-k="heroNote"></p>
+<div class="flags" id="flags" aria-hidden="true"></div>
+</div>
+<div>
+<div class="phone"><iframe id="live" title="Kibo" loading="lazy" data-src="app/index.html"></iframe></div>
+<p class="live note"><b data-k="liveT"></b> <span data-k="liveP"></span><br><a href="app/" data-k="full"></a></p>
+</div>
+</div></div>
+
+<section id="fonctions"><div class="wrap">
+<h2 data-k="fT"></h2><p class="sub" data-k="fP"></p>
+<div class="grid feat" id="feats"></div>
+</div></section>
+
+<section id="telecharger" style="padding-top:20px"><div class="wrap">
+<h2 data-k="dT"></h2><p class="sub" data-k="dP"></p>
+<div class="grid dl">
+<div class="card"><span class="big">🤖</span><h3>Android</h3><p data-k="dAnd"></p><div class="bar"><a class="btn sm" href="app/?installer=1" data-k="install"></a><a class="btn sm line" id="apk" data-k="apk"></a></div></div>
+<div class="card"><span class="big">🍏</span><h3>iPhone · iPad</h3><p data-k="dIos"></p><div class="bar"><a class="btn sm" href="app/?installer=1" data-k="openSafari"></a></div></div>
+<div class="card"><span class="big">💻</span><h3>Windows · Mac · Linux</h3><p data-k="dPc"></p><div class="bar"><a class="btn sm" href="app/?installer=1" data-k="install"></a></div></div>
+<div class="card"><span class="big">🛍️</span><h3 data-k="stores"></h3><p data-k="dStores"></p><div class="bar"><a class="btn sm line" id="gp">Google Play</a><a class="btn sm line" id="as">App Store</a></div></div>
+</div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap"><div class="sync"><div class="ic">🔄</div><div><h2 data-k="sT"></h2><p data-k="sP"></p></div></div></div></section>
+
+<section id="tarifs"><div class="wrap">
+<h2 data-k="pT"></h2><p class="sub" data-k="pP"></p>
+<div class="price">
+<div class="card"><h3 data-k="pFree"></h3><p class="amt">0 <small data-k="p14"></small></p><ul><li data-k="pf1"></li><li data-k="pf2"></li><li data-k="pf3"></li></ul><a class="btn line" href="app/" data-k="pStart"></a></div>
+<div class="card hot"><span class="tag" data-k="pBest"></span><h3 data-k="pMon"></h3><p class="amt"><span id="prix"></span> <small data-k="pPer"></small></p><ul><li data-k="pm1"></li><li data-k="pm2"></li><li data-k="pm3"></li></ul><a class="btn gold" id="buy" data-k="pBuy"></a><p class="note" id="buyN" data-k="pStore" style="margin:10px 0 0"></p></div>
+</div>
+<p class="note" data-k="pNote" style="margin-top:18px;max-width:52em"></p>
+</div></section>
+
+<section id="questions" style="padding-top:20px"><div class="wrap" style="max-width:860px">
+<h2 data-k="qT"></h2>
+<div id="faq"></div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+<div><h2 data-k="cT"></h2><p class="sub" data-k="cP"></p><p id="cMail" hidden><a class="mail" id="cMailA"></a></p></div>
+<form class="card" id="cF">
+<div class="two"><label><span data-k="cName"></span><input id="cN" required autocomplete="name"></label><label><span data-k="cMail"></span><input id="cE" type="email" required autocomplete="email"></label></div>
+<label><span data-k="cSub"></span><select id="cS"></select></label>
+<label><span data-k="cMsgL"></span><textarea id="cB" required></textarea></label>
+<button class="btn" data-k="cSend"></button>
+<p id="cMsg" aria-live="polite"></p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b>Kibo</b> · <span data-k="foot"></span><br><small data-k="priv"></small></div>
+<div style="display:flex;gap:12px;align-items:center"><select id="lang2" data-ka="lang"></select><a href="app/" data-k="open"></a></div>
+</div></footer>
+
+<script src="app/config.js"></script>
+<script>
+const K=window.KIBO||{};
+const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk'};
+const TX={
+fr:{lang:'Langue',nFeat:'Fonctionnalités',nDl:'Télécharger',nPrice:'Tarifs',nFaq:'Questions',nContact:'Contact',open:'Ouvrir Kibo',
+kick:'Budget du foyer · 20 langues · 66 monnaies',h1:'Votre argent, <em>clair et simple</em>. Partout.',
+lead:"Kibo calcule vos revenus, vos dépenses et votre épargne, suit vos tontines et vous aide à investir près de chez vous. Sur ce site, sur votre téléphone et sur votre ordinateur.",
+use:'Utiliser Kibo maintenant',inst:'Installer sur mon appareil',heroNote:'14 semaines gratuites · sans carte bancaire · fonctionne sans internet',
+liveT:"C'est l'application elle-même.",liveP:'Essayez-la ici : ce que vous saisissez reste sur votre appareil.',full:'Ouvrir en plein écran',
+fT:'Tout pour gérer le budget de la maison',fP:'Pensé pour les familles, les commerçants et les groupes d’épargne, en ville comme au village.',
+f:[['📊','Budget automatique','Revenus et dépenses par jour, mois ou année : Kibo calcule ce qui reste.','#0055a4'],['🎯','Épargne et projets','Épargne conseillée et projections sur 1, 3 et 5 ans.','#138808'],['🤝','Tontines','Likelemba, chilimba, ikimina : tours, bénéficiaires et cotisations.','#ff9933'],['🌍','Investir près de chez vous','Idées locales avec coût de départ, démarches pour créer son entreprise, 51 bourses.','#c8102e'],['💱','Taux de change en direct','Bandeau vert quand une monnaie monte, rouge quand elle baisse, et convertisseur.','#ffcd00'],['🔒','Compte protégé',"Nom d'utilisateur et mot de passe ; données chiffrées sur l'appareil.",'#0a3161'],['📴','Sans internet','Fonctionne hors ligne et se met à jour dès que la connexion revient.','#009c3b'],['🗣️','20 langues','Français, English, Kinyarwanda, Kiswahili, Lingála, Ikirundi, العربية, 中文, हिन्दी…','#b31942']],
+dT:'Téléchargez Kibo',dP:'Une seule application pour tous vos appareils. Installation en quelques secondes, sans compte boutique.',
+dAnd:"Installez depuis Chrome en un clic, ou téléchargez le fichier APK.",install:'Installer',apk:"Télécharger l'APK",
+dIos:"Ouvrez Kibo dans Safari, touchez Partager puis « Sur l'écran d'accueil ».",openSafari:'Ouvrir Kibo',
+dPc:"Avec Chrome ou Edge : bouton « Installer » dans la barre d'adresse. Kibo s'ouvre ensuite comme un logiciel.",
+stores:'Boutiques',dStores:'Kibo arrive sur Google Play et l’App Store.',soon:'bientôt',
+sT:'Le même Kibo, sur le site et dans l’application',sP:"Le site est l'application : même adresse, mêmes données. Sur Android et sur ordinateur, ce que vous faites dans le navigateur se retrouve dans l'application installée, et inversement. Pour passer à un autre appareil, utilisez Épargne › Sauvegarde : copiez vos données ici, collez-les là-bas.",
+pT:'Des tarifs simples',pP:'Commencez gratuitement. Abonnez-vous seulement si Kibo vous est utile.',
+pFree:'Essai gratuit',p14:'pendant 14 semaines',pf1:'Toutes les fonctions',pf2:'Aucune carte demandée',pf3:'Vos données restent à vous',pStart:'Commencer gratuitement',
+pBest:'Le plus choisi',pMon:'Abonnement mensuel',pPer:'/ mois',pm1:'Tout Kibo, sans limite',pm2:'Mises à jour et nouvelles langues',pm3:'Résiliable à tout moment',pBuy:"S'abonner",
+pStore:"L'abonnement se prend dans l'application installée (Google Play ou App Store) ; le paiement en ligne ouvre très bientôt.",
+pNote:"À la fin de l'essai, vos données restent visibles ; l'abonnement permet de continuer à les modifier. Paiement par carte ou mobile money selon votre pays.",
+qT:'Questions fréquentes',q:[['Mes données sont-elles en sécurité ?',"Elles restent sur votre appareil, chiffrées si vous créez un compte. Kibo ne vend aucune donnée et n'affiche aucune publicité."],['Faut-il internet ?','Non. Internet sert seulement aux taux de change, aux actualités et aux mises à jour.'],["Que se passe-t-il après l'essai ?","Vous voyez toujours vos chiffres. Pour continuer à les modifier, prenez l'abonnement."],['Comment résilier ?',"Depuis Google Play ou l'App Store (Abonnements), ou avec le lien reçu après un paiement en ligne."],["Sur combien d'appareils ?",'Autant que vous voulez : installez Kibo partout et transférez vos données avec la sauvegarde.']],
+cT:'Contactez-nous',cP:"Une question, une idée, un partenariat ? Écrivez à l'administrateur de Kibo.",cName:'Votre nom',cMail:'Votre e-mail',cSub:'Sujet',cMsgL:'Message',cSend:'Envoyer',
+subj:['Question','Abonnement','Problème technique','Partenariat'],cOk:'Merci ! Votre message est parti.',cErr:'Envoi impossible. Réessayez plus tard.',cMailto:'Votre messagerie s’ouvre avec le message prêt.',cNone:'Le formulaire ouvrira très bientôt. Merci de votre patience.',
+foot:'Budget du foyer, de Kigali à Montréal.',priv:'Aucune publicité. Aucune revente de données.'},
+en:{lang:'Language',nFeat:'Features',nDl:'Download',nPrice:'Pricing',nFaq:'FAQ',nContact:'Contact',open:'Open Kibo',
+kick:'Household budget · 20 languages · 66 currencies',h1:'Your money, <em>clear and simple</em>. Everywhere.',
+lead:'Kibo works out your income, spending and savings, tracks your savings groups and helps you invest close to home. On this website, on your phone and on your computer.',
+use:'Use Kibo now',inst:'Install on my device',heroNote:'14 weeks free · no card needed · works offline',
+liveT:'This is the app itself.',liveP:'Try it right here: what you enter stays on your device.',full:'Open full screen',
+fT:'Everything to run the household budget',fP:'Built for families, small traders and savings groups, in town and in the village.',
+f:[['📊','Automatic budget','Income and spending by day, month or year: Kibo works out what is left.','#0055a4'],['🎯','Savings and goals','Suggested savings and projections over 1, 3 and 5 years.','#138808'],['🤝','Savings groups','Tontine, chilimba, ikimina: rounds, recipients and contributions.','#ff9933'],['🌍','Invest close to home','Local ideas with starting cost, steps to start a business, 51 stock exchanges.','#c8102e'],['💱','Live exchange rates','Ticker turns green when a currency rises and red when it falls, plus a converter.','#ffcd00'],['🔒','Protected account','Username and password; data encrypted on the device.','#0a3161'],['📴','Works offline','Runs without internet and updates as soon as you are back online.','#009c3b'],['🗣️','20 languages','Français, English, Kinyarwanda, Kiswahili, Lingála, Ikirundi, العربية, 中文, हिन्दी…','#b31942']],
+dT:'Download Kibo',dP:'One app for all your devices. Installs in seconds, no store account needed.',
+dAnd:'Install from Chrome in one tap, or download the APK file.',install:'Install',apk:'Download the APK',
+dIos:'Open Kibo in Safari, tap Share, then “Add to Home Screen”.',openSafari:'Open Kibo',
+dPc:'With Chrome or Edge: “Install” button in the address bar. Kibo then opens like a desktop program.',
+stores:'Stores',dStores:'Kibo is coming to Google Play and the App Store.',soon:'soon',
+sT:'The same Kibo, on the website and in the app',sP:'The website is the app: same address, same data. On Android and computers, what you do in the browser shows up in the installed app, and the other way round. To move to another device, use Savings › Backup: copy your data here, paste it there.',
+pT:'Simple pricing',pP:'Start for free. Subscribe only if Kibo helps you.',
+pFree:'Free trial',p14:'for 14 weeks',pf1:'Every feature',pf2:'No card needed',pf3:'Your data stays yours',pStart:'Start for free',
+pBest:'Most popular',pMon:'Monthly plan',pPer:'/ month',pm1:'All of Kibo, no limits',pm2:'Updates and new languages',pm3:'Cancel anytime',pBuy:'Subscribe',
+pStore:'Subscribe inside the installed app (Google Play or App Store); online payment opens very soon.',
+pNote:'When the trial ends, your data stays visible; the subscription lets you keep editing it. Pay by card or mobile money depending on your country.',
+qT:'Frequently asked questions',q:[['Is my data safe?','It stays on your device, encrypted if you create an account. Kibo sells no data and shows no ads.'],['Do I need internet?','No. Internet is only used for exchange rates, news and updates.'],['What happens after the trial?','You can still see your figures. To keep editing them, subscribe.'],['How do I cancel?','From Google Play or the App Store (Subscriptions), or with the link you receive after an online payment.'],['On how many devices?','As many as you like: install Kibo everywhere and move your data with the backup.']],
+cT:'Contact us',cP:'A question, an idea, a partnership? Write to the Kibo administrator.',cName:'Your name',cMail:'Your email',cSub:'Subject',cMsgL:'Message',cSend:'Send',
+subj:['Question','Subscription','Technical problem','Partnership'],cOk:'Thank you! Your message has been sent.',cErr:'Could not send. Please try again later.',cMailto:'Your email app opens with the message ready.',cNone:'The form opens very soon. Thank you for your patience.',
+foot:'Household budget, from Kigali to Montreal.',priv:'No ads. No selling of data.'}
+};
+const FB={rn:'fr',ln:'fr'};
+const LKEY='budget-foyer-langue';
+let L;try{L=localStorage.getItem(LKEY)}catch(e){}
+if(!L||!LN[L]){const n=(navigator.language||'fr').slice(0,2);L=LN[n]?n:'fr'}
+const tx=()=>TX[L]||TX[FB[L]||'en']||TX.fr;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  const t=tx();document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-k]').forEach(e=>{const v=t[e.dataset.k];if(v==null)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
+  document.querySelectorAll('[data-ka]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ka]));
+  $('feats').innerHTML=t.f.map(([i,h,p,c])=>`<div class="card" style="--c:${c}"><div class="ic">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('faq').innerHTML=t.q.map(([q,a],i)=>`<details${i?'':' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('cS').innerHTML=t.subj.map(s=>`<option>${esc(s)}</option>`).join('');
+  [['gp',K.playStore],['as',K.appStore]].forEach(([id,u])=>{const a=$(id);if(u){a.href=u;a.removeAttribute('aria-disabled');a.target='_blank';a.rel='noopener'}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=(id==='gp'?'Google Play':'App Store')+' · '+t.soon}});
+  document.title='Kibo · '+(t.kick.split(' · ')[0]);
+}
+const $=id=>document.getElementById(id);
+['lang','lang2'].forEach(id=>{const s=$(id);s.innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');s.value=L;
+  s.onchange=()=>{L=s.value;try{localStorage.setItem(LKEY,L)}catch(e){};$('lang').value=$('lang2').value=L;render();const f=$('live');if(f.src)f.src=f.dataset.src}});
+// drapeaux
+const FL=['#0a3161,#fff,#b31942','#d80621,#fff,#d80621','#0055a4,#fff,#ef4135','#000,#ffce00,#ef3340','#000,#dd0000,#ffce00','#012169,#fff,#c8102e','#ee1c25,#ee1c25,#ffde00','#ff9933,#fff,#138808','#00a1de,#fad201,#20603d','#007fff,#f7d618,#ce1021','#009c3b,#ffdf00,#002776','#006aa7,#fecc00,#006aa7'];
+$('flags').innerHTML=FL.map((c,i)=>`<i style="background:linear-gradient(${i%3===1||i===4||i===5?180:90}deg,${c.split(',').map((x,j,a)=>`${x} ${j*100/a.length}% ${(j+1)*100/a.length}%`).join(',')})"></i>`).join('');
+$('prix').textContent=K.prix||'2,99 $';
+if(K.apk)$('apk').href=K.apk;else $('apk').hidden=true;
+if(K.lienPaiement){$('buy').href=K.lienPaiement;$('buy').target='_blank';$('buy').rel='noopener';$('buyN').hidden=true}else $('buy').href='app/#compte';
+if(K.email){$('cMail').hidden=false;$('cMailA').href='mailto:'+K.email;$('cMailA').textContent='✉️ '+K.email}
+$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
+$('nav').onclick=e=>{if(e.target.tagName==='A')$('nav').classList.remove('open')};
+// application dans la page : chargée seulement sur grand écran, quand on la voit
+const fr=$('live');
+if(matchMedia('(min-width:901px)').matches&&'IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){fr.src=fr.dataset.src;o.disconnect()}}).observe(fr)}
+else{fr.closest('.phone').hidden=true}
+// contact
+$('cF').onsubmit=async e=>{e.preventDefault();const t=tx(),m=$('cMsg');
+  const d={nom:$('cN').value.trim(),email:$('cE').value.trim(),sujet:$('cS').value,message:$('cB').value.trim(),langue:L};
+  if(K.formulaire){try{const r=await fetch(K.formulaire,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;m.textContent=t.cOk;$('cF').reset()}catch(x){m.textContent=t.cErr}return}
+  if(K.email){location.href=`mailto:${K.email}?subject=${encodeURIComponent('[Kibo] '+d.sujet)}&body=${encodeURIComponent(d.message+'\n\n— '+d.nom+' <'+d.email+'>')}`;m.textContent=t.cMailto;return}
+  m.textContent=t.cNone};
+render();
+</script>
+</body>
+</html>
