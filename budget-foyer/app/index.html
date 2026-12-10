@@ -1144,14 +1144,41 @@ function rpHTML(R){let h=`<div class="rp"><h1>${esc(R.title)}</h1><p class="rp-s
 function rRep(){if(!$('rpDate').value)$('rpDate').value=dstr(new Date());$('rpOut').innerHTML=rpHTML(rpData())}
 $('rpType').onchange=rRep;$('rpDate').onchange=rRep;
 const rpMsg=m=>{$('rpMsg').textContent=m;clearTimeout(rpMsg.t);rpMsg.t=setTimeout(()=>$('rpMsg').textContent='',5000)};
-async function rpSave(blob,name){const file=(()=>{try{return new File([blob],name,{type:blob.type})}catch(e){return null}})();
+const DLQ=(()=>{try{return window.claude&&typeof claude.use==='function'?Promise.resolve(claude.use('downloads')).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
+async function rpSave(blob,name){const dl=await Promise.race([DLQ,new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(dl){try{await dl.save({filename:name,data:blob});rpMsg(T('Fichier prêt.'))}catch(e){if(!e||e.code!=='declined')rpMsg(String(e&&e.message||e&&e.code||e))}return}
+const file=(()=>{try{return new File([blob],name,{type:blob.type})}catch(e){return null}})();
   if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});rpMsg(T('Fichier prêt.'));return}catch(e){if(e&&e.name==='AbortError')return}}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);rpMsg(T('Fichier prêt.'))}
 $('rpPrint').onclick=()=>{const R=rpData(),B=$('rpPrintBox');B.innerHTML=rpHTML(R);B.dir=document.documentElement.dir;document.body.classList.add('rp-printing');
   const done=()=>{document.body.classList.remove('rp-printing');B.innerHTML=''};try{window.print()}catch(e){rpMsg(T("L'impression n'est pas disponible ici : exportez en PDF."))}setTimeout(done,500)};
-$('rpDoc').onclick=()=>{const R=rpData(),rtl=document.documentElement.dir==='rtl';
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(R.title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;direction:${rtl?'rtl':'ltr'}}h1{font-size:18pt;color:#0a3161;margin:0}h3{font-size:13pt;color:#0a3161;border-bottom:1.5pt solid #0a3161;margin:14pt 0 4pt}table{border-collapse:collapse;width:100%}th,td{border:.5pt solid #bbb;padding:3pt 6pt;text-align:${rtl?'right':'left'}}th{background:#e8edf5}.n{text-align:${rtl?'left':'right'}}tfoot td{font-weight:bold}.pos{color:#1a7f37}.neg{color:#c8102e}.rp-sub{color:#555}.rp-note{font-size:9pt;color:#666}</style></head><body>${rpHTML(R)}</body></html>`;
-  rpSave(new Blob(['﻿',html],{type:'application/msword'}),R.file+'.doc')};
+/* Word : vrai fichier .docx (zip fabriqué ici, sans compression) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return u=>{let c=~0;for(let i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return (~c)>>>0}})();
+function zip(files){const enc=new TextEncoder(),out=[],cd=[];let off=0;const le=(n,b)=>{const a=new Uint8Array(b);for(let i=0;i<b;i++)a[i]=(n>>>(8*i))&255;return a};
+  for(const [name,txt] of files){const nm=enc.encode(name),d=enc.encode(txt),crc=CRC(d);
+    const h=[le(0x04034b50,4),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(d.length,4),le(d.length,4),le(nm.length,2),le(0,2),nm];
+    cd.push([le(0x02014b50,4),le(20,2),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(d.length,4),le(d.length,4),le(nm.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(off,4),nm]);
+    for(const p of [...h,d]){out.push(p);off+=p.length}}
+  let cs=0;for(const r of cd)for(const p of r){out.push(p);cs+=p.length}
+  out.push(le(0x06054b50,4),le(0,2),le(0,2),le(files.length,2),le(files.length,2),le(cs,4),le(off,4),le(0,2));
+  return new Blob(out,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function rpDOCX(R){const rtl=document.documentElement.dir==='rtl',x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const COL={neg:'C8102E',pos:'1A7F37'},bi=rtl?'<w:bidi/>':'';
+  const run=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/><w:bCs/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${rtl?'<w:rtl/>':''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const para=(t,o={})=>`<w:p><w:pPr>${bi}${o.sp?`<w:spacing w:before="${o.sp}" w:after="80"/>`:'<w:spacing w:after="60"/>'}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="1" w:color="0A3161"/></w:pBdr>':''}${o.end?`<w:jc w:val="${rtl?'left':'right'}"/>`:''}</w:pPr>${run(t,o)}</w:p>`;
+  const B='<w:top w:val="single" w:sz="4" w:color="BBBBBB"/><w:bottom w:val="single" w:sz="4" w:color="BBBBBB"/><w:left w:val="single" w:sz="4" w:color="BBBBBB"/><w:right w:val="single" w:sz="4" w:color="BBBBBB"/><w:insideH w:val="single" w:sz="4" w:color="BBBBBB"/><w:insideV w:val="single" w:sz="4" w:color="BBBBBB"/>';
+  const table=tb=>{const row=(r,k)=>`<w:tr>${r.map((v,i)=>{const c=rpCell(v);return `<w:tc><w:tcPr>${k==='h'?'<w:shd w:val="clear" w:color="auto" w:fill="E8EDF5"/>':''}</w:tcPr>${para(c.v,{b:k||c.b,c:COL[c.c],end:tb.n[i],sz:20})}</w:tc>`}).join('')}</w:tr>`;
+    return `<w:tbl><w:tblPr>${rtl?'<w:bidiVisual/>':''}<w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${B}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>${tb.c?row(tb.c,'h'):''}${tb.r.map(r=>row(r,'')).join('')}${tb.f?row(tb.f,'f'):''}</w:tbl>`};
+  let b=para(R.title,{b:1,sz:36,c:'0A3161'})+para(R.sub,{c:'444444'})+para(R.made,{c:'777777',sz:18});
+  for(const k of R.bl){if(k.h)b+=para(k.h,{b:1,sz:26,c:'0A3161',sp:280,line:1});else if(k.p)b+=para(k.p);else if(k.note)b+=para(k.note,{sz:16,c:'666666',sp:200});
+    else if(k.kv)b+=table({c:null,n:[0,1],r:k.kv.map(([a,v,c])=>[a,{v,c,b:1}])});else if(k.tb)b+=table(k.tb)}
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>${rtl?'<w:bidi/>':''}</w:sectPr></w:body></w:document>`;
+  const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial" w:eastAsia="Microsoft YaHei"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="${x(LOC())}" w:bidi="${rtl?x(LOC()):'ar-SA'}"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
+  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml',doc],['word/styles.xml',sty]])}
+$('rpDoc').onclick=()=>{const R=rpData();rpSave(rpDOCX(R),R.file+'.docx')};
 /* PDF : chaque page A4 est dessinée sur un canevas (toutes les écritures), puis assemblée en PDF (images JPEG). */
 function rpCanvasPages(R){const W=1240,H=1754,M=90,rtl=document.documentElement.dir==='rtl',FF=getComputedStyle(document.body).fontFamily||'sans-serif';const pages=[];let c,x,y;
   const np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.direction=rtl?'rtl':'ltr';pages.push(c);y=M;
