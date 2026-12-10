@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide Budget du foyer</title>
+<meta name="claude:search" content="Guide d'utilisation en français simple de l'application Budget du foyer : installer l'application, saisir revenus et dépenses, suivre le journal, épargner pour ses projets, noter ses dettes, lire les conseils et gérer l'abonnement. Page imprimable sobre en noir et rouge brique.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#141210,#eee9e2);--soft:light-dark(#5f5951,#a69e94);--brick:light-dark(#c8371e,#e5583c);--wash:light-dark(#f2efea,#221f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px;padding-top:14px;border-top:3px solid var(--ink)}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{margin:.4em 0}
+ol,ul{padding-left:1.3em}
+.box{background:var(--wash);border-left:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
+a{color:var(--brick)}
+b{font-weight:700}
+@media print{.toc,.back{display:none}h2{break-after:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← Retour à l'application</a> · <a href="Guide-Budget-du-foyer.pdf">Télécharger ce guide en PDF</a></p>
+<h1>Guide d'utilisation de Budget du foyer</h1>
+<p>Budget du foyer vous aide à savoir où va votre argent, combien vous pouvez épargner chaque mois, et combien vous aurez dans 1, 3 ou 5 ans pour vos projets : ouvrir un business, payer des études, acheter un véhicule ou une maison.</p>
+<div class="box"><b>En 3 étapes :</b> 1. notez vos revenus. 2. notez vos dépenses. 3. regardez le Bilan : l'application calcule tout le reste.</div>
+<nav class="toc"><a href="#installer">Installer</a><a href="#commencer">Commencer</a><a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#conseils">Conseils</a><a href="#abonnement">Abonnement</a><a href="#questions">Questions</a></nav>
+
+<h2 id="installer">1. Installer l'application</h2>
+<p>Ouvrez l'adresse de l'application dans votre navigateur, puis :</p>
+<h3>Sur un téléphone Android ou une tablette Android</h3>
+<ol><li>Ouvrez l'onglet <b>Abonnement</b> et appuyez sur <b>Installer en un clic</b>.</li><li>Ou bien : menu ⋮ de Chrome, puis <b>Installer l'application</b>.</li><li>L'icône rouge « Budget foyer » apparaît sur votre écran d'accueil.</li></ol>
+<h3>Sur un iPhone ou un iPad</h3>
+<ol><li>Ouvrez l'adresse avec <b>Safari</b>.</li><li>Appuyez sur le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li></ol>
+<h3>Sur un ordinateur</h3>
+<ol><li>Avec Chrome ou Edge, cliquez sur l'icône d'installation à droite de la barre d'adresse.</li><li>L'application s'ouvre ensuite dans sa propre fenêtre, comme un logiciel.</li></ol>
+<p>Une fois installée, l'application <b>fonctionne même sans internet</b>.</p>
+<p>Vous pouvez aussi l'installer depuis <b>Google Play</b> ou l'<b>App Store</b> quand elle y est publiée : cherchez « Budget du foyer ».</p>
+
+<h2 id="commencer">2. Commencer</h2>
+<p>À la première ouverture, l'application montre <b>un exemple</b> de famille, pour que vous voyiez comment tout fonctionne.</p>
+<ul><li>Pour partir de zéro : appuyez sur <b>Commencer avec un budget vide</b>.</li><li>Choisissez votre <b>monnaie</b> en haut : dollar ($), franc congolais (FC), euro (€), franc CFA, franc rwandais ou burundais.</li></ul>
+<p>La bande noire en haut montre toujours trois chiffres : vos <b>revenus par mois</b>, vos <b>dépenses par mois</b> et ce qui <b>reste pour épargner</b>.</p>
+
+<h2 id="bilan">3. Le Bilan</h2>
+<p>C'est la page principale. Vous y voyez :</p>
+<ul><li><b>Ce que vous pouvez épargner chaque mois</b>, en argent et en pourcentage de vos revenus.</li><li><b>L'objectif d'épargne</b> : glissez le curseur (20 % est conseillé). L'application vous dit combien il manque et sur quelles dépenses économiser.</li><li>Le <b>score de santé financière</b> sur 100, et ce qu'il faut faire pour l'améliorer.</li><li>Le <b>conseil du jour</b>.</li><li><b>Où va votre revenu</b> : chaque dépense en pourcentage, et l'épargne en rouge.</li><li>Les <b>totaux par jour, par mois, par trimestre et par an</b>.</li></ul>
+<div class="box">Le score de santé financière regarde 5 choses : votre taux d'épargne, votre fonds d'urgence, la part du loyer, vos dettes et le respect du budget ce mois-ci.</div>
+
+<h2 id="budget">4. Budget : revenus et dépenses</h2>
+<h3>Les revenus</h3>
+<ol><li>Appuyez sur <b>Ajouter un revenu</b>.</li><li>Écrivez la source : salaire, maison louée, boutique, champ…</li><li>Choisissez le type (salaire, loyers perçus, business, autre) et le <b>membre</b> du foyer qui le gagne.</li><li>Écrivez le montant et la <b>fréquence</b> : par jour, par semaine, par mois, par trimestre, par semestre ou par an.</li></ol>
+<p>L'application convertit tout en <b>montant par mois</b>.</p>
+<h3>Budget à deux</h3>
+<p>Si deux personnes du foyer ont des revenus (« Moi » et « Conjoint(e) »), l'application calcule la <b>part équitable</b> de chacun pour les dépenses de la maison, selon ce que chacun gagne.</p>
+<h3>Les dépenses</h3>
+<p>Pour chaque dépense : la catégorie (nourriture, eau, communication, électricité, loyer, domestiques, frais scolaires, habillement, transport, santé, voyages, aide à la famille, aide sociale…), un détail, le montant et la fréquence.</p>
+<p>Exemples : nourriture <b>12 $ par jour</b> ; loyer <b>350 $ par mois</b> ; frais scolaires <b>450 $ par trimestre</b> ; voyages <b>800 $ par an</b>.</p>
+<p>Pour supprimer une ligne : appuyez sur <b>×</b>. Une erreur ? Appuyez sur <b>Annuler</b> dans le message qui apparaît en bas.</p>
+
+<h2 id="journal">5. Le Journal des dépenses</h2>
+<p>Le Budget, c'est ce que vous <b>prévoyez</b>. Le Journal, c'est ce que vous <b>dépensez vraiment</b>.</p>
+<ol><li>Chaque jour, notez la date, la catégorie, une description et le montant, puis <b>Ajouter au journal</b>.</li><li>À droite, vous voyez ce que vous avez dépensé ce mois, ce qui était prévu et ce qui reste.</li><li>Une barre rouge signifie que la catégorie <b>dépasse</b> le budget.</li></ol>
+
+<h2 id="epargne">6. Épargne et projets</h2>
+<h3>Projection sur 1, 3 et 5 ans</h3>
+<ol><li>Écrivez l'<b>épargne déjà disponible</b> (ce que vous avez déjà de côté).</li><li>Écrivez ce que vous avez <b>réellement épargné le 1er mois et le 2e mois</b>. L'application en fait la moyenne.</li><li>Si votre épargne rapporte des intérêts, écrivez le <b>rendement annuel</b> (sinon laissez vide).</li><li>Si vous comptez épargner un peu plus chaque année, écrivez la <b>hausse</b> en %.</li></ol>
+<p>Vous voyez alors combien vous aurez <b>après 1 an, 3 ans et 5 ans</b>, avec un graphique et un tableau année par année.</p>
+<p>Pas encore de chiffres réels ? Appuyez sur <b>Utiliser ma capacité d'épargne calculée</b>.</p>
+<h3>Répartir l'épargne entre vos projets</h3>
+<p>Donnez à chaque projet (fonds d'urgence, business, études, véhicule, maison…) une <b>part en %</b> et un <b>montant visé</b>. Le total des parts doit faire <b>100 %</b>. L'application calcule pour chaque projet le montant par mois, ce qu'il aura après 5 ans et <b>le temps pour l'atteindre</b>.</p>
+<p>Le bouton <b>Fonds d'urgence = 3 mois de dépenses</b> calcule automatiquement le bon montant.</p>
+<h3>Sauvegarde</h3>
+<p>Appuyez sur <b>Copier mes données</b> et collez le texte dans un message à vous-même (WhatsApp, e-mail). Pour le récupérer sur un autre appareil : collez le texte et appuyez sur <b>Restaurer</b>.</p>
+
+<h2 id="dettes">7. Dettes et prêts</h2>
+<p>Notez l'argent que vous devez (<b>Je dois</b>) et celui qu'on vous doit (<b>On me doit</b>), avec la date d'échéance. L'application :</p>
+<ul><li>fait le total de chaque côté ;</li><li>vous prévient des échéances dans les 14 jours et des retards ;</li><li>vous conseille l'ordre de remboursement.</li></ul>
+<p>Quand une dette est réglée, cochez <b>Réglé</b>.</p>
+
+<h2 id="conseils">8. Les conseils</h2>
+<p>L'onglet <b>Conseils</b> regroupe des règles simples par thème : les bases du budget, épargner sans souffrir, dettes et crédits, l'argent dans le couple, enfants et frais scolaires, famille et solidarité, business et investissement, maison et véhicule. Appliquez-en une à la fois.</p>
+
+<h2 id="abonnement">9. L'abonnement</h2>
+<ul><li>Vous avez <b>14 jours d'essai gratuit</b> avec toutes les fonctions.</li><li>Ensuite, l'abonnement mensuel permet de continuer à modifier vos données. Sans abonnement, vos données <b>restent visibles</b>, rien n'est perdu.</li><li>Pour vous abonner : onglet <b>Abonnement</b>, puis <b>S'abonner</b>. Le paiement passe par Google Play ou l'App Store.</li><li>Nouveau téléphone ? Appuyez sur <b>Restaurer mon abonnement</b>.</li><li>Pour résilier : Google Play ou App Store, menu <b>Abonnements</b>.</li></ul>
+
+<h2 id="questions">10. Questions fréquentes</h2>
+<h3>Où sont gardées mes données ?</h3>
+<p>Sur votre appareil. Pensez à faire une sauvegarde (<b>Copier mes données</b>) de temps en temps.</p>
+<h3>Mes revenus changent chaque mois. Comment faire ?</h3>
+<p>Mettez un montant moyen, puis corrigez-le au début de chaque mois.</p>
+<h3>Que veut dire « 20 % d'épargne » ?</h3>
+<p>Sur 100 $ gagnés, 20 $ sont mis de côté. Si c'est trop difficile, commencez par 5 ou 10 % et montez petit à petit.</p>
+<h3>Les projections sont-elles garanties ?</h3>
+<p>Non. Ce sont des estimations qui supposent que vous épargnez le même montant chaque mois.</p>
+</main>
+</body>
+</html>

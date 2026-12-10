@@ -1,0 +1,7 @@
+{
+  "appId": "com.budgetfoyer.app",
+  "appName": "Budget du foyer",
+  "webDir": "app",
+  "android": { "backgroundColor": "#e7e4df" },
+  "ios": { "backgroundColor": "#e7e4df", "contentInset": "never" }
+}
