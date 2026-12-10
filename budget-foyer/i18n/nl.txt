@@ -406,3 +406,4 @@
 405|Gebruik alleen een broker die erkend is door de toezichthouder van uw land.
 406|Denk op lange termijn (5 jaar of meer) en beleg elke maand een beetje, ook als de koersen dalen.
 407|Vlucht voor beloftes van gegarandeerde winst en leen nooit geld om aandelen te kopen.
+408|Landen

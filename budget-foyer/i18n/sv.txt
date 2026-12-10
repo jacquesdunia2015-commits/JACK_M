@@ -406,3 +406,4 @@
 405|Använd bara en mäklare som är godkänd av finansinspektionen i ditt land.
 406|Tänk långsiktigt (5 år eller mer) och investera lite varje månad, även när kurserna faller.
 407|Fly från löften om garanterad vinst och låna aldrig för att köpa aktier.
+408|Länder

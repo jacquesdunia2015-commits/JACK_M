@@ -406,3 +406,4 @@
 405|Nutzen Sie nur einen Broker, der von der Finanzaufsicht Ihres Landes zugelassen ist.
 406|Denken Sie langfristig (5 Jahre und mehr) und legen Sie jeden Monat etwas an, auch wenn die Kurse fallen.
 407|Meiden Sie Versprechen garantierter Gewinne und leihen Sie nie Geld, um Aktien zu kaufen.
+408|Länder

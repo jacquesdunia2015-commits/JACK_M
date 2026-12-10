@@ -406,3 +406,4 @@
 405|Koresha gusa umuhuza wemewe n'ikigo gishinzwe amasoko y'imari mu gihugu cyawe.
 406|Tekereza igihe kirekire (imyaka 5 no kurenga) kandi ushore bike buri kwezi, n'iyo ibiciro bimanutse.
 407|Hunga amasezerano y'inyungu yizewe, kandi ntukigere uguza ngo ugure imigabane.
+408|Ibihugu

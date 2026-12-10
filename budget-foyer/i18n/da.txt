@@ -406,3 +406,4 @@
 405|Brug kun en mægler, der er godkendt af finanstilsynet i dit land.
 406|Tænk langsigtet (5 år eller mere), og investér lidt hver måned, også når kurserne falder.
 407|Hold dig fra løfter om garanteret gevinst, og lån aldrig penge til at købe aktier.
+408|Lande

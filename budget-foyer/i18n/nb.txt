@@ -406,3 +406,4 @@
 405|Bruk bare en megler som er godkjent av finanstilsynet i landet ditt.
 406|Tenk langsiktig (5 år eller mer) og invester litt hver måned, også når kursene faller.
 407|Hold deg unna løfter om garantert gevinst, og lån aldri for å kjøpe aksjer.
+408|Land

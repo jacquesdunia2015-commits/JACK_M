@@ -406,3 +406,4 @@
 405|Usa solo un intermediario autorizzato dall'autorità dei mercati del tuo paese.
 406|Pensa a lungo termine (5 anni o più) e investi un po' ogni mese, anche quando i prezzi scendono.
 407|Fuggi dalle promesse di guadagni garantiti e non prendere mai soldi in prestito per comprare azioni.
+408|Paesi

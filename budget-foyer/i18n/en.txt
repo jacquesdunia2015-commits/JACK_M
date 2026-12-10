@@ -406,3 +406,4 @@
 405|Only use a broker licensed by your country's markets authority.
 406|Think long term (5 years or more) and invest a little every month, even when prices fall.
 407|Run from promises of guaranteed gains, and never borrow to buy shares.
+408|Countries
