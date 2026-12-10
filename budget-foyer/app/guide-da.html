@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brugervejledning til Husholdningsbudget</title>
+<meta name="claude:search" content="Brugervejledning på enkelt dansk til appen Husholdningsbudget.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#141210,#eee9e2);--soft:light-dark(#5f5951,#a69e94);--brick:light-dark(#c8371e,#e5583c);--wash:light-dark(#f2efea,#221f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px;padding-top:14px;border-top:3px solid var(--ink)}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{margin:.4em 0}
+ol,ul{padding-inline-start:1.3em}
+.box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
+a{color:var(--brick)}
+b{font-weight:700}
+@media print{.toc,.back,.langs{display:none}h2{break-after:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← Tilbage til appen</a> · <a href="Guide-Budget-du-foyer-da.pdf">Hent vejledningen som PDF</a></p>
+<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><b>Dansk</b></p>
+<h1>Brugervejledning til Husholdningsbudget</h1>
+<p>Husholdningsbudget hjælper dig med at se, hvor pengene bliver af, hvor meget du kan spare op hver måned, og hvor meget du har om 1, 3 eller 5 år til dine planer: starte en virksomhed, betale uddannelse, købe bil eller hus.</p>
+<div class="box"><b>I 3 trin:</b> 1. skriv dine indtægter. 2. skriv dine udgifter. 3. se på Overblikket: appen regner resten ud.</div>
+<nav class="toc"><a href="#installer">Installer</a><a href="#commencer">Kom i gang</a><a href="#bilan">Overblik</a><a href="#budget">Budget</a><a href="#journal">Dagbog</a><a href="#epargne">Opsparing</a><a href="#dettes">Gæld</a><a href="#conseils">Råd</a><a href="#abonnement">Abonnement</a><a href="#questions">Spørgsmål</a></nav>
+
+<h2 id="installer">1. Installer appen</h2>
+<p>Åbn appens adresse i browseren, og derefter:</p>
+<h3>På en Android-telefon eller -tablet</h3>
+<ol><li>Åbn fanen <b>Abonnement</b> og tryk på <b>Installer med ét tryk</b>.</li><li>Eller: Chromes menu ⋮, derefter <b>Installer app</b>.</li><li>Det røde ikon »Kibo« vises på hjemmeskærmen.</li></ol>
+<h3>På iPhone eller iPad</h3>
+<ol><li>Åbn adressen i <b>Safari</b>.</li><li>Tryk på <b>Del</b> (firkanten med en pil opad).</li><li>Vælg <b>Føj til hjemmeskærm</b> og derefter <b>Tilføj</b>.</li></ol>
+<h3>På en computer</h3>
+<ol><li>I Chrome eller Edge, klik på installationsikonet til højre i adresselinjen.</li><li>Appen åbner så i sit eget vindue, som et program.</li></ol>
+<p>Når den er installeret, <b>virker appen helt uden internet</b>: beregninger, råd, oversættelser og denne vejledning. Internet skal kun bruges til at tegne eller forny abonnementet.</p>
+<p>Du kan også installere den fra <b>Google Play</b> eller <b>App Store</b>, når den er udgivet der: søg efter »Kibo«.</p>
+
+<h2 id="commencer">2. Kom i gang</h2>
+<p>Første gang viser appen <b>et eksempel</b> på en familie, så du kan se, hvordan det hele virker.</p>
+<ul><li>For at starte fra nul: tryk på <b>Start med et tomt budget</b>.</li><li>Vælg <b>sprog</b> øverst: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. Appen bruger først telefonens sprog.</li><li>Vælg <b>valuta</b>: appen foreslår dit lands valuta (kroner…); du kan vælge en anden på listen.</li></ul>
+<p>Den sorte bjælke øverst viser altid tre tal: <b>indtægt pr. måned</b>, <b>udgifter pr. måned</b> og hvad der er <b>tilbage til opsparing</b>.</p>
+
+<h2 id="bilan">3. Overblikket</h2>
+<p>Det er hovedsiden. Her ser du:</p>
+<ul><li><b>Hvad du kan spare op hver måned</b>, i kroner og i procent af indtægten.</li><li><b>Opsparingsmålet</b>: træk i skyderen (20 % anbefales). Appen fortæller, hvor meget der mangler, og hvilke udgifter du kan skære i.</li><li><b>Økonomisk sundhedsscore</b> ud af 100, og hvad du kan gøre for at hæve den.</li><li><b>Budgetmodellen</b>: 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 eller <b>Tilpasset</b>. Tabellen sammenligner mål og faktisk for hver del (behov, ønsker, opsparing, gaver).</li><li><b>Dagens råd</b>.</li><li><b>Hvor indtægten går hen</b>: hver udgift i procent, og opsparingen i rødt.</li><li><b>Summer pr. dag, måned, kvartal og år</b>.</li></ul>
+<div class="box">Den økonomiske sundhedsscore ser på 5 ting: opsparingsrate, buffer, boligens andel, gæld, og om budgettet holdes denne måned.</div>
+<p>Båndet øverst viser <b>dagens valutakurser</b> (dollar, euro og valutaerne i din region) over for din valuta. De opdateres, når der er internet; offline beholder appen de seneste kurser. Når du skifter sprog, bruger eksemplet valutaen i det land, hvor sproget tales.</p>
+<p class="cv-guide">Lige nedenunder er <b>valutaomregneren</b>: skriv et beløb, vælg de to valutaer (for eksempel 10 € i pund, 1 $ i kroner), og resultatet vises af sig selv. Knapperne 1, 10, 100, 1.000 ændrer beløbet med ét tryk; knapperne til højre viser samme beløb i andre valutaer. Knappen ⇄ bytter om på valutaerne.</p>
+
+<h2 id="budget">4. Budget: indtægter og udgifter</h2>
+<h3>Indtægter</h3>
+<ol><li>Tryk på <b>Tilføj indtægt</b>.</li><li>Skriv kilden: løn, udlejet hus, butik, mark…</li><li>Vælg type (løn, lejeindtægt, virksomhed, andet) og det <b>medlem</b> af husholdningen, der tjener pengene.</li><li>Skriv beløbet og <b>hvor ofte</b>: pr. dag, uge, måned, kvartal, halvår eller år.</li></ol>
+<p>Appen omregner alt til et <b>beløb pr. måned</b>.</p>
+<h3>Budget for to</h3>
+<p>Hvis to personer i husholdningen har indtægt (»Mig« og »Ægtefælle«), regner appen hver persons <b>retfærdige andel</b> af de fælles udgifter ud efter, hvad hver tjener.</p>
+<h3>Udgifter</h3>
+<p>For hver udgift: kategori (mad, vand, kommunikation, el, husleje, husholdningshjælp, skole, tøj, transport, sundhed, rejser, hjælp til familien, velgørenhed…), en detalje, beløbet og hvor ofte.</p>
+<p>Eksempler: mad <b>150 kr. pr. dag</b>; husleje <b>6.000 kr. pr. måned</b>; skole <b>6.000 kr. pr. kvartal</b>; rejser <b>10.000 kr. pr. år</b>.</p>
+<p>For at slette en linje: tryk på <b>×</b>. En fejl? Tryk på <b>Fortryd</b> i beskeden nederst.</p>
+
+<h2 id="journal">5. Udgiftsdagbogen</h2>
+<p>Budgettet er det, du <b>planlægger</b>. Dagbogen er det, du <b>faktisk bruger</b>.</p>
+<ol><li>Skriv hver dag dato, kategori, beskrivelse og beløb, og derefter <b>Tilføj til dagbogen</b>.</li><li>Ved siden af ser du, hvad du har brugt denne måned, hvad der var planlagt, og hvad der er tilbage.</li><li>En rød bjælke betyder, at kategorien <b>overskrider</b> budgettet.</li></ol>
+
+<h2 id="epargne">6. Opsparing og planer</h2>
+<h3>Prognose over 1, 3 og 5 år</h3>
+<ol><li>Skriv den <b>opsparing, du allerede har</b>.</li><li>Skriv, hvad du <b>faktisk sparede måned 1 og måned 2</b>. Appen tager gennemsnittet.</li><li>Giver opsparingen renter, skriv det <b>årlige afkast</b> (ellers lad feltet stå tomt).</li><li>Har du tænkt dig at spare lidt mere hvert år, skriv <b>stigningen</b> i %.</li></ol>
+<p>Så ser du, hvor meget du har <b>om 1 år, 3 år og 5 år</b>, med et diagram og en tabel år for år.</p>
+<p>Ingen rigtige tal endnu? Tryk på <b>Brug min beregnede opsparingsevne</b>.</p>
+<h3>Fordel opsparingen på dine planer</h3>
+<p>Giv hver plan (buffer, virksomhed, uddannelse, bil, hus…) en <b>andel i %</b> og et <b>målbeløb</b>. Andelene skal give <b>100 %</b> tilsammen. For hver plan regner appen beløbet pr. måned ud, hvad det bliver efter 5 år, og <b>hvor lang tid det tager at nå målet</b>.</p>
+<p>Knappen <b>Buffer = 3 måneders udgifter</b> regner det rigtige beløb ud automatisk.</p>
+<h3>Sikkerhedskopi</h3>
+<p>Tryk på <b>Kopier mine data</b> og indsæt teksten i en besked til dig selv (WhatsApp, e-mail). For at få dem tilbage på en anden enhed: indsæt teksten og tryk på <b>Gendan fra indsat tekst</b>.</p>
+
+<h2 id="dettes">7. Gæld og lån</h2>
+<p>Skriv de penge ned, du skylder (<b>Jeg skylder</b>), og dem, du skal have (<b>Jeg skal have</b>), med forfaldsdato. Appen:</p>
+<ul><li>lægger hver side sammen;</li><li>advarer om forfald inden for 14 dage og om forsinkelser;</li><li>giver råd om rækkefølgen, du skal betale i.</li></ul>
+<p>Når en gæld er betalt, sæt kryds ved <b>Betalt</b>.</p>
+<h3 id="tontine">Opsparingsklubber (likelemba, chilimba, ikimina)</h3>
+<p>Fanen <b>Opsparingsklub</b> styrer din klub, adskilt fra budgettet: opret klubben (navn, indbetaling pr. medlem, hvor ofte, dato for 1. runde), tilføj medlemmerne og sæt rækkefølgen med ↑ ↓ eller <b>Træk lod om rækkefølgen</b>. For hver runde viser appen dato, modtager og puljen; sæt kryds ved hvert medlem, der har betalt. Når alle har betalt, markeres runden <b>Modtaget</b>, og appen går videre til den næste.</p>
+
+<h2 id="conseils">8. Råd</h2>
+<p>Fanen <b>Råd</b> samler enkle regler efter emne: budgettets grundprincipper, spar op uden at lide, gæld og kredit, penge i parforholdet, børn og skolepenge, familie og solidaritet, virksomhed og investering, hus og bil. Tag én ad gangen.</p>
+<p class="iv-guide">Fanen <b>Investér</b> regner automatisk ud, hvad en månedlig opsparing kan vokse til, hvad et aktiekøb koster (kurtage, udbytte, gevinst ved salg), og viser de officielle hjemmesider for verdens børser, din region først (Nasdaq København, New York…). Det er information til at lære, ikke personlig rådgivning.</p>
+
+<h2 id="abonnement">9. Abonnementet</h2>
+<ul><li>Du får <b>14 ugers gratis prøveperiode</b> (cirka 3 måneder) med alle funktioner.</li><li>Derefter giver månedsabonnementet dig lov til at fortsætte med at ændre dine data. Uden abonnement <b>er dine data stadig synlige</b>; intet går tabt.</li><li>For at abonnere: fanen <b>Abonnement</b>, derefter <b>Abonner</b>. Betalingen går via Google Play eller App Store.</li><li>Ny telefon? Tryk på <b>Gendan mine køb</b>.</li><li>For at opsige: Google Play eller App Store, menuen <b>Abonnementer</b>.</li></ul>
+
+<h2 id="questions">10. Ofte stillede spørgsmål</h2>
+<h3>Hvor gemmes mine data?</h3>
+<p>På din enhed. Husk at tage en sikkerhedskopi (<b>Kopier mine data</b>) en gang imellem.</p>
+<h3>Min indtægt ændrer sig hver måned. Hvad gør jeg?</h3>
+<p>Skriv et gennemsnit og ret det i begyndelsen af hver måned.</p>
+<h3>Hvad betyder »20 % opsparing«?</h3>
+<p>Af 100 kroner, du tjener, lægger du 20 til side. Er det for svært, så start med 5 eller 10 % og øg lidt ad gangen.</p>
+<h3>Er prognoserne garanteret?</h3>
+<p>Nej. Det er skøn, som går ud fra, at du sparer det samme op hver måned.</p>
+</main>
+</body>
+</html>

@@ -342,3 +342,67 @@
 341|Meta
 342|Real
 343|{n} semanas de teste gratuito, depois {p}.
+344|Conversor de moedas
+345|Inverter
+346|Xitique
+347|Grupos de poupança: xitique, likelemba, chilimba
+348|Organize o seu grupo de poupança: os membros, a ordem das voltas e as contribuições de cada volta. Esta parte é independente do seu orçamento.
+349|Nome do grupo
+350|Contribuição por membro
+351|Data da 1.ª volta
+352|Criar o grupo
+353|Ainda não há grupos. Crie um acima.
+354|Apagar este grupo
+355|Membros e ordem das voltas
+356|Nome do membro
+357|Adicionar o membro
+358|Sortear a ordem
+359|Volta
+360|Valor da volta
+361|recolhido
+362|falta pagar
+363|Volta anterior
+364|Volta seguinte
+365|Xitique do bairro
+366|Recebido
+367|Subir
+368|Descer
+369|Adicione pelo menos dois membros.
+370|Volta {n} de {m}
+371|Recebe: {w}
+372|Pagaram: {n} de {m}
+373|Grupo apagado
+374|Membro apagado
+375|Ordem sorteada
+376|De
+377|Para
+378|Investir
+379|Investir na bolsa
+380|Informação para aprender, não aconselhamento pessoal: as cotações sobem e descem, e pode perder parte do dinheiro investido. Invista apenas o dinheiro de que não vai precisar antes de 5 anos, depois de ter o seu fundo de emergência.
+381|Simulador de investimento
+382|Montante inicial
+383|Contribuição mensal
+384|Duração (anos)
+385|Valor estimado no fim
+386|Total investido
+387|Ganhos estimados
+388|Calculadora de compra de ações
+389|Preço de uma ação
+390|Número de ações
+391|Comissão da corretora (%)
+392|Dividendo por ação por ano
+393|Preço de venda pretendido
+394|Custo total da compra
+395|Dividendos por ano
+396|Rendimento do dividendo
+397|Ganho ou perda na venda
+398|Bolsas do mundo
+399|A sua região primeiro. As ligações abrem o site oficial de cada bolsa: cotações do dia, empresas cotadas, corretoras autorizadas.
+400|Como escolher uma empresa
+401|Invista no que compreende: como é que a empresa ganha dinheiro?
+402|Veja se as vendas e os lucros sobem há vários anos.
+403|Uma empresa pouco endividada que paga dividendos regulares costuma ser mais sólida.
+404|Não ponha tudo numa só empresa: reparta por várias empresas e setores, ou compre um fundo de índice.
+405|Use apenas uma corretora autorizada pela autoridade dos mercados do seu país.
+406|Pense a longo prazo (5 anos ou mais) e invista um pouco todos os meses, mesmo quando as cotações descem.
+407|Fuja de promessas de ganhos garantidos e nunca peça emprestado para comprar ações.

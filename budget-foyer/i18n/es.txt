@@ -342,3 +342,67 @@
 341|Objetivo
 342|Real
 343|{n} semanas de prueba gratuita, luego {p}.
+344|Conversor de monedas
+345|Invertir
+346|Tanda
+347|Tandas: likelemba, chilimba, ikimina
+348|Organice su grupo de ahorro: los miembros, el orden de los turnos y las cuotas de cada turno. Esta parte es independiente de su presupuesto.
+349|Nombre del grupo
+350|Cuota por miembro
+351|Fecha del 1.er turno
+352|Crear la tanda
+353|Todavía no hay tandas. Cree una arriba.
+354|Borrar esta tanda
+355|Miembros y orden de los turnos
+356|Nombre del miembro
+357|Añadir el miembro
+358|Sortear el orden
+359|Turno
+360|Bolsa del turno
+361|recaudado
+362|falta por pagar
+363|Turno anterior
+364|Turno siguiente
+365|Tanda del barrio
+366|Recibido
+367|Subir
+368|Bajar
+369|Añada al menos dos miembros.
+370|Turno {n} de {m}
+371|Recibe: {w}
+372|Han pagado: {n} de {m}
+373|Tanda borrada
+374|Miembro borrado
+375|Orden sorteado
+376|De
+377|A
+378|Invertir
+379|Invertir en bolsa
+380|Información para aprender, no consejos personalizados: los precios suben y bajan, y puede perder parte del dinero invertido. Invierta solo el dinero que no necesitará antes de 5 años, después de tener su fondo de emergencia.
+381|Simulador de inversión
+382|Importe inicial
+383|Aporte mensual
+384|Duración (años)
+385|Valor estimado al final
+386|Total aportado
+387|Ganancias estimadas
+388|Calculadora de compra de acciones
+389|Precio de una acción
+390|Número de acciones
+391|Comisión del bróker (%)
+392|Dividendo por acción al año
+393|Precio de venta previsto
+394|Costo total de la compra
+395|Dividendos al año
+396|Rentabilidad por dividendo
+397|Ganancia o pérdida en la venta
+398|Bolsas del mundo
+399|Su región primero. Los enlaces abren el sitio oficial de cada bolsa: precios del día, empresas cotizadas, brókers autorizados.
+400|Cómo elegir una empresa
+401|Invierta en lo que entiende: ¿cómo gana dinero la empresa?
+402|Mire si las ventas y los beneficios suben desde hace varios años.
+403|Una empresa poco endeudada que paga un dividendo regular suele ser más sólida.
+404|No lo ponga todo en una sola empresa: reparta entre varias empresas y sectores, o compre un fondo indexado.
+405|Use solo un bróker autorizado por la autoridad de mercados de su país.
+406|Piense a largo plazo (5 años o más) e invierta un poco cada mes, incluso cuando bajan los precios.
+407|Huya de las promesas de ganancias garantizadas y nunca pida prestado para comprar acciones.

@@ -342,3 +342,67 @@
 341|Doel
 342|Werkelijk
 343|{n} weken gratis proberen, daarna {p}.
+344|Valutacalculator
+345|Omdraaien
+346|Spaargroep
+347|Spaargroepen: likelemba, chilimba, ikimina
+348|Organiseer uw spaargroep: de leden, de volgorde van de beurten en de inleg per beurt. Dit deel staat los van uw budget.
+349|Naam van de groep
+350|Inleg per lid
+351|Datum van de 1e beurt
+352|Groep aanmaken
+353|Nog geen spaargroep. Maak er hierboven een aan.
+354|Deze groep wissen
+355|Leden en volgorde van de beurten
+356|Naam van het lid
+357|Lid toevoegen
+358|Volgorde loten
+359|Beurt
+360|Pot van deze beurt
+361|opgehaald
+362|nog te betalen
+363|Vorige beurt
+364|Volgende beurt
+365|Spaargroep uit de buurt
+366|Ontvangen
+367|Omhoog
+368|Omlaag
+369|Voeg minstens twee leden toe.
+370|Beurt {n} van {m}
+371|Ontvanger: {w}
+372|Betaald: {n} van {m}
+373|Groep gewist
+374|Lid gewist
+375|Volgorde geloot
+376|Van
+377|Naar
+378|Beleggen
+379|Beleggen op de beurs
+380|Informatie om te leren, geen persoonlijk advies: koersen gaan op en neer, en u kunt een deel van het belegde geld verliezen. Beleg alleen geld dat u de komende 5 jaar niet nodig hebt, nadat u een noodfonds hebt.
+381|Beleggingssimulator
+382|Startbedrag
+383|Inleg per maand
+384|Looptijd (jaren)
+385|Geschatte eindwaarde
+386|Totaal ingelegd
+387|Geschatte winst
+388|Rekenhulp aandelenaankoop
+389|Prijs van één aandeel
+390|Aantal aandelen
+391|Kosten van de broker (%)
+392|Dividend per aandeel per jaar
+393|Beoogde verkoopprijs
+394|Totale kosten van de aankoop
+395|Dividend per jaar
+396|Dividendrendement
+397|Winst of verlies bij verkoop
+398|Beurzen van de wereld
+399|Uw regio eerst. De links openen de officiële site van elke beurs: koersen van vandaag, genoteerde bedrijven, erkende brokers.
+400|Hoe kies je een bedrijf
+401|Beleg in wat u begrijpt: hoe verdient het bedrijf zijn geld?
+402|Kijk of omzet en winst al enkele jaren stijgen.
+403|Een bedrijf met weinig schulden dat regelmatig dividend betaalt, is meestal sterker.
+404|Zet niet alles op één bedrijf: spreid over meerdere bedrijven en sectoren, of koop een indexfonds.
+405|Gebruik alleen een broker die erkend is door de toezichthouder van uw land.
+406|Denk op lange termijn (5 jaar of meer) en beleg elke maand een beetje, ook als de koersen dalen.
+407|Vlucht voor beloftes van gegarandeerde winst en leen nooit geld om aandelen te kopen.

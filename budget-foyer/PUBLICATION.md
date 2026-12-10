@@ -1,4 +1,4 @@
-# Publier Budget du foyer sur le web, Google Play et l'App Store
+# Publier Kibo (Budget du foyer) sur le web, Google Play et l'App Store
 
 Ce dossier contient tout ce qu'il faut pour diffuser l'application de trois façons :
 
@@ -14,13 +14,13 @@ Ce dossier contient tout ce qu'il faut pour diffuser l'application de trois faç
 budget-foyer/
   app/                     l'application (une seule page, fonctionne hors ligne)
     index.html             l'application
-    guide*.html            guides d'utilisation en 6 langues (aussi en PDF)
+    guide*.html            guides d'utilisation en 20 langues (aussi en PDF)
     manifest.webmanifest   rend l'application installable
     sw.js                  fonctionnement sans internet
     i18n.js                traductions (généré par i18n/build.py)
     fonts/                 police incluse, pour fonctionner sans internet
-  i18n/                    textes de chaque langue (15 langues)
-  guide/                   textes des guides (6 langues) ; python3 guide/build.py
+  i18n/                    textes de chaque langue (20 langues)
+  guide/                   textes des guides (20 langues) ; python3 guide/build.py
     icons/                 icônes
   android/                 projet Android Studio (généré par Capacitor)
   ios/                     projet Xcode (généré par Capacitor)
@@ -76,7 +76,7 @@ npx cap sync
    npm run android
    ```
 3. Dans Android Studio : **Build → Generate Signed App Bundle**. Créez une clé de signature (fichier `.jks`) et **gardez-la précieusement, hors du dépôt**. Vous obtenez un fichier `.aab`.
-4. Dans Play Console : **Créer une application**, nom « Budget du foyer », langue français, application gratuite (avec achats intégrés).
+4. Dans Play Console : **Créer une application**, nom « Kibo : budget et tontine », langue français, application gratuite (avec achats intégrés).
 5. **Monétiser → Produits → Abonnements** : créez l'abonnement avec l'identifiant `budget_foyer_mensuel`, une offre de base mensuelle à renouvellement automatique, et le prix par pays. Ne créez pas d'offre d'essai dans la boutique : les 14 semaines gratuites sont déjà données par l'application, et le paiement commence dès l'abonnement.
 6. Remplissez la fiche : description, captures d'écran (téléphone et tablette), icône 512 px (`app/icons/icon-512.png`), règles de confidentialité, classification du contenu, section « Sécurité des données » (les données restent sur l'appareil, aucune collecte).
 7. Envoyez le `.aab` en **test interne**, testez l'achat avec un compte testeur, puis passez en production.
@@ -98,13 +98,15 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
 
 ## 6. Textes prêts pour les fiches des boutiques
 
-**Nom** : Budget du foyer : épargne et dépenses
+**Nom** : Kibo : budget, épargne, tontine
+
+> Avant de publier, vérifiez que le nom « Kibo » est libre dans les boutiques et comme marque (INPI, OMPI / WIPO Global Brand Database, EUIPO, USPTO) dans vos pays cibles. Si ce n'est pas le cas, autres noms proposés : **Kuza** (« grandir » en kiswahili) ou **Akiba** (« épargne » en kiswahili).
 
 **Description courte (80 caractères)** : Gérez l'argent de la maison, épargnez pour vos projets, conseils inclus.
 
 **Description complète** :
 
-> Budget du foyer est l'application simple pour gérer l'argent de toute la famille.
+> Kibo est l'application simple pour gérer l'argent de toute la famille.
 >
 > • Notez vos revenus (salaire, loyers perçus, business) et vos dépenses (nourriture, eau, électricité, communication, loyer, domestiques, frais scolaires, voyages, aide à la famille), par jour, mois, trimestre ou année.
 > • L'application calcule automatiquement vos totaux et ce que vous pouvez épargner.
@@ -130,7 +132,7 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
 - [ ] Brancher un validateur de reçus (`ABO.validateur`), par exemple RevenueCat (gratuit jusqu'à un certain chiffre d'affaires) ou iaptic.
 - [ ] Faire un achat test sur Android (compte testeur) et sur iPhone (Sandbox ou TestFlight).
 - [ ] Changer `VERSION` dans `app/sw.js` à chaque mise à jour web.
-- [ ] Faire relire les traductions par une personne de langue maternelle, surtout kinyarwanda, kirundi, lingala, kiswahili, hindi et arabe (fichiers `i18n/*.txt` puis `python3 i18n/build.py` ; guides `guide/*.html` puis `python3 guide/build.py`).
+- [ ] Faire relire les traductions par une personne de langue maternelle, surtout kinyarwanda, kirundi, lingala, kiswahili, hindi, arabe, japonais, coréen et les langues nordiques (fichiers `i18n/*.txt` puis `python3 i18n/build.py` ; guides `guide/*.html` puis `python3 guide/build.py`).
 - [ ] Choisir un prix par pays dans Play Console et App Store Connect (voir MARKETING.md, partie 5).
 - [ ] Déclarer dans la fiche « Sécurité des données » que l'application contacte open.er-api.com pour les taux de change (aucune donnée personnelle envoyée).
 - [ ] Dans Play Console et App Store Connect, ajouter les fiches en anglais et en kiswahili, au minimum.

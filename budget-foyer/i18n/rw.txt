@@ -342,3 +342,67 @@
 341|Intego
 342|Ibyabaye
 343|Ibyumweru {n} byo kugerageza ku buntu, hanyuma {p}.
+344|Guhindura amafaranga
+345|Guhinduranya
+346|Ikimina
+347|Ibimina: likelemba, chilimba, ikimina
+348|Tegura ikimina cyawe: abanyamuryango, uko bakurikirana ku nshuro, n'imisanzu ya buri nshuro. Iki gice ntaho gihuriye n'ingengo y'imari yawe.
+349|Izina ry'itsinda
+350|Umusanzu wa buri munyamuryango
+351|Itariki y'inshuro ya mbere
+352|Kurema ikimina
+353|Nta kimina kirabaho. Kirema hejuru.
+354|Gusiba iki kimina
+355|Abanyamuryango n'uko bakurikirana
+356|Izina ry'umunyamuryango
+357|Kongeramo umunyamuryango
+358|Gutombora uko bakurikirana
+359|Inshuro
+360|Amafaranga y'iyi nshuro
+361|byakusanyijwe
+362|bisigaye gutangwa
+363|Inshuro ibanza
+364|Inshuro ikurikira
+365|Ikimina cy'umudugudu
+366|Yahawe
+367|Kuzamura
+368|Kumanura
+369|Ongeramo nibura abanyamuryango babiri.
+370|Inshuro {n} kuri {m}
+371|Uhabwa: {w}
+372|Batanze: {n} kuri {m}
+373|Ikimina cyasibwe
+374|Umunyamuryango yasibwe
+375|Uko bakurikirana byatombowe
+376|Kuva
+377|Kugera
+378|Gushora imari
+379|Gushora imari ku isoko ry'imigabane
+380|Amakuru yo kwiga, si inama yihariye: ibiciro birazamuka bikamanuka, kandi ushobora gutakaza igice cy'amafaranga washoye. Shora gusa amafaranga utazakenera mbere y'imyaka 5, umaze kugira amafaranga y'ingoboka.
+381|Kugereranya ishoramari
+382|Amafaranga yo gutangiza
+383|Ayo ushyiramo buri kwezi
+384|Igihe (imyaka)
+385|Agaciro gateganyijwe ku iherezo
+386|Ayo washyizemo yose
+387|Inyungu iteganyijwe
+388|Kubara kugura imigabane
+389|Igiciro cy'umugabane umwe
+390|Umubare w'imigabane
+391|Amafaranga y'umuhuza (%)
+392|Inyungu ku mugabane ku mwaka
+393|Igiciro wifuza kugurishirizaho
+394|Igiciro cyose cyo kugura
+395|Inyungu ku mwaka
+396|Ijanisha ry'inyungu
+397|Inyungu cyangwa igihombo ugurishije
+398|Amasoko y'imigabane ku isi
+399|Akarere kawe mbere. Imiyoboro ifungura urubuga rwemewe rwa buri soko: ibiciro by'uyu munsi, ibigo byanditswe, abahuza bemewe.
+400|Uko wahitamo ikigo
+401|Shora mu byo wumva: ikigo kibona amafaranga gute?
+402|Reba niba ibyo kigurisha n'inyungu bimaze imyaka myinshi byiyongera.
+403|Ikigo gifite umwenda muke kandi gitanga inyungu buri gihe akenshi kiba gikomeye.
+404|Ntushyire byose mu kigo kimwe: gabanya mu bigo n'inzego bitandukanye, cyangwa ugure ikigega gikurikira isoko ryose.
+405|Koresha gusa umuhuza wemewe n'ikigo gishinzwe amasoko y'imari mu gihugu cyawe.
+406|Tekereza igihe kirekire (imyaka 5 no kurenga) kandi ushore bike buri kwezi, n'iyo ibiciro bimanutse.
+407|Hunga amasezerano y'inyungu yizewe, kandi ntukigere uguza ngo ugure imigabane.

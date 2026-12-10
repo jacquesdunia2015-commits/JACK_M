@@ -342,3 +342,67 @@
 341|Ziel
 342|Ist
 343|{n} Wochen kostenlos testen, danach {p}.
+344|Währungsrechner
+345|Tauschen
+346|Spargruppe
+347|Spargruppen: Likelemba, Chilimba, Ikimina
+348|Organisieren Sie Ihre Spargruppe: die Mitglieder, die Reihenfolge der Runden und die Beiträge jeder Runde. Dieser Teil ist von Ihrem Budget unabhängig.
+349|Name der Gruppe
+350|Beitrag pro Mitglied
+351|Datum der 1. Runde
+352|Gruppe erstellen
+353|Noch keine Spargruppe. Erstellen Sie oben eine.
+354|Diese Gruppe löschen
+355|Mitglieder und Reihenfolge der Runden
+356|Name des Mitglieds
+357|Mitglied hinzufügen
+358|Reihenfolge auslosen
+359|Runde
+360|Topf dieser Runde
+361|gesammelt
+362|noch zu zahlen
+363|Vorherige Runde
+364|Nächste Runde
+365|Spargruppe im Viertel
+366|Erhalten
+367|Nach oben
+368|Nach unten
+369|Fügen Sie mindestens zwei Mitglieder hinzu.
+370|Runde {n} von {m}
+371|Empfänger: {w}
+372|Bezahlt: {n} von {m}
+373|Gruppe gelöscht
+374|Mitglied gelöscht
+375|Reihenfolge ausgelost
+376|Von
+377|Nach
+378|Anlegen
+379|An der Börse anlegen
+380|Informationen zum Lernen, keine persönliche Beratung: Kurse steigen und fallen, und Sie können einen Teil des angelegten Geldes verlieren. Legen Sie nur Geld an, das Sie 5 Jahre lang nicht brauchen, und erst nach dem Notgroschen.
+381|Anlagerechner
+382|Startbetrag
+383|Monatliche Einzahlung
+384|Dauer (Jahre)
+385|Geschätzter Endwert
+386|Insgesamt eingezahlt
+387|Geschätzte Gewinne
+388|Aktienkauf-Rechner
+389|Preis einer Aktie
+390|Anzahl Aktien
+391|Gebühren des Brokers (%)
+392|Dividende je Aktie und Jahr
+393|Angestrebter Verkaufspreis
+394|Gesamtkosten des Kaufs
+395|Dividenden pro Jahr
+396|Dividendenrendite
+397|Gewinn oder Verlust beim Verkauf
+398|Börsen der Welt
+399|Ihre Region zuerst. Die Links öffnen die offizielle Seite jeder Börse: Tageskurse, gelistete Unternehmen, zugelassene Broker.
+400|Wie man ein Unternehmen auswählt
+401|Investieren Sie in das, was Sie verstehen: Wie verdient das Unternehmen sein Geld?
+402|Prüfen Sie, ob Umsatz und Gewinn seit mehreren Jahren steigen.
+403|Ein wenig verschuldetes Unternehmen mit regelmäßiger Dividende ist meist solider.
+404|Setzen Sie nicht alles auf ein Unternehmen: Streuen Sie über mehrere Firmen und Branchen oder kaufen Sie einen Indexfonds.
+405|Nutzen Sie nur einen Broker, der von der Finanzaufsicht Ihres Landes zugelassen ist.
+406|Denken Sie langfristig (5 Jahre und mehr) und legen Sie jeden Monat etwas an, auch wenn die Kurse fallen.
+407|Meiden Sie Versprechen garantierter Gewinne und leihen Sie nie Geld, um Aktien zu kaufen.

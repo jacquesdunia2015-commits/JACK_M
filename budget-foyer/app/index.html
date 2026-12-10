@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Budget du foyer</title>
-<meta name="claude:search" content="Application de budget familial en 15 langues (français, anglais, kinyarwanda, kiswahili, lingala, kirundi, espagnol, portugais, italien, allemand, néerlandais, russe, chinois, hindi, arabe), utilisable hors ligne : on y saisit ses revenus (salaire, loyers perçus, business) et ses dépenses du ménage par jour, mois, trimestre ou année. Elle calcule les totaux, le pourcentage à épargner, répartit l'épargne entre projets (business, études, véhicule, maison) et projette l'épargne sur 1, 3 et 5 ans. Carnet de comptes sobre sur fond pierre, avec barres et courbe de croissance.">
+<title>Kibo · Budget du foyer</title>
+<meta name="claude:search" content="Kibo, application de budget familial en 20 langues (français, anglais, kinyarwanda, kiswahili, lingala, kirundi, espagnol, portugais, italien, allemand, néerlandais, russe, chinois, hindi, arabe, japonais, coréen, suédois, norvégien, danois), utilisable hors ligne, avec convertisseur de monnaies, tontines et simulateurs d'investissement : on y saisit ses revenus (salaire, loyers perçus, business) et ses dépenses du ménage par jour, mois, trimestre ou année. Elle calcule les totaux, le pourcentage à épargner, répartit l'épargne entre projets (business, études, véhicule, maison) et projette l'épargne sur 1, 3 et 5 ans. Carnet de comptes sobre sur fond pierre, avec barres et courbe de croissance.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -120,6 +120,33 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-size:14px;
 @keyframes tkr{to{transform:translateX(50%)}}
 @keyframes tks{to{background-position:-200% 0}}
 @keyframes tkp{70%{box-shadow:0 0 0 7px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
+.conv{background:var(--panel);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.cv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cv-h{font-size:14px;margin-inline-end:4px}
+.cv input{width:8.5em;flex:none}
+.cv select{width:auto;max-width:15em;flex:1 1 9em}
+.cv-sw{min-width:44px;padding:8px 10px;background:transparent;color:var(--ink)}
+.cv output{font-size:20px;font-weight:700;white-space:nowrap;color:var(--brick)}
+.cv-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:14px}
+@media(max-width:620px){.cv{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:6px}.cv-h{grid-column:1/-1;font-size:13px}.cv input{width:100%;grid-column:1/-1}.cv select{max-width:none;min-height:40px;font-size:15px}.cv output{grid-column:1/-1;font-size:18px}.cv-q{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.cv-q button{flex:none}}
+#tmT td{padding-block:4px}#tmT button.x{min-width:38px;padding:6px}
+.cv-q button{min-height:34px;padding:4px 10px;font-size:14px;background:transparent;color:var(--ink);border-color:var(--line)}
+.cv-q button.on{border-color:var(--ink);font-weight:700}
+.cv-q .r{color:var(--soft)}
+.cv-q .r b{color:var(--ink)}
+.exch{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:8px;margin-top:12px}
+.exch a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;background:var(--bg)}
+.exch a:hover{border-color:var(--brick)}
+.exch a.me{border:2px solid var(--brick)}
+.exch b{display:block}
+.exch span{font-size:13px;color:var(--soft)}
+#investir .kpis,#tRound .kpis{grid-template-columns:repeat(auto-fit,minmax(11em,1fr))}#investir .kpis b,#tRound .kpis b{font-size:clamp(20px,2.2vw,26px);white-space:normal;overflow-wrap:anywhere}
+.warn{background:var(--wash);border-inline-start:4px solid var(--brick);padding:10px 14px;border-radius:4px;font-size:15px}
+.ton-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(12em,1fr));gap:6px 14px;margin-top:10px}
+.ton-r label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
+.ton-r input{width:22px;min-height:22px}
+.ton-me td:first-child{font-weight:700}
+tr.ton-now td{background:color-mix(in srgb,var(--brick) 10%,transparent)}
 @media (prefers-reduced-motion:reduce){.tk{animation:none}.tk-w{overflow-x:auto}.tk b{animation:none}}
 .range input{flex:1;width:auto}
 input[type=range]{accent-color:var(--brick);padding:0;border:0;background:transparent}
@@ -138,6 +165,7 @@ footer{font-size:14px;color:var(--soft)}
 .themes summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px;list-style-position:inside}
 .themes ul{margin:0 0 14px;padding-inline-start:1.1em}
 .themes li{margin:8px 0}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand img{border-radius:10px;flex:none}.brand small{font-size:.42em;font-weight:500;color:var(--soft);letter-spacing:0}
 .debt-done td{opacity:.5;text-decoration:line-through}
 .plan{border:2px solid var(--ink);border-radius:10px;padding:18px;display:grid;gap:8px}
 .plan .price{font-size:clamp(32px,6vw,44px);font-weight:700;line-height:1}
@@ -182,7 +210,7 @@ th,td{padding:6px 4px}
 <div class="wrap">
 <div class="top">
 <div>
-<h1>Budget du foyer</h1>
+<h1 class="brand"><img src="icons/icon.svg" alt="" width="44" height="44">Kibo <small>Budget du foyer</small></h1>
 <p class="muted">Revenus, dépenses du ménage et épargne pour vos projets, calculés automatiquement.</p>
 </div>
 <div class="bar" style="margin:0">
@@ -194,6 +222,14 @@ th,td{padding:6px 4px}
 </div>
 </header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
+<div class="conv"><div class="wrap cv">
+<b class="cv-h">Convertisseur de monnaies</b>
+<input type="number" id="cvA" min="0" step="any" inputmode="decimal" aria-label="Montant">
+<select id="cvF" aria-label="De"></select>
+<button class="cv-sw" id="cvS" aria-label="Inverser" title="Inverser">⇄</button>
+<select id="cvT" aria-label="Vers"></select>
+<output id="cvR" for="cvA cvF cvT" aria-live="polite"></output>
+</div><div class="wrap cv-q" id="cvQ"></div></div>
 <div id="banner" hidden><span id="bannerT"></span><button id="bannerB">Voir l'abonnement</button></div>
 <div class="sum" aria-live="polite">
 <div class="wrap">
@@ -205,7 +241,7 @@ th,td{padding:6px 4px}
 <main class="band" style="padding-top:8px">
 <div class="wrap">
 <nav id="tabs">
-<a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#conseils">Conseils</a><a href="#compte">Abonnement</a>
+<a href="#bilan">Bilan</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Épargne</a><a href="#dettes">Dettes</a><a href="#tontine">Tontine</a><a href="#investir">Investir</a><a href="#conseils">Conseils</a><a href="#compte">Abonnement</a>
 </nav>
 <div id="sampleBar" class="sample" hidden><span>Les montants affichés sont un exemple. Remplacez-les par les vôtres, ou partez d'un budget vide.</span><button id="clearSample">Commencer avec un budget vide</button></div>
 
@@ -336,6 +372,77 @@ th,td{padding:6px 4px}
 </div>
 </section>
 
+<section id="tontine" hidden>
+<div class="grid2b">
+<div class="panel">
+<h2>Tontines : likelemba, chilimba, ikimina</h2>
+<p class="note">Organisez votre groupe d'épargne : les membres, l'ordre des tours et les cotisations de chaque tour. Cette partie est indépendante de votre budget.</p>
+<details id="tNew" open style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">+ <span>Créer la tontine</span></summary>
+<form id="tForm" class="fields" style="margin-top:6px">
+<label>Nom du groupe<input id="tName" required placeholder="Likelemba du quartier"></label>
+<label>Cotisation par membre<input type="number" id="tAmt" min="0" step="any" required></label>
+<label>Fréquence<select id="tFreq"><option value="semaine">par semaine</option><option value="mois" selected>par mois</option></select></label>
+<label>Date du 1er tour<input type="date" id="tStart" required></label>
+<button type="submit" style="align-self:end">Créer la tontine</button>
+</form></details>
+<p class="muted" id="tNone">Aucune tontine pour l'instant. Créez-en une ci-dessus.</p>
+<div id="tGroup" hidden>
+<div class="bar"><select id="tSel" aria-label="Tontine" style="width:auto"></select><button class="ghost" id="tDel">Supprimer cette tontine</button></div>
+<h3 style="margin-top:18px">Membres et ordre des tours</h3>
+<form id="tmForm" class="bar"><input id="tmName" required aria-label="Nom du membre" placeholder="Nom du membre" style="flex:1;width:auto"><button type="submit">Ajouter le membre</button><button type="button" class="ghost" id="tShuf">Tirer l'ordre au sort</button></form>
+<div class="scroll" style="margin-top:10px"><table id="tmT"><thead><tr><th>Tour</th><th>Membre</th><th>Date</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<div class="panel" id="tRound" hidden>
+<h2 id="tRTitle"></h2>
+<p id="tRWho" style="font-size:18px;margin:4px 0"></p>
+<div class="kpis"><div class="s"><b id="tPot">0</b><span>Cagnotte du tour</span></div><div><b id="tGot">0</b><span>collecté</span></div><div><b id="tLeft">0</b><span>reste à verser</span></div></div>
+<p class="note" id="tCount"></p>
+<div class="ton-r" id="tPay"></div>
+<div class="bar"><button class="ghost" id="tPrev">Tour précédent</button><button class="ghost" id="tNext">Tour suivant</button></div>
+</div>
+</div>
+</section>
+
+<section id="investir" hidden>
+<div class="panel" style="margin-top:20px">
+<h2>Investir en bourse</h2>
+<p class="warn">Informations pour apprendre, pas des conseils personnalisés : les cours montent et descendent, et vous pouvez perdre une partie de l'argent placé. N'investissez que l'argent dont vous n'aurez pas besoin avant 5 ans, après avoir constitué votre fonds d'urgence.</p>
+</div>
+<div class="grid2b" style="margin-top:20px">
+<div class="panel">
+<h2>Simulateur de placement</h2>
+<div class="fields" style="margin-top:10px" id="ivF">
+<label>Montant de départ<input type="number" id="ivA" min="0" step="any"></label>
+<label>Versement par mois<input type="number" id="ivM" min="0" step="any"></label>
+<label>Rendement annuel (%)<input type="number" id="ivR" min="0" max="50" step="0.1"></label>
+<label>Durée (années)<input type="number" id="ivY" min="1" max="50" step="1"></label>
+</div>
+<div class="kpis"><div class="s"><b id="ivV">0</b><span>Valeur estimée à la fin</span></div><div><b id="ivP">0</b><span>Total versé</span></div><div><b id="ivG">0</b><span>Gains estimés</span></div></div>
+</div>
+<div class="panel">
+<h2>Calculateur d'achat d'actions</h2>
+<div class="fields" style="margin-top:10px" id="shF">
+<label>Prix d'une action<input type="number" id="shP" min="0" step="any"></label>
+<label>Nombre d'actions<input type="number" id="shN" min="0" step="1"></label>
+<label>Frais du courtier (%)<input type="number" id="shC" min="0" max="20" step="0.1"></label>
+<label>Dividende par action et par an<input type="number" id="shD" min="0" step="any"></label>
+<label>Prix de vente visé<input type="number" id="shS" min="0" step="any"></label>
+</div>
+<div class="scroll" style="margin-top:12px"><table id="shT"><tbody></tbody></table></div>
+</div>
+</div>
+<div class="panel" style="margin-top:20px">
+<h2>Bourses du monde</h2>
+<p class="note">Votre région en premier. Les liens ouvrent le site officiel de chaque bourse : cours du jour, sociétés cotées, courtiers agréés.</p>
+<div class="exch" id="exch"></div>
+</div>
+<div class="panel" style="margin-top:20px">
+<h2>Comment choisir une entreprise</h2>
+<ul class="advice" id="ivTips"></ul>
+</div>
+</section>
+
 <section id="conseils" hidden>
 <div class="panel" style="margin-top:20px">
 <h2>Conseils pour bien gérer l'argent du foyer</h2>
@@ -388,11 +495,12 @@ th,td{padding:6px 4px}
 {
 /* ---- langues ---- */
 const LANGS=[['fr','Français','fr-FR','fr-FR'],['en','English','en-US','en-US'],['rw','Ikinyarwanda','rw-RW','fr-FR'],['sw','Kiswahili','sw-TZ','en-US'],['ln','Lingála','ln-CD','fr-FR'],['rn','Ikirundi','rn-BI','fr-FR'],
- ['es','Español','es-ES','es-ES'],['pt','Português','pt-PT','pt-PT'],['it','Italiano','it-IT','it-IT'],['de','Deutsch','de-DE','de-DE'],['nl','Nederlands','nl-NL','nl-NL'],['ru','Русский','ru-RU','ru-RU'],['zh','中文','zh-CN','zh-CN'],['hi','हिन्दी','hi-IN','en-IN'],['ar','العربية','ar-u-nu-latn','ar-u-nu-latn']];
+ ['es','Español','es-ES','es-ES'],['pt','Português','pt-PT','pt-PT'],['it','Italiano','it-IT','it-IT'],['de','Deutsch','de-DE','de-DE'],['nl','Nederlands','nl-NL','nl-NL'],['ru','Русский','ru-RU','ru-RU'],['zh','中文','zh-CN','zh-CN'],['hi','हिन्दी','hi-IN','en-IN'],['ar','العربية','ar-u-nu-latn','ar-u-nu-latn'],
+ ['ja','日本語','ja-JP','ja-JP'],['ko','한국어','ko-KR','ko-KR'],['sv','Svenska','sv-SE','sv-SE'],['nb','Norsk','nb-NO','nb-NO'],['da','Dansk','da-DK','da-DK']];
 const RTL=['ar'];
 const LK='budget-foyer-langue';
 let LANG;try{LANG=localStorage.getItem(LK)}catch(e){}
-if(!LANGS.some(l=>l[0]===LANG)){const nav=(navigator.languages||[navigator.language||'fr']).map(x=>String(x).slice(0,2).toLowerCase());LANG=(nav.find(x=>LANGS.some(l=>l[0]===x)))||'fr'}
+if(!LANGS.some(l=>l[0]===LANG)){const nav=(navigator.languages||[navigator.language||'fr']).map(x=>{x=String(x).slice(0,2).toLowerCase();return x==='no'||x==='nn'?'nb':x});LANG=(nav.find(x=>LANGS.some(l=>l[0]===x)))||'fr'}
 const I=window.I18N||{ids:{},fr:{}};
 const T=(s,v)=>{const id=I.ids[s];let r=(id&&I[LANG]&&I[LANG][id])||s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);return r};
 const LOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[2];
@@ -404,21 +512,26 @@ const dfmt=(d,o)=>{try{return d.toLocaleDateString(LOC(),o)}catch(e){return d.to
 const CUR={USD:['$',1,1],CDF:['FC',2850,1],EUR:['€',.92,1.7],XAF:['FCFA',600,.9],XOF:['FCFA',600,.9],RWF:['FRw',1400,1],BIF:['FBu',2950,1],TZS:['TSh',2600,1],KES:['KSh',129,1],UGX:['USh',3700,1],
  AOA:['Kz',900,1],MZN:['MT',64,1],NGN:['₦',1550,.8],GHS:['GH₵',12,1],ZAR:['R',18,1.2],ZMW:['K',27,1],GNF:['FG',8600,.8],MAD:['DH',9.8,.6],DZD:['DA',135,.5],TND:['DT',3.1,.5],EGP:['E£',50,.4],
  GBP:['£',.78,1.8],CHF:['CHF',.88,2.4],CAD:['CA$',1.38,1.7],AUD:['A$',1.52,1.8],MXN:['MX$',18.5,.8],COP:['COL$',4100,.7],ARS:['AR$',1200,.7],PEN:['S/',3.7,.7],CLP:['CLP',950,.9],BRL:['R$',5.5,.8],
- RUB:['₽',90,.8],CNY:['¥',7.2,.9],INR:['₹',86,.5],SAR:['SAR',3.75,1.5],AED:['AED',3.67,1.6]};
+ RUB:['₽',90,.8],CNY:['¥',7.2,.9],INR:['₹',86,.5],SAR:['SAR',3.75,1.5],AED:['AED',3.67,1.6],
+ JPY:['¥',150,1.4],KRW:['₩',1380,1.3],SEK:['kr',10.5,1.9],NOK:['kr',10.8,2.1],DKK:['kr',6.9,1.9],
+ KWD:['KD',.31,1.5],QAR:['QR',3.64,1.6],JOD:['JD',.71,.8],TRY:['₺',34,.7],ILS:['₪',3.7,1.7],PKR:['Rs',280,.4],BDT:['Tk',120,.4],IDR:['Rp',16000,.5],PHP:['₱',58,.5],THB:['฿',35,.6],SGD:['S$',1.35,1.7],HKD:['HK$',7.8,1.6],NZD:['NZ$',1.65,1.7],
+ ETB:['Br',120,.5],MWK:['MK',1750,.6],SSP:['SSP',1300,.6],SDG:['SDG',600,.5],MGA:['Ar',4500,.6],MUR:['Rs',46,.8],SCR:['SR',14,1.2],CVE:['Esc',100,.8],STN:['Db',22,.8],PLN:['zł',4,1],CZK:['Kč',23,1],HUF:['Ft',360,.9],RON:['lei',4.6,.8],UAH:['₴',41,.5]};
 // pays → monnaie
 const CC={CD:'CDF',CG:'XAF',CM:'XAF',GA:'XAF',TD:'XAF',CF:'XAF',GQ:'XAF',SN:'XOF',CI:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',TG:'XOF',BJ:'XOF',GW:'XOF',GN:'GNF',RW:'RWF',BI:'BIF',TZ:'TZS',KE:'KES',UG:'UGX',
  AO:'AOA',MZ:'MZN',NG:'NGN',GH:'GHS',ZA:'ZAR',ZM:'ZMW',ZW:'USD',MA:'MAD',DZ:'DZD',TN:'TND',EG:'EGP',FR:'EUR',BE:'EUR',LU:'EUR',IE:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',DE:'EUR',AT:'EUR',NL:'EUR',
- CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED'};
+ CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED',JP:'JPY',KR:'KRW',SE:'SEK',NO:'NOK',DK:'DKK',FI:'EUR',KW:'KWD',QA:'QAR',JO:'JOD',TR:'TRY',IL:'ILS',PK:'PKR',BD:'BDT',ID:'IDR',PH:'PHP',TH:'THB',SG:'SGD',HK:'HKD',NZ:'NZD',ET:'ETB',MW:'MWK',SS:'SSP',SD:'SDG',MG:'MGA',MU:'MUR',SC:'SCR',CV:'CVE',ST:'STN',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',UA:'UAH'};
 // langue → pays où elle est parlée (w : pays par défaut dans le monde, a : pays par défaut en Afrique)
 const LREG={fr:{c:'FR CD CM CI SN CG GA ML BF NE TG BJ GN TD CF GQ RW BI BE CH LU CA MA DZ TN',w:'FR',a:'CD'},en:{c:'US GB NG GH KE UG TZ ZA ZM ZW RW IN CA AU IE',w:'US',a:'KE'},
  rw:{c:'RW',w:'RW'},sw:{c:'TZ KE UG CD RW BI',w:'TZ'},ln:{c:'CD CG',w:'CD'},rn:{c:'BI',w:'BI'},es:{c:'MX ES CO AR PE CL US GQ',w:'MX',a:'GQ'},pt:{c:'BR PT AO MZ GW',w:'BR',a:'AO'},
- it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD',w:'SA',a:'EG'}};
+ it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD',w:'SA',a:'EG'},
+ ja:{c:'JP',w:'JP'},ko:{c:'KR',w:'KR'},sv:{c:'SE FI',w:'SE'},nb:{c:'NO',w:'NO'},da:{c:'DK',w:'DK'}};
 // fuseau horaire → pays (fonctionne sans internet)
 const TZC={Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:'BI',Dar_es_Salaam:'TZ',Nairobi:'KE',Kampala:'UG',Luanda:'AO',Maputo:'MZ',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',
  Lusaka:'ZM',Harare:'ZW',Douala:'CM',Libreville:'GA',Ndjamena:'TD',Bangui:'CF',Malabo:'GQ',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG','Porto-Novo':'BJ',Conakry:'GN',
  Bissau:'GW',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Luxembourg:'LU',Zurich:'CH',Berlin:'DE',Vienna:'AT',Rome:'IT',Madrid:'ES',Lisbon:'PT',Amsterdam:'NL',
  London:'GB',Dublin:'IE',Moscow:'RU',Kolkata:'IN',Calcutta:'IN',Shanghai:'CN',Riyadh:'SA',Dubai:'AE',Sao_Paulo:'BR',Mexico_City:'MX',Bogota:'CO',Buenos_Aires:'AR',Lima:'PE',Santiago:'CL',
- New_York:'US',Chicago:'US',Denver:'US',Los_Angeles:'US',Toronto:'CA',Montreal:'CA',Vancouver:'CA',Sydney:'AU',Melbourne:'AU'};
+ New_York:'US',Chicago:'US',Denver:'US',Los_Angeles:'US',Toronto:'CA',Montreal:'CA',Vancouver:'CA',Sydney:'AU',Melbourne:'AU',
+ Tokyo:'JP',Seoul:'KR',Stockholm:'SE',Oslo:'NO',Copenhagen:'DK',Helsinki:'FI'};
 /* taux du jour : téléchargés quand il y a internet, gardés pour le hors-ligne ; sinon taux approximatifs ci-dessus */
 const FXK='budget-foyer-taux';let FX=null;try{FX=JSON.parse(localStorage.getItem(FXK))}catch(e){}
 const rate=k=>(FX&&FX.r&&FX.r[k])||(CUR[k]||CUR.USD)[1];
@@ -472,14 +585,14 @@ function sample(cur){cur=CUR[cur]?cur:curFor(LANG);const L=v=>loc(v,cur);
   goals:[['Fonds d\'urgence',20,4500],['Ouvrir un business',30,5000],['Études',15,3000],['Véhicule',15,8000],['Maison',20,30000]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target:L(target),em:i===0})),
   proj:{m1:L(260),m2:L(300),rate:0,grow:0,dispo:L(500)}};
 }
-function blank(cur){return {v:1,sample:false,cur:cur||curFor(LANG),target:20,model:S&&S.model||'50/30/20',custom:S&&S.custom,updated:Date.now(),inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:0,freq:'mois'}],exp:CAT.slice(0,8).map(([cat])=>({id:uid(),cat,name:'',amt:0,freq:cat==='nourriture'||cat==='eau'?'jour':cat==='scolarite'?'trimestre':'mois'})),jr:[],debts:[],goals:[['Fonds d\'urgence',30,0],['Business',25,0],['Études',15,0],['Véhicule',15,0],['Maison',15,0]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),proj:{m1:0,m2:0,rate:0,grow:0,dispo:0}}}
-function norm(s){const d=sample();if(!s||typeof s!=='object')return d;for(const k of ['inc','exp','jr','goals','debts'])if(!Array.isArray(s[k]))s[k]=[];s.proj=Object.assign({m1:0,m2:0,rate:0,grow:0,dispo:0},s.proj||{});if(!CUR[s.cur])s.cur=curFor(LANG);if(!(s.target>0))s.target=20;if(!s.model)s.model='50/30/20';return s}
+function blank(cur){return {v:1,sample:false,cur:cur||curFor(LANG),target:20,model:S&&S.model||'50/30/20',custom:S&&S.custom,updated:Date.now(),inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:0,freq:'mois'}],exp:CAT.slice(0,8).map(([cat])=>({id:uid(),cat,name:'',amt:0,freq:cat==='nourriture'||cat==='eau'?'jour':cat==='scolarite'?'trimestre':'mois'})),jr:[],debts:[],ton:S&&S.ton||[],goals:[['Fonds d\'urgence',30,0],['Business',25,0],['Études',15,0],['Véhicule',15,0],['Maison',15,0]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),proj:{m1:0,m2:0,rate:0,grow:0,dispo:0}}}
+function norm(s){const d=sample();if(!s||typeof s!=='object')return d;for(const k of ['inc','exp','jr','goals','debts','ton'])if(!Array.isArray(s[k]))s[k]=[];s.proj=Object.assign({m1:0,m2:0,rate:0,grow:0,dispo:0},s.proj||{});s.inv=Object.assign({a:0,m:0,r:7,y:10,p:0,n:0,c:1,d:0,s:0},s.inv||{});if(!CUR[s.cur])s.cur=curFor(LANG);if(!(s.target>0))s.target=20;if(!s.model)s.model='50/30/20';return s}
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=sample()}
 if(!S.inc.length&&!S.exp.length&&S.sample!==false)S=sample();
 
 const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
 const fmt=(v,dec)=>{const c=CUR[S.cur]||CUR.USD;const a=Math.abs(v);const d=dec??(a<100&&a%1?2:0);return (v<0?'−':'')+new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:d,minimumFractionDigits:0}).format(a)+' '+c[0]};
-const pct=v=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:0}).format(v)+(['fr-FR','de-DE','es-ES','pt-PT','ru-RU'].includes(NUMLOC())?' %':'%');
+const pct=v=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:0}).format(v)+(['fr-FR','de-DE','es-ES','pt-PT','ru-RU','sv-SE','nb-NO','da-DK'].includes(NUMLOC())?' %':'%');
 const mon=x=>num(x.amt)*(FQ[x.freq]?FQ[x.freq][1]:1);
 function totals(){
   const inc=S.inc.reduce((a,x)=>a+mon(x),0);const by={};
@@ -615,7 +728,7 @@ function refresh(){
   $('sampleBar').hidden=!S.sample;
   rJournal();rCouple(t);rScore(t);
 }
-function renderAll(){$('cur').value=S.cur;rTicker();['m1','m2','rate','grow','dispo'].forEach(k=>$(k).value=S.proj[k]||'');rDebts();rInc();rExp();rGoals();refresh()}
+function renderAll(){if(!Array.isArray(S.ton))S.ton=[];S.inv=Object.assign({a:0,m:0,r:7,y:10,p:0,n:0,c:1,d:0,s:0},S.inv||{});$('cur').value=S.cur;rTicker();['m1','m2','rate','grow','dispo'].forEach(k=>$(k).value=S.proj[k]||'');rDebts();rTon();rInv();rInc();rExp();rGoals();rConv();refresh()}
 
 $('cur').onchange=e=>{if(S.sample&&!S.touched){S=sample(e.target.value);renderAll()}else{S.cur=e.target.value;save();refresh();rTicker()}};
 $('target').oninput=e=>{const v=+e.target.value;if(S.model!=='perso'){const c={besoins:0,envies:0,epargne:0,dons:0};for(const [k,p] of model())c[k==='courant'?'besoins':k]+=p;S.custom=c;S.model='perso'}
@@ -635,7 +748,7 @@ function rTicker(){
 async function getFX(force){
   if(!force&&FX&&FX.got&&Date.now()-FX.got<36e5)return;
   try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();
-    if(j&&j.result==='success'&&j.rates){FX={t:(j.time_last_update_unix||0)*1000||Date.now(),got:Date.now(),r:j.rates};try{localStorage.setItem(FXK,JSON.stringify(FX))}catch(e){}rTicker()}}catch(e){}
+    if(j&&j.result==='success'&&j.rates){FX={t:(j.time_last_update_unix||0)*1000||Date.now(),got:Date.now(),r:j.rates};try{localStorage.setItem(FXK,JSON.stringify(FX))}catch(e){}rTicker();cvCalc()}}catch(e){}
 }
 addEventListener('online',()=>getFX(true));setInterval(getFX,36e5);
 ['m1','m2','rate','grow','dispo'].forEach(k=>$(k).addEventListener('input',e=>{S.proj[k]=num(e.target.value);S.sample=false;save();refresh()}));
@@ -644,9 +757,98 @@ $('clearSample').onclick=()=>{const old=S;S=blank(S.cur);save();renderAll();toas
 $('copy').onclick=async()=>{const t=JSON.stringify(S);$('io').value=t;try{await navigator.clipboard.writeText(t);$('ioMsg').textContent=T('Copié.')}catch(e){$('io').select();$('ioMsg').textContent=T('Texte sélectionné : copiez-le avec Ctrl+C.')}};
 $('restore').onclick=()=>{try{const s=JSON.parse($('io').value);if(!s||!Array.isArray(s.inc)||!Array.isArray(s.exp))throw 0;const old=S;S=norm(s);S.sample=false;save();renderAll();$('ioMsg').textContent=T('Données restaurées.');toast(T('Données restaurées.'),()=>{S=old})}catch(e){$('ioMsg').textContent=T('Texte non reconnu : collez une sauvegarde copiée depuis cette application.')}};
 
+/* ---- convertisseur de monnaies (toujours accessible, même hors abonnement) ---- */
+const CVK='budget-foyer-conv';let CV={};try{CV=JSON.parse(localStorage.getItem(CVK))||{}}catch(e){}
+const curName=k=>{try{return new Intl.DisplayNames([LOC(),'en'],{type:'currency'}).of(k)}catch(e){return k}};
+const cvNum=(v)=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:v>=1000?0:v>=1?2:v>=.01?4:6}).format(v);
+function rConv(){
+  if(!CUR[CV.f])CV.f=S.cur==='USD'?'EUR':'USD';if(!CUR[CV.t])CV.t=S.cur;if(!(CV.a>=0))CV.a=1;
+  const [a,b]=curList(LANG),o=k=>`<option value="${k}">${k} · ${esc(curName(k))}</option>`;
+  const opts=a.map(o).join('')+'<option disabled>──────</option>'+b.map(o).join('');
+  $('cvF').innerHTML=opts;$('cvT').innerHTML=opts;$('cvF').value=CV.f;$('cvT').value=CV.t;
+  if(document.activeElement!==$('cvA'))$('cvA').value=CV.a;cvCalc();
+}
+function cvCalc(){
+  const a=num($('cvA').value),f=CV.f,t=CV.t,cv=k=>a/rate(f)*rate(k);
+  $('cvR').textContent='= '+cvNum(cv(t))+' '+CUR[t][0];
+  const others=[...new Set([S.cur,'USD','EUR','GBP',...curList(LANG)[0],'JPY','CNY'])].filter(k=>k!==f&&k!==t&&CUR[k]).slice(0,6);
+  $('cvQ').innerHTML=[1,10,100,1000].map(v=>`<button type="button" data-qa="${v}"${a===v?' class="on"':''}>${cvNum(v)} ${esc(f)}</button>`).join('')+
+    others.map(k=>`<button type="button" class="r" data-qt="${k}">${esc(k)} <b>${esc(cvNum(cv(k)))}</b></button>`).join('');
+  try{localStorage.setItem(CVK,JSON.stringify(CV))}catch(e){}
+}
+$('cvA').addEventListener('input',()=>{CV.a=num($('cvA').value);cvCalc()});
+$('cvF').onchange=e=>{CV.f=e.target.value;cvCalc()};$('cvT').onchange=e=>{CV.t=e.target.value;cvCalc()};
+$('cvS').onclick=()=>{[CV.f,CV.t]=[CV.t,CV.f];$('cvF').value=CV.f;$('cvT').value=CV.t;cvCalc()};
+$('cvQ').onclick=e=>{const q=e.target.closest('button');if(!q)return;if(q.dataset.qa){CV.a=+q.dataset.qa;$('cvA').value=CV.a}else if(q.dataset.qt){CV.t=q.dataset.qt;$('cvT').value=CV.t}cvCalc()};
+
+/* ---- tontines : likelemba, chilimba, ikimina (indépendant du budget) ---- */
+let tView=null,tOpen=null;
+const tGrp=()=>S.ton.find(x=>x.id===S.tonSel)||S.ton[0];
+const tDate=(g,i)=>{const d=new Date(g.start+'T12:00');if(g.freq==='semaine')d.setDate(d.getDate()+7*i);else{const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+i);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}return d};
+const tPaid=(g,i)=>(g.p&&g.p[i])||[];
+const tFull=(g,i)=>g.m.length>0&&g.m.every(m=>tPaid(g,i).includes(m.id));
+function tCur(g){const i=g.m.findIndex((_,k)=>!tFull(g,k));return i<0?Math.max(0,g.m.length-1):i}
+function rTon(){
+  const g=tGrp();$('tNone').hidden=!!g;if(tOpen!==!!g){tOpen=!!g;$('tNew').open=!g}$('tGroup').hidden=!g;
+  if(!g){$('tRound').hidden=true;return}
+  $('tSel').innerHTML=S.ton.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');$('tSel').value=g.id;$('tSel').hidden=S.ton.length<2;
+  const n=g.m.length,cur=tCur(g);if(tView===null||tView>=n)tView=cur;
+  $('tmT').tBodies[0].innerHTML=g.m.map((m,i)=>`<tr data-i="${i}"${i===tView?' class="ton-now"':''}><td>${i+1}</td><td><b>${esc(m.name)}</b>${tFull(g,i)?' <span style="color:light-dark(#1d6b3a,#6fd39a);font-weight:700;white-space:nowrap">✓ '+esc(T('Reçu'))+'</span>':''}</td><td style="white-space:nowrap">${esc(dfmt(tDate(g,i),{day:'numeric',month:'short'}))}</td><td style="white-space:nowrap"><button class="x" data-up aria-label="${esc(T('Monter'))}"${i?'':' disabled'}>↑</button><button class="x" data-dn aria-label="${esc(T('Descendre'))}"${i<n-1?'':' disabled'}>↓</button><button class="x" data-del aria-label="${esc(T('Supprimer'))}">×</button></td></tr>`).join('')||`<tr><td colspan="4" class="muted">${esc(T('Ajoutez au moins deux membres.'))}</td></tr>`;
+  $('tRound').hidden=n<2;if(n<2)return;
+  const i=tView,paid=tPaid(g,i),pot=num(g.amt)*n,got=num(g.amt)*paid.filter(id=>g.m.some(m=>m.id===id)).length;
+  $('tRTitle').textContent=T('Tour {n} sur {m}',{n:i+1,m:n})+' · '+dfmt(tDate(g,i),{day:'numeric',month:'long',year:'numeric'});
+  $('tRWho').textContent=T('Bénéficiaire : {w}',{w:g.m[i].name});
+  $('tPot').textContent=fmt(pot);$('tGot').textContent=fmt(got);$('tLeft').textContent=fmt(pot-got);
+  $('tCount').textContent=T('Ont cotisé : {n} sur {m}',{n:Math.round(got/(num(g.amt)||1)),m:n});
+  $('tPay').innerHTML=g.m.map(m=>`<label><input type="checkbox" data-m="${esc(m.id)}"${paid.includes(m.id)?' checked':''}>${esc(m.name)}</label>`).join('');
+  $('tPrev').disabled=i<=0;$('tNext').disabled=i>=n-1;
+}
+$('tStart').value=dstr(new Date());
+$('tForm').addEventListener('submit',e=>{e.preventDefault();const a=num($('tAmt').value),nm=$('tName').value.trim();if(!a||!nm||!$('tStart').value)return;const g={id:uid(),name:nm,amt:a,freq:$('tFreq').value,start:$('tStart').value,m:[],p:{}};S.ton.push(g);S.tonSel=g.id;tView=null;$('tName').value='';$('tAmt').value='';save();rTon();$('tmName').focus()});
+$('tSel').onchange=e=>{S.tonSel=e.target.value;tView=null;save();rTon()};
+$('tDel').onclick=()=>{const g=tGrp();if(!g)return;const i=S.ton.indexOf(g);S.ton.splice(i,1);S.tonSel=null;tView=null;save();rTon();toast(T('Tontine supprimée'),()=>{S.ton.splice(i,0,g);S.tonSel=g.id})};
+$('tmForm').addEventListener('submit',e=>{e.preventDefault();const g=tGrp(),nm=$('tmName').value.trim();if(!g||!nm)return;g.m.push({id:uid(),name:nm});$('tmName').value='';save();rTon();$('tmName').focus()});
+$('tShuf').onclick=()=>{const g=tGrp();if(!g||g.m.length<2)return;const old=g.m.slice();const a=g.m;for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}tView=null;save();rTon();toast(T('Ordre tiré au sort'),()=>{g.m=old})};
+$('tmT').addEventListener('click',e=>{const g=tGrp(),tr=e.target.closest('tr[data-i]');if(!g||!tr)return;const i=+tr.dataset.i,b=e.target.closest('button');
+  if(!b){tView=i;rTon();return}
+  if(b.hasAttribute('data-up')&&i>0)[g.m[i-1],g.m[i]]=[g.m[i],g.m[i-1]];
+  else if(b.hasAttribute('data-dn')&&i<g.m.length-1)[g.m[i+1],g.m[i]]=[g.m[i],g.m[i+1]];
+  else if(b.hasAttribute('data-del')){const [m]=g.m.splice(i,1);save();rTon();toast(T('Membre supprimé'),()=>{g.m.splice(i,0,m)});return}
+  save();rTon()});
+$('tPay').addEventListener('change',e=>{const g=tGrp(),id=e.target.dataset.m;if(!g||!id)return;g.p=g.p||{};const l=g.p[tView]=tPaid(g,tView).filter(x=>x!==id);if(e.target.checked)l.push(id);const was=tView;save();rTon();if(tFull(g,was)&&was<g.m.length-1&&tCur(g)>was){tView=tCur(g);rTon()}});
+$('tPrev').onclick=()=>{tView=Math.max(0,tView-1);rTon()};$('tNext').onclick=()=>{tView++;rTon()};
+
+/* ---- investir : calculs automatiques, bourses du monde (liens officiels), critères de choix ---- */
+const EXCH=[['RW','Rwanda Stock Exchange','rse.rw'],['CI SN BJ BF ML NE TG GW','BRVM','brvm.org'],['CM GA CG TD CF GQ','BVMAC','bvm-ac.org'],['KE','Nairobi Securities Exchange','nse.co.ke'],['TZ','Dar es Salaam Stock Exchange','dse.co.tz'],['UG','Uganda Securities Exchange','use.or.ug'],
+ ['NG','Nigerian Exchange (NGX)','ngxgroup.com'],['GH','Ghana Stock Exchange','gse.com.gh'],['ZA','Johannesburg Stock Exchange','jse.co.za'],['ZM','Lusaka Securities Exchange','luse.co.zm'],['ZW','Zimbabwe Stock Exchange','zse.co.zw'],['MW','Malawi Stock Exchange','mse.co.mw'],['MZ','Bolsa de Valores de Moçambique','bvm.co.mz'],['AO','BODIVA','bodiva.ao'],['MU','Stock Exchange of Mauritius','stockexchangeofmauritius.com'],
+ ['MA','Bourse de Casablanca','casablanca-bourse.com'],['TN','Bourse de Tunis','bvmt.com.tn'],['EG','Egyptian Exchange','egx.com.eg'],
+ ['FR BE NL PT IE IT NO','Euronext','euronext.com'],['GB','London Stock Exchange','londonstockexchange.com'],['DE AT','Deutsche Börse','deutsche-boerse.com'],['CH','SIX Swiss Exchange','six-group.com'],['ES','BME (Bolsa de Madrid)','bolsasymercados.es'],['SE DK FI','Nasdaq Nordic','nasdaqomxnordic.com'],['PL','Warsaw Stock Exchange','gpw.pl'],['RU','Moscow Exchange','moex.com'],['TR','Borsa Istanbul','borsaistanbul.com'],
+ ['US','New York Stock Exchange','nyse.com'],['US','Nasdaq','nasdaq.com'],['CA','Toronto Stock Exchange','tsx.com'],['BR','B3','b3.com.br'],['MX','Bolsa Mexicana de Valores','bmv.com.mx'],['CO','Bolsa de Valores de Colombia','bvc.com.co'],['AR','BYMA','byma.com.ar'],['PE','Bolsa de Valores de Lima','bvl.com.pe'],['CL','Bolsa de Santiago','bolsadesantiago.com'],
+ ['JP','Japan Exchange Group','jpx.co.jp'],['KR','Korea Exchange','global.krx.co.kr'],['CN','Shanghai Stock Exchange','english.sse.com.cn'],['CN','Shenzhen Stock Exchange','szse.cn'],['HK','Hong Kong Exchanges','hkex.com.hk'],['IN','National Stock Exchange of India','nseindia.com'],['IN','BSE (Bombay)','bseindia.com'],['SG','Singapore Exchange','sgx.com'],
+ ['SA','Saudi Exchange (Tadawul)','saudiexchange.sa'],['AE','Abu Dhabi Securities Exchange','adx.ae'],['AE','Dubai Financial Market','dfm.ae'],['AU','Australian Securities Exchange','asx.com.au'],['NZ','NZX','nzx.com']];
+const IVTIPS=['Investissez dans ce que vous comprenez : comment l\'entreprise gagne-t-elle son argent ?','Regardez si le chiffre d\'affaires et les bénéfices augmentent depuis plusieurs années.','Une entreprise peu endettée qui verse un dividende régulier est en général plus solide.','Ne mettez pas tout dans une seule entreprise : répartissez sur plusieurs sociétés et secteurs, ou achetez un fonds indiciel.','Passez uniquement par un courtier agréé par l\'autorité des marchés de votre pays.','Pensez long terme (5 ans et plus) et investissez un peu chaque mois, même quand les cours baissent.','Fuyez les promesses de gains garantis et n\'empruntez jamais pour acheter des actions.'];
+const IVK={ivA:'a',ivM:'m',ivR:'r',ivY:'y',shP:'p',shN:'n',shC:'c',shD:'d',shS:'s'};
+function rInv(){
+  for(const [id,k] of Object.entries(IVK))if(document.activeElement!==$(id))$(id).value=S.inv[k]||'';
+  ivCalc();
+  const reg=(LREG[LANG]||LREG.fr).c.split(' '),rank=c=>{const l=c.split(' ');return l.includes(COUNTRY)?0:l.some(x=>reg.includes(x))?1:2};
+  let dn;try{dn=new Intl.DisplayNames([LOC(),'en'],{type:'region'})}catch(e){}
+  $('exch').innerHTML=EXCH.map((e,i)=>[rank(e[0]),i,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([k,,[c,n,u]])=>`<a href="https://${u}" target="_blank" rel="noopener"${k===0?' class="me"':''}><b>${esc(n)}</b><span>${esc(c.split(' ').map(x=>{try{return dn?dn.of(x):x}catch(e){return x}}).join(', '))} · ${esc(u)}</span></a>`).join('');
+  $('ivTips').innerHTML=IVTIPS.map(t=>`<li>${esc(T(t))}</li>`).join('');
+}
+function ivCalc(){
+  const v=S.inv,a=num(v.a),m=num(v.m),r=num(v.r)/100/12,n=Math.round(num(v.y)*12);
+  let x=a;for(let i=0;i<n;i++)x=x*(1+r)+m;const paid=a+m*n;
+  $('ivV').textContent=fmt(x);$('ivP').textContent=fmt(paid);$('ivG').textContent=fmt(x-paid);
+  const p=num(v.p),q=num(v.n),c=num(v.c)/100,d=num(v.d),sp=num(v.s),base=p*q,cost=base*(1+c),div=d*q;
+  const rows=[['Coût total de l\'achat',fmt(cost)],['Dividendes par an',fmt(div)],['Rendement du dividende',p?new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:2}).format(d/p*100)+' %':'—'],['Gain ou perte à la vente',sp&&q?fmt(sp*q*(1-c)-cost):'—']];
+  $('shT').tBodies[0].innerHTML=rows.map(([l,x])=>`<tr><td>${esc(T(l))}</td><td class="n"><b>${esc(x)}</b></td></tr>`).join('');
+}
+for(const [id,k] of Object.entries(IVK))$(id).addEventListener('input',e=>{S.inv[k]=num(e.target.value);save();ivCalc()});
+
 /* ---- tabs ---- */
-const TABS=['bilan','budget','journal','epargne','dettes','conseils','compte'];const SEC={budget:['revenus','depenses']};const ALIAS={revenus:'budget',depenses:'budget'};
-function route(){const h0=location.hash.slice(1);const h=ALIAS[h0]||h0;const cur=TABS.includes(h)?h:'bilan';const show=SEC[cur]||[cur];for(const t of ['bilan','revenus','depenses','journal','epargne','dettes','conseils','compte'])$(t).hidden=!show.includes(t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(cur==='epargne')requestAnimationFrame(drawP)}
+const TABS=['bilan','budget','journal','epargne','dettes','tontine','investir','conseils','compte'];const SEC={budget:['revenus','depenses']};const ALIAS={revenus:'budget',depenses:'budget'};
+function route(){const h0=location.hash.slice(1);const h=ALIAS[h0]||h0;const cur=TABS.includes(h)?h:'bilan';const show=SEC[cur]||[cur];for(const t of ['bilan','revenus','depenses','journal','epargne','dettes','tontine','investir','conseils','compte'])$(t).hidden=!show.includes(t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(cur==='epargne')requestAnimationFrame(drawP)}
 window.addEventListener('hashchange',route);
 $('jDate').value=dstr(new Date());$('jMonth').value=dstr(new Date()).slice(0,7);
 
@@ -713,8 +915,8 @@ const ORIG=new Map(),ORIGA=[];
 function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
-  document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title=T('Budget du foyer');
-  $('guideLink').href=LANG==='fr'?'guide.html':'guide-'+(['en','rw','sw','ln','rn'].includes(LANG)?LANG:'en')+'.html';
+  document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title='Kibo · '+T('Budget du foyer');
+  $('guideLink').href=LANG==='fr'?'guide.html':'guide-'+LANG+'.html';
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){

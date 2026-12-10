@@ -342,3 +342,67 @@
 341|Objectif
 342|Réel
 343|{n} semaines d'essai gratuit, puis {p}.
+344|Convertisseur de monnaies
+345|Inverser
+346|Tontine
+347|Tontines : likelemba, chilimba, ikimina
+348|Organisez votre groupe d'épargne : les membres, l'ordre des tours et les cotisations de chaque tour. Cette partie est indépendante de votre budget.
+349|Nom du groupe
+350|Cotisation par membre
+351|Date du 1er tour
+352|Créer la tontine
+353|Aucune tontine pour l'instant. Créez-en une ci-dessus.
+354|Supprimer cette tontine
+355|Membres et ordre des tours
+356|Nom du membre
+357|Ajouter le membre
+358|Tirer l'ordre au sort
+359|Tour
+360|Cagnotte du tour
+361|collecté
+362|reste à verser
+363|Tour précédent
+364|Tour suivant
+365|Likelemba du quartier
+366|Reçu
+367|Monter
+368|Descendre
+369|Ajoutez au moins deux membres.
+370|Tour {n} sur {m}
+371|Bénéficiaire : {w}
+372|Ont cotisé : {n} sur {m}
+373|Tontine supprimée
+374|Membre supprimé
+375|Ordre tiré au sort
+376|De
+377|Vers
+378|Investir
+379|Investir en bourse
+380|Informations pour apprendre, pas des conseils personnalisés : les cours montent et descendent, et vous pouvez perdre une partie de l'argent placé. N'investissez que l'argent dont vous n'aurez pas besoin avant 5 ans, après avoir constitué votre fonds d'urgence.
+381|Simulateur de placement
+382|Montant de départ
+383|Versement par mois
+384|Durée (années)
+385|Valeur estimée à la fin
+386|Total versé
+387|Gains estimés
+388|Calculateur d'achat d'actions
+389|Prix d'une action
+390|Nombre d'actions
+391|Frais du courtier (%)
+392|Dividende par action et par an
+393|Prix de vente visé
+394|Coût total de l'achat
+395|Dividendes par an
+396|Rendement du dividende
+397|Gain ou perte à la vente
+398|Bourses du monde
+399|Votre région en premier. Les liens ouvrent le site officiel de chaque bourse : cours du jour, sociétés cotées, courtiers agréés.
+400|Comment choisir une entreprise
+401|Investissez dans ce que vous comprenez : comment l'entreprise gagne-t-elle son argent ?
+402|Regardez si le chiffre d'affaires et les bénéfices augmentent depuis plusieurs années.
+403|Une entreprise peu endettée qui verse un dividende régulier est en général plus solide.
+404|Ne mettez pas tout dans une seule entreprise : répartissez sur plusieurs sociétés et secteurs, ou achetez un fonds indiciel.
+405|Passez uniquement par un courtier agréé par l'autorité des marchés de votre pays.
+406|Pensez long terme (5 ans et plus) et investissez un peu chaque mois, même quand les cours baissent.
+407|Fuyez les promesses de gains garantis et n'empruntez jamais pour acheter des actions.

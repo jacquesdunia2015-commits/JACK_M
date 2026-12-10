@@ -1,4 +1,4 @@
-# Plan marketing : Budget du foyer
+# Plan marketing : Kibo (budget du foyer)
 
 Le but est d'obtenir beaucoup d'utilisateurs, puis d'en transformer une partie en abonnés payants. Ce plan suit les étapes dans l'ordre. Les plateformes de publicité sont détaillées en partie 11, les clients prêts à payer en partie 12, et l'estimation des clients et des revenus de la première année en partie 13. Commencez par la région où vous êtes (RDC, Rwanda, Burundi, Kenya, Tanzanie), puis élargissez.
 
@@ -13,7 +13,10 @@ Le but est d'obtenir beaucoup d'utilisateurs, puis d'en transformer une partie e
 
 | Atout | Pourquoi les gens le veulent |
 |---|---|
-| 15 langues, dont lingala, kinyarwanda, kirundi et kiswahili | Peu d'applications de budget parlent ces langues. |
+| 20 langues, dont lingala, kinyarwanda, kirundi, kiswahili, japonais, coréen et langues nordiques | Peu d'applications de budget parlent ces langues. |
+| Tontine / likelemba / chilimba intégrée | Qui cotise, qui reçoit au 1er, 2e, 3e tour : fini le cahier et les disputes. |
+| Convertisseur de devises sous les taux du jour | « 1 $ = combien de FRw ? 10 € = combien de livres ? » en un geste. |
+| Onglet Investir | Simulateur d'épargne, calcul d'achat d'actions, liens vers 51 bourses dont Kigali, BRVM, Nairobi. |
 | La monnaie locale choisie toute seule | On ouvre l'application et les montants sont déjà en FC, FRw, FBu, TSh… |
 | Fonctionne sans internet | Pas de forfait internet consommé, utilisable partout. |
 | Taux de change du jour qui défilent | Une raison d'ouvrir l'application chaque jour. |
@@ -36,7 +39,7 @@ Le but est d'obtenir beaucoup d'utilisateurs, puis d'en transformer une partie e
 ## 3. Les canaux, du moins cher au plus cher
 
 ### 3.1 WhatsApp (gratuit, le plus important)
-- Créez une **chaîne WhatsApp** « Budget du foyer » en français et dans chaque langue locale. Publiez 1 conseil par jour, tiré de l'onglet Conseils.
+- Créez une **chaîne WhatsApp** « Kibo » en français et dans chaque langue locale. Publiez 1 conseil par jour, tiré de l'onglet Conseils.
 - Chaque matin, publiez une image des **taux du jour** (dollar, euro, FC, FRw, FBu). Les gens partagent ce genre d'image.
 - Préparez des **messages prêts à transférer** : « J'ai découvert combien je dépense en crédit téléphone chaque mois… » avec le lien de l'application.
 
@@ -76,8 +79,8 @@ Une courte émission hebdomadaire, « Le conseil argent de la semaine », en lan
 
 ## 4. Être bien placé dans les stores (ASO)
 
-- **Titre** : « Budget du foyer : épargne et dépenses ». En anglais : « Household Budget: Savings Planner ».
-- **Fiches traduites** dans les 15 langues : Google Play et l'App Store permettent une fiche par langue. Les textes sont dans `PUBLICATION.md`.
+- **Titre** : « Kibo : budget, épargne, tontine ». En anglais : « Kibo: Budget, Savings, Tontine ».
+- **Fiches traduites** dans les 20 langues : Google Play et l'App Store permettent une fiche par langue. Les textes sont dans `PUBLICATION.md`.
 - **Captures d'écran** dans la langue et la monnaie de chaque pays : FC pour la RDC, FRw pour le Rwanda, € pour la France… L'application le fait déjà toute seule.
 - **Mots-clés** : budget, épargne, dépenses, argent, famille, tontine, likelemba, taux du dollar, franc congolais, frais scolaires.
 - **Avis** : demandez une note dans l'application après 7 jours d'utilisation, pas avant. Répondez à chaque avis.
@@ -262,7 +265,7 @@ Le scénario **moyen** suppose de suivre le plan : WhatsApp, vidéos, ateliers, 
 - **En Europe :** Finanzguru (Allemagne) annonce 1 à 3 millions d'utilisateurs, Bankin' (France) 4 à 5 millions, et Emma (Royaume-Uni) vend des formules de 4,99 à 14,99 £ par mois. Toutes ont une version gratuite et une version payante.
 - **Au Brésil :** 40 % des petits investisseurs utilisent une application de budget, contre 27 % en moyenne dans le monde.
 - **En Afrique (Nigeria) :** 97 % des jeunes utilisent une application financière, mais seulement **5 %** une application de budget, et **9 sur 10** disent en vouloir une. Le marché est presque vide : c'est une chance pour une application faite pour l'Afrique.
-- **Passage de l'essai au paiement :** une application qui bloque après l'essai, comme Budget du foyer, convertit en médiane **environ 11 à 12 %** des essais en abonnés au bout de 35 jours. Une application gratuite avec options payantes n'en convertit qu'environ **2 %**. Les essais de 2 à 4 semaines convertissent le mieux.
+- **Passage de l'essai au paiement :** une application qui bloque après l'essai, comme Kibo, convertit en médiane **environ 11 à 12 %** des essais en abonnés au bout de 35 jours. Une application gratuite avec options payantes n'en convertit qu'environ **2 %**. Les essais de 2 à 4 semaines convertissent le mieux.
 
 ### Classement des 20 pays
 
@@ -271,20 +274,20 @@ Aucune étude ne classe directement les pays selon « nombre d'utilisateurs d'ap
 2. l'usage des applications de budget et de finances ;
 3. le niveau de revenu.
 
-| Rang | Pays | Pourquoi | Langue de Budget du foyer |
+| Rang | Pays | Pourquoi | Langue de Kibo |
 |---|---|---|---|
 | 1 | États-Unis | 1er marché mondial des applications (environ 59 milliards de dollars dépensés en 2025) ; YNAB et Monarch ont des centaines de milliers d'abonnés | Anglais, espagnol |
 | 2 | Royaume-Uni | Dans le top 5 mondial des dépenses en applications ; Emma et d'autres vendent des abonnements de budget | Anglais |
 | 3 | Allemagne | Dépenses en applications +20 % sur un an ; Finanzguru compte des millions d'utilisateurs | Allemand |
-| 4 | Japon | 3e marché mondial des applications ; les applications de comptes du foyer (*kakeibo*) y sont une tradition | — (pas de japonais) |
+| 4 | Japon | 3e marché mondial des applications ; les applications de comptes du foyer (*kakeibo*) y sont une tradition | Japonais |
 | 5 | Canada | Habitudes d'achat proches des États-Unis ; grande diaspora africaine francophone | Anglais, français |
 | 6 | Australie | Revenus élevés, forte habitude des abonnements | Anglais |
 | 7 | France | Dépenses en applications +28 % sur un an ; Bankin' compte des millions d'utilisateurs, dont une partie paie | Français |
-| 8 | Corée du Sud | Dans le top 5 mondial des dépenses en applications | — (pas de coréen) |
+| 8 | Corée du Sud | Dans le top 5 mondial des dépenses en applications | Coréen |
 | 9 | Suisse | Revenus parmi les plus élevés au monde | Français, allemand, italien |
 | 10 | Pays-Bas | Revenus élevés, forte culture du budget | Néerlandais |
 | 11 | Belgique | Revenus élevés, grande diaspora congolaise, rwandaise et burundaise | Français, néerlandais |
-| 12 | Pays nordiques (Suède, Norvège, Danemark) | Revenus élevés, habitude du paiement en ligne | Anglais |
+| 12 | Pays nordiques (Suède, Norvège, Danemark) | Revenus élevés, habitude du paiement en ligne | Suédois, norvégien, danois |
 | 13 | Émirats arabes unis | Revenus élevés, grosse dépense par utilisateur, nombreux expatriés | Arabe, anglais, hindi |
 | 14 | Arabie saoudite | Forte dépense en applications | Arabe |
 | 15 | Brésil | 40 % des petits investisseurs utilisent une application de budget ; marché immense, mais prix à baisser | Portugais |
@@ -294,7 +297,7 @@ Aucune étude ne classe directement les pays selon « nombre d'utilisateurs d'ap
 | 19 | Mexique | Grand marché hispanophone, adoption des applications financières en hausse | Espagnol |
 | 20 | Inde | 1er pays au monde pour les téléchargements d'applications financières, mais on y paie peu | Hindi, anglais |
 
-### Ce que cela veut dire pour Budget du foyer
+### Ce que cela veut dire pour Kibo
 
 - Les pays qui **paient le plus** (rangs 1 à 14) sont ceux où vivent les **diasporas** congolaise, rwandaise, burundaise, kényane et nigériane : France, Belgique, Canada, États-Unis, Royaume-Uni. **C'est là qu'il faut trouver les premiers abonnés qui paient bien**, avec le prix fort (2,99 à 3,99 $).
 - L'**Afrique** n'est pas encore dans le top 20 pour les abonnements. Elle a pourtant le plus d'utilisateurs potentiels et presque aucune application concurrente adaptée. Il faut y viser le **volume**, avec un prix bas (0,99 à 1,49 $) et les partenariats.
@@ -335,22 +338,22 @@ Aucune étude ne classe directement les pays selon « nombre d'utilisateurs d'ap
 
 ### 15.2 Nos langues correspondent-elles aux langues de ces 20 pays ?
 
-**Oui pour 16 pays sur 20.** Il manque le **japonais**, le **coréen** et les **langues nordiques** (suédois, norvégien, danois).
+**Oui pour les 20 pays.** Le japonais, le coréen, le suédois, le norvégien et le danois ont été ajoutés (application et guide).
 
 | Rang | Pays | Langue(s) principale(s) | Dans l'application ? |
 |---|---|---|---|
 | 1 | États-Unis | Anglais (et espagnol pour 40 millions de personnes) | ✅ Oui, les deux |
 | 2 | Royaume-Uni | Anglais | ✅ Oui |
 | 3 | Allemagne | Allemand | ✅ Oui |
-| 4 | Japon | Japonais | ❌ **Non** : à ajouter avant d'y aller (peu de Japonais utilisent une application en anglais) |
+| 4 | Japon | Japonais | ✅ Oui (relecture par un locuteur natif conseillée) |
 | 5 | Canada | Anglais, français | ✅ Oui, les deux |
 | 6 | Australie | Anglais | ✅ Oui |
 | 7 | France | Français | ✅ Oui |
-| 8 | Corée du Sud | Coréen | ❌ **Non** : à ajouter |
+| 8 | Corée du Sud | Coréen | ✅ Oui (relecture conseillée) |
 | 9 | Suisse | Allemand, français, italien | ✅ Oui, les trois |
 | 10 | Pays-Bas | Néerlandais | ✅ Oui |
 | 11 | Belgique | Néerlandais, français | ✅ Oui |
-| 12 | Pays nordiques | Suédois, norvégien, danois | ⚠️ **Partiel** : beaucoup parlent anglais, mais une version locale convertirait mieux |
+| 12 | Pays nordiques | Suédois, norvégien, danois | ✅ Oui, les trois |
 | 13 | Émirats arabes unis | Arabe ; anglais et hindi très parlés | ✅ Oui, les trois |
 | 14 | Arabie saoudite | Arabe | ✅ Oui |
 | 15 | Brésil | Portugais du Brésil | ⚠️ **Oui, mais** notre portugais est celui du Portugal et de l'Afrique (« ecrã », « registar »). Une version brésilienne serait mieux reçue. |
@@ -360,7 +363,7 @@ Aucune étude ne classe directement les pays selon « nombre d'utilisateurs d'ap
 | 19 | Mexique | Espagnol | ✅ Oui. Quelques conseils utilisent « vosotros » (Espagne) ; au Mexique on dit « ustedes ». À ajuster. |
 | 20 | Inde | Hindi, anglais (et des dizaines d'autres langues) | ✅ Oui pour le hindi et l'anglais |
 
-**Pour couvrir les 20 pays**, il faudrait ajouter le japonais, le coréen, le suédois (voire le norvégien et le danois) et une variante portugais du Brésil, puis ajuster l'espagnol pour l'Amérique latine.
+**Reste à faire :** une variante portugais du Brésil, et ajuster l'espagnol pour l'Amérique latine (« ustedes »).
 
 ### 15.3 La stratégie pays par pays
 
@@ -408,12 +411,12 @@ Règles communes à tous les pays :
 | **Inde** (20) | Classe moyenne urbaine, jeunes salariés | Instagram, YouTube et Google App Campaigns en hindi et en anglais ; message « committee / chit fund » (groupes d'épargne déjà mentionnés dans l'application) ; prix très bas ou formule annuelle | 49 à 79 ₹ |
 | **Chine** (18) | — | **Pas avant la 3e année** : il faut une société ou un partenaire local, le numéro ICP et les stores Android chinois. La concurrence locale est très forte. | — |
 
-**Groupe E : les pays qui demandent une nouvelle langue**
+**Groupe E : les pays de langue japonaise et coréenne (langue déjà dans l'application)**
 
 | Pays | Ce qu'il faut d'abord | Ensuite |
 |---|---|---|
-| **Japon** (4) | Traduction japonaise complète, avec relecture par un Japonais. Mettre en avant le mot « 家計簿 » (*kakeibo*, cahier de comptes du foyer). | Apple Search Ads (l'iPhone domine au Japon), LINE Ads, X (Twitter). Prix : 400 à 500 ¥. |
-| **Corée du Sud** (8) | Traduction coréenne. | Instagram, YouTube, Naver et Kakao. Prix : 3 900 ₩. Concurrence locale forte (Banksalad, Toss). |
+| **Japon** (4) | Faire relire la traduction japonaise par un Japonais. Mettre en avant le mot « 家計簿 » (*kakeibo*, cahier de comptes du foyer). | Apple Search Ads (l'iPhone domine au Japon), LINE Ads, X (Twitter). Prix : 400 à 500 ¥. |
+| **Corée du Sud** (8) | Faire relire la traduction coréenne. | Instagram, YouTube, Naver et Kakao. Prix : 3 900 ₩. Concurrence locale forte (Banksalad, Toss). |
 
 ### 15.4 Ordre de lancement conseillé
 

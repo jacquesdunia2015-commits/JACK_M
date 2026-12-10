@@ -342,3 +342,67 @@
 341|Intumbero
 342|Ivy'ukuri
 343|Indwi {n} zo kugerageza ku buntu, hanyuma {p}.
+344|Guhindura amahera
+345|Guhinduranya
+346|Ishirahamwe ry'uguzigama
+347|Amashirahamwe y'uguzigama: likelemba, chilimba, ikimina
+348|Tunganya umugwi wawe w'uguzigama: abanywanyi, uko bakurikirana mu ncuro, n'ivyo batanga muri buri ncuro. Iki gihimba ntaho gihuriye n'ingengo yawe.
+349|Izina ry'umugwi
+350|Ivyo umunywanyi atanga
+351|Itarike y'incuro ya mbere
+352|Gushinga umugwi
+353|Nta mugwi uraho. Shinga umwe hejuru.
+354|Gufuta uyu mugwi
+355|Abanywanyi n'uko bakurikirana
+356|Izina ry'umunywanyi
+357|Kwongeramo umunywanyi
+358|Gutombora uko bakurikirana
+359|Incuro
+360|Amahera y'iyi ncuro
+361|vyegeranijwe
+362|bisigaye gutangwa
+363|Incuro iheze
+364|Incuro ikurikira
+365|Umugwi wo mu kibano
+366|Yaronse
+367|Kuduza
+368|Kumanura
+369|Ongeramo nibura abanywanyi babiri.
+370|Incuro {n} kuri {m}
+371|Aronka: {w}
+372|Batanze: {n} kuri {m}
+373|Umugwi wafutswe
+374|Umunywanyi yafutswe
+375|Uko bakurikirana vyatomowe
+376|Kuva
+377|Gushika
+378|Gushora
+379|Gushora ku isoko ry'imigabane
+380|Inkuru zo kwiga, si impanuro yawe bwite: ibiciro biraduga bikamanuka, kandi urashobora guta igice c'amahera washoye. Shora gusa amahera utazokenera imbere y'imyaka 5, umaze kugira amahera y'ingoboka.
+381|Kugereranya ishoramari
+382|Amahera yo gutangura
+383|Ayo ushiramwo ukwezi kwose
+384|Igihe (imyaka)
+385|Agaciro kiyumvirwa ku nyuma
+386|Ayo washizemwo yose
+387|Inyungu yiyumvirwa
+388|Guharura kugura imigabane
+389|Igiciro c'umugabane umwe
+390|Igitigiri c'imigabane
+391|Amahera y'umuhuza (%)
+392|Inyungu ku mugabane ku mwaka
+393|Igiciro wipfuza kugurishirizako
+394|Igiciro cose co kugura
+395|Inyungu ku mwaka
+396|Ijanisha ry'inyungu
+397|Inyungu canke igihombo ugurishije
+398|Amasoko y'imigabane kw'isi
+399|Akarere kawe imbere. Imiyoboro yugurura urubuga rwemewe rwa buri soko: ibiciro vy'uyu musi, ibigo vyanditswe, abahuza bemewe.
+400|Ingene wohitamwo ikigo
+401|Shora mu vyo utahura: ikigo kironka amahera gute?
+402|Raba ko ivyo kigurisha n'inyungu bimaze imyaka myinshi vyiyongera.
+403|Ikigo gifise ideni rito kandi gitanga inyungu kenshi muri rusangi kiba gikomeye.
+404|Ntushire vyose mu kigo kimwe: gabura mu bigo n'imirwi itandukanye, canke ugure ikigega gikurikira isoko ryose.
+405|Koresha gusa umuhuza yemewe n'ubutegetsi bw'amasoko y'imari mu gihugu cawe.
+406|Iyumvire igihe kirekire (imyaka 5 no kurenza) kandi ushore bike ukwezi kwose, naho ibiciro vyomanuka.
+407|Hunga imihango y'inyungu idasubirwaho, kandi ntuzokwigere uguza ngo ugure imigabane.

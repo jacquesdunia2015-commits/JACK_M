@@ -342,3 +342,67 @@
 341|Mokano
 342|Ya solo
 343|Poso {n} ya komeka ofele, sima {p}.
+344|Kobongola mbongo
+345|Kobaluka
+346|Likelemba
+347|Ba likelemba: likelemba, chilimba, ikimina
+348|Bongisa lisanga na bino ya kobomba mbongo: bato, molongo ya ba tour, mpe makabo ya tour moko na moko. Eteni oyo ezali kokesana na bozwi ya ndako.
+349|Nkombo ya lisanga
+350|Likabo ya moto na moto
+351|Mokolo ya tour ya liboso
+352|Kosala likelemba
+353|Likelemba moko te naino. Salá moko awa likoló.
+354|Kolongola likelemba oyo
+355|Bato mpe molongo ya ba tour
+356|Nkombo ya moto
+357|Kobakisa moto
+358|Kobeta zeke ya molongo
+359|Tour
+360|Mbongo ya tour oyo
+361|esangisami
+362|etikali kofuta
+363|Tour eleki
+364|Tour ekoya
+365|Likelemba ya quartier
+366|Azwi
+367|Komatisa
+368|Kokitisa
+369|Bakisá ata bato mibale.
+370|Tour {n} na {m}
+371|Akozwa: {w}
+372|Bafuti: {n} na {m}
+373|Likelemba elongolami
+374|Moto alongolami
+375|Molongo ebetami zeke
+376|Uta
+377|Kino
+378|Kotia mbongo
+379|Kotia mbongo na bourse
+380|Bansango mpo na koyekola, toli ya moto moko moko te: ntalo emataka mpe ekitaka, mpe okoki kobungisa eteni ya mbongo otii. Tiá kaka mbongo oyo okozala na yango posa te liboso ya mibu 5, sima ya kozala na mbongo ya likama.
+381|Kosala motuya ya kotia mbongo
+382|Mbongo ya ebandeli
+383|Oyo okotia sanza na sanza
+384|Ntango (mibu)
+385|Motuya ekanami na nsuka
+386|Mbongo nyonso otii
+387|Litomba ekanami
+388|Kosala motuya ya kosomba ba action
+389|Ntalo ya action moko
+390|Motango ya ba action
+391|Lifuti ya courtier (%)
+392|Dividende ya action na mobu
+393|Ntalo olingi koteka
+394|Ntalo nyonso ya kosomba
+395|Ba dividende na mobu
+396|Litomba ya dividende
+397|Litomba to libungisi soki oteki
+398|Ba bourse ya mokili
+399|Etuka na yo liboso. Ba lien efungoli site ya solo ya bourse moko na moko: ntalo ya lelo, ba kompanyi, ba courtier bandimami.
+400|Ndenge ya kopona kompanyi
+401|Tiá mbongo na oyo ososoli: kompanyi ezwaka mbongo na yango ndenge nini?
+402|Talá soki biloko ekotekaka mpe litomba ezali komata mibu mingi.
+403|Kompanyi oyo ezali na nyongo moke mpe efutaka dividende mbala na mbala mingi ezalaka makasi.
+404|Kotia nyonso na kompanyi moko te: kabolá na ba kompanyi mpe ba secteur ebele, to somba fonds indiciel.
+405|Salelá kaka courtier oyo endimami na autorité ya ba marché ya ekolo na yo.
+406|Kanisá mpo na ntango molai (mibu 5 to koleka) mpe tiá moke sanza na sanza, ata soki ntalo ekiti.
+407|Kimá bilaka ya litomba ya solo, mpe kodefa te mpo na kosomba ba action.

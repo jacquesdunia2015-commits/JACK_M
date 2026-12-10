@@ -1,0 +1,408 @@
+0|Hushållsbudget
+1|Inkomster, hushållets utgifter och sparande till dina mål, uträknat automatiskt.
+2|Språk
+3|Valuta
+4|Sparat på den här enheten
+5|Se prenumerationen
+6|Inkomst per månad
+7|Utgifter per månad
+8|Kvar att spara
+9|Översikt
+10|Budget
+11|Dagbok
+12|Sparande
+13|Skulder
+14|Råd
+15|Prenumeration
+16|Beloppen som visas är ett exempel. Byt ut dem mot dina egna eller börja med en tom budget.
+17|Börja med en tom budget
+18|Det du kan spara varje månad
+19|Sparmål
+20|Ekonomisk hälsopoäng
+21|Dagens råd
+22|Alla råd
+23|Vart månadsinkomsten går
+24|Varje rad är en andel av inkomsten. Den sista röda raden är det du kan spara.
+25|Summor per period
+26|Per dag
+27|Per månad
+28|Per kvartal
+29|Per år
+30|Inkomster
+31|Lön, uthyrda hus, företag, andra inkomster. Välj hur ofta: appen räknar om allt till månadsbelopp.
+32|Källa
+33|Typ
+34|Medlem
+35|Belopp
+36|Hur ofta
+37|Summa inkomster
+38|Lägg till inkomst
+39|Budget för två: rättvis fördelning
+40|Var och en bidrar till hushållet efter sin inkomst. När inkomsterna skiljer sig är det den metod som ger minst bråk.
+41|Utgifter
+42|Dagliga utgifter (mat, vatten, resor), månatliga (hyra, hushållshjälp, el), kvartalsvisa (skolavgifter), årliga (resor).
+43|Kategori
+44|Detalj
+45|Summa utgifter
+46|Lägg till utgift
+47|Skriv in ett köp
+48|Datum
+49|Beskrivning
+50|Torget, mobilsaldo, taxi…
+51|Lägg till i dagboken
+52|Månad som visas
+53|Månadens utgifter
+54|Använt
+55|Budget
+56|Kvar
+57|Månadens faktiska utgifter jämfört med månadsbudgeten för varje kategori.
+58|Ditt sparande om 1, 3 och 5 år
+59|Skriv in vad du faktiskt sparade de två första månaderna. Appen tar medelvärdet och räknar framåt.
+60|Sparande nu
+61|Sparat månad 1
+62|Sparat månad 2
+63|Årlig avkastning (%)
+64|Årlig ökning av sparandet (%)
+65|Använd min uträknade sparförmåga
+66|Sparandet över 5 år
+67|Vid årets slut
+68|Insättningar (inkl. startbelopp)
+69|Ränta
+70|Totalt sparande
+71|Fördela sparandet på dina mål
+72|Ge varje mål en andel av månadssparandet och ett målbelopp. Appen räknar ut fördelningen och tiden till målet.
+73|Mål
+74|Andel (%)
+75|Målbelopp
+76|Om 5 år
+77|Klart om
+78|Totalt
+79|Lägg till mål
+80|Buffert = 3 månaders utgifter
+81|Säkerhetskopia
+82|Kopiera dina data för att spara dem någon annanstans, eller klistra in en kopia för att återställa.
+83|Data i JSON-format
+84|Kopiera mina data
+85|Återställ från inklistrad text
+86|Skulder och lån
+87|Skriv upp pengar du är skyldig och pengar du har lånat ut, även inom familjen. Det som skrivs glöms inte.
+88|Person eller organisation
+89|Bank, kusin, kooperativ…
+90|Riktning
+91|Jag är skyldig
+92|Jag ska få
+93|Förfallodag
+94|Lägg till
+95|Vem
+96|Betald
+97|Sammanfattning av skulder
+98|Jag är skyldig
+99|Jag ska få
+100|Saldo
+101|Råd för att sköta hushållets pengar
+102|Enkla regler som fungerar. Prova en i taget. Öppna ett ämne.
+103|Prenumeration
+104|Hushållsbudget · månadsprenumeration
+105|Obegränsade inkomster och utgifter, per dag, månad, kvartal och år
+106|Dagbok över dagliga utgifter
+107|Rekommenderat sparande, mål och prognos över 1, 3 och 5 år
+108|Fungerar på telefon, surfplatta och dator, utan internet
+109|Prenumerera
+110|Återställ mina köp
+111|Avsluta när du vill i Google Play eller App Store (Inställningar, Prenumerationer). Förnyas automatiskt varje månad om du inte avslutar minst 24 timmar före periodens slut.
+112|Installera appen
+113|Ikon på hemskärmen, helskärm, fungerar utan internet.
+114|Installera med ett tryck
+115|Redan installerad
+116|Android (Chrome)
+117|Tryck på ”Installera med ett tryck” ovan, eller menyn ⋮ och sedan ”Installera app”.
+118|Bekräfta: ikonen visas på hemskärmen.
+119|iPhone och iPad (Safari)
+120|Tryck på Dela-knappen (fyrkanten med en pil uppåt).
+121|Välj ”Lägg till på hemskärmen” och sedan ”Lägg till”.
+122|Dator (Chrome, Edge)
+123|Klicka på installationsikonen till höger i adressfältet, eller på ”Installera med ett tryck”.
+124|Användarguide
+125|· Referens: 50/30/20-regeln (behov, önskningar, sparande). Genomsnittlig månad = 30,4 dagar. Prognoserna är uppskattningar, avkastningen är inte garanterad.
+126|Din gratisperiod är slut
+127|Dina data är fortfarande synliga. Prenumerera för att fortsätta ändra dem och lägga till utgifter.
+128|Senare
+129|Ångra
+130|per dag
+131|per vecka
+132|per månad
+133|per kvartal
+134|per halvår
+135|per år
+136|Mat
+137|Dricksvatten
+138|Kommunikation
+139|El
+140|Hyra och boende
+141|Hushållshjälp
+142|Skolavgifter
+143|Kläder
+144|Transport
+145|Hälsa
+146|Resor
+147|Hjälp till familjen
+148|Välgörenhet
+149|Andra utgifter
+150|Jag
+151|Make/maka
+152|Annan medlem
+153|Lön
+154|Hyresintäkter
+155|Företag
+156|Annat
+157|Uthyrt hus
+158|Liten butik
+159|Sparkooperativ
+160|Torget och matlagning
+161|Dricksvatten
+162|Mobilsaldo och internet
+163|Räkningar
+164|Hyra för bostaden
+165|2 hushållshjälpare
+166|3 barn
+167|Familjens kläder
+168|Taxi och bränsle
+169|Vård och mediciner
+170|Semester
+171|Föräldrar
+172|Behövande
+173|Torget
+174|Taxi
+175|Vattentank
+176|Bröd och mjölk
+177|Mobilsaldo
+178|Apotek
+179|Påfyllning
+180|Buffert
+181|Starta ett företag
+182|Studier
+183|Bil
+184|Hus
+185|Sparat på ditt konto
+186|Sparat endast på den här enheten
+187|Kontot kunde inte nås; sparat på den här enheten
+188|Familjemedlem
+189|Ta bort
+190|Inga inkomster än. Lägg till lön, hyresintäkter, företag.
+191|Inga utgifter än.
+192|Fördela efter andelar
+193|Inga mål än.
+194|Inkomst borttagen
+195|Utgift borttagen
+196|Mål borttaget
+197|{n} år
+198|{n} år
+199|aldrig (andel noll)
+200|{n} mån.
+201|mer än 50 år
+202|Dina insättningar (mörkt)
+203|Ränta (rött)
+204|Inga poster än den här månaden.
+205|Utgifter {m}
+206|Inga data.
+207|Utgifterna är större än inkomsterna
+208|Fyll först i dina inkomster under fliken Budget.
+209|Det saknas {x} varje månad. Minska utgifterna innan du sparar.
+210|Det är {p} av din inkomst. Rekommenderat sparande på {t}: {m} per månad, {y} per år.
+211|För att nå {t} behöver du minska med {x} per månad.
+212|Tips: {l}.
+213|Du har {x} mer per månad än målet: spara det också för att nå dina mål snabbare.
+214|Under 10 % är sparandet skört. Sikta först på 10 % ({x}) och öka sedan lite i taget.
+215|Boendet tar {p} av inkomsten. Över 30 % blir det svårt att spara.
+216|Bygg först en buffert på 3 till 6 månaders utgifter: {a} till {b}.
+217|Med {m} per månad, från {d}, har du ungefär {a} om 1 år, {b} om 3 år och {c} om 5 år.
+218|Med {m} per månad har du ungefär {a} om 1 år, {b} om 3 år och {c} om 5 år.
+219|Sparförmåga
+220|Inkomster
+221|Utgifter
+222|Rekommenderat sparande ({t})
+223|Medelvärde som används: {x} per månad
+224|Inga belopp inskrivna: uträknad sparförmåga används ({x} per månad)
+225|Om 5 år kan ditt sparande vara {x}
+226|Om 1 år
+227|Om 3 år
+228|Om 5 år
+229|År {n}
+230|(justera till 100 %)
+231|Exemplet raderat
+232|Kopierat.
+233|Texten är markerad: kopiera med Ctrl+C.
+234|Data återställda.
+235|Texten känns inte igen: klistra in en kopia som gjorts med den här appen.
+236|{p} av inkomsten
+237|/ månad
+238|Var och en lägger sin del i den gemensamma kassan (sista kolumnen). Resten är egna fickpengar och sparande.
+239|Fyll i dina inkomster för att se poängen.
+240|Spara minst 20 % av inkomsten.
+241|Bygg en buffert på 3 månaders utgifter ({x}).
+242|Håll boendet under 30 % av inkomsten.
+243|Betala tillbaka de minsta skulderna först.
+244|Den här månaden går de faktiska utgifterna fortare än planerat.
+245|Skriv in dagens utgifter i Dagboken.
+246|Ekonomisk hälsa: {l}
+247|behöver förbättras
+248|För att höja poängen: {x}
+249|Alla indikatorer är bra. Fortsätt så.
+250|Inga skulder antecknade. Bra jobbat, eller lägg till dem ovan.
+251|Dina skulder motsvarar {p} av en månadsinkomst. Betala de minsta först: varje betald skuld frigör pengar till nästa.
+252|Påminn den du har lånat ut till om förfallodagen vänligt och skriftligt (sms, WhatsApp).
+253|Låna bara ut till familjen det du har råd att förlora. Annars, gör en rad ”Hjälp till familjen” i budgeten.
+254|Skuld borttagen
+255|Grunderna i budgeten
+256|Betala dig själv först: på lönedagen, lägg undan sparandet före alla andra utgifter.
+257|Skriv upp alla utgifter i 30 dagar. Små utgifter (mobilsaldo, taxi, drycker) blir ofta 15 till 25 % av budgeten utan att man märker det.
+258|50/30/20-regeln: 50 % till behov, 30 % till önskningar, 20 % till sparande och skulder.
+259|Vänta 48 timmar före ett oplanerat köp. Om lusten försvinner var det inget behov.
+260|Köp baslivsmedel (ris, olja, tvål, mjöl) i större mängd när priset är lågt.
+261|Gå igenom budgeten i 15 minuter i början av varje månad.
+262|Spara utan att lida
+263|Först en buffert på 3 till 6 månaders utgifter: den skyddar mot sjukdom, arbetslöshet och reparationer.
+264|Håll sparandet på ett separat konto som är svårt att röra (sparkonto, låst sparande).
+265|Varje gång lönen höjs, spara minst hälften av höjningen.
+266|Ge varje mål ett namn, ett belopp och ett datum: ”Motorcykel, 1 500 $, om 18 månader”. Ett tydligt mål motiverar.
+267|Sparcirklar (tontine, likelemba) hjälper dig att hålla ut: välj pålitliga personer och skriv ner reglerna.
+268|Börja smått: 5 % är bättre än noll. Öka med 1 % varje månad.
+269|Skulder och krediter
+270|Låna aldrig för att konsumera (fest, telefon, kläder). Låna bara för något som ger pengar eller skyddar dig.
+271|Summan av alla återbetalningar bör inte överstiga 30 % av månadsinkomsten.
+272|Snöbollsmetoden: betala minimum på alla, och lägg resten på den minsta skulden. När den är betald, gå vidare till nästa.
+273|Även inom familjen: skriv ner belopp, datum och förfallodag för varje lån. Det undviker missförstånd.
+274|Akta dig för snabblån i mobilen: avgifterna är ofta mycket höga.
+275|Pengar i parförhållandet
+276|Prata om pengar tidigt och ofta: ett budgetmöte på 30 minuter i månaden, i lugn och ro.
+277|Var öppna: känn till varandras inkomster, skulder och åtaganden mot familjen.
+278|Tre kassor: en gemensam för hushållet, en personlig för var och en, och ett gemensamt sparande för målen.
+279|Dela gemensamma kostnader efter inkomst: appen räknar ut det under fliken Budget.
+280|Var och en behåller lite fickpengar utan att behöva förklara sig: det minskar bråken mycket.
+281|Bestäm tillsammans ett belopp över vilket varje utgift beslutas gemensamt.
+282|Ha gemensamma mål (hus, barnens studier). Ett par som drar åt samma håll bråkar mindre.
+283|Skydda din partner: ordnade papper som båda känner till, försäkring, och husets handlingar i familjens namn.
+284|Barn och skolavgifter
+285|Lägg undan en tredjedel av kvartalets skolavgift varje månad: skolstarten blir aldrig mer en kris.
+286|Förbered skolstarten (kläder, skolmaterial) 3 månader i förväg.
+287|Lär barnen om tre spargrisar: spendera, spara, dela.
+288|Ge små, fasta fickpengar: barnet lär sig att välja och att vänta.
+289|Familj och solidaritet
+290|Bestäm en månadsbudget för ”Hjälp till familjen”. När den är slut, säg nej vänligt: ”Månadens budget för hjälp är redan använd.”
+291|Välj hellre hjälp som gör självständig (utbildning, litet startkapital) än hjälp som upprepas varje månad.
+292|Avsätt en fast andel till behövande, till exempel 2 till 5 % av inkomsten: planerad generositet fungerar bättre.
+293|Vid begravningar och bröllop, bestäm beloppet du ger innan du lovar något.
+294|Företag och investering
+295|Starta aldrig ett företag med bufferten: använd ett eget sparande.
+296|Håll isär företagets och hushållets pengar. Betala dig själv en fast lön från företaget.
+297|Börja smått, testa efterfrågan, och återinvestera vinsten.
+298|Ha flera inkomstkällor: lön, hyra, liten handel. Om en stannar håller de andra.
+299|Fly från erbjudanden om snabba pengar (”dubbla dina pengar på en månad”): de flesta är bedrägerier.
+300|Hus, bil och stora köp
+301|Hyran bör inte överstiga 30 % av hushållets inkomst.
+302|En bil kostar varje år 10 till 15 % av sitt pris (bränsle, underhåll, försäkring). Räkna innan du köper.
+303|Bygger du hus, gör det i etapper som betalas kontant (tomt, grund, väggar, tak), utan stora skulder.
+304|Jämför minst tre priser och förhandla före varje stort köp.
+305|Prenumeration aktiv
+306|Förnyas den {d}.
+307|Tack för ditt stöd.
+308|Gratis provperiod: {n} dagar kvar
+309|Gratis provperiod: 1 dag kvar
+310|Alla funktioner är öppna under provperioden.
+311|Provperioden är slut
+312|Dina data är fortfarande synliga. Prenumerera för att fortsätta ändra dem.
+313|{n} dagars gratis provperiod, sedan {p}.
+314|Gratis provperiod: bara {n} dagar kvar.
+315|Gratis provperiod: bara 1 dag kvar.
+316|Provperioden är slut: dina data är skrivskyddade.
+317|Produkten finns inte i butiken. Kontrollera anslutningen och försök igen.
+318|Köpet slutfördes inte: {e}.
+319|avbrutet
+320|Betalsidan öppnas i en ny flik.
+321|Prenumerationen tecknas i appen som installerats från Google Play eller App Store.
+322|Kontrollerat med butiken.
+323|Återställning görs i appen som installerats från Google Play eller App Store.
+324|mycket bra
+325|bra
+326|skör
+327|Försenat: betala {x} till {w} ({d}).
+328|Snart: betala {x} till {w} ({d}).
+329|Försenat: få tillbaka {x} från {w} ({d}).
+330|Snart: få tillbaka {x} från {w} ({d}).
+331|Dagens kurser
+332|Ungefärliga kurser (offline)
+333|Uppdaterat {d}
+334|Budgetmodell
+335|Välj hur du delar upp inkomsten. Sparmålet följer den valda modellen.
+336|Egen
+337|Behov
+338|Önskningar
+339|Gåvor och familj
+340|Löpande utgifter
+341|Mål
+342|Faktiskt
+343|{n} veckors gratis provperiod, sedan {p}.
+344|Valutaomvandlare
+345|Byt plats
+346|Sparcirkel
+347|Sparcirklar: likelemba, chilimba, ikimina
+348|Organisera din sparcirkel: medlemmarna, turordningen och insättningarna för varje omgång. Den här delen är fristående från din budget.
+349|Gruppens namn
+350|Insats per medlem
+351|Datum för 1:a omgången
+352|Skapa sparcirkeln
+353|Ingen sparcirkel ännu. Skapa en ovan.
+354|Ta bort den här sparcirkeln
+355|Medlemmar och turordning
+356|Medlemmens namn
+357|Lägg till medlemmen
+358|Lotta turordningen
+359|Omgång
+360|Potten för omgången
+361|insamlat
+362|kvar att betala
+363|Föregående omgång
+364|Nästa omgång
+365|Kvarterets sparcirkel
+366|Mottaget
+367|Flytta upp
+368|Flytta ner
+369|Lägg till minst två medlemmar.
+370|Omgång {n} av {m}
+371|Får: {w}
+372|Har betalat: {n} av {m}
+373|Sparcirkeln borttagen
+374|Medlemmen borttagen
+375|Turordningen lottad
+376|Från
+377|Till
+378|Investera
+379|Investera på börsen
+380|Information för att lära, inte personlig rådgivning: kurser går upp och ner, och du kan förlora en del av pengarna. Investera bara pengar du inte behöver på 5 år, och först när du har en buffert.
+381|Investeringskalkyl
+382|Startbelopp
+383|Månadssparande
+384|Tid (år)
+385|Uppskattat värde vid slutet
+386|Totalt insatt
+387|Uppskattad vinst
+388|Kalkyl för aktieköp
+389|Pris per aktie
+390|Antal aktier
+391|Courtage (%)
+392|Utdelning per aktie och år
+393|Önskat säljpris
+394|Total kostnad för köpet
+395|Utdelning per år
+396|Direktavkastning
+397|Vinst eller förlust vid försäljning
+398|Världens börser
+399|Din region först. Länkarna öppnar varje börs officiella webbplats: dagens kurser, noterade bolag, godkända mäklare.
+400|Hur man väljer ett bolag
+401|Investera i det du förstår: hur tjänar bolaget sina pengar?
+402|Se om försäljning och vinst har ökat i flera år.
+403|Ett bolag med lite skulder som delar ut regelbundet är oftast starkare.
+404|Lägg inte allt i ett bolag: sprid på flera bolag och branscher, eller köp en indexfond.
+405|Använd bara en mäklare som är godkänd av finansinspektionen i ditt land.
+406|Tänk långsiktigt (5 år eller mer) och investera lite varje månad, även när kurserna faller.
+407|Fly från löften om garanterad vinst och låna aldrig för att köpa aktier.

@@ -342,3 +342,67 @@
 341|Lengo
 342|Halisi
 343|Wiki {n} za majaribio bure, kisha {p}.
+344|Kibadilisha sarafu
+345|Badilisha
+346|Chama
+347|Vikundi vya kuweka akiba: likelemba, chilimba, ikimina
+348|Panga kikundi chako cha akiba: wanachama, mpangilio wa zamu na michango ya kila zamu. Sehemu hii inajitegemea na bajeti yako.
+349|Jina la kikundi
+350|Mchango kwa kila mwanachama
+351|Tarehe ya zamu ya 1
+352|Unda chama
+353|Bado hakuna chama. Unda kimoja hapo juu.
+354|Futa chama hiki
+355|Wanachama na mpangilio wa zamu
+356|Jina la mwanachama
+357|Ongeza mwanachama
+358|Piga kura ya mpangilio
+359|Zamu
+360|Mfuko wa zamu hii
+361|imekusanywa
+362|bado kulipwa
+363|Zamu iliyopita
+364|Zamu inayofuata
+365|Chama cha mtaani
+366|Amepokea
+367|Panda juu
+368|Shuka chini
+369|Ongeza angalau wanachama wawili.
+370|Zamu {n} kati ya {m}
+371|Anayepokea: {w}
+372|Wamelipa: {n} kati ya {m}
+373|Chama kimefutwa
+374|Mwanachama amefutwa
+375|Mpangilio umepigiwa kura
+376|Kutoka
+377|Kwenda
+378|Wekeza
+379|Kuwekeza katika soko la hisa
+380|Taarifa za kujifunza, si ushauri binafsi: bei hupanda na kushuka, na unaweza kupoteza sehemu ya pesa uliyowekeza. Wekeza tu pesa ambazo hutazihitaji kabla ya miaka 5, baada ya kuwa na akiba ya dharura.
+381|Kikokotoo cha uwekezaji
+382|Kiasi cha kuanzia
+383|Mchango kwa mwezi
+384|Muda (miaka)
+385|Thamani inayokadiriwa mwishoni
+386|Jumla uliyoweka
+387|Faida inayokadiriwa
+388|Kikokotoo cha kununua hisa
+389|Bei ya hisa moja
+390|Idadi ya hisa
+391|Ada ya dalali (%)
+392|Gawio kwa hisa kwa mwaka
+393|Bei unayolenga kuuza
+394|Gharama yote ya kununua
+395|Gawio kwa mwaka
+396|Mavuno ya gawio
+397|Faida au hasara ukiuza
+398|Masoko ya hisa duniani
+399|Eneo lako kwanza. Viungo hufungua tovuti rasmi ya kila soko: bei za leo, kampuni zilizoorodheshwa, madalali waliosajiliwa.
+400|Jinsi ya kuchagua kampuni
+401|Wekeza katika unachoelewa: kampuni inapataje pesa zake?
+402|Angalia kama mauzo na faida vimekuwa vikiongezeka kwa miaka kadhaa.
+403|Kampuni yenye deni dogo inayolipa gawio mara kwa mara kwa kawaida ni imara zaidi.
+404|Usiweke kila kitu katika kampuni moja: gawanya katika kampuni na sekta kadhaa, au nunua mfuko wa faharasa.
+405|Tumia dalali aliyesajiliwa na mamlaka ya masoko ya nchi yako pekee.
+406|Fikiria muda mrefu (miaka 5 au zaidi) na wekeza kidogo kila mwezi, hata bei zikishuka.
+407|Kimbia ahadi za faida za uhakika, na usikope kamwe ili kununua hisa.

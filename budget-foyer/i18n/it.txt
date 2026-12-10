@@ -342,3 +342,67 @@
 341|Obiettivo
 342|Reale
 343|{n} settimane di prova gratuita, poi {p}.
+344|Convertitore di valute
+345|Inverti
+346|Gruppo di risparmio
+347|Gruppi di risparmio: likelemba, chilimba, ikimina
+348|Organizza il tuo gruppo di risparmio: i membri, l'ordine dei turni e le quote di ogni turno. Questa parte è indipendente dal tuo bilancio.
+349|Nome del gruppo
+350|Quota per membro
+351|Data del 1° turno
+352|Crea il gruppo
+353|Ancora nessun gruppo. Creane uno qui sopra.
+354|Elimina questo gruppo
+355|Membri e ordine dei turni
+356|Nome del membro
+357|Aggiungi il membro
+358|Sorteggia l'ordine
+359|Turno
+360|Montepremi del turno
+361|raccolto
+362|da versare
+363|Turno precedente
+364|Turno successivo
+365|Gruppo del quartiere
+366|Ricevuto
+367|Su
+368|Giù
+369|Aggiungi almeno due membri.
+370|Turno {n} di {m}
+371|Riceve: {w}
+372|Hanno versato: {n} su {m}
+373|Gruppo eliminato
+374|Membro eliminato
+375|Ordine sorteggiato
+376|Da
+377|A
+378|Investire
+379|Investire in borsa
+380|Informazioni per imparare, non consigli personali: i prezzi salgono e scendono, e puoi perdere parte del denaro investito. Investi solo denaro di cui non avrai bisogno prima di 5 anni, dopo aver creato il fondo di emergenza.
+381|Simulatore di investimento
+382|Importo iniziale
+383|Versamento mensile
+384|Durata (anni)
+385|Valore stimato alla fine
+386|Totale versato
+387|Guadagni stimati
+388|Calcolatore di acquisto di azioni
+389|Prezzo di un'azione
+390|Numero di azioni
+391|Commissioni del broker (%)
+392|Dividendo per azione all'anno
+393|Prezzo di vendita previsto
+394|Costo totale dell'acquisto
+395|Dividendi all'anno
+396|Rendimento del dividendo
+397|Guadagno o perdita alla vendita
+398|Borse del mondo
+399|Prima la tua regione. I link aprono il sito ufficiale di ogni borsa: prezzi del giorno, società quotate, intermediari autorizzati.
+400|Come scegliere un'azienda
+401|Investi in ciò che capisci: come guadagna l'azienda?
+402|Guarda se fatturato e utili crescono da diversi anni.
+403|Un'azienda poco indebitata che paga un dividendo regolare è di solito più solida.
+404|Non mettere tutto in un'unica azienda: dividi tra più società e settori, o compra un fondo indicizzato.
+405|Usa solo un intermediario autorizzato dall'autorità dei mercati del tuo paese.
+406|Pensa a lungo termine (5 anni o più) e investi un po' ogni mese, anche quando i prezzi scendono.
+407|Fuggi dalle promesse di guadagni garantiti e non prendere mai soldi in prestito per comprare azioni.

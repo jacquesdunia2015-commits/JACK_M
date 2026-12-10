@@ -20,7 +20,7 @@ def load(lang):
 fr = load('fr')
 out = {'ids': {v: str(k) for k, v in fr.items()}}
 ok = True
-LANGS = ['en', 'rw', 'sw', 'ln', 'rn', 'es', 'pt', 'it', 'de', 'nl', 'ru', 'zh', 'hi', 'ar']
+LANGS = ['en','rw','sw','ln','rn','es','pt','it','de','nl','ru','zh','hi','ar','ja','ko','sv','nb','da']
 for lang in LANGS:
     d = load(lang)
     missing = sorted(set(fr) - set(d)); extra = sorted(set(d) - set(fr))

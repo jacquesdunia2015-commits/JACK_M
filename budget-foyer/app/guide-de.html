@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung zum Haushaltsbudget</title>
+<meta name="claude:search" content="Anleitung in einfachem Deutsch für die App Haushaltsbudget.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#141210,#eee9e2);--soft:light-dark(#5f5951,#a69e94);--brick:light-dark(#c8371e,#e5583c);--wash:light-dark(#f2efea,#221f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px;padding-top:14px;border-top:3px solid var(--ink)}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{margin:.4em 0}
+ol,ul{padding-inline-start:1.3em}
+.box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
+a{color:var(--brick)}
+b{font-weight:700}
+@media print{.toc,.back,.langs{display:none}h2{break-after:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← Zurück zur App</a> · <a href="Guide-Budget-du-foyer-de.pdf">Diese Anleitung als PDF herunterladen</a></p>
+<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><b>Deutsch</b><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<h1>Anleitung zum Haushaltsbudget</h1>
+<p>Das Haushaltsbudget zeigt Ihnen, wohin Ihr Geld geht, wie viel Sie jeden Monat sparen können und wie viel Sie in 1, 3 oder 5 Jahren für Ihre Pläne haben: ein Geschäft gründen, eine Ausbildung bezahlen, ein Fahrzeug oder ein Haus kaufen.</p>
+<div class="box"><b>In 3 Schritten:</b> 1. Einnahmen eintragen. 2. Ausgaben eintragen. 3. Die Übersicht ansehen: Die App rechnet den Rest aus.</div>
+<nav class="toc"><a href="#installer">Installieren</a><a href="#commencer">Loslegen</a><a href="#bilan">Übersicht</a><a href="#budget">Budget</a><a href="#journal">Journal</a><a href="#epargne">Sparen</a><a href="#dettes">Schulden</a><a href="#conseils">Tipps</a><a href="#abonnement">Abo</a><a href="#questions">Fragen</a></nav>
+
+<h2 id="installer">1. Die App installieren</h2>
+<p>Öffnen Sie die Adresse der App im Browser, dann:</p>
+<h3>Auf einem Android-Handy oder -Tablet</h3>
+<ol><li>Öffnen Sie den Reiter <b>Abo</b> und tippen Sie auf <b>Mit einem Tipp installieren</b>.</li><li>Oder: Chrome-Menü ⋮, dann <b>App installieren</b>.</li><li>Das rote Symbol „Kibo“ erscheint auf dem Startbildschirm.</li></ol>
+<h3>Auf einem iPhone oder iPad</h3>
+<ol><li>Öffnen Sie die Adresse mit <b>Safari</b>.</li><li>Tippen Sie auf <b>Teilen</b> (das Quadrat mit dem Pfeil nach oben).</li><li>Wählen Sie <b>Zum Home-Bildschirm</b>, dann <b>Hinzufügen</b>.</li></ol>
+<h3>Auf einem Computer</h3>
+<ol><li>Klicken Sie in Chrome oder Edge auf das Installationssymbol rechts in der Adressleiste.</li><li>Die App öffnet sich dann in einem eigenen Fenster, wie ein Programm.</li></ol>
+<p>Einmal installiert, <b>funktioniert die App ganz ohne Internet</b>: Berechnungen, Tipps, Übersetzungen und diese Anleitung. Internet braucht man nur, um das Abo abzuschließen oder zu verlängern.</p>
+<p>Sie können sie auch über <b>Google Play</b> oder den <b>App Store</b> installieren, sobald sie dort erscheint: Suchen Sie nach „Kibo“.</p>
+
+<h2 id="commencer">2. Loslegen</h2>
+<p>Beim ersten Öffnen zeigt die App <b>eine Beispielfamilie</b>, damit Sie sehen, wie alles funktioniert.</p>
+<ul><li>Um bei null anzufangen: Tippen Sie auf <b>Mit leerem Budget beginnen</b>.</li><li>Wählen Sie oben Ihre <b>Sprache</b>: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. Die App nimmt zuerst die Sprache Ihres Handys.</li><li>Wählen Sie Ihre <b>Währung</b>: Die App schlägt die Ihres Landes vor (Euro, Franken…); Sie können eine andere aus der Liste wählen.</li></ul>
+<p>Der schwarze Streifen oben zeigt immer drei Zahlen: Ihre <b>Einnahmen pro Monat</b>, Ihre <b>Ausgaben pro Monat</b> und was <b>zum Sparen bleibt</b>.</p>
+
+<h2 id="bilan">3. Die Übersicht</h2>
+<p>Das ist die Hauptseite. Dort sehen Sie:</p>
+<ul><li><b>Was Sie jeden Monat sparen können</b>, als Betrag und als Anteil Ihrer Einnahmen.</li><li>Das <b>Sparziel</b>: Schieben Sie den Regler (empfohlen sind 20 %). Die App sagt Ihnen, wie viel fehlt und welche Ausgaben Sie senken sollten.</li><li>Den <b>Finanz-Gesundheitswert</b> von 100 und was Sie tun können, um ihn zu verbessern.</li><li>Das <b>Budgetmodell</b>: 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 oder <b>Eigenes</b>. Die Tabelle vergleicht Ziel und Ist für jeden Teil (Bedarf, Wünsche, Sparen, Spenden).</li><li>Den <b>Tipp des Tages</b>.</li><li><b>Wohin Ihr Einkommen geht</b>: jede Ausgabe in Prozent, das Sparen in Rot.</li><li>Die <b>Summen pro Tag, Monat, Quartal und Jahr</b>.</li></ul>
+<div class="box">Der Finanz-Gesundheitswert prüft 5 Dinge: Ihre Sparquote, Ihren Notgroschen, den Anteil der Wohnkosten, Ihre Schulden und die Einhaltung des Budgets in diesem Monat.</div>
+<p>Der Streifen ganz oben zeigt laufend die <b>Wechselkurse des Tages</b> (Dollar, Euro und die Währungen Ihrer Region) gegenüber Ihrer Währung. Sie werden mit Internet aktualisiert; offline behält die App die letzten Kurse. Wenn Sie die Sprache wechseln, nutzt das Beispiel die Währung des Landes, in dem diese Sprache gesprochen wird.</p>
+<p class="cv-guide">Direkt darunter ist der <b>Währungsrechner</b>: Geben Sie einen Betrag ein, wählen Sie die zwei Währungen (zum Beispiel 10 € in Pfund, 1 $ in Yen oder Franken) und das Ergebnis erscheint von selbst. Die Knöpfe 1, 10, 100, 1 000 ändern den Betrag mit einem Tipp; die Knöpfe rechts zeigen denselben Betrag in anderen Währungen. Der Knopf ⇄ tauscht die beiden Währungen.</p>
+
+<h2 id="budget">4. Budget: Einnahmen und Ausgaben</h2>
+<h3>Einnahmen</h3>
+<ol><li>Tippen Sie auf <b>Einnahme hinzufügen</b>.</li><li>Schreiben Sie die Quelle: Gehalt, vermietetes Haus, Laden, Feld…</li><li>Wählen Sie die Art (Gehalt, Mieteinnahme, Geschäft, Sonstiges) und das <b>Mitglied</b> des Haushalts, das sie verdient.</li><li>Schreiben Sie den Betrag und <b>wie oft</b>: pro Tag, Woche, Monat, Quartal, Halbjahr oder Jahr.</li></ol>
+<p>Die App rechnet alles in einen <b>Betrag pro Monat</b> um.</p>
+<h3>Budget zu zweit</h3>
+<p>Wenn zwei Personen im Haushalt Einkommen haben („Ich“ und „Ehepartner(in)“), berechnet die App den <b>fairen Anteil</b> jeder Person an den gemeinsamen Kosten, je nach Verdienst.</p>
+<h3>Ausgaben</h3>
+<p>Für jede Ausgabe: die Kategorie (Essen, Wasser, Kommunikation, Strom, Miete, Haushaltshilfe, Schulgeld, Kleidung, Verkehr, Gesundheit, Reisen, Hilfe für die Familie, Spenden…), ein Detail, der Betrag und wie oft.</p>
+<p>Beispiele: Essen <b>20 € pro Tag</b>; Miete <b>600 € pro Monat</b>; Schulgeld <b>750 € pro Quartal</b>; Reisen <b>1 400 € pro Jahr</b>.</p>
+<p>Um eine Zeile zu löschen: Tippen Sie auf <b>×</b>. Ein Fehler? Tippen Sie unten in der Meldung auf <b>Rückgängig</b>.</p>
+
+<h2 id="journal">5. Das Ausgaben-Journal</h2>
+<p>Das Budget ist, was Sie <b>planen</b>. Das Journal ist, was Sie <b>wirklich ausgeben</b>.</p>
+<ol><li>Tragen Sie jeden Tag Datum, Kategorie, Beschreibung und Betrag ein, dann <b>Ins Journal eintragen</b>.</li><li>Daneben sehen Sie, was Sie diesen Monat ausgegeben haben, was geplant war und was übrig ist.</li><li>Ein roter Balken bedeutet, dass die Kategorie das Budget <b>überschreitet</b>.</li></ol>
+
+<h2 id="epargne">6. Sparen und Pläne</h2>
+<h3>Prognose über 1, 3 und 5 Jahre</h3>
+<ol><li>Tragen Sie die <b>vorhandenen Ersparnisse</b> ein (was Sie schon zurückgelegt haben).</li><li>Tragen Sie ein, was Sie <b>in Monat 1 und Monat 2 wirklich gespart</b> haben. Die App bildet den Durchschnitt.</li><li>Wenn Ihr Erspartes Zinsen bringt, tragen Sie die <b>jährliche Rendite</b> ein (sonst leer lassen).</li><li>Wenn Sie jedes Jahr etwas mehr sparen wollen, tragen Sie die <b>Steigerung</b> in % ein.</li></ol>
+<p>Dann sehen Sie, wie viel Sie <b>nach 1, 3 und 5 Jahren</b> haben, mit einer Grafik und einer Tabelle Jahr für Jahr.</p>
+<p>Noch keine echten Zahlen? Tippen Sie auf <b>Meine berechnete Sparfähigkeit verwenden</b>.</p>
+<h3>Ersparnisse auf Ihre Pläne verteilen</h3>
+<p>Geben Sie jedem Plan (Notgroschen, Geschäft, Ausbildung, Fahrzeug, Haus…) einen <b>Anteil in %</b> und einen <b>Zielbetrag</b>. Die Anteile müssen zusammen <b>100 %</b> ergeben. Für jeden Plan berechnet die App den Betrag pro Monat, den Stand nach 5 Jahren und <b>wie lange es bis zum Ziel dauert</b>.</p>
+<p>Der Knopf <b>Notgroschen = 3 Monatsausgaben</b> berechnet den passenden Betrag automatisch.</p>
+<h3>Sicherung</h3>
+<p>Tippen Sie auf <b>Meine Daten kopieren</b> und fügen Sie den Text in eine Nachricht an sich selbst ein (WhatsApp, E-Mail). Auf einem anderen Gerät: Text einfügen und auf <b>Aus eingefügtem Text wiederherstellen</b> tippen.</p>
+
+<h2 id="dettes">7. Schulden und Darlehen</h2>
+<p>Notieren Sie das Geld, das Sie schulden (<b>Ich schulde</b>), und das Geld, das man Ihnen schuldet (<b>Man schuldet mir</b>), mit Fälligkeitsdatum. Die App:</p>
+<ul><li>addiert jede Seite;</li><li>warnt Sie vor Fälligkeiten in den nächsten 14 Tagen und vor Verspätungen;</li><li>rät Ihnen zur Reihenfolge der Rückzahlung.</li></ul>
+<p>Wenn eine Schuld bezahlt ist, haken Sie <b>Beglichen</b> an.</p>
+<h3 id="tontine">Spargruppen (Likelemba, Chilimba, Ikimina)</h3>
+<p>Der Reiter <b>Spargruppe</b> verwaltet Ihre Spargruppe, getrennt vom Budget: Gruppe erstellen (Name, Beitrag pro Mitglied, Rhythmus, Datum der 1. Runde), Mitglieder hinzufügen, dann die Reihenfolge mit ↑ ↓ oder <b>Reihenfolge auslosen</b> festlegen. Für jede Runde zeigt die App Datum, Empfänger und Topf; haken Sie jedes Mitglied ab, das gezahlt hat. Wenn alle gezahlt haben, wird die Runde als <b>Erhalten</b> markiert und die App geht zur nächsten.</p>
+
+<h2 id="conseils">8. Tipps</h2>
+<p>Der Reiter <b>Tipps</b> sammelt einfache Regeln nach Thema: Grundlagen des Budgets, Sparen ohne Verzicht, Schulden und Kredite, Geld in der Partnerschaft, Kinder und Schule, Familie und Solidarität, Geschäft und Anlage, Haus und Fahrzeug. Wenden Sie eine nach der anderen an.</p>
+<p class="iv-guide">Der Reiter <b>Anlegen</b> berechnet automatisch, was aus einer monatlichen Anlage werden kann, die Kosten eines Aktienkaufs (Gebühren, Dividenden, Gewinn beim Verkauf) und nennt die offiziellen Seiten der Börsen der Welt, Ihre Region zuerst (Deutsche Börse, SIX, Euronext, New York…). Das sind Informationen zum Lernen, keine persönliche Beratung.</p>
+
+<h2 id="abonnement">9. Das Abo</h2>
+<ul><li>Sie haben <b>14 Wochen kostenlos zum Testen</b> (etwa 3 Monate) mit allen Funktionen.</li><li>Danach können Sie mit dem Monatsabo Ihre Daten weiter ändern. Ohne Abo <b>bleiben Ihre Daten sichtbar</b>; nichts geht verloren.</li><li>Zum Abonnieren: Reiter <b>Abo</b>, dann <b>Abonnieren</b>. Die Zahlung läuft über Google Play oder den App Store.</li><li>Neues Handy? Tippen Sie auf <b>Mein Abo wiederherstellen</b>.</li><li>Zum Kündigen: Google Play oder App Store, Menü <b>Abos</b>.</li></ul>
+
+<h2 id="questions">10. Häufige Fragen</h2>
+<h3>Wo werden meine Daten gespeichert?</h3>
+<p>Auf Ihrem Gerät. Denken Sie daran, ab und zu eine Sicherung zu machen (<b>Meine Daten kopieren</b>).</p>
+<h3>Mein Einkommen ändert sich jeden Monat. Was tun?</h3>
+<p>Tragen Sie einen Durchschnittsbetrag ein und korrigieren Sie ihn zu Monatsbeginn.</p>
+<h3>Was bedeutet „20 % sparen“?</h3>
+<p>Von 100 verdienten Euro legt man 20 zurück. Wenn das zu schwer ist, fangen Sie mit 5 oder 10 % an und steigern Sie langsam.</p>
+<h3>Sind die Prognosen garantiert?</h3>
+<p>Nein. Es sind Schätzungen, die annehmen, dass Sie jeden Monat gleich viel sparen.</p>
+</main>
+</body>
+</html>

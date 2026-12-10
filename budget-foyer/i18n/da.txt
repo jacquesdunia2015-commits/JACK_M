@@ -1,0 +1,408 @@
+0|Husholdningsbudget
+1|Indtægter, husholdningens udgifter og opsparing til dine mål, regnet ud automatisk.
+2|Sprog
+3|Valuta
+4|Gemt på denne enhed
+5|Se abonnementet
+6|Indtægt pr. måned
+7|Udgifter pr. måned
+8|Tilbage til opsparing
+9|Overblik
+10|Budget
+11|Dagbog
+12|Opsparing
+13|Gæld
+14|Råd
+15|Abonnement
+16|De viste beløb er et eksempel. Udskift dem med dine egne, eller start med et tomt budget.
+17|Start med et tomt budget
+18|Det, du kan spare hver måned
+19|Opsparingsmål
+20|Økonomisk sundhedsscore
+21|Dagens råd
+22|Alle råd
+23|Hvor månedsindtægten går hen
+24|Hver linje er en andel af indtægten. Den sidste røde linje er det, du kan spare.
+25|Summer pr. periode
+26|Pr. dag
+27|Pr. måned
+28|Pr. kvartal
+29|Pr. år
+30|Indtægter
+31|Løn, udlejede huse, virksomhed, andre indtægter. Vælg hvor ofte: appen omregner alt til månedsbeløb.
+32|Kilde
+33|Type
+34|Medlem
+35|Beløb
+36|Hvor ofte
+37|Indtægter i alt
+38|Tilføj indtægt
+39|Budget for to: retfærdig fordeling
+40|Hver bidrager til husholdningen efter sin indtægt. Når indtægterne er forskellige, er det den metode, der giver færrest skænderier.
+41|Udgifter
+42|Daglige udgifter (mad, vand, transport), månedlige (husleje, husholdningshjælp, el), kvartalsvise (skolepenge), årlige (rejser).
+43|Kategori
+44|Detalje
+45|Udgifter i alt
+46|Tilføj udgift
+47|Skriv et køb ind
+48|Dato
+49|Beskrivelse
+50|Torvet, taletid, taxa…
+51|Tilføj til dagbogen
+52|Måned der vises
+53|Månedens udgifter
+54|Brugt
+55|Budget
+56|Tilbage
+57|Månedens faktiske udgifter sammenlignet med månedsbudgettet for hver kategori.
+58|Din opsparing om 1, 3 og 5 år
+59|Skriv, hvad du faktisk sparede de to første måneder. Appen tager gennemsnittet og regner fremad.
+60|Opsparing nu
+61|Sparet måned 1
+62|Sparet måned 2
+63|Årligt afkast (%)
+64|Årlig stigning i opsparingen (%)
+65|Brug min beregnede opsparingsevne
+66|Opsparingen over 5 år
+67|Ved årets udgang
+68|Indbetalinger (inkl. startbeløb)
+69|Renter
+70|Samlet opsparing
+71|Fordel opsparingen på dine mål
+72|Giv hvert mål en andel af den månedlige opsparing og et målbeløb. Appen regner fordelingen og tiden til målet ud.
+73|Mål
+74|Andel (%)
+75|Målbeløb
+76|Om 5 år
+77|Nået om
+78|I alt
+79|Tilføj mål
+80|Buffer = 3 måneders udgifter
+81|Sikkerhedskopi
+82|Kopier dine data for at gemme dem et andet sted, eller indsæt en kopi for at gendanne.
+83|Data i JSON-format
+84|Kopier mine data
+85|Gendan fra indsat tekst
+86|Gæld og lån
+87|Skriv de penge ned, du skylder, og dem, du har lånt ud, også i familien. Det, der er skrevet, glemmes ikke.
+88|Person eller organisation
+89|Bank, fætter, andelsforening…
+90|Retning
+91|Jeg skylder
+92|Jeg skal have
+93|Forfaldsdato
+94|Tilføj
+95|Hvem
+96|Betalt
+97|Oversigt over gæld
+98|Jeg skylder
+99|Jeg skal have
+100|Saldo
+101|Råd til at styre husholdningens penge
+102|Enkle regler, der virker. Prøv én ad gangen. Åbn et emne.
+103|Abonnement
+104|Husholdningsbudget · månedsabonnement
+105|Ubegrænsede indtægter og udgifter, pr. dag, måned, kvartal og år
+106|Dagbog over daglige udgifter
+107|Anbefalet opsparing, mål og prognose over 1, 3 og 5 år
+108|Virker på telefon, tablet og computer, uden internet
+109|Abonner
+110|Gendan mine køb
+111|Opsig når som helst i Google Play eller App Store (Indstillinger, Abonnementer). Fornyes automatisk hver måned, medmindre du opsiger mindst 24 timer før periodens udløb.
+112|Installer appen
+113|Ikon på hjemmeskærmen, fuld skærm, virker uden internet.
+114|Installer med ét tryk
+115|Allerede installeret
+116|Android (Chrome)
+117|Tryk på »Installer med ét tryk« ovenfor, eller menuen ⋮ og så »Installer app«.
+118|Bekræft: ikonet vises på hjemmeskærmen.
+119|iPhone og iPad (Safari)
+120|Tryk på Del-knappen (firkanten med en pil opad).
+121|Vælg »Føj til hjemmeskærm« og så »Tilføj«.
+122|Computer (Chrome, Edge)
+123|Klik på installationsikonet til højre i adresselinjen, eller på »Installer med ét tryk«.
+124|Brugervejledning
+125|· Reference: 50/30/20-reglen (behov, ønsker, opsparing). Gennemsnitlig måned = 30,4 dage. Prognoserne er skøn, afkastet er ikke garanteret.
+126|Din gratis periode er slut
+127|Dine data er stadig synlige. Abonner for at fortsætte med at ændre dem og tilføje udgifter.
+128|Senere
+129|Fortryd
+130|pr. dag
+131|pr. uge
+132|pr. måned
+133|pr. kvartal
+134|pr. halvår
+135|pr. år
+136|Mad
+137|Drikkevand
+138|Kommunikation
+139|El
+140|Husleje og bolig
+141|Husholdningshjælp
+142|Skolepenge
+143|Tøj
+144|Transport
+145|Sundhed
+146|Rejser
+147|Hjælp til familien
+148|Velgørenhed
+149|Andre udgifter
+150|Mig
+151|Ægtefælle
+152|Andet medlem
+153|Løn
+154|Lejeindtægter
+155|Virksomhed
+156|Andet
+157|Udlejet hus
+158|Lille butik
+159|Opsparingsforening
+160|Torvet og madlavning
+161|Drikkevand
+162|Taletid og internet
+163|Regninger
+164|Husleje for boligen
+165|2 husholdningshjælpere
+166|3 børn
+167|Familiens tøj
+168|Taxa og brændstof
+169|Behandling og medicin
+170|Ferie
+171|Forældre
+172|Trængende
+173|Torvet
+174|Taxa
+175|Vandtank
+176|Brød og mælk
+177|Taletid
+178|Apotek
+179|Optankning
+180|Buffer
+181|Starte en virksomhed
+182|Uddannelse
+183|Bil
+184|Hus
+185|Gemt på din konto
+186|Kun gemt på denne enhed
+187|Kontoen kunne ikke nås; gemt på denne enhed
+188|Familiemedlem
+189|Slet
+190|Ingen indtægter endnu. Tilføj løn, lejeindtægter, virksomhed.
+191|Ingen udgifter endnu.
+192|Fordel efter andele
+193|Ingen mål endnu.
+194|Indtægt slettet
+195|Udgift slettet
+196|Mål slettet
+197|{n} år
+198|{n} år
+199|aldrig (andel nul)
+200|{n} md.
+201|mere end 50 år
+202|Dine indbetalinger (mørkt)
+203|Renter (rødt)
+204|Ingen poster endnu denne måned.
+205|Udgifter {m}
+206|Ingen data.
+207|Udgifterne er større end indtægterne
+208|Udfyld først dine indtægter under fanen Budget.
+209|Der mangler {x} hver måned. Skær ned på udgifterne, før du sparer op.
+210|Det er {p} af din indtægt. Anbefalet opsparing på {t}: {m} pr. måned, {y} pr. år.
+211|For at nå {t} skal du skære {x} ned pr. måned.
+212|Tip: {l}.
+213|Du har {x} mere pr. måned end målet: spar det også op for at nå dine mål hurtigere.
+214|Under 10 % er opsparingen sårbar. Sigt først efter 10 % ({x}), og øg så lidt ad gangen.
+215|Boligen tager {p} af indtægten. Over 30 % bliver det svært at spare op.
+216|Byg først en buffer på 3 til 6 måneders udgifter: {a} til {b}.
+217|Med {m} pr. måned, fra {d}, har du omkring {a} om 1 år, {b} om 3 år og {c} om 5 år.
+218|Med {m} pr. måned har du omkring {a} om 1 år, {b} om 3 år og {c} om 5 år.
+219|Opsparingsevne
+220|Indtægter
+221|Udgifter
+222|Anbefalet opsparing ({t})
+223|Gennemsnit der bruges: {x} pr. måned
+224|Ingen beløb indtastet: beregnet opsparingsevne bruges ({x} pr. måned)
+225|Om 5 år kan din opsparing være {x}
+226|Om 1 år
+227|Om 3 år
+228|Om 5 år
+229|År {n}
+230|(juster til 100 %)
+231|Eksemplet er slettet
+232|Kopieret.
+233|Teksten er markeret: kopier med Ctrl+C.
+234|Data gendannet.
+235|Teksten genkendes ikke: indsæt en kopi lavet med denne app.
+236|{p} af indtægten
+237|/ måned
+238|Hver lægger sin del i den fælles kasse (sidste kolonne). Resten er egne lommepenge og opsparing.
+239|Udfyld dine indtægter for at se scoren.
+240|Spar mindst 20 % af indtægten op.
+241|Byg en buffer på 3 måneders udgifter ({x}).
+242|Hold boligen under 30 % af indtægten.
+243|Betal den mindste gæld tilbage først.
+244|Denne måned går de faktiske udgifter hurtigere end planlagt.
+245|Skriv dagens udgifter i Dagbogen.
+246|Økonomisk sundhed: {l}
+247|skal forbedres
+248|For at hæve scoren: {x}
+249|Alle indikatorer er gode. Fortsæt sådan.
+250|Ingen gæld noteret. Flot, eller tilføj den ovenfor.
+251|Din gæld svarer til {p} af en månedsindtægt. Betal den mindste først: hver betalt gæld frigør penge til den næste.
+252|Mind den, du har lånt ud til, venligt og skriftligt (sms, WhatsApp) om forfaldsdatoen.
+253|Lån kun familien det, du har råd til at miste. Ellers lav en linje »Hjælp til familien« i budgettet.
+254|Gæld slettet
+255|Budgettets grundprincipper
+256|Betal dig selv først: på lønningsdagen, sæt opsparingen til side før alle andre udgifter.
+257|Skriv alle udgifter ned i 30 dage. Små udgifter (taletid, taxa, drikkevarer) bliver ofte 15 til 25 % af budgettet, uden at man opdager det.
+258|50/30/20-reglen: 50 % til behov, 30 % til ønsker, 20 % til opsparing og gæld.
+259|Vent 48 timer før et uplanlagt køb. Hvis lysten forsvinder, var det ikke et behov.
+260|Køb basisvarer (ris, olie, sæbe, mel) i større mængder, når prisen er lav.
+261|Gennemgå budgettet i 15 minutter i begyndelsen af hver måned.
+262|Spar op uden at lide
+263|Først en buffer på 3 til 6 måneders udgifter: den beskytter mod sygdom, arbejdsløshed og reparationer.
+264|Hold opsparingen på en separat konto, der er svær at røre (opsparingskonto, låst opsparing).
+265|Hver gang lønnen stiger, så spar mindst halvdelen af stigningen op.
+266|Giv hvert mål et navn, et beløb og en dato: »Motorcykel, 1.500 $, om 18 måneder«. Et klart mål motiverer.
+267|Opsparingsgrupper (tontine, likelemba) hjælper dig med at holde ud: vælg pålidelige personer og skriv reglerne ned.
+268|Start i det små: 5 % er bedre end nul. Øg med 1 % hver måned.
+269|Gæld og kredit
+270|Lån aldrig for at forbruge (fest, telefon, tøj). Lån kun til noget, der giver penge eller beskytter dig.
+271|Summen af alle afdrag bør ikke overstige 30 % af månedsindtægten.
+272|Snebold-metoden: betal minimum på alt, og læg resten på den mindste gæld. Når den er betalt, gå videre til den næste.
+273|Også i familien: skriv beløb, dato og forfald ned for hvert lån. Det undgår misforståelser.
+274|Pas på med kviklån på mobilen: gebyrerne er ofte meget høje.
+275|Penge i parforholdet
+276|Tal om penge tidligt og ofte: et budgetmøde på 30 minutter om måneden, i ro og mag.
+277|Vær åbne: kend hinandens indtægter, gæld og forpligtelser over for familien.
+278|Tre kasser: en fælles til husholdningen, en personlig til hver, og en fælles opsparing til målene.
+279|Del fælles udgifter efter indtægt: appen regner det ud under fanen Budget.
+280|Hver beholder lidt lommepenge uden at skulle forklare sig: det mindsker skænderierne meget.
+281|Bliv enige om et beløb, hvor hver udgift over det besluttes sammen.
+282|Hav fælles mål (hus, børnenes uddannelse). Et par, der trækker i samme retning, skændes mindre.
+283|Beskyt din partner: ordnede papirer, som begge kender, forsikring, og husets papirer i familiens navn.
+284|Børn og skolepenge
+285|Sæt en tredjedel af kvartalets skolepenge til side hver måned: skolestart bliver aldrig mere en krise.
+286|Forbered skolestart (tøj, skoleting) 3 måneder i forvejen.
+287|Lær børnene om tre sparegrise: bruge, spare, dele.
+288|Giv små, faste lommepenge: barnet lærer at vælge og at vente.
+289|Familie og solidaritet
+290|Fastsæt et månedligt budget til »Hjælp til familien«. Når det er brugt, så sig venligt nej: »Månedens budget til hjælp er allerede brugt.«
+291|Vælg hellere hjælp, der gør selvstændig (uddannelse, lille startkapital), end hjælp, der gentages hver måned.
+292|Afsæt en fast andel til trængende, for eksempel 2 til 5 % af indtægten: planlagt gavmildhed virker bedre.
+293|Ved begravelser og bryllupper, bestem beløbet du giver, før du lover noget.
+294|Virksomhed og investering
+295|Start aldrig en virksomhed med bufferen: brug en særskilt opsparing.
+296|Hold virksomhedens og husholdningens penge adskilt. Betal dig selv en fast løn fra virksomheden.
+297|Start i det små, test efterspørgslen, og geninvester overskuddet.
+298|Hav flere indtægtskilder: løn, husleje, lidt handel. Hvis én stopper, holder de andre.
+299|Hold dig fra tilbud om hurtige penge (»fordobl dine penge på en måned«): de fleste er svindel.
+300|Hus, bil og store køb
+301|Huslejen bør ikke overstige 30 % af husholdningens indtægt.
+302|En bil koster hvert år 10 til 15 % af sin pris (brændstof, vedligehold, forsikring). Regn efter, før du køber.
+303|Bygger du hus, så gør det i etaper, der betales kontant (grund, fundament, mure, tag), uden stor gæld.
+304|Sammenlign mindst tre priser og forhandl før hvert stort køb.
+305|Abonnement aktivt
+306|Fornyes den {d}.
+307|Tak for din støtte.
+308|Gratis prøveperiode: {n} dage tilbage
+309|Gratis prøveperiode: 1 dag tilbage
+310|Alle funktioner er åbne i prøveperioden.
+311|Prøveperioden er slut
+312|Dine data er stadig synlige. Abonner for at fortsætte med at ændre dem.
+313|{n} dages gratis prøveperiode, derefter {p}.
+314|Gratis prøveperiode: kun {n} dage tilbage.
+315|Gratis prøveperiode: kun 1 dag tilbage.
+316|Prøveperioden er slut: dine data er skrivebeskyttede.
+317|Produktet findes ikke i butikken. Tjek forbindelsen og prøv igen.
+318|Købet blev ikke gennemført: {e}.
+319|annulleret
+320|Betalingssiden åbnes i en ny fane.
+321|Abonnementet tegnes i appen, der er installeret fra Google Play eller App Store.
+322|Kontrolleret med butikken.
+323|Gendannelse sker i appen, der er installeret fra Google Play eller App Store.
+324|meget god
+325|god
+326|sårbar
+327|Forfaldent: betal {x} til {w} ({d}).
+328|Snart: betal {x} til {w} ({d}).
+329|Forfaldent: få {x} tilbage fra {w} ({d}).
+330|Snart: få {x} tilbage fra {w} ({d}).
+331|Dagens kurser
+332|Omtrentlige kurser (offline)
+333|Opdateret {d}
+334|Budgetmodel
+335|Vælg, hvordan du deler indtægten. Opsparingsmålet følger den valgte model.
+336|Tilpasset
+337|Behov
+338|Ønsker
+339|Gaver og familie
+340|Løbende udgifter
+341|Mål
+342|Faktisk
+343|{n} ugers gratis prøveperiode, derefter {p}.
+344|Valutaomregner
+345|Byt om
+346|Opsparingsklub
+347|Opsparingsklubber: likelemba, chilimba, ikimina
+348|Organiser din opsparingsklub: medlemmerne, rækkefølgen af runderne og indbetalingerne i hver runde. Denne del er uafhængig af dit budget.
+349|Gruppens navn
+350|Indbetaling pr. medlem
+351|Dato for 1. runde
+352|Opret klubben
+353|Ingen opsparingsklub endnu. Opret en ovenfor.
+354|Slet denne klub
+355|Medlemmer og rækkefølge
+356|Medlemmets navn
+357|Tilføj medlemmet
+358|Træk lod om rækkefølgen
+359|Runde
+360|Puljen for runden
+361|indsamlet
+362|mangler at blive betalt
+363|Forrige runde
+364|Næste runde
+365|Kvarterets opsparingsklub
+366|Modtaget
+367|Flyt op
+368|Flyt ned
+369|Tilføj mindst to medlemmer.
+370|Runde {n} af {m}
+371|Modtager: {w}
+372|Har betalt: {n} af {m}
+373|Klubben er slettet
+374|Medlemmet er slettet
+375|Der er trukket lod om rækkefølgen
+376|Fra
+377|Til
+378|Investér
+379|Investér på børsen
+380|Information til at lære, ikke personlig rådgivning: kurserne går op og ned, og du kan tabe en del af pengene. Investér kun penge, du ikke skal bruge de næste 5 år, og først når du har en buffer.
+381|Investeringsberegner
+382|Startbeløb
+383|Månedlig opsparing
+384|Varighed (år)
+385|Anslået værdi ved slutningen
+386|Indbetalt i alt
+387|Anslået gevinst
+388|Beregner til aktiekøb
+389|Pris pr. aktie
+390|Antal aktier
+391|Kurtage (%)
+392|Udbytte pr. aktie pr. år
+393|Ønsket salgspris
+394|Samlet pris for købet
+395|Udbytte pr. år
+396|Direkte afkast
+397|Gevinst eller tab ved salg
+398|Verdens børser
+399|Din region først. Linkene åbner hver børs officielle hjemmeside: dagens kurser, noterede selskaber, godkendte mæglere.
+400|Sådan vælger du et selskab
+401|Investér i det, du forstår: hvordan tjener selskabet sine penge?
+402|Se, om omsætning og overskud er steget i flere år.
+403|Et selskab med lidt gæld, der udbetaler udbytte regelmæssigt, er som regel stærkere.
+404|Læg ikke alt i ét selskab: spred på flere selskaber og brancher, eller køb en indeksfond.
+405|Brug kun en mægler, der er godkendt af finanstilsynet i dit land.
+406|Tænk langsigtet (5 år eller mere), og investér lidt hver måned, også når kurserne falder.
+407|Hold dig fra løfter om garanteret gevinst, og lån aldrig penge til at købe aktier.

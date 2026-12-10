@@ -342,3 +342,67 @@
 341|Target
 342|Actual
 343|{n}-week free trial, then {p}.
+344|Currency converter
+345|Swap
+346|Savings group
+347|Savings groups: likelemba, chilimba, ikimina
+348|Organise your savings group: the members, the order of turns and the contributions for each turn. This part is separate from your budget.
+349|Group name
+350|Contribution per member
+351|Date of the 1st turn
+352|Create the group
+353|No savings group yet. Create one above.
+354|Delete this group
+355|Members and order of turns
+356|Member's name
+357|Add the member
+358|Draw the order at random
+359|Turn
+360|Pot for this turn
+361|collected
+362|still to pay
+363|Previous turn
+364|Next turn
+365|Neighbourhood savings group
+366|Received
+367|Move up
+368|Move down
+369|Add at least two members.
+370|Turn {n} of {m}
+371|Receives: {w}
+372|Paid: {n} of {m}
+373|Group deleted
+374|Member deleted
+375|Order drawn at random
+376|From
+377|To
+378|Invest
+379|Investing in the stock market
+380|Information to learn, not personal advice: prices go up and down, and you can lose part of the money you invest. Only invest money you will not need for 5 years, after building your emergency fund.
+381|Investment simulator
+382|Starting amount
+383|Monthly contribution
+384|Duration (years)
+385|Estimated value at the end
+386|Total paid in
+387|Estimated gains
+388|Share purchase calculator
+389|Price of one share
+390|Number of shares
+391|Broker fees (%)
+392|Dividend per share per year
+393|Target selling price
+394|Total cost of the purchase
+395|Dividends per year
+396|Dividend yield
+397|Gain or loss on sale
+398|Stock exchanges of the world
+399|Your region first. The links open each exchange's official website: today's prices, listed companies, licensed brokers.
+400|How to choose a company
+401|Invest in what you understand: how does the company make its money?
+402|Check whether sales and profits have been rising for several years.
+403|A company with little debt that pays a regular dividend is usually stronger.
+404|Don't put everything in one company: spread across several companies and sectors, or buy an index fund.
+405|Only use a broker licensed by your country's markets authority.
+406|Think long term (5 years or more) and invest a little every month, even when prices fall.
+407|Run from promises of guaranteed gains, and never borrow to buy shares.
