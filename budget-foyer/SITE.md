@@ -24,29 +24,36 @@ Le site et l'application lisent tous les deux ce fichier. Après chaque modifica
 
 | Champ | À mettre | Effet |
 |---|---|---|
-| `lienPaiement` | Lien de paiement mensuel | Les boutons « S'abonner » du site et de l'application l'ouvrent. |
+| `paiements.mobileMoney` | Lien d'abonnement Flutterwave, Paystack ou pawaPay | Bouton « MTN MoMo · Airtel Money · M-Pesa » sur la page Tarifs. |
+| `paiements.carte` | Stripe Payment Link | Bouton « Visa · Mastercard · Apple Pay ». |
+| `paiements.paypal` | Lien d'abonnement PayPal | Bouton « PayPal ». |
 | `email` | Votre adresse professionnelle | Elle s'affiche sur la page Contact ; le formulaire ouvre la messagerie du visiteur. |
 | `formulaire` | Adresse Formspree, par exemple `https://formspree.io/f/abcd1234` | Les messages arrivent directement dans votre boîte, sans que le visiteur ouvre sa messagerie. |
 | `playStore`, `appStore` | Liens des fiches, une fois publiées | Les badges « bientôt » deviennent des liens. |
 | `prix` | Prix affiché, par exemple `2,99 $` | Affiché sur le site et dans l'application. |
 
-## 1. Recevoir les paiements d'abonnement
+## 1. Recevoir les paiements d'abonnement : mobile money, carte, PayPal
 
-Kibo ne peut pas encaisser d'argent tout seul : il faut un compte chez un prestataire de paiement à votre nom, avec une pièce d'identité et un compte bancaire ou mobile money. Le prestataire vous donne un lien d'abonnement mensuel, que vous collez dans `lienPaiement`.
+Le site affiche un bouton par moyen de paiement réglé dans `app/config.js`. Dans l'application ouverte dans un navigateur, « S'abonner » mène à ces boutons. Sur Google Play et l'App Store, l'abonnement passe obligatoirement par la boutique ; c'est déjà prévu dans l'application (voir PUBLICATION.md).
 
-| Prestataire | Pays | Moyens de paiement |
-|---|---|---|
-| Flutterwave (Payment Links, Plans) | Rwanda, Kenya, Ouganda, Afrique de l'Ouest, etc. | Cartes, MTN MoMo, Airtel Money, M-Pesa |
-| Paystack (Payment Pages, Plans) | Nigeria, Ghana, Kenya, Afrique du Sud, Côte d'Ivoire | Cartes, mobile money |
-| Stripe (Payment Links) | Europe, Amérique du Nord, etc. | Cartes, Apple Pay, Google Pay |
-| PayPal (Subscriptions) | Presque partout | PayPal, cartes |
+| Bouton | Prestataire conseillé | Ce que paie le client | Frais indicatifs |
+|---|---|---|---|
+| 📱 Mobile money | **Flutterwave** (Rwanda, Ouganda, Kenya, Tanzanie, Ghana, Nigeria, Afrique de l'Ouest et centrale…), ou Paystack, ou pawaPay | MTN MoMo, Airtel Money, M-Pesa, Orange Money, et aussi les cartes | Environ 1,4 à 3,5 % par paiement |
+| 💳 Carte | **Stripe** (Payment Links, abonnement mensuel) | Visa, Mastercard, Apple Pay, Google Pay | Environ 1,5 à 3,5 % + frais fixes |
+| 🅿️ PayPal | **PayPal Business** (Abonnements) | Compte PayPal ou carte | Environ 3 à 5 % |
 
-Sur Google Play et l'App Store, l'abonnement passe par la boutique : c'est déjà prévu dans l'application (voir PUBLICATION.md).
+Ma recommandation :
+- Commencez par **Flutterwave** : un seul compte couvre MTN MoMo, Airtel Money et les cartes, en francs rwandais et dans les monnaies voisines.
+- Ajoutez **PayPal** pour la diaspora et l'international.
+- Ajoutez **Stripe** si votre entreprise est enregistrée dans un pays où Stripe ouvre des comptes. C'est le cas en Europe, en Amérique du Nord et en Afrique du Sud, mais pas au Rwanda ni en RD Congo. Pour ces deux pays, il existe Stripe Atlas, qui crée une société aux États-Unis, ou bien les cartes via Flutterwave.
 
-À noter :
-- Un paiement web ne débloque pas encore l'application automatiquement.
-- Pour cela, il faut un petit serveur qui reçoit la confirmation du prestataire, par exemple un webhook avec RevenueCat ou Firebase.
-- En attendant, vous pouvez confirmer les abonnés à la main.
+Les étapes, pour chaque prestataire :
+1. Ouvrez un compte marchand à votre nom ou au nom de votre entreprise. Il faut une pièce d'identité, souvent un justificatif d'entreprise, et un compte bancaire ou mobile money pour recevoir l'argent.
+2. Créez un **plan d'abonnement mensuel** au prix de Kibo (Flutterwave : Payment Plans ; Stripe : Product + Payment Link « récurrent » ; PayPal : Subscriptions).
+3. Copiez le lien de paiement dans `app/config.js` (`paiements.mobileMoney`, `paiements.carte` ou `paiements.paypal`).
+4. Changez `VERSION` dans `app/sw.js`, puis publiez.
+
+**À savoir :** un paiement web ne débloque pas encore l'application tout seul. Pour cela, il faut un petit serveur qui reçoit la confirmation du prestataire (webhook) et active le compte : Firebase, Supabase ou RevenueCat. En attendant, vous pouvez activer les abonnés à la main. C'est la prochaine étape technique à prévoir.
 
 ## 2. L'adresse e-mail professionnelle
 

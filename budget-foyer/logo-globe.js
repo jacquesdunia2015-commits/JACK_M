@@ -29,12 +29,16 @@ CD:r(0,0,30,20,'#007fff')+'<path d="M-2 22L32 -2" stroke="#f7d618" stroke-width=
 RW:r(0,0,30,10,'#00a1de')+r(0,10,30,5,'#fad201')+r(0,15,30,5,'#20603d')+'<circle cx="24" cy="5" r="2.4" fill="#fad201"/>',
 BI:'<polygon points="0,0 30,0 15,10" fill="#ce1126"/><polygon points="0,20 30,20 15,10" fill="#ce1126"/><polygon points="0,0 0,20 15,10" fill="#1eb53a"/><polygon points="30,0 30,20 15,10" fill="#1eb53a"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="2.4"/><circle cx="15" cy="10" r="4.5" fill="#fff"/>'+st(15,8,1.1,'#ce1126')+st(13,11.3,1.1,'#ce1126')+st(17,11.3,1.1,'#ce1126'),
 KE:r(0,0,30,20,'#fff')+r(0,0,30,6,'#000')+r(0,7,30,6,'#bb0000')+r(0,14,30,6,'#006600')+'<ellipse cx="15" cy="10" rx="2.6" ry="5" fill="#bb0000" stroke="#000" stroke-width=".6"/>',
+PT:r(0,0,12,20,'#046a38')+r(12,0,18,20,'#da291c')+'<circle cx="12" cy="10" r="3.6" fill="#ffe900"/><circle cx="12" cy="10" r="2.3" fill="#da291c"/><rect x="11" y="8.4" width="2" height="2.8" rx=".6" fill="#fff"/>',
+RU:h('#fff','#0039a6','#d52b1e'),
 TZ:'<polygon points="0,0 30,0 0,20" fill="#1eb53a"/><polygon points="30,0 30,20 0,20" fill="#00a3dd"/><path d="M-2 22L32 -2" stroke="#fcd116" stroke-width="7"/><path d="M-2 22L32 -2" stroke="#000" stroke-width="4.6"/>'
 };
-const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en']};
+const L={US:['en','es'],CA:['en','fr'],FR:['fr'],BE:['fr','nl','de'],DE:['de'],GB:['en'],CN:['zh'],IN:['hi','en'],JP:['ja'],KR:['ko'],CH:['de','fr','it'],NL:['nl'],SE:['sv'],NO:['nb'],DK:['da'],AE:['ar','en','hi'],SA:['ar'],BR:['pt'],ES:['es'],IT:['it'],MX:['es'],AU:['en'],CD:['fr','ln','sw'],RW:['rw','en','fr','sw'],BI:['rn','fr'],KE:['sw','en'],TZ:['sw','en'],PT:['pt'],RU:['ru']};
 return {F,L};})();
-(()=>{const G=$('globe');if(!G)return;const ks=['US','CA','FR','BE','DE','GB','CN','IN','JP','KR','CH','NL','SE','NO','DK','AE','SA','BR','ES','IT','MX','AU'];
-const url=k=>`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" preserveAspectRatio="none">'+FLAGS.F[k]+'</svg>')}")`;
+(()=>{const G=$('globe');if(!G)return;const ks=['US','CA','FR','BE','DE','GB','CN','IN','JP','KR','CH','NL','SE','NO','DK','AE','SA','BR','ES','IT','MX','AU','RW','CD','BI','KE'];for(const k of Object.keys(FLAGS.F))if(!ks.includes(k))ks.push(k);
+const svgU=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`,NS='xmlns="http://www.w3.org/2000/svg"';
+const url=k=>{const m=window.KMAP&&KMAP[k];if(!m)return svgU(`<svg ${NS} viewBox="0 0 30 20" preserveAspectRatio="none">${FLAGS.F[k]}</svg>`);const [x,y,w,h]=m.b;
+return svgU(`<svg ${NS} viewBox="0 0 60 40" preserveAspectRatio="none"><defs><clipPath id="c"><path d="${m.d}"/></clipPath><radialGradient id="o" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#2f74d0"/><stop offset="1" stop-color="#0a2a66"/></radialGradient></defs><rect width="60" height="40" fill="url(#o)"/><path d="${m.d}" fill="#0006" transform="translate(.6 .8)"/><g clip-path="url(#c)"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice">${FLAGS.F[k]}</svg></g><path d="${m.d}" fill="none" stroke="#fff" stroke-width=".5" stroke-linejoin="round"/></svg>`)};
 const a=G.querySelector('.g-a'),b=G.querySelector('.g-b');let i=0,top=a;a.style.backgroundImage=url(ks[0]);
 setInterval(()=>{if(document.hidden)return;i=(i+1)%ks.length;const nx=top===a?b:a;nx.style.backgroundImage=url(ks[i]);nx.style.opacity=1;top.style.opacity=0;top=nx;G.dataset.k=ks[i]},2600);})();
 })();

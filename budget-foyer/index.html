@@ -129,12 +129,13 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 [dir=rtl] .globe i{animation-direction:reverse}
 @media(max-width:600px){.logo3d,.logo3d img,.globe{width:44px;height:44px}.globe i{background-size:66px 100%}@keyframes groll{to{background-position:-66px 0}}}
 @media(prefers-reduced-motion:reduce){.logo3d,.logo3d img,.logo3d::after,.globe,.globe i{animation:none}}
+.kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
 </head>
 <body>
 <div class="stripe"></div>
 <header><div class="wrap">
-<a class="logo" href="#top"><span class="logo3d" aria-hidden="true"><img src="app/icons/icon.svg" alt=""></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span>Kibo</a>
+<a class="logo" href="#top"><span class="logo3d" aria-hidden="true"><img src="app/icons/icon.svg" alt=""></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span></a>
 <nav id="nav"><a href="#fonctions" data-k="nFeat"></a><a href="#telecharger" data-k="nDl"></a><a href="#tarifs" data-k="nPrice"></a><a href="#opportunites" data-k="nOpp"></a><a href="#conseils" data-k="nEco"></a><a href="#questions" data-k="nFaq"></a><a href="#contact" data-k="nContact"></a></nav>
 <select id="lang" class="hide-s" data-ka="lang"></select>
 <a class="btn sm hide-s" href="app/" data-k="open"></a>
@@ -205,7 +206,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <h2 data-k="pT"></h2><p class="sub" data-k="pP"></p>
 <div class="price">
 <div class="card"><h3 data-k="pFree"></h3><p class="amt">0 <small data-k="p14"></small></p><ul><li data-k="pf1"></li><li data-k="pf2"></li><li data-k="pf3"></li></ul><a class="btn line" href="app/" data-k="pStart"></a></div>
-<div class="card hot"><span class="tag" data-k="pBest"></span><h3 data-k="pMon"></h3><p class="amt"><span id="prix"></span> <small data-k="pPer"></small></p><ul><li data-k="pm1"></li><li data-k="pm2"></li><li data-k="pm3"></li></ul><a class="btn gold" id="buy" data-k="pBuy"></a><p class="note" id="buyN" data-k="pStore" style="margin:10px 0 0"></p></div>
+<div class="card hot"><span class="tag" data-k="pBest"></span><h3 data-k="pMon"></h3><p class="amt"><span id="prix"></span> <small data-k="pPer"></small></p><ul><li data-k="pm1"></li><li data-k="pm2"></li><li data-k="pm3"></li></ul><a class="btn gold" id="buy" data-k="pBuy"></a><div id="pays" hidden style="display:grid;gap:8px"></div><p class="note" id="buyN" data-k="pStore" style="margin:10px 0 0"></p></div>
 </div>
 <p class="note" data-k="pNote" style="margin-top:18px;max-width:52em"></p>
 </div></section>
@@ -228,7 +229,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </main>
 
 <footer><div class="wrap">
-<div><b>Kibo</b> · <span data-k="foot"></span><br><small data-k="priv"></small></div>
+<div><b class="kibo-w">Kibo</b> · <span data-k="foot"></span><br><small data-k="priv"></small></div>
 <div style="display:flex;gap:12px;align-items:center"><select id="lang2" data-ka="lang"></select><a href="app/" data-k="open"></a></div>
 </div></footer>
 
@@ -236,6 +237,9 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <script src="site-i18n.js"></script>
 <script src="site-i18n2.js"></script>
 <script src="app/conseils-eco.js"></script>
+<script src="app/conseils-eco-a.js"></script>
+<script src="app/conseils-eco-b.js"></script>
+<script src="app/kibo-couleurs.js" defer></script>
 <script>
 const K=window.KIBO||{};
 const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk'};
@@ -345,7 +349,8 @@ const FL=['#0a3161,#fff,#b31942','#d80621,#fff,#d80621','#0055a4,#fff,#ef4135','
 $('flags').innerHTML=FL.map((c,i)=>`<i style="background:linear-gradient(${i%3===1||i===4||i===5?180:90}deg,${c.split(',').map((x,j,a)=>`${x} ${j*100/a.length}% ${(j+1)*100/a.length}%`).join(',')})"></i>`).join('');
 $('prix').textContent=K.prix||'2,99 $';
 if(K.apk)$('apk').href=K.apk;else $('apk').hidden=true;
-if(K.lienPaiement){$('buy').href=K.lienPaiement;$('buy').target='_blank';$('buy').rel='noopener';$('buyN').hidden=true}else $('buy').href='app/#compte';
+const PAY=Object.entries(K.paiements||{}).filter(([k,v])=>v);
+if(PAY.length){$('buy').hidden=true;$('buyN').hidden=true;$('pays').hidden=false;$('pays').innerHTML=PAY.map(([k,v])=>`<a class="btn ${k==='mobileMoney'?'gold':k==='carte'?'':'line'}" href="${esc(v)}" target="_blank" rel="noopener">${{mobileMoney:'📱 MTN MoMo · Airtel Money · M-Pesa',carte:'💳 Visa · Mastercard · Apple Pay',paypal:'🅿️ PayPal'}[k]}</a>`).join('')}else $('buy').href='app/#compte';
 if(K.email){$('cMail').hidden=false;$('cMailA').href='mailto:'+K.email;$('cMailA').textContent='✉️ '+K.email}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
 $('nav').onclick=e=>{if(e.target.tagName==='A')$('nav').classList.remove('open')};
@@ -362,6 +367,7 @@ $('cF').onsubmit=async e=>{e.preventDefault();const t=tx(),m=$('cMsg');
 render();
 </script>
 <script src="bandeaux.js"></script>
+<script src="app/cartes.js"></script>
 <script src="logo-globe.js"></script>
 </body>
 </html>

@@ -34,6 +34,17 @@ ACTIONS = [
     ['Reliance', 'RELIANCE.NS', '', 'IN', 'Bombay'], ['Infosys', 'INFY.NS', '', 'IN', 'Bombay'], ['Shopify', 'SHOP.TO', '', 'CA', 'Toronto'], ['RBC', 'RY.TO', '', 'CA', 'Toronto'],
     ['Petrobras', 'PETR4.SA', '', 'BR', 'São Paulo'], ['MTN Group', 'MTN.JO', '', 'ZA', 'Johannesburg'], ['Naspers', 'NPN.JO', '', 'ZA', 'Johannesburg'], ['Saudi Aramco', '2222.SR', '', 'SA', 'Riyad'],
 ]
+# Symboles CNBC (source de secours) ; les actions américaines gardent le même symbole.
+CNBC = {'^GSPC': '.SPX', '^DJI': '.DJI', '^IXIC': '.IXIC', '^GSPTSE': '.GSPTSE', '^FCHI': '.FCHI', '^BFX': '.BFX', '^GDAXI': '.GDAXI',
+        '^FTSE': '.FTSE', '^STOXX50E': '.STOXX50E', '^AEX': '.AEX', 'FTSEMIB.MI': '.FTMIB', '^IBEX': '.IBEX', 'PSI20.LS': '.PSI20',
+        '^SSMI': '.SSMI', '^OMX': '.OMXS30', '^OMXC25': '.OMXC25', 'OBX.OL': '.OBX', '^N225': '.N225', '^HSI': '.HSI', '000001.SS': '.SSEC',
+        '^BSESN': '.BSESN', '^NSEI': '.NSEI', '^KS11': '.KS11', '^AXJO': '.AXJO', '^BVSP': '.BVSP', '^MXX': '.MXX', '^TASI.SR': '.TASI',
+        '^CASE30': '.EGX30', '^J200.JO': '.JTOPI', 'IMOEX.ME': '.IMOEX',
+        'AAPL': 'AAPL', 'MSFT': 'MSFT', 'NVDA': 'NVDA', 'AMZN': 'AMZN', 'GOOGL': 'GOOGL', 'META': 'META', 'TSLA': 'TSLA', 'KO': 'KO', 'V': 'V',
+        'MC.PA': 'MC-FR', 'TTE.PA': 'TTE-FR', 'AIR.PA': 'AIR-FR', 'OR.PA': 'OR-FR', 'SAP.DE': 'SAP-DE', 'SIE.DE': 'SIE-DE', 'SHEL.L': 'SHEL-GB',
+        'HSBA.L': 'HSBA-GB', 'NESN.SW': 'NESN-CH', '7203.T': '7203-JP', '6758.T': '6758-JP', '005930.KS': '005930-KR', '2330.TW': '2330-TW',
+        '0700.HK': '700-HK', '9988.HK': '9988-HK', 'RELIANCE.NS': 'RELIANCE-IN', 'INFY.NS': 'INFY-IN', 'SHOP.TO': 'SHOP-CA', 'RY.TO': 'RY-CA',
+        'PETR4.SA': 'PETR4-BR', 'MTN.JO': 'MTN-ZA', 'NPN.JO': 'NPN-ZA', '2222.SR': '2222-SA'}
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
 
 
@@ -79,25 +90,73 @@ def stooq(sym):
             v, p = float(rows[-1]['Close']), float(rows[-2]['Close'])
             t = int(time.mktime(time.strptime(rows[-1]['Date'], '%Y-%m-%d')))
             return v, p, t
-        print('  stooq', sym, 'pas de données', file=sys.stderr)
+        print('  stooq', sym, 'pas de données :', get(u)[:120], file=sys.stderr)
     except Exception as e:  # noqa: BLE001
         print('  stooq', sym, e, file=sys.stderr)
     return None
 
 
+def yahoo_bulk(syms):
+    """Yahoo en une seule requête, avec cookie et « crumb » (méthode de yfinance)."""
+    try:
+        try:
+            get('https://fc.yahoo.com')
+        except Exception:  # noqa: BLE001 — la page répond 404 mais pose le cookie
+            pass
+        crumb = get('https://query2.finance.yahoo.com/v1/test/getcrumb').decode().strip()
+        out = {}
+        for i in range(0, len(syms), 40):
+            part = ','.join(syms[i:i + 40])
+            u = f'https://query2.finance.yahoo.com/v7/finance/quote?symbols={urllib.parse.quote(part)}&crumb={urllib.parse.quote(crumb)}'
+            for q in json.loads(get(u))['quoteResponse']['result']:
+                v, p = q.get('regularMarketPrice'), q.get('regularMarketPreviousClose')
+                if v and p:
+                    out[q['symbol']] = (float(v), float(p), q.get('regularMarketTime'))
+        print('yahoo (bloc) :', len(out), 'cours', file=sys.stderr)
+        return out
+    except Exception as e:  # noqa: BLE001
+        print('yahoo (bloc) indisponible :', e, file=sys.stderr)
+        return {}
+
+
+def cnbc_bulk(syms):
+    """CNBC, cotations publiques en une requête. syms : {symbole_yahoo: symbole_cnbc}."""
+    out = {}
+    try:
+        inv = {c: y for y, c in syms.items() if c}
+        for i in range(0, len(inv), 40):
+            part = '|'.join(list(inv)[i:i + 40])
+            u = ('https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='
+                 + urllib.parse.quote(part) + '&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json')
+            data = json.loads(get(u))
+            for q in data['FormattedQuoteResult']['FormattedQuote']:
+                try:
+                    num = lambda x: float(str(x).replace(',', '').replace('%', ''))
+                    v, p = num(q['last']), num(q['previous_day_closing'])
+                    if v and p and q.get('symbol') in inv:
+                        out[inv[q['symbol']]] = (v, p, None)
+                except Exception:  # noqa: BLE001
+                    pass
+        print('cnbc (bloc) :', len(out), 'cours', file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print('cnbc indisponible :', e, file=sys.stderr)
+    return out
+
+
 def main(out):
     res = []
-    try:
-        get('https://fc.yahoo.com')  # cookie de session, réduit les refus
-    except Exception:  # noqa: BLE001
-        pass
-    for kind, nom, sym, sq, pays, place in [('i', *x) for x in INDICES] + [('s', *x) for x in ACTIONS]:
-        q = yahoo(sym) or (stooq(sq) if sq else None)
+    tout = [('i', *x) for x in INDICES] + [('s', *x) for x in ACTIONS]
+    yb = yahoo_bulk([x[2] for x in tout])
+    cb = cnbc_bulk({x[2]: CNBC.get(x[2], '') for x in tout if x[2] not in yb})
+    for kind, nom, sym, sq, pays, place in tout:
+        q = yb.get(sym) or cb.get(sym)
+        if not q:
+            q = yahoo(sym) or (stooq(sq) if sq else None)
+            time.sleep(1.2)
         if q:
             v, p, t = q
             res.append({'k': kind, 'n': nom, 's': sym, 'c': pays, 'pl': place, 'v': round(v, 2), 'p': round(p, 2), 'ch': round(v / p - 1, 5), 't': t})
             print(f'{nom:20} {v:>12.2f} {100*(v/p-1):+.2f} %')
-        time.sleep(1.2)
     if len(res) < 5:
         sys.exit('Trop peu d’indices récupérés : fichier non mis à jour.')
     json.dump({'t': int(time.time()), 'i': res}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
