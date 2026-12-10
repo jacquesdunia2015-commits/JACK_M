@@ -1,0 +1,48 @@
+# Fabrique l'application Android de test de Kibo (budget-foyer/) : un fichier APK
+# à envoyer aux testeurs (WhatsApp, e-mail). Version de test, non signée pour le
+# Play Store : sur le téléphone, il faut accepter « installer des applications
+# de sources inconnues ».
+#
+# Le fichier se télécharge dans l'onglet Actions du dépôt, sur la dernière
+# exécution réussie, rubrique « Artifacts » : Kibo-android-test.
+name: Kibo – APK Android de test
+
+on:
+  push:
+    branches: [main, claude/intelligent-feynman-3htsdo]
+    paths: ['budget-foyer/**', '.github/workflows/kibo-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: budget-foyer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Dépendances
+        run: npm ci
+      - name: Copie de l'application web dans le projet Android
+        run: npx cap sync android
+      - name: Compilation de l'APK
+        working-directory: budget-foyer/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Kibo-test.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kibo-android-test
+          path: Kibo-test.apk
+          retention-days: 30

@@ -28,6 +28,7 @@ Ce qu'elle fait :
 | [app/guide.html](app/guide.html) / [PDF](app/Guide-Budget-du-foyer.pdf) | Guide d'utilisation en français simple, et dans les 19 autres langues de l'application (`guide-en.html`, `Guide-Budget-du-foyer-en.pdf`…). Le lien « Guide » de l'application ouvre le guide de la langue choisie. |
 | [guide/](guide/) | Textes des guides, une page par langue. Après une correction : `python3 guide/build.py` |
 | [MARCHES.md](MARCHES.md) | Cours de bourse en direct : ce qu'il faut (données, coûts, règles) avant de les ajouter |
+| [PARTAGER.md](PARTAGER.md) | Partager Kibo avec des testeurs : lien à envoyer, installation sur téléphone et ordinateur, APK Android |
 | [MARKETING.md](MARKETING.md) | Plan marketing pour gagner des utilisateurs et des abonnés |
 | [PUBLICATION.md](PUBLICATION.md) | Mise en ligne : web, Google Play, App Store, abonnement |
 | [i18n/](i18n/) | Textes de chaque langue : une ligne `numéro\|texte` par phrase. Après une correction : `python3 i18n/build.py` |
