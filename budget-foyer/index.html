@@ -13,7 +13,7 @@
 <meta property="og:image" content="app/icons/icon-512.png">
 <link rel="stylesheet" href="app/fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;--navy:#0a3161;--blue:#0055a4;--red:#c8102e;--gold:#ffcd00;--green:#138808;--saffron:#ff9933;
+:root{color-scheme:light dark;--fblue:#0055a4;--fred:#c8102e;--navy:#0a3161;--blue:#0055a4;--red:#c8102e;--gold:#ffcd00;--green:#138808;--saffron:#ff9933;
 --bg:light-dark(#f6f4f0,#0c1220);--card:light-dark(#fff,#151d30);--ink:light-dark(#141210,#eef1f7);--mute:light-dark(#5b5a57,#a6afc2);--line:light-dark(#e4e0d8,#253049);
 --world:linear-gradient(90deg,#0a3161 0 8%,#b31942 8% 16%,#d80621 16% 24%,#0055a4 24% 32%,#ef4135 32% 40%,#000 40% 46%,#ffce00 46% 54%,#dd0000 54% 60%,#ee1c25 60% 68%,#ff9933 68% 76%,#138808 76% 84%,#009c3b 84% 92%,#006aa7 92%)}
 *{box-sizing:border-box}
@@ -26,7 +26,6 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:18px;height:66px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem;text-decoration:none}
-.logo img{width:38px;height:38px;animation:spin 9s linear infinite,hue 12s linear infinite}
 @keyframes spin{to{transform:rotateY(360deg)}}@keyframes hue{50%{filter:hue-rotate(160deg) saturate(1.3)}}
 @media (prefers-reduced-motion:reduce){.logo img{animation:none}}
 header nav{display:flex;gap:4px;margin-inline-start:auto}
@@ -115,12 +114,27 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 .opps a span{color:var(--blue);font-weight:700}
 .eco .card{border-inline-start:5px solid var(--c)}.eco .card b{display:block;margin-bottom:6px}
 
+.logo3d{position:relative;display:inline-block;width:42px;height:42px;flex:none;-webkit-text-fill-color:initial;animation:kspin 6s cubic-bezier(.45,.05,.55,.95) infinite;transform-style:preserve-3d}
+.logo3d img{display:block;width:42px;height:42px;border-radius:12px;animation:khue 9s linear infinite}
+.logo3d::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff9 48%,transparent 60%) no-repeat;background-size:250% 100%;animation:kshine 3s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes kspin{0%{transform:perspective(300px) rotateY(0)}45%,55%{transform:perspective(300px) rotateY(180deg) scale(1.06)}100%{transform:perspective(300px) rotateY(360deg)}}
+@keyframes khue{0%{filter:hue-rotate(0) saturate(1.2) drop-shadow(0 0 6px #ff5a3c)}25%{filter:hue-rotate(90deg) saturate(1.4) drop-shadow(0 0 10px #ffcd00)}50%{filter:hue-rotate(180deg) saturate(1.4) drop-shadow(0 0 10px #2bff88)}75%{filter:hue-rotate(270deg) saturate(1.4) drop-shadow(0 0 10px #4f9be8)}100%{filter:hue-rotate(360deg) saturate(1.2) drop-shadow(0 0 6px #ff5a3c)}}
+@keyframes kshine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.globe{position:relative;display:inline-block;width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 12px 2px color-mix(in srgb,var(--fblue) 60%,transparent);animation:gglow 4s ease-in-out infinite;-webkit-text-fill-color:initial}
+.globe i{position:absolute;inset:0;background-repeat:repeat-x;background-size:63px 100%;animation:groll 5s linear infinite;transition:opacity .9s}
+.globe .g-b{opacity:0}
+.globe .g-sh{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8 0 8%,transparent 30%),radial-gradient(circle at 50% 50%,transparent 52%,#0006 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='.8'%3E%3Cellipse cx='26' cy='26' rx='25' ry='25'/%3E%3Cellipse cx='26' cy='26' rx='12' ry='25'/%3E%3Cpath d='M26 1v50M1 26h50M5 13h42M5 39h42'/%3E%3C/svg%3E")}
+@keyframes groll{to{background-position:-63px 0}}
+@keyframes gglow{50%{box-shadow:0 0 0 2px #fff,0 0 18px 4px color-mix(in srgb,var(--fred) 55%,transparent)}}
+[dir=rtl] .globe i{animation-direction:reverse}
+@media(max-width:600px){.logo3d,.logo3d img,.globe{width:44px;height:44px}.globe i{background-size:66px 100%}@keyframes groll{to{background-position:-66px 0}}}
+@media(prefers-reduced-motion:reduce){.logo3d,.logo3d img,.logo3d::after,.globe,.globe i{animation:none}}
 </style>
 </head>
 <body>
 <div class="stripe"></div>
 <header><div class="wrap">
-<a class="logo" href="#top"><img src="app/icons/icon.svg" alt="">Kibo</a>
+<a class="logo" href="#top"><span class="logo3d" aria-hidden="true"><img src="app/icons/icon.svg" alt=""></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span>Kibo</a>
 <nav id="nav"><a href="#fonctions" data-k="nFeat"></a><a href="#telecharger" data-k="nDl"></a><a href="#tarifs" data-k="nPrice"></a><a href="#opportunites" data-k="nOpp"></a><a href="#conseils" data-k="nEco"></a><a href="#questions" data-k="nFaq"></a><a href="#contact" data-k="nContact"></a></nav>
 <select id="lang" class="hide-s" data-ka="lang"></select>
 <a class="btn sm hide-s" href="app/" data-k="open"></a>
@@ -348,5 +362,6 @@ $('cF').onsubmit=async e=>{e.preventDefault();const t=tx(),m=$('cMsg');
 render();
 </script>
 <script src="bandeaux.js"></script>
+<script src="logo-globe.js"></script>
 </body>
 </html>
