@@ -246,3 +246,70 @@ Le scénario **moyen** suppose de suivre le plan : WhatsApp, vidéos, ateliers, 
   2. **Garder les abonnés.** Passer de 12 % à 8 % de désabonnements par mois augmente le revenu d'environ 15 % dès la fin de la 1re année, et d'environ 50 % à long terme.
   3. **La diaspora** : un abonné de la diaspora rapporte 2 à 3 fois plus qu'un abonné en Afrique centrale.
 - **L'offre annuelle** (10 mois payés pour 12) fait entrer l'argent plus tôt et réduit les désabonnements. Visez 20 à 30 % d'abonnés en formule annuelle.
+
+---
+
+## 14. Ce marché existe-t-il vraiment ? Les pays qui s'abonnent le plus
+
+*Recherche faite en ligne en décembre 2026. Les sources sont listées à la fin.*
+
+### Oui, les gens utilisent ces applications et paient
+
+- **La taille du marché :** les applications de budget représentaient environ **1,5 milliard de dollars** en 2025, dont près de **1 milliard de dollars d'abonnements** payés dans les applications. Elles progressent d'environ 9 % par an.
+- **Aux États-Unis :** YNAB compterait environ **450 000 abonnés payants** (49 millions de dollars de revenus à 109 $ par an), et Monarch environ **125 000**. Ce sont des estimations d'analystes, pas des chiffres publiés par ces entreprises. Au 2e trimestre 2025, YNAB avait environ 760 000 utilisateurs actifs.
+- **En Europe :** Finanzguru (Allemagne) annonce 1 à 3 millions d'utilisateurs, Bankin' (France) 4 à 5 millions, et Emma (Royaume-Uni) vend des formules de 4,99 à 14,99 £ par mois. Toutes ont une version gratuite et une version payante.
+- **Au Brésil :** 40 % des petits investisseurs utilisent une application de budget, contre 27 % en moyenne dans le monde.
+- **En Afrique (Nigeria) :** 97 % des jeunes utilisent une application financière, mais seulement **5 %** une application de budget, et **9 sur 10** disent en vouloir une. Le marché est presque vide : c'est une chance pour une application faite pour l'Afrique.
+- **Passage de l'essai au paiement :** une application qui bloque après l'essai, comme Budget du foyer, convertit en médiane **environ 11 à 12 %** des essais en abonnés au bout de 35 jours. Une application gratuite avec options payantes n'en convertit qu'environ **2 %**. Les essais de 2 à 4 semaines convertissent le mieux.
+
+### Classement des 20 pays
+
+Aucune étude ne classe directement les pays selon « nombre d'utilisateurs d'applications de budget et facilité à s'abonner ». Ce classement est donc **une estimation** qui combine trois éléments :
+1. les dépenses dans les applications (où les gens ont l'habitude de payer) ;
+2. l'usage des applications de budget et de finances ;
+3. le niveau de revenu.
+
+| Rang | Pays | Pourquoi | Langue de Budget du foyer |
+|---|---|---|---|
+| 1 | États-Unis | 1er marché mondial des applications (environ 59 milliards de dollars dépensés en 2025) ; YNAB et Monarch ont des centaines de milliers d'abonnés | Anglais, espagnol |
+| 2 | Royaume-Uni | Dans le top 5 mondial des dépenses en applications ; Emma et d'autres vendent des abonnements de budget | Anglais |
+| 3 | Allemagne | Dépenses en applications +20 % sur un an ; Finanzguru compte des millions d'utilisateurs | Allemand |
+| 4 | Japon | 3e marché mondial des applications ; les applications de comptes du foyer (*kakeibo*) y sont une tradition | — (pas de japonais) |
+| 5 | Canada | Habitudes d'achat proches des États-Unis ; grande diaspora africaine francophone | Anglais, français |
+| 6 | Australie | Revenus élevés, forte habitude des abonnements | Anglais |
+| 7 | France | Dépenses en applications +28 % sur un an ; Bankin' compte des millions d'utilisateurs, dont une partie paie | Français |
+| 8 | Corée du Sud | Dans le top 5 mondial des dépenses en applications | — (pas de coréen) |
+| 9 | Suisse | Revenus parmi les plus élevés au monde | Français, allemand, italien |
+| 10 | Pays-Bas | Revenus élevés, forte culture du budget | Néerlandais |
+| 11 | Belgique | Revenus élevés, grande diaspora congolaise, rwandaise et burundaise | Français, néerlandais |
+| 12 | Pays nordiques (Suède, Norvège, Danemark) | Revenus élevés, habitude du paiement en ligne | Anglais |
+| 13 | Émirats arabes unis | Revenus élevés, grosse dépense par utilisateur, nombreux expatriés | Arabe, anglais, hindi |
+| 14 | Arabie saoudite | Forte dépense en applications | Arabe |
+| 15 | Brésil | 40 % des petits investisseurs utilisent une application de budget ; marché immense, mais prix à baisser | Portugais |
+| 16 | Espagne | Grand marché européen | Espagnol |
+| 17 | Italie | Grand marché européen | Italien |
+| 18 | Chine | 2e marché mondial, mais accès difficile : pas de Google Play, et applications chinoises dominantes | Chinois |
+| 19 | Mexique | Grand marché hispanophone, adoption des applications financières en hausse | Espagnol |
+| 20 | Inde | 1er pays au monde pour les téléchargements d'applications financières, mais on y paie peu | Hindi, anglais |
+
+### Ce que cela veut dire pour Budget du foyer
+
+- Les pays qui **paient le plus** (rangs 1 à 14) sont ceux où vivent les **diasporas** congolaise, rwandaise, burundaise, kényane et nigériane : France, Belgique, Canada, États-Unis, Royaume-Uni. **C'est là qu'il faut trouver les premiers abonnés qui paient bien**, avec le prix fort (2,99 à 3,99 $).
+- L'**Afrique** n'est pas encore dans le top 20 pour les abonnements. Elle a pourtant le plus d'utilisateurs potentiels et presque aucune application concurrente adaptée. Il faut y viser le **volume**, avec un prix bas (0,99 à 1,49 $) et les partenariats.
+- Ordre conseillé :
+  1. la diaspora en France, en Belgique, au Canada, aux États-Unis et au Royaume-Uni ;
+  2. la RDC, le Rwanda, le Burundi, le Kenya et la Tanzanie, avec un prix local ;
+  3. le Nigeria et l'Afrique du Sud ;
+  4. l'Allemagne, la Suisse et les Pays-Bas, grâce aux langues déjà présentes ;
+  5. le Japon et la Corée seulement plus tard, car il faudrait ajouter ces deux langues.
+
+### Sources
+
+- Taille du marché : [SNS Insider](https://www.snsinsider.com/reports/budgeting-app-market-11609), [Dataintelo](https://dataintelo.com/report/personal-finance-apps-market)
+- YNAB et Monarch : [Luminix](https://www.useluminix.com/reports/industry-analysis/competitive-landscape-personal-finance-and-budgeting-apps-2026/source/7), [Sensor Tower T2 2025](https://sensortower.com/blog/2025-q2-unified-top-5-personal%20finance%20budgeting%20and%20planning-revenue-us-63e363f0e1714cfff1979caa)
+- Dépenses par pays : [Sensor Tower, State of Mobile 2026 (résumé)](https://gamedevreports.substack.com/p/sensor-tower-the-state-of-the-mobile), [Sensor Tower, indice T4 2025](https://files.gameindustrylibrary.com/documents/sensor-tower-digital-market-index-q4-2025.pdf)
+- Téléchargements d'applications financières : [AppTweak](https://www.apptweak.com/en/reports/most-downloaded-finance-apps)
+- Brésil : [WEF, Global Retail Investor Outlook](https://reports.weforum.org/docs/WEF_2024_Global_Retail_Investor_Outlook_2025.pdf)
+- Nigeria : [Column, Nigeria FinTech Survey 2025](https://columncontent.com/wp-content/uploads/2025/05/FinTech-Survey-Report-How-Nigerians-Budget-Save-and-Bank-%E2%80%94-Column-2025.pdf), [Afrique subsaharienne (TechTrends)](https://techtrendske.co.ke/2025/02/22/finance-apps-usage-soar-in-sub-saharan-africa-report/)
+- Europe : [Finanzguru](https://eulerpool.com/en/news/unternehmen/3-millionen-nutzer-wie-finanzguru-die-konkurrenz-abhangt), [Bankin'](https://finance-rendement.com/avis/bankin/), [Emma](https://moneytothemasses.com/banking/emma-review-is-it-the-best-budgeting-app)
+- Essai vers paiement : [RevenueCat 2025](https://www.revenuecat.com/state-of-subscription-apps-2025), [RevenueCat 2026](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026)
