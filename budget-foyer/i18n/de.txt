@@ -1,0 +1,550 @@
+0|Haushaltsbudget
+1|Einnahmen, Haushaltsausgaben und Ersparnisse für Ihre Projekte, automatisch berechnet.
+2|Sprache
+3|Währung
+4|Auf diesem Gerät gespeichert
+5|Abo ansehen
+6|Einnahmen pro Monat
+7|Ausgaben pro Monat
+8|Bleibt zum Sparen
+9|Übersicht
+10|Budget
+11|Journal
+12|Sparen
+13|Schulden
+14|Tipps
+15|Abo
+16|Die angezeigten Beträge sind ein Beispiel. Ersetzen Sie sie durch Ihre eigenen oder beginnen Sie mit einem leeren Budget.
+17|Mit leerem Budget beginnen
+18|Was Sie jeden Monat sparen können
+19|Sparziel
+20|Finanzielle Gesundheit
+21|Tipp des Tages
+22|Alle Tipps
+23|Wohin Ihr Monatseinkommen geht
+24|Jede Zeile in Prozent Ihres Einkommens; die letzte, in Ziegelrot, ist das, was zum Sparen bleibt.
+25|Summen nach Zeitraum
+26|Pro Tag
+27|Pro Monat
+28|Pro Quartal
+29|Pro Jahr
+30|Ihre Einnahmen
+31|Gehalt, vermietete Häuser, Geschäft oder jede andere Einnahme. Wählen Sie die Häufigkeit: Die App rechnet alles in einen Monatsbetrag um.
+32|Quelle
+33|Art
+34|Mitglied
+35|Betrag
+36|Häufigkeit
+37|Einnahmen gesamt
+38|Einnahme hinzufügen
+39|Budget zu zweit: faire Aufteilung
+40|Jede Person trägt zu den Haushaltskosten bei, je nachdem, was sie verdient. Diese Methode vermeidet den meisten Streit, wenn die Einkommen unterschiedlich sind.
+41|Ihre Ausgaben
+42|Tägliche Ausgaben (Essen, Wasser, Fahrten), monatliche (Miete, Hausangestellte, Strom), vierteljährliche (Schulgeld) oder jährliche (Reisen).
+43|Kategorie
+44|Details
+45|Ausgaben gesamt
+46|Ausgabe hinzufügen
+47|Einkauf erfassen
+48|Datum
+49|Beschreibung
+50|Markt, Guthaben, Taxi…
+51|Ins Journal eintragen
+52|Angezeigter Monat
+53|Diesen Monat ausgegeben
+54|ausgegeben
+55|im Budget geplant
+56|übrig
+57|Tatsächliche Ausgaben des Monats im Vergleich zum Monatsbudget jeder Kategorie.
+58|Ihre Ersparnisse in 1, 3 und 5 Jahren
+59|Geben Sie an, was Sie in den ersten zwei Monaten wirklich gespart haben: Die App bildet den Durchschnitt und rechnet weiter.
+60|Bereits vorhandene Ersparnisse
+61|Ersparnis im 1. Monat
+62|Ersparnis im 2. Monat
+63|Jahresrendite (%)
+64|Jährliche Steigerung der Sparrate (%)
+65|Meine berechnete Sparfähigkeit verwenden
+66|Entwicklung der Ersparnisse über 5 Jahre
+67|Jahresende
+68|Eingezahlt (mit Startbetrag)
+69|Zinsen
+70|Ersparnisse gesamt
+71|Ersparnisse auf Ihre Projekte verteilen
+72|Geben Sie jedem Projekt einen Prozentsatz der monatlichen Ersparnis und einen Zielbetrag: Die App berechnet, was jedes erhält und wie lange es bis zum Ziel dauert.
+73|Projekt
+74|Anteil (%)
+75|Zielbetrag
+76|Nach 5 Jahren
+77|Erreicht in
+78|Summe
+79|Projekt hinzufügen
+80|Notgroschen = 3 Monatsausgaben
+81|Sicherung
+82|Kopieren Sie Ihre Daten, um sie woanders aufzubewahren, oder fügen Sie eine Sicherung ein, um sie wiederherzustellen.
+83|Daten im JSON-Format
+84|Meine Daten kopieren
+85|Aus eingefügtem Text wiederherstellen
+86|Schulden und Darlehen
+87|Notieren Sie, was Sie schulden und was man Ihnen schuldet, auch in der Familie. Was geschrieben steht, wird nicht vergessen.
+88|Person oder Stelle
+89|Bank, Cousin, Genossenschaft…
+90|Richtung
+91|Ich schulde
+92|Man schuldet mir
+93|Fälligkeit
+94|Hinzufügen
+95|Person
+96|Beglichen
+97|Schulden im Überblick
+98|ich schulde
+99|man schuldet mir
+100|Saldo
+101|Tipps für den guten Umgang mit dem Haushaltsgeld
+102|Einfache, bewährte Regeln, eine nach der anderen anzuwenden. Öffnen Sie ein Thema.
+103|Ihr Abo
+104|Haushaltsbudget, Monatsabo
+105|Unbegrenzte Einnahmen und Ausgaben, pro Tag, Monat, Quartal oder Jahr
+106|Journal der täglichen Ausgaben
+107|Empfohlene Ersparnis, Projekte und Prognosen für 1, 3 und 5 Jahre
+108|Funktioniert ohne Internet, auf Handy, Tablet und Computer
+109|Abonnieren
+110|Mein Abo wiederherstellen
+111|Jederzeit kündbar über Google Play oder den App Store (Einstellungen, Abos). Das Abo verlängert sich jeden Monat, sofern es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird.
+112|App installieren
+113|Ein Symbol auf dem Startbildschirm, öffnet im Vollbild, funktioniert offline.
+114|Mit einem Tipp installieren
+115|App installiert
+116|Android (Chrome)
+117|Tippen Sie oben auf „Mit einem Tipp installieren“ oder auf das Menü ⋮ und dann „App installieren“.
+118|Bestätigen: Das Symbol erscheint auf Ihrem Startbildschirm.
+119|iPhone und iPad (Safari)
+120|Tippen Sie auf die Teilen-Taste (Quadrat mit Pfeil).
+121|Wählen Sie „Zum Home-Bildschirm“, dann „Hinzufügen“.
+122|Computer (Chrome, Edge)
+123|Klicken Sie auf das Installationssymbol rechts in der Adressleiste oder auf „Mit einem Tipp installieren“.
+124|Benutzerhandbuch
+125|· Verwendeter Richtwert: die 50/30/20-Regel (Bedarf, Wünsche, Sparen). Durchschnittsmonat = 30,4 Tage. Prognosen sind Schätzungen ohne garantierte Rendite.
+126|Ihr kostenloser Test ist beendet
+127|Ihre Daten bleiben sichtbar. Um sie weiter zu bearbeiten und Ausgaben hinzuzufügen, schließen Sie das Monatsabo ab.
+128|Später
+129|Rückgängig
+130|pro Tag
+131|pro Woche
+132|pro Monat
+133|pro Quartal
+134|pro Halbjahr
+135|pro Jahr
+136|Lebensmittel
+137|Trinkwasser
+138|Kommunikation
+139|Strom
+140|Miete / Wohnen
+141|Hausangestellte
+142|Schulgeld
+143|Kleidung
+144|Fahrten
+145|Gesundheit
+146|Reisen
+147|Hilfe für die Familie
+148|Sozialhilfe / Bedürftige
+149|Sonstige Ausgaben
+150|Ich
+151|Ehepartner(in)
+152|Anderes Mitglied
+153|Gehalt
+154|Mieteinnahmen
+155|Geschäft
+156|Sonstiges
+157|Vermietetes Haus
+158|Laden
+159|Spargenossenschaft
+160|Markt und Küche
+161|Trinkwasser
+162|Guthaben und Internet
+163|Rechnung
+164|Hausmiete
+165|2 Hausangestellte
+166|3 Kinder
+167|Kleidung der Familie
+168|Taxi und Treibstoff
+169|Pflege und Medikamente
+170|Urlaub
+171|Eltern
+172|Bedürftige Menschen
+173|Markt
+174|Taxi
+175|Wasserkanister
+176|Brot und Milch
+177|Guthaben
+178|Apotheke
+179|Aufladung
+180|Notgroschen
+181|Ein Geschäft gründen
+182|Ausbildung
+183|Fahrzeug
+184|Haus
+185|In Ihrem Konto gespeichert
+186|Nur auf diesem Gerät gespeichert
+187|Konto nicht erreichbar, auf diesem Gerät gespeichert
+188|Haushaltsmitglied
+189|Löschen
+190|Noch keine Einnahmen. Fügen Sie Ihr Gehalt, Mieteinnahmen oder Ihr Geschäft hinzu.
+191|Noch keine Ausgaben.
+192|Aufteilung in Prozent
+193|Noch kein Projekt.
+194|Einnahme gelöscht
+195|Ausgabe gelöscht
+196|Projekt gelöscht
+197|{n} Jahre
+198|{n} Jahr
+199|nie (Anteil null)
+200|{n} Monate
+201|mehr als 50 Jahre
+202|Von Ihnen eingezahlt (dunkel)
+203|Zinsen (Ziegel)
+204|Diesen Monat nichts erfasst.
+205|Ausgegeben im {m}
+206|Keine Daten.
+207|Ihre Ausgaben sind höher als Ihre Einnahmen
+208|Tragen Sie zuerst Ihre Einnahmen im Reiter Budget ein.
+209|Jeden Monat fehlen {x}. Senken Sie Ihre Ausgaben, bevor Sie sparen können.
+210|Das sind {p} Ihrer Einnahmen. Empfohlene Ersparnis bei {t}: {m} pro Monat, {y} pro Jahr.
+211|Um {t} zu erreichen, müssen Sie {x} pro Monat freimachen.
+212|Idee: {l}.
+213|Sie liegen {x} pro Monat über dem Ziel: Sparen Sie auch diesen Überschuss, das beschleunigt Ihre Projekte.
+214|Unter 10 % bleibt die Ersparnis anfällig: Zielen Sie zuerst auf 10 % ({x}), dann höher.
+215|Wohnen nimmt {p} der Einnahmen; über 30 % belastet es das Sparen.
+216|Legen Sie zuerst einen Notgroschen von 3 bis 6 Monatsausgaben zurück: {a} bis {b}.
+217|Mit {m} pro Monat ab {d} haben Sie etwa {a} in 1 Jahr, {b} in 3 Jahren und {c} in 5 Jahren.
+218|Mit {m} pro Monat haben Sie etwa {a} in 1 Jahr, {b} in 3 Jahren und {c} in 5 Jahren.
+219|Mögliche Ersparnis
+220|Einnahmen
+221|Ausgaben
+222|Empfohlene Ersparnis ({t})
+223|Verwendeter Durchschnitt: {x} pro Monat
+224|Kein Betrag eingegeben: berechnete Sparfähigkeit verwendet ({x} pro Monat)
+225|In 5 Jahren können Ihre Ersparnisse {x} erreichen
+226|nach 1 Jahr
+227|nach 3 Jahren
+228|nach 5 Jahren
+229|Jahr {n}
+230|(Summe muss 100 % ergeben)
+231|Beispiel gelöscht
+232|Kopiert.
+233|Text markiert: Kopieren Sie ihn mit Strg+C.
+234|Daten wiederhergestellt.
+235|Text nicht erkannt: Fügen Sie eine aus dieser App kopierte Sicherung ein.
+236|{p} der Einnahmen
+237|/ Monat
+238|Jede Person zahlt ihren Anteil in die gemeinsame Kasse (letzte Spalte); der Rest dient als persönliches Geld und Ersparnis.
+239|Geben Sie Ihre Einnahmen ein, um Ihre Punktzahl zu erhalten.
+240|Sparen Sie mindestens 20 % Ihrer Einnahmen.
+241|Bilden Sie einen Notgroschen von 3 Monatsausgaben ({x}).
+242|Bringen Sie die Wohnkosten unter 30 % der Einnahmen.
+243|Zahlen Sie Ihre Schulden ab, die kleinste zuerst.
+244|Diesen Monat liegen Ihre tatsächlichen Ausgaben vor dem geplanten Tempo.
+245|Tragen Sie die heutigen Ausgaben ins Journal ein.
+246|Finanzielle Gesundheit: {l}
+247|verbesserungsbedürftig
+248|Für mehr Punkte: {x}
+249|Alle Werte sind grün. Weiter so.
+250|Keine Schulden erfasst. Glückwunsch, oder fügen Sie oben eine hinzu.
+251|Ihre Schulden entsprechen {p} eines Monatseinkommens. Zahlen Sie die kleinste zuerst ab: Jede getilgte Schuld macht Geld für die nächste frei.
+252|Erinnern Sie Ihre Schuldner freundlich und schriftlich an die Fälligkeiten (SMS, WhatsApp).
+253|Leihen Sie der Familie nur, was Sie zu verlieren bereit sind; sonst planen Sie lieber eine Zeile „Hilfe für die Familie“ im Budget ein.
+254|Schuld gelöscht
+255|Budget-Grundlagen
+256|Bezahlen Sie sich zuerst selbst: Legen Sie am Zahltag die Ersparnis zurück, vor jeder anderen Ausgabe.
+257|Notieren Sie 30 Tage lang alle Ausgaben. Kleine Ausgaben (Guthaben, Taxi, Getränke) machen oft 15 bis 25 % des Budgets aus, ohne dass es jemand merkt.
+258|Folgen Sie der 50/30/20-Regel: 50 % für Bedarf, 30 % für Wünsche, 20 % für Sparen und Schulden.
+259|Warten Sie vor einem ungeplanten Kauf 48 Stunden. Ist die Lust vergangen, war es ein Wunsch, kein Bedarf.
+260|Kaufen Sie Grundprodukte (Reis, Öl, Seife, Mehl) in großen Mengen, wenn die Preise niedrig sind.
+261|Erstellen Sie Ihr Budget zu Beginn jedes Monats neu, in 15 Minuten.
+262|Sparen ohne Verzicht
+263|Bilden Sie zuerst einen Notgroschen von 3 bis 6 Monatsausgaben: Er schützt vor Krankheit, Jobverlust oder Reparaturen.
+264|Bewahren Sie die Ersparnisse auf einem getrennten, schwer zugänglichen Konto auf (Sparkonto, gesperrtes Mobile-Money-Sparen).
+265|Sparen Sie bei jeder Gehaltserhöhung mindestens die Hälfte des Zuwachses.
+266|Geben Sie jedem Projekt einen Namen, einen Betrag und ein Datum: „Motorrad, 1500 $, in 18 Monaten“. Ein genaues Ziel motiviert.
+267|Spargruppen (Likelemba, Chilimba) helfen bei der Disziplin: Wählen Sie vertrauenswürdige Mitglieder und schreiben Sie die Regeln auf.
+268|Fangen Sie klein an: 5 % ist besser als nichts. Erhöhen Sie jeden Monat um 1 %.
+269|Schulden und Kredit
+270|Leihen Sie nie Geld für Konsum (Feste, Handy, Kleidung). Leihen Sie nur für das, was Geld bringt oder Sie schützt.
+271|Die Summe der Raten sollte 30 % Ihres Monatseinkommens nicht übersteigen.
+272|Schneeballmethode: Zahlen Sie überall das Minimum und alles Übrige auf die kleinste Schuld. Ist sie getilgt, gehen Sie zur nächsten.
+273|Notieren Sie jedes Darlehen, auch in der Familie: Betrag, Datum, Fälligkeit. Das vermeidet Missverständnisse.
+274|Vorsicht vor Schnellkrediten per Handy: Die Gebühren sind oft sehr hoch.
+275|Geld in der Partnerschaft
+276|Sprechen Sie früh und oft über Geld: ein 30-minütiges Budgetgespräch pro Monat, in einem ruhigen Moment.
+277|Seien Sie offen: Jeder kennt Einnahmen, Schulden und Familienverpflichtungen des anderen.
+278|Nutzen Sie drei Töpfe: eine gemeinsame Kasse für den Haushalt, persönliches Geld für jeden und gemeinsame Ersparnisse für Projekte.
+279|Teilen Sie gemeinsame Kosten nach Einkommen auf: Die App berechnet es im Reiter Budget.
+280|Jeder behält etwas persönliches Geld, das er ohne Erklärung ausgeben kann. Das vermeidet viel Streit.
+281|Legen Sie gemeinsam einen Betrag fest, ab dem jede Ausgabe zu zweit entschieden wird.
+282|Setzen Sie gemeinsame Projekte (Haus, Ausbildung der Kinder): Paare streiten weniger, wenn sie auf dasselbe Ziel hinarbeiten.
+283|Schützen Sie Ihren Partner: geordnete und beiden bekannte Unterlagen, Versicherungen und Hauspapiere auf den Namen des Haushalts.
+284|Kinder und Schulgeld
+285|Legen Sie jeden Monat ein Drittel des vierteljährlichen Schulgelds zurück: Der Schulbeginn ist dann keine Überraschung mehr.
+286|Planen Sie den Schulbeginn (Uniformen, Material) drei Monate im Voraus.
+287|Bringen Sie Kindern die drei Spardosen bei: ausgeben, sparen, teilen.
+288|Geben Sie ein kleines festes Taschengeld: Das Kind lernt zu wählen und zu warten.
+289|Familie und Solidarität
+290|Legen Sie ein monatliches Budget „Hilfe für die Familie“ fest. Ist es aufgebraucht, sagen Sie freundlich nein: „Diesen Monat ist mein Hilfsbudget verbraucht.“
+291|Bevorzugen Sie Hilfe, die selbstständig macht (Ausbildung, kleines Startkapital), statt Hilfe, die sich jeden Monat wiederholt.
+292|Planen Sie einen festen Anteil für Bedürftige ein (zum Beispiel 2 bis 5 % der Einnahmen): Man gibt besser, wenn es geplant ist.
+293|Legen Sie bei einer Beerdigung oder Hochzeit die Höhe Ihres Beitrags fest, bevor Sie zusagen.
+294|Geschäft und Investitionen
+295|Gründen Sie kein Geschäft mit dem Notgroschen: Nutzen Sie eigens dafür gesparte Mittel.
+296|Trennen Sie die Geschäftskasse von der Haushaltskasse. Zahlen Sie sich aus dem Geschäft ein festes Gehalt.
+297|Fangen Sie klein an, testen Sie die Nachfrage und investieren Sie dann die Gewinne neu.
+298|Schaffen Sie mehrere Einkommensquellen: Gehalt, Mieten, kleiner Handel. Fällt eine weg, halten die anderen.
+299|Meiden Sie Versprechen schneller Gewinne („Verdoppeln Sie Ihr Geld in einem Monat“): Das ist fast immer Betrug.
+300|Haus, Fahrzeug und große Anschaffungen
+301|Die Miete sollte 30 % der Haushaltseinnahmen nicht übersteigen.
+302|Ein Fahrzeug kostet jedes Jahr 10 bis 15 % seines Preises (Treibstoff, Wartung, Versicherung): Planen Sie das vor dem Kauf ein.
+303|Bauen Sie in bar bezahlten Etappen (Grundstück, Fundament, Mauern, Dach) statt mit einem großen Kredit.
+304|Vergleichen Sie vor jedem großen Kauf mindestens drei Preise und verhandeln Sie.
+305|Abo aktiv
+306|Verlängert sich am {d}.
+307|Danke für Ihre Unterstützung.
+308|Kostenloser Test: noch {n} Tage
+309|Kostenloser Test: noch 1 Tag
+310|Während des Tests sind alle Funktionen frei.
+311|Test beendet
+312|Ihre Daten bleiben sichtbar; mit dem Abo können Sie sie weiter bearbeiten.
+313|{n} Tage kostenlos testen, danach {p}.
+314|Kostenloser Test: nur noch {n} Tage.
+315|Kostenloser Test: nur noch 1 Tag.
+316|Kostenloser Test beendet: Ihre Daten sind schreibgeschützt.
+317|Produkt im Store nicht gefunden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+318|Kauf nicht abgeschlossen: {e}.
+319|abgebrochen
+320|Die Zahlungsseite öffnet sich in einem neuen Tab.
+321|Das Abo wird in der über Google Play oder den App Store installierten App abgeschlossen.
+322|Beim Store überprüft.
+323|Die Wiederherstellung erfolgt in der über Google Play oder den App Store installierten App.
+324|ausgezeichnet
+325|gut
+326|anfällig
+327|Überfällig: {x} an {w} zurückzahlen ({d}).
+328|Bald: {x} an {w} zurückzahlen ({d}).
+329|Überfällig: {x} von {w} einfordern ({d}).
+330|Bald: {x} von {w} einfordern ({d}).
+331|Wechselkurse heute
+332|Ungefähre Kurse, offline
+333|Aktualisiert am {d}
+334|Budgetmodell
+335|Wählen Sie, wie Sie Ihr Einkommen aufteilen. Das Sparziel folgt dem gewählten Modell.
+336|Eigenes
+337|Bedarf
+338|Wünsche
+339|Spenden und Familie
+340|Laufende Ausgaben
+341|Ziel
+342|Ist
+343|{n} Wochen kostenlos testen, danach {p}.
+344|Währungsrechner
+345|Tauschen
+346|Spargruppe
+347|Spargruppen: Likelemba, Chilimba, Ikimina
+348|Organisieren Sie Ihre Spargruppe: die Mitglieder, die Reihenfolge der Runden und die Beiträge jeder Runde. Dieser Teil ist von Ihrem Budget unabhängig.
+349|Name der Gruppe
+350|Beitrag pro Mitglied
+351|Datum der 1. Runde
+352|Gruppe erstellen
+353|Noch keine Spargruppe. Erstellen Sie oben eine.
+354|Diese Gruppe löschen
+355|Mitglieder und Reihenfolge der Runden
+356|Name des Mitglieds
+357|Mitglied hinzufügen
+358|Reihenfolge auslosen
+359|Runde
+360|Topf dieser Runde
+361|gesammelt
+362|noch zu zahlen
+363|Vorherige Runde
+364|Nächste Runde
+365|Spargruppe im Viertel
+366|Erhalten
+367|Nach oben
+368|Nach unten
+369|Fügen Sie mindestens zwei Mitglieder hinzu.
+370|Runde {n} von {m}
+371|Empfänger: {w}
+372|Bezahlt: {n} von {m}
+373|Gruppe gelöscht
+374|Mitglied gelöscht
+375|Reihenfolge ausgelost
+376|Von
+377|Nach
+378|Anlegen
+379|An der Börse anlegen
+380|Informationen zum Lernen, keine persönliche Beratung: Kurse steigen und fallen, und Sie können einen Teil des angelegten Geldes verlieren. Legen Sie nur Geld an, das Sie 5 Jahre lang nicht brauchen, und erst nach dem Notgroschen.
+381|Anlagerechner
+382|Startbetrag
+383|Monatliche Einzahlung
+384|Dauer (Jahre)
+385|Geschätzter Endwert
+386|Insgesamt eingezahlt
+387|Geschätzte Gewinne
+388|Aktienkauf-Rechner
+389|Preis einer Aktie
+390|Anzahl Aktien
+391|Gebühren des Brokers (%)
+392|Dividende je Aktie und Jahr
+393|Angestrebter Verkaufspreis
+394|Gesamtkosten des Kaufs
+395|Dividenden pro Jahr
+396|Dividendenrendite
+397|Gewinn oder Verlust beim Verkauf
+398|Börsen der Welt
+399|Ihre Region zuerst. Die Links öffnen die offizielle Seite jeder Börse: Tageskurse, gelistete Unternehmen, zugelassene Broker.
+400|Wie man ein Unternehmen auswählt
+401|Investieren Sie in das, was Sie verstehen: Wie verdient das Unternehmen sein Geld?
+402|Prüfen Sie, ob Umsatz und Gewinn seit mehreren Jahren steigen.
+403|Ein wenig verschuldetes Unternehmen mit regelmäßiger Dividende ist meist solider.
+404|Setzen Sie nicht alles auf ein Unternehmen: Streuen Sie über mehrere Firmen und Branchen oder kaufen Sie einen Indexfonds.
+405|Nutzen Sie nur einen Broker, der von der Finanzaufsicht Ihres Landes zugelassen ist.
+406|Denken Sie langfristig (5 Jahre und mehr) und legen Sie jeden Monat etwas an, auch wenn die Kurse fallen.
+407|Meiden Sie Versprechen garantierter Gewinne und leihen Sie nie Geld, um Aktien zu kaufen.
+408|Länder
+409|Gestiegen
+410|Gefallen
+411|Grün: die Währung steigt. Rot: sie fällt (an einem Tag).
+412|Willkommen bei Kibo
+413|Wählen Sie Ihre Sprache und Ihre Landeswährung. Alle Beträge werden in dieser Währung angezeigt. Sie können sie jederzeit oben auf dem Bildschirm ändern.
+414|Landeswährung
+415|Los geht's
+416|Vorgeschlagen für Ihr Land: {c}
+417|Mein Konto
+418|Erstellen Sie ein Konto mit Benutzername und Passwort: Sie brauchen beides, um Kibo zu öffnen. Ihre Daten werden auf diesem Gerät verschlüsselt.
+419|Mein Konto erstellen
+420|Automatische Sperre nach 5 Minuten Abwesenheit.
+421|Sperren
+422|Passwort ändern
+423|Dieses Konto löschen
+424|Ihr Browser unterstützt keine Verschlüsselung: Öffnen Sie Kibo über https oder installieren Sie die App.
+425|Benutzername
+426|Aktuelles Passwort
+427|Wiederherstellungscode
+428|Passwort
+429|Passwort bestätigen
+430|Anzeigen
+431|Passwort vergessen?
+432|Neues Konto erstellen
+433|Zurück
+434|Notieren Sie Ihren Wiederherstellungscode
+435|Wenn Sie Ihr Passwort vergessen, ist dieser Code der einzige Weg zurück zu Ihren Daten. Schreiben Sie ihn auf und bewahren Sie ihn sicher auf.
+436|Kopieren
+437|Ich habe diesen Code sicher notiert
+438|Weiter
+439|Anmelden
+440|Schützen Sie Ihr Budget
+441|Neues Passwort
+442|Anmelden
+443|Konto erstellen
+444|Dieses Konto und alle seine Daten von diesem Gerät löschen? Geben Sie zur Bestätigung Ihr Passwort ein.
+445|Bitte warten…
+446|Falscher Benutzername oder falsches Passwort.
+447|Der Benutzername muss 3 bis 30 Zeichen lang sein.
+448|Dieser Benutzername existiert auf diesem Gerät bereits.
+449|Das Passwort muss mindestens 8 Zeichen lang sein.
+450|Die beiden Passwörter stimmen nicht überein.
+451|Falscher Wiederherstellungscode.
+452|Kopiert
+453|Konto erstellt. Ihre Daten sind geschützt.
+454|Passwort geändert.
+455|Angemeldet: {u}
+456|Geschäftsmöglichkeiten in Ihrer Nähe
+457|Aktuelle Nachrichten und offizielle Quellen Ihres Landes, laufend aktualisiert.
+458|Möglichkeiten in meinem Land ansehen
+459|Live-Nachrichten
+460|Branche suchen
+461|Branche suchen (z. B. Landwirtschaft, Solar, Transport)
+462|Suchen
+463|Offizielle Quellen
+464|Prüfen Sie eine Gelegenheit immer bei einer offiziellen Stelle, bevor Sie Geld senden. Vorsicht bei „garantierten“ Gewinnen.
+465|Geschäftsmöglichkeiten
+466|Ausschreibungen
+467|Investitionen
+468|Unternehmensgründung
+469|Investitionsförderung
+470|Unternehmen gründen
+471|Öffentliche Ausschreibungen
+472|Unternehmensfinanzierung
+473|Außenhandel
+474|Regionale Ebene
+475|Investitionsideen für Ihre Region
+476|Branchen, die in Ihrer Region oft gut laufen. Klein anfangen, testen, dann wachsen. Keine persönliche Beratung.
+477|Alle Ideen ansehen
+478|Weniger anzeigen
+479|Nachrichten zu dieser Branche
+480|Kleines Kapital
+481|Mittleres Kapital
+482|Großes Kapital
+483|Geringes Risiko
+484|Mittleres Risiko
+485|Hohes Risiko
+486|Landwirtschaft und Verarbeitung
+487|Lokale Produkte zu verarbeiten (Mehl, Saft, Öl, Kaffee) bringt mehr, als sie roh zu verkaufen.
+488|Tierhaltung (Geflügel, Schweine, Fische)
+489|Hohe Nachfrage in der Stadt. Mit einer kleinen Menge anfangen, um das Handwerk zu lernen.
+490|Solarenergie
+491|Verkauf und Installation von Solaranlagen, wo Strom fehlt oder teuer ist.
+492|Mobile-Money-Agent
+493|Provisionen auf Einzahlungen, Auszahlungen und Überweisungen. Wenig Kapital, aber Bargeld muss verwaltet werden.
+494|Transport und Lieferung
+495|Motorradtaxi, Paket- und Essenslieferung: Die Nachfrage wächst mit den Städten.
+496|Laden im Viertel
+497|Laden, Grundnahrungsmittel, Guthaben: kleine Margen, aber regelmäßiger Umsatz.
+498|Mietimmobilien
+499|Bauen oder kaufen, um zu vermieten: regelmäßiges Einkommen, aber viel Kapital und lange Dauer.
+500|Bildung und Weiterbildung
+501|Abendkurse, Sprachen, Informatik, Kita: Familien investieren in ihre Kinder.
+502|Gesundheit und Apotheke
+503|Apotheke, Labor, häusliche Pflege: ständiger Bedarf, aber Genehmigungen sind Pflicht.
+504|Digitale Dienste
+505|Handyreparatur, Webseiten, Onlinehandel, Internetcafé.
+506|Tourismus und Gastronomie
+507|Unterkunft, Restaurant, Führungen: lebt von Besuchern, hängt aber von der Saison ab.
+508|Indexfonds (ETF)
+509|Einen ganzen Markt auf einmal kaufen, zu niedrigen Kosten: die Basis für langfristiges Sparen.
+510|Staatsanleihen
+511|Dem Staat zu einem festen Zins leihen: die sicherste Anlage in Ihrer Währung.
+512|Spargenossenschaft
+513|Gemeinsam sparen, günstig leihen und am Gewinn beteiligt werden.
+514|Geschätzte Startbeträge für Ihr Land, vor Ort zu prüfen.
+515|Die Schritte
+516|Die Voraussetzungen
+517|Kosten und Dauer
+518|Kosten und Regeln ändern sich: Prüfen Sie immer bei der offiziellen Anlaufstelle Ihres Landes, bevor Sie etwas bezahlen.
+519|Ab ≈ {v}
+520|Übliche Schritte · {c}
+521|Tätigkeit und Rechtsform wählen: Einzelunternehmen oder Gesellschaft.
+522|Prüfen, ob der Name frei ist, und ihn reservieren.
+523|Das Unternehmen im Handelsregister eintragen, oft online oder bei der einheitlichen Anlaufstelle.
+524|Steuernummer beantragen und beim Finanzamt anmelden (USt. falls nötig).
+525|Gewerbliche Genehmigungen beantragen: Lebensmittel, Gesundheit, Transport usw.
+526|Ein Bank- oder Mobile-Money-Konto auf den Namen des Unternehmens eröffnen.
+527|Mitarbeiter bei der Sozialversicherung anmelden und eine einfache Buchhaltung führen.
+528|Ein gültiger Ausweis (Reisepass für Ausländer).
+529|Eine Geschäftsadresse (Mietvertrag oder Bescheinigung).
+530|Mindestkapital: für ein Einzelunternehmen oft keins, für eine Gesellschaft manchmal vorgeschrieben.
+531|Für Ausländer: Aufenthaltstitel oder Investorenvisum, manchmal eine Mindestinvestition.
+532|Anmeldung
+533|Kostenlos
+534|Gesellschaft (online)
+535|Bundesgesellschaft (online)
+536|LLC (je nach Bundesstaat)
+537|Kleinstunternehmen
+538|Gesellschaft (SAS, SARL)
+539|Einzelunternehmen
+540|Mindestkapital (GmbH)
+541|Notarkosten
+542|Kleinunternehmen (Udyam)
+543|Dauer
+544|≈ 1 Tag
+545|{a} bis {b} Tage
+546|Die Kosten hängen von der Rechtsform ab: Fragen Sie bei der offiziellen Anlaufstelle unten nach.
+547|Kibo auf diesem Gerät installieren
+548|In Safari: Teilen antippen, dann „Zum Home-Bildschirm“.
+549|Kurse etwa 15 Minuten verzögert
