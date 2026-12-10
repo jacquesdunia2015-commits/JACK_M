@@ -1,0 +1,331 @@
+0|Bajeti ya nyumbani
+1|Mapato, matumizi ya nyumbani na akiba kwa miradi yako, yanakokotolewa yenyewe.
+2|Lugha
+3|Sarafu
+4|Imehifadhiwa kwenye kifaa hiki
+5|Angalia usajili
+6|Mapato kwa mwezi
+7|Matumizi kwa mwezi
+8|Kilichobaki kuweka akiba
+9|Muhtasari
+10|Bajeti
+11|Daftari
+12|Akiba
+13|Madeni
+14|Ushauri
+15|Usajili
+16|Kiasi kinachoonyeshwa ni mfano. Weka kiasi chako, au anza na bajeti tupu.
+17|Anza na bajeti tupu
+18|Unachoweza kuweka akiba kila mwezi
+19|Lengo la akiba
+20|Afya ya kifedha
+21|Ushauri wa leo
+22|Ushauri wote
+23|Mapato yako ya mwezi yanaenda wapi
+24|Kila mstari ni asilimia ya mapato yako; wa mwisho, mwekundu, ndio unaobaki kwa akiba.
+25|Jumla kwa kipindi
+26|Kwa siku
+27|Kwa mwezi
+28|Kwa robo mwaka
+29|Kwa mwaka
+30|Mapato yako
+31|Mshahara, nyumba unazopangisha, biashara au pesa nyingine yoyote inayoingia. Chagua mara ngapi: programu inageuza yote kuwa kiasi cha mwezi.
+32|Chanzo
+33|Aina
+34|Mwanafamilia
+35|Kiasi
+36|Mara ngapi
+37|Jumla ya mapato
+38|Ongeza mapato
+39|Bajeti ya wawili: mgawanyo wa haki
+40|Kila mmoja anachangia gharama za nyumbani kulingana na anachopata. Ni njia inayoepusha ugomvi zaidi mapato yanapotofautiana.
+41|Matumizi yako
+42|Matumizi ya kila siku (chakula, maji, usafiri), ya kila mwezi (kodi, wafanyakazi wa nyumbani, umeme), ya robo mwaka (ada za shule) au ya mwaka (safari).
+43|Kundi
+44|Maelezo
+45|Jumla ya matumizi
+46|Ongeza matumizi
+47|Andika matumizi
+48|Tarehe
+49|Maelezo
+50|Soko, vocha, teksi…
+51|Ongeza kwenye daftari
+52|Mwezi unaoonyeshwa
+53|Kilichotumika mwezi huu
+54|kilichotumika
+55|kilichopangwa kwenye bajeti
+56|kilichobaki
+57|Matumizi halisi ya mwezi ukilinganisha na bajeti ya kila kundi.
+58|Akiba yako kwa mwaka 1, 3 na 5
+59|Andika ulichoweka akiba kweli miezi miwili ya kwanza: programu inachukua wastani na kukadiria inayofuata.
+60|Akiba iliyopo tayari
+61|Akiba ya mwezi wa 1
+62|Akiba ya mwezi wa 2
+63|Faida ya mwaka (%)
+64|Ongezeko la akiba kila mwaka (%)
+65|Tumia uwezo wangu wa akiba uliokokotolewa
+66|Ukuaji wa akiba kwa miaka 5
+67|Mwisho wa mwaka
+68|Kilichowekwa (pamoja na cha mwanzo)
+69|Riba
+70|Jumla ya akiba
+71|Gawa akiba yako kwa miradi yako
+72|Ipe kila mradi asilimia ya akiba yako ya mwezi na kiasi unacholenga: programu inakokotoa kinachoenda kwa kila mmoja na muda wa kukifikia.
+73|Mradi
+74|Sehemu (%)
+75|Kiasi kinacholengwa
+76|Baada ya miaka 5
+77|Kitafikiwa baada ya
+78|Jumla
+79|Ongeza mradi
+80|Akiba ya dharura = miezi 3 ya matumizi
+81|Nakala ya akiba
+82|Nakili data zako uzihifadhi mahali pengine, au bandika nakala ili kuzirejesha.
+83|Data katika muundo wa JSON
+84|Nakili data zangu
+85|Rejesha kutoka kwa maandishi yaliyobandikwa
+86|Madeni na mikopo
+87|Andika pesa unazodaiwa na unazowadai wengine, hata ndani ya familia. Kilichoandikwa hakisahauliki.
+88|Mtu au taasisi
+89|Benki, binamu, chama cha ushirika…
+90|Upande
+91|Nadaiwa
+92|Ninadai
+93|Tarehe ya mwisho
+94|Ongeza
+95|Mtu
+96|Imelipwa
+97|Muhtasari wa madeni
+98|nadaiwa
+99|ninadai
+100|salio
+101|Ushauri wa kusimamia vizuri pesa za nyumbani
+102|Kanuni rahisi, zilizojaribiwa, za kutumia moja baada ya nyingine. Fungua mada.
+103|Usajili wako
+104|Bajeti ya nyumbani, mpango wa mwezi
+105|Mapato na matumizi bila kikomo, kwa siku, mwezi, robo mwaka au mwaka
+106|Daftari la matumizi ya kila siku
+107|Akiba inayoshauriwa, miradi na makadirio ya mwaka 1, 3 na 5
+108|Inafanya kazi bila intaneti, kwenye simu, kishikwambi na kompyuta
+109|Jisajili
+110|Rejesha usajili wangu
+111|Unaweza kusitisha wakati wowote kupitia Google Play au App Store (Mipangilio, Usajili). Usajili unajirudia kila mwezi isipokuwa ukisitishwa angalau saa 24 kabla ya mwisho wa kipindi.
+112|Sakinisha programu
+113|Aikoni kwenye skrini yako ya mwanzo, inafunguka skrini nzima, inafanya kazi bila mtandao.
+114|Sakinisha kwa mguso mmoja
+115|Programu imesakinishwa
+116|Android (Chrome)
+117|Gusa “Sakinisha kwa mguso mmoja” hapo juu, au menyu ⋮ kisha “Sakinisha programu”.
+118|Thibitisha: aikoni inaonekana kwenye skrini ya mwanzo.
+119|iPhone na iPad (Safari)
+120|Gusa kitufe cha Shiriki (mraba wenye mshale).
+121|Chagua “Ongeza kwenye Skrini ya Mwanzo”, kisha “Ongeza”.
+122|Kompyuta (Chrome, Edge)
+123|Bofya aikoni ya kusakinisha upande wa kulia wa sehemu ya anwani, au “Sakinisha kwa mguso mmoja”.
+124|Mwongozo wa matumizi
+125|· Kipimo kinachotumika: kanuni ya 50/30/20 (mahitaji, matakwa, akiba). Mwezi wa wastani = siku 30.4. Makadirio tu, bila uhakika wa faida.
+126|Kipindi chako cha majaribio bure kimeisha
+127|Data zako zinaendelea kuonekana. Ili kuendelea kuzibadilisha na kuongeza matumizi, chukua usajili wa mwezi.
+128|Baadaye
+129|Tendua
+130|kwa siku
+131|kwa wiki
+132|kwa mwezi
+133|kwa robo mwaka
+134|kwa nusu mwaka
+135|kwa mwaka
+136|Chakula
+137|Maji ya kunywa
+138|Mawasiliano
+139|Umeme
+140|Kodi / makazi
+141|Wafanyakazi wa nyumbani
+142|Ada za shule
+143|Mavazi
+144|Usafiri
+145|Afya
+146|Safari
+147|Msaada kwa familia
+148|Msaada kwa wahitaji
+149|Matumizi mengine
+150|Mimi
+151|Mwenzi
+152|Mwanafamilia mwingine
+153|Mshahara
+154|Kodi ninayopokea
+155|Biashara
+156|Mengine
+157|Nyumba ninayopangisha
+158|Duka dogo
+159|Chama cha akiba
+160|Soko na upishi
+161|Maji ya kunywa
+162|Vocha na intaneti
+163|Bili
+164|Kodi ya nyumba
+165|Wafanyakazi 2 wa nyumbani
+166|Watoto 3
+167|Mavazi ya familia
+168|Teksi na mafuta
+169|Matibabu na dawa
+170|Likizo
+171|Wazazi
+172|Wahitaji
+173|Soko
+174|Teksi
+175|Madumu ya maji
+176|Mkate na maziwa
+177|Vocha
+178|Duka la dawa
+179|Kuongeza salio
+180|Akiba ya dharura
+181|Kuanzisha biashara
+182|Masomo
+183|Gari
+184|Nyumba
+185|Imehifadhiwa kwenye akaunti yako
+186|Imehifadhiwa kwenye kifaa hiki tu
+187|Akaunti haipatikani, imehifadhiwa kwenye kifaa hiki
+188|Mwanafamilia
+189|Futa
+190|Hakuna mapato bado. Ongeza mshahara wako, kodi unayopokea au biashara yako.
+191|Hakuna matumizi bado.
+192|Sehemu kwa asilimia
+193|Hakuna mradi bado.
+194|Mapato yamefutwa
+195|Matumizi yamefutwa
+196|Mradi umefutwa
+197|miaka {n}
+198|mwaka {n}
+199|kamwe (sehemu sifuri)
+200|miezi {n}
+201|zaidi ya miaka 50
+202|Ulichoweka wewe (rangi nzito)
+203|riba (nyekundu)
+204|Hakuna kilichoandikwa mwezi huu.
+205|Kilichotumika {m}
+206|Hakuna data.
+207|Matumizi yako yanazidi mapato yako
+208|Anza kwa kuandika mapato yako kwenye kichupo cha Bajeti.
+209|Kunakosekana {x} kila mwezi. Punguza matumizi yako kabla ya kuweza kuweka akiba.
+210|Ni {p} ya mapato yako. Akiba inayoshauriwa kwa {t}: {m} kwa mwezi, {y} kwa mwaka.
+211|Ili kufikia {t}, unahitaji kuokoa {x} kwa mwezi.
+212|Pendekezo: {l}.
+213|Umezidi lengo kwa {x} kwa mwezi: weka akiba ya ziada hii pia, inaharakisha miradi yako.
+214|Chini ya 10%, akiba bado ni dhaifu: lenga kwanza 10% ({x}), kisha panda.
+215|Makazi yanachukua {p} ya mapato; zaidi ya 30% yanaathiri akiba.
+216|Kwanza weka akiba ya dharura ya miezi 3 hadi 6 ya matumizi: {a} hadi {b}.
+217|Kwa {m} kwa mwezi ukianzia na {d}, utakuwa na takriban {a} baada ya mwaka 1, {b} baada ya miaka 3 na {c} baada ya miaka 5.
+218|Kwa {m} kwa mwezi, utakuwa na takriban {a} baada ya mwaka 1, {b} baada ya miaka 3 na {c} baada ya miaka 5.
+219|Akiba inayowezekana
+220|Mapato
+221|Matumizi
+222|Akiba inayoshauriwa ({t})
+223|Wastani uliotumika: {x} kwa mwezi
+224|Hakuna kiasi kilichoandikwa: uwezo uliokokotolewa umetumika ({x} kwa mwezi)
+225|Baada ya miaka 5, akiba yako inaweza kufikia {x}
+226|baada ya mwaka 1
+227|baada ya miaka 3
+228|baada ya miaka 5
+229|Mwaka {n}
+230|(lazima ifike 100%)
+231|Mfano umefutwa
+232|Imenakiliwa.
+233|Maandishi yamechaguliwa: yanakili kwa Ctrl+C.
+234|Data zimerejeshwa.
+235|Maandishi hayatambuliki: bandika nakala iliyotoka kwenye programu hii.
+236|{p} ya mapato
+237|/ mwezi
+238|Kila mmoja anaweka sehemu yake kwenye mfuko wa pamoja (safu ya mwisho); kinachobaki ni pesa yake binafsi na akiba.
+239|Andika mapato yako ili upate alama zako.
+240|Weka akiba angalau 20% ya mapato yako.
+241|Jenga akiba ya dharura ya miezi 3 ya matumizi ({x}).
+242|Punguza makazi yawe chini ya 30% ya mapato.
+243|Lipa madeni yako, dogo kwanza.
+244|Mwezi huu, matumizi yako halisi yanazidi kasi iliyopangwa.
+245|Andika matumizi ya leo kwenye Daftari.
+246|Afya ya kifedha: {l}
+247|inahitaji kurekebishwa
+248|Ili kupata alama zaidi: {x}
+249|Viashiria vyote ni vizuri. Endelea hivyo.
+250|Hakuna deni lililoandikwa. Hongera, au ongeza moja hapo juu.
+251|Madeni yako ni sawa na {p} ya mapato ya mwezi mmoja. Lipa dogo kwanza: kila deni linalolipwa linaachilia pesa kwa linalofuata.
+252|Wakumbushe kwa upole wanaokudai tarehe za kulipa, kwa maandishi (SMS, WhatsApp).
+253|Ikopeshe familia tu kile ambacho uko tayari kukipoteza; vinginevyo, weka mstari wa “Msaada kwa familia” kwenye bajeti yako.
+254|Deni limefutwa
+255|Misingi ya bajeti
+256|Jilipe kwanza: siku mshahara unapoingia, weka akiba kando kabla ya matumizi mengine yoyote.
+257|Andika matumizi yako yote kwa siku 30. Matumizi madogo (vocha, teksi, vinywaji) mara nyingi ni 15 hadi 25% ya bajeti bila kugundua.
+258|Fuata kanuni ya 50/30/20: 50% kwa mahitaji, 30% kwa matakwa, 20% kwa akiba na madeni.
+259|Kabla ya ununuzi usiopangwa, subiri saa 48. Hamu ikiisha, ilikuwa tamaa, si hitaji.
+260|Nunua bidhaa za msingi (mchele, mafuta, sabuni, unga) kwa jumla bei zikiwa chini.
+261|Pitia upya bajeti yako mwanzoni mwa kila mwezi, kwa dakika 15.
+262|Kuweka akiba bila mateso
+263|Kwanza jenga akiba ya dharura ya miezi 3 hadi 6 ya matumizi: inalinda dhidi ya ugonjwa, kupoteza kazi au matengenezo.
+264|Weka akiba kwenye akaunti tofauti, isiyofikika kwa urahisi (akaunti ya akiba, akiba ya pesa za simu iliyofungwa).
+265|Kila mapato yanapoongezeka, weka akiba angalau nusu ya ongezeko.
+266|Ipe kila mradi jina, kiasi na tarehe: “Pikipiki, $1,500, baada ya miezi 18”. Lengo wazi linahamasisha.
+267|Vikundi vya kuweka akiba (upatu, chama, likelemba) vinasaidia nidhamu: chagua wanachama wa kuaminika na andikeni kanuni.
+268|Anza kidogo: 5% ni bora kuliko chochote. Ongeza 1% kila mwezi.
+269|Madeni na mikopo
+270|Usikope kamwe kwa ajili ya matumizi (sherehe, simu, nguo). Kopa tu kwa kitu kinachoingiza pesa au kinachokulinda.
+271|Jumla ya marejesho isizidi 30% ya mapato yako ya mwezi.
+272|Njia ya mpira wa theluji: lipa kiwango cha chini kila mahali, na kilichobaki kwenye deni dogo zaidi. Likiisha, hamia linalofuata.
+273|Andika kila mkopo, hata ndani ya familia: kiasi, tarehe, tarehe ya kulipa. Inaepusha kutoelewana.
+274|Jihadhari na mikopo ya haraka ya simu: gharama zake mara nyingi ni kubwa sana.
+275|Pesa katika ndoa
+276|Ongeeni kuhusu pesa mapema na mara kwa mara: kikao cha bajeti cha dakika 30 kila mwezi, kwa utulivu.
+277|Kuweni wawazi: kila mmoja anajua mapato, madeni na majukumu ya kifamilia ya mwenzake.
+278|Tumieni mifuko mitatu: mfuko wa pamoja wa nyumbani, pesa binafsi kwa kila mmoja, na akiba ya pamoja kwa miradi.
+279|Gawanyeni gharama za pamoja kulingana na mapato: programu inakokotoa kwenye kichupo cha Bajeti.
+280|Kila mmoja abaki na pesa kidogo binafsi anayoitumia bila kujieleza. Inaepusha ugomvi mwingi.
+281|Kubalianeni kiasi ambacho matumizi yoyote yanayozidi yanaamuliwa na wote wawili.
+282|Wekeni miradi ya pamoja (nyumba, masomo ya watoto): wenzi hugombana kidogo wanapoelekea lengo moja.
+283|Mlinde mwenzi wako: hati zimepangwa na zinajulikana na wote wawili, bima, na hati za nyumba kwa jina la familia.
+284|Watoto na ada za shule
+285|Weka kando kila mwezi theluthi ya ada za shule za robo mwaka: muhula mpya hautakuwa mshangao.
+286|Anza kuweka akiba ya mwanzo wa mwaka wa shule (sare, vifaa) miezi mitatu kabla.
+287|Wafundishe watoto masanduku matatu: kutumia, kuweka akiba, kushiriki.
+288|Toa pesa ndogo ya mfukoni isiyobadilika: mtoto anajifunza kuchagua na kusubiri.
+289|Familia na mshikamano
+290|Weka bajeti ya kila mwezi ya “msaada kwa familia”. Ikiisha, kataa kwa upole: “mwezi huu, bajeti yangu ya msaada imeisha”.
+291|Pendelea msaada unaomwezesha mtu kujitegemea (mafunzo, mtaji mdogo wa biashara) kuliko msaada unaojirudia kila mwezi.
+292|Panga sehemu isiyobadilika kwa wahitaji (kwa mfano 2 hadi 5% ya mapato): tunatoa vizuri zaidi tunapopanga.
+293|Kwa msiba au harusi, amua kiasi cha mchango wako kabla ya kuahidi.
+294|Biashara na uwekezaji
+295|Usianzishe biashara kwa akiba ya dharura: tumia akiba maalum.
+296|Tenganisha pesa za biashara na za nyumbani. Jilipe mshahara usiobadilika kutoka kwa biashara.
+297|Anza kidogo, jaribu soko, kisha wekeza tena faida.
+298|Kuwa na vyanzo kadhaa vya mapato: mshahara, kodi, biashara ndogo. Kimoja kikisimama, vingine vinaendelea.
+299|Kimbia ahadi za faida ya haraka (“zidisha pesa zako mara mbili kwa mwezi mmoja”): karibu kila mara ni utapeli.
+300|Nyumba, gari na ununuzi mkubwa
+301|Kodi ya nyumba isizidi 30% ya mapato ya familia.
+302|Gari linagharimu kila mwaka 10 hadi 15% ya bei yake (mafuta, matengenezo, bima): panga hili kabla ya kununua.
+303|Kujenga, endelea kwa hatua zinazolipwa taslimu (kiwanja, msingi, kuta, paa) badala ya deni kubwa.
+304|Linganisha angalau bei tatu kabla ya ununuzi wowote mkubwa, na jadili bei.
+305|Usajili unatumika
+306|Unajirudia tarehe {d}.
+307|Asante kwa msaada wako.
+308|Majaribio bure: zimebaki siku {n}
+309|Majaribio bure: imebaki siku 1
+310|Huduma zote ziko wazi wakati wa majaribio.
+311|Majaribio yameisha
+312|Data zako zinaendelea kuonekana; usajili unakuwezesha kuendelea kuzibadilisha.
+313|Siku {n} za majaribio bure, kisha {p}.
+314|Majaribio bure: zimebaki siku {n} tu.
+315|Majaribio bure: imebaki siku 1 tu.
+316|Majaribio bure yameisha: data zako ni za kusoma tu.
+317|Bidhaa haipatikani dukani. Angalia mtandao na ujaribu tena.
+318|Ununuzi haukukamilika: {e}.
+319|umesitishwa
+320|Ukurasa wa malipo unafunguka kwenye kichupo kipya.
+321|Usajili unachukuliwa kwenye programu iliyosakinishwa kutoka Google Play au App Store.
+322|Ukaguzi umefanyika na duka.
+323|Kurejesha kunafanyika kwenye programu iliyosakinishwa kupitia Google Play au App Store.
+324|bora sana
+325|nzuri
+326|dhaifu
+327|Umechelewa: lipa {x} kwa {w} ({d}).
+328|Karibuni: lipa {x} kwa {w} ({d}).
+329|Umechelewa: dai {x} kutoka kwa {w} ({d}).
+330|Karibuni: dai {x} kutoka kwa {w} ({d}).

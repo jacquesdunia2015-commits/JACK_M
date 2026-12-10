@@ -1,0 +1,331 @@
+0|Ingengo y'imari y'urugo
+1|Amafaranga yinjira, ayo urugo rukoresha n'ayo uzigama ku mishinga yawe, bibarwa byikora.
+2|Ururimi
+3|Ifaranga
+4|Byabitswe kuri iki gikoresho
+5|Reba ifatabuguzi
+6|Ayinjira ku kwezi
+7|Akoreshwa ku kwezi
+8|Asigara yo kuzigama
+9|Incamake
+10|Ingengo y'imari
+11|Ikayi y'iminsi
+12|Kuzigama
+13|Imyenda
+14|Inama
+15|Ifatabuguzi
+16|Amafaranga ugaragaza ni urugero. Shyiramo ayawe, cyangwa utangire ingengo y'imari irimo ubusa.
+17|Tangira ingengo y'imari irimo ubusa
+18|Ayo ushobora kuzigama buri kwezi
+19|Intego yo kuzigama
+20|Ubuzima bw'imari
+21|Inama y'uyu munsi
+22|Inama zose
+23|Amafaranga yawe y'ukwezi ajya he
+24|Buri murongo ni ijanisha ry'ayinjira; uwa nyuma, utukura, ni ayasigara yo kuzigama.
+25|Igiteranyo ku gihe
+26|Ku munsi
+27|Ku kwezi
+28|Ku gihembwe
+29|Ku mwaka
+30|Amafaranga yinjira
+31|Umushahara, amazu ukodesha, ubucuruzi cyangwa andi mafaranga yose yinjira. Hitamo inshuro: porogaramu ihindura byose mu mafaranga y'ukwezi.
+32|Aho aturuka
+33|Ubwoko
+34|Umwe mu rugo
+35|Amafaranga
+36|Inshuro
+37|Igiteranyo cy'ayinjira
+38|Ongeraho ayinjira
+39|Ingengo y'imari y'abashakanye: gusaranganya mu buryo bukwiye
+40|Buri wese atanga ku byo urugo rukenera akurikije ayo yinjiza. Ni bwo buryo burinda amakimbirane menshi iyo ayinjira atangana.
+41|Ayo ukoresha
+42|Ayo ukoresha buri munsi (ibiryo, amazi, urugendo), buri kwezi (ubukode, abakozi bo mu rugo, amashanyarazi), buri gihembwe (amafaranga y'ishuri) cyangwa buri mwaka (ingendo).
+43|Icyiciro
+44|Ibisobanuro
+45|Igiteranyo cy'ayakoreshejwe
+46|Ongeraho ayakoreshejwe
+47|Andika ayo wakoresheje
+48|Itariki
+49|Ibisobanuro
+50|Isoko, ama-inite, tagisi…
+51|Ongera mu ikayi
+52|Ukwezi kugaragara
+53|Ayakoreshejwe uku kwezi
+54|ayakoreshejwe
+55|ayateganyijwe
+56|asigaye
+57|Ayakoreshejwe koko uku kwezi ugereranyije n'ingengo y'imari ya buri cyiciro.
+58|Ubwizigame bwawe mu mwaka 1, 3 na 5
+59|Andika ayo wazigamye koko mu mezi abiri ya mbere: porogaramu ifata impuzandengo ikagereranya ibikurikiraho.
+60|Ubwizigame usanganywe
+61|Ubwizigame bw'ukwezi kwa 1
+62|Ubwizigame bw'ukwezi kwa 2
+63|Inyungu y'umwaka (%)
+64|Kongera ubwizigame buri mwaka (%)
+65|Koresha ubushobozi bwanjye bwo kuzigama bwabazwe
+66|Ukwiyongera k'ubwizigame mu myaka 5
+67|Impera y'umwaka
+68|Ayashyizweho (harimo ayo watangiranye)
+69|Inyungu
+70|Ubwizigame bwose
+71|Gabanya ubwizigame mu mishinga yawe
+72|Ha buri mushinga ijanisha ry'ubwizigame bwawe bw'ukwezi n'amafaranga ugamije: porogaramu ibara ajya kuri buri umwe n'igihe bizatwara kuyageraho.
+73|Umushinga
+74|Igice (%)
+75|Amafaranga ugamije
+76|Nyuma y'imyaka 5
+77|Bizagerwaho mu
+78|Igiteranyo
+79|Ongeraho umushinga
+80|Ubwizigame bw'ingoboka = amezi 3 y'ayakoreshwa
+81|Kubika kopi
+82|Koporora amakuru yawe uyabike ahandi, cyangwa ushyiremo kopi kugira ngo uyagarure.
+83|Amakuru mu buryo bwa JSON
+84|Koporora amakuru yanjye
+85|Garura uhereye ku nyandiko washyizemo
+86|Imyenda n'inguzanyo
+87|Andika amafaranga ufitiye abandi n'ayo bagufitiye, ndetse no mu muryango. Ibyanditse ntibyibagirana.
+88|Umuntu cyangwa ikigo
+89|Banki, mubyara, koperative…
+90|Uruhande
+91|Mfitiye umwenda
+92|Bamfitiye umwenda
+93|Itariki yo kwishyura
+94|Ongeraho
+95|Umuntu
+96|Byishyuwe
+97|Incamake y'imyenda
+98|mfitiye umwenda
+99|bamfitiye umwenda
+100|ibisigaye
+101|Inama zo gucunga neza amafaranga y'urugo
+102|Amategeko yoroshye, yageragejwe, yo gukurikiza rimwe rimwe. Fungura insanganyamatsiko.
+103|Ifatabuguzi ryawe
+104|Ingengo y'imari y'urugo, ifatabuguzi ry'ukwezi
+105|Ayinjira n'ayakoreshejwe nta mbibi, ku munsi, ku kwezi, ku gihembwe cyangwa ku mwaka
+106|Ikayi y'ayakoreshejwe buri munsi
+107|Ubwizigame busabwa, imishinga n'igereranya ry'imyaka 1, 3 na 5
+108|Ikora nta interineti, kuri telefone, tablette na mudasobwa
+109|Iyandikishe
+110|Garura ifatabuguzi ryanjye
+111|Ushobora kurihagarika igihe icyo ari cyo cyose muri Google Play cyangwa App Store (Igenamiterere, Amafatabuguzi). Ifatabuguzi ryongera gutangira buri kwezi keretse urihagaritse nibura amasaha 24 mbere y'uko igihe kirangira.
+112|Shyiraho porogaramu
+113|Ikimenyetso kuri ecran yawe ibanza, ifunguka kuri ecran yose, ikora nta murandasi.
+114|Shyiraho mu gukanda rimwe
+115|Porogaramu yashyizweho
+116|Android (Chrome)
+117|Kanda “Shyiraho mu gukanda rimwe” hejuru, cyangwa menu ⋮ hanyuma “Installer l'application”.
+118|Emeza: ikimenyetso kigaragara kuri ecran ibanza.
+119|iPhone na iPad (Safari)
+120|Kanda buto yo Gusangiza (kare irimo umwambi).
+121|Hitamo “Sur l'écran d'accueil”, hanyuma “Ajouter”.
+122|Mudasobwa (Chrome, Edge)
+123|Kanda ikimenyetso cyo gushyiraho iburyo bw'aho bandika aderesi, cyangwa “Shyiraho mu gukanda rimwe”.
+124|Igitabo cy'imikoreshereze
+125|· Igipimo gikoreshwa: itegeko rya 50/30/20 (ibikenewe, ibyifuzo, kuzigama). Ukwezi kw'impuzandengo = iminsi 30,4. Ni igereranya gusa, nta cyizere cy'inyungu.
+126|Igihe cyawe cyo kugerageza ku buntu cyarangiye
+127|Amakuru yawe akomeza kugaragara. Kugira ngo ukomeze kuyahindura no kongeraho ayakoreshejwe, fata ifatabuguzi ry'ukwezi.
+128|Nyuma
+129|Hagarika
+130|ku munsi
+131|ku cyumweru
+132|ku kwezi
+133|ku gihembwe
+134|ku mezi atandatu
+135|ku mwaka
+136|Ibiryo
+137|Amazi yo kunywa
+138|Itumanaho
+139|Amashanyarazi
+140|Ubukode / inzu
+141|Abakozi bo mu rugo
+142|Amafaranga y'ishuri
+143|Imyambaro
+144|Urugendo
+145|Ubuzima
+146|Ingendo
+147|Gufasha umuryango
+148|Gufasha abatishoboye
+149|Ibindi bikoreshwa
+150|Njye
+151|Uwo twashakanye
+152|Undi wo mu rugo
+153|Umushahara
+154|Ubukode nakira
+155|Ubucuruzi
+156|Ibindi
+157|Inzu nkodesha
+158|Iduka rito
+159|Koperative yo kuzigama
+160|Isoko no guteka
+161|Amazi yo kunywa
+162|Ama-inite na interineti
+163|Fagitire
+164|Ubukode bw'inzu
+165|Abakozi 2 bo mu rugo
+166|Abana 3
+167|Imyambaro y'umuryango
+168|Tagisi na lisansi
+169|Kwivuza n'imiti
+170|Ibiruhuko
+171|Ababyeyi
+172|Abatishoboye
+173|Isoko
+174|Tagisi
+175|Ijerekani z'amazi
+176|Umugati n'amata
+177|Ama-inite
+178|Farumasi
+179|Kongeramo amafaranga
+180|Ubwizigame bw'ingoboka
+181|Gutangiza ubucuruzi
+182|Amashuri
+183|Imodoka
+184|Inzu
+185|Byabitswe kuri konti yawe
+186|Byabitswe kuri iki gikoresho gusa
+187|Konti ntiboneka, byabitswe kuri iki gikoresho
+188|Umwe mu bagize urugo
+189|Siba
+190|Nta mafaranga yinjira arashyirwamo. Ongeraho umushahara wawe, ubukode wakira cyangwa ubucuruzi bwawe.
+191|Nta mafaranga yakoreshejwe arashyirwamo.
+192|Igice mu ijanisha
+193|Nta mushinga urashyirwamo.
+194|Ayinjira yasibwe
+195|Ayakoreshejwe yasibwe
+196|Umushinga wasibwe
+197|imyaka {n}
+198|umwaka {n}
+199|ntibizashoboka (igice ni zeru)
+200|amezi {n}
+201|imyaka irenga 50
+202|Ayo washyizeho (ibara ryijimye)
+203|inyungu (umutuku)
+204|Nta cyanditswe uku kwezi.
+205|Ayakoreshejwe muri {m}
+206|Nta makuru.
+207|Ayo ukoresha arenze ayinjira
+208|Tangira wandika ayinjira mu gice cy'Ingengo y'imari.
+209|Haburaho {x} buri kwezi. Gabanya ayo ukoresha mbere yo kubasha kuzigama.
+210|Ni {p} by'ayinjira. Ubwizigame busabwa kuri {t}: {m} ku kwezi, {y} ku mwaka.
+211|Kugira ngo ugere kuri {t}, ugomba kuzigama {x} ku kwezi.
+212|Igitekerezo: {l}.
+213|Urenze intego ho {x} ku kwezi: zigama n'ayo arenga, yihutisha imishinga yawe.
+214|Munsi ya 10%, ubwizigame buracyari bucye: banza ugamije 10% ({x}), hanyuma uzamuke.
+215|Inzu itwara {p} by'ayinjira; hejuru ya 30% ibangamira ubwizigame.
+216|Banza uzigame ubwizigame bw'ingoboka bw'amezi 3 kugeza kuri 6 y'ayakoreshwa: {a} kugeza kuri {b}.
+217|Ku {m} ku kwezi uhereye kuri {d}, uzaba ufite hafi {a} mu mwaka 1, {b} mu myaka 3 na {c} mu myaka 5.
+218|Ku {m} ku kwezi, uzaba ufite hafi {a} mu mwaka 1, {b} mu myaka 3 na {c} mu myaka 5.
+219|Ubwizigame bushoboka
+220|Ayinjira
+221|Ayakoreshwa
+222|Ubwizigame busabwa ({t})
+223|Impuzandengo yafashwe: {x} ku kwezi
+224|Nta mafaranga yanditswe: hakoreshejwe ubushobozi bwabazwe ({x} ku kwezi)
+225|Mu myaka 5, ubwizigame bwawe bushobora kugera kuri {x}
+226|nyuma y'umwaka 1
+227|nyuma y'imyaka 3
+228|nyuma y'imyaka 5
+229|Umwaka wa {n}
+230|(bigomba kugera ku 100%)
+231|Urugero rwasibwe
+232|Byakopowe.
+233|Inyandiko yatoranyijwe: yikoporore ukoresheje Ctrl+C.
+234|Amakuru yagaruwe.
+235|Inyandiko ntimenyekanye: shyiramo kopi yakuwe muri iyi porogaramu.
+236|{p} by'ayinjira
+237|/ ukwezi
+238|Buri wese ashyira igice cye mu kigega rusange (inkingi ya nyuma); ibisigaye ni amafaranga ye bwite n'ubwizigame.
+239|Andika ayinjira kugira ngo ubone amanota yawe.
+240|Zigama nibura 20% by'ayinjira.
+241|Shyiraho ubwizigame bw'ingoboka bw'amezi 3 y'ayakoreshwa ({x}).
+242|Manura ubukode munsi ya 30% by'ayinjira.
+243|Ishyura imyenda yawe, uhereye ku muto.
+244|Uku kwezi, ayo ukoresha koko arenze uko byateganyijwe.
+245|Andika ayo wakoresheje uyu munsi mu Ikayi y'iminsi.
+246|Ubuzima bw'imari: {l}
+247|bukeneye gukosorwa
+248|Kugira ngo ubone amanota: {x}
+249|Ibipimo byose ni byiza. Komeza utyo.
+250|Nta mwenda wanditswe. Ni byiza, cyangwa ongeraho umwe hejuru.
+251|Imyenda yawe ingana na {p} by'ayinjira mu kwezi kumwe. Banza wishyure umuto: buri mwenda urangiye urekura amafaranga yo kwishyura ukurikiraho.
+252|Ibutsa mu bugwaneza abagufitiye umwenda amatariki yo kwishyura, mu nyandiko (SMS, WhatsApp).
+253|Guriza umuryango gusa ibyo wemera kubura; bitabaye ibyo, teganya umurongo “Gufasha umuryango” mu ngengo y'imari yawe.
+254|Umwenda wasibwe
+255|Ibanze ry'ingengo y'imari
+256|Banza wiyishyure: ku munsi umushahara ugezeho, shyira ku ruhande ubwizigame mbere y'ikindi cyose.
+257|Andika ibyo ukoresha byose mu minsi 30. Utuntu duto (ama-inite, tagisi, ibinyobwa) akenshi dutwara 15 kugeza kuri 25% by'ingengo y'imari utabizi.
+258|Kurikiza itegeko rya 50/30/20: 50% ku bikenewe, 30% ku byifuzo, 20% ku kuzigama no kwishyura imyenda.
+259|Mbere yo kugura ikintu utateganyije, tegereza amasaha 48. Niba ubushake bwashize, cyari icyifuzo, si ngombwa.
+260|Gura ibicuruzwa by'ibanze (umuceri, amavuta, isabune, ifu) ku bwinshi igihe ibiciro biri hasi.
+261|Subiramo ingengo y'imari yawe mu ntangiriro ya buri kwezi, mu minota 15.
+262|Kuzigama nta kubabara
+263|Banza ushyireho ubwizigame bw'ingoboka bw'amezi 3 kugeza kuri 6 y'ayakoreshwa: burinda indwara, kubura akazi cyangwa gusana.
+264|Bika ubwizigame kuri konti itandukanye, itoroshye kugeraho (konti yo kuzigama, mobile money ifunze).
+265|Buri gihe ayinjira yiyongereye, zigama nibura kimwe cya kabiri cy'ayiyongereye.
+266|Ha buri mushinga izina, amafaranga n'itariki: “Moto, 1 500 $, mu mezi 18”. Intego isobanutse itera imbaraga.
+267|Ibimina bifasha kugira ikinyabupfura: hitamo abanyamuryango wizera kandi mwandike amategeko.
+268|Tangira buhoro: 5% iruta ubusa. Ongeraho 1% buri kwezi.
+269|Imyenda n'inguzanyo
+270|Ntukigere uguza ngo urye (ibirori, telefone, imyenda). Guza gusa ku kintu kinjiza amafaranga cyangwa kikurinda.
+271|Igiteranyo cy'ayo wishyura ntikigomba kurenga 30% by'ayinjira ku kwezi.
+272|Uburyo bw'umupira wa shelegi: ishyura make kuri buri mwenda, ibisigaye byose ubishyire ku mwenda muto. Urangiye, ujye ku ukurikiraho.
+273|Andika buri nguzanyo, ndetse no mu muryango: amafaranga, itariki, itariki yo kwishyura. Birinda kutumvikana.
+274|Witondere inguzanyo zihuse kuri telefone: amafaranga yazo akenshi ni menshi cyane.
+275|Amafaranga mu bashakanye
+276|Muganire ku mafaranga kare kandi kenshi: inama y'ingengo y'imari y'iminota 30 buri kwezi, mu ituze.
+277|Mube abanyakuri: buri wese azi ayinjira, imyenda n'inshingano z'umuryango by'undi.
+278|Mukoreshe ibigega bitatu: ikigega rusange cy'urugo, amafaranga bwite ya buri wese, n'ubwizigame rusange bw'imishinga.
+279|Musaranganye ibyo urugo rukenera mukurikije ayinjira: porogaramu ibibara mu gice cy'Ingengo y'imari.
+280|Buri wese agumane amafaranga make bwite akoresha atisobanuye. Birinda amakimbirane menshi.
+281|Mwumvikane ku mafaranga ayo ari yo yose arenzeho akoreshwa ari uko mwembi mubyemeje.
+282|Mushyireho imishinga rusange (inzu, amashuri y'abana): abashakanye bakimbirana gake iyo bagana intego imwe.
+283|Rinda uwo mwashakanye: inyandiko zitunganyijwe kandi zizwi na mwembi, ubwishingizi, n'impapuro z'inzu mu izina ry'urugo.
+284|Abana n'amafaranga y'ishuri
+285|Buri kwezi shyira ku ruhande kimwe cya gatatu cy'amafaranga y'ishuri y'igihembwe: itangira ry'amashuri ntirizongera kugutungura.
+286|Tangira kuzigamira itangira ry'amashuri (impuzankano, ibikoresho) amezi atatu mbere.
+287|Igisha abana udusanduku dutatu: gukoresha, kuzigama, gusangira.
+288|Ha umwana amafaranga make y'umufuka adahinduka: yiga guhitamo no gutegereza.
+289|Umuryango n'ubufatanye
+290|Shyiraho buri kwezi ingengo y'imari yo “gufasha umuryango”. Iyo irangiye, wange mu bugwaneza: “uku kwezi, amafaranga yanjye yo gufasha yarangiye”.
+291|Hitamo ubufasha butuma umuntu yigira (amahugurwa, igishoro gito cy'ubucuruzi) aho kuba ubufasha busubirwamo buri kwezi.
+292|Teganya igice kidahinduka cyo gufasha abatishoboye (urugero 2 kugeza kuri 5% by'ayinjira): dutanga neza iyo twabiteganyije.
+293|Mu kiriyo cyangwa mu bukwe, banza ufate icyemezo cy'umusanzu wawe mbere yo kwiyemeza.
+294|Ubucuruzi n'ishoramari
+295|Ntugatangize ubucuruzi ukoresheje ubwizigame bw'ingoboka: koresha ubwizigame bwabigenewe.
+296|Tandukanya isanduku y'ubucuruzi n'iy'urugo. Wigenere umushahara udahinduka uturutse mu bucuruzi.
+297|Tangira buhoro, gerageza isoko, hanyuma wongere ushore inyungu.
+298|Gira inkomoko nyinshi z'amafaranga: umushahara, ubukode, ubucuruzi buto. Imwe iyo ihagaze, izindi zirakomeza.
+299|Hunga amasezerano y'inyungu yihuse (“kwikuba kabiri amafaranga yawe mu kwezi kumwe”): hafi buri gihe ni uburiganya.
+300|Inzu, imodoka n'ibiguzi binini
+301|Ubukode ntibugomba kurenga 30% by'ayinjira mu rugo.
+302|Imodoka itwara buri mwaka 10 kugeza kuri 15% by'igiciro cyayo (lisansi, gusana, ubwishingizi): bitegure mbere yo kuyigura.
+303|Kubaka, genda ku ntambwe wishyura mu ntoki (ikibanza, fondasiyo, inkuta, igisenge) aho gufata umwenda munini.
+304|Gereranya nibura ibiciro bitatu mbere yo kugura ikintu kinini, kandi uciririkanye.
+305|Ifatabuguzi rirakora
+306|Rizongera gutangira ku wa {d}.
+307|Murakoze ku bufasha bwanyu.
+308|Kugerageza ku buntu: hasigaye iminsi {n}
+309|Kugerageza ku buntu: hasigaye umunsi 1
+310|Ibikorwa byose birafunguye mu gihe cyo kugerageza.
+311|Igihe cyo kugerageza cyarangiye
+312|Amakuru yawe akomeza kugaragara; ifatabuguzi rigufasha gukomeza kuyahindura.
+313|Iminsi {n} yo kugerageza ku buntu, hanyuma {p}.
+314|Kugerageza ku buntu: hasigaye iminsi {n} gusa.
+315|Kugerageza ku buntu: hasigaye umunsi 1 gusa.
+316|Igihe cyo kugerageza cyarangiye: amakuru yawe ni ayo gusoma gusa.
+317|Igicuruzwa nticyabonetse mu iduka. Reba interineti wongere ugerageze.
+318|Kugura ntibyarangiye: {e}.
+319|byahagaritswe
+320|Urupapuro rwo kwishyura rufungukira mu idirishya rishya.
+321|Ifatabuguzi rifatirwa muri porogaramu yashyizweho ivuye kuri Google Play cyangwa App Store.
+322|Igenzura ryakozwe n'iduka.
+323|Kugarura bikorerwa muri porogaramu yashyizweho ivuye kuri Google Play cyangwa App Store.
+324|byiza cyane
+325|byiza
+326|bidakomeye
+327|Watinze: ishyura {x} {w} ({d}).
+328|Vuba: ishyura {x} {w} ({d}).
+329|Watinze: saba {x} {w} ({d}).
+330|Vuba: saba {x} {w} ({d}).

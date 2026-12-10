@@ -17,6 +17,9 @@ budget-foyer/
     guide.html             guide d'utilisation (aussi en PDF)
     manifest.webmanifest   rend l'application installable
     sw.js                  fonctionnement sans internet
+    i18n.js                traductions (généré par i18n/build.py)
+    fonts/                 police incluse, pour fonctionner sans internet
+  i18n/                    textes de chaque langue (fr, en, rw, sw, ln, rn)
     icons/                 icônes
   android/                 projet Android Studio (généré par Capacitor)
   ios/                     projet Xcode (généré par Capacitor)
@@ -111,6 +114,7 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
 > • Budget à deux : partage équitable des dépenses selon les revenus.
 > • Suivi des dettes et des prêts en famille, avec rappels d'échéance.
 > • Plus de 40 conseils de gestion de l'argent : couple, enfants, famille, business.
+> • En français, anglais, kinyarwanda, kiswahili, lingala et kirundi.
 > • Fonctionne sans internet. Vos données restent sur votre téléphone.
 >
 > 14 jours d'essai gratuit, puis abonnement mensuel, résiliable à tout moment.
@@ -124,3 +128,5 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
 - [ ] Brancher un validateur de reçus (`ABO.validateur`), par exemple RevenueCat (gratuit jusqu'à un certain chiffre d'affaires) ou iaptic.
 - [ ] Faire un achat test sur Android (compte testeur) et sur iPhone (Sandbox ou TestFlight).
 - [ ] Changer `VERSION` dans `app/sw.js` à chaque mise à jour web.
+- [ ] Faire relire les traductions kinyarwanda, kirundi, lingala et kiswahili par une personne de langue maternelle (fichiers `i18n/*.txt`, puis `python3 i18n/build.py`).
+- [ ] Dans Play Console et App Store Connect, ajouter les fiches en anglais et en kiswahili, au minimum.

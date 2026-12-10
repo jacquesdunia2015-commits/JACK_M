@@ -1,0 +1,331 @@
+0|Household budget
+1|Income, household spending and savings for your projects, calculated automatically.
+2|Language
+3|Currency
+4|Saved on this device
+5|See subscription
+6|Income per month
+7|Spending per month
+8|Left to save
+9|Overview
+10|Budget
+11|Journal
+12|Savings
+13|Debts
+14|Advice
+15|Subscription
+16|The amounts shown are an example. Replace them with your own, or start from an empty budget.
+17|Start with an empty budget
+18|What you can save each month
+19|Savings goal
+20|Financial health
+21|Tip of the day
+22|All tips
+23|Where your monthly income goes
+24|Each line as a percentage of your income; the last one, in brick red, is what is left for savings.
+25|Totals by period
+26|Per day
+27|Per month
+28|Per quarter
+29|Per year
+30|Your income
+31|Salary, houses you rent out, business or any other money coming in. Choose how often: the app converts everything into a monthly amount.
+32|Source
+33|Type
+34|Member
+35|Amount
+36|How often
+37|Total income
+38|Add income
+39|Budget for two: fair sharing
+40|Each person pays toward household costs according to what they earn. It is the method that avoids the most arguments when incomes differ.
+41|Your spending
+42|Daily spending (food, water, transport), monthly (rent, domestic workers, electricity), quarterly (school fees) or yearly (travel).
+43|Category
+44|Details
+45|Total spending
+46|Add spending
+47|Record a purchase
+48|Date
+49|Description
+50|Market, airtime, taxi…
+51|Add to journal
+52|Month shown
+53|Spent this month
+54|spent
+55|planned in budget
+56|left
+57|This month's actual spending compared with each category's monthly budget.
+58|Your savings over 1, 3 and 5 years
+59|Enter what you really saved in the first two months: the app takes the average and projects the rest.
+60|Savings already available
+61|Savings in month 1
+62|Savings in month 2
+63|Annual return (%)
+64|Yearly increase in savings (%)
+65|Use my calculated saving capacity
+66|Savings growth over 5 years
+67|End of year
+68|Paid in (with starting amount)
+69|Interest
+70|Total savings
+71|Share your savings between your projects
+72|Give each project a percentage of your monthly savings and a target amount: the app calculates what goes to each and how long it takes to reach it.
+73|Project
+74|Share (%)
+75|Target amount
+76|After 5 years
+77|Reached in
+78|Total
+79|Add a project
+80|Emergency fund = 3 months of spending
+81|Backup
+82|Copy your data to keep it elsewhere, or paste a backup to restore it.
+83|Data in JSON format
+84|Copy my data
+85|Restore from pasted text
+86|Debts and loans
+87|Write down the money you owe and the money owed to you, even within the family. What is written is not forgotten.
+88|Person or organisation
+89|Bank, cousin, cooperative…
+90|Direction
+91|I owe
+92|Owed to me
+93|Due date
+94|Add
+95|Person
+96|Settled
+97|Debt summary
+98|I owe
+99|owed to me
+100|balance
+101|Advice for managing household money well
+102|Simple, proven rules to apply one at a time. Open a topic.
+103|Your subscription
+104|Household budget, monthly plan
+105|Unlimited income and spending, by day, month, quarter or year
+106|Journal of daily spending
+107|Recommended savings, projects and projections over 1, 3 and 5 years
+108|Works without internet, on phone, tablet and computer
+109|Subscribe
+110|Restore my subscription
+111|Cancel any time from Google Play or the App Store (Settings, Subscriptions). The subscription renews every month unless cancelled at least 24 hours before the end of the period.
+112|Install the app
+113|An icon on your home screen, opens full screen, works offline.
+114|Install in one tap
+115|App installed
+116|Android (Chrome)
+117|Tap “Install in one tap” above, or the ⋮ menu then “Install app”.
+118|Confirm: the icon appears on your home screen.
+119|iPhone and iPad (Safari)
+120|Tap the Share button (square with an arrow).
+121|Choose “Add to Home Screen”, then “Add”.
+122|Computer (Chrome, Edge)
+123|Click the install icon on the right of the address bar, or “Install in one tap”.
+124|User guide
+125|· Benchmark used: the 50/30/20 rule (needs, wants, savings). Average month = 30.4 days. Projections are estimates, with no guaranteed return.
+126|Your free trial has ended
+127|Your data stays visible. To keep editing it and adding spending, take the monthly subscription.
+128|Later
+129|Undo
+130|per day
+131|per week
+132|per month
+133|per quarter
+134|per half-year
+135|per year
+136|Food
+137|Drinking water
+138|Communication
+139|Electricity
+140|Rent / housing
+141|Domestic workers
+142|School fees
+143|Clothing
+144|Transport
+145|Health
+146|Travel
+147|Help to family
+148|Charity / people in need
+149|Other spending
+150|Me
+151|Spouse
+152|Other member
+153|Salary
+154|Rent received
+155|Business
+156|Other
+157|Rented-out house
+158|Small shop
+159|Savings cooperative
+160|Market and cooking
+161|Drinking water
+162|Airtime and internet
+163|Bill
+164|House rent
+165|2 domestic workers
+166|3 children
+167|Family clothes
+168|Taxi and fuel
+169|Care and medicine
+170|Holidays
+171|Parents
+172|People in need
+173|Market
+174|Taxi
+175|Water cans
+176|Bread and milk
+177|Airtime
+178|Pharmacy
+179|Top-up
+180|Emergency fund
+181|Start a business
+182|Studies
+183|Vehicle
+184|House
+185|Saved in your account
+186|Saved on this device only
+187|Account unreachable, saved on this device
+188|Household member
+189|Delete
+190|No income yet. Add your salary, rent received or business.
+191|No spending yet.
+192|Share as a percentage
+193|No project yet.
+194|Income deleted
+195|Spending deleted
+196|Project deleted
+197|{n} years
+198|{n} year
+199|never (zero share)
+200|{n} months
+201|more than 50 years
+202|Paid in by you (dark)
+203|interest (brick)
+204|Nothing recorded this month.
+205|Spent in {m}
+206|No data.
+207|Your spending is higher than your income
+208|Start by entering your income in the Budget tab.
+209|{x} is missing each month. Reduce your spending before you can save.
+210|That is {p} of your income. Recommended savings at {t}: {m} per month, {y} per year.
+211|To reach {t}, you need to free up {x} per month.
+212|Idea: {l}.
+213|You are {x} per month above the goal: save this extra too, it speeds up your projects.
+214|Below 10%, savings stay fragile: aim for 10% first ({x}), then go higher.
+215|Housing takes {p} of income; above 30% it weighs on savings.
+216|First set aside an emergency fund of 3 to 6 months of spending: {a} to {b}.
+217|At {m} per month starting from {d}, you will have about {a} in 1 year, {b} in 3 years and {c} in 5 years.
+218|At {m} per month, you will have about {a} in 1 year, {b} in 3 years and {c} in 5 years.
+219|Possible savings
+220|Income
+221|Spending
+222|Recommended savings ({t})
+223|Average used: {x} per month
+224|No amount entered: calculated capacity used ({x} per month)
+225|In 5 years, your savings can reach {x}
+226|after 1 year
+227|after 3 years
+228|after 5 years
+229|Year {n}
+230|(must total 100%)
+231|Example cleared
+232|Copied.
+233|Text selected: copy it with Ctrl+C.
+234|Data restored.
+235|Text not recognised: paste a backup copied from this app.
+236|{p} of income
+237|/ month
+238|Each person pays their share into the common pot (last column); what is left serves for personal money and savings.
+239|Enter your income to get your score.
+240|Save at least 20% of your income.
+241|Build an emergency fund of 3 months of spending ({x}).
+242|Bring housing below 30% of income.
+243|Pay off your debts, smallest first.
+244|This month, your actual spending is ahead of the planned pace.
+245|Record today's spending in the Journal.
+246|Financial health: {l}
+247|needs fixing
+248|To gain points: {x}
+249|All indicators are green. Keep it up.
+250|No debts recorded. Well done, or add one above.
+251|Your debts equal {p} of a month's income. Pay off the smallest first: each debt cleared frees money for the next.
+252|Kindly remind people who owe you of the due dates, in writing (SMS, WhatsApp).
+253|Only lend to family what you would accept to lose; otherwise, plan a “Help to family” line in your budget instead.
+254|Debt deleted
+255|Budget basics
+256|Pay yourself first: on payday, put savings aside before any other spending.
+257|Write down all your spending for 30 days. Small outflows (airtime, taxi, drinks) often make up 15 to 25% of the budget without anyone noticing.
+258|Follow the 50/30/20 rule: 50% for needs, 30% for wants, 20% for savings and debts.
+259|Before an unplanned purchase, wait 48 hours. If the urge has passed, it was a want, not a need.
+260|Buy basic goods (rice, oil, soap, flour) in bulk when prices are low.
+261|Redo your budget at the start of each month, in 15 minutes.
+262|Saving without pain
+263|First build an emergency fund of 3 to 6 months of spending: it protects against illness, job loss or repairs.
+264|Keep savings in a separate account that is hard to access (savings account, locked mobile money savings).
+265|With every pay rise, save at least half of the increase.
+266|Give each project a name, an amount and a date: “Motorbike, $1,500, in 18 months”. A precise goal motivates.
+267|Savings groups (likelemba, chilimba) help with discipline: choose trusted members and write down the rules.
+268|Start small: 5% is better than nothing. Increase by 1% each month.
+269|Debts and credit
+270|Never borrow to consume (parties, phone, clothes). Borrow only for what earns money or protects you.
+271|Total repayments should not exceed 30% of your monthly income.
+272|Snowball method: pay the minimum everywhere, and everything else on the smallest debt. Once it is cleared, move to the next.
+273|Write down every loan, even within the family: amount, date, due date. It avoids misunderstandings.
+274|Beware of quick phone loans: their fees are often very high.
+275|Money as a couple
+276|Talk about money early and often: a 30-minute budget meeting each month, in a calm moment.
+277|Be transparent: each knows the other's income, debts and family commitments.
+278|Use three pots: a common pot for the household, personal money for each, and joint savings for projects.
+279|Share common costs according to income: the app calculates it in the Budget tab.
+280|Each keeps a little personal money to spend without explaining. It avoids many arguments.
+281|Agree together on an amount above which any spending is decided by both.
+282|Set shared projects (house, children's education): couples argue less when they move toward the same goal.
+283|Protect your spouse: documents filed and known to both, insurance, and house papers in the household's name.
+284|Children and school fees
+285|Set aside a third of the quarterly school fees every month: the new term is no longer a surprise.
+286|Start saving for the new school year (uniforms, supplies) three months ahead.
+287|Teach children the three boxes: spend, save, share.
+288|Give a small fixed pocket money: the child learns to choose and to wait.
+289|Family and solidarity
+290|Set a monthly “help to family” budget. When it is used up, say no kindly: “this month, my help budget is used”.
+291|Prefer help that makes people independent (training, small trading capital) over help that repeats every month.
+292|Plan a fixed share for people in need (for example 2 to 5% of income): we give better when it is planned.
+293|For a funeral or a wedding, decide the amount of your contribution before committing.
+294|Business and investment
+295|Do not start a business with the emergency fund: use dedicated savings.
+296|Keep the business cash separate from the household's. Pay yourself a fixed salary from the business.
+297|Start small, test demand, then reinvest the profits.
+298|Build several sources of income: salary, rent, small trade. If one stops, the others hold.
+299|Run from promises of quick gains (“double your money in a month”): they are almost always scams.
+300|House, vehicle and big purchases
+301|Rent should not exceed 30% of household income.
+302|A vehicle costs 10 to 15% of its price every year (fuel, maintenance, insurance): plan for it before buying.
+303|To build, move forward in stages paid in cash (land, foundations, walls, roof) rather than with a big debt.
+304|Compare at least three prices before any big purchase, and negotiate.
+305|Subscription active
+306|Renews on {d}.
+307|Thank you for your support.
+308|Free trial: {n} days left
+309|Free trial: 1 day left
+310|All features are open during the trial.
+311|Trial ended
+312|Your data stays visible; the subscription lets you keep editing it.
+313|{n}-day free trial, then {p}.
+314|Free trial: only {n} days left.
+315|Free trial: only 1 day left.
+316|Free trial ended: your data is read-only.
+317|Product not found in the store. Check your connection and try again.
+318|Purchase not completed: {e}.
+319|cancelled
+320|The payment page opens in a new tab.
+321|The subscription is taken in the app installed from Google Play or the App Store.
+322|Checked with the store.
+323|Restoring is done from the app installed via Google Play or the App Store.
+324|excellent
+325|good
+326|fragile
+327|Overdue: repay {x} to {w} ({d}).
+328|Soon: repay {x} to {w} ({d}).
+329|Overdue: collect {x} from {w} ({d}).
+330|Soon: collect {x} from {w} ({d}).

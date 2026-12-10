@@ -1,0 +1,331 @@
+0|Bozwi ya ndako
+1|Mbongo oyo ozwaka, mbongo ya ndako oyo obimisaka mpe mbongo ya kobomba mpo na mikano na yo, etangami yango moko.
+2|Lokota
+3|Mbongo ya ekolo
+4|Ebombami na telefone oyo
+5|Tala abonema
+6|Mbongo ozwaka na sanza
+7|Mbongo obimisaka na sanza
+8|Oyo etikali mpo na kobomba
+9|Bokokani
+10|Bozwi
+11|Kalasi ya mikolo
+12|Kobomba mbongo
+13|Banyongo
+14|Toli
+15|Abonema
+16|Motango oyo ozali komona ezali ndakisa. Tia oyo ya yo, to banda na bozwi ya pamba.
+17|Banda na bozwi ya pamba
+18|Oyo okoki kobomba sanza na sanza
+19|Mokano ya kobomba
+20|Bokolongono ya mbongo
+21|Toli ya lelo
+22|Toli nyonso
+23|Mbongo na yo ya sanza ekendeke wapi
+24|Molongo moko na moko ezali na pursa ya mbongo ozwaka; ya suka, ya motane, ezali oyo etikali mpo na kobomba.
+25|Motango mobimba na eleko
+26|Na mokolo
+27|Na sanza
+28|Na sanza misato
+29|Na mobu
+30|Mbongo ozwaka
+31|Lifuti, bandako ofutisaka, mombongo to mbongo nyonso mosusu oyo ekoti. Pona mbala boni: aplikasyo ekobongola nyonso na motango ya sanza.
+32|Esika eutaka
+33|Lolenge
+34|Moto ya libota
+35|Motango
+36|Mbala boni
+37|Motango mobimba ya mbongo ozwaka
+38|Bakisa mbongo ozwaka
+39|Bozwi ya bato mibale: bokaboli ya sembo
+40|Moto na moto asalisaka na mbongo ya ndako na kolanda oyo azwaka. Ezali lolenge oyo eboyisaka koswana mingi tango mbongo ekeseni.
+41|Mbongo obimisaka
+42|Mbongo ya mokolo na mokolo (bilei, mai, transpore), ya sanza (lokasyo, basali ya ndako, kura), ya sanza misato (minerval) to ya mobu (mibembo).
+43|Lolenge ya mbongo
+44|Ndimbola
+45|Motango mobimba ya mbongo obimisaka
+46|Bakisa mbongo obimisaka
+47|Koma mbongo obimisi
+48|Mokolo
+49|Ndimbola
+50|Zando, kredi, taxi…
+51|Bakisa na kalasi
+52|Sanza oyo ezali komonana
+53|Oyo obimisi sanza oyo
+54|obimisi
+55|ebongisamaki na bozwi
+56|etikali
+57|Mbongo obimisi solo sanza oyo, kokokanisa na bozwi ya sanza ya lolenge moko na moko.
+58|Mbongo na yo ya kobomba na mobu 1, 3 mpe 5
+59|Koma oyo obombaki solo na sanza mibale ya liboso: aplikasyo ekozwa katikati mpe ekotala oyo ekoya.
+60|Mbongo obombi kala
+61|Kobomba ya sanza ya 1
+62|Kobomba ya sanza ya 2
+63|Litomba ya mobu (%)
+64|Kobakisa kobomba mobu na mobu (%)
+65|Salela makoki na ngai ya kobomba oyo etangami
+66|Kokola ya mbongo ya kobomba na mibu 5
+67|Suka ya mobu
+68|Oyo otiaki (elongo na ya ebandeli)
+69|Litomba
+70|Mbongo nyonso obombi
+71|Kabola mbongo ya kobomba na mikano na yo
+72|Pesa mokano moko na moko pursa ya mbongo na yo ya kobomba ya sanza mpe motango olingi kokoka: aplikasyo ekotanga oyo ekokende na moko na moko mpe ntango ya kokoka.
+73|Mokano
+74|Eteni (%)
+75|Motango olingi
+76|Sima ya mibu 5
+77|Ekokoka sima ya
+78|Motango mobimba
+79|Bakisa mokano
+80|Mbongo ya likama = sanza 3 ya mbongo obimisaka
+81|Kobomba ba donnees
+82|Kopia ba donnees na yo mpo na kobomba yango esika mosusu, to tia kopi mpo na kozongisa yango.
+83|Ba donnees na lolenge ya JSON
+84|Kopia ba donnees na ngai
+85|Zongisa na makomi oyo otii
+86|Banyongo mpe banyongo ya kodefisa
+87|Koma mbongo ozali na nyongo mpe mbongo bato bazali na nyongo na yo, ata na libota. Oyo ekomami ebosanaka te.
+88|Moto to bibongiseli
+89|Banki, ndeko, likelemba…
+90|Ngambo
+91|Nazali na nyongo
+92|Bazali na nyongo na ngai
+93|Mokolo ya kofuta
+94|Bakisa
+95|Moto
+96|Efutami
+97|Bokokani ya banyongo
+98|nazali na nyongo
+99|bazali na nyongo na ngai
+100|oyo etikali
+101|Toli mpo na kobatela malamu mbongo ya ndako
+102|Mibeko ya pete, oyo emekami, mpo na kosalela moko moko. Fungola likambo moko.
+103|Abonema na yo
+104|Bozwi ya ndako, abonema ya sanza
+105|Mbongo ozwaka mpe obimisaka na ndelo te, na mokolo, sanza, sanza misato to mobu
+106|Kalasi ya mbongo obimisaka mokolo na mokolo
+107|Kobomba oyo etindami, mikano mpe makanisi ya mibu 1, 3 mpe 5
+108|Esalaka kozanga internet, na telefone, tablette mpe ordinateur
+109|Komikomisa
+110|Zongisa abonema na ngai
+111|Okoki kotika ntango nyonso na Google Play to App Store (Paramètres, Abonnements). Abonema ezongelamaka sanza na sanza soki otiki yango te ntango 24 liboso ya suka ya eleko.
+112|Kotia aplikasyo
+113|Elembo na ekran na yo ya liboso, efungwamaka na ekran mobimba, esalaka kozanga internet.
+114|Kotia na mbala moko
+115|Aplikasyo etiami
+116|Android (Chrome)
+117|Finga “Kotia na mbala moko” likolo, to menu ⋮ sima “Installer l'application”.
+118|Ndima: elembo ekobima na ekran ya liboso.
+119|iPhone mpe iPad (Safari)
+120|Finga butoni ya Kokabola (kare na flesi).
+121|Pona “Sur l'écran d'accueil”, sima “Ajouter”.
+122|Ordinateur (Chrome, Edge)
+123|Finga elembo ya kotia na loboko ya mobali ya esika ya adresi, to “Kotia na mbala moko”.
+124|Buku ya kosalela
+125|· Mobeko oyo esalelami: mobeko ya 50/30/20 (bamposa ya solo, bamposa ya mpamba, kobomba). Sanza ya katikati = mikolo 30,4. Makanisi kaka, na garanti te.
+126|Eleko na yo ya komeka ofele esili
+127|Ba donnees na yo ezali kaka komonana. Mpo na kobongola yango mpe kobakisa mbongo obimisaka, zwa abonema ya sanza.
+128|Sima
+129|Zongisa
+130|na mokolo
+131|na poso
+132|na sanza
+133|na sanza misato
+134|na sanza motoba
+135|na mobu
+136|Bilei
+137|Mai ya komela
+138|Kosolola (telefone)
+139|Kura
+140|Lokasyo / ndako
+141|Basali ya ndako
+142|Minerval
+143|Bilamba
+144|Transpore
+145|Bokolongono
+146|Mibembo
+147|Lisalisi na libota
+148|Lisalisi na babola
+149|Mbongo mosusu obimisaka
+150|Ngai
+151|Molongani
+152|Moto mosusu ya libota
+153|Lifuti
+154|Lokasyo ozwaka
+155|Mombongo
+156|Mosusu
+157|Ndako ofutisaka
+158|Butiki moke
+159|Likelemba ya kobomba
+160|Zando mpe kolamba
+161|Mai ya komela
+162|Kredi mpe internet
+163|Fakture
+164|Lokasyo ya ndako
+165|Basali 2 ya ndako
+166|Bana 3
+167|Bilamba ya libota
+168|Taxi mpe esanse
+169|Kosalisama mpe nkisi
+170|Bakanisi
+171|Baboti
+172|Babola
+173|Zando
+174|Taxi
+175|Bidon ya mai
+176|Mampa mpe miliki
+177|Kredi
+178|Famasi
+179|Kotia kredi
+180|Mbongo ya likama
+181|Kofungola mombongo
+182|Kelasi
+183|Motuka
+184|Ndako
+185|Ebombami na kont na yo
+186|Ebombami kaka na telefone oyo
+187|Kont ekoki kozwama te, ebombami na telefone oyo
+188|Moto ya libota
+189|Longola
+190|Mbongo ozwaka ezali naino te. Bakisa lifuti, lokasyo ozwaka to mombongo na yo.
+191|Mbongo obimisaka ezali naino te.
+192|Eteni na pursa
+193|Mokano ezali naino te.
+194|Mbongo ozwaka elongolami
+195|Mbongo obimisaka elongolami
+196|Mokano elongolami
+197|mibu {n}
+198|mobu {n}
+199|ata mokolo moko te (eteni ezali zero)
+200|sanza {n}
+201|koleka mibu 50
+202|Oyo yo otiaki (langi ya molili)
+203|litomba (motane)
+204|Eloko moko te ekomami sanza oyo.
+205|Obimisi na {m}
+206|Ba donnees ezali te.
+207|Mbongo obimisaka eleki mbongo ozwaka
+208|Banda na kokoma mbongo ozwaka na esika ya Bozwi.
+209|Ezangi {x} sanza na sanza. Kitisa mbongo obimisaka liboso ya kokoka kobomba.
+210|Ezali {p} ya mbongo ozwaka. Kobomba oyo etindami na {t}: {m} na sanza, {y} na mobu.
+211|Mpo na kokoka {t}, esengeli kosikola {x} na sanza.
+212|Likanisi: {l}.
+213|Oleki mokano na {x} na sanza: bomba mpe oyo eleki, ekopesa mikano na yo lombangu.
+214|Na nse ya 10%, kobomba ezali naino na makasi te: luka liboso 10% ({x}), sima mata.
+215|Ndako ezwaka {p} ya mbongo ozwaka; koleka 30% ekonyokola kobomba.
+216|Liboso bomba mbongo ya likama ya sanza 3 kino 6 ya mbongo obimisaka: {a} kino {b}.
+217|Na {m} na sanza, kobanda na {d}, okozala na pene na {a} sima ya mobu 1, {b} sima ya mibu 3 mpe {c} sima ya mibu 5.
+218|Na {m} na sanza, okozala na pene na {a} sima ya mobu 1, {b} sima ya mibu 3 mpe {c} sima ya mibu 5.
+219|Oyo okoki kobomba
+220|Mbongo ozwaka
+221|Mbongo obimisaka
+222|Kobomba oyo etindami ({t})
+223|Katikati oyo ezwami: {x} na sanza
+224|Motango moko te ekomami: makoki oyo etangami esalelami ({x} na sanza)
+225|Sima ya mibu 5, mbongo na yo ya kobomba ekoki kokoka {x}
+226|sima ya mobu 1
+227|sima ya mibu 3
+228|sima ya mibu 5
+229|Mobu {n}
+230|(esengeli kokoka 100%)
+231|Ndakisa elongolami
+232|Ekopiami.
+233|Makomi eponami: kopia yango na Ctrl+C.
+234|Ba donnees ezongisami.
+235|Makomi eyebani te: tia kopi oyo outi na aplikasyo oyo.
+236|{p} ya mbongo ozwaka
+237|/ sanza
+238|Moto na moto atiaka eteni na ye na sanduku ya bato nyonso (molongo ya suka); oyo etikali ezali mbongo na ye moko mpe ya kobomba.
+239|Koma mbongo ozwaka mpo na kozwa note na yo.
+240|Bomba ata 20% ya mbongo ozwaka.
+241|Bomba mbongo ya likama ya sanza 3 ya mbongo obimisaka ({x}).
+242|Kitisa lokasyo na nse ya 30% ya mbongo ozwaka.
+243|Futa banyongo na yo, ya moke liboso.
+244|Sanza oyo, mbongo obimisi solo eleki oyo ebongisamaki.
+245|Koma mbongo obimisi lelo na Kalasi ya mikolo.
+246|Bokolongono ya mbongo: {l}
+247|esengeli kobongisama
+248|Mpo na kozwa ba points: {x}
+249|Bilembo nyonso ezali malamu. Kokoba bongo.
+250|Nyongo moko te ekomami. Malamu, to bakisa moko likolo.
+251|Banyongo na yo ekokani na {p} ya mbongo ya sanza moko. Futa ya moke liboso: nyongo nyonso oyo esili ekosikola mbongo mpo na oyo elandi.
+252|Kundolisa na boboto bato bazali na nyongo na yo mikolo ya kofuta, na makomi (SMS, WhatsApp).
+253|Defisa libota kaka oyo ondimi kobungisa; soki te, bongisa molongo “Lisalisi na libota” na bozwi na yo.
+254|Nyongo elongolami
+255|Makambo ya moboko ya bozwi
+256|Futa yo moko liboso: mokolo lifuti ekoti, bomba mbongo liboso ya kobimisa eloko mosusu.
+257|Koma mbongo nyonso obimisaka mikolo 30. Mbongo moke (kredi, taxi, bimeli) ekoki kozala 15 kino 25% ya bozwi kozanga ete oyeba.
+258|Landa mobeko ya 50/30/20: 50% mpo na bamposa ya solo, 30% mpo na bamposa mosusu, 20% mpo na kobomba mpe banyongo.
+259|Liboso ya kosomba eloko oyo obongisaki te, zela ngonga 48. Soki mposa elekaki, ezalaki mposa ya mpamba.
+260|Somba biloko ya moboko (loso, mafuta, sabuni, fufu) ebele tango ntalo ezali na nse.
+261|Bongisa lisusu bozwi na yo na ebandeli ya sanza nyonso, na miniti 15.
+262|Kobomba kozanga mpasi
+263|Liboso bomba mbongo ya likama ya sanza 3 kino 6 ya mbongo obimisaka: ebatelaka na bokono, kobungisa mosala to kobongisa biloko.
+264|Bomba mbongo na kont ekeseni, oyo ezali pete te kozwa (kont ya kobomba, mobile money oyo ekangami).
+265|Mbala nyonso mbongo ozwaka ebakisami, bomba ata ndambo ya oyo ebakisami.
+266|Pesa mokano moko na moko nkombo, motango mpe mokolo: “Moto, 1 500 $, na sanza 18”. Mokano ya polele epesaka makasi.
+267|Bakelemba (likelemba, chilimba) basalisaka na disiplini: pona bato ya kotyela motema mpe bokoma mibeko.
+268|Banda moke: 5% eleki pamba. Bakisa 1% sanza na sanza.
+269|Banyongo mpe kodefa
+270|Kodefa te mpo na kolya (feti, telefone, bilamba). Defa kaka mpo na eloko oyo ekobotisa mbongo to ekobatela yo.
+271|Mbongo nyonso ya kozongisa ekoleka te 30% ya mbongo ozwaka na sanza.
+272|Lolenge ya “boule de neige”: futa moke na banyongo nyonso, mpe oyo etikali na nyongo ya moke koleka. Soki esili, kende na oyo elandi.
+273|Koma nyongo nyonso, ata na libota: motango, mokolo, mokolo ya kofuta. Eboyisaka koboya koyokana.
+274|Keba na banyongo ya lombangu na telefone: ntalo na yango ezalaka makasi mingi.
+275|Mbongo na libala
+276|Bosolola na likambo ya mbongo noki mpe mbala na mbala: likita ya bozwi ya miniti 30 sanza na sanza, na kimia.
+277|Bozala polele: moko na moko ayeba mbongo, banyongo mpe mikumba ya libota ya mosusu.
+278|Bosalela bisanduku misato: sanduku ya bato nyonso mpo na ndako, mbongo ya moto moko na moko, mpe kobomba ya bato mibale mpo na mikano.
+279|Bokabola mbongo ya ndako na kolanda mbongo bozwaka: aplikasyo etangaka yango na esika ya Bozwi.
+280|Moto na moto abomba mbongo moke ya ye moko oyo akobimisa kozanga kolimbola. Eboyisaka koswana mingi.
+281|Boyokana motango oyo soki eleki, mbongo nyonso ekobimisama kaka na bondimi ya bato mibale.
+282|Bozala na mikano ya bato mibale (ndako, kelasi ya bana): baswanaka moke tango bazali kokende na mokano moko.
+283|Batela molongani na yo: mikanda ebongisami mpe eyebani na bato mibale, asirans, mpe mikanda ya ndako na nkombo ya libota.
+284|Bana mpe minerval
+285|Bomba sanza na sanza eteni moko na misato ya minerval ya sanza misato: kozongela kelasi ekozala lisusu likambo ya kokamwa te.
+286|Banda kobomba mpo na kozongela kelasi (inifome, biloko ya kelasi) sanza misato liboso.
+287|Teya bana bisanduku misato: kobimisa, kobomba, kokabola.
+288|Pesa mbongo moke ya libenga oyo ebongwanaka te: mwana ayekoli kopona mpe kozela.
+289|Libota mpe bomoko
+290|Bongisa sanza na sanza bozwi ya “lisalisi na libota”. Soki esili, boya na boboto: “sanza oyo, mbongo na ngai ya lisalisi esili”.
+291|Pona lisalisi oyo ekomisaka moto ete amizwela (formasyo, mbongo moke ya mombongo) koleka lisalisi oyo ezongelaka sanza na sanza.
+292|Bongisa eteni oyo ebongwanaka te mpo na babola (ndakisa 2 kino 5% ya mbongo ozwaka): topesaka malamu tango tobongisaki.
+293|Na matanga to libala, kata motango ya lisalisi na yo liboso ya kolaka.
+294|Mombongo mpe kotia mbongo
+295|Kofungola mombongo te na mbongo ya likama: salela mbongo ebombamaki mpo na yango.
+296|Kabola kesi ya mombongo na oyo ya ndako. Futa yo moko lifuti oyo ebongwanaka te uta na mombongo.
+297|Banda moke, meka soki bato bazali kosomba, sima zongisa litomba na mombongo.
+298|Zala na bisika mingi ya kozwa mbongo: lifuti, lokasyo, mombongo moke. Soki moko etelemi, mosusu ekokoba.
+299|Kima bilaka ya litomba ya lombangu (“kobakisa mbongo na yo mbala mibale na sanza moko”): ebele ya ntango ezali bokosi.
+300|Ndako, motuka mpe bisombeli ya minene
+301|Lokasyo esengeli koleka te 30% ya mbongo ya libota.
+302|Motuka esengaka mobu na mobu 10 kino 15% ya ntalo na yango (esanse, kobongisa, asirans): bongisa yango liboso ya kosomba.
+303|Mpo na kotonga, kende na matambe oyo ofutaka na mbongo ya maboko (lopango, fondasyo, bifelo, motondo) na esika ya nyongo monene.
+304|Kokanisa ata ntalo misato liboso ya kosomba eloko monene, mpe swana ntalo.
+305|Abonema ezali kosala
+306|Ekozongelama na {d}.
+307|Matondi mpo na lisalisi na yo.
+308|Komeka ofele: etikali mikolo {n}
+309|Komeka ofele: etikali mokolo 1
+310|Misala nyonso efungwami na eleko ya komeka.
+311|Komeka esili
+312|Ba donnees na yo ezali kaka komonana; abonema epesaka nzela ya kokoba kobongola yango.
+313|Mikolo {n} ya komeka ofele, sima {p}.
+314|Komeka ofele: etikali kaka mikolo {n}.
+315|Komeka ofele: etikali kaka mokolo 1.
+316|Komeka ofele esili: ba donnees na yo ezali kaka mpo na kotanga.
+317|Eloko emonani te na magazini. Tala internet mpe meka lisusu.
+318|Kosomba esilaki te: {e}.
+319|etikami
+320|Lokasa ya kofuta ekofungwama na onglet ya sika.
+321|Abonema ezwamaka na aplikasyo oyo etiami uta na Google Play to App Store.
+322|Botali esalemi na magazini.
+323|Kozongisa esalemaka na aplikasyo oyo etiami uta na Google Play to App Store.
+324|malamu mingi
+325|malamu
+326|na makasi te
+327|Ozali na retare: zongisa {x} na {w} ({d}).
+328|Pene: zongisa {x} na {w} ({d}).
+329|Ozali na retare: zwa {x} epai ya {w} ({d}).
+330|Pene: zwa {x} epai ya {w} ({d}).
