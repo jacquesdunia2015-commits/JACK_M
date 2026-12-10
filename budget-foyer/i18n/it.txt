@@ -1,0 +1,343 @@
+0|Bilancio di casa
+1|Entrate, spese di casa e risparmi per i tuoi progetti, calcolati automaticamente.
+2|Lingua
+3|Valuta
+4|Salvato su questo dispositivo
+5|Vedi l'abbonamento
+6|Entrate al mese
+7|Spese al mese
+8|Resta da risparmiare
+9|Riepilogo
+10|Bilancio
+11|Diario
+12|Risparmio
+13|Debiti
+14|Consigli
+15|Abbonamento
+16|Gli importi mostrati sono un esempio. Sostituiscili con i tuoi, oppure parti da un bilancio vuoto.
+17|Inizia con un bilancio vuoto
+18|Quanto puoi risparmiare ogni mese
+19|Obiettivo di risparmio
+20|Salute finanziaria
+21|Consiglio del giorno
+22|Tutti i consigli
+23|Dove vanno le tue entrate del mese
+24|Ogni riga in percentuale delle entrate; l'ultima, in rosso mattone, è ciò che resta da risparmiare.
+25|Totali per periodo
+26|Al giorno
+27|Al mese
+28|Al trimestre
+29|All'anno
+30|Le tue entrate
+31|Stipendio, case affittate, attività o qualsiasi altra entrata di denaro. Scegli la frequenza: l'app converte tutto in importo mensile.
+32|Fonte
+33|Tipo
+34|Membro
+35|Importo
+36|Frequenza
+37|Totale entrate
+38|Aggiungi un'entrata
+39|Bilancio di coppia: divisione equa
+40|Ognuno contribuisce alle spese di casa in base a quanto guadagna. È il metodo che evita più litigi quando i redditi sono diversi.
+41|Le tue spese
+42|Spese giornaliere (cibo, acqua, trasporto), mensili (affitto, collaboratori domestici, elettricità), trimestrali (scuola) o annuali (viaggi).
+43|Categoria
+44|Dettaglio
+45|Totale spese
+46|Aggiungi una spesa
+47|Annota un acquisto
+48|Data
+49|Descrizione
+50|Mercato, ricarica, taxi…
+51|Aggiungi al diario
+52|Mese mostrato
+53|Speso questo mese
+54|speso
+55|previsto nel bilancio
+56|resta
+57|Spesa reale del mese confrontata con il bilancio mensile di ogni categoria.
+58|Il tuo risparmio a 1, 3 e 5 anni
+59|Indica quanto hai davvero risparmiato nei primi due mesi: l'app ne fa la media e proietta il resto.
+60|Risparmio già disponibile
+61|Risparmio del 1° mese
+62|Risparmio del 2° mese
+63|Rendimento annuo (%)
+64|Aumento annuo del risparmio (%)
+65|Usa la mia capacità di risparmio calcolata
+66|Andamento del risparmio in 5 anni
+67|Fine anno
+68|Versato (con il capitale iniziale)
+69|Interessi
+70|Risparmio totale
+71|Dividi il risparmio tra i tuoi progetti
+72|Dai a ogni progetto una percentuale del risparmio mensile e un importo obiettivo: l'app calcola quanto va a ciascuno e il tempo per raggiungerlo.
+73|Progetto
+74|Quota (%)
+75|Importo obiettivo
+76|Dopo 5 anni
+77|Raggiunto in
+78|Totale
+79|Aggiungi un progetto
+80|Fondo di emergenza = 3 mesi di spese
+81|Backup
+82|Copia i tuoi dati per conservarli altrove, oppure incolla un backup per ripristinarli.
+83|Dati in formato JSON
+84|Copia i miei dati
+85|Ripristina dal testo incollato
+86|Debiti e prestiti
+87|Annota i soldi che devi e quelli che ti devono, anche in famiglia. Ciò che è scritto non si dimentica.
+88|Persona o ente
+89|Banca, cugino, cooperativa…
+90|Verso
+91|Devo
+92|Mi devono
+93|Scadenza
+94|Aggiungi
+95|Persona
+96|Saldato
+97|Riepilogo debiti
+98|devo
+99|mi devono
+100|saldo
+101|Consigli per gestire bene i soldi di casa
+102|Regole semplici e collaudate, da applicare una alla volta. Apri un tema.
+103|Il tuo abbonamento
+104|Bilancio di casa, piano mensile
+105|Entrate e spese illimitate, al giorno, mese, trimestre o anno
+106|Diario delle spese quotidiane
+107|Risparmio consigliato, progetti e proiezioni a 1, 3 e 5 anni
+108|Funziona senza internet, su telefono, tablet e computer
+109|Abbonati
+110|Ripristina il mio abbonamento
+111|Disdicibile in qualsiasi momento da Google Play o dall'App Store (Impostazioni, Abbonamenti). L'abbonamento si rinnova ogni mese salvo disdetta almeno 24 ore prima della fine del periodo.
+112|Installa l'app
+113|Un'icona nella schermata Home, si apre a schermo intero, funziona offline.
+114|Installa con un tocco
+115|App installata
+116|Android (Chrome)
+117|Tocca «Installa con un tocco» qui sopra, oppure il menu ⋮ e poi «Installa app».
+118|Conferma: l'icona compare nella schermata Home.
+119|iPhone e iPad (Safari)
+120|Tocca il pulsante Condividi (quadrato con una freccia).
+121|Scegli «Aggiungi alla schermata Home», poi «Aggiungi».
+122|Computer (Chrome, Edge)
+123|Fai clic sull'icona di installazione a destra della barra degli indirizzi, oppure su «Installa con un tocco».
+124|Guida all'uso
+125|· Riferimento usato: la regola 50/30/20 (bisogni, desideri, risparmio). Mese medio = 30,4 giorni. Proiezioni indicative, senza rendimento garantito.
+126|La tua prova gratuita è terminata
+127|I tuoi dati restano visibili. Per continuare a modificarli e aggiungere spese, attiva l'abbonamento mensile.
+128|Più tardi
+129|Annulla
+130|al giorno
+131|a settimana
+132|al mese
+133|al trimestre
+134|al semestre
+135|all'anno
+136|Cibo
+137|Acqua potabile
+138|Comunicazione
+139|Elettricità
+140|Affitto / casa
+141|Collaboratori domestici
+142|Spese scolastiche
+143|Abbigliamento
+144|Trasporto
+145|Salute
+146|Viaggi
+147|Aiuto alla famiglia
+148|Aiuto sociale / bisognosi
+149|Altre spese
+150|Io
+151|Coniuge
+152|Altro membro
+153|Stipendio
+154|Affitti incassati
+155|Attività
+156|Altro
+157|Casa affittata
+158|Negozio
+159|Cooperativa di risparmio
+160|Mercato e cucina
+161|Acqua potabile
+162|Ricarica e internet
+163|Bolletta
+164|Affitto di casa
+165|2 collaboratori domestici
+166|3 figli
+167|Vestiti della famiglia
+168|Taxi e carburante
+169|Cure e medicine
+170|Vacanze
+171|Genitori
+172|Persone bisognose
+173|Mercato
+174|Taxi
+175|Taniche d'acqua
+176|Pane e latte
+177|Ricarica
+178|Farmacia
+179|Ricarica
+180|Fondo di emergenza
+181|Avviare un'attività
+182|Studi
+183|Veicolo
+184|Casa
+185|Salvato nel tuo account
+186|Salvato solo su questo dispositivo
+187|Account non raggiungibile, salvato su questo dispositivo
+188|Membro della famiglia
+189|Elimina
+190|Ancora nessuna entrata. Aggiungi lo stipendio, gli affitti o la tua attività.
+191|Ancora nessuna spesa.
+192|Ripartizione in percentuale
+193|Ancora nessun progetto.
+194|Entrata eliminata
+195|Spesa eliminata
+196|Progetto eliminato
+197|{n} anni
+198|{n} anno
+199|mai (quota zero)
+200|{n} mesi
+201|oltre 50 anni
+202|Versato da te (scuro)
+203|interessi (mattone)
+204|Nulla annotato questo mese.
+205|Speso a {m}
+206|Nessun dato.
+207|Le tue spese superano le entrate
+208|Inizia inserendo le tue entrate nella scheda Bilancio.
+209|Mancano {x} ogni mese. Riduci le spese prima di poter risparmiare.
+210|È il {p} delle tue entrate. Risparmio consigliato al {t}: {m} al mese, {y} all'anno.
+211|Per arrivare al {t}, devi liberare {x} al mese.
+212|Idea: {l}.
+213|Sei {x} al mese sopra l'obiettivo: risparmia anche questo extra, accelera i tuoi progetti.
+214|Sotto il 10 %, il risparmio resta fragile: punta prima al 10 % ({x}), poi sali.
+215|La casa prende il {p} delle entrate; oltre il 30 % pesa sul risparmio.
+216|Prima metti da parte un fondo di emergenza di 3-6 mesi di spese: da {a} a {b}.
+217|Con {m} al mese partendo da {d}, avrai circa {a} in 1 anno, {b} in 3 anni e {c} in 5 anni.
+218|Con {m} al mese, avrai circa {a} in 1 anno, {b} in 3 anni e {c} in 5 anni.
+219|Risparmio possibile
+220|Entrate
+221|Spese
+222|Risparmio consigliato ({t})
+223|Media usata: {x} al mese
+224|Nessun importo inserito: usata la capacità calcolata ({x} al mese)
+225|In 5 anni, il tuo risparmio può arrivare a {x}
+226|dopo 1 anno
+227|dopo 3 anni
+228|dopo 5 anni
+229|Anno {n}
+230|(il totale deve fare 100 %)
+231|Esempio cancellato
+232|Copiato.
+233|Testo selezionato: copialo con Ctrl+C.
+234|Dati ripristinati.
+235|Testo non riconosciuto: incolla un backup copiato da questa app.
+236|{p} delle entrate
+237|/ mese
+238|Ognuno versa la sua quota nella cassa comune (ultima colonna); ciò che resta serve per i soldi personali e il risparmio.
+239|Inserisci le entrate per ottenere il punteggio.
+240|Risparmia almeno il 20 % delle entrate.
+241|Crea un fondo di emergenza di 3 mesi di spese ({x}).
+242|Porta la casa sotto il 30 % delle entrate.
+243|Rimborsa i debiti, partendo dal più piccolo.
+244|Questo mese, le spese reali sono avanti rispetto al ritmo previsto.
+245|Annota le spese di oggi nel Diario.
+246|Salute finanziaria: {l}
+247|da migliorare
+248|Per guadagnare punti: {x}
+249|Tutti gli indicatori sono verdi. Continua così.
+250|Nessun debito annotato. Bravo, oppure aggiungine uno qui sopra.
+251|I tuoi debiti valgono il {p} di un mese di entrate. Rimborsa prima il più piccolo: ogni debito estinto libera soldi per il successivo.
+252|Ricorda con gentilezza le scadenze a chi ti deve, per iscritto (SMS, WhatsApp).
+253|Presta alla famiglia solo ciò che accetteresti di perdere; altrimenti prevedi piuttosto una voce «Aiuto alla famiglia» nel bilancio.
+254|Debito eliminato
+255|Le basi del bilancio
+256|Paga prima te stesso: il giorno dello stipendio, metti da parte il risparmio prima di ogni altra spesa.
+257|Annota tutte le spese per 30 giorni. Le piccole uscite (ricarica, taxi, bevande) spesso fanno il 15-25 % del bilancio senza che nessuno se ne accorga.
+258|Segui la regola 50/30/20: 50 % per i bisogni, 30 % per i desideri, 20 % per risparmio e debiti.
+259|Prima di un acquisto non previsto, aspetta 48 ore. Se la voglia è passata, era un desiderio, non un bisogno.
+260|Compra i prodotti di base (riso, olio, sapone, farina) all'ingrosso quando i prezzi sono bassi.
+261|Rifai il bilancio all'inizio di ogni mese, in 15 minuti.
+262|Risparmiare senza soffrire
+263|Crea prima un fondo di emergenza di 3-6 mesi di spese: protegge da malattia, perdita del lavoro o guasti.
+264|Tieni il risparmio su un conto separato e difficile da toccare (conto di risparmio, risparmio bloccato sul mobile money).
+265|A ogni aumento di stipendio, risparmia almeno metà dell'aumento.
+266|Dai a ogni progetto un nome, un importo e una data: «Moto, 1500 $, tra 18 mesi». Un obiettivo preciso motiva.
+267|I gruppi di risparmio (likelemba, chilimba) aiutano la disciplina: scegli membri di fiducia e scrivi le regole.
+268|Comincia in piccolo: 5 % è meglio di niente. Aumenta dell'1 % ogni mese.
+269|Debiti e credito
+270|Non prendere mai prestiti per consumare (feste, telefono, vestiti). Prendi in prestito solo per ciò che rende soldi o ti protegge.
+271|Il totale delle rate non dovrebbe superare il 30 % delle entrate mensili.
+272|Metodo palla di neve: paga il minimo ovunque e tutto il resto sul debito più piccolo. Una volta estinto, passa al successivo.
+273|Annota ogni prestito, anche in famiglia: importo, data, scadenza. Evita malintesi.
+274|Attenzione ai prestiti rapidi via telefono: le commissioni sono spesso altissime.
+275|I soldi nella coppia
+276|Parlate di soldi presto e spesso: una riunione di bilancio di 30 minuti al mese, in un momento tranquillo.
+277|Siate trasparenti: ognuno conosce entrate, debiti e impegni familiari dell'altro.
+278|Usate tre casse: una cassa comune per la casa, soldi personali per ciascuno e un risparmio comune per i progetti.
+279|Dividete le spese comuni in base alle entrate: l'app lo calcola nella scheda Bilancio.
+280|Ognuno tiene un po' di soldi personali da spendere senza dare spiegazioni. Evita molti litigi.
+281|Fissate insieme un importo oltre il quale ogni spesa si decide in due.
+282|Fissate progetti comuni (casa, studi dei figli): le coppie litigano meno quando vanno verso lo stesso obiettivo.
+283|Proteggi il tuo coniuge: documenti in ordine e noti a entrambi, assicurazioni e atti della casa a nome della famiglia.
+284|Figli e spese scolastiche
+285|Metti da parte ogni mese un terzo delle spese scolastiche del trimestre: il rientro a scuola non è più una sorpresa.
+286|Prepara il rientro a scuola (divise, materiale) con tre mesi di anticipo.
+287|Insegna ai bambini i tre salvadanai: spendere, risparmiare, condividere.
+288|Dai una piccola paghetta fissa: il bambino impara a scegliere e ad aspettare.
+289|Famiglia e solidarietà
+290|Fissa un budget mensile «aiuto alla famiglia». Quando è finito, di' di no con gentilezza: «questo mese il mio budget per gli aiuti è esaurito».
+291|Preferisci l'aiuto che rende autonomi (formazione, piccolo capitale per commerciare) a quello che si ripete ogni mese.
+292|Prevedi una quota fissa per i bisognosi (per esempio il 2-5 % delle entrate): si dona meglio quando è previsto.
+293|Per un funerale o un matrimonio, decidi l'importo del tuo contributo prima di impegnarti.
+294|Attività e investimenti
+295|Non avviare un'attività con il fondo di emergenza: usa un risparmio dedicato.
+296|Tieni separata la cassa dell'attività da quella di casa. Pagati uno stipendio fisso dall'attività.
+297|Inizia in piccolo, verifica la domanda, poi reinvesti i profitti.
+298|Crea più fonti di reddito: stipendio, affitti, piccolo commercio. Se una si ferma, le altre reggono.
+299|Diffida delle promesse di guadagni rapidi («raddoppia i tuoi soldi in un mese»): sono quasi sempre truffe.
+300|Casa, veicolo e grandi acquisti
+301|L'affitto non dovrebbe superare il 30 % delle entrate di casa.
+302|Un veicolo costa ogni anno il 10-15 % del suo prezzo (carburante, manutenzione, assicurazione): prevedilo prima di comprare.
+303|Per costruire, procedi per tappe pagate in contanti (terreno, fondamenta, muri, tetto) invece di fare un grosso debito.
+304|Confronta almeno tre prezzi prima di ogni grande acquisto, e tratta.
+305|Abbonamento attivo
+306|Si rinnova il {d}.
+307|Grazie per il tuo sostegno.
+308|Prova gratuita: restano {n} giorni
+309|Prova gratuita: resta 1 giorno
+310|Tutte le funzioni sono aperte durante la prova.
+311|Prova terminata
+312|I tuoi dati restano visibili; l'abbonamento permette di continuare a modificarli.
+313|Prova gratuita di {n} giorni, poi {p}.
+314|Prova gratuita: restano solo {n} giorni.
+315|Prova gratuita: resta solo 1 giorno.
+316|Prova gratuita terminata: i tuoi dati sono in sola lettura.
+317|Prodotto non trovato nello store. Controlla la connessione e riprova.
+318|Acquisto non completato: {e}.
+319|annullato
+320|La pagina di pagamento si apre in una nuova scheda.
+321|L'abbonamento si attiva nell'app installata da Google Play o dall'App Store.
+322|Verificato con lo store.
+323|Il ripristino si fa dall'app installata tramite Google Play o l'App Store.
+324|eccellente
+325|buona
+326|fragile
+327|In ritardo: restituire {x} a {w} ({d}).
+328|A breve: restituire {x} a {w} ({d}).
+329|In ritardo: riscuotere {x} da {w} ({d}).
+330|A breve: riscuotere {x} da {w} ({d}).
+331|Cambi del giorno
+332|Cambi approssimativi, offline
+333|Aggiornato il {d}
+334|Modello di bilancio
+335|Scegli come dividere le entrate. L'obiettivo di risparmio segue il modello scelto.
+336|Personalizzato
+337|Bisogni
+338|Desideri
+339|Donazioni e famiglia
+340|Spese correnti
+341|Obiettivo
+342|Reale

@@ -329,3 +329,15 @@
 328|Bientôt : rembourser {x} à {w} ({d}).
 329|En retard : récupérer {x} auprès de {w} ({d}).
 330|Bientôt : récupérer {x} auprès de {w} ({d}).
+331|Taux du jour
+332|Taux approximatifs, hors connexion
+333|Mis à jour le {d}
+334|Modèle de budget
+335|Choisissez comment partager vos revenus. L'objectif d'épargne suit le modèle choisi.
+336|Personnalisé
+337|Besoins
+338|Envies
+339|Dons et famille
+340|Dépenses courantes
+341|Objectif
+342|Réel

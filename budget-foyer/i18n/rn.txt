@@ -329,3 +329,15 @@
 328|Vuba: riha {x} {w} ({d}).
 329|Waratevye: saba {x} {w} ({d}).
 330|Vuba: saba {x} {w} ({d}).
+331|Igiciro c'ivunjisha c'uyu musi
+332|Ibiciro bigereranijwe, ata interineti
+333|Vyavuguruwe ku wa {d}
+334|Uburyo bw'ingengo
+335|Hitamwo ingene ugabura ayinjira. Intumbero yo kuzigama ikurikira uburyo wahisemwo.
+336|Uburyo bwawe bwite
+337|Ivyo ukeneye
+338|Ivyo wipfuza
+339|Imfashanyo n'umuryango
+340|Ayakoreshwa ry'imisi yose
+341|Intumbero
+342|Ivy'ukuri

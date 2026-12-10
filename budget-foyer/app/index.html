@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Budget du foyer</title>
-<meta name="claude:search" content="Application de budget familial en français : on y saisit ses revenus (salaire, loyers perçus, business) et ses dépenses du ménage par jour, mois, trimestre ou année. Elle calcule les totaux, le pourcentage à épargner, répartit l'épargne entre projets (business, études, véhicule, maison) et projette l'épargne sur 1, 3 et 5 ans. Carnet de comptes sobre sur fond pierre, avec barres et courbe de croissance.">
+<meta name="claude:search" content="Application de budget familial en 15 langues (français, anglais, kinyarwanda, kiswahili, lingala, kirundi, espagnol, portugais, italien, allemand, néerlandais, russe, chinois, hindi, arabe), utilisable hors ligne : on y saisit ses revenus (salaire, loyers perçus, business) et ses dépenses du ménage par jour, mois, trimestre ou année. Elle calcule les totaux, le pourcentage à épargner, répartit l'épargne entre projets (business, études, véhicule, maison) et projette l'épargne sur 1, 3 et 5 ans. Carnet de comptes sobre sur fond pierre, avec barres et courbe de croissance.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -42,7 +42,9 @@ p{margin:.4em 0}
 .top label{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
 .sum{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
 .sum .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;padding:10px max(5vw,16px)}
-.sum b{display:block;font-size:clamp(18px,3vw,26px);white-space:nowrap;line-height:1.1}
+.sum b{display:block;font-size:clamp(16px,3vw,26px);white-space:nowrap;line-height:1.1}
+.sum b small{font-size:inherit;white-space:nowrap}.sum b i{font-style:normal;white-space:nowrap}
+.sum .sv b{white-space:normal}
 .sum span{font-size:13px;opacity:.8;display:block;line-height:1.25;margin-bottom:2px}
 .sum .sv b{color:light-dark(#ff8a70,#c8371e)}
 nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--ink);margin-top:8px}
@@ -63,17 +65,17 @@ section[hidden]{display:none}
 .rows .t i{display:block;height:100%;background:var(--bar)}
 .rows .s .t i,.rows .t i.s{background:var(--brick)}
 .rows .s{font-weight:700;color:var(--brick)}
-.rows .n{text-align:right;white-space:nowrap}
+.rows .n{text-align:end;white-space:nowrap}
 .ribbon{display:flex;height:34px;border-radius:4px;overflow:hidden;margin:14px 0 6px;background:var(--wash)}
-.ribbon i{display:block;height:100%;border-right:2px solid var(--panel)}
+.ribbon i{display:block;height:100%;border-inline-end:2px solid var(--panel)}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
 th{font-weight:500;color:var(--soft);font-size:14px}
-td.n,th.n{text-align:right;white-space:nowrap}
+td.n,th.n{text-align:end;white-space:nowrap}
 tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 .scroll{overflow-x:auto}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;width:100%}
-input[type=number]{text-align:right}
+input[type=number]{text-align:end}
 textarea{min-height:110px;font-size:13px}
 button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 button.ghost{background:transparent;color:var(--ink)}
@@ -96,6 +98,29 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-size:14px;
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
 .fields label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 .range{display:flex;gap:12px;align-items:center}
+.model{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.model .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.model select{width:auto;max-width:100%}
+.mcust{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.mcust label{font-size:13px;color:var(--soft)}
+#modelT{margin-top:6px;font-size:15px}
+#modelT td.ok{color:var(--ink)}#modelT td.bad{color:var(--brick);font-weight:700}
+.ticker{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);font-size:14px;padding:7px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent);overflow:hidden}
+.tk-l{flex:none;display:flex;align-items:center;gap:7px;font-weight:700;letter-spacing:.02em}
+.tk-l i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8499;animation:tkp 1.8s infinite}
+.tk-l i.off{background:#c9a227;animation:none}
+.tk-w{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tk{display:inline-flex;white-space:nowrap;animation:tk var(--tkd,60s) linear infinite;will-change:transform}
+.tk span{padding-inline-end:34px}
+.tk b{background:linear-gradient(90deg,#ffcf66,#fff6d8,#ffcf66);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tks 3s linear infinite;font-weight:700}
+.tk em{font-style:normal;opacity:.7}
+.ticker:hover .tk,.ticker:focus-within .tk{animation-play-state:paused}
+[dir=rtl] .tk{animation-name:tkr}
+@keyframes tk{to{transform:translateX(-50%)}}
+@keyframes tkr{to{transform:translateX(50%)}}
+@keyframes tks{to{background-position:-200% 0}}
+@keyframes tkp{70%{box-shadow:0 0 0 7px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
+@media (prefers-reduced-motion:reduce){.tk{animation:none}.tk-w{overflow-x:auto}.tk b{animation:none}}
 .range input{flex:1;width:auto}
 input[type=range]{accent-color:var(--brick);padding:0;border:0;background:transparent}
 .over{color:var(--brick);font-weight:700}
@@ -111,16 +136,16 @@ footer{font-size:14px;color:var(--soft)}
 .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
 .themes details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 16px}
 .themes summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px;list-style-position:inside}
-.themes ul{margin:0 0 14px;padding-left:1.1em}
+.themes ul{margin:0 0 14px;padding-inline-start:1.1em}
 .themes li{margin:8px 0}
 .debt-done td{opacity:.5;text-decoration:line-through}
 .plan{border:2px solid var(--ink);border-radius:10px;padding:18px;display:grid;gap:8px}
 .plan .price{font-size:clamp(32px,6vw,44px);font-weight:700;line-height:1}
-.plan ul{margin:0;padding-left:1.2em}
+.plan ul{margin:0;padding-inline-start:1.2em}
 .state{font-weight:700;font-size:18px}
 .state.ok{color:light-dark(#1d6b3a,#6fd39a)}
 .state.ko{color:var(--brick)}
-.steps{margin:6px 0 0;padding-left:1.2em}
+.steps{margin:6px 0 0;padding-inline-start:1.2em}
 .steps li{margin:4px 0}
 dialog{border:0;border-radius:12px;padding:0;max-width:min(460px,92vw);background:var(--panel);color:var(--ink);box-shadow:0 10px 40px #0006}
 dialog::backdrop{background:#0008}
@@ -145,7 +170,7 @@ th,td{padding:6px 4px}
 .stack thead{display:none}
 .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
 .stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}
-.stack td::before{content:attr(data-l);color:var(--soft);flex:none;width:7.5em;text-align:left;font-weight:400}
+.stack td::before{content:attr(data-l);color:var(--soft);flex:none;width:7.5em;text-align:start;font-weight:400}
 .stack td input,.stack td select{max-width:62%}
 .stack tfoot tr{border-bottom:0}
 }
@@ -168,6 +193,7 @@ th,td{padding:6px 4px}
 </div>
 </div>
 </header>
+<div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
 <div id="banner" hidden><span id="bannerT"></span><button id="bannerB">Voir l'abonnement</button></div>
 <div class="sum" aria-live="polite">
 <div class="wrap">
@@ -190,6 +216,12 @@ th,td{padding:6px 4px}
 <div class="big" id="vBig">0</div>
 <p class="verdict" id="vText"></p>
 <div class="range" style="margin-top:12px"><label for="target" class="note" style="flex:none">Objectif d'épargne</label><input type="range" id="target" min="5" max="50" step="1"><b id="targetV" style="white-space:nowrap">20 %</b></div>
+<div class="model">
+<div class="bar"><label for="model" class="note">Modèle de budget</label><select id="model"></select></div>
+<p class="note" style="margin:4px 0 0">Choisissez comment partager vos revenus. L'objectif d'épargne suit le modèle choisi.</p>
+<div class="mcust" id="mCustom" hidden></div>
+<table id="modelT"><thead><tr><th></th><th class="n">Objectif</th><th class="n">Réel</th></tr></thead><tbody></tbody></table>
+</div>
 <ul class="advice" id="advice"></ul>
 <div class="score"><div class="ring" id="ring" style="--v:0"><b id="scoreN">0</b></div><div><b id="scoreL" style="font-size:18px">Santé financière</b><p class="note" id="scoreT" style="margin:2px 0 0"></p></div></div>
 <div class="tip"><b>Conseil du jour</b><span id="daily"></span> <a href="#conseils" style="color:var(--brick);white-space:nowrap">Tous les conseils</a></div>
@@ -346,7 +378,7 @@ th,td{padding:6px 4px}
 </div>
 </div>
 </section>
-<footer style="margin-top:28px"><a href="guide.html" style="color:var(--ink);font-weight:700">Guide d'utilisation</a> · Repère utilisé : la règle 50/30/20 (besoins, envies, épargne). Mois moyen = 30,4 jours. Projections indicatives, sans garantie de rendement.</footer>
+<footer style="margin-top:28px"><a href="guide.html" id="guideLink" style="color:var(--ink);font-weight:700">Guide d'utilisation</a> · Repère utilisé : la règle 50/30/20 (besoins, envies, épargne). Mois moyen = 30,4 jours. Projections indicatives, sans garantie de rendement.</footer>
 </div>
 </main>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
@@ -355,19 +387,70 @@ th,td{padding:6px 4px}
 <script>
 {
 /* ---- langues ---- */
-const LANGS=[['fr','Français','fr-FR'],['en','English','en-US'],['rw','Ikinyarwanda','rw-RW'],['sw','Kiswahili','sw-TZ'],['ln','Lingála','ln-CD'],['rn','Ikirundi','rn-BI']];
+const LANGS=[['fr','Français','fr-FR','fr-FR'],['en','English','en-US','en-US'],['rw','Ikinyarwanda','rw-RW','fr-FR'],['sw','Kiswahili','sw-TZ','en-US'],['ln','Lingála','ln-CD','fr-FR'],['rn','Ikirundi','rn-BI','fr-FR'],
+ ['es','Español','es-ES','es-ES'],['pt','Português','pt-PT','pt-PT'],['it','Italiano','it-IT','it-IT'],['de','Deutsch','de-DE','de-DE'],['nl','Nederlands','nl-NL','nl-NL'],['ru','Русский','ru-RU','ru-RU'],['zh','中文','zh-CN','zh-CN'],['hi','हिन्दी','hi-IN','en-IN'],['ar','العربية','ar-u-nu-latn','ar-u-nu-latn']];
+const RTL=['ar'];
 const LK='budget-foyer-langue';
 let LANG;try{LANG=localStorage.getItem(LK)}catch(e){}
 if(!LANGS.some(l=>l[0]===LANG)){const nav=(navigator.languages||[navigator.language||'fr']).map(x=>String(x).slice(0,2).toLowerCase());LANG=(nav.find(x=>LANGS.some(l=>l[0]===x)))||'fr'}
 const I=window.I18N||{ids:{},fr:{}};
 const T=(s,v)=>{const id=I.ids[s];let r=(id&&I[LANG]&&I[LANG][id])||s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);return r};
 const LOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[2];
-const NUMLOC=()=>LANG==='en'||LANG==='sw'?'en-US':'fr-FR';
+const NUMLOC=()=>(LANGS.find(l=>l[0]===LANG)||LANGS[0])[3];
 const dfmt=(d,o)=>{try{return d.toLocaleDateString(LOC(),o)}catch(e){return d.toLocaleDateString('fr-FR',o)}};
-const CUR={USD:['$'],CDF:['FC'],EUR:['€'],XAF:['FCFA'],XOF:['FCFA'],RWF:['FRw'],BIF:['FBu'],TZS:['TSh'],KES:['KSh'],UGX:['USh']};
+/* ---- monnaie selon la langue et le pays ----
+   CUR : [symbole, unités pour 1 $ (taux approximatif), niveau des prix locaux par rapport à l'exemple en $].
+   Ces deux nombres ne servent qu'à adapter les montants de l'exemple ; les calculs utilisent vos propres montants. */
+const CUR={USD:['$',1,1],CDF:['FC',2850,1],EUR:['€',.92,1.7],XAF:['FCFA',600,.9],XOF:['FCFA',600,.9],RWF:['FRw',1400,1],BIF:['FBu',2950,1],TZS:['TSh',2600,1],KES:['KSh',129,1],UGX:['USh',3700,1],
+ AOA:['Kz',900,1],MZN:['MT',64,1],NGN:['₦',1550,.8],GHS:['GH₵',12,1],ZAR:['R',18,1.2],ZMW:['K',27,1],GNF:['FG',8600,.8],MAD:['DH',9.8,.6],DZD:['DA',135,.5],TND:['DT',3.1,.5],EGP:['E£',50,.4],
+ GBP:['£',.78,1.8],CHF:['CHF',.88,2.4],CAD:['CA$',1.38,1.7],AUD:['A$',1.52,1.8],MXN:['MX$',18.5,.8],COP:['COL$',4100,.7],ARS:['AR$',1200,.7],PEN:['S/',3.7,.7],CLP:['CLP',950,.9],BRL:['R$',5.5,.8],
+ RUB:['₽',90,.8],CNY:['¥',7.2,.9],INR:['₹',86,.5],SAR:['SAR',3.75,1.5],AED:['AED',3.67,1.6]};
+// pays → monnaie
+const CC={CD:'CDF',CG:'XAF',CM:'XAF',GA:'XAF',TD:'XAF',CF:'XAF',GQ:'XAF',SN:'XOF',CI:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',TG:'XOF',BJ:'XOF',GW:'XOF',GN:'GNF',RW:'RWF',BI:'BIF',TZ:'TZS',KE:'KES',UG:'UGX',
+ AO:'AOA',MZ:'MZN',NG:'NGN',GH:'GHS',ZA:'ZAR',ZM:'ZMW',ZW:'USD',MA:'MAD',DZ:'DZD',TN:'TND',EG:'EGP',FR:'EUR',BE:'EUR',LU:'EUR',IE:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',DE:'EUR',AT:'EUR',NL:'EUR',
+ CH:'CHF',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',MX:'MXN',CO:'COP',AR:'ARS',PE:'PEN',CL:'CLP',BR:'BRL',RU:'RUB',CN:'CNY',IN:'INR',SA:'SAR',AE:'AED'};
+// langue → pays où elle est parlée (w : pays par défaut dans le monde, a : pays par défaut en Afrique)
+const LREG={fr:{c:'FR CD CM CI SN CG GA ML BF NE TG BJ GN TD CF GQ RW BI BE CH LU CA MA DZ TN',w:'FR',a:'CD'},en:{c:'US GB NG GH KE UG TZ ZA ZM ZW RW IN CA AU IE',w:'US',a:'KE'},
+ rw:{c:'RW',w:'RW'},sw:{c:'TZ KE UG CD RW BI',w:'TZ'},ln:{c:'CD CG',w:'CD'},rn:{c:'BI',w:'BI'},es:{c:'MX ES CO AR PE CL US GQ',w:'MX',a:'GQ'},pt:{c:'BR PT AO MZ GW',w:'BR',a:'AO'},
+ it:{c:'IT CH',w:'IT'},de:{c:'DE AT CH LU BE',w:'DE'},nl:{c:'NL BE',w:'NL'},ru:{c:'RU',w:'RU'},zh:{c:'CN',w:'CN'},hi:{c:'IN',w:'IN'},ar:{c:'SA EG AE MA DZ TN TD',w:'SA',a:'EG'}};
+// fuseau horaire → pays (fonctionne sans internet)
+const TZC={Kinshasa:'CD',Lubumbashi:'CD',Brazzaville:'CG',Kigali:'RW',Bujumbura:'BI',Dar_es_Salaam:'TZ',Nairobi:'KE',Kampala:'UG',Luanda:'AO',Maputo:'MZ',Lagos:'NG',Accra:'GH',Johannesburg:'ZA',
+ Lusaka:'ZM',Harare:'ZW',Douala:'CM',Libreville:'GA',Ndjamena:'TD',Bangui:'CF',Malabo:'GQ',Dakar:'SN',Abidjan:'CI',Bamako:'ML',Ouagadougou:'BF',Niamey:'NE',Lome:'TG','Porto-Novo':'BJ',Conakry:'GN',
+ Bissau:'GW',Casablanca:'MA',Algiers:'DZ',Tunis:'TN',Cairo:'EG',Paris:'FR',Brussels:'BE',Luxembourg:'LU',Zurich:'CH',Berlin:'DE',Vienna:'AT',Rome:'IT',Madrid:'ES',Lisbon:'PT',Amsterdam:'NL',
+ London:'GB',Dublin:'IE',Moscow:'RU',Kolkata:'IN',Calcutta:'IN',Shanghai:'CN',Riyadh:'SA',Dubai:'AE',Sao_Paulo:'BR',Mexico_City:'MX',Bogota:'CO',Buenos_Aires:'AR',Lima:'PE',Santiago:'CL',
+ New_York:'US',Chicago:'US',Denver:'US',Los_Angeles:'US',Toronto:'CA',Montreal:'CA',Vancouver:'CA',Sydney:'AU',Melbourne:'AU'};
+/* taux du jour : téléchargés quand il y a internet, gardés pour le hors-ligne ; sinon taux approximatifs ci-dessus */
+const FXK='budget-foyer-taux';let FX=null;try{FX=JSON.parse(localStorage.getItem(FXK))}catch(e){}
+const rate=k=>(FX&&FX.r&&FX.r[k])||(CUR[k]||CUR.USD)[1];
+let TZ='';try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+const COUNTRY=(()=>{const c=TZC[TZ.split('/').pop()];if(c)return c;for(const x of navigator.languages||[navigator.language||'']){const m=/[-_]([A-Za-z]{2})$/.exec(x);if(m&&CC[m[1].toUpperCase()])return m[1].toUpperCase()}return ''})();
+function curFor(l){const r=LREG[l]||LREG.fr;if(COUNTRY&&r.c.split(' ').includes(COUNTRY))return CC[COUNTRY];return CC[TZ.startsWith('Africa/')&&r.a?r.a:r.w]}
+// monnaies de la langue en premier dans le menu
+function curList(l){const r=LREG[l]||LREG.fr;const mine=[...new Set(r.c.split(' ').map(c=>CC[c]))];return [mine,Object.keys(CUR).filter(k=>!mine.includes(k))]}
+// adapte un montant de l'exemple (en $) à la monnaie : 2 chiffres significatifs
+function loc(v,cur){const c=CUR[cur]||CUR.USD;v*=rate(cur)*c[2];if(!v)return 0;const p=Math.pow(10,Math.floor(Math.log10(v))-1);return Number((Math.round(v/p)*p).toPrecision(12))}
 const FQ={jour:['par jour',365/12],semaine:['par semaine',52/12],mois:['par mois',1],trimestre:['par trimestre',1/3],semestre:['par semestre',1/6],an:['par an',1/12]};
 const CAT=[['nourriture','Nourriture'],['eau','Eau de consommation'],['communication','Communication'],['electricite','Électricité'],['logement','Loyer / logement'],['domestiques','Domestiques'],['scolarite','Frais scolaires'],['habillement','Habillement'],['transport','Transport'],['sante','Santé'],['voyages','Voyages'],['famille','Aide à la famille'],['aide','Aide sociale / démunis'],['autre','Autres dépenses']];
 const CATN=Object.fromEntries(CAT);
+/* modèles de partage des revenus */
+const KIND={besoins:'Besoins',envies:'Envies',epargne:'Épargne',dons:'Dons et famille',courant:'Dépenses courantes'};
+const MODELS={'50/30/20':[['besoins',50],['envies',30],['epargne',20]],'70/20/10':[['courant',70],['epargne',20],['dons',10]],'60/20/20':[['besoins',60],['envies',20],['epargne',20]],
+ '80/20':[['courant',80],['epargne',20]],'40/30/20/10':[['besoins',40],['envies',30],['epargne',20],['dons',10]]};
+const NEEDS=['nourriture','eau','communication','electricite','logement','domestiques','scolarite','transport','sante'],GIFTS=['famille','aide'];
+const CUSTOM0={besoins:50,envies:20,epargne:20,dons:10};
+function model(){return S.model==='perso'?Object.entries(Object.assign({},CUSTOM0,S.custom)).map(([k,v])=>[k,num(v)]):(MODELS[S.model]||MODELS['50/30/20'])}
+function rModelOpts(){$('model').innerHTML=Object.entries(MODELS).map(([k,m])=>`<option value="${k}">${k} · ${esc(m.map(([b])=>T(KIND[b])).join(' / '))}</option>`).join('')+`<option value="perso">${esc(T('Personnalisé'))}</option>`;
+ $('mCustom').innerHTML=Object.keys(CUSTOM0).map(k=>`<label>${esc(T(KIND[k]))} (%)<input type="number" min="0" max="100" step="1" data-mk="${k}"></label>`).join('')}
+function rModel(t){
+  const m=model(),ks=m.map(x=>x[0]),by=c=>c.reduce((a,k)=>a+(t.by[k]||0),0),need=by(NEEDS),gift=by(GIFTS),hasD=ks.includes('dons');
+  const act={besoins:need,envies:t.exp-need-gift+(hasD?0:gift),dons:gift,courant:t.exp-(hasD?gift:0),epargne:t.cap};
+  $('model').value=S.model;$('mCustom').hidden=S.model!=='perso';
+  if(S.model==='perso')for(const i of $('mCustom').querySelectorAll('input'))if(document.activeElement!==i)i.value=num((S.custom||CUSTOM0)[i.dataset.mk]??CUSTOM0[i.dataset.mk]);
+  const sum=m.reduce((a,x)=>a+x[1],0);
+  $('modelT').tBodies[0].innerHTML=m.map(([k,p])=>{const goal=t.inc*p/100,a=act[k],bad=t.inc&&(k==='epargne'?a<goal-0.5:a>goal+0.5);
+    return `<tr><td>${esc(T(KIND[k]))}</td><td class="n">${esc(pct(p))}<br>${esc(fmt(goal))}</td><td class="n ${bad?'bad':'ok'}">${t.inc?esc(pct(a/t.inc*100))+'<br>':''}${esc(fmt(a))}</td></tr>`}).join('')
+   +(Math.round(sum)!==100?`<tr><td colspan="3" class="over">${esc(T('(doit faire 100 %)'))}</td></tr>`:'');
+}
 const FLEX=['nourriture','communication','habillement','transport','voyages','autre','eau'];
 const WHO=[['moi','Moi'],['conjoint','Conjoint(e)'],['autre','Autre membre']];
 const ITYPE=[['salaire','Salaire'],['loyer','Loyers perçus'],['business','Business'],['autre','Autre']];
@@ -380,23 +463,23 @@ const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const ahead=k=>{const d=new Date();d.setDate(d.getDate()+k);return dstr(d)};
 const ago=k=>{const d=new Date();d.setDate(d.getDate()-k);return dstr(d)};
 
-function sample(cur){
-  return {v:1,sample:true,cur:cur||'USD',target:20,updated:0,
-  inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:1200,freq:'mois'},{id:uid(),name:T('Maison louée'),type:'loyer',who:'moi',amt:300,freq:'mois'},{id:uid(),name:T('Petit commerce'),type:'business',who:'conjoint',amt:250,freq:'mois'}],
-  debts:[{id:uid(),who:T('Coopérative d\'épargne'),dir:'dois',amt:400,date:ahead(60),done:false},{id:uid(),who:'Paul',dir:'doit',amt:150,date:ahead(20),done:false}],
-  exp:[['nourriture','Marché et cuisine',12,'jour'],['eau','Eau à boire',1.5,'jour'],['communication','Crédit et internet',40,'mois'],['electricite','Facture',35,'mois'],['logement','Loyer de la maison',350,'mois'],['domestiques','2 domestiques',160,'mois'],['scolarite','3 enfants',450,'trimestre'],['habillement','Habits de la famille',600,'an'],['transport','Taxi et carburant',3,'jour'],['sante','Soins et médicaments',30,'mois'],['voyages','Vacances',800,'an'],['famille','Parents',60,'mois'],['aide','Personnes démunies',25,'mois']].map(([cat,name,amt,freq])=>({id:uid(),cat,name:T(name),amt,freq})),
-  jr:[[0,'nourriture','Marché',14],[0,'transport','Taxi',3],[1,'eau','Bidons d\'eau',4.5],[1,'nourriture','Pain et lait',6],[2,'communication','Crédit',10],[3,'nourriture','Marché',18],[4,'sante','Pharmacie',12],[5,'nourriture','Marché',15],[6,'electricite','Recharge',35]].map(([k,cat,desc,amt])=>({id:uid(),date:ago(k),cat,desc:T(desc),amt})),
-  goals:[['Fonds d\'urgence',20,4500],['Ouvrir un business',30,5000],['Études',15,3000],['Véhicule',15,8000],['Maison',20,30000]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),
-  proj:{m1:260,m2:300,rate:0,grow:0,dispo:500}};
+function sample(cur){cur=CUR[cur]?cur:curFor(LANG);const L=v=>loc(v,cur);
+  return {v:1,sample:true,cur,target:20,model:'50/30/20',updated:0,
+  inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:L(1200),freq:'mois'},{id:uid(),name:T('Maison louée'),type:'loyer',who:'moi',amt:L(300),freq:'mois'},{id:uid(),name:T('Petit commerce'),type:'business',who:'conjoint',amt:L(250),freq:'mois'}],
+  debts:[{id:uid(),who:T('Coopérative d\'épargne'),dir:'dois',amt:L(400),date:ahead(60),done:false},{id:uid(),who:'Paul',dir:'doit',amt:L(150),date:ahead(20),done:false}],
+  exp:[['nourriture','Marché et cuisine',12,'jour'],['eau','Eau à boire',1.5,'jour'],['communication','Crédit et internet',40,'mois'],['electricite','Facture',35,'mois'],['logement','Loyer de la maison',350,'mois'],['domestiques','2 domestiques',160,'mois'],['scolarite','3 enfants',450,'trimestre'],['habillement','Habits de la famille',600,'an'],['transport','Taxi et carburant',3,'jour'],['sante','Soins et médicaments',30,'mois'],['voyages','Vacances',800,'an'],['famille','Parents',60,'mois'],['aide','Personnes démunies',25,'mois']].map(([cat,name,amt,freq])=>({id:uid(),cat,name:T(name),amt:L(amt),freq})),
+  jr:[[0,'nourriture','Marché',14],[0,'transport','Taxi',3],[1,'eau','Bidons d\'eau',4.5],[1,'nourriture','Pain et lait',6],[2,'communication','Crédit',10],[3,'nourriture','Marché',18],[4,'sante','Pharmacie',12],[5,'nourriture','Marché',15],[6,'electricite','Recharge',35]].map(([k,cat,desc,amt])=>({id:uid(),date:ago(k),cat,desc:T(desc),amt:L(amt)})),
+  goals:[['Fonds d\'urgence',20,4500],['Ouvrir un business',30,5000],['Études',15,3000],['Véhicule',15,8000],['Maison',20,30000]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target:L(target),em:i===0})),
+  proj:{m1:L(260),m2:L(300),rate:0,grow:0,dispo:L(500)}};
 }
-function blank(cur){return {v:1,sample:false,cur:cur||'USD',target:20,updated:Date.now(),inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:0,freq:'mois'}],exp:CAT.slice(0,8).map(([cat])=>({id:uid(),cat,name:'',amt:0,freq:cat==='nourriture'||cat==='eau'?'jour':cat==='scolarite'?'trimestre':'mois'})),jr:[],debts:[],goals:[['Fonds d\'urgence',30,0],['Business',25,0],['Études',15,0],['Véhicule',15,0],['Maison',15,0]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),proj:{m1:0,m2:0,rate:0,grow:0,dispo:0}}}
-function norm(s){const d=sample();if(!s||typeof s!=='object')return d;for(const k of ['inc','exp','jr','goals','debts'])if(!Array.isArray(s[k]))s[k]=[];s.proj=Object.assign({m1:0,m2:0,rate:0,grow:0,dispo:0},s.proj||{});if(!CUR[s.cur])s.cur='USD';if(!(s.target>0))s.target=20;return s}
+function blank(cur){return {v:1,sample:false,cur:cur||curFor(LANG),target:20,model:S&&S.model||'50/30/20',custom:S&&S.custom,updated:Date.now(),inc:[{id:uid(),name:T('Salaire'),type:'salaire',who:'moi',amt:0,freq:'mois'}],exp:CAT.slice(0,8).map(([cat])=>({id:uid(),cat,name:'',amt:0,freq:cat==='nourriture'||cat==='eau'?'jour':cat==='scolarite'?'trimestre':'mois'})),jr:[],debts:[],goals:[['Fonds d\'urgence',30,0],['Business',25,0],['Études',15,0],['Véhicule',15,0],['Maison',15,0]].map(([name,pct,target],i)=>({id:uid(),name:T(name),pct,target,em:i===0})),proj:{m1:0,m2:0,rate:0,grow:0,dispo:0}}}
+function norm(s){const d=sample();if(!s||typeof s!=='object')return d;for(const k of ['inc','exp','jr','goals','debts'])if(!Array.isArray(s[k]))s[k]=[];s.proj=Object.assign({m1:0,m2:0,rate:0,grow:0,dispo:0},s.proj||{});if(!CUR[s.cur])s.cur=curFor(LANG);if(!(s.target>0))s.target=20;if(!s.model)s.model='50/30/20';return s}
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=sample()}
 if(!S.inc.length&&!S.exp.length&&S.sample!==false)S=sample();
 
 const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
 const fmt=(v,dec)=>{const c=CUR[S.cur]||CUR.USD;const a=Math.abs(v);const d=dec??(a<100&&a%1?2:0);return (v<0?'−':'')+new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:d,minimumFractionDigits:0}).format(a)+' '+c[0]};
-const pct=v=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:0}).format(v)+(NUMLOC()==='en-US'?'%':' %');
+const pct=v=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:0}).format(v)+(['fr-FR','de-DE','es-ES','pt-PT','ru-RU'].includes(NUMLOC())?' %':'%');
 const mon=x=>num(x.amt)*(FQ[x.freq]?FQ[x.freq][1]:1);
 function totals(){
   const inc=S.inc.reduce((a,x)=>a+mon(x),0);const by={};
@@ -430,7 +513,8 @@ function del(list,id,label){const arr=S[list];const i=arr.findIndex(x=>x.id===id
 /* ---- options ---- */
 const opts=(list,v)=>list.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${esc(T(l))}</option>`).join('');
 const fqOpts=v=>opts(Object.entries(FQ).map(([k,a])=>[k,a[0]]),v);
-$('cur').innerHTML=Object.entries(CUR).map(([k,a])=>`<option value="${k}">${k} (${esc(a[0])})</option>`).join('');
+function rCur(){const o=k=>`<option value="${k}">${k} (${esc(CUR[k][0])})</option>`;const [a,b]=curList(LANG);$('cur').innerHTML=a.map(o).join('')+'<option disabled>──────</option>'+b.map(o).join('');$('cur').value=S.cur}
+rCur();
 $('lang').innerHTML=LANGS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
 
 /* ---- tables ---- */
@@ -490,10 +574,10 @@ $('jMonth').addEventListener('change',rJournal);
 /* ---- summary ---- */
 function refresh(){
   const t=totals(),tg=S.target,want=t.inc*tg/100;
-  $('sInc').textContent=fmt(t.inc);$('sExp').textContent=fmt(t.exp);$('sSav').textContent=fmt(t.cap)+(t.inc?' · '+pct(t.rate):'');
+  $('sInc').textContent=fmt(t.inc);$('sExp').textContent=fmt(t.exp);$('sSav').innerHTML='<i>'+esc(fmt(t.cap))+'</i>'+(t.inc?'<small> · '+esc(pct(t.rate))+'</small>':'');
   for(const [tid,list] of [['incT','inc'],['expT','exp']])for(const tr of $(tid).tBodies[0].rows){const it=S[list].find(x=>x.id===tr.dataset.id);if(it)tr.querySelector('.m').textContent=fmt(mon(it))}
   $('incTot').textContent=fmt(t.inc);$('expTot').textContent=fmt(t.exp);
-  $('vBig').textContent=fmt(t.cap);$('targetV').textContent=tg+' %';$('target').value=tg;
+  $('vBig').textContent=fmt(t.cap);$('targetV').textContent=pct(tg);$('target').value=tg;rModel(t);
   $('vTitle').textContent=T(t.cap>=0?'Ce que vous pouvez épargner chaque mois':'Vos dépenses dépassent vos revenus');
   const adv=[];
   if(!t.inc){$('vText').textContent=T('Commencez par indiquer vos revenus dans l\'onglet Budget.')}
@@ -502,7 +586,7 @@ function refresh(){
   if(t.inc){
     const gap=want-t.cap;
     if(gap>0){const fl=FLEX.filter(c=>t.by[c]).sort((a,b)=>t.by[b]-t.by[a]).slice(0,3);const fs=fl.reduce((a,c)=>a+t.by[c],0);
-      adv.push(T('Pour atteindre {t}, il faut libérer {x} par mois.',{t:pct(tg),x:fmt(gap)})+(fs?' '+T('Piste : {l}.',{l:fl.map(c=>T(CATN[c]).toLowerCase()+' −'+fmt(gap*t.by[c]/fs)).join(', ')}):''));}
+      adv.push(T('Pour atteindre {t}, il faut libérer {x} par mois.',{t:pct(tg),x:fmt(gap)})+(fs?' '+T('Piste : {l}.',{l:fl.map(c=>T(CATN[c]).toLowerCase()+' −'+fmt(gap*t.by[c]/fs)).join(LANG==='ar'?'، ':LANG==='zh'?'、':', ')}):''));}
     else adv.push(T('Vous dépassez l\'objectif de {x} par mois : épargnez ce surplus aussi, il accélère vos projets.',{x:fmt(-gap)}));
     if(t.cap<t.inc*.1&&t.cap>=0)adv.push(T('Sous 10 %, l\'épargne reste fragile : visez d\'abord 10 % ({x}), puis montez.',{x:fmt(t.inc*.1)}));
     const lg=(t.by.logement||0)/t.inc*100;if(lg>30)adv.push(T('Le logement prend {p} des revenus ; au-delà de 30 % il pèse sur l\'épargne.',{p:pct(lg)}));
@@ -531,10 +615,29 @@ function refresh(){
   $('sampleBar').hidden=!S.sample;
   rJournal();rCouple(t);rScore(t);
 }
-function renderAll(){$('cur').value=S.cur;['m1','m2','rate','grow','dispo'].forEach(k=>$(k).value=S.proj[k]||'');rDebts();rInc();rExp();rGoals();refresh()}
+function renderAll(){$('cur').value=S.cur;rTicker();['m1','m2','rate','grow','dispo'].forEach(k=>$(k).value=S.proj[k]||'');rDebts();rInc();rExp();rGoals();refresh()}
 
-$('cur').onchange=e=>{S.cur=e.target.value;save();refresh()};
-$('target').oninput=e=>{S.target=+e.target.value;save();refresh()};
+$('cur').onchange=e=>{if(S.sample&&!S.touched){S=sample(e.target.value);renderAll()}else{S.cur=e.target.value;save();refresh();rTicker()}};
+$('target').oninput=e=>{const v=+e.target.value;if(S.model!=='perso'){const c={besoins:0,envies:0,epargne:0,dons:0};for(const [k,p] of model())c[k==='courant'?'besoins':k]+=p;S.custom=c;S.model='perso'}
+  const c=S.custom;c.epargne=v;c.besoins=Math.max(0,100-v-num(c.envies)-num(c.dons));S.target=v;save();refresh()};
+$('model').onchange=e=>{S.model=e.target.value;if(S.model==='perso'&&!S.custom)S.custom=Object.assign({},CUSTOM0);S.target=(model().find(x=>x[0]==='epargne')||[0,20])[1]||5;save();refresh()};
+$('mCustom').oninput=e=>{const k=e.target.dataset.mk;if(!k)return;S.custom=Object.assign({},CUSTOM0,S.custom,{[k]:Math.max(0,Math.min(100,num(e.target.value)))});S.target=Math.max(5,Math.min(50,num(S.custom.epargne)||5));save();refresh()};
+/* bandeau des taux du jour */
+function rTicker(){
+  const base=S.cur,mine=curList(LANG)[0];
+  const list=[...new Set(['USD','EUR',...mine,'GBP','CNY','CDF','RWF','BIF','TZS','KES','UGX','XAF','XOF','NGN','ZAR','INR','AED'])].filter(k=>k!==base&&CUR[k]);
+  const nf=v=>new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:v>=100?0:v>=1?2:4}).format(v);
+  const it=list.map(k=>{const v=rate(base)/rate(k);return v<1?`<span>1 ${base} = <b>${nf(1/v)}</b> ${k}</span>`:`<span>1 ${k} = <b>${nf(v)}</b> ${esc(CUR[base][0])}</span>`}).join('');
+  const st=`<span><em>${esc(FX&&FX.t?T('Mis à jour le {d}',{d:dfmt(new Date(FX.t),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})+' · open.er-api.com':T('Taux approximatifs, hors connexion'))}</em></span>`;
+  $('tk').innerHTML=it+st+it+st;$('tk').style.setProperty('--tkd',Math.max(30,list.length*4)+'s');
+  $('tkDot').className=FX&&FX.t&&Date.now()-FX.t<36e5*48&&navigator.onLine!==false?'':'off';
+}
+async function getFX(force){
+  if(!force&&FX&&FX.got&&Date.now()-FX.got<36e5)return;
+  try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();
+    if(j&&j.result==='success'&&j.rates){FX={t:(j.time_last_update_unix||0)*1000||Date.now(),got:Date.now(),r:j.rates};try{localStorage.setItem(FXK,JSON.stringify(FX))}catch(e){}rTicker()}}catch(e){}
+}
+addEventListener('online',()=>getFX(true));setInterval(getFX,36e5);
 ['m1','m2','rate','grow','dispo'].forEach(k=>$(k).addEventListener('input',e=>{S.proj[k]=num(e.target.value);S.sample=false;save();refresh()}));
 $('useCap').onclick=()=>{const c=Math.max(0,Math.round(totals().cap));S.proj.m1=c;S.proj.m2=c;save();renderAll()};
 $('clearSample').onclick=()=>{const old=S;S=blank(S.cur);save();renderAll();toast(T('Exemple effacé'),()=>{S=old})};
@@ -558,7 +661,7 @@ function rCouple(t){
 function rScore(t){
   if(!t.inc){$('ring').style.setProperty('--v',0);$('scoreN').textContent='–';$('scoreL').textContent=T('Santé financière');$('scoreT').textContent=T('Indiquez vos revenus pour obtenir votre score.');return}
   const parts=[];
-  const a=Math.max(0,Math.min(1,t.rate/20))*35;parts.push([a,35,T('Épargnez au moins 20 % de vos revenus.')]);
+  const a=Math.max(0,Math.min(1,t.rate/(S.target||20)))*35;parts.push([a,35,T('Épargnez au moins 20 % de vos revenus.')]);
   const ef=t.exp?Math.min(1,num(S.proj.dispo)/(3*t.exp))*25:25;parts.push([ef,25,T('Constituez un fonds d\'urgence de 3 mois de dépenses ({x}).',{x:fmt(3*t.exp)})]);
   const lg=(t.by.logement||0)/t.inc;const l=lg<=.3?15:Math.max(0,15*(1-(lg-.3)/.2));parts.push([l,15,T('Ramenez le logement sous 30 % des revenus.')]);
   const owe=S.debts.filter(d=>d.dir==='dois'&&!d.done).reduce((x,d)=>x+num(d.amt),0);const dt=Math.max(0,15*(1-owe/(3*t.inc)));parts.push([dt,15,T('Remboursez vos dettes, la plus petite d\'abord.')]);
@@ -610,17 +713,19 @@ const ORIG=new Map(),ORIGA=[];
 function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
-  document.documentElement.lang=LANG;document.title=T('Budget du foyer');
+  document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title=T('Budget du foyer');
+  $('guideLink').href=LANG==='fr'?'guide.html':'guide-'+(['en','rw','sw','ln','rn'].includes(LANG)?LANG:'en')+'.html';
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){
   LANG=l;try{localStorage.setItem(LK,l)}catch(e){}
-  if(S.sample&&!S.touched)S=sample(S.cur);
-  applyStatic();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();
+  if(S.sample&&!S.touched)S=sample(curFor(l));
+  rCur();
+  applyStatic();rModelOpts();rTips();renderAll();if(typeof rAbo==='function')rAbo();route();
 }
 $('lang').value=LANG;$('lang').onchange=e=>setLang(e.target.value);
-applyStatic();rTips();
-renderAll();route();
+applyStatic();rModelOpts();rTips();
+renderAll();route();getFX();
 
 /* ---- abonnement ----
    Réglages à adapter avant publication (voir PUBLICATION.md). */

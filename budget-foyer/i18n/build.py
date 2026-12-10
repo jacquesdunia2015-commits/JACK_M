@@ -20,7 +20,8 @@ def load(lang):
 fr = load('fr')
 out = {'ids': {v: str(k) for k, v in fr.items()}}
 ok = True
-for lang in ['en', 'rw', 'sw', 'ln', 'rn']:
+LANGS = ['en', 'rw', 'sw', 'ln', 'rn', 'es', 'pt', 'it', 'de', 'nl', 'ru', 'zh', 'hi', 'ar']
+for lang in LANGS:
     d = load(lang)
     missing = sorted(set(fr) - set(d)); extra = sorted(set(d) - set(fr))
     if missing or extra:
@@ -33,4 +34,4 @@ if not ok:
     sys.exit(1)
 js = '/* Généré par i18n/build.py : ne pas modifier à la main. */\nwindow.I18N=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
 (here.parent / 'app' / 'i18n.js').write_text(js, encoding='utf-8')
-print(f'app/i18n.js : {len(fr)} textes, 6 langues')
+print(f'app/i18n.js : {len(fr)} textes, {len(LANGS) + 1} langues')

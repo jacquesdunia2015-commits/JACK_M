@@ -1,0 +1,343 @@
+0|Orçamento do lar
+1|Receitas, despesas da casa e poupança para os seus projetos, calculadas automaticamente.
+2|Idioma
+3|Moeda
+4|Guardado neste aparelho
+5|Ver a assinatura
+6|Receitas por mês
+7|Despesas por mês
+8|Sobra para poupar
+9|Resumo
+10|Orçamento
+11|Diário
+12|Poupança
+13|Dívidas
+14|Conselhos
+15|Assinatura
+16|Os valores mostrados são um exemplo. Substitua-os pelos seus ou comece com um orçamento vazio.
+17|Começar com um orçamento vazio
+18|O que pode poupar todos os meses
+19|Meta de poupança
+20|Saúde financeira
+21|Conselho do dia
+22|Todos os conselhos
+23|Para onde vai a sua receita do mês
+24|Cada linha em percentagem da receita; a última, em vermelho tijolo, é o que sobra para poupar.
+25|Totais por período
+26|Por dia
+27|Por mês
+28|Por trimestre
+29|Por ano
+30|As suas receitas
+31|Salário, casas arrendadas, negócio ou qualquer outra entrada de dinheiro. Escolha a frequência: a aplicação converte tudo em valor mensal.
+32|Origem
+33|Tipo
+34|Membro
+35|Valor
+36|Frequência
+37|Total das receitas
+38|Adicionar uma receita
+39|Orçamento a dois: divisão justa
+40|Cada pessoa contribui para as despesas da casa conforme o que ganha. É o método que evita mais discussões quando os rendimentos são diferentes.
+41|As suas despesas
+42|Despesas diárias (comida, água, transporte), mensais (renda, empregados domésticos, eletricidade), trimestrais (escola) ou anuais (viagens).
+43|Categoria
+44|Detalhe
+45|Total das despesas
+46|Adicionar uma despesa
+47|Registar uma compra
+48|Data
+49|Descrição
+50|Mercado, saldo, táxi…
+51|Adicionar ao diário
+52|Mês mostrado
+53|Gasto este mês
+54|gasto
+55|previsto no orçamento
+56|sobra
+57|Gasto real do mês comparado com o orçamento mensal de cada categoria.
+58|A sua poupança em 1, 3 e 5 anos
+59|Indique o que realmente poupou nos dois primeiros meses: a aplicação faz a média e projeta o resto.
+60|Poupança já disponível
+61|Poupança do 1.º mês
+62|Poupança do 2.º mês
+63|Rendimento anual (%)
+64|Aumento anual da poupança (%)
+65|Usar a minha capacidade de poupança calculada
+66|Evolução da poupança em 5 anos
+67|Fim do ano
+68|Depositado (com o inicial)
+69|Juros
+70|Poupança total
+71|Divida a sua poupança entre os seus projetos
+72|Dê a cada projeto uma percentagem da poupança mensal e um valor-alvo: a aplicação calcula o que vai para cada um e o tempo para o atingir.
+73|Projeto
+74|Parte (%)
+75|Valor-alvo
+76|Ao fim de 5 anos
+77|Atingido em
+78|Total
+79|Adicionar um projeto
+80|Fundo de emergência = 3 meses de despesas
+81|Cópia de segurança
+82|Copie os seus dados para os guardar noutro lugar, ou cole uma cópia para os restaurar.
+83|Dados em formato JSON
+84|Copiar os meus dados
+85|Restaurar a partir do texto colado
+86|Dívidas e empréstimos
+87|Anote o dinheiro que deve e o que lhe devem, mesmo na família. O que está escrito não se esquece.
+88|Pessoa ou organismo
+89|Banco, primo, cooperativa…
+90|Sentido
+91|Eu devo
+92|Devem-me
+93|Vencimento
+94|Adicionar
+95|Pessoa
+96|Paga
+97|Resumo das dívidas
+98|eu devo
+99|devem-me
+100|saldo
+101|Conselhos para gerir bem o dinheiro da casa
+102|Regras simples e comprovadas, para aplicar uma de cada vez. Abra um tema.
+103|A sua assinatura
+104|Orçamento do lar, plano mensal
+105|Receitas e despesas ilimitadas, por dia, mês, trimestre ou ano
+106|Diário das despesas do dia a dia
+107|Poupança recomendada, projetos e projeções em 1, 3 e 5 anos
+108|Funciona sem internet, no telefone, tablet e computador
+109|Assinar
+110|Restaurar a minha assinatura
+111|Cancelável a qualquer momento no Google Play ou na App Store (Definições, Assinaturas). A assinatura renova-se todos os meses, salvo cancelamento pelo menos 24 h antes do fim do período.
+112|Instalar a aplicação
+113|Um ícone no ecrã inicial, abre em ecrã inteiro, funciona sem ligação.
+114|Instalar com um toque
+115|Aplicação instalada
+116|Android (Chrome)
+117|Toque em «Instalar com um toque» acima, ou no menu ⋮ e depois «Instalar aplicação».
+118|Confirme: o ícone aparece no seu ecrã inicial.
+119|iPhone e iPad (Safari)
+120|Toque no botão Partilhar (quadrado com uma seta).
+121|Escolha «Adicionar ao ecrã principal» e depois «Adicionar».
+122|Computador (Chrome, Edge)
+123|Clique no ícone de instalação à direita da barra de endereço, ou em «Instalar com um toque».
+124|Guia de utilização
+125|· Referência: a regra 50/30/20 (necessidades, desejos, poupança). Mês médio = 30,4 dias. Projeções indicativas, sem rendimento garantido.
+126|O seu período de teste gratuito terminou
+127|Os seus dados continuam visíveis. Para continuar a alterá-los e a adicionar despesas, faça a assinatura mensal.
+128|Mais tarde
+129|Anular
+130|por dia
+131|por semana
+132|por mês
+133|por trimestre
+134|por semestre
+135|por ano
+136|Alimentação
+137|Água potável
+138|Comunicação
+139|Eletricidade
+140|Renda / habitação
+141|Empregados domésticos
+142|Propinas escolares
+143|Roupa
+144|Transporte
+145|Saúde
+146|Viagens
+147|Ajuda à família
+148|Ajuda social / necessitados
+149|Outras despesas
+150|Eu
+151|Cônjuge
+152|Outro membro
+153|Salário
+154|Rendas recebidas
+155|Negócio
+156|Outro
+157|Casa arrendada
+158|Loja
+159|Cooperativa de poupança
+160|Mercado e cozinha
+161|Água potável
+162|Saldo e internet
+163|Fatura
+164|Renda da casa
+165|2 empregados domésticos
+166|3 filhos
+167|Roupa da família
+168|Táxi e combustível
+169|Cuidados e medicamentos
+170|Férias
+171|Pais
+172|Pessoas necessitadas
+173|Mercado
+174|Táxi
+175|Garrafões de água
+176|Pão e leite
+177|Saldo
+178|Farmácia
+179|Recarga
+180|Fundo de emergência
+181|Abrir um negócio
+182|Estudos
+183|Veículo
+184|Casa
+185|Guardado na sua conta
+186|Guardado apenas neste aparelho
+187|Conta inacessível, guardado neste aparelho
+188|Membro da casa
+189|Eliminar
+190|Ainda sem receitas. Adicione o seu salário, rendas ou negócio.
+191|Ainda sem despesas.
+192|Divisão em percentagem
+193|Ainda sem projetos.
+194|Receita eliminada
+195|Despesa eliminada
+196|Projeto eliminado
+197|{n} anos
+198|{n} ano
+199|nunca (parte nula)
+200|{n} meses
+201|mais de 50 anos
+202|Depositado por si (escuro)
+203|juros (tijolo)
+204|Nada registado este mês.
+205|Gasto em {m}
+206|Sem dados.
+207|As suas despesas são maiores do que as receitas
+208|Comece por indicar as suas receitas no separador Orçamento.
+209|Faltam {x} todos os meses. Reduza as despesas antes de poder poupar.
+210|São {p} das suas receitas. Poupança recomendada a {t}: {m} por mês, {y} por ano.
+211|Para chegar a {t}, precisa de libertar {x} por mês.
+212|Ideia: {l}.
+213|Está {x} por mês acima da meta: poupe também esse extra, acelera os seus projetos.
+214|Abaixo de 10 %, a poupança é frágil: aponte primeiro para 10 % ({x}) e depois suba.
+215|A habitação leva {p} das receitas; acima de 30 % pesa na poupança.
+216|Primeiro reserve um fundo de emergência de 3 a 6 meses de despesas: de {a} a {b}.
+217|Com {m} por mês a partir de {d}, terá cerca de {a} em 1 ano, {b} em 3 anos e {c} em 5 anos.
+218|Com {m} por mês, terá cerca de {a} em 1 ano, {b} em 3 anos e {c} em 5 anos.
+219|Poupança possível
+220|Receitas
+221|Despesas
+222|Poupança recomendada ({t})
+223|Média usada: {x} por mês
+224|Nenhum valor indicado: capacidade calculada usada ({x} por mês)
+225|Em 5 anos, a sua poupança pode chegar a {x}
+226|após 1 ano
+227|após 3 anos
+228|após 5 anos
+229|Ano {n}
+230|(deve somar 100 %)
+231|Exemplo apagado
+232|Copiado.
+233|Texto selecionado: copie-o com Ctrl+C.
+234|Dados restaurados.
+235|Texto não reconhecido: cole uma cópia feita nesta aplicação.
+236|{p} das receitas
+237|/ mês
+238|Cada pessoa põe a sua parte na caixa comum (última coluna); o que sobra é para o dinheiro pessoal e a poupança.
+239|Indique as suas receitas para obter a sua pontuação.
+240|Poupe pelo menos 20 % das suas receitas.
+241|Crie um fundo de emergência de 3 meses de despesas ({x}).
+242|Baixe a habitação para menos de 30 % das receitas.
+243|Pague as suas dívidas, a mais pequena primeiro.
+244|Este mês, as suas despesas reais estão à frente do ritmo previsto.
+245|Registe as despesas de hoje no Diário.
+246|Saúde financeira: {l}
+247|a melhorar
+248|Para ganhar pontos: {x}
+249|Todos os indicadores estão verdes. Continue assim.
+250|Nenhuma dívida registada. Parabéns! Ou adicione uma acima.
+251|As suas dívidas equivalem a {p} de um mês de receitas. Pague primeiro a mais pequena: cada dívida paga liberta dinheiro para a seguinte.
+252|Lembre com gentileza as datas a quem lhe deve, por escrito (SMS, WhatsApp).
+253|Empreste à família só o que aceitaria perder; caso contrário, preveja antes uma linha «Ajuda à família» no orçamento.
+254|Dívida eliminada
+255|O básico do orçamento
+256|Pague-se primeiro: no dia do salário, ponha a poupança de lado antes de qualquer outra despesa.
+257|Anote todas as despesas durante 30 dias. As pequenas saídas (saldo, táxi, bebidas) costumam ser 15 a 25 % do orçamento sem ninguém reparar.
+258|Siga a regra 50/30/20: 50 % para necessidades, 30 % para desejos, 20 % para poupança e dívidas.
+259|Antes de uma compra não prevista, espere 48 horas. Se a vontade passou, era um desejo, não uma necessidade.
+260|Compre os produtos básicos (arroz, óleo, sabão, farinha) por grosso quando os preços estão baixos.
+261|Refaça o orçamento no início de cada mês, em 15 minutos.
+262|Poupar sem sofrer
+263|Crie primeiro um fundo de emergência de 3 a 6 meses de despesas: protege contra a doença, a perda de emprego ou as avarias.
+264|Guarde a poupança numa conta separada e difícil de mexer (conta poupança, poupança bloqueada em dinheiro móvel).
+265|A cada aumento de salário, poupe pelo menos metade do aumento.
+266|Dê a cada projeto um nome, um valor e uma data: «Mota, 1500 $, em 18 meses». Uma meta precisa motiva.
+267|Os grupos de poupança (likelemba, kixikila, chilimba) ajudam a ter disciplina: escolha membros de confiança e escreva as regras.
+268|Comece pequeno: 5 % é melhor do que nada. Aumente 1 % por mês.
+269|Dívidas e crédito
+270|Nunca peça emprestado para consumir (festas, telefone, roupa). Peça emprestado só para o que dá dinheiro ou o protege.
+271|O total das prestações não deve passar de 30 % das receitas mensais.
+272|Método bola de neve: pague o mínimo em todo o lado e o resto na dívida mais pequena. Quando estiver paga, passe à seguinte.
+273|Anote cada empréstimo, mesmo na família: valor, data, vencimento. Evita mal-entendidos.
+274|Cuidado com os empréstimos rápidos pelo telefone: as taxas costumam ser muito altas.
+275|O dinheiro no casal
+276|Falem de dinheiro cedo e muitas vezes: uma reunião de orçamento de 30 minutos por mês, num momento calmo.
+277|Sejam transparentes: cada um conhece as receitas, as dívidas e os compromissos familiares do outro.
+278|Usem três caixas: uma caixa comum para a casa, dinheiro pessoal para cada um e uma poupança comum para os projetos.
+279|Dividam as despesas comuns conforme as receitas: a aplicação calcula-o no separador Orçamento.
+280|Cada um guarda um pouco de dinheiro pessoal para gastar sem dar explicações. Evita muitas discussões.
+281|Fixem juntos um valor a partir do qual qualquer despesa é decidida pelos dois.
+282|Fixem projetos comuns (casa, estudos dos filhos): os casais discutem menos quando avançam para a mesma meta.
+283|Proteja o seu cônjuge: papéis arrumados e conhecidos pelos dois, seguros e documentos da casa em nome do lar.
+284|Filhos e propinas escolares
+285|Ponha de lado todos os meses um terço das propinas do trimestre: o regresso às aulas deixa de ser uma surpresa.
+286|Prepare o regresso às aulas (uniformes, material) com três meses de antecedência.
+287|Ensine às crianças os três mealheiros: gastar, poupar, partilhar.
+288|Dê uma pequena mesada fixa: a criança aprende a escolher e a esperar.
+289|Família e solidariedade
+290|Fixe um orçamento mensal de «ajuda à família». Quando acabar, diga não com gentileza: «este mês, o meu orçamento de ajuda já foi usado».
+291|Prefira a ajuda que torna independente (formação, pequeno capital para negócio) à ajuda que se repete todos os meses.
+292|Preveja uma parte fixa para os necessitados (por exemplo 2 a 5 % das receitas): dá-se melhor quando está previsto.
+293|Para um funeral ou um casamento, decida o valor da sua contribuição antes de se comprometer.
+294|Negócio e investimento
+295|Não abra um negócio com o fundo de emergência: use uma poupança dedicada.
+296|Separe a caixa do negócio da caixa da casa. Pague-se um salário fixo a partir do negócio.
+297|Comece pequeno, teste a procura e depois reinvista os lucros.
+298|Crie várias fontes de receita: salário, rendas, pequeno comércio. Se uma parar, as outras aguentam.
+299|Fuja das promessas de ganhos rápidos («duplique o seu dinheiro num mês»): são quase sempre burlas.
+300|Casa, veículo e grandes compras
+301|A renda não deve passar de 30 % das receitas da casa.
+302|Um veículo custa todos os anos 10 a 15 % do seu preço (combustível, manutenção, seguro): preveja-o antes de comprar.
+303|Para construir, avance por etapas pagas a pronto (terreno, fundações, paredes, telhado) em vez de uma grande dívida.
+304|Compare pelo menos três preços antes de qualquer grande compra, e negoceie.
+305|Assinatura ativa
+306|Renova-se a {d}.
+307|Obrigado pelo seu apoio.
+308|Teste gratuito: faltam {n} dias
+309|Teste gratuito: falta 1 dia
+310|Todas as funções estão abertas durante o teste.
+311|Teste terminado
+312|Os seus dados continuam visíveis; a assinatura permite continuar a alterá-los.
+313|Teste gratuito de {n} dias, depois {p}.
+314|Teste gratuito: faltam só {n} dias.
+315|Teste gratuito: falta só 1 dia.
+316|Teste gratuito terminado: os seus dados estão só em leitura.
+317|Produto não encontrado na loja. Verifique a ligação e tente de novo.
+318|Compra não concluída: {e}.
+319|cancelada
+320|A página de pagamento abre num novo separador.
+321|A assinatura faz-se na aplicação instalada a partir do Google Play ou da App Store.
+322|Verificado junto da loja.
+323|A restauração faz-se a partir da aplicação instalada pelo Google Play ou pela App Store.
+324|excelente
+325|boa
+326|frágil
+327|Em atraso: devolver {x} a {w} ({d}).
+328|Em breve: devolver {x} a {w} ({d}).
+329|Em atraso: receber {x} de {w} ({d}).
+330|Em breve: receber {x} de {w} ({d}).
+331|Câmbio do dia
+332|Taxas aproximadas, sem ligação
+333|Atualizado a {d}
+334|Modelo de orçamento
+335|Escolha como dividir as suas receitas. A meta de poupança segue o modelo escolhido.
+336|Personalizado
+337|Necessidades
+338|Desejos
+339|Doações e família
+340|Despesas correntes
+341|Meta
+342|Real

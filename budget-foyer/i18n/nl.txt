@@ -1,0 +1,343 @@
+0|Huishoudbudget
+1|Inkomsten, huishoudelijke uitgaven en spaargeld voor je projecten, automatisch berekend.
+2|Taal
+3|Munteenheid
+4|Opgeslagen op dit apparaat
+5|Abonnement bekijken
+6|Inkomsten per maand
+7|Uitgaven per maand
+8|Over om te sparen
+9|Overzicht
+10|Budget
+11|Logboek
+12|Sparen
+13|Schulden
+14|Tips
+15|Abonnement
+16|De getoonde bedragen zijn een voorbeeld. Vervang ze door je eigen bedragen, of begin met een leeg budget.
+17|Beginnen met een leeg budget
+18|Wat je elke maand kunt sparen
+19|Spaardoel
+20|Financiële gezondheid
+21|Tip van de dag
+22|Alle tips
+23|Waar je maandinkomen naartoe gaat
+24|Elke regel als percentage van je inkomen; de laatste, in steenrood, is wat overblijft om te sparen.
+25|Totalen per periode
+26|Per dag
+27|Per maand
+28|Per kwartaal
+29|Per jaar
+30|Je inkomsten
+31|Salaris, verhuurde huizen, zaak of elk ander inkomen. Kies hoe vaak: de app rekent alles om naar een maandbedrag.
+32|Bron
+33|Soort
+34|Lid
+35|Bedrag
+36|Hoe vaak
+37|Totaal inkomsten
+38|Inkomen toevoegen
+39|Budget met z'n tweeën: eerlijke verdeling
+40|Ieder draagt bij aan de huishoudkosten naar wat hij of zij verdient. Het is de methode die de meeste ruzie voorkomt als de inkomens verschillen.
+41|Je uitgaven
+42|Dagelijkse uitgaven (eten, water, vervoer), maandelijkse (huur, huishoudelijk personeel, stroom), per kwartaal (schoolgeld) of jaarlijks (reizen).
+43|Categorie
+44|Details
+45|Totaal uitgaven
+46|Uitgave toevoegen
+47|Aankoop noteren
+48|Datum
+49|Omschrijving
+50|Markt, beltegoed, taxi…
+51|Toevoegen aan logboek
+52|Getoonde maand
+53|Uitgegeven deze maand
+54|uitgegeven
+55|gepland in budget
+56|over
+57|Werkelijke uitgaven van de maand vergeleken met het maandbudget van elke categorie.
+58|Je spaargeld over 1, 3 en 5 jaar
+59|Vul in wat je echt hebt gespaard in de eerste twee maanden: de app neemt het gemiddelde en rekent verder.
+60|Spaargeld dat er al is
+61|Gespaard in maand 1
+62|Gespaard in maand 2
+63|Jaarlijks rendement (%)
+64|Jaarlijkse stijging van het sparen (%)
+65|Mijn berekende spaarcapaciteit gebruiken
+66|Groei van het spaargeld over 5 jaar
+67|Einde van het jaar
+68|Ingelegd (met startbedrag)
+69|Rente
+70|Totaal spaargeld
+71|Verdeel je spaargeld over je projecten
+72|Geef elk project een percentage van je maandelijkse spaargeld en een doelbedrag: de app berekent wat naar elk gaat en hoe lang het duurt om het te halen.
+73|Project
+74|Aandeel (%)
+75|Doelbedrag
+76|Na 5 jaar
+77|Bereikt in
+78|Totaal
+79|Project toevoegen
+80|Noodfonds = 3 maanden uitgaven
+81|Back-up
+82|Kopieer je gegevens om ze elders te bewaren, of plak een back-up om ze terug te zetten.
+83|Gegevens in JSON-formaat
+84|Mijn gegevens kopiëren
+85|Terugzetten uit geplakte tekst
+86|Schulden en leningen
+87|Noteer het geld dat je schuldig bent en wat anderen jou schuldig zijn, ook binnen de familie. Wat op papier staat, wordt niet vergeten.
+88|Persoon of instelling
+89|Bank, neef, coöperatie…
+90|Richting
+91|Ik ben schuldig
+92|Men is mij schuldig
+93|Vervaldatum
+94|Toevoegen
+95|Persoon
+96|Betaald
+97|Overzicht schulden
+98|ik ben schuldig
+99|men is mij schuldig
+100|saldo
+101|Tips om het huishoudgeld goed te beheren
+102|Eenvoudige, beproefde regels, om één voor één toe te passen. Open een onderwerp.
+103|Je abonnement
+104|Huishoudbudget, maandabonnement
+105|Onbeperkt inkomsten en uitgaven, per dag, maand, kwartaal of jaar
+106|Logboek van dagelijkse uitgaven
+107|Aanbevolen sparen, projecten en prognoses over 1, 3 en 5 jaar
+108|Werkt zonder internet, op telefoon, tablet en computer
+109|Abonneren
+110|Mijn abonnement herstellen
+111|Op elk moment opzegbaar via Google Play of de App Store (Instellingen, Abonnementen). Het abonnement wordt elke maand verlengd, tenzij het minstens 24 uur voor het einde van de periode wordt opgezegd.
+112|De app installeren
+113|Een icoon op je beginscherm, opent schermvullend, werkt offline.
+114|Installeren met één tik
+115|App geïnstalleerd
+116|Android (Chrome)
+117|Tik hierboven op „Installeren met één tik”, of op het menu ⋮ en dan „App installeren”.
+118|Bevestig: het icoon verschijnt op je beginscherm.
+119|iPhone en iPad (Safari)
+120|Tik op de deelknop (vierkant met een pijl).
+121|Kies „Zet op beginscherm” en dan „Voeg toe”.
+122|Computer (Chrome, Edge)
+123|Klik op het installatie-icoon rechts in de adresbalk, of op „Installeren met één tik”.
+124|Handleiding
+125|· Gebruikte maatstaf: de 50/30/20-regel (behoeften, wensen, sparen). Gemiddelde maand = 30,4 dagen. Prognoses zijn schattingen, zonder gegarandeerd rendement.
+126|Je gratis proefperiode is voorbij
+127|Je gegevens blijven zichtbaar. Neem het maandabonnement om ze te blijven bewerken en uitgaven toe te voegen.
+128|Later
+129|Ongedaan maken
+130|per dag
+131|per week
+132|per maand
+133|per kwartaal
+134|per halfjaar
+135|per jaar
+136|Eten
+137|Drinkwater
+138|Communicatie
+139|Elektriciteit
+140|Huur / wonen
+141|Huishoudelijk personeel
+142|Schoolgeld
+143|Kleding
+144|Vervoer
+145|Gezondheid
+146|Reizen
+147|Hulp aan familie
+148|Sociale hulp / mensen in nood
+149|Overige uitgaven
+150|Ik
+151|Partner
+152|Ander lid
+153|Salaris
+154|Ontvangen huur
+155|Zaak
+156|Overig
+157|Verhuurd huis
+158|Winkeltje
+159|Spaarcoöperatie
+160|Markt en koken
+161|Drinkwater
+162|Beltegoed en internet
+163|Rekening
+164|Huur van het huis
+165|2 huishoudelijke hulpen
+166|3 kinderen
+167|Kleding voor het gezin
+168|Taxi en brandstof
+169|Zorg en medicijnen
+170|Vakantie
+171|Ouders
+172|Mensen in nood
+173|Markt
+174|Taxi
+175|Waterjerrycans
+176|Brood en melk
+177|Beltegoed
+178|Apotheek
+179|Opwaarderen
+180|Noodfonds
+181|Een zaak beginnen
+182|Studie
+183|Voertuig
+184|Huis
+185|Opgeslagen in je account
+186|Alleen op dit apparaat opgeslagen
+187|Account niet bereikbaar, opgeslagen op dit apparaat
+188|Lid van het huishouden
+189|Verwijderen
+190|Nog geen inkomsten. Voeg je salaris, huurinkomsten of zaak toe.
+191|Nog geen uitgaven.
+192|Verdeling in procent
+193|Nog geen project.
+194|Inkomen verwijderd
+195|Uitgave verwijderd
+196|Project verwijderd
+197|{n} jaar
+198|{n} jaar
+199|nooit (aandeel nul)
+200|{n} maanden
+201|meer dan 50 jaar
+202|Door jou ingelegd (donker)
+203|rente (steenrood)
+204|Niets genoteerd deze maand.
+205|Uitgegeven in {m}
+206|Geen gegevens.
+207|Je uitgaven zijn hoger dan je inkomsten
+208|Begin met je inkomsten in te vullen op het tabblad Budget.
+209|Er ontbreekt elke maand {x}. Verlaag je uitgaven voordat je kunt sparen.
+210|Dat is {p} van je inkomsten. Aanbevolen sparen bij {t}: {m} per maand, {y} per jaar.
+211|Om {t} te halen, moet je {x} per maand vrijmaken.
+212|Idee: {l}.
+213|Je zit {x} per maand boven het doel: spaar dit extraatje ook, het versnelt je projecten.
+214|Onder 10% blijft sparen kwetsbaar: mik eerst op 10% ({x}) en ga dan hoger.
+215|Wonen kost {p} van de inkomsten; boven 30% drukt het op het sparen.
+216|Zet eerst een noodfonds opzij van 3 tot 6 maanden uitgaven: {a} tot {b}.
+217|Met {m} per maand vanaf {d} heb je ongeveer {a} na 1 jaar, {b} na 3 jaar en {c} na 5 jaar.
+218|Met {m} per maand heb je ongeveer {a} na 1 jaar, {b} na 3 jaar en {c} na 5 jaar.
+219|Mogelijk spaargeld
+220|Inkomsten
+221|Uitgaven
+222|Aanbevolen sparen ({t})
+223|Gebruikt gemiddelde: {x} per maand
+224|Geen bedrag ingevuld: berekende capaciteit gebruikt ({x} per maand)
+225|Over 5 jaar kan je spaargeld {x} bereiken
+226|na 1 jaar
+227|na 3 jaar
+228|na 5 jaar
+229|Jaar {n}
+230|(moet samen 100% zijn)
+231|Voorbeeld gewist
+232|Gekopieerd.
+233|Tekst geselecteerd: kopieer met Ctrl+C.
+234|Gegevens teruggezet.
+235|Tekst niet herkend: plak een back-up die uit deze app is gekopieerd.
+236|{p} van de inkomsten
+237|/ maand
+238|Ieder stort zijn deel in de gezamenlijke pot (laatste kolom); wat overblijft is voor eigen geld en sparen.
+239|Vul je inkomsten in om je score te krijgen.
+240|Spaar minstens 20% van je inkomsten.
+241|Bouw een noodfonds op van 3 maanden uitgaven ({x}).
+242|Breng wonen onder 30% van de inkomsten.
+243|Los je schulden af, de kleinste eerst.
+244|Deze maand lopen je werkelijke uitgaven voor op het geplande tempo.
+245|Noteer de uitgaven van vandaag in het Logboek.
+246|Financiële gezondheid: {l}
+247|kan beter
+248|Om punten te winnen: {x}
+249|Alle indicatoren staan op groen. Ga zo door.
+250|Geen schulden genoteerd. Goed zo, of voeg er hierboven een toe.
+251|Je schulden zijn gelijk aan {p} van een maandinkomen. Los eerst de kleinste af: elke afgeloste schuld maakt geld vrij voor de volgende.
+252|Herinner wie jou iets schuldig is vriendelijk en schriftelijk aan de vervaldata (sms, WhatsApp).
+253|Leen familie alleen wat je zou willen verliezen; plan anders liever een regel „Hulp aan familie” in je budget.
+254|Schuld verwijderd
+255|De basis van een budget
+256|Betaal jezelf eerst: zet op betaaldag het spaargeld opzij, vóór elke andere uitgave.
+257|Noteer 30 dagen lang al je uitgaven. Kleine uitgaven (beltegoed, taxi, drankjes) zijn vaak 15 tot 25% van het budget zonder dat iemand het merkt.
+258|Volg de 50/30/20-regel: 50% voor behoeften, 30% voor wensen, 20% voor sparen en schulden.
+259|Wacht 48 uur voor een ongeplande aankoop. Is de zin over, dan was het een wens, geen behoefte.
+260|Koop basisproducten (rijst, olie, zeep, meel) in het groot als de prijzen laag zijn.
+261|Maak je budget opnieuw aan het begin van elke maand, in 15 minuten.
+262|Sparen zonder pijn
+263|Bouw eerst een noodfonds op van 3 tot 6 maanden uitgaven: het beschermt tegen ziekte, baanverlies of reparaties.
+264|Bewaar spaargeld op een aparte rekening waar je moeilijk bij kunt (spaarrekening, geblokkeerd mobiel spaargeld).
+265|Spaar bij elke loonsverhoging minstens de helft van de verhoging.
+266|Geef elk project een naam, een bedrag en een datum: „Motor, $ 1500, over 18 maanden”. Een precies doel motiveert.
+267|Spaargroepen (likelemba, chilimba) helpen bij discipline: kies betrouwbare leden en schrijf de regels op.
+268|Begin klein: 5% is beter dan niets. Verhoog elke maand met 1%.
+269|Schulden en krediet
+270|Leen nooit om te consumeren (feesten, telefoon, kleding). Leen alleen voor wat geld oplevert of je beschermt.
+271|De som van de aflossingen mag niet hoger zijn dan 30% van je maandinkomen.
+272|Sneeuwbalmethode: betaal overal het minimum en al het andere op de kleinste schuld. Is die afbetaald, ga dan naar de volgende.
+273|Noteer elke lening, ook binnen de familie: bedrag, datum, vervaldatum. Dat voorkomt misverstanden.
+274|Pas op voor snelle leningen via de telefoon: de kosten zijn vaak erg hoog.
+275|Geld als stel
+276|Praat vroeg en vaak over geld: elke maand een budgetgesprek van 30 minuten, op een rustig moment.
+277|Wees open: ieder kent de inkomsten, schulden en familieverplichtingen van de ander.
+278|Gebruik drie potten: een gezamenlijke pot voor het huishouden, eigen geld voor ieder en gezamenlijk spaargeld voor projecten.
+279|Verdeel gezamenlijke kosten naar inkomen: de app berekent het op het tabblad Budget.
+280|Ieder houdt wat eigen geld om uit te geven zonder uitleg. Dat voorkomt veel ruzie.
+281|Spreek samen een bedrag af waarboven elke uitgave samen wordt beslist.
+282|Stel gezamenlijke projecten (huis, studie van de kinderen): stellen maken minder ruzie als ze naar hetzelfde doel werken.
+283|Bescherm je partner: papieren op orde en bij beiden bekend, verzekeringen en huispapieren op naam van het huishouden.
+284|Kinderen en schoolgeld
+285|Zet elke maand een derde van het kwartaalschoolgeld opzij: het nieuwe trimester is geen verrassing meer.
+286|Bereid het nieuwe schooljaar (uniformen, spullen) drie maanden van tevoren voor.
+287|Leer kinderen de drie spaarpotten: uitgeven, sparen, delen.
+288|Geef een klein vast zakgeld: het kind leert kiezen en wachten.
+289|Familie en solidariteit
+290|Stel een maandbudget „hulp aan familie” vast. Is het op, zeg dan vriendelijk nee: „deze maand is mijn hulpbudget op”.
+291|Geef liever hulp die zelfstandig maakt (opleiding, klein startkapitaal) dan hulp die elke maand terugkomt.
+292|Plan een vast deel voor mensen in nood (bijvoorbeeld 2 tot 5% van het inkomen): je geeft beter als het gepland is.
+293|Bepaal bij een begrafenis of bruiloft het bedrag van je bijdrage voordat je iets toezegt.
+294|Zaak en beleggen
+295|Begin geen zaak met het noodfonds: gebruik apart spaargeld.
+296|Houd de kas van de zaak gescheiden van die van het huishouden. Betaal jezelf een vast salaris uit de zaak.
+297|Begin klein, test de vraag en herinvesteer dan de winst.
+298|Bouw meerdere inkomstenbronnen op: salaris, huur, kleine handel. Valt er een weg, dan houden de andere stand.
+299|Blijf weg van beloften van snelle winst („verdubbel je geld in een maand”): het is bijna altijd oplichting.
+300|Huis, voertuig en grote aankopen
+301|De huur mag niet hoger zijn dan 30% van het huishoudinkomen.
+302|Een voertuig kost elk jaar 10 tot 15% van de prijs (brandstof, onderhoud, verzekering): reken daarmee vóór je koopt.
+303|Bouw in contant betaalde stappen (grond, fundering, muren, dak) in plaats van met een grote lening.
+304|Vergelijk minstens drie prijzen voor elke grote aankoop, en onderhandel.
+305|Abonnement actief
+306|Wordt verlengd op {d}.
+307|Bedankt voor je steun.
+308|Gratis proef: nog {n} dagen
+309|Gratis proef: nog 1 dag
+310|Alle functies zijn open tijdens de proefperiode.
+311|Proefperiode voorbij
+312|Je gegevens blijven zichtbaar; met het abonnement kun je ze blijven bewerken.
+313|{n} dagen gratis proberen, daarna {p}.
+314|Gratis proef: nog maar {n} dagen.
+315|Gratis proef: nog maar 1 dag.
+316|Gratis proef voorbij: je gegevens zijn alleen-lezen.
+317|Product niet gevonden in de store. Controleer je verbinding en probeer opnieuw.
+318|Aankoop niet voltooid: {e}.
+319|geannuleerd
+320|De betaalpagina opent in een nieuw tabblad.
+321|Het abonnement neem je in de app die via Google Play of de App Store is geïnstalleerd.
+322|Gecontroleerd bij de store.
+323|Herstellen gebeurt in de app die via Google Play of de App Store is geïnstalleerd.
+324|uitstekend
+325|goed
+326|kwetsbaar
+327|Te laat: {x} terugbetalen aan {w} ({d}).
+328|Binnenkort: {x} terugbetalen aan {w} ({d}).
+329|Te laat: {x} innen bij {w} ({d}).
+330|Binnenkort: {x} innen bij {w} ({d}).
+331|Wisselkoersen vandaag
+332|Geschatte koersen, offline
+333|Bijgewerkt op {d}
+334|Budgetmodel
+335|Kies hoe je je inkomen verdeelt. Het spaardoel volgt het gekozen model.
+336|Eigen verdeling
+337|Behoeften
+338|Wensen
+339|Giften en familie
+340|Lopende uitgaven
+341|Doel
+342|Werkelijk

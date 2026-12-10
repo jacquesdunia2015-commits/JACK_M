@@ -14,12 +14,13 @@ Ce dossier contient tout ce qu'il faut pour diffuser l'application de trois faç
 budget-foyer/
   app/                     l'application (une seule page, fonctionne hors ligne)
     index.html             l'application
-    guide.html             guide d'utilisation (aussi en PDF)
+    guide*.html            guides d'utilisation en 6 langues (aussi en PDF)
     manifest.webmanifest   rend l'application installable
     sw.js                  fonctionnement sans internet
     i18n.js                traductions (généré par i18n/build.py)
     fonts/                 police incluse, pour fonctionner sans internet
-  i18n/                    textes de chaque langue (fr, en, rw, sw, ln, rn)
+  i18n/                    textes de chaque langue (15 langues)
+  guide/                   textes des guides (6 langues) ; python3 guide/build.py
     icons/                 icônes
   android/                 projet Android Studio (généré par Capacitor)
   ios/                     projet Xcode (généré par Capacitor)
@@ -128,5 +129,7 @@ Pour mettre à jour : augmentez `versionCode` et `versionName` dans `android/app
 - [ ] Brancher un validateur de reçus (`ABO.validateur`), par exemple RevenueCat (gratuit jusqu'à un certain chiffre d'affaires) ou iaptic.
 - [ ] Faire un achat test sur Android (compte testeur) et sur iPhone (Sandbox ou TestFlight).
 - [ ] Changer `VERSION` dans `app/sw.js` à chaque mise à jour web.
-- [ ] Faire relire les traductions kinyarwanda, kirundi, lingala et kiswahili par une personne de langue maternelle (fichiers `i18n/*.txt`, puis `python3 i18n/build.py`).
+- [ ] Faire relire les traductions par une personne de langue maternelle, surtout kinyarwanda, kirundi, lingala, kiswahili, hindi et arabe (fichiers `i18n/*.txt` puis `python3 i18n/build.py` ; guides `guide/*.html` puis `python3 guide/build.py`).
+- [ ] Choisir un prix par pays dans Play Console et App Store Connect (voir MARKETING.md, partie 5).
+- [ ] Déclarer dans la fiche « Sécurité des données » que l'application contacte open.er-api.com pour les taux de change (aucune donnée personnelle envoyée).
 - [ ] Dans Play Console et App Store Connect, ajouter les fiches en anglais et en kiswahili, au minimum.

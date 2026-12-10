@@ -329,3 +329,15 @@
 328|Pene: zongisa {x} na {w} ({d}).
 329|Ozali na retare: zwa {x} epai ya {w} ({d}).
 330|Pene: zwa {x} epai ya {w} ({d}).
+331|Motuya ya mbongo lelo
+332|Motuya ya pene, kozanga internet
+333|Ebongisami {d}
+334|Lolenge ya bozwi
+335|Pona ndenge ya kokabola mbongo ozwaka. Mokano ya kobomba ekolanda lolenge oponi.
+336|Oyo na yo moko
+337|Bamposa ya ntina
+338|Bamposa ya mpamba
+339|Makabo mpe libota
+340|Mbongo ya mikolo nyonso
+341|Mokano
+342|Ya solo

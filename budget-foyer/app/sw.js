@@ -1,7 +1,7 @@
 // Service worker de Budget du foyer : l'application fonctionne sans internet.
 // Changer VERSION à chaque mise à jour pour que les téléphones reçoivent la nouvelle version.
-const VERSION = 'budget-foyer-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './icons/apple-touch-icon.png', './guide.html', './Guide-Budget-du-foyer.pdf', './i18n.js', './fonts/fonts.css', './fonts/schibsted-grotesk-400.woff2', './fonts/schibsted-grotesk-500.woff2', './fonts/schibsted-grotesk-700.woff2'];
+const VERSION = 'budget-foyer-v3';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './icons/apple-touch-icon.png', './guide.html', './Guide-Budget-du-foyer.pdf', ...['en', 'rw', 'sw', 'ln', 'rn'].flatMap(l => [`./guide-${l}.html`, `./Guide-Budget-du-foyer-${l}.pdf`]), './i18n.js', './fonts/fonts.css', './fonts/schibsted-grotesk-400.woff2', './fonts/schibsted-grotesk-500.woff2', './fonts/schibsted-grotesk-700.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

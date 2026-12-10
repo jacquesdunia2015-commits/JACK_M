@@ -329,3 +329,15 @@
 328|Karibuni: lipa {x} kwa {w} ({d}).
 329|Umechelewa: dai {x} kutoka kwa {w} ({d}).
 330|Karibuni: dai {x} kutoka kwa {w} ({d}).
+331|Viwango vya leo
+332|Viwango vya makadirio, bila mtandao
+333|Imesasishwa {d}
+334|Mtindo wa bajeti
+335|Chagua jinsi ya kugawa mapato yako. Lengo la akiba linafuata mtindo uliouchagua.
+336|Wa kwako
+337|Mahitaji
+338|Matakwa
+339|Michango na familia
+340|Matumizi ya kawaida
+341|Lengo
+342|Halisi

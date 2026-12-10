@@ -329,3 +329,15 @@
 328|Soon: repay {x} to {w} ({d}).
 329|Overdue: collect {x} from {w} ({d}).
 330|Soon: collect {x} from {w} ({d}).
+331|Today's rates
+332|Approximate rates, offline
+333|Updated {d}
+334|Budget model
+335|Choose how to share out your income. The savings goal follows the chosen model.
+336|Custom
+337|Needs
+338|Wants
+339|Giving and family
+340|Everyday spending
+341|Target
+342|Actual
