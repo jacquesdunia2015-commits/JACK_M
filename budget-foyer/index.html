@@ -170,6 +170,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </div></footer>
 
 <script src="app/config.js"></script>
+<script src="site-i18n.js"></script>
 <script>
 const K=window.KIBO||{};
 const LN={fr:'Français',en:'English',rw:'Kinyarwanda',sw:'Kiswahili',ln:'Lingála',rn:'Ikirundi',es:'Español',pt:'Português',it:'Italiano',de:'Deutsch',nl:'Nederlands',ru:'Русский',zh:'中文',hi:'हिन्दी',ar:'العربية',ja:'日本語',ko:'한국어',sv:'Svenska',nb:'Norsk',da:'Dansk'};
@@ -219,7 +220,8 @@ cT:'Contact us',cP:'A question, an idea, a partnership? Write to the Kibo admini
 subj:['Question','Subscription','Technical problem','Partnership'],cOk:'Thank you! Your message has been sent.',cErr:'Could not send. Please try again later.',cMailto:'Your email app opens with the message ready.',cNone:'The form opens very soon. Thank you for your patience.',
 foot:'Household budget, from Kigali to Montreal.',priv:'No ads. No selling of data.'}
 };
-const FB={rn:'fr',ln:'fr'};
+for(const [l,t] of Object.entries(window.TXM||{})){t.f=t.f.map((x,i)=>[TX.fr.f[i][0],x[0],x[1],TX.fr.f[i][3]]);TX[l]=t}
+const FB={};
 const LKEY='budget-foyer-langue';
 let L;try{L=localStorage.getItem(LKEY)}catch(e){}
 if(!L||!LN[L]){const n=(navigator.language||'fr').slice(0,2);L=LN[n]?n:'fr'}
