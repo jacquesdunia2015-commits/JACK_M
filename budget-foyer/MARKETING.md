@@ -100,7 +100,7 @@ Une courte émission hebdomadaire, « Le conseil argent de la semaine », en lan
 | Europe, Amérique du Nord, Golfe | 2,99 à 3,99 $ |
 
 - Ajoutez une **offre annuelle** au prix de 10 mois : moins de désabonnements et plus d'argent tout de suite.
-- **14 semaines d'utilisation gratuite**, puis l'abonnement : les gens ont le temps de prendre l'habitude et de voir leur épargne grandir avant de payer.
+- **30 jours d'utilisation gratuite**, puis l'abonnement : assez pour tenir un mois complet de budget et voir le résultat avant de payer.
 
 ---
 
@@ -123,7 +123,7 @@ Une courte émission hebdomadaire, « Le conseil argent de la semaine », en lan
 |---|---|---|
 | Semaines 1 et 2 | Publication sur Google Play. Fiches en français, anglais, swahili et lingala. Chaîne WhatsApp. 10 premières vidéos. | 500 installations |
 | Semaines 3 à 6 | 4 ateliers (églises, tontines, université). 10 ambassadeurs. 1 émission de radio par semaine. Premiers partenariats avec une coopérative et un employeur. | 3 000 installations |
-| Semaines 7 à 12 | Publicité payante sur les 3 meilleures vidéos. App Store. Prix par pays. Offre annuelle. Parrainage dans l'application. | 8 000 installations ; les premiers abonnés payants arrivent au mois 4, après les 14 semaines gratuites (voir partie 13) |
+| Semaines 7 à 12 | Publicité payante sur les 3 meilleures vidéos. App Store. Prix par pays. Offre annuelle. Parrainage dans l'application. | 8 000 installations ; les premiers abonnés payants arrivent dès le mois 2, après les 30 jours gratuits (voir partie 13) |
 
 ---
 
@@ -134,7 +134,7 @@ Une courte émission hebdomadaire, « Le conseil argent de la semaine », en lan
 | Installations par semaine | En hausse chaque semaine |
 | Utilisateurs encore actifs après 7 jours | 30 % ou plus |
 | Utilisateurs encore actifs après 30 jours | 15 % ou plus |
-| Fin des 14 semaines gratuites → abonnement | 3 à 8 % |
+| Fin des 30 jours gratuits → abonnement | 3 à 8 % |
 | Coût d'une installation payée | Moins de 0,30 $ en Afrique |
 | Note moyenne dans le store | 4,5 ou plus |
 
@@ -211,12 +211,14 @@ Tout le monde peut utiliser l'essai gratuit, mais tous ne paieront pas. Voici, d
 | | Prudent | Moyen | Optimiste |
 |---|---|---|---|
 | Installations la 1re année | ≈ 29 000 | ≈ 71 500 | ≈ 143 000 |
-| Personnes qui s'abonnent à la fin des 14 semaines gratuites | 2,5 % | 4 % | 6 % |
+| Personnes qui s'abonnent à la fin de l'essai gratuit | 2,5 % | 4 % | 6 % |
 | Abonnés qui arrêtent chaque mois | 15 % | 12 % | 10 % |
 | Prix moyen payé (mélange Afrique et diaspora) | 1,60 $ | 1,80 $ | 2,00 $ |
 | Part gardée après Google Play ou l'App Store | 85 % (commission de 15 % sur les abonnements) | 85 % | 85 % |
 
-Le scénario **moyen** suppose de suivre le plan : WhatsApp, vidéos, ateliers, 2 ou 3 partenariats et environ 300 $ de publicité par mois. Avec **14 semaines gratuites**, une personne qui installe l'application en janvier ne paie qu'à partir d'avril ou mai. **Les mois 1 à 3 ne rapportent donc rien.**
+Le scénario **moyen** suppose de suivre le plan : WhatsApp, vidéos, ateliers, 2 ou 3 partenariats et environ 300 $ de publicité par mois.
+
+> **Attention : les tableaux ci-dessous ont été calculés avec l'ancien essai de 14 semaines.** Avec l'essai actuel de **30 jours**, une personne qui installe l'application en janvier paie dès février : les revenus commencent au mois 2 au lieu du mois 4. À installations égales, la 1re année du scénario moyen rapporterait environ **15 000 $** au lieu de 8 000 $ (estimation proche de celle d'un essai de 14 jours, ≈ 16 200 $). À recalculer avec les vrais chiffres après le lancement.
 
 ### Clients et revenus mois par mois (scénario moyen)
 
@@ -240,7 +242,7 @@ Le scénario **moyen** suppose de suivre le plan : WhatsApp, vidéos, ateliers, 
 | **Revenu net de la 1re année** | **≈ 1 700 $** | **≈ 8 000 $** | **≈ 27 700 $** |
 | Revenu net sur un an au rythme du mois 12 | ≈ 4 700 $ par an | ≈ 23 000 $ par an | ≈ 80 700 $ par an |
 
-**Comparaison avec un essai de 14 jours :** la 1re année rapporterait environ 16 200 $ dans le scénario moyen, au lieu de 8 000 $. Les 14 semaines gratuites **retardent l'argent d'environ 3 mois**. En échange, elles apportent en général plus d'installations, plus de bouche-à-oreille et des utilisateurs plus habitués à l'application. L'écart se réduit dès la 2e année. Ces estimations gardent volontairement le même nombre d'installations : si les 14 semaines en attirent davantage, le résultat sera meilleur.
+**Pourquoi 30 jours plutôt que 14 semaines :** avec 14 semaines, l'argent arrivait environ 3 mois plus tard (≈ 8 000 $ la 1re année dans le scénario moyen). Avec 30 jours, les premiers paiements arrivent dès le 2e mois (≈ 15 000 $ estimés à installations égales), et un mois suffit pour tenir un budget complet et en voir l'effet. C'est aussi une durée que Google Play et l'App Store connaissent bien.
 
 ### Ce qu'il faut retenir
 
@@ -370,7 +372,7 @@ Aucune étude ne classe directement les pays selon « nombre d'utilisateurs d'ap
 Règles communes à tous les pays :
 - fiche du store dans la langue du pays ;
 - prix local (partie 5) ;
-- **14 semaines gratuites** mises en avant dans toutes les publicités (« Gratuit pendant 14 semaines ») ;
+- **30 jours gratuits** mis en avant dans toutes les publicités (« Gratuit pendant 30 jours ») ;
 - vidéos courtes dans la langue du pays ;
 - mesure des résultats chaque semaine (partie 8).
 
@@ -382,7 +384,7 @@ Règles communes à tous les pays :
 | **Belgique** (11) | Grande diaspora congolaise, rwandaise et burundaise (Bruxelles, Matonge) ; néerlandophones | Événements communautaires, églises, radios communautaires, Facebook en français, lingala et néerlandais | 2,99 € |
 | **Canada** (5) | Diaspora africaine francophone (Montréal, Ottawa, Gatineau) et anglophone (Toronto) ; nouveaux arrivants qui apprennent à gérer un budget | Associations d'accueil des immigrants, universités, Facebook et Instagram, Google App Campaigns ; mettre en avant « bilingue français-anglais » | 3,99 $ CA |
 | **États-Unis** (1) | Diaspora africaine (Texas, Maryland, Minnesota, Géorgie) ; hispanophones ; jeunes couples | Facebook, Instagram et TikTok en anglais et en espagnol ; Apple Search Ads (« budget app », « savings planner ») ; églises africaines et hispaniques ; mettre en avant « fonctionne sans compte bancaire connecté, vie privée totale » face à YNAB et Monarch | 3,99 $ |
-| **Royaume-Uni** (2) | Diaspora nigériane, ghanéenne, kényane, congolaise ; jeunes actifs | TikTok et Instagram ; Apple Search Ads ; associations et églises de la diaspora (Londres, Birmingham, Manchester) ; message « 14 semaines gratuites » face à Emma et les autres | 2,99 £ |
+| **Royaume-Uni** (2) | Diaspora nigériane, ghanéenne, kényane, congolaise ; jeunes actifs | TikTok et Instagram ; Apple Search Ads ; associations et églises de la diaspora (Londres, Birmingham, Manchester) ; message « 30 jours gratuits » face à Emma et les autres | 2,99 £ |
 
 **Groupe B : les grands marchés d'Europe et d'Océanie (langues déjà présentes)**
 

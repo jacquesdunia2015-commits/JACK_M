@@ -1601,7 +1601,7 @@ fill();W.showModal()})();
 const ABO={
   produit:'budget_foyer_mensuel',   // identifiant du produit d'abonnement dans Google Play Console et App Store Connect
   prixAffiche:(window.KIBO&&KIBO.prix)||'2,99 $',             // prix mensuel affiché tant que la boutique n'a pas donné le prix local
-  essaiJours:98,                    // jours d'essai gratuit (98 = 14 semaines)
+  essaiJours:30,                    // jours d'essai gratuit (30 jours)
   lienWeb:(window.KIBO&&KIBO.paiements&&Object.values(KIBO.paiements).some(Boolean))?'../index.html#tarifs':'', // page de paiement du site (mobile money, carte, PayPal) si un lien est réglé dans config.js
   validateur:''                     // URL de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; vide = vérification locale
 };

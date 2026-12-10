@@ -1,6 +1,6 @@
 // Service worker de Budget du foyer : l'application fonctionne sans internet.
 // Changer VERSION à chaque mise à jour pour que les téléphones reçoivent la nouvelle version.
-const VERSION = 'budget-foyer-v21';
+const VERSION = 'budget-foyer-v22';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/icon.svg', './icons/apple-touch-icon.png', './guide.html', './Guide-Budget-du-foyer.pdf', ...['en', 'rw', 'sw', 'ln', 'rn', 'es', 'pt', 'it', 'de', 'nl', 'ru', 'zh', 'hi', 'ar', 'ja', 'ko', 'sv', 'nb', 'da', 'pl', 'tr', 'el', 'ha', 'yo', 'wo', 'bm', 'ff'].flatMap(l => [`./guide-${l}.html`, `./Guide-Budget-du-foyer-${l}.pdf`]), './guide-outils.js', './i18n.js', './config.js', './conseils-eco.js', './conseils-eco-a.js', './conseils-eco-b.js', './kibo-couleurs.js', './cartes.js', './fonts/fonts.css', './fonts/schibsted-grotesk-400.woff2', './fonts/schibsted-grotesk-500.woff2', './fonts/schibsted-grotesk-700.woff2'];
 
 self.addEventListener('install', e => {

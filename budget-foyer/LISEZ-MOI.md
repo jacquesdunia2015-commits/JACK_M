@@ -21,7 +21,7 @@ Ce qu'elle fait :
 - **Investir** : simulateur de placement (versement mensuel, rendement, durée), calculateur d'achat d'actions (frais, dividendes, rendement, gain à la vente), sites officiels de 51 bourses du monde (votre région en premier : Rwanda Stock Exchange, BRVM, BVMAC, Nairobi, Euronext, New York…) et critères pour choisir une entreprise. Informations pour apprendre, pas de conseil personnalisé.
 - **Modèle de budget au choix** : 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 ou personnalisé, avec comparaison objectif / réel pour chaque part.
 - **Installable** sur téléphone, tablette et ordinateur ; fonctionne **entièrement sans internet** (police et traductions incluses).
-- **Abonnement mensuel** après 14 semaines d'utilisation gratuite (Google Play Billing et App Store).
+- **Abonnement mensuel** après 30 jours d'utilisation gratuite (Google Play Billing et App Store).
 
 | Document | Contenu |
 |---|---|
