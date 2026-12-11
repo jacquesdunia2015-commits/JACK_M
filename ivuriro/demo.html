@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique · Contrôle des recettes (démonstration)</title>
+<meta name="claude:search" content="Démonstration d'une application de contrôle des recettes d'une clinique : accueil des patients, saisie des actes par service, encaissement à la caisse avec reçu, et tableau de bord partagé qui compare les entrées comptées par la caméra aux visites enregistrées. Interface en français, sobre, à fond clair, avec cartes de chiffres, alertes et parcours de chaque patient.">
+<link rel="stylesheet" href="./public/style.css">
+<style>
+  #demo { background: #1d232b; color: #fff; padding: 8px 20px; font-size: 13px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  #demo b { color: #7dd3c0; }
+  #demo button { padding: 4px 10px; font-size: 13px; background: #fff; color: #1d232b; border-color: #fff; }
+  #demo .comptes { flex: 1; }
+  #comptes button { margin: 2px 4px 2px 0; background: #2b3440; color: #fff; border-color: #4a5563; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "node:crypto": "./lib/navigateur/crypto.mjs",
+  "node:fs": "./lib/navigateur/fs.mjs",
+  "node:path": "./lib/navigateur/path.mjs"
+} }
+</script>
+</head>
+<body>
+<div id="demo">
+  <span class="comptes"><b data-t="Démonstration, sans mot de passe.">Démonstration, sans mot de passe.</b> <span data-t="Qui utilise ce poste ?">Qui utilise ce poste ?</span>
+    <span id="comptes"></span></span>
+  <button id="demo-camera" title="Comme si la caméra de l'entrée voyait passer quelqu'un" data-t="+1 entrée caméra">+1 entrée caméra</button>
+  <button id="demo-raz" data-t="Remettre à zéro">Remettre à zéro</button>
+</div>
+<header id="entete" hidden>
+  <strong class="marque" data-t="Clinique · Recettes">Clinique · Recettes</strong>
+  <nav id="menu"></nav>
+  <span id="qui"></span>
+  <span id="langue"></span>
+  <button id="btn-deconnexion" class="discret" data-t="Déconnexion">Déconnexion</button>
+</header>
+<main id="page"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+// Le serveur de la clinique tourne ici dans la page : mêmes règles, même
+// registre chaîné, mais un seul poste (ce navigateur).
+import fs, { effacerTout } from './lib/navigateur/fs.mjs';
+import { ouvrirClinique } from './lib/clinique.mjs';
+import { creerRoutes } from './lib/routes.mjs';
+
+const FICHIER = 'donnees/journal.jsonl', FICHIER_CLE = 'donnees/cle-camera';
+const ecouteurs = new Set();
+const clinique = ouvrirClinique(FICHIER, { apresAjout: ev => ecouteurs.forEach(f => f(ev)) });
+
+if (!clinique.estInitialisee()) {
+  // Jeu d'essai : une journée déjà commencée
+  const dir = clinique.agentDe(clinique.initialiser({ nom: 'Direction', pin: '1234' }) && clinique.connecter('Direction', '1234').jeton);
+  for (const [nom, role, service] of [['Aline', 'accueil'], ['Dr Eric', 'soins', 'Consultation'], ['Grace', 'soins', 'Laboratoire'], ['Jean', 'caisse']])
+    clinique.ajouterAgent(dir, { nom, pin: '1111', role, service });
+  const ag = n => clinique.agentDe(clinique.connecter(n, '1111').jeton);
+  const [acc, med, labo, cai] = ['Aline', 'Dr Eric', 'Grace', 'Jean'].map(ag);
+  const pr = debut => clinique.referentiel().prestations.find(p => p.nom.startsWith(debut)).id;
+  const cle = clinique.genererCleCamera(dir);
+  fs.writeFileSync(FICHIER_CLE, cle);
+  clinique.passageCamera(cle, { nombre: 4 });
+  const a = clinique.ouvrirVisite(acc, { nom: 'Uwase Marie', telephone: '078 000 0001', assurance: 'Mutuelle de santé', numeroAssure: 'MU-0042' });
+  clinique.enregistrerActe(med, a.id, { prestation: pr('Consultation générale') });
+  clinique.enregistrerActe(labo, a.id, { prestation: pr('Goutte') });
+  clinique.encaisser(cai, a.id, { montant: 650, mode: 'momo', reference: 'MP-DEMO-0001' });
+  clinique.cloturer(cai, a.id);
+  const b = clinique.ouvrirVisite(acc, { nom: 'Habimana Paul', assurance: 'Sans assurance' });
+  clinique.enregistrerActe(med, b.id, { prestation: pr('Consultation générale') });
+  clinique.enregistrerActe(labo, b.id, { prestation: pr('NFS') });
+  clinique.ouvrirVisite(acc, { nom: 'Mukamana Claire', assurance: 'RAMA (RSSB)', numeroAssure: 'RA-7781' });
+}
+
+const traiter = creerRoutes(clinique, { parIp: false });
+const fetchReseau = window.fetch.bind(window);
+window.fetch = async (entree, init = {}) => {
+  const brut = typeof entree === 'string' ? entree : entree.url;
+  if (!brut.startsWith('/api/')) return fetchReseau(entree, init);
+  const url = new URL(brut, 'http://demo');
+  const entetes = Object.fromEntries(Object.entries(init.headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
+  const r = await traiter({
+    methode: init.method || 'GET', chemin: url.pathname, query: url.searchParams, entetes,
+    corps: init.body ? JSON.parse(init.body) : {}, jeton: (entetes.authorization || '').replace(/^Bearer /, ''),
+  });
+  return new Response(JSON.stringify(r.corps), { status: r.statut, headers: { 'Content-Type': 'application/json' } });
+};
+// Mises à jour en direct : remplace le flux du serveur
+window.EventSource = class {
+  constructor() { this.f = ev => this.onmessage?.({ data: ev.type }); ecouteurs.add(this.f); }
+  close() { ecouteurs.delete(this.f); }
+};
+
+// Connexion en un clic : remplit le nom et le PIN, puis valide
+const { t } = await import('./public/i18n.js');
+const COMPTES = [['Direction', '1234', 'Direction'], ['Aline', '1111', 'Accueil'], ['Dr Eric', '1111', 'Consultation'], ['Grace', '1111', 'Laboratoire'], ['Jean', '1111', 'Caisse']];
+const zoneComptes = document.getElementById('comptes');
+const boutons = [];
+document.addEventListener('langue', () => boutons.forEach(f => f()));
+for (const [nom, pin, role] of COMPTES) {
+  const b = document.createElement('button');
+  const libeller = () => (b.textContent = nom === role ? t(nom) : `${nom} · ${t(role)}`);
+  libeller(); boutons.push(libeller);
+  b.onclick = async () => {
+    try { localStorage.removeItem('clinique.session'); } catch {}
+    const r = await fetch('/api/connexion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom, pin }) });
+    const s = await r.json();
+    if (!r.ok) return window.demander(s.cle ? t(s.cle, s.params) : s.erreur, { saisie: false, bouton: 'OK' });
+    window.connecteDemo(s);
+  };
+  zoneComptes.append(b);
+}
+
+document.getElementById('demo-camera').onclick = () => {
+  try { clinique.passageCamera(fs.readFileSync(FICHIER_CLE), { nombre: 1 }); }
+  catch { window.demander(t('La clé de la caméra a été changée dans Réglages : remettez la démonstration à zéro.'), { saisie: false, bouton: t('Compris') }); }
+};
+document.getElementById('demo-raz').onclick = async () => {
+  if (!(await window.demander(t('Effacer toutes les données de la démonstration ?'), { saisie: false, bouton: t('Effacer') }))) return;
+  effacerTout();
+  try { localStorage.removeItem('clinique.session'); } catch {}
+  location.hash = ''; location.reload();
+};
+
+// Ouverture directe, sans mot de passe : la dernière personne choisie, ou la Direction
+let dejaConnecte = false;
+try { dejaConnecte = !!clinique.agentDe(JSON.parse(localStorage.getItem('clinique.session') || 'null')?.jeton); } catch {}
+if (!dejaConnecte) {
+  const s = clinique.connecter('Direction', '1234');
+  try { localStorage.setItem('clinique.session', JSON.stringify(s)); } catch { window.__sessionDemo = s; }
+}
+await import('./public/app.js');
+</script>
+</body>
+</html>
