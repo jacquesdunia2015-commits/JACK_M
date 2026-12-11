@@ -209,3 +209,17 @@ test('connexion : nom tolérant, blocage d\'une minute qui double ensuite', asyn
   for (let i = 0; i < 5; i++) await essai('Jean', '0000'); // récidive : l'attente double
   assert.match((await essai('Jean', '1111')).corps.erreur, /2 minutes/);
 });
+
+test('l\'appareil reste connecté après un redémarrage, jusqu\'à la déconnexion', () => {
+  const { c, admin, fichier } = cliniquePrete();
+  const { jeton } = c.connecter('Jean', '1111');
+  const apres = ouvrirClinique(fichier);                 // le serveur redémarre
+  assert.equal(apres.agentDe(jeton).nom, 'Jean');        // pas besoin de retaper le PIN
+  assert.ok(!fs.readFileSync(fichier + '.sessions', 'utf8').includes(jeton)); // jeton jamais écrit en clair
+  apres.deconnecter(jeton);
+  assert.equal(ouvrirClinique(fichier).agentDe(jeton), null);
+  // Un agent désactivé perd l'accès sur tous ses appareils
+  const j2 = c.connecter('Aline', '1111').jeton;
+  c.modifierAgent(admin, c.referentiel().agents.find(a => a.nom === 'Aline').id, { actif: false });
+  assert.equal(ouvrirClinique(fichier).agentDe(j2), null);
+});

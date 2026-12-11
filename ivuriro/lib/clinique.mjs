@@ -1,6 +1,7 @@
 // Règles de la clinique : qui a le droit de faire quoi, comment les montants
 // sont calculés, et quelles anomalies remontent sur le tableau de bord.
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import { ouvrirJournal, hacherPin, pinCorrect, jourDe, FUSEAU } from './journal.mjs';
 
 export const ROLES = {
@@ -39,7 +40,24 @@ const texte = x => String(x ?? '').trim();
 export function ouvrirClinique(fichier, options = {}) {
   const journal = ouvrirJournal(fichier, options);
   const e = journal.etat;
-  const sessions = new Map(); // jeton -> id agent
+  // Appareils restés connectés : gardés dans un fichier à part (pas dans le
+  // registre), pour survivre au redémarrage du serveur. Seule l'empreinte de
+  // chaque jeton y est écrite : le fichier ne permet pas de se faire passer
+  // pour un agent.
+  const DUREE_SESSION = 180 * 24 * 3600e3; // 6 mois sans ouvrir l'application
+  const fichierSessions = fichier && fichier + '.sessions';
+  const empreinteJeton = j => crypto.createHash('sha256').update(String(j)).digest('hex');
+  const sessions = new Map(); // empreinte du jeton -> { agent, vu }
+  try {
+    if (fichierSessions && fs.existsSync(fichierSessions))
+      for (const [h, v] of Object.entries(JSON.parse(fs.readFileSync(fichierSessions, 'utf8') || '{}'))) sessions.set(h, v);
+  } catch { /* fichier illisible : chacun se reconnectera une fois */ }
+  const sauverSessions = () => {
+    if (!fichierSessions) return;
+    const maintenant = Date.now();
+    for (const [h, v] of sessions) if (maintenant - v.vu > DUREE_SESSION) sessions.delete(h);
+    fs.writeFileSync(fichierSessions, JSON.stringify(Object.fromEntries(sessions)));
+  };
 
   // ---------- Agents et connexion ----------
   const public_ = a => a && { id: a.id, nom: a.nom, role: a.role, service: a.service || null, actif: a.actif };
@@ -82,12 +100,20 @@ export function ouvrirClinique(fichier, options = {}) {
     if (!a.actif) refus('Ce compte est désactivé', 401);
     if (!pinCorrect(a, String(pin ?? '').trim())) refus('Code PIN incorrect', 401);
     const jeton = crypto.randomBytes(24).toString('hex');
-    sessions.set(jeton, a.id);
+    sessions.set(empreinteJeton(jeton), { agent: a.id, vu: Date.now() });
+    sauverSessions();
     return { jeton, agent: public_(a) };
   }
-  const deconnecter = jeton => sessions.delete(jeton);
+  const deconnecter = jeton => { sessions.delete(empreinteJeton(jeton)); sauverSessions(); };
   function agentDe(jeton) {
-    const a = e.agents.get(sessions.get(jeton));
+    if (!jeton) return null;
+    const h = empreinteJeton(jeton);
+    const sess = sessions.get(h);
+    if (!sess) return null;
+    const maintenant = Date.now();
+    if (maintenant - sess.vu > DUREE_SESSION) { sessions.delete(h); sauverSessions(); return null; }
+    if (maintenant - sess.vu > 24 * 3600e3) { sess.vu = maintenant; sauverSessions(); } // prolongée à chaque usage
+    const a = e.agents.get(sess.agent);
     return a && a.actif ? a : null;
   }
 
@@ -105,7 +131,8 @@ export function ouvrirClinique(fichier, options = {}) {
     }
     if (service !== undefined) d.service = texte(service) || null;
     journal.ajouter('agent.modifie', d, auteur.id);
-    if (d.actif === false) for (const [j, id2] of sessions) if (id2 === a.id) sessions.delete(j);
+    // Un agent désactivé, ou dont le PIN change, est déconnecté de tous ses appareils
+    if (d.actif === false || d.pinHash) { for (const [h, v] of sessions) if (v.agent === a.id) sessions.delete(h); sauverSessions(); }
     return public_(a);
   }
 

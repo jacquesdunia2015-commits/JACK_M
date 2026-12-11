@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="demo">
-  <span class="comptes"><b>Démonstration.</b> Les données restent dans ce navigateur. Se connecter en un clic :
+  <span class="comptes"><b>Démonstration, sans mot de passe.</b> Qui utilise ce poste ?
     <span id="comptes"></span></span>
   <button id="demo-camera" title="Comme si la caméra de l'entrée voyait passer quelqu'un">+1 entrée caméra</button>
   <button id="demo-raz">Remettre à zéro</button>
@@ -115,6 +115,13 @@ document.getElementById('demo-raz').onclick = async () => {
   location.hash = ''; location.reload();
 };
 
+// Ouverture directe, sans mot de passe : la dernière personne choisie, ou la Direction
+let dejaConnecte = false;
+try { dejaConnecte = !!clinique.agentDe(JSON.parse(localStorage.getItem('clinique.session') || 'null')?.jeton); } catch {}
+if (!dejaConnecte) {
+  const s = clinique.connecter('Direction', '1234');
+  try { localStorage.setItem('clinique.session', JSON.stringify(s)); } catch { window.__sessionDemo = s; }
+}
 await import('./public/app.js');
 </script>
 </body>

@@ -91,8 +91,10 @@ Protections propres à l'usage en ligne :
 - *Réglages → Sauvegarde* télécharge le registre complet. Faites-le chaque semaine
   et gardez la copie hors de l'hébergement.
 
-Les sessions sont gardées en mémoire : après chaque mise à jour du serveur,
-les agents doivent se reconnecter.
+**Chaque appareil reste connecté.** Le code PIN n'est demandé qu'une fois par appareil,
+puis l'application s'ouvre directement, même après un redémarrage du serveur. La connexion
+dure jusqu'au clic sur « Déconnexion », ou jusqu'à 6 mois sans utilisation. Un agent
+désactivé, ou dont le PIN est changé, est déconnecté de tous ses appareils.
 
 ## La caméra d'entrée
 
@@ -139,6 +141,5 @@ Les tests couvrent les points suivants :
 
 - Le comptage par webcam n'est fiable qu'avec un passage dégagé, une personne à la fois et un bon éclairage.
   Il faut le tester sur place, à votre porte, et comparer avec un comptage à la main pendant une journée.
-- Les sessions sont gardées en mémoire. Après un redémarrage du serveur, chacun se reconnecte.
 - Le suivi des remboursements par les assurances (factures mensuelles RSSB, Mutuelle…) n'est pas encore fait.
   Le montant dû par les assurances est calculé, mais il n'est pas encore suivi jusqu'au paiement.

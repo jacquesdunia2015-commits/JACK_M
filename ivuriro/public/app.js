@@ -13,7 +13,7 @@ const stock = (() => {
     return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) };
   }
 })();
-let session = JSON.parse(stock.getItem('clinique.session') || 'null');
+let session = JSON.parse(stock.getItem('clinique.session') || 'null') || window.__sessionDemo || null;
 let ref = null;       // référentiel (prestations, assurances…)
 let flux = null;
 let rafraichir = null; // fonction de la page affichée, appelée à chaque changement
