@@ -131,6 +131,7 @@ function pageInitialisation(codeRequis) {
     <div class="actions"><button type="submit">Créer</button></div></form></div>`;
   surSoumission($('#f'), async d => { connecte(await api('/api/initialiser', d)); });
 }
+window.connecteDemo = s => connecte(s);
 function connecte(s) {
   session = s;
   stock.setItem('clinique.session', JSON.stringify(s));

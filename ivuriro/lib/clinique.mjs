@@ -57,7 +57,7 @@ export function ouvrirClinique(fichier, options = {}) {
     if (nom.length < 2) refus('Indiquez le nom de l\'agent');
     if (!/^\d{4,8}$/.test(String(pin ?? ''))) refus('Le code PIN doit compter 4 à 8 chiffres');
     if (!ROLES[role]) refus('Rôle inconnu');
-    if ([...e.agents.values()].some(a => a.nom.toLowerCase() === nom.toLowerCase())) refus('Ce nom existe déjà');
+    if ([...e.agents.values()].some(a => normaliser(a.nom) === normaliser(nom))) refus('Ce nom existe déjà');
     const d = { id: nouvelId(), nom, role, service: texte(service) || null, ...hacherPin(pin) };
     journal.ajouter('agent.ajoute', d, auteur?.id ?? null, at);
     return public_(e.agents.get(d.id));
@@ -73,9 +73,14 @@ export function ouvrirClinique(fichier, options = {}) {
     return admin;
   }
 
+  // « jean », « Jean (caisse) », « Dr  éric » : tous reconnus
+  const normaliser = n => texte(n).replace(/\([^)]*\)/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function connecter(nom, pin) {
-    const a = [...e.agents.values()].find(x => x.nom.toLowerCase() === texte(nom).toLowerCase());
-    if (!a || !a.actif || !pinCorrect(a, pin)) refus('Nom ou code PIN incorrect', 401);
+    const a = [...e.agents.values()].find(x => normaliser(x.nom) === normaliser(nom));
+    if (!a) refus('Nom inconnu : vérifiez l\'orthographe', 401);
+    if (!a.actif) refus('Ce compte est désactivé', 401);
+    if (!pinCorrect(a, String(pin ?? '').trim())) refus('Code PIN incorrect', 401);
     const jeton = crypto.randomBytes(24).toString('hex');
     sessions.set(jeton, a.id);
     return { jeton, agent: public_(a) };

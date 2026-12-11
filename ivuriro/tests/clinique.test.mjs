@@ -184,3 +184,28 @@ test('en ligne : code d\'installation exigé, PIN bloqué après 5 erreurs, sauv
     assert.equal((await appel('/api/sante')).corps.ok, true);
   } finally { serveur.close(); }
 });
+
+test('connexion : nom tolérant, blocage d\'une minute qui double ensuite', async () => {
+  const { creerRoutes } = await import('../lib/routes.mjs');
+  const { c } = cliniquePrete();
+  let t = 0;
+  const traiter = creerRoutes(c, { maintenant: () => t });
+  const essai = (nom, pin) => traiter({ methode: 'POST', chemin: '/api/connexion', corps: { nom, pin }, ip: '1.2.3.4' });
+
+  for (const nom of ['jean', ' JEAN ', 'Jean (caisse)', 'Dr  Éric', 'dr eric (consultation)'])
+    assert.equal((await essai(nom, '1111')).statut, 200, nom);
+  assert.match((await essai('Jeanne', '1111')).corps.erreur, /Nom inconnu/);
+
+  for (let i = 0; i < 4; i++) await essai('Aline', '0000');
+  assert.match((await essai('Aline', '0000')).corps.erreur, /Code PIN incorrect/);
+  const bloque = await essai('Aline', '1111');
+  assert.equal(bloque.statut, 429);
+  assert.match(bloque.corps.erreur, /60 secondes/);
+  t += 61e3;                                            // une minute plus tard : ça rouvre
+  assert.equal((await essai('Aline', '1111')).statut, 200);
+
+  for (let i = 0; i < 5; i++) await essai('Jean', '0000');
+  t += 61e3;
+  for (let i = 0; i < 5; i++) await essai('Jean', '0000'); // récidive : l'attente double
+  assert.match((await essai('Jean', '1111')).corps.erreur, /2 minutes/);
+});

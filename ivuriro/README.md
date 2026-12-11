@@ -83,7 +83,11 @@ le premier venu qui ouvrirait l'adresse pourrait prendre ce compte.
 
 Protections propres à l'usage en ligne :
 
-- après 5 codes PIN erronés, le nom d'agent et l'adresse IP sont bloqués 15 minutes ;
+- après 5 codes PIN erronés pour un même nom, ce nom est bloqué 1 minute. L'attente double à
+  chaque récidive (2, 4, 8… jusqu'à 60 minutes). Une adresse IP n'est bloquée qu'après 30 erreurs,
+  car tous les postes de la clinique partagent souvent la même ;
+- le nom est reconnu sans tenir compte des majuscules, des accents ni d'une précision entre
+  parenthèses (« jean », « Jean (caisse) ») ;
 - *Réglages → Sauvegarde* télécharge le registre complet. Faites-le chaque semaine
   et gardez la copie hors de l'hébergement.
 

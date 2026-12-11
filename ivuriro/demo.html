@@ -11,6 +11,7 @@
   #demo b { color: #7dd3c0; }
   #demo button { padding: 4px 10px; font-size: 13px; background: #fff; color: #1d232b; border-color: #fff; }
   #demo .comptes { flex: 1; }
+  #comptes button { margin: 2px 4px 2px 0; background: #2b3440; color: #fff; border-color: #4a5563; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -22,8 +23,8 @@
 </head>
 <body>
 <div id="demo">
-  <span class="comptes"><b>Démonstration.</b> Les données restent dans ce navigateur. Comptes (nom / PIN) :
-    Direction / 1234 · Aline (accueil) / 1111 · Dr Eric (consultation) / 1111 · Grace (laboratoire) / 1111 · Jean (caisse) / 1111</span>
+  <span class="comptes"><b>Démonstration.</b> Les données restent dans ce navigateur. Se connecter en un clic :
+    <span id="comptes"></span></span>
   <button id="demo-camera" title="Comme si la caméra de l'entrée voyait passer quelqu'un">+1 entrée caméra</button>
   <button id="demo-raz">Remettre à zéro</button>
 </div>
@@ -68,7 +69,7 @@ if (!clinique.estInitialisee()) {
   clinique.ouvrirVisite(acc, { nom: 'Mukamana Claire', assurance: 'RAMA (RSSB)', numeroAssure: 'RA-7781' });
 }
 
-const traiter = creerRoutes(clinique);
+const traiter = creerRoutes(clinique, { parIp: false });
 const fetchReseau = window.fetch.bind(window);
 window.fetch = async (entree, init = {}) => {
   const brut = typeof entree === 'string' ? entree : entree.url;
@@ -86,6 +87,22 @@ window.EventSource = class {
   constructor() { this.f = ev => this.onmessage?.({ data: ev.type }); ecouteurs.add(this.f); }
   close() { ecouteurs.delete(this.f); }
 };
+
+// Connexion en un clic : remplit le nom et le PIN, puis valide
+const COMPTES = [['Direction', '1234', 'direction'], ['Aline', '1111', 'accueil'], ['Dr Eric', '1111', 'consultation'], ['Grace', '1111', 'laboratoire'], ['Jean', '1111', 'caisse']];
+const zoneComptes = document.getElementById('comptes');
+for (const [nom, pin, role] of COMPTES) {
+  const b = document.createElement('button');
+  b.textContent = `${nom} · ${role}`;
+  b.onclick = async () => {
+    try { localStorage.removeItem('clinique.session'); } catch {}
+    const r = await fetch('/api/connexion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom, pin }) });
+    const s = await r.json();
+    if (!r.ok) return window.demander(s.erreur, { saisie: false, bouton: 'OK' });
+    window.connecteDemo(s);
+  };
+  zoneComptes.append(b);
+}
 
 document.getElementById('demo-camera').onclick = () => {
   try { clinique.passageCamera(fs.readFileSync(FICHIER_CLE), { nombre: 1 }); }

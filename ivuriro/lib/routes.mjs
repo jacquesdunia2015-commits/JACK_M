@@ -3,27 +3,35 @@
 import { ErreurMetier } from './clinique.mjs';
 import { jourDe } from './journal.mjs';
 
-const ESSAIS_MAX = 5, BLOCAGE_MS = 15 * 60e3;
+// 5 essais par nom d'agent ; 30 par adresse IP, car tous les postes d'une
+// clinique sortent souvent sur Internet par la même adresse.
+const ESSAIS_MAX = 5, ESSAIS_MAX_IP = 30, BLOCAGE_MS = 60e3, BLOCAGE_MAX_MS = 60 * 60e3;
+const maxPour = cle => (cle.startsWith('ip:') ? ESSAIS_MAX_IP : ESSAIS_MAX);
 
-export function creerRoutes(clinique, { codeInstallation = null, maintenant = () => Date.now() } = {}) {
+export function creerRoutes(clinique, { codeInstallation = null, maintenant = () => Date.now(), parIp = true } = {}) {
   const routes = [];
-  // Freine qui essaie de deviner un code PIN : 5 échecs → 15 minutes de blocage,
-  // par nom d'agent et par adresse IP.
+  // Freine qui essaie de deviner un code PIN : 5 échecs → 1 minute de blocage.
+  // Chaque nouveau blocage double l'attente (2, 4, 8… jusqu'à 60 minutes) : une
+  // faute de frappe ne coûte qu'une minute, deviner un PIN devient très lent.
   const echecs = new Map();
   function verifierBlocage(...cles) {
     for (const c of cles) {
       const e = echecs.get(c);
       if (e?.jusqua > maintenant()) {
-        throw new ErreurMetier(`Trop d'essais incorrects : réessayez dans ${Math.ceil((e.jusqua - maintenant()) / 60e3)} minute(s)`, 429);
+        const sec = Math.ceil((e.jusqua - maintenant()) / 1000);
+        throw new ErreurMetier(`Trop d'essais incorrects : réessayez dans ${sec < 90 ? sec + ' secondes' : Math.ceil(sec / 60) + ' minutes'}`, 429);
       }
     }
   }
   function noterEchec(...cles) {
     for (const c of cles) {
-      const e = echecs.get(c) || { n: 0, jusqua: 0 };
+      const e = echecs.get(c) || { n: 0, jusqua: 0, blocages: 0 };
       if (e.jusqua && e.jusqua <= maintenant()) { e.n = 0; e.jusqua = 0; }
       e.n += 1;
-      if (e.n >= ESSAIS_MAX) e.jusqua = maintenant() + BLOCAGE_MS;
+      if (e.n >= maxPour(c)) {
+        e.jusqua = maintenant() + Math.min(BLOCAGE_MS * 2 ** e.blocages, BLOCAGE_MAX_MS);
+        e.blocages += 1;
+      }
       echecs.set(c, e);
     }
     if (echecs.size > 10000) echecs.clear(); // borne la mémoire
@@ -31,7 +39,14 @@ export function creerRoutes(clinique, { codeInstallation = null, maintenant = ()
   function avecFrein(cles, fn) {
     verifierBlocage(...cles);
     try { const r = fn(); cles.forEach(c => echecs.delete(c)); return r; }
-    catch (err) { if (err.code === 401 || err.code === 403) noterEchec(...cles); throw err; }
+    catch (err) {
+      if (err.code === 401 || err.code === 403) {
+        noterEchec(...cles);
+        const reste = Math.min(...cles.map(c => maxPour(c) - (echecs.get(c)?.n || 0)));
+        if (reste > 0 && reste < ESSAIS_MAX - 1) err.message += ` (encore ${reste} essai${reste > 1 ? 's' : ''})`;
+      }
+      throw err;
+    }
   }
   const route = (methode, motif, fn) => routes.push({ methode, re: new RegExp('^' + motif.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), fn });
   const jour = q => (/^\d{4}-\d{2}-\d{2}$/.test(q.get('jour') || '') ? q.get('jour') : jourDe(new Date().toISOString()));
@@ -46,7 +61,7 @@ export function creerRoutes(clinique, { codeInstallation = null, maintenant = ()
     return clinique.connecter(corps.nom, corps.pin);
   }));
   route('POST', '/api/connexion', ({ corps, ip }) =>
-    avecFrein(['nom:' + String(corps.nom ?? '').trim().toLowerCase(), 'ip:' + ip], () => clinique.connecter(corps.nom, corps.pin)));
+    avecFrein(['nom:' + String(corps.nom ?? '').trim().toLowerCase(), ...(parIp ? ['ip:' + ip] : [])], () => clinique.connecter(corps.nom, corps.pin)));
   route('POST', '/api/deconnexion', ({ jeton }) => (clinique.deconnecter(jeton), { ok: true }));
   route('GET', '/api/moi', ({ agent }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.public(agent)));
   route('GET', '/api/referentiel', ({ agent }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.referentiel()));
