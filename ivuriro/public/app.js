@@ -6,7 +6,14 @@ const rwf = n => `${Math.round(n || 0).toLocaleString('fr-FR')} RWF`;
 const heure = iso => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 const aujourdHui = () => new Date().toLocaleDateString('sv-SE');
 
-let session = JSON.parse(localStorage.getItem('clinique.session') || 'null');
+// Stockage du navigateur, avec repli en mémoire s'il est bloqué
+const stock = (() => {
+  try { localStorage.getItem('x'); return localStorage; } catch {
+    const m = new Map();
+    return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) };
+  }
+})();
+let session = JSON.parse(stock.getItem('clinique.session') || 'null');
 let ref = null;       // référentiel (prestations, assurances…)
 let flux = null;
 let rafraichir = null; // fonction de la page affichée, appelée à chaque changement
@@ -19,6 +26,24 @@ function toast(msg, erreur = false) {
   t.textContent = msg; t.className = 'visible' + (erreur ? ' erreur' : '');
   clearTimeout(t._t); t._t = setTimeout(() => (t.className = ''), erreur ? 5000 : 2500);
 }
+
+// Fenêtre de dialogue intégrée à la page (les boîtes du navigateur peuvent être bloquées)
+function demander(message, { saisie = true, type = 'text', bouton = 'Valider' } = {}) {
+  return new Promise(resolve => {
+    const d = document.createElement('dialog');
+    d.className = 'dialogue';
+    d.innerHTML = `<form method="dialog"><p>${esc(message)}</p>
+      ${saisie ? `<input name="v" type="${type}" ${type === 'number' ? 'min="0"' : ''} required autofocus>` : ''}
+      <div class="actions"><button value="ok" type="submit">${esc(bouton)}</button><button value="non" type="button" class="secondaire">Annuler</button></div></form>`;
+    document.body.append(d);
+    const fin = v => { d.close(); d.remove(); resolve(v); };
+    d.querySelector('button[value=non]').onclick = () => fin(null);
+    d.addEventListener('cancel', () => fin(null));
+    d.querySelector('form').onsubmit = ev => { ev.preventDefault(); fin(saisie ? d.querySelector('input').value.trim() || null : true); };
+    d.showModal();
+  });
+}
+window.demander = demander;
 
 async function api(chemin, corps) {
   const r = await fetch(chemin, {
@@ -55,7 +80,7 @@ const pageParDefaut = role => ({ accueil: 'accueil', soins: 'soins', caisse: 'ca
 
 function deconnexionLocale() {
   session = null; ref = null;
-  localStorage.removeItem('clinique.session');
+  stock.removeItem('clinique.session');
   flux?.close(); flux = null;
   location.hash = '';
   afficher();
@@ -107,7 +132,7 @@ function pageInitialisation() {
 }
 function connecte(s) {
   session = s;
-  localStorage.setItem('clinique.session', JSON.stringify(s));
+  stock.setItem('clinique.session', JSON.stringify(s));
   location.hash = pageParDefaut(s.agent.role);
   afficher();
 }
@@ -155,7 +180,7 @@ function detailVisite(v, { annulable = false } = {}) {
 }
 function brancherAnnulations(racine, apres) {
   racine.querySelectorAll('[data-annuler]').forEach(b => (b.onclick = async () => {
-    const motif = prompt('Motif de l\'annulation (visible sur le tableau de bord) :');
+    const motif = await demander('Motif de l\'annulation (visible sur le tableau de bord) :');
     if (!motif) return;
     try { await api(`/api/actes/${b.dataset.annuler}/annuler`, { motif }); toast('Acte annulé'); apres(); } catch (e) { toast(e.message, true); }
   }));
@@ -365,7 +390,7 @@ function pageReglages() {
       <h2 style="margin-top:20px">Intégrité du registre</h2>
       <p>${integ.ok ? `<span class="pastille p-ok">Intact</span> ${integ.lignes} opérations, aucune modifiée ni supprimée.` : `<span class="pastille p-grave">Registre altéré</span>`}</p>
       ${integ.anomalies.map(a => `<div class="alerte grave">${esc(a)}</div>`).join('')}
-      <h2 style="margin-top:20px">Export</h2><div class="actions"><input id="j-export" type="date" value="${aujourdHui()}" style="width:auto"><button class="secondaire" id="export">Télécharger le CSV du jour</button></div></div>
+      <h2 style="margin-top:20px">Export</h2><div class="actions"><input id="j-export" type="date" value="${aujourdHui()}" style="width:auto"><button class="secondaire" id="export">Télécharger le CSV du jour</button><button class="secondaire" id="copier">Copier</button></div></div>
     </div>`;
     const ok = msg => () => { toast(msg); rafraichir(); };
     surSoumission(z.querySelector('#f-agent'), d => api('/api/agents', d).then(ok('Agent ajouté')));
@@ -373,11 +398,11 @@ function pageReglages() {
     surSoumission(z.querySelector('#f-assu'), d => api('/api/assurances', d).then(ok('Assurance enregistrée')));
     const essai = p => p.then(ok('Modifié')).catch(e => toast(e.message, true));
     z.querySelectorAll('[data-agent]').forEach(b => (b.onclick = () => essai(api('/api/agents/' + b.dataset.agent, { actif: b.dataset.actif !== 'true' }))));
-    z.querySelectorAll('[data-pin]').forEach(b => (b.onclick = () => { const pin = prompt('Nouveau code PIN (4 à 8 chiffres) :'); if (pin) essai(api('/api/agents/' + b.dataset.pin, { pin })); }));
+    z.querySelectorAll('[data-pin]').forEach(b => (b.onclick = async () => { const pin = await demander('Nouveau code PIN (4 à 8 chiffres) :', { type: 'password' }); if (pin) essai(api('/api/agents/' + b.dataset.pin, { pin })); }));
     z.querySelectorAll('[data-presta]').forEach(b => (b.onclick = () => essai(api('/api/prestations/' + b.dataset.presta, { actif: b.dataset.actif !== 'true' }))));
-    z.querySelectorAll('[data-prix]').forEach(b => (b.onclick = () => { const prix = prompt('Nouveau prix (RWF) :'); if (prix !== null && prix !== '') essai(api('/api/prestations/' + b.dataset.prix, { prix })); }));
+    z.querySelectorAll('[data-prix]').forEach(b => (b.onclick = async () => { const prix = await demander('Nouveau prix (RWF) :', { type: 'number' }); if (prix) essai(api('/api/prestations/' + b.dataset.prix, { prix })); }));
     z.querySelector('#cle').onclick = async () => {
-      if (ref.cameraConfiguree && !confirm('Remplacer la clé actuelle ? La caméra devra recevoir la nouvelle.')) return;
+      if (ref.cameraConfiguree && !(await demander('Remplacer la clé actuelle ? La caméra devra recevoir la nouvelle.', { saisie: false, bouton: 'Remplacer' }))) return;
       derniereCle = (await api('/api/camera/cle', {})).cle;
       rafraichir();
     };
@@ -387,6 +412,10 @@ function pageReglages() {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
       a.download = `visites-${j}.csv`; a.click();
+    };
+    z.querySelector('#copier').onclick = async () => {
+      const { csv } = await api('/api/export.csv?jour=' + z.querySelector('#j-export').value);
+      try { await navigator.clipboard.writeText(csv); toast('Tableau copié : collez-le dans Excel'); } catch { toast('Copie refusée par le navigateur', true); }
     };
   })();
 }

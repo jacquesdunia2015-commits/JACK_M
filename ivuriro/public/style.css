@@ -6,6 +6,7 @@
   color: var(--texte); background: var(--fond);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; }
 header { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--carte); border-bottom: 1px solid var(--bord); flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
 .marque { color: var(--accent); }
@@ -71,3 +72,6 @@ tr.annule td { text-decoration: line-through; color: var(--doux); }
   main { padding: 0; }
   .carte { border: none; }
 }
+.dialogue { border: 1px solid var(--bord); border-radius: 10px; padding: 20px; max-width: 420px; width: calc(100% - 32px); }
+.dialogue::backdrop { background: rgba(0,0,0,.35); }
+.dialogue p { margin: 0 0 8px; }

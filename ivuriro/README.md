@@ -35,6 +35,13 @@ Garde-fous :
   Chaque ligne est chaînée à la précédente par une empreinte. Si quelqu'un modifie
   ou supprime une ligne du fichier, l'écran *Réglages → Intégrité du registre* le signale.
 
+## Essayer sans rien installer
+
+Ouvrez `demo.html` (ou la page de démonstration publiée). Le même code tourne
+dans le navigateur, avec des comptes d'essai et une journée déjà commencée.
+Les données y restent sur cet appareil : c'est pour découvrir l'application,
+pas pour gérer la clinique, car les postes ne partagent pas de registre commun.
+
 ## Installation (un seul ordinateur, le « serveur »)
 
 1. Installer [Node.js](https://nodejs.org) (version 18 ou plus). Rien d'autre à installer.

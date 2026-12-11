@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const FUSEAU = process.env.CLINIQUE_FUSEAU || 'Africa/Kigali';
+export const FUSEAU = globalThis.process?.env?.CLINIQUE_FUSEAU || 'Africa/Kigali';
 
 /** Date du jour (AAAA-MM-JJ) dans le fuseau de la clinique. */
 export function jourDe(iso) {
@@ -19,9 +19,12 @@ export function hacherPin(pin, sel = crypto.randomBytes(16).toString('hex')) {
 }
 
 export function pinCorrect(agent, pin) {
-  const h = crypto.scryptSync(String(pin), agent.sel, 32);
-  const a = Buffer.from(agent.pinHash, 'hex');
-  return a.length === h.length && crypto.timingSafeEqual(a, h);
+  const h = crypto.scryptSync(String(pin), agent.sel, 32).toString('hex');
+  const a = agent.pinHash;
+  // Comparaison à temps constant, sans dépendre de Buffer (absent du navigateur)
+  let diff = a.length ^ h.length;
+  for (let i = 0; i < Math.min(a.length, h.length); i++) diff |= a.charCodeAt(i) ^ h.charCodeAt(i);
+  return diff === 0;
 }
 
 function etatVide() {

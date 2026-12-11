@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ouvrirClinique, ErreurMetier } from './lib/clinique.mjs';
-import { jourDe } from './lib/journal.mjs';
+import { creerRoutes } from './lib/routes.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ICI, 'public');
@@ -21,50 +21,7 @@ export function creerServeur({ fichier = path.join(ICI, 'donnees', 'journal.json
     apresAjout: ev => { for (const r of abonnes) r.write(`data: ${ev.type}\n\n`); },
   });
 
-  const routes = [];
-  const route = (methode, motif, fn) => routes.push({ methode, re: new RegExp('^' + motif.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), fn });
-  const jour = q => (/^\d{4}-\d{2}-\d{2}$/.test(q.get('jour') || '') ? q.get('jour') : jourDe(new Date().toISOString()));
-
-  route('GET', '/api/etat', () => ({ initialisee: clinique.estInitialisee() }));
-  route('POST', '/api/initialiser', ({ corps }) => {
-    clinique.initialiser(corps);
-    return clinique.connecter(corps.nom, corps.pin);
-  });
-  route('POST', '/api/connexion', ({ corps }) => clinique.connecter(corps.nom, corps.pin));
-  route('POST', '/api/deconnexion', ({ jeton }) => (clinique.deconnecter(jeton), { ok: true }));
-  route('GET', '/api/moi', ({ agent }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.public(agent)));
-  route('GET', '/api/referentiel', ({ agent }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.referentiel()));
-
-  route('GET', '/api/visites', ({ agent, q }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.visitesDuJour(jour(q)).map(({ actes, paiements, ...r }) => r)));
-  route('POST', '/api/visites', ({ agent, corps }) => clinique.ouvrirVisite(agent, corps));
-  route('GET', '/api/visites/:id', ({ agent, p }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.visite(p.id)));
-  route('POST', '/api/visites/:id/actes', ({ agent, p, corps }) => clinique.enregistrerActe(agent, p.id, corps));
-  route('POST', '/api/actes/:id/annuler', ({ agent, p, corps }) => clinique.annulerActe(agent, p.id, corps));
-  route('POST', '/api/visites/:id/paiements', ({ agent, p, corps }) => clinique.encaisser(agent, p.id, corps));
-  route('POST', '/api/visites/:id/cloturer', ({ agent, p, corps }) => clinique.cloturer(agent, p.id, corps));
-  route('GET', '/api/recus/:id', ({ agent, p }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.recu(p.id)));
-
-  // Le tableau de bord est visible par TOUS les agents connectés
-  route('GET', '/api/tableau', ({ agent, q }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.tableauDeBord(jour(q))));
-
-  route('POST', '/api/agents', ({ agent, corps }) => clinique.ajouterAgent(agent, corps));
-  route('POST', '/api/agents/:id', ({ agent, p, corps }) => clinique.modifierAgent(agent, p.id, corps));
-  route('POST', '/api/prestations', ({ agent, corps }) => clinique.ajouterPrestation(agent, corps));
-  route('POST', '/api/prestations/:id', ({ agent, p, corps }) => clinique.modifierPrestation(agent, p.id, corps));
-  route('POST', '/api/assurances', ({ agent, corps }) => (clinique.definirAssurance(agent, corps), { ok: true }));
-  route('POST', '/api/camera/cle', ({ agent }) => ({ cle: clinique.genererCleCamera(agent) }));
-  route('GET', '/api/integrite', ({ agent }) => (clinique.exiger(agent), clinique.journal.verifier()));
-
-  // Appelé par la caméra (page « caméra » ou caméra IP) à chaque entrée
-  route('POST', '/api/camera/passage', ({ req, corps }) => (clinique.passageCamera(req.headers['x-cle-camera'], corps), { ok: true }));
-
-  route('GET', '/api/export.csv', ({ agent, q }) => {
-    clinique.exiger(agent);
-    const lignes = [['Visite', 'Patient', 'Assurance', 'Total prestations', 'Part assurance', 'Part patient', 'Payé', 'Reste', 'Parcours', 'Clôture']];
-    for (const v of clinique.visitesDuJour(jour(q)))
-      lignes.push([v.id, v.nom, v.assurance, v.total, v.partAssurance, v.partPatient, v.paye, v.resteAPayer, v.parcours.map(x => x.service).join(' > '), v.cloture ? (v.cloture.motif || 'oui') : '']);
-    return { csv: lignes.map(l => l.map(c => `"${String(c).replaceAll('"', '""')}"`).join(';')).join('\r\n') };
-  });
+  const traiter = creerRoutes(clinique);
 
   async function lireCorps(req) {
     let s = '';
@@ -96,23 +53,12 @@ export function creerServeur({ fichier = path.join(ICI, 'donnees', 'journal.json
     }
     if (!url.pathname.startsWith('/api/')) return servirFichier(res, url.pathname);
 
-    for (const r of routes) {
-      const m = req.method === r.methode && url.pathname.match(r.re);
-      if (!m) continue;
-      try {
-        const corps = req.method === 'POST' ? await lireCorps(req) : {};
-        const resultat = await r.fn({ req, agent, jeton, corps, p: m.groups || {}, q: url.searchParams });
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify(resultat));
-      } catch (err) {
-        const code = err instanceof ErreurMetier ? err.code : 500;
-        if (code === 500) console.error(err);
-        res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ erreur: code === 500 ? 'Erreur interne du serveur' : err.message }));
-      }
-    }
-    res.writeHead(404, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ erreur: 'Adresse inconnue' }));
+    let corps = {};
+    try { if (req.method === 'POST') corps = await lireCorps(req); }
+    catch (err) { res.writeHead(err.code || 400, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ erreur: err.message })); }
+    const r = await traiter({ methode: req.method, chemin: url.pathname, query: url.searchParams, entetes: req.headers, corps, jeton });
+    res.writeHead(r.statut, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(r.corps));
   });
   return { serveur, clinique };
 }

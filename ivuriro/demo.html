@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique · Contrôle des recettes (démonstration)</title>
+<meta name="claude:search" content="Démonstration d'une application de contrôle des recettes d'une clinique : accueil des patients, saisie des actes par service, encaissement à la caisse avec reçu, et tableau de bord partagé qui compare les entrées comptées par la caméra aux visites enregistrées. Interface en français, sobre, à fond clair, avec cartes de chiffres, alertes et parcours de chaque patient.">
+<link rel="stylesheet" href="./public/style.css">
+<style>
+  #demo { background: #1d232b; color: #fff; padding: 8px 20px; font-size: 13px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  #demo b { color: #7dd3c0; }
+  #demo button { padding: 4px 10px; font-size: 13px; background: #fff; color: #1d232b; border-color: #fff; }
+  #demo .comptes { flex: 1; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "node:crypto": "./lib/navigateur/crypto.mjs",
+  "node:fs": "./lib/navigateur/fs.mjs",
+  "node:path": "./lib/navigateur/path.mjs"
+} }
+</script>
+</head>
+<body>
+<div id="demo">
+  <span class="comptes"><b>Démonstration.</b> Les données restent dans ce navigateur. Comptes (nom / PIN) :
+    Direction / 1234 · Aline (accueil) / 1111 · Dr Eric (consultation) / 1111 · Grace (laboratoire) / 1111 · Jean (caisse) / 1111</span>
+  <button id="demo-camera" title="Comme si la caméra de l'entrée voyait passer quelqu'un">+1 entrée caméra</button>
+  <button id="demo-raz">Remettre à zéro</button>
+</div>
+<header id="entete" hidden>
+  <strong class="marque">Clinique · Recettes</strong>
+  <nav id="menu"></nav>
+  <span id="qui"></span>
+  <button id="btn-deconnexion" class="discret">Déconnexion</button>
+</header>
+<main id="page"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+// Le serveur de la clinique tourne ici dans la page : mêmes règles, même
+// registre chaîné, mais un seul poste (ce navigateur).
+import fs, { effacerTout } from './lib/navigateur/fs.mjs';
+import { ouvrirClinique } from './lib/clinique.mjs';
+import { creerRoutes } from './lib/routes.mjs';
+
+const FICHIER = 'donnees/journal.jsonl', FICHIER_CLE = 'donnees/cle-camera';
+const ecouteurs = new Set();
+const clinique = ouvrirClinique(FICHIER, { apresAjout: ev => ecouteurs.forEach(f => f(ev)) });
+
+if (!clinique.estInitialisee()) {
+  // Jeu d'essai : une journée déjà commencée
+  const dir = clinique.agentDe(clinique.initialiser({ nom: 'Direction', pin: '1234' }) && clinique.connecter('Direction', '1234').jeton);
+  for (const [nom, role, service] of [['Aline', 'accueil'], ['Dr Eric', 'soins', 'Consultation'], ['Grace', 'soins', 'Laboratoire'], ['Jean', 'caisse']])
+    clinique.ajouterAgent(dir, { nom, pin: '1111', role, service });
+  const ag = n => clinique.agentDe(clinique.connecter(n, '1111').jeton);
+  const [acc, med, labo, cai] = ['Aline', 'Dr Eric', 'Grace', 'Jean'].map(ag);
+  const pr = debut => clinique.referentiel().prestations.find(p => p.nom.startsWith(debut)).id;
+  const cle = clinique.genererCleCamera(dir);
+  fs.writeFileSync(FICHIER_CLE, cle);
+  clinique.passageCamera(cle, { nombre: 4 });
+  const a = clinique.ouvrirVisite(acc, { nom: 'Uwase Marie', telephone: '078 000 0001', assurance: 'Mutuelle de santé', numeroAssure: 'MU-0042' });
+  clinique.enregistrerActe(med, a.id, { prestation: pr('Consultation générale') });
+  clinique.enregistrerActe(labo, a.id, { prestation: pr('Goutte') });
+  clinique.encaisser(cai, a.id, { montant: 650, mode: 'momo', reference: 'MP-DEMO-0001' });
+  clinique.cloturer(cai, a.id);
+  const b = clinique.ouvrirVisite(acc, { nom: 'Habimana Paul', assurance: 'Sans assurance' });
+  clinique.enregistrerActe(med, b.id, { prestation: pr('Consultation générale') });
+  clinique.enregistrerActe(labo, b.id, { prestation: pr('NFS') });
+  clinique.ouvrirVisite(acc, { nom: 'Mukamana Claire', assurance: 'RAMA (RSSB)', numeroAssure: 'RA-7781' });
+}
+
+const traiter = creerRoutes(clinique);
+const fetchReseau = window.fetch.bind(window);
+window.fetch = async (entree, init = {}) => {
+  const brut = typeof entree === 'string' ? entree : entree.url;
+  if (!brut.startsWith('/api/')) return fetchReseau(entree, init);
+  const url = new URL(brut, 'http://demo');
+  const entetes = Object.fromEntries(Object.entries(init.headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
+  const r = await traiter({
+    methode: init.method || 'GET', chemin: url.pathname, query: url.searchParams, entetes,
+    corps: init.body ? JSON.parse(init.body) : {}, jeton: (entetes.authorization || '').replace(/^Bearer /, ''),
+  });
+  return new Response(JSON.stringify(r.corps), { status: r.statut, headers: { 'Content-Type': 'application/json' } });
+};
+// Mises à jour en direct : remplace le flux du serveur
+window.EventSource = class {
+  constructor() { this.f = ev => this.onmessage?.({ data: ev.type }); ecouteurs.add(this.f); }
+  close() { ecouteurs.delete(this.f); }
+};
+
+document.getElementById('demo-camera').onclick = () => {
+  try { clinique.passageCamera(fs.readFileSync(FICHIER_CLE), { nombre: 1 }); }
+  catch { window.demander('La clé de la caméra a été changée dans Réglages : remettez la démonstration à zéro.', { saisie: false, bouton: 'Compris' }); }
+};
+document.getElementById('demo-raz').onclick = async () => {
+  if (!(await window.demander('Effacer toutes les données de la démonstration ?', { saisie: false, bouton: 'Effacer' }))) return;
+  effacerTout();
+  try { localStorage.removeItem('clinique.session'); } catch {}
+  location.hash = ''; location.reload();
+};
+
+await import('./public/app.js');
+</script>
+</body>
+</html>
