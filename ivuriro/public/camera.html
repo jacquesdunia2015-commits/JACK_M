@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caméra d'entrée — comptage</title>
+<title data-t-title="Caméra d'entrée — comptage">Caméra d'entrée — comptage</title>
 <link rel="stylesheet" href="/style.css">
 <style>
   .scene { position: relative; display: inline-block; max-width: 100%; }
@@ -14,33 +14,33 @@
 </head>
 <body>
 <main>
-  <h1>Caméra d'entrée — comptage des personnes</h1>
+  <div class="haut-carte"><h1 data-t="Caméra d'entrée — comptage des personnes">Caméra d'entrée — comptage des personnes</h1><span id="langue"></span></div>
   <div class="grille">
     <div class="carte">
       <div class="scene"><video id="video" autoplay muted playsinline width="640" height="480"></video><canvas id="calque" width="640" height="480"></canvas></div>
-      <p class="note">La caméra repère les personnes et compte celles qui franchissent la ligne dans le sens de l'entrée. Aucune image n'est enregistrée ni envoyée : seul le nombre d'entrées part au serveur.</p>
+      <p class="note" data-t="La caméra repère les personnes et compte celles qui franchissent la ligne dans le sens de l'entrée. Aucune image n'est enregistrée ni envoyée : seul le nombre d'entrées part au serveur.">La caméra repère les personnes et compte celles qui franchissent la ligne dans le sens de l'entrée. Aucune image n'est enregistrée ni envoyée : seul le nombre d'entrées part au serveur.</p>
     </div>
     <div class="carte">
-      <div class="lib note">Entrées comptées depuis l'ouverture de cette page</div>
+      <div class="lib note" data-t="Entrées comptées depuis l'ouverture de cette page">Entrées comptées depuis l'ouverture de cette page</div>
       <div class="grand" id="compte">0</div>
-      <p id="etat" class="note">Arrêtée.</p>
-      <label>Clé de la caméra (Réglages → Caméra d'entrée)</label><input id="cle" type="password">
-      <label>Caméra</label><select id="source"></select>
-      <label>Position de la ligne (%)</label><input id="ligne" type="range" min="10" max="90" value="50">
-      <label>Sens de l'entrée</label>
+      <p id="etat" class="note" data-t="Arrêtée.">Arrêtée.</p>
+      <label data-t="Clé de la caméra (Réglages → Caméra d'entrée)">Clé de la caméra (Réglages → Caméra d'entrée)</label><input id="cle" type="password">
+      <label data-t="Caméra">Caméra</label><select id="source"></select>
+      <label data-t="Position de la ligne (%)">Position de la ligne (%)</label><input id="ligne" type="range" min="10" max="90" value="50">
+      <label data-t="Sens de l'entrée">Sens de l'entrée</label>
       <select id="sens">
-        <option value="bas">Du haut vers le bas de l'image</option>
-        <option value="haut">Du bas vers le haut de l'image</option>
-        <option value="droite">De gauche à droite</option>
-        <option value="gauche">De droite à gauche</option>
+        <option value="bas" data-t="Du haut vers le bas de l'image">Du haut vers le bas de l'image</option>
+        <option value="haut" data-t="Du bas vers le haut de l'image">Du bas vers le haut de l'image</option>
+        <option value="droite" data-t="De gauche à droite">De gauche à droite</option>
+        <option value="gauche" data-t="De droite à gauche">De droite à gauche</option>
       </select>
-      <div class="actions"><button id="demarrer">Démarrer</button></div>
-      <p class="note">Le modèle de détection (COCO-SSD) est téléchargé une fois depuis Internet au démarrage.</p>
+      <div class="actions"><button id="demarrer" data-t="Démarrer">Démarrer</button></div>
+      <p class="note" data-t="Le modèle de détection (COCO-SSD) est téléchargé une fois depuis Internet au démarrage.">Le modèle de détection (COCO-SSD) est téléchargé une fois depuis Internet au démarrage.</p>
     </div>
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
-<script src="/camera.js"></script>
+<script src="/camera.js" type="module"></script>
 </body>
 </html>

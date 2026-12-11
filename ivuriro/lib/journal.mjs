@@ -82,6 +82,9 @@ function appliquer(e, ev) {
   }
 }
 
+/** Remplace les {repères} d'un modèle de message par leurs valeurs. */
+export const remplir = (m, p = {}) => String(m).replace(/\{(\w+)\}/g, (x, k) => (k in p ? p[k] : x));
+
 export function ouvrirJournal(fichier, { apresAjout } = {}) {
   const etat = etatVide();
   let seq = 0;
@@ -117,27 +120,28 @@ export function ouvrirJournal(fichier, { apresAjout } = {}) {
 
   /** Relit le fichier et vérifie que la chaîne d'empreintes est intacte. */
   function verifier() {
-    if (!fichier || !fs.existsSync(fichier)) return { ok: true, lignes: 0, anomalies: [] };
+    if (!fichier || !fs.existsSync(fichier)) return { ok: true, lignes: 0, anomalies: [], details: [] };
     const lignes = fs.readFileSync(fichier, 'utf8').split('\n').filter(Boolean);
-    const anomalies = [];
+    const anomalies = [], details = [];
+    const noter = (cle, params = {}) => { details.push({ cle, params }); anomalies.push(remplir(cle, params)); };
     let p = '0';
     lignes.forEach((ligne, i) => {
       let ev;
-      try { ev = JSON.parse(ligne); } catch { anomalies.push(`Ligne ${i + 1} illisible`); return; }
+      try { ev = JSON.parse(ligne); } catch { noter('Ligne {n} illisible', { n: i + 1 }); return; }
       const { hash, ...reste } = ev;
-      if (reste.seq !== i + 1) anomalies.push(`Ligne ${i + 1} : numérotation rompue (ligne supprimée ?)`);
-      if (reste.prec !== p) anomalies.push(`Ligne ${i + 1} : ne suit pas la ligne précédente`);
-      if (empreinte(reste) !== hash) anomalies.push(`Ligne ${i + 1} : modifiée après son enregistrement`);
+      if (reste.seq !== i + 1) noter('Ligne {n} : numérotation rompue (ligne supprimée ?)', { n: i + 1 });
+      if (reste.prec !== p) noter('Ligne {n} : ne suit pas la ligne précédente', { n: i + 1 });
+      if (empreinte(reste) !== hash) noter('Ligne {n} : modifiée après son enregistrement', { n: i + 1 });
       p = hash;
     });
     const dernier = lignes.length;
     let attendu = seq;
     if (fs.existsSync(sceau)) {
-      try { attendu = Math.max(attendu, JSON.parse(fs.readFileSync(sceau, 'utf8')).seq); } catch { anomalies.push('Sceau du registre illisible'); }
+      try { attendu = Math.max(attendu, JSON.parse(fs.readFileSync(sceau, 'utf8')).seq); } catch { noter('Sceau du registre illisible'); }
     }
-    if (dernier < attendu) anomalies.push(`Le registre devrait compter ${attendu} opérations, il n'en compte que ${dernier} : les dernières ont été supprimées`);
-    else if (fs.existsSync(sceau) && JSON.parse(fs.readFileSync(sceau, 'utf8')).hash !== p) anomalies.push('La dernière opération ne correspond pas au sceau');
-    return { ok: anomalies.length === 0, lignes: lignes.length, anomalies };
+    if (dernier < attendu) noter('Le registre devrait compter {attendu} opérations, il n\'en compte que {dernier} : les dernières ont été supprimées', { attendu, dernier });
+    else if (fs.existsSync(sceau) && JSON.parse(fs.readFileSync(sceau, 'utf8')).hash !== p) noter('La dernière opération ne correspond pas au sceau');
+    return { ok: anomalies.length === 0, lignes: lignes.length, anomalies, details };
   }
 
   /** Contenu complet du registre, pour une sauvegarde. */

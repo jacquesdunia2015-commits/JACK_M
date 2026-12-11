@@ -75,3 +75,10 @@ tr.annule td { text-decoration: line-through; color: var(--doux); }
 .dialogue { border: 1px solid var(--bord); border-radius: 10px; padding: 20px; max-width: 420px; width: calc(100% - 32px); }
 .dialogue::backdrop { background: rgba(0,0,0,.35); }
 .dialogue p { margin: 0 0 8px; }
+
+/* Choix de la langue */
+.langues { display: inline-flex; gap: 2px; }
+.langues button { padding: 3px 7px; font-size: 12px; font-weight: 600; background: #fff; color: var(--accent); border: 1px solid var(--bord); }
+.langues button.actif { background: var(--accent); color: #fff; border-color: var(--accent); }
+.haut-carte { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+@media print { .langues { display: none !important; } }

@@ -1,6 +1,9 @@
 // Compteur d'entrées : détection de personnes + suivi simple de leur centre.
 // Une personne est comptée quand son centre franchit la ligne dans le sens choisi.
+import { t, locale, choixLangue, traduirePage } from './i18n.js';
 const $ = s => document.querySelector(s);
+choixLangue($('#langue')); traduirePage();
+document.addEventListener('langue', () => { traduirePage(); listerCameras().catch(() => {}); });
 const video = $('#video'), calque = $('#calque'), ctx = calque.getContext('2d');
 const reglages = JSON.parse(localStorage.getItem('camera.reglages') || '{}');
 for (const k of ['cle', 'ligne', 'sens']) if (reglages[k]) $('#' + k).value = reglages[k];
@@ -11,7 +14,7 @@ let modele = null, pistes = [], prochainId = 1, compte = 0, enAttente = 0;
 
 async function listerCameras() {
   const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
-  $('#source').innerHTML = cams.map((c, i) => `<option value="${c.deviceId}">${c.label || 'Caméra ' + (i + 1)}</option>`).join('');
+  $('#source').innerHTML = cams.map((c, i) => `<option value="${c.deviceId}">${c.label || t('Caméra {n}', { n: i + 1 })}</option>`).join('');
   if (reglages.source && cams.some(c => c.deviceId === reglages.source)) $('#source').value = reglages.source;
 }
 
@@ -23,11 +26,11 @@ async function envoyer() {
   const n = Math.min(enAttente, 50);
   try {
     const r = await fetch('/api/camera/passage', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Cle-Camera': $('#cle').value }, body: JSON.stringify({ nombre: n, lieu: 'entrée' }) });
-    if (r.status === 401) return etat('Clé refusée par le serveur : vérifiez-la.');
+    if (r.status === 401) return etat(t('Clé refusée par le serveur : vérifiez-la.'));
     if (!r.ok) throw new Error();
     enAttente -= n;
-    etat(`En marche. Dernier envoi : ${new Date().toLocaleTimeString('fr-FR')}`);
-  } catch { etat(`Serveur injoignable : ${enAttente} entrée(s) en attente d'envoi.`); }
+    etat(t('En marche. Dernier envoi : {heure}', { heure: new Date().toLocaleTimeString(locale()) }));
+  } catch { etat(t('Serveur injoignable : {n} entrée(s) en attente d\'envoi.', { n: enAttente })); }
 }
 setInterval(envoyer, 3000);
 
@@ -76,19 +79,19 @@ async function boucle() {
 }
 
 $('#demarrer').onclick = async () => {
-  if (!$('#cle').value) return etat('Collez d\'abord la clé de la caméra.');
+  if (!$('#cle').value) return etat(t('Collez d\'abord la clé de la caméra.'));
   $('#demarrer').disabled = true; sauver();
   try {
-    etat('Ouverture de la caméra…');
+    etat(t('Ouverture de la caméra…'));
     const flux = await navigator.mediaDevices.getUserMedia({ video: { deviceId: $('#source').value || undefined, width: 640, height: 480 } });
     video.srcObject = flux; await video.play();
     calque.width = video.videoWidth || 640; calque.height = video.videoHeight || 480;
     await listerCameras();
-    etat('Chargement du modèle de détection…');
-    if (typeof cocoSsd === 'undefined') throw new Error('Modèle indisponible : vérifiez la connexion Internet.');
+    etat(t('Chargement du modèle de détection…'));
+    if (typeof cocoSsd === 'undefined') throw new Error(t('Modèle indisponible : vérifiez la connexion Internet.'));
     modele ||= await cocoSsd.load({ base: 'lite_mobilenet_v2' });
-    etat('En marche.');
+    etat(t('En marche.'));
     boucle();
-  } catch (e) { etat('Erreur : ' + e.message); $('#demarrer').disabled = false; }
+  } catch (e) { etat(t('Erreur : {message}', { message: e.message })); $('#demarrer').disabled = false; }
 };
 listerCameras().catch(() => {});

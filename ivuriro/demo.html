@@ -23,16 +23,17 @@
 </head>
 <body>
 <div id="demo">
-  <span class="comptes"><b>Démonstration, sans mot de passe.</b> Qui utilise ce poste ?
+  <span class="comptes"><b data-t="Démonstration, sans mot de passe.">Démonstration, sans mot de passe.</b> <span data-t="Qui utilise ce poste ?">Qui utilise ce poste ?</span>
     <span id="comptes"></span></span>
-  <button id="demo-camera" title="Comme si la caméra de l'entrée voyait passer quelqu'un">+1 entrée caméra</button>
-  <button id="demo-raz">Remettre à zéro</button>
+  <button id="demo-camera" title="Comme si la caméra de l'entrée voyait passer quelqu'un" data-t="+1 entrée caméra">+1 entrée caméra</button>
+  <button id="demo-raz" data-t="Remettre à zéro">Remettre à zéro</button>
 </div>
 <header id="entete" hidden>
-  <strong class="marque">Clinique · Recettes</strong>
+  <strong class="marque" data-t="Clinique · Recettes">Clinique · Recettes</strong>
   <nav id="menu"></nav>
   <span id="qui"></span>
-  <button id="btn-deconnexion" class="discret">Déconnexion</button>
+  <span id="langue"></span>
+  <button id="btn-deconnexion" class="discret" data-t="Déconnexion">Déconnexion</button>
 </header>
 <main id="page"></main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -89,16 +90,20 @@ window.EventSource = class {
 };
 
 // Connexion en un clic : remplit le nom et le PIN, puis valide
-const COMPTES = [['Direction', '1234', 'direction'], ['Aline', '1111', 'accueil'], ['Dr Eric', '1111', 'consultation'], ['Grace', '1111', 'laboratoire'], ['Jean', '1111', 'caisse']];
+const { t } = await import('./public/i18n.js');
+const COMPTES = [['Direction', '1234', 'Direction'], ['Aline', '1111', 'Accueil'], ['Dr Eric', '1111', 'Consultation'], ['Grace', '1111', 'Laboratoire'], ['Jean', '1111', 'Caisse']];
 const zoneComptes = document.getElementById('comptes');
+const boutons = [];
+document.addEventListener('langue', () => boutons.forEach(f => f()));
 for (const [nom, pin, role] of COMPTES) {
   const b = document.createElement('button');
-  b.textContent = `${nom} · ${role}`;
+  const libeller = () => (b.textContent = nom === role ? t(nom) : `${nom} · ${t(role)}`);
+  libeller(); boutons.push(libeller);
   b.onclick = async () => {
     try { localStorage.removeItem('clinique.session'); } catch {}
     const r = await fetch('/api/connexion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom, pin }) });
     const s = await r.json();
-    if (!r.ok) return window.demander(s.erreur, { saisie: false, bouton: 'OK' });
+    if (!r.ok) return window.demander(s.cle ? t(s.cle, s.params) : s.erreur, { saisie: false, bouton: 'OK' });
     window.connecteDemo(s);
   };
   zoneComptes.append(b);
@@ -106,10 +111,10 @@ for (const [nom, pin, role] of COMPTES) {
 
 document.getElementById('demo-camera').onclick = () => {
   try { clinique.passageCamera(fs.readFileSync(FICHIER_CLE), { nombre: 1 }); }
-  catch { window.demander('La clé de la caméra a été changée dans Réglages : remettez la démonstration à zéro.', { saisie: false, bouton: 'Compris' }); }
+  catch { window.demander(t('La clé de la caméra a été changée dans Réglages : remettez la démonstration à zéro.'), { saisie: false, bouton: t('Compris') }); }
 };
 document.getElementById('demo-raz').onclick = async () => {
-  if (!(await window.demander('Effacer toutes les données de la démonstration ?', { saisie: false, bouton: 'Effacer' }))) return;
+  if (!(await window.demander(t('Effacer toutes les données de la démonstration ?'), { saisie: false, bouton: t('Effacer') }))) return;
   effacerTout();
   try { localStorage.removeItem('clinique.session'); } catch {}
   location.hash = ''; location.reload();

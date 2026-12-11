@@ -19,7 +19,9 @@ export function creerRoutes(clinique, { codeInstallation = null, maintenant = ()
       const e = echecs.get(c);
       if (e?.jusqua > maintenant()) {
         const sec = Math.ceil((e.jusqua - maintenant()) / 1000);
-        throw new ErreurMetier(`Trop d'essais incorrects : réessayez dans ${sec < 90 ? sec + ' secondes' : Math.ceil(sec / 60) + ' minutes'}`, 429);
+        throw sec < 90
+          ? new ErreurMetier('Trop d\'essais incorrects : réessayez dans {n} secondes', 429, { n: sec })
+          : new ErreurMetier('Trop d\'essais incorrects : réessayez dans {n} minutes', 429, { n: Math.ceil(sec / 60) });
       }
     }
   }
@@ -43,7 +45,10 @@ export function creerRoutes(clinique, { codeInstallation = null, maintenant = ()
       if (err.code === 401 || err.code === 403) {
         noterEchec(...cles);
         const reste = Math.min(...cles.map(c => maxPour(c) - (echecs.get(c)?.n || 0)));
-        if (reste > 0 && reste < ESSAIS_MAX - 1) err.message += ` (encore ${reste} essai${reste > 1 ? 's' : ''})`;
+        if (reste > 0 && reste < ESSAIS_MAX - 1) {
+          err.message += ` (encore ${reste} essai${reste > 1 ? 's' : ''})`;
+          err.essais = reste;
+        }
       }
       throw err;
     }
@@ -113,9 +118,10 @@ export function creerRoutes(clinique, { codeInstallation = null, maintenant = ()
       } catch (err) {
         const code = err instanceof ErreurMetier ? err.code : 500;
         if (code === 500) console.error(err);
-        return { statut: code, corps: { erreur: code === 500 ? 'Erreur interne' : err.message } };
+        if (code === 500) return { statut: 500, corps: { erreur: 'Erreur interne', cle: 'Erreur interne' } };
+        return { statut: code, corps: { erreur: err.message, cle: err.cle, params: err.params, essais: err.essais } };
       }
     }
-    return { statut: 404, corps: { erreur: 'Adresse inconnue' } };
+    return { statut: 404, corps: { erreur: 'Adresse inconnue', cle: 'Adresse inconnue' } };
   };
 }

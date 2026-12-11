@@ -69,7 +69,7 @@ export function creerServeur({
 
     let corps = {};
     try { if (req.method === 'POST') corps = await lireCorps(req); }
-    catch (err) { res.writeHead(err.code || 400, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ erreur: err.message })); }
+    catch (err) { res.writeHead(err.code || 400, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ erreur: err.message, cle: err.cle, params: err.params })); }
     const r = await traiter({ methode: req.method, chemin: url.pathname, query: url.searchParams, entetes: req.headers, corps, jeton, ip: ipDe(req) });
     res.writeHead(r.statut, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(r.corps));

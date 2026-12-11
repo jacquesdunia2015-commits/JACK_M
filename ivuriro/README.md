@@ -105,7 +105,21 @@ Elle **compte** les personnes. Elle ne les reconnaît pas et n'enregistre aucune
    `https://VOTRE-ADRESSE.onrender.com/camera.html` (en ligne), ou bien
    `http://localhost:8080/camera.html` sur l'ordinateur serveur (installation locale) :
    les navigateurs n'autorisent la caméra qu'en HTTPS ou sur `localhost`. Coller la clé.
-3. Placer la ligne rouge en travers du passage, choisir le sens de l'entrée, puis cliquer sur **Démarrer**.
+3. Choisir la caméra dans la liste (webcam intégrée ou USB), cliquer sur **Démarrer**
+   et accepter quand le navigateur demande l'autorisation d'utiliser la caméra.
+4. Placer la ligne en travers du passage, puis choisir le sens de l'entrée
+   (par exemple « du haut vers le bas » si les gens avancent vers la caméra).
+5. Faire un essai : passer soi-même la porte. Le compteur de la page monte de 1,
+   et « Entrées vues par la caméra » aussi sur le tableau de bord.
+
+La page retient la clé et les réglages : les jours suivants, il suffit de la rouvrir
+et de cliquer sur **Démarrer**. Conseils :
+
+- placer la caméra en hauteur (environ 2 m), au-dessus ou à côté de la porte, dans un endroit bien éclairé ;
+- ne cadrer que le passage, pas la salle d'attente, où des personnes bougent sans entrer ;
+- laisser l'ordinateur allumé, la page ouverte, et désactiver la mise en veille.
+
+La caméra ne fonctionne pas dans la démonstration sur claude.ai : son cadre bloque la webcam.
 
 Au premier démarrage, la page télécharge le modèle de détection de personnes
 (TensorFlow COCO-SSD) depuis Internet. Si le serveur ne répond pas, les entrées
@@ -119,6 +133,21 @@ curl -X POST http://SERVEUR:8080/api/camera/passage \
   -H "Content-Type: application/json" -H "X-Cle-Camera: VOTRE_CLE" \
   -d '{"nombre": 1}'
 ```
+
+## Langues
+
+L'interface existe en **kinyarwanda**, en **anglais** et en **français** : boutons
+**RW · EN · FR** en haut de chaque écran, sur la page de connexion et sur la page caméra.
+Chaque poste garde sa langue. Au premier lancement, c'est la langue du navigateur qui est choisie.
+
+Les messages d'erreur et les alertes du tableau de bord sont traduits aussi. Le
+serveur envoie la phrase française et ses valeurs, puis le navigateur les traduit.
+Les données saisies (noms des patients, des prestations, des assurances) restent
+telles qu'elles ont été écrites.
+
+Toutes les phrases se trouvent dans `public/i18n.js`. **La traduction en kinyarwanda
+doit être relue** par un membre du personnel : il suffit de corriger les phrases de
+ce fichier. Un test vérifie qu'aucune phrase ne manque dans une langue.
 
 ## Vérifications automatiques
 
@@ -135,7 +164,8 @@ Les tests couvrent les points suivants :
 - les annulations ;
 - le refus de payer deux fois avec la même référence ;
 - la détection d'une ligne du registre modifiée ou supprimée ;
-- l'API.
+- l'API ;
+- la présence de chaque phrase en anglais et en kinyarwanda.
 
 ## Limites de cette première version
 

@@ -2,7 +2,7 @@
 // sont calculés, et quelles anomalies remontent sur le tableau de bord.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { ouvrirJournal, hacherPin, pinCorrect, jourDe, FUSEAU } from './journal.mjs';
+import { ouvrirJournal, hacherPin, pinCorrect, jourDe, FUSEAU, remplir } from './journal.mjs';
 
 export const ROLES = {
   admin: 'Direction',
@@ -30,10 +30,12 @@ const ASSURANCES_DEPART = [
   ['Sans assurance', 0], ['Mutuelle de santé', 90], ['RAMA (RSSB)', 85], ['MMI', 85], ['Autre assurance', 80],
 ];
 
+// Le message est un modèle en français ({repère} pour les valeurs) : il sert
+// aussi de clé de traduction côté navigateur (public/i18n.js).
 export class ErreurMetier extends Error {
-  constructor(msg, code = 400) { super(msg); this.code = code; }
+  constructor(cle, code = 400, params = {}) { super(remplir(cle, params)); this.code = code; this.cle = cle; this.params = params; }
 }
-const refus = (m, c) => { throw new ErreurMetier(m, c); };
+const refus = (m, c = 400, p) => { throw new ErreurMetier(m, c, p); };
 const nouvelId = () => crypto.randomUUID();
 const texte = x => String(x ?? '').trim();
 
@@ -231,7 +233,7 @@ export function ouvrirClinique(fichier, options = {}) {
     if (reference && [...e.paiements.values()].some(p => p.reference === reference && p.mode === mode))
       refus('Cette référence de transaction a déjà servi pour un autre paiement');
     const r = resume(v);
-    if (montant > r.resteAPayer) refus(`Montant supérieur à ce que doit le patient (${r.resteAPayer} RWF)`);
+    if (montant > r.resteAPayer) refus('Montant supérieur à ce que doit le patient ({montant} RWF)', 400, { montant: r.resteAPayer });
     const d = { id: nouvelId(), visite: v.id, montant, mode, reference, recu: e.compteurs.recu + 1 };
     journal.ajouter('paiement.recu', d, auteur.id, at);
     return { recu: recu(d.id), visite: resume(v) };
@@ -243,7 +245,7 @@ export function ouvrirClinique(fichier, options = {}) {
     if (v.cloture) refus('Cette visite est déjà clôturée');
     const r = resume(v);
     if (r.resteAPayer > 0 && texte(motif).length < 3)
-      refus(`Le patient doit encore ${r.resteAPayer} RWF : indiquez pourquoi vous clôturez sans paiement complet`);
+      refus('Le patient doit encore {montant} RWF : indiquez pourquoi vous clôturez sans paiement complet', 400, { montant: r.resteAPayer });
     journal.ajouter('visite.cloturee', { visite: v.id, motif: texte(motif) || null, impaye: Math.max(r.resteAPayer, 0) }, auteur.id);
     return resume(v);
   }
@@ -322,21 +324,25 @@ export function ouvrirClinique(fichier, options = {}) {
     }
 
     const alertes = [];
+    const alerte = (niveau, v, cle, params = {}) => {
+      if (v) params = { id: v.id, nom: v.nom, ...params };
+      alertes.push({ niveau, ...(v && { visite: v.id }), cle, params, message: remplir(cle, params) });
+    };
     const DEUX_HEURES = 2 * 3600e3;
     if (camera > visites.length)
-      alertes.push({ niveau: 'grave', message: `La caméra a compté ${camera} entrées, mais l'accueil n'a enregistré que ${visites.length} visites : ${camera - visites.length} personne(s) non enregistrée(s).` });
+      alerte('grave', null, 'La caméra a compté {camera} entrées, mais l\'accueil n\'a enregistré que {visites} visites : {ecart} personne(s) non enregistrée(s).', { camera, visites: visites.length, ecart: camera - visites.length });
     for (const v of visites) {
       const valides = v.actes.filter(a => !a.annulation);
       if (v.cloture?.impaye > 0)
-        alertes.push({ niveau: 'grave', visite: v.id, message: `${v.id} (${v.nom}) clôturée avec ${v.cloture.impaye} RWF impayés. Motif : « ${v.cloture.motif} » — ${v.cloture.par}` });
+        alerte('grave', v, '{id} ({nom}) clôturée avec {montant} RWF impayés. Motif : « {motif} » — {par}', { montant: v.cloture.impaye, motif: v.cloture.motif, par: v.cloture.par });
       else if (!v.cloture && v.resteAPayer > 0 && maintenant - new Date(valides.at(-1)?.at || v.at) > DEUX_HEURES)
-        alertes.push({ niveau: 'attention', visite: v.id, message: `${v.id} (${v.nom}) : ${v.resteAPayer} RWF de soins non payés depuis plus de 2 heures.` });
+        alerte('attention', v, '{id} ({nom}) : {montant} RWF de soins non payés depuis plus de 2 heures.', { montant: v.resteAPayer });
       if (!v.cloture && valides.length === 0 && maintenant - new Date(v.at) > DEUX_HEURES)
-        alertes.push({ niveau: 'attention', visite: v.id, message: `${v.id} (${v.nom}) enregistré(e) à l'accueil, mais aucun acte saisi depuis 2 heures.` });
+        alerte('attention', v, '{id} ({nom}) enregistré(e) à l\'accueil, mais aucun acte saisi depuis 2 heures.');
       if (v.resteAPayer < 0)
-        alertes.push({ niveau: 'attention', visite: v.id, message: `${v.id} (${v.nom}) a payé ${-v.resteAPayer} RWF de trop : à rembourser.` });
+        alerte('attention', v, '{id} ({nom}) a payé {montant} RWF de trop : à rembourser.', { montant: -v.resteAPayer });
       for (const a of v.actes) if (a.annulation)
-        alertes.push({ niveau: 'info', visite: v.id, message: `${a.annulation.par} a annulé « ${a.nom} » (${a.total} RWF) sur ${v.id}. Motif : « ${a.annulation.motif} »` });
+        alerte('info', v, '{par} a annulé « {acte} » ({montant} RWF) sur {id}. Motif : « {motif} »', { par: a.annulation.par, acte: a.nom, montant: a.total, motif: a.annulation.motif });
     }
 
     const somme = (t, k) => t.reduce((s, x) => s + x[k], 0);
