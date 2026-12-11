@@ -1,0 +1,550 @@
+0|Household budget
+1|Income, household spending and savings for your projects, calculated automatically.
+2|Language
+3|Currency
+4|Saved on this device
+5|See subscription
+6|Income per month
+7|Spending per month
+8|Left to save
+9|Overview
+10|Budget
+11|Journal
+12|Savings
+13|Debts
+14|Advice
+15|Subscription
+16|The amounts shown are an example. Replace them with your own, or start from an empty budget.
+17|Start with an empty budget
+18|What you can save each month
+19|Savings goal
+20|Financial health
+21|Tip of the day
+22|All tips
+23|Where your monthly income goes
+24|Each line as a percentage of your income; the last one, in brick red, is what is left for savings.
+25|Totals by period
+26|Per day
+27|Per month
+28|Per quarter
+29|Per year
+30|Your income
+31|Salary, houses you rent out, business or any other money coming in. Choose how often: the app converts everything into a monthly amount.
+32|Source
+33|Type
+34|Member
+35|Amount
+36|How often
+37|Total income
+38|Add income
+39|Budget for two: fair sharing
+40|Each person pays toward household costs according to what they earn. It is the method that avoids the most arguments when incomes differ.
+41|Your spending
+42|Daily spending (food, water, transport), monthly (rent, domestic workers, electricity), quarterly (school fees) or yearly (travel).
+43|Category
+44|Details
+45|Total spending
+46|Add spending
+47|Record a purchase
+48|Date
+49|Description
+50|Market, airtime, taxi…
+51|Add to journal
+52|Month shown
+53|Spent this month
+54|spent
+55|planned in budget
+56|left
+57|This month's actual spending compared with each category's monthly budget.
+58|Your savings over 1, 3 and 5 years
+59|Enter what you really saved in the first two months: the app takes the average and projects the rest.
+60|Savings already available
+61|Savings in month 1
+62|Savings in month 2
+63|Annual return (%)
+64|Yearly increase in savings (%)
+65|Use my calculated saving capacity
+66|Savings growth over 5 years
+67|End of year
+68|Paid in (with starting amount)
+69|Interest
+70|Total savings
+71|Share your savings between your projects
+72|Give each project a percentage of your monthly savings and a target amount: the app calculates what goes to each and how long it takes to reach it.
+73|Project
+74|Share (%)
+75|Target amount
+76|After 5 years
+77|Reached in
+78|Total
+79|Add a project
+80|Emergency fund = 3 months of spending
+81|Backup
+82|Copy your data to keep it elsewhere, or paste a backup to restore it.
+83|Data in JSON format
+84|Copy my data
+85|Restore from pasted text
+86|Debts and loans
+87|Write down the money you owe and the money owed to you, even within the family. What is written is not forgotten.
+88|Person or organisation
+89|Bank, cousin, cooperative…
+90|Direction
+91|I owe
+92|Owed to me
+93|Due date
+94|Add
+95|Person
+96|Settled
+97|Debt summary
+98|I owe
+99|owed to me
+100|balance
+101|Advice for managing household money well
+102|Simple, proven rules to apply one at a time. Open a topic.
+103|Your subscription
+104|Household budget, monthly plan
+105|Unlimited income and spending, by day, month, quarter or year
+106|Journal of daily spending
+107|Recommended savings, projects and projections over 1, 3 and 5 years
+108|Works without internet, on phone, tablet and computer
+109|Subscribe
+110|Restore my subscription
+111|Cancel any time from Google Play or the App Store (Settings, Subscriptions). The subscription renews every month unless cancelled at least 24 hours before the end of the period.
+112|Install the app
+113|An icon on your home screen, opens full screen, works offline.
+114|Install in one tap
+115|App installed
+116|Android (Chrome)
+117|Tap “Install in one tap” above, or the ⋮ menu then “Install app”.
+118|Confirm: the icon appears on your home screen.
+119|iPhone and iPad (Safari)
+120|Tap the Share button (square with an arrow).
+121|Choose “Add to Home Screen”, then “Add”.
+122|Computer (Chrome, Edge)
+123|Click the install icon on the right of the address bar, or “Install in one tap”.
+124|User guide
+125|· Benchmark used: the 50/30/20 rule (needs, wants, savings). Average month = 30.4 days. Projections are estimates, with no guaranteed return.
+126|Your free trial has ended
+127|Your data stays visible. To keep editing it and adding spending, take the monthly subscription.
+128|Later
+129|Undo
+130|per day
+131|per week
+132|per month
+133|per quarter
+134|per half-year
+135|per year
+136|Food
+137|Drinking water
+138|Communication
+139|Electricity
+140|Rent / housing
+141|Domestic workers
+142|School fees
+143|Clothing
+144|Transport
+145|Health
+146|Travel
+147|Help to family
+148|Charity / people in need
+149|Other spending
+150|Me
+151|Spouse
+152|Other member
+153|Salary
+154|Rent received
+155|Business
+156|Other
+157|Rented-out house
+158|Small shop
+159|Savings cooperative
+160|Market and cooking
+161|Drinking water
+162|Airtime and internet
+163|Bill
+164|House rent
+165|2 domestic workers
+166|3 children
+167|Family clothes
+168|Taxi and fuel
+169|Care and medicine
+170|Holidays
+171|Parents
+172|People in need
+173|Market
+174|Taxi
+175|Water cans
+176|Bread and milk
+177|Airtime
+178|Pharmacy
+179|Top-up
+180|Emergency fund
+181|Start a business
+182|Studies
+183|Vehicle
+184|House
+185|Saved in your account
+186|Saved on this device only
+187|Account unreachable, saved on this device
+188|Household member
+189|Delete
+190|No income yet. Add your salary, rent received or business.
+191|No spending yet.
+192|Share as a percentage
+193|No project yet.
+194|Income deleted
+195|Spending deleted
+196|Project deleted
+197|{n} years
+198|{n} year
+199|never (zero share)
+200|{n} months
+201|more than 50 years
+202|Paid in by you (dark)
+203|interest (brick)
+204|Nothing recorded this month.
+205|Spent in {m}
+206|No data.
+207|Your spending is higher than your income
+208|Start by entering your income in the Budget tab.
+209|{x} is missing each month. Reduce your spending before you can save.
+210|That is {p} of your income. Recommended savings at {t}: {m} per month, {y} per year.
+211|To reach {t}, you need to free up {x} per month.
+212|Idea: {l}.
+213|You are {x} per month above the goal: save this extra too, it speeds up your projects.
+214|Below 10%, savings stay fragile: aim for 10% first ({x}), then go higher.
+215|Housing takes {p} of income; above 30% it weighs on savings.
+216|First set aside an emergency fund of 3 to 6 months of spending: {a} to {b}.
+217|At {m} per month starting from {d}, you will have about {a} in 1 year, {b} in 3 years and {c} in 5 years.
+218|At {m} per month, you will have about {a} in 1 year, {b} in 3 years and {c} in 5 years.
+219|Possible savings
+220|Income
+221|Spending
+222|Recommended savings ({t})
+223|Average used: {x} per month
+224|No amount entered: calculated capacity used ({x} per month)
+225|In 5 years, your savings can reach {x}
+226|after 1 year
+227|after 3 years
+228|after 5 years
+229|Year {n}
+230|(must total 100%)
+231|Example cleared
+232|Copied.
+233|Text selected: copy it with Ctrl+C.
+234|Data restored.
+235|Text not recognised: paste a backup copied from this app.
+236|{p} of income
+237|/ month
+238|Each person pays their share into the common pot (last column); what is left serves for personal money and savings.
+239|Enter your income to get your score.
+240|Save at least 20% of your income.
+241|Build an emergency fund of 3 months of spending ({x}).
+242|Bring housing below 30% of income.
+243|Pay off your debts, smallest first.
+244|This month, your actual spending is ahead of the planned pace.
+245|Record today's spending in the Journal.
+246|Financial health: {l}
+247|needs fixing
+248|To gain points: {x}
+249|All indicators are green. Keep it up.
+250|No debts recorded. Well done, or add one above.
+251|Your debts equal {p} of a month's income. Pay off the smallest first: each debt cleared frees money for the next.
+252|Kindly remind people who owe you of the due dates, in writing (SMS, WhatsApp).
+253|Only lend to family what you would accept to lose; otherwise, plan a “Help to family” line in your budget instead.
+254|Debt deleted
+255|Budget basics
+256|Pay yourself first: on payday, put savings aside before any other spending.
+257|Write down all your spending for 30 days. Small outflows (airtime, taxi, drinks) often make up 15 to 25% of the budget without anyone noticing.
+258|Follow the 50/30/20 rule: 50% for needs, 30% for wants, 20% for savings and debts.
+259|Before an unplanned purchase, wait 48 hours. If the urge has passed, it was a want, not a need.
+260|Buy basic goods (rice, oil, soap, flour) in bulk when prices are low.
+261|Redo your budget at the start of each month, in 15 minutes.
+262|Saving without pain
+263|First build an emergency fund of 3 to 6 months of spending: it protects against illness, job loss or repairs.
+264|Keep savings in a separate account that is hard to access (savings account, locked mobile money savings).
+265|With every pay rise, save at least half of the increase.
+266|Give each project a name, an amount and a date: “Motorbike, $1,500, in 18 months”. A precise goal motivates.
+267|Savings groups (likelemba, chilimba) help with discipline: choose trusted members and write down the rules.
+268|Start small: 5% is better than nothing. Increase by 1% each month.
+269|Debts and credit
+270|Never borrow to consume (parties, phone, clothes). Borrow only for what earns money or protects you.
+271|Total repayments should not exceed 30% of your monthly income.
+272|Snowball method: pay the minimum everywhere, and everything else on the smallest debt. Once it is cleared, move to the next.
+273|Write down every loan, even within the family: amount, date, due date. It avoids misunderstandings.
+274|Beware of quick phone loans: their fees are often very high.
+275|Money as a couple
+276|Talk about money early and often: a 30-minute budget meeting each month, in a calm moment.
+277|Be transparent: each knows the other's income, debts and family commitments.
+278|Use three pots: a common pot for the household, personal money for each, and joint savings for projects.
+279|Share common costs according to income: the app calculates it in the Budget tab.
+280|Each keeps a little personal money to spend without explaining. It avoids many arguments.
+281|Agree together on an amount above which any spending is decided by both.
+282|Set shared projects (house, children's education): couples argue less when they move toward the same goal.
+283|Protect your spouse: documents filed and known to both, insurance, and house papers in the household's name.
+284|Children and school fees
+285|Set aside a third of the quarterly school fees every month: the new term is no longer a surprise.
+286|Start saving for the new school year (uniforms, supplies) three months ahead.
+287|Teach children the three boxes: spend, save, share.
+288|Give a small fixed pocket money: the child learns to choose and to wait.
+289|Family and solidarity
+290|Set a monthly “help to family” budget. When it is used up, say no kindly: “this month, my help budget is used”.
+291|Prefer help that makes people independent (training, small trading capital) over help that repeats every month.
+292|Plan a fixed share for people in need (for example 2 to 5% of income): we give better when it is planned.
+293|For a funeral or a wedding, decide the amount of your contribution before committing.
+294|Business and investment
+295|Do not start a business with the emergency fund: use dedicated savings.
+296|Keep the business cash separate from the household's. Pay yourself a fixed salary from the business.
+297|Start small, test demand, then reinvest the profits.
+298|Build several sources of income: salary, rent, small trade. If one stops, the others hold.
+299|Run from promises of quick gains (“double your money in a month”): they are almost always scams.
+300|House, vehicle and big purchases
+301|Rent should not exceed 30% of household income.
+302|A vehicle costs 10 to 15% of its price every year (fuel, maintenance, insurance): plan for it before buying.
+303|To build, move forward in stages paid in cash (land, foundations, walls, roof) rather than with a big debt.
+304|Compare at least three prices before any big purchase, and negotiate.
+305|Subscription active
+306|Renews on {d}.
+307|Thank you for your support.
+308|Free trial: {n} days left
+309|Free trial: 1 day left
+310|All features are open during the trial.
+311|Trial ended
+312|Your data stays visible; the subscription lets you keep editing it.
+313|{n}-day free trial, then {p}.
+314|Free trial: only {n} days left.
+315|Free trial: only 1 day left.
+316|Free trial ended: your data is read-only.
+317|Product not found in the store. Check your connection and try again.
+318|Purchase not completed: {e}.
+319|cancelled
+320|The payment page opens in a new tab.
+321|The subscription is taken in the app installed from Google Play or the App Store.
+322|Checked with the store.
+323|Restoring is done from the app installed via Google Play or the App Store.
+324|excellent
+325|good
+326|fragile
+327|Overdue: repay {x} to {w} ({d}).
+328|Soon: repay {x} to {w} ({d}).
+329|Overdue: collect {x} from {w} ({d}).
+330|Soon: collect {x} from {w} ({d}).
+331|Today's rates
+332|Approximate rates, offline
+333|Updated {d}
+334|Budget model
+335|Choose how to share out your income. The savings goal follows the chosen model.
+336|Custom
+337|Needs
+338|Wants
+339|Giving and family
+340|Everyday spending
+341|Target
+342|Actual
+343|{n}-week free trial, then {p}.
+344|Currency converter
+345|Swap
+346|Savings group
+347|Savings groups: likelemba, chilimba, ikimina
+348|Organise your savings group: the members, the order of turns and the contributions for each turn. This part is separate from your budget.
+349|Group name
+350|Contribution per member
+351|Date of the 1st turn
+352|Create the group
+353|No savings group yet. Create one above.
+354|Delete this group
+355|Members and order of turns
+356|Member's name
+357|Add the member
+358|Draw the order at random
+359|Turn
+360|Pot for this turn
+361|collected
+362|still to pay
+363|Previous turn
+364|Next turn
+365|Neighbourhood savings group
+366|Received
+367|Move up
+368|Move down
+369|Add at least two members.
+370|Turn {n} of {m}
+371|Receives: {w}
+372|Paid: {n} of {m}
+373|Group deleted
+374|Member deleted
+375|Order drawn at random
+376|From
+377|To
+378|Invest
+379|Investing in the stock market
+380|Information to learn, not personal advice: prices go up and down, and you can lose part of the money you invest. Only invest money you will not need for 5 years, after building your emergency fund.
+381|Investment simulator
+382|Starting amount
+383|Monthly contribution
+384|Duration (years)
+385|Estimated value at the end
+386|Total paid in
+387|Estimated gains
+388|Share purchase calculator
+389|Price of one share
+390|Number of shares
+391|Broker fees (%)
+392|Dividend per share per year
+393|Target selling price
+394|Total cost of the purchase
+395|Dividends per year
+396|Dividend yield
+397|Gain or loss on sale
+398|Stock exchanges of the world
+399|Your region first. The links open each exchange's official website: today's prices, listed companies, licensed brokers.
+400|How to choose a company
+401|Invest in what you understand: how does the company make its money?
+402|Check whether sales and profits have been rising for several years.
+403|A company with little debt that pays a regular dividend is usually stronger.
+404|Don't put everything in one company: spread across several companies and sectors, or buy an index fund.
+405|Only use a broker licensed by your country's markets authority.
+406|Think long term (5 years or more) and invest a little every month, even when prices fall.
+407|Run from promises of guaranteed gains, and never borrow to buy shares.
+408|Countries
+409|Up
+410|Down
+411|Green: the currency is rising. Red: it is falling (over one day).
+412|Welcome to Kibo
+413|Choose your language and your local currency. All your amounts will be in this currency. You can change it at any time at the top of the screen.
+414|Local currency
+415|Start
+416|Suggested for your country: {c}
+417|My account
+418|Create an account with a username and a password: you will need them to open Kibo. Your data is encrypted on this device.
+419|Create my account
+420|Locks automatically after 5 minutes away.
+421|Lock
+422|Change password
+423|Delete this account
+424|Your browser does not support encryption: open Kibo over https or install the app.
+425|Username
+426|Current password
+427|Recovery code
+428|Password
+429|Confirm password
+430|Show
+431|Forgot your password?
+432|Create a new account
+433|Back
+434|Write down your recovery code
+435|If you forget your password, this code is the only way to get your data back. Write it down and keep it somewhere safe.
+436|Copy
+437|I have written this code down somewhere safe
+438|Continue
+439|Sign in
+440|Protect your budget
+441|New password
+442|Sign in
+443|Create account
+444|Delete this account and all its data from this device? Type your password to confirm.
+445|Please wait…
+446|Wrong username or password.
+447|The username must be 3 to 30 characters long.
+448|This username already exists on this device.
+449|The password must be at least 8 characters long.
+450|The two passwords do not match.
+451|Wrong recovery code.
+452|Copied
+453|Account created. Your data is protected.
+454|Password changed.
+455|Signed in: {u}
+456|Business opportunities near you
+457|The latest news and official sources for your country, updated continuously.
+458|See opportunities in my country
+459|Live news
+460|Search a sector
+461|Search a sector (e.g. farming, solar, transport)
+462|Search
+463|Official sources
+464|Always check an opportunity with an official source before sending any money. Beware of "guaranteed" gains.
+465|business opportunities
+466|tenders
+467|investment
+468|starting a business
+469|Investment promotion
+470|Start a business
+471|Public tenders
+472|Business financing
+473|Foreign trade
+474|Regional level
+475|Investment ideas for your region
+476|Sectors that often do well in your region. Start small, test, then grow. This is not personal advice.
+477|See all ideas
+478|See fewer
+479|News on this sector
+480|Small capital
+481|Medium capital
+482|Large capital
+483|Low risk
+484|Medium risk
+485|High risk
+486|Farming and processing
+487|Processing local produce (flour, juice, oil, coffee) earns more than selling it raw.
+488|Livestock (poultry, pigs, fish)
+489|Strong demand in towns. Start with a small batch to learn the trade.
+490|Solar energy
+491|Selling and installing solar kits where power is missing or expensive.
+492|Mobile money agent
+493|Commissions on deposits, withdrawals and transfers. Small capital, but you must manage cash.
+494|Transport and delivery
+495|Motorbike taxis, parcel and meal delivery: demand grows with the cities.
+496|Neighbourhood shop
+497|Shop, basic goods, airtime: small margins but steady sales.
+498|Rental property
+499|Build or buy to rent out: steady income, but large capital and a long time frame.
+500|Education and training
+501|Evening classes, languages, computing, daycare: families invest in their children.
+502|Health and pharmacy
+503|Pharmacy, lab, home care: constant needs, but licences are required.
+504|Digital services
+505|Phone repair, website building, online selling, internet café.
+506|Tourism and food
+507|Lodging, restaurant, guiding: earns from visitors, but depends on the seasons.
+508|Index funds (ETF)
+509|Buy a whole market at once, at low cost: the basis of long-term saving.
+510|Treasury bills and bonds
+511|Lend to the government at a fixed rate: the safest investment in your currency.
+512|Savings cooperative (SACCO)
+513|Save together, borrow at low rates and receive a share of the profits.
+514|Estimated starting amounts for your country, to check locally.
+515|The steps
+516|The requirements
+517|Cost and time
+518|Costs and rules change: always check with your country's official one-stop shop before paying anything.
+519|From ≈ {v}
+520|Usual steps · {c}
+521|Choose the activity and the legal form: sole proprietorship or company.
+522|Check that the name is free and reserve it.
+523|Register the business with the trade registry, often online or at the one-stop shop.
+524|Get a tax number and register for taxes (VAT if needed).
+525|Apply for trade licences: food, health, transport, etc.
+526|Open a bank or mobile money account in the business's name.
+527|Register employees with social security and keep simple accounts.
+528|A valid ID (passport for a foreigner).
+529|An address for the business (lease or certificate).
+530|Minimum capital: often none for a sole proprietorship, sometimes required for a company.
+531|For a foreigner: residence permit or investor visa, and sometimes a minimum investment amount.
+532|Registration
+533|Free
+534|Company (online)
+535|Federal corporation (online)
+536|LLC (depends on the state)
+537|Micro-enterprise
+538|Company (SAS, SARL)
+539|Sole proprietorship
+540|Minimum capital (GmbH)
+541|Notary fees
+542|Small business (Udyam)
+543|Time
+544|≈ 1 day
+545|{a} to {b} days
+546|Cost depends on the legal form: check the official one-stop shop below.
+547|Install Kibo on this device
+548|In Safari: tap Share, then “Add to Home Screen”.
+549|Prices delayed by about 15 minutes

@@ -1,0 +1,550 @@
+0|Husholdningsbudsjett
+1|Inntekter, husholdningens utgifter og sparing til målene dine, regnet ut automatisk.
+2|Språk
+3|Valuta
+4|Lagret på denne enheten
+5|Se abonnementet
+6|Inntekt per måned
+7|Utgifter per måned
+8|Igjen til sparing
+9|Oversikt
+10|Budsjett
+11|Dagbok
+12|Sparing
+13|Gjeld
+14|Råd
+15|Abonnement
+16|Beløpene som vises er et eksempel. Bytt dem ut med dine egne, eller start med et tomt budsjett.
+17|Start med et tomt budsjett
+18|Det du kan spare hver måned
+19|Sparemål
+20|Økonomisk helsepoeng
+21|Dagens råd
+22|Alle råd
+23|Hvor månedsinntekten går
+24|Hver linje er en andel av inntekten. Den siste røde linjen er det du kan spare.
+25|Summer per periode
+26|Per dag
+27|Per måned
+28|Per kvartal
+29|Per år
+30|Inntekter
+31|Lønn, utleide hus, bedrift, andre inntekter. Velg hvor ofte: appen gjør alt om til månedsbeløp.
+32|Kilde
+33|Type
+34|Medlem
+35|Beløp
+36|Hvor ofte
+37|Sum inntekter
+38|Legg til inntekt
+39|Budsjett for to: rettferdig fordeling
+40|Hver bidrar til husholdningen etter inntekt. Når inntektene er ulike, er det metoden som gir minst krangel.
+41|Utgifter
+42|Daglige utgifter (mat, vann, reiser), månedlige (husleie, husholdningshjelp, strøm), kvartalsvise (skolepenger), årlige (reiser).
+43|Kategori
+44|Detalj
+45|Sum utgifter
+46|Legg til utgift
+47|Skriv inn et kjøp
+48|Dato
+49|Beskrivelse
+50|Torget, ringetid, taxi…
+51|Legg til i dagboken
+52|Måned som vises
+53|Månedens utgifter
+54|Brukt
+55|Budsjett
+56|Igjen
+57|Månedens faktiske utgifter sammenlignet med månedsbudsjettet for hver kategori.
+58|Sparingen din om 1, 3 og 5 år
+59|Skriv inn hva du faktisk sparte de to første månedene. Appen tar gjennomsnittet og regner fremover.
+60|Sparing nå
+61|Spart måned 1
+62|Spart måned 2
+63|Årlig avkastning (%)
+64|Årlig økning i sparingen (%)
+65|Bruk min utregnede spareevne
+66|Sparingen over 5 år
+67|Ved årets slutt
+68|Innskudd (inkl. startbeløp)
+69|Renter
+70|Total sparing
+71|Fordel sparingen på målene dine
+72|Gi hvert mål en andel av månedssparingen og et målbeløp. Appen regner ut fordelingen og tiden til målet.
+73|Mål
+74|Andel (%)
+75|Målbeløp
+76|Om 5 år
+77|Nådd om
+78|Totalt
+79|Legg til mål
+80|Buffer = 3 måneders utgifter
+81|Sikkerhetskopi
+82|Kopier dataene dine for å lagre dem et annet sted, eller lim inn en kopi for å gjenopprette.
+83|Data i JSON-format
+84|Kopier dataene mine
+85|Gjenopprett fra innlimt tekst
+86|Gjeld og lån
+87|Skriv opp penger du skylder og penger du har lånt ut, også i familien. Det som er skrevet, glemmes ikke.
+88|Person eller organisasjon
+89|Bank, fetter, samvirke…
+90|Retning
+91|Jeg skylder
+92|Jeg skal ha
+93|Forfallsdato
+94|Legg til
+95|Hvem
+96|Betalt
+97|Oppsummering av gjeld
+98|Jeg skylder
+99|Jeg skal ha
+100|Saldo
+101|Råd for å styre husholdningens penger
+102|Enkle regler som virker. Prøv én om gangen. Åpne et tema.
+103|Abonnement
+104|Husholdningsbudsjett · månedsabonnement
+105|Ubegrensede inntekter og utgifter, per dag, måned, kvartal og år
+106|Dagbok over daglige utgifter
+107|Anbefalt sparing, mål og prognose over 1, 3 og 5 år
+108|Virker på telefon, nettbrett og datamaskin, uten internett
+109|Abonner
+110|Gjenopprett kjøpene mine
+111|Avslutt når du vil i Google Play eller App Store (Innstillinger, Abonnementer). Fornyes automatisk hver måned med mindre du avslutter minst 24 timer før periodens slutt.
+112|Installer appen
+113|Ikon på hjemskjermen, fullskjerm, virker uten internett.
+114|Installer med ett trykk
+115|Allerede installert
+116|Android (Chrome)
+117|Trykk på «Installer med ett trykk» over, eller menyen ⋮ og så «Installer app».
+118|Bekreft: ikonet vises på hjemskjermen.
+119|iPhone og iPad (Safari)
+120|Trykk på Del-knappen (firkanten med en pil oppover).
+121|Velg «Legg til på Hjem-skjerm» og så «Legg til».
+122|Datamaskin (Chrome, Edge)
+123|Klikk på installeringsikonet til høyre i adressefeltet, eller på «Installer med ett trykk».
+124|Brukerveiledning
+125|· Referanse: 50/30/20-regelen (behov, ønsker, sparing). Gjennomsnittlig måned = 30,4 dager. Prognosene er anslag, avkastningen er ikke garantert.
+126|Gratisperioden din er over
+127|Dataene dine er fortsatt synlige. Abonner for å fortsette å endre dem og legge til utgifter.
+128|Senere
+129|Angre
+130|per dag
+131|per uke
+132|per måned
+133|per kvartal
+134|per halvår
+135|per år
+136|Mat
+137|Drikkevann
+138|Kommunikasjon
+139|Strøm
+140|Husleie og bolig
+141|Husholdningshjelp
+142|Skolepenger
+143|Klær
+144|Transport
+145|Helse
+146|Reiser
+147|Hjelp til familien
+148|Veldedighet
+149|Andre utgifter
+150|Meg
+151|Ektefelle
+152|Annet medlem
+153|Lønn
+154|Leieinntekter
+155|Bedrift
+156|Annet
+157|Utleid hus
+158|Liten butikk
+159|Sparesamvirke
+160|Torget og matlaging
+161|Drikkevann
+162|Ringetid og internett
+163|Regninger
+164|Husleie for boligen
+165|2 husholdningshjelpere
+166|3 barn
+167|Familiens klær
+168|Taxi og drivstoff
+169|Behandling og medisiner
+170|Ferie
+171|Foreldre
+172|Trengende
+173|Torget
+174|Taxi
+175|Vanntank
+176|Brød og melk
+177|Ringetid
+178|Apotek
+179|Påfylling
+180|Buffer
+181|Starte en bedrift
+182|Utdanning
+183|Bil
+184|Hus
+185|Lagret på kontoen din
+186|Lagret bare på denne enheten
+187|Fikk ikke kontakt med kontoen; lagret på denne enheten
+188|Familiemedlem
+189|Slett
+190|Ingen inntekter ennå. Legg til lønn, leieinntekter, bedrift.
+191|Ingen utgifter ennå.
+192|Fordel etter andeler
+193|Ingen mål ennå.
+194|Inntekt slettet
+195|Utgift slettet
+196|Mål slettet
+197|{n} år
+198|{n} år
+199|aldri (andel null)
+200|{n} mnd.
+201|mer enn 50 år
+202|Dine innskudd (mørkt)
+203|Renter (rødt)
+204|Ingen poster ennå denne måneden.
+205|Utgifter {m}
+206|Ingen data.
+207|Utgiftene er større enn inntektene
+208|Fyll først inn inntektene dine i fanen Budsjett.
+209|Det mangler {x} hver måned. Reduser utgiftene før du sparer.
+210|Det er {p} av inntekten din. Anbefalt sparing på {t}: {m} per måned, {y} per år.
+211|For å nå {t} må du redusere med {x} per måned.
+212|Tips: {l}.
+213|Du har {x} mer per måned enn målet: spar det også for å nå målene dine raskere.
+214|Under 10 % er sparingen sårbar. Sikt først på 10 % ({x}), og øk så litt etter litt.
+215|Boligen tar {p} av inntekten. Over 30 % blir det vanskelig å spare.
+216|Bygg først en buffer på 3 til 6 måneders utgifter: {a} til {b}.
+217|Med {m} per måned, fra {d}, har du omtrent {a} om 1 år, {b} om 3 år og {c} om 5 år.
+218|Med {m} per måned har du omtrent {a} om 1 år, {b} om 3 år og {c} om 5 år.
+219|Spareevne
+220|Inntekter
+221|Utgifter
+222|Anbefalt sparing ({t})
+223|Gjennomsnitt som brukes: {x} per måned
+224|Ingen beløp skrevet inn: utregnet spareevne brukes ({x} per måned)
+225|Om 5 år kan sparingen din være {x}
+226|Om 1 år
+227|Om 3 år
+228|Om 5 år
+229|År {n}
+230|(juster til 100 %)
+231|Eksempelet er slettet
+232|Kopiert.
+233|Teksten er merket: kopier med Ctrl+C.
+234|Data gjenopprettet.
+235|Teksten gjenkjennes ikke: lim inn en kopi laget med denne appen.
+236|{p} av inntekten
+237|/ måned
+238|Hver legger sin del i felleskassen (siste kolonne). Resten er egne lommepenger og sparing.
+239|Fyll inn inntektene dine for å se poengene.
+240|Spar minst 20 % av inntekten.
+241|Bygg en buffer på 3 måneders utgifter ({x}).
+242|Hold boligen under 30 % av inntekten.
+243|Betal tilbake den minste gjelden først.
+244|Denne måneden går de faktiske utgiftene fortere enn planlagt.
+245|Skriv inn dagens utgifter i Dagboken.
+246|Økonomisk helse: {l}
+247|må forbedres
+248|For å øke poengene: {x}
+249|Alle indikatorene er gode. Fortsett slik.
+250|Ingen gjeld notert. Bra, eller legg den til over.
+251|Gjelden din tilsvarer {p} av en månedsinntekt. Betal den minste først: hver betalt gjeld frigjør penger til den neste.
+252|Minn den du har lånt ut til om forfallsdatoen, vennlig og skriftlig (SMS, WhatsApp).
+253|Lån bare ut til familien det du har råd til å miste. Ellers, lag en linje «Hjelp til familien» i budsjettet.
+254|Gjeld slettet
+255|Det grunnleggende i budsjettet
+256|Betal deg selv først: på lønningsdagen, sett av sparingen før alle andre utgifter.
+257|Skriv opp alle utgifter i 30 dager. Små utgifter (ringetid, taxi, drikke) blir ofte 15 til 25 % av budsjettet uten at man merker det.
+258|50/30/20-regelen: 50 % til behov, 30 % til ønsker, 20 % til sparing og gjeld.
+259|Vent 48 timer før et uplanlagt kjøp. Hvis lysten forsvinner, var det ikke et behov.
+260|Kjøp basisvarer (ris, olje, såpe, mel) i større mengder når prisen er lav.
+261|Gå gjennom budsjettet i 15 minutter i begynnelsen av hver måned.
+262|Spar uten å lide
+263|Først en buffer på 3 til 6 måneders utgifter: den beskytter mot sykdom, arbeidsløshet og reparasjoner.
+264|Hold sparingen på en egen konto som er vanskelig å røre (sparekonto, låst sparing).
+265|Hver gang lønnen øker, spar minst halvparten av økningen.
+266|Gi hvert mål et navn, et beløp og en dato: «Motorsykkel, 1 500 $, om 18 måneder». Et tydelig mål motiverer.
+267|Sparegrupper (tontine, likelemba) hjelper deg å holde ut: velg pålitelige folk og skriv ned reglene.
+268|Start smått: 5 % er bedre enn null. Øk med 1 % hver måned.
+269|Gjeld og kreditt
+270|Lån aldri for å bruke (fest, telefon, klær). Lån bare til noe som gir penger eller beskytter deg.
+271|Summen av alle avdrag bør ikke overstige 30 % av månedsinntekten.
+272|Snøballmetoden: betal minimum på alt, og legg resten på den minste gjelden. Når den er betalt, gå videre til neste.
+273|Også i familien: skriv ned beløp, dato og forfall for hvert lån. Det unngår misforståelser.
+274|Pass deg for hurtiglån på mobilen: gebyrene er ofte svært høye.
+275|Penger i parforholdet
+276|Snakk om penger tidlig og ofte: et budsjettmøte på 30 minutter i måneden, i ro og fred.
+277|Vær åpne: kjenn hverandres inntekter, gjeld og forpliktelser overfor familien.
+278|Tre kasser: en felles for husholdningen, en personlig for hver, og en felles sparing til målene.
+279|Del felles kostnader etter inntekt: appen regner det ut i fanen Budsjett.
+280|Hver beholder litt lommepenger uten å måtte forklare seg: det reduserer kranglingen mye.
+281|Bli enige om et beløp der hver utgift over det besluttes sammen.
+282|Ha felles mål (hus, barnas utdanning). Et par som drar i samme retning, krangler mindre.
+283|Beskytt partneren din: ryddige papirer som begge kjenner, forsikring, og husets dokumenter i familiens navn.
+284|Barn og skolepenger
+285|Sett av en tredjedel av kvartalets skolepenger hver måned: skolestart blir aldri mer en krise.
+286|Forbered skolestart (klær, skolesaker) 3 måneder i forveien.
+287|Lær barna om tre sparegriser: bruke, spare, dele.
+288|Gi små, faste lommepenger: barnet lærer å velge og å vente.
+289|Familie og solidaritet
+290|Bestem et månedsbudsjett for «Hjelp til familien». Når det er brukt opp, si nei vennlig: «Månedens budsjett for hjelp er allerede brukt.»
+291|Velg heller hjelp som gjør selvstendig (opplæring, lite startkapital) enn hjelp som gjentas hver måned.
+292|Sett av en fast andel til trengende, for eksempel 2 til 5 % av inntekten: planlagt gavmildhet virker bedre.
+293|Ved begravelser og bryllup, bestem beløpet du gir før du lover noe.
+294|Bedrift og investering
+295|Start aldri en bedrift med bufferen: bruk en egen sparing.
+296|Hold bedriftens og husholdningens penger adskilt. Betal deg selv en fast lønn fra bedriften.
+297|Start smått, test etterspørselen, og invester overskuddet på nytt.
+298|Ha flere inntektskilder: lønn, husleie, litt handel. Hvis én stopper, holder de andre.
+299|Hold deg unna tilbud om raske penger («doble pengene på en måned»): de fleste er svindel.
+300|Hus, bil og store kjøp
+301|Husleien bør ikke overstige 30 % av husholdningens inntekt.
+302|En bil koster hvert år 10 til 15 % av prisen (drivstoff, vedlikehold, forsikring). Regn før du kjøper.
+303|Bygger du hus, gjør det i etapper som betales kontant (tomt, grunnmur, vegger, tak), uten stor gjeld.
+304|Sammenlign minst tre priser og forhandle før hvert stort kjøp.
+305|Abonnement aktivt
+306|Fornyes {d}.
+307|Takk for støtten.
+308|Gratis prøveperiode: {n} dager igjen
+309|Gratis prøveperiode: 1 dag igjen
+310|Alle funksjoner er åpne i prøveperioden.
+311|Prøveperioden er over
+312|Dataene dine er fortsatt synlige. Abonner for å fortsette å endre dem.
+313|{n} dagers gratis prøveperiode, deretter {p}.
+314|Gratis prøveperiode: bare {n} dager igjen.
+315|Gratis prøveperiode: bare 1 dag igjen.
+316|Prøveperioden er over: dataene dine er skrivebeskyttet.
+317|Produktet finnes ikke i butikken. Sjekk tilkoblingen og prøv igjen.
+318|Kjøpet ble ikke fullført: {e}.
+319|avbrutt
+320|Betalingssiden åpnes i en ny fane.
+321|Abonnementet tegnes i appen som er installert fra Google Play eller App Store.
+322|Kontrollert med butikken.
+323|Gjenoppretting gjøres i appen som er installert fra Google Play eller App Store.
+324|svært god
+325|god
+326|sårbar
+327|Forfalt: betal {x} til {w} ({d}).
+328|Snart: betal {x} til {w} ({d}).
+329|Forfalt: få tilbake {x} fra {w} ({d}).
+330|Snart: få tilbake {x} fra {w} ({d}).
+331|Dagens kurser
+332|Omtrentlige kurser (frakoblet)
+333|Oppdatert {d}
+334|Budsjettmodell
+335|Velg hvordan du deler inntekten. Sparemålet følger den valgte modellen.
+336|Egendefinert
+337|Behov
+338|Ønsker
+339|Gaver og familie
+340|Løpende utgifter
+341|Mål
+342|Faktisk
+343|{n} ukers gratis prøveperiode, deretter {p}.
+344|Valutakalkulator
+345|Bytt om
+346|Sparering
+347|Sparegrupper: likelemba, chilimba, ikimina
+348|Organiser spareringen din: medlemmene, rekkefølgen på rundene og innskuddene for hver runde. Denne delen er uavhengig av budsjettet ditt.
+349|Navn på gruppen
+350|Innskudd per medlem
+351|Dato for 1. runde
+352|Opprett spareringen
+353|Ingen sparering ennå. Opprett en over.
+354|Slett denne spareringen
+355|Medlemmer og rekkefølge
+356|Medlemmets navn
+357|Legg til medlemmet
+358|Trekk rekkefølgen
+359|Runde
+360|Potten for runden
+361|innsamlet
+362|gjenstår å betale
+363|Forrige runde
+364|Neste runde
+365|Nabolagets sparering
+366|Mottatt
+367|Flytt opp
+368|Flytt ned
+369|Legg til minst to medlemmer.
+370|Runde {n} av {m}
+371|Mottaker: {w}
+372|Har betalt: {n} av {m}
+373|Spareringen slettet
+374|Medlemmet slettet
+375|Rekkefølgen trukket
+376|Fra
+377|Til
+378|Investere
+379|Investere på børsen
+380|Informasjon for å lære, ikke personlig rådgivning: kursene går opp og ned, og du kan tape en del av pengene. Invester bare penger du ikke trenger på 5 år, og først når du har en buffer.
+381|Investeringskalkulator
+382|Startbeløp
+383|Månedlig sparing
+384|Tid (år)
+385|Anslått verdi ved slutten
+386|Totalt innbetalt
+387|Anslått gevinst
+388|Kalkulator for aksjekjøp
+389|Pris per aksje
+390|Antall aksjer
+391|Kurtasje (%)
+392|Utbytte per aksje per år
+393|Ønsket salgspris
+394|Total kostnad for kjøpet
+395|Utbytte per år
+396|Direkteavkastning
+397|Gevinst eller tap ved salg
+398|Verdens børser
+399|Din region først. Lenkene åpner den offisielle nettsiden til hver børs: dagens kurser, noterte selskaper, godkjente meglere.
+400|Hvordan velge et selskap
+401|Invester i det du forstår: hvordan tjener selskapet penger?
+402|Se om omsetning og overskudd har økt i flere år.
+403|Et selskap med lite gjeld som betaler jevnlig utbytte er som regel sterkere.
+404|Ikke legg alt i ett selskap: spre på flere selskaper og bransjer, eller kjøp et indeksfond.
+405|Bruk bare en megler som er godkjent av finanstilsynet i landet ditt.
+406|Tenk langsiktig (5 år eller mer) og invester litt hver måned, også når kursene faller.
+407|Hold deg unna løfter om garantert gevinst, og lån aldri for å kjøpe aksjer.
+408|Land
+409|Opp
+410|Ned
+411|Grønt: valutaen stiger. Rødt: den faller (over én dag).
+412|Velkommen til Kibo
+413|Velg språk og lokal valuta. Alle beløp vises i denne valutaen. Du kan endre den når som helst øverst på skjermen.
+414|Lokal valuta
+415|Start
+416|Foreslått for ditt land: {c}
+417|Min konto
+418|Opprett en konto med brukernavn og passord: du trenger dem for å åpne Kibo. Dataene dine krypteres på denne enheten.
+419|Opprett min konto
+420|Låses automatisk etter 5 minutters fravær.
+421|Lås
+422|Endre passord
+423|Slett denne kontoen
+424|Nettleseren din støtter ikke kryptering: åpne Kibo via https eller installer appen.
+425|Brukernavn
+426|Nåværende passord
+427|Gjenopprettingskode
+428|Passord
+429|Bekreft passordet
+430|Vis
+431|Glemt passordet?
+432|Opprett en ny konto
+433|Tilbake
+434|Skriv ned gjenopprettingskoden
+435|Hvis du glemmer passordet, er denne koden den eneste måten å få tilbake dataene på. Skriv den ned og oppbevar den trygt.
+436|Kopier
+437|Jeg har skrevet ned koden på et trygt sted
+438|Fortsett
+439|Logg inn
+440|Beskytt budsjettet ditt
+441|Nytt passord
+442|Logg inn
+443|Opprett konto
+444|Slette denne kontoen og alle dataene fra enheten? Skriv passordet ditt for å bekrefte.
+445|Vent litt…
+446|Feil brukernavn eller passord.
+447|Brukernavnet må være 3–30 tegn.
+448|Brukernavnet finnes allerede på denne enheten.
+449|Passordet må ha minst 8 tegn.
+450|Passordene er ikke like.
+451|Feil gjenopprettingskode.
+452|Kopiert
+453|Kontoen er opprettet. Dataene dine er beskyttet.
+454|Passordet er endret.
+455|Logget inn: {u}
+456|Forretningsmuligheter nær deg
+457|Siste nytt og offisielle kilder i landet ditt, oppdateres fortløpende.
+458|Se muligheter i mitt land
+459|Nyheter direkte
+460|Søk etter en bransje
+461|Søk etter en bransje (f.eks. landbruk, solenergi, transport)
+462|Søk
+463|Offisielle kilder
+464|Sjekk alltid en mulighet hos en offisiell kilde før du sender penger. Vær på vakt mot «garantert» gevinst.
+465|forretningsmuligheter
+466|anbud
+467|investering
+468|starte bedrift
+469|Investeringsfremme
+470|Start en bedrift
+471|Offentlige anskaffelser
+472|Bedriftsfinansiering
+473|Utenrikshandel
+474|Regionalt nivå
+475|Investeringsideer for din region
+476|Bransjer som ofte går bra i din region. Start smått, test, og voks deretter. Dette er ikke personlige råd.
+477|Se alle ideene
+478|Vis færre
+479|Nyheter om bransjen
+480|Lite kapital
+481|Middels kapital
+482|Mye kapital
+483|Lav risiko
+484|Middels risiko
+485|Høy risiko
+486|Landbruk og foredling
+487|Å foredle lokale råvarer (mel, juice, olje, kaffe) gir mer enn å selge dem ubearbeidet.
+488|Husdyrhold (fjørfe, gris, fisk)
+489|Stor etterspørsel i byene. Start med et lite parti for å lære faget.
+490|Solenergi
+491|Salg og installasjon av solcellepakker der strøm mangler eller er dyr.
+492|Mobilpengeagent
+493|Provisjon på innskudd, uttak og overføringer. Lite kapital, men kontanter må håndteres.
+494|Transport og levering
+495|Motorsykkeltaxi, pakke- og matlevering: etterspørselen vokser med byene.
+496|Nærbutikk
+497|Butikk, basisvarer, påfyll: små marginer, men jevnt salg.
+498|Utleieeiendom
+499|Bygge eller kjøpe for å leie ut: jevn inntekt, men mye kapital og lang tid.
+500|Utdanning og opplæring
+501|Kveldskurs, språk, data, barnehage: familier investerer i barna.
+502|Helse og apotek
+503|Apotek, laboratorium, hjemmetjenester: konstant behov, men tillatelser kreves.
+504|Digitale tjenester
+505|Mobilreparasjon, nettsider, netthandel, internettkafé.
+506|Turisme og servering
+507|Overnatting, restaurant, guiding: tjener på besøkende, men avhenger av sesongen.
+508|Indeksfond (ETF)
+509|Kjøp et helt marked på én gang til lav kostnad: grunnlaget for langsiktig sparing.
+510|Statskasseveksler og statsobligasjoner
+511|Lån ut til staten til fast rente: den tryggeste plasseringen i din valuta.
+512|Sparekooperativ
+513|Spar sammen, lån til lav rente og få en del av overskuddet.
+514|Anslåtte startbeløp for ditt land, sjekk lokalt.
+515|Stegene
+516|Vilkårene
+517|Kostnad og tid
+518|Kostnader og regler endres: sjekk alltid med landets offisielle kontaktpunkt før du betaler noe.
+519|Fra ≈ {v}
+520|Vanlige steg · {c}
+521|Velg virksomhet og organisasjonsform: enkeltpersonforetak eller aksjeselskap.
+522|Sjekk at navnet er ledig og reserver det.
+523|Registrer foretaket i handelsregisteret, ofte på nett eller hos felles kontaktpunkt.
+524|Skaff skattenummer og registrer deg for skatt (mva ved behov).
+525|Søk om tillatelser for bransjen: mat, helse, transport osv.
+526|Åpne en bank- eller mobilpengekonto i foretakets navn.
+527|Meld ansatte til trygdesystemet og før et enkelt regnskap.
+528|Gyldig legitimasjon (pass for utlendinger).
+529|En adresse for virksomheten (leiekontrakt eller bekreftelse).
+530|Minstekapital: ofte ingen for enkeltpersonforetak, noen ganger påkrevd for selskap.
+531|For utlendinger: oppholdstillatelse eller investorvisum, noen ganger et minstebeløp for investering.
+532|Registrering
+533|Gratis
+534|Selskap (på nett)
+535|Føderalt selskap (på nett)
+536|LLC (avhenger av delstaten)
+537|Mikroforetak
+538|Selskap (SAS, SARL)
+539|Enkeltpersonforetak
+540|Minstekapital (GmbH)
+541|Notarkostnader
+542|Småbedrift (Udyam)
+543|Tid
+544|≈ 1 dag
+545|{a} til {b} dager
+546|Kostnaden avhenger av valgt form: se det offisielle kontaktpunktet nedenfor.
+547|Installer Kibo på denne enheten
+548|I Safari: trykk på Del og deretter «Legg til på Hjem-skjerm».
+549|Kurser forsinket omtrent 15 minutter
