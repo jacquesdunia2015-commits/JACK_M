@@ -1,0 +1,107 @@
+# Clinique · Contrôle des recettes
+
+Objectif : **aucun franc ne passe à côté de la caisse de la clinique.**
+Chaque personne qui entre est comptée par la caméra et enregistrée à l'accueil.
+Chaque acte réalisé est tracé, avec le nom de l'agent. L'argent n'est encaissé
+qu'à la caisse, contre un reçu numéroté. Tout le monde voit les mêmes chiffres
+sur le tableau de bord.
+
+## Comment le contrôle fonctionne
+
+| Étape | Qui | Ce qui est tracé |
+|---|---|---|
+| Entrée | Caméra | Nombre de personnes qui franchissent la porte |
+| Accueil | Réceptionniste | Patient enregistré, numéro de visite remis (ex. `V261211-004`) |
+| Soins | Médecin, labo, pharmacie… | Chaque acte, son prix, l'agent, l'heure |
+| Caisse | Caissier (seul habilité à encaisser) | Montant, mode (espèces, MoMo, banque), référence, reçu numéroté |
+| Tableau de bord | **Tous les agents** | Recettes, parcours de chaque patient, alertes |
+
+Les alertes du tableau de bord :
+
+- **La caméra compte plus d'entrées que l'accueil n'a enregistré de visites.**
+  Quelqu'un est entré sans être enregistré. La comparaison est faite heure par heure.
+- Une visite est clôturée alors que le patient n'a pas tout payé. Le motif est obligatoire et le nom du caissier est affiché.
+- Des soins sont saisis mais restent impayés depuis plus de 2 heures.
+- Un patient est enregistré mais aucun acte n'est saisi depuis 2 heures.
+- Un acte est annulé. Le motif et l'auteur sont affichés.
+
+Garde-fous :
+
+- Seule la caisse peut encaisser. Un soignant ou l'accueil reçoit un refus.
+- Un agent ne peut pas annuler l'acte d'un collègue. Seule la direction le peut, avec un motif.
+- Il est impossible d'encaisser plus que ce que doit le patient.
+- Une référence MoMo ou bancaire ne peut pas servir deux fois.
+- **Le registre est inaltérable.** Rien n'est jamais effacé : une annulation est une nouvelle ligne.
+  Chaque ligne est chaînée à la précédente par une empreinte. Si quelqu'un modifie
+  ou supprime une ligne du fichier, l'écran *Réglages → Intégrité du registre* le signale.
+
+## Installation (un seul ordinateur, le « serveur »)
+
+1. Installer [Node.js](https://nodejs.org) (version 18 ou plus). Rien d'autre à installer.
+2. Copier le dossier `ivuriro` sur cet ordinateur.
+3. Dans ce dossier, lancer :
+
+   ```bash
+   node serveur.mjs
+   ```
+
+4. Ouvrir `http://localhost:8080` et créer le compte de la direction.
+5. Dans **Réglages** :
+   - ajouter les agents avec leur rôle et un code PIN personnel ;
+   - **corriger les tarifs et les taux d'assurance**, qui ne sont que des exemples de départ.
+
+Les autres postes (accueil, cabinets, caisse) se connectent depuis leur navigateur
+à l'adresse du serveur sur le réseau local, par exemple `http://192.168.1.10:8080`.
+Internet n'est pas nécessaire pour l'usage courant.
+
+Les données sont dans `donnees/journal.jsonl`. **Copiez chaque jour ce dossier `donnees`
+sur une clé USB ou un autre ordinateur.** C'est votre sauvegarde. C'est aussi votre preuve
+en cas de falsification sur le serveur.
+
+## La caméra d'entrée
+
+Elle **compte** les personnes. Elle ne les reconnaît pas et n'enregistre aucune image.
+
+1. *Réglages → Caméra d'entrée → Générer une clé.*
+2. Brancher une webcam au-dessus de la porte, sur **l'ordinateur serveur lui-même**.
+   Les navigateurs n'autorisent la caméra que sur `localhost` ou en HTTPS.
+   Ouvrir `http://localhost:8080/camera.html`, puis coller la clé.
+3. Placer la ligne rouge en travers du passage, choisir le sens de l'entrée, puis cliquer sur **Démarrer**.
+
+Au premier démarrage, la page télécharge le modèle de détection de personnes
+(TensorFlow COCO-SSD) depuis Internet. Si le serveur ne répond pas, les entrées
+comptées sont gardées et renvoyées dès qu'il revient.
+
+Si vous avez une caméra IP qui sait compter le franchissement d'une ligne
+(Hikvision, Dahua…), elle peut envoyer directement chaque entrée :
+
+```bash
+curl -X POST http://SERVEUR:8080/api/camera/passage \
+  -H "Content-Type: application/json" -H "X-Cle-Camera: VOTRE_CLE" \
+  -d '{"nombre": 1}'
+```
+
+## Vérifications automatiques
+
+```bash
+node --test tests/*.test.mjs
+```
+
+Les tests couvrent les points suivants :
+
+- le parcours complet avec assurance ;
+- les droits de chacun ;
+- l'alerte caméra ;
+- la clôture avec impayé ;
+- les annulations ;
+- le refus de payer deux fois avec la même référence ;
+- la détection d'une ligne du registre modifiée ou supprimée ;
+- l'API.
+
+## Limites de cette première version
+
+- Le comptage par webcam n'est fiable qu'avec un passage dégagé, une personne à la fois et un bon éclairage.
+  Il faut le tester sur place, à votre porte, et comparer avec un comptage à la main pendant une journée.
+- Les sessions sont gardées en mémoire. Après un redémarrage du serveur, chacun se reconnecte.
+- Le suivi des remboursements par les assurances (factures mensuelles RSSB, Mutuelle…) n'est pas encore fait.
+  Le montant dû par les assurances est calculé, mais il n'est pas encore suivi jusqu'au paiement.

@@ -1,0 +1,12 @@
+{
+  "name": "clinique-recettes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contrôle des recettes d'une clinique : chaque patient enregistré, chaque acte tracé, chaque franc encaissé par la clinique.",
+  "type": "module",
+  "scripts": {
+    "start": "node serveur.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
