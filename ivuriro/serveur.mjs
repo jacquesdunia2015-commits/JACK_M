@@ -14,14 +14,22 @@ const ICI = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ICI, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
-export function creerServeur({ fichier = path.join(ICI, 'donnees', 'journal.jsonl') } = {}) {
+// Réglages par variables d'environnement (hébergement en ligne) :
+//   CLINIQUE_DONNEES            dossier du registre (un disque permanent)
+//   CLINIQUE_CODE_INSTALLATION  code exigé pour créer le compte de la direction
+const DOSSIER = process.env.CLINIQUE_DONNEES || path.join(ICI, 'donnees');
+
+export function creerServeur({
+  fichier = path.join(DOSSIER, 'journal.jsonl'),
+  codeInstallation = process.env.CLINIQUE_CODE_INSTALLATION || null,
+} = {}) {
   const abonnes = new Set();
   const clinique = ouvrirClinique(fichier, {
     // À chaque opération, tous les écrans ouverts se mettent à jour
     apresAjout: ev => { for (const r of abonnes) r.write(`data: ${ev.type}\n\n`); },
   });
 
-  const traiter = creerRoutes(clinique);
+  const traiter = creerRoutes(clinique, { codeInstallation });
 
   async function lireCorps(req) {
     let s = '';
@@ -37,7 +45,13 @@ export function creerServeur({ fichier = path.join(ICI, 'donnees', 'journal.json
     fs.createReadStream(f).pipe(res);
   }
 
+  // Derrière l'hébergeur, l'adresse du visiteur arrive dans X-Forwarded-For
+  const ipDe = req => (process.env.RENDER && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '?';
+
   const serveur = http.createServer(async (req, res) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'no-referrer');
     const url = new URL(req.url, 'http://local');
     const jeton = (req.headers.authorization || '').replace(/^Bearer /, '') || url.searchParams.get('jeton');
     const agent = jeton ? clinique.agentDe(jeton) : null;
@@ -56,7 +70,7 @@ export function creerServeur({ fichier = path.join(ICI, 'donnees', 'journal.json
     let corps = {};
     try { if (req.method === 'POST') corps = await lireCorps(req); }
     catch (err) { res.writeHead(err.code || 400, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ erreur: err.message })); }
-    const r = await traiter({ methode: req.method, chemin: url.pathname, query: url.searchParams, entetes: req.headers, corps, jeton });
+    const r = await traiter({ methode: req.method, chemin: url.pathname, query: url.searchParams, entetes: req.headers, corps, jeton, ip: ipDe(req) });
     res.writeHead(r.statut, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(r.corps));
   });
@@ -67,7 +81,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = Number(process.env.PORT) || 8080;
   const { serveur } = creerServeur();
   serveur.listen(port, () => {
-    console.log(`Clinique : http://localhost:${port}`);
+    console.log(`Clinique : http://localhost:${port} — registre : ${DOSSIER}`);
+    if (!process.env.CLINIQUE_CODE_INSTALLATION && process.env.RENDER)
+      console.warn('ATTENTION : CLINIQUE_CODE_INSTALLATION n\'est pas défini : n\'importe qui peut créer le compte de la direction.');
     console.log('Les autres postes du réseau se connectent avec l\'adresse IP de cet ordinateur.');
   });
 }

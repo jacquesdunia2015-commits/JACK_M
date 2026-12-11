@@ -3,17 +3,50 @@
 import { ErreurMetier } from './clinique.mjs';
 import { jourDe } from './journal.mjs';
 
-export function creerRoutes(clinique) {
+const ESSAIS_MAX = 5, BLOCAGE_MS = 15 * 60e3;
+
+export function creerRoutes(clinique, { codeInstallation = null, maintenant = () => Date.now() } = {}) {
   const routes = [];
+  // Freine qui essaie de deviner un code PIN : 5 échecs → 15 minutes de blocage,
+  // par nom d'agent et par adresse IP.
+  const echecs = new Map();
+  function verifierBlocage(...cles) {
+    for (const c of cles) {
+      const e = echecs.get(c);
+      if (e?.jusqua > maintenant()) {
+        throw new ErreurMetier(`Trop d'essais incorrects : réessayez dans ${Math.ceil((e.jusqua - maintenant()) / 60e3)} minute(s)`, 429);
+      }
+    }
+  }
+  function noterEchec(...cles) {
+    for (const c of cles) {
+      const e = echecs.get(c) || { n: 0, jusqua: 0 };
+      if (e.jusqua && e.jusqua <= maintenant()) { e.n = 0; e.jusqua = 0; }
+      e.n += 1;
+      if (e.n >= ESSAIS_MAX) e.jusqua = maintenant() + BLOCAGE_MS;
+      echecs.set(c, e);
+    }
+    if (echecs.size > 10000) echecs.clear(); // borne la mémoire
+  }
+  function avecFrein(cles, fn) {
+    verifierBlocage(...cles);
+    try { const r = fn(); cles.forEach(c => echecs.delete(c)); return r; }
+    catch (err) { if (err.code === 401 || err.code === 403) noterEchec(...cles); throw err; }
+  }
   const route = (methode, motif, fn) => routes.push({ methode, re: new RegExp('^' + motif.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), fn });
   const jour = q => (/^\d{4}-\d{2}-\d{2}$/.test(q.get('jour') || '') ? q.get('jour') : jourDe(new Date().toISOString()));
 
-  route('GET', '/api/etat', () => ({ initialisee: clinique.estInitialisee() }));
-  route('POST', '/api/initialiser', ({ corps }) => {
+  route('GET', '/api/sante', () => ({ ok: true }));
+  route('GET', '/api/etat', () => ({ initialisee: clinique.estInitialisee(), codeRequis: !!codeInstallation && !clinique.estInitialisee() }));
+  route('POST', '/api/initialiser', ({ corps, ip }) => avecFrein(['ip:' + ip], () => {
+    // En ligne, seul celui qui connaît le code d'installation crée le compte de la direction
+    if (codeInstallation && String(corps.code ?? '').trim() !== codeInstallation)
+      throw new ErreurMetier('Code d\'installation incorrect', 403);
     clinique.initialiser(corps);
     return clinique.connecter(corps.nom, corps.pin);
-  });
-  route('POST', '/api/connexion', ({ corps }) => clinique.connecter(corps.nom, corps.pin));
+  }));
+  route('POST', '/api/connexion', ({ corps, ip }) =>
+    avecFrein(['nom:' + String(corps.nom ?? '').trim().toLowerCase(), 'ip:' + ip], () => clinique.connecter(corps.nom, corps.pin)));
   route('POST', '/api/deconnexion', ({ jeton }) => (clinique.deconnecter(jeton), { ok: true }));
   route('GET', '/api/moi', ({ agent }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.public(agent)));
   route('GET', '/api/referentiel', ({ agent }) => (clinique.exiger(agent, 'accueil', 'soins', 'caisse'), clinique.referentiel()));
@@ -37,6 +70,10 @@ export function creerRoutes(clinique) {
   route('POST', '/api/assurances', ({ agent, corps }) => (clinique.definirAssurance(agent, corps), { ok: true }));
   route('POST', '/api/camera/cle', ({ agent }) => ({ cle: clinique.genererCleCamera(agent) }));
   route('GET', '/api/integrite', ({ agent }) => (clinique.exiger(agent), clinique.journal.verifier()));
+  route('GET', '/api/sauvegarde', ({ agent }) => {
+    clinique.exiger(agent);
+    return { nom: `registre-clinique-${jour(new URLSearchParams())}.jsonl`, contenu: clinique.journal.brut() };
+  });
 
   // Appelé par la caméra (page « caméra » ou caméra IP) à chaque entrée
   route('POST', '/api/camera/passage', ({ entetes, corps }) => (clinique.passageCamera(entetes['x-cle-camera'], corps), { ok: true }));
@@ -51,13 +88,13 @@ export function creerRoutes(clinique) {
 
 
   /** Traite une requête et renvoie { statut, corps }. */
-  return async function traiter({ methode, chemin, query = new URLSearchParams(), entetes = {}, corps = {}, jeton }) {
+  return async function traiter({ methode, chemin, query = new URLSearchParams(), entetes = {}, corps = {}, jeton, ip = 'local' }) {
     const agent = jeton ? clinique.agentDe(jeton) : null;
     for (const r of routes) {
       const m = methode === r.methode && chemin.match(r.re);
       if (!m) continue;
       try {
-        return { statut: 200, corps: await r.fn({ agent, jeton, corps, entetes, p: m.groups || {}, q: query }) };
+        return { statut: 200, corps: await r.fn({ agent, jeton, corps, entetes, ip, p: m.groups || {}, q: query }) };
       } catch (err) {
         const code = err instanceof ErreurMetier ? err.code : 500;
         if (code === 500) console.error(err);

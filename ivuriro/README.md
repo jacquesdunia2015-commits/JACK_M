@@ -65,14 +65,40 @@ Les données sont dans `donnees/journal.jsonl`. **Copiez chaque jour ce dossier 
 sur une clé USB ou un autre ordinateur.** C'est votre sauvegarde. C'est aussi votre preuve
 en cas de falsification sur le serveur.
 
+## Hébergement en ligne (Render)
+
+Le fichier `render.yaml`, à la racine du dépôt, décrit le service. Render lit ce fichier
+et crée tout le nécessaire :
+
+- un serveur Node.js dans la région de Francfort, la plus proche du Rwanda ;
+- une adresse en `https://…onrender.com` ;
+- un **disque permanent de 1 Go** pour le registre.
+
+Le disque exige l'offre *Starter*, payante (environ 7 $ par mois, plus le disque).
+L'offre gratuite efface les données à chaque redémarrage : elle ne convient pas.
+
+Au déploiement, Render demande un **code d'installation** (`CLINIQUE_CODE_INSTALLATION`).
+Ce code est exigé une seule fois, pour créer le compte de la direction. Sans lui,
+le premier venu qui ouvrirait l'adresse pourrait prendre ce compte.
+
+Protections propres à l'usage en ligne :
+
+- après 5 codes PIN erronés, le nom d'agent et l'adresse IP sont bloqués 15 minutes ;
+- *Réglages → Sauvegarde* télécharge le registre complet. Faites-le chaque semaine
+  et gardez la copie hors de l'hébergement.
+
+Les sessions sont gardées en mémoire : après chaque mise à jour du serveur,
+les agents doivent se reconnecter.
+
 ## La caméra d'entrée
 
 Elle **compte** les personnes. Elle ne les reconnaît pas et n'enregistre aucune image.
 
 1. *Réglages → Caméra d'entrée → Générer une clé.*
-2. Brancher une webcam au-dessus de la porte, sur **l'ordinateur serveur lui-même**.
-   Les navigateurs n'autorisent la caméra que sur `localhost` ou en HTTPS.
-   Ouvrir `http://localhost:8080/camera.html`, puis coller la clé.
+2. Brancher une webcam au-dessus de la porte, sur un ordinateur de l'accueil. Ouvrir
+   `https://VOTRE-ADRESSE.onrender.com/camera.html` (en ligne), ou bien
+   `http://localhost:8080/camera.html` sur l'ordinateur serveur (installation locale) :
+   les navigateurs n'autorisent la caméra qu'en HTTPS ou sur `localhost`. Coller la clé.
 3. Placer la ligne rouge en travers du passage, choisir le sens de l'entrée, puis cliquer sur **Démarrer**.
 
 Au premier démarrage, la page télécharge le modèle de détection de personnes

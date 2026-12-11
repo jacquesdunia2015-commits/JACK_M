@@ -99,8 +99,8 @@ async function afficher() {
   const [nom, arg] = location.hash.slice(1).split('/');
   if (!session) {
     $('#entete').hidden = true;
-    const { initialisee } = await api('/api/etat');
-    return initialisee ? pageConnexion() : pageInitialisation();
+    const etat = await api('/api/etat');
+    return etat.initialisee ? pageConnexion() : pageInitialisation(etat.codeRequis);
   }
   try { ref ||= await api('/api/referentiel'); } catch (e) { return toast(e.message, true); }
   ouvrirFlux();
@@ -122,10 +122,11 @@ function pageConnexion() {
     <div class="actions"><button type="submit">Se connecter</button></div></form></div>`;
   surSoumission($('#f'), async d => { connecte(await api('/api/connexion', d)); });
 }
-function pageInitialisation() {
+function pageInitialisation(codeRequis) {
   page.innerHTML = `<div class="carte connexion"><h1>Première utilisation</h1>
     <p class="note">Créez le compte de la direction. Il servira à ajouter les agents et à régler les tarifs.</p>
-    <form id="f"><label>Nom du responsable</label><input name="nom" required autofocus>
+    <form id="f">${codeRequis ? '<label>Code d\'installation (fourni avec l\'hébergement)</label><input name="code" required autocomplete="off">' : ''}
+    <label>Nom du responsable</label><input name="nom" required autofocus>
     <label>Code PIN (4 à 8 chiffres)</label><input name="pin" type="password" inputmode="numeric" pattern="\\d{4,8}" required>
     <div class="actions"><button type="submit">Créer</button></div></form></div>`;
   surSoumission($('#f'), async d => { connecte(await api('/api/initialiser', d)); });
@@ -390,6 +391,9 @@ function pageReglages() {
       <h2 style="margin-top:20px">Intégrité du registre</h2>
       <p>${integ.ok ? `<span class="pastille p-ok">Intact</span> ${integ.lignes} opérations, aucune modifiée ni supprimée.` : `<span class="pastille p-grave">Registre altéré</span>`}</p>
       ${integ.anomalies.map(a => `<div class="alerte grave">${esc(a)}</div>`).join('')}
+      <h2 style="margin-top:20px">Sauvegarde</h2>
+      <p class="note">Téléchargez chaque semaine une copie complète du registre et gardez-la hors de l'hébergement.</p>
+      <div class="actions"><button class="secondaire" id="sauvegarde">Télécharger le registre complet</button></div>
       <h2 style="margin-top:20px">Export</h2><div class="actions"><input id="j-export" type="date" value="${aujourdHui()}" style="width:auto"><button class="secondaire" id="export">Télécharger le CSV du jour</button><button class="secondaire" id="copier">Copier</button></div></div>
     </div>`;
     const ok = msg => () => { toast(msg); rafraichir(); };
@@ -412,6 +416,12 @@ function pageReglages() {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
       a.download = `visites-${j}.csv`; a.click();
+    };
+    z.querySelector('#sauvegarde').onclick = async () => {
+      const { nom, contenu } = await api('/api/sauvegarde');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([contenu], { type: 'application/x-ndjson' }));
+      a.download = nom; a.click();
     };
     z.querySelector('#copier').onclick = async () => {
       const { csv } = await api('/api/export.csv?jour=' + z.querySelector('#j-export').value);

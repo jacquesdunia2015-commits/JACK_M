@@ -153,3 +153,34 @@ test('API HTTP : droits, tableau de bord partagé, caméra', async () => {
     assert.equal((await appel('/api/tableau', null, accueil)).corps.camera, 2);
   } finally { serveur.close(); }
 });
+
+test('en ligne : code d\'installation exigé, PIN bloqué après 5 erreurs, sauvegarde', async () => {
+  const { serveur } = creerServeur({ fichier: tmp(), codeInstallation: 'K7-PLUME-42' });
+  await new Promise(r => serveur.listen(0, r));
+  const base = `http://127.0.0.1:${serveur.address().port}`;
+  const appel = async (chemin, corps, jeton) => {
+    const r = await fetch(base + chemin, { method: corps ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...(jeton ? { Authorization: 'Bearer ' + jeton } : {}) }, body: corps && JSON.stringify(corps) });
+    return { statut: r.status, corps: await r.json(), entetes: r.headers };
+  };
+  try {
+    const etat = await appel('/api/etat');
+    assert.equal(etat.corps.codeRequis, true);
+    assert.equal(etat.entetes.get('x-frame-options'), 'DENY');
+    assert.equal((await appel('/api/initialiser', { nom: 'Pirate', pin: '9999', code: 'devine' })).statut, 403);
+    const { jeton } = (await appel('/api/initialiser', { nom: 'Direction', pin: '1234', code: 'K7-PLUME-42' })).corps;
+    assert.ok(jeton);
+    assert.equal((await appel('/api/etat')).corps.codeRequis, false);
+
+    for (let i = 0; i < 4; i++) assert.equal((await appel('/api/connexion', { nom: 'Direction', pin: '0000' })).statut, 401);
+    assert.equal((await appel('/api/connexion', { nom: 'Direction', pin: '1234' })).statut, 200); // réussite : compteur remis à zéro
+    for (let i = 0; i < 5; i++) await appel('/api/connexion', { nom: 'direction', pin: '0000' });
+    const bloque = await appel('/api/connexion', { nom: 'Direction', pin: '1234' }); // même le bon PIN est refusé
+    assert.equal(bloque.statut, 429);
+    assert.match(bloque.corps.erreur, /Trop d'essais/);
+
+    const s = await appel('/api/sauvegarde', null, jeton);
+    assert.match(s.corps.nom, /^registre-clinique-\d{4}-\d{2}-\d{2}\.jsonl$/);
+    assert.ok(s.corps.contenu.split('\n').filter(Boolean).every(l => JSON.parse(l).hash));
+    assert.equal((await appel('/api/sante')).corps.ok, true);
+  } finally { serveur.close(); }
+});

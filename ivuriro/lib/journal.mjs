@@ -140,5 +140,8 @@ export function ouvrirJournal(fichier, { apresAjout } = {}) {
     return { ok: anomalies.length === 0, lignes: lignes.length, anomalies };
   }
 
-  return { etat, ajouter, verifier };
+  /** Contenu complet du registre, pour une sauvegarde. */
+  const brut = () => (fichier && fs.existsSync(fichier) ? fs.readFileSync(fichier, 'utf8') : '');
+
+  return { etat, ajouter, verifier, brut };
 }
