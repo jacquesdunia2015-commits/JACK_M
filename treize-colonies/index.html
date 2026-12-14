@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 13 colonies expliquées</title>
+<meta name="claude:search" content="Application d'étude en français qui explique l'histoire des treize colonies britanniques d'Amérique du Nord, de Jamestown (1607) à la Déclaration d'indépendance (1776). On clique sur une carte schématique des colonies, on suit une chronologie, on lit les thèmes et les causes de la Révolution américaine, puis on révise avec des fiches mémo et un quiz corrigé. Ressemble à un manuel d'histoire interactif ou à un cahier de révision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14181f);--ink:light-dark(#1b1f27,#e9ecf1);--mut:light-dark(#55607a,#a7b0c2);
+--blue:light-dark(#1d3557,#22314a);--blueInk:#f3f5f9;--red:light-dark(#b3192b,#ff5a6a);--card:light-dark(#f2f4f8,#1c222c);--line:light-dark(#d9dee8,#2e3644);
+--ne:light-dark(#2f6db0,#5b9be0);--mid:light-dark(#8a5bb5,#b48be0);--sud:light-dark(#c0792b,#e7a35a);--ok:light-dark(#1e7a46,#4fc184);--bad:light-dark(#b3192b,#ff6b78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(30px,4.5vw,42px);margin-top:.2em}h3{font-size:24px}
+p{margin:.4em 0 .9em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.lead{font-size:19px;max-width:70ch}
+.mut{color:var(--mut)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+a{color:var(--red)}
+
+/* hero */
+header.hero{background:var(--blue);color:var(--blueInk);padding:36px 0 40px}
+header.hero .mut{color:#c6cfdf}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;gap:4px;justify-items:start}
+.col{border:0;border-radius:6px;color:#fff;text-align:left;font-weight:600;padding:6px 12px;min-height:40px;display:flex;justify-content:space-between;gap:10px;align-items:center;transition:transform .15s}
+.col small{font-weight:400;opacity:.9}
+.col:hover,.col.on{transform:translateX(8px);box-shadow:0 0 0 3px #fff}
+.col.ne{background:#2f6db0}.col.mid{background:#7d4fa8}.col.sud{background:#b86d1f}
+.regLab{font-size:14px;color:#c6cfdf;margin-top:6px}
+.panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:20px}
+.panel h3{font-size:30px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0}
+.facts dt{color:#c6cfdf}.facts dd{margin:0;font-weight:600}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:600;color:#fff}
+
+/* nav */
+nav.bar{background:var(--bg);border-bottom:1px solid var(--line)}
+.navin{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.bar a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;background:var(--card);font-weight:600;font-size:15px}
+nav.bar a:hover{background:var(--red);color:#fff}
+@media(min-width:900px){nav.bar{position:sticky;top:0;z-index:5}}
+
+/* essentials */
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:n}
+.five div{background:var(--card);border-radius:12px;padding:16px}
+.five b{display:block;font-size:19px;margin-bottom:4px}
+
+/* timeline */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:4px 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:10px;width:15px;height:15px;border-radius:50%;background:var(--c,var(--mut));border:3px solid var(--bg)}
+.tl .y{font-family:"IM Fell English SC",Georgia,serif;font-size:26px;line-height:1;color:var(--c)}
+.tl b{font-size:18px}
+.tl p{margin:.2em 0 0;max-width:75ch}
+.tl .why{color:var(--mut);font-size:16px}
+
+/* themes */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.box{background:var(--card);border-radius:14px;padding:20px}
+.box ul{padding-left:1.1em;margin:.3em 0}.box li{margin:.25em 0}
+.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.regions .box{border-top:6px solid var(--c)}
+
+/* chain */
+.chain{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--card);border-radius:12px;padding:14px 16px;align-items:start}
+.step .y{font-family:"IM Fell English SC",Georgia,serif;font-size:28px;color:var(--red);line-height:1}
+.step .react{border-left:3px solid var(--red);padding-left:12px}
+.step small{display:block;color:var(--mut);font-weight:600;font-size:14px}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+.tension{height:10px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}
+.tension i{display:block;height:100%;background:var(--red)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.people .box b{font-size:19px}
+
+/* flashcards */
+.fc{display:grid;gap:14px;max-width:720px}
+.card{min-height:200px;background:var(--blue);color:var(--blueInk);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:22px;cursor:pointer;border:0}
+.card .lab{font-size:14px;color:#c6cfdf;margin-bottom:10px}
+.card.back{background:var(--card);color:var(--ink)}
+.card.back .lab{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* quiz */
+.quiz{max-width:760px}
+.q{font-size:21px;font-weight:600;margin:6px 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:12px 16px}
+.opts button.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.expl{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--card);border-left:4px solid var(--ok)}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+
+/* glossary */
+.search{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+dl.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 24px;margin-top:16px}
+dl.glo div{padding:10px 0;border-bottom:1px solid var(--line)}
+dl.glo dt{font-weight:700}dl.glo dd{margin:0}
+
+footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap heroGrid">
+  <div>
+   <h1>Les 13 colonies, de Jamestown à l'indépendance</h1>
+   <p class="lead" style="color:#e3e8f1">De 1607 à 1776, l'Angleterre fonde 13 colonies sur la côte atlantique de l'Amérique du Nord. Pendant 150 ans elles se gouvernent presque seules ; quand Londres veut les taxer après 1763, elles se révoltent. Cliquez sur une colonie pour la découvrir.</p>
+   <div class="map" id="map" aria-label="Les 13 colonies du nord au sud"></div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+ <div class="wrap navin">
+  <a href="#essentiel">L'essentiel</a><a href="#chronologie">Chronologie</a><a href="#regions">3 régions</a><a href="#themes">Vie coloniale</a><a href="#revolution">Vers la Révolution</a><a href="#personnages">Personnages</a><a href="#fiches">Fiches mémo</a><a href="#quiz">Quiz</a><a href="#methode">Réussir l'examen</a><a href="#glossaire">Glossaire</a>
+ </div>
+</nav>
+
+<main>
+<section id="essentiel"><div class="wrap">
+ <h2>L'histoire en 5 étapes</h2>
+ <p class="lead">Si vous ne retenez qu'une chose, retenez ce fil. Tout le reste de l'application détaille ces cinq étapes.</p>
+ <div class="five">
+  <div><b>1. Fonder (1607‑1732)</b>Des Anglais traversent l'Atlantique pour s'enrichir (tabac en Virginie) ou pratiquer librement leur religion (puritains au Massachusetts, quakers en Pennsylvanie). 13 colonies naissent en 125 ans.</div>
+  <div><b>2. Se gouverner seules</b>Londres est loin et laisse faire : c'est la « négligence salutaire ». Les colons élisent leurs propres assemblées et votent leurs propres impôts.</div>
+  <div><b>3. Une guerre qui coûte cher (1754‑1763)</b>La Grande‑Bretagne bat la France dans la guerre de Sept Ans (French and Indian War). Victoire, mais dette énorme.</div>
+  <div><b>4. Londres veut faire payer (1763‑1774)</b>Nouvelles taxes (timbre, thé…) votées par le Parlement de Londres, où les colons n'ont aucun député : « Pas de taxation sans représentation ! »</div>
+  <div><b>5. La rupture (1775‑1776)</b>Premiers combats à Lexington et Concord (1775). Le 4 juillet 1776, le Congrès continental adopte la Déclaration d'indépendance : les colonies deviennent les États‑Unis.</div>
+ </div>
+</div></section>
+
+<section id="chronologie"><div class="wrap">
+ <h2>Chronologie, 1607 → 1776</h2>
+ <p class="lead">Chaque date dit ce qui s'est passé et pourquoi c'est important. Filtrez par période.</p>
+ <div class="filters" id="filters"></div>
+ <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section id="regions"><div class="wrap">
+ <h2>Trois régions, trois façons de vivre</h2>
+ <p class="lead">Les examens demandent souvent de comparer les régions. Le climat et le sol expliquent presque tout : petites fermes et commerce au nord, grandes plantations et esclavage au sud.</p>
+ <div class="regions" id="regionBoxes"></div>
+</div></section>
+
+<section id="themes"><div class="wrap">
+ <h2>La vie dans les colonies</h2>
+ <div class="grid2">
+  <div class="box"><h3>Économie : le mercantilisme</h3>
+   <p>Idée de Londres : les colonies existent pour <b>enrichir la métropole</b>. Elles fournissent des matières premières (tabac, riz, indigo, bois, fourrures) et achètent des produits fabriqués anglais.</p>
+   <ul><li><b>Actes de navigation</b> (1651, 1660) : le commerce colonial doit passer par des navires et des ports anglais.</li>
+   <li><b>Commerce triangulaire</b> : produits manufacturés vers l'Afrique → captifs africains vers les Amériques → sucre, mélasse, tabac vers l'Europe.</li>
+   <li>En pratique, la contrebande est courante et les lois sont mal appliquées.</li></ul></div>
+  <div class="box"><h3>Politique : déjà l'autonomie</h3>
+   <ul><li><b>1619</b> : la <b>Chambre des Bourgeois</b> (House of Burgesses) de Virginie, première assemblée élue d'Amérique.</li>
+   <li><b>1620</b> : le <b>Mayflower Compact</b>, les pèlerins s'engagent à se gouverner par des lois communes.</li>
+   <li>Chaque colonie a un <b>gouverneur</b> (souvent nommé par le roi) et une <b>assemblée élue</b> qui vote les impôts.</li>
+   <li>Trois types de colonies : <b>royale</b> (contrôlée par le roi), <b>de propriétaire</b> (donnée à une personne, ex. Penn), <b>à charte</b> (charte accordée aux colons, ex. Rhode Island).</li></ul></div>
+  <div class="box"><h3>Religion</h3>
+   <ul><li><b>Puritains</b> (Massachusetts) : protestants stricts qui veulent une société modèle, « une cité sur la colline ».</li>
+   <li><b>Roger Williams</b> et <b>Anne Hutchinson</b>, chassés du Massachusetts, fondent Rhode Island, où règne la liberté de culte.</li>
+   <li><b>Quakers</b> (Pennsylvanie) : pacifistes et tolérants. <b>Catholiques</b> au Maryland (Loi de tolérance, 1649).</li>
+   <li><b>Grand Réveil</b> (années 1730‑1740) : vague de prédicateurs (Jonathan Edwards, George Whitefield) qui encourage chacun à juger par soi‑même, même face aux autorités.</li></ul></div>
+  <div class="box"><h3>Société et peuples</h3>
+   <ul><li><b>Amérindiens</b> : présents avant les colons ; commerce, alliances, mais aussi guerres et épidémies (guerre de Pocahontas/Powhatan, guerre du roi Philip 1675‑1676) qui les repoussent vers l'ouest.</li>
+   <li><b>Africains réduits en esclavage</b> : arrivés dès 1619 en Virginie ; vers 1770 ils sont environ 1 personne sur 5 dans les colonies, surtout au sud.</li>
+   <li><b>Engagés</b> (indentured servants) : Européens pauvres qui travaillent 4 à 7 ans pour payer leur voyage.</li>
+   <li>Population : environ 250 000 habitants en 1700, environ 2,5 millions en 1775.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="revolution"><div class="wrap">
+ <h2>Vers la Révolution : action, réaction</h2>
+ <p class="lead">La Révolution s'explique comme une spirale : Londres prend une mesure, les colons réagissent, Londres durcit. La barre rouge montre la tension qui monte.</p>
+ <div class="chain" id="chain"></div>
+ <div class="box" style="margin-top:20px"><h3>Pourquoi les colons refusent‑ils de payer ?</h3>
+ <p>Ce n'est pas surtout le montant des taxes, qui reste faible. C'est le <b>principe</b> : selon les droits des Anglais, seul un parlement où l'on est représenté peut voter un impôt. Les colons n'élisent aucun député à Londres, donc pour eux seules leurs propres assemblées peuvent les taxer : <b>« No taxation without representation »</b>. Londres répond que le Parlement représente tout l'Empire (« représentation virtuelle »). Les idées des <b>Lumières</b> (John Locke : droits naturels, gouvernement fondé sur le consentement) donnent ensuite aux colons des arguments pour aller jusqu'à l'indépendance.</p></div>
+</div></section>
+
+<section id="personnages"><div class="wrap">
+ <h2>Personnages à connaître</h2>
+ <div class="people" id="people"></div>
+</div></section>
+
+<section id="fiches"><div class="wrap">
+ <h2>Fiches mémo</h2>
+ <p class="lead">Lisez la question, essayez de répondre dans votre tête, puis touchez la carte pour voir la réponse.</p>
+ <div class="fc">
+  <button class="card" id="card" aria-live="polite"></button>
+  <div class="row">
+   <button id="fPrev">← Précédente</button><button id="fNext" class="btn">Suivante →</button><button id="fShuf">Mélanger</button>
+   <span class="mut" id="fPos"></span>
+  </div>
+ </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+ <h2>Quiz d'entraînement</h2>
+ <p class="lead">20 questions de type examen. Après chaque réponse, une explication vous dit pourquoi.</p>
+ <div class="quiz" id="quizBox"></div>
+</div></section>
+
+<section id="methode"><div class="wrap">
+ <h2>Réussir la question d'examen</h2>
+ <div class="grid2">
+  <div class="box"><h3>Le plan qui marche presque toujours</h3>
+  <p>Sujet type : <i>« Expliquez les causes de la Révolution américaine. »</i></p>
+  <ol><li><b>Introduction</b> : situer (13 colonies anglaises, côte atlantique, 1607‑1776), définir les mots du sujet, poser la question.</li>
+  <li><b>Partie 1 – Des colonies habituées à l'autonomie</b> : assemblées élues, négligence salutaire, Grand Réveil, Lumières.</li>
+  <li><b>Partie 2 – Le tournant de 1763</b> : guerre de Sept Ans, dette, Proclamation, nouvelles taxes (Sugar Act, Stamp Act, Townshend).</li>
+  <li><b>Partie 3 – L'escalade 1770‑1776</b> : massacre de Boston, Tea Party, lois intolérables, Congrès continentaux, Lexington, <i>Common Sense</i>, Déclaration.</li>
+  <li><b>Conclusion</b> : répondre clairement + ouvrir (guerre jusqu'en 1783, traité de Paris, Constitution de 1787).</li></ol></div>
+  <div class="box"><h3>Les erreurs qui font perdre des points</h3>
+  <ul><li>Confondre les <b>deux traités de Paris</b> : 1763 (fin de la guerre de Sept Ans) et 1783 (indépendance reconnue).</li>
+  <li>Croire que la Déclaration de 1776 termine la guerre : la guerre continue jusqu'à <b>Yorktown (1781)</b> et au traité de 1783.</li>
+  <li>Oublier les Amérindiens et les esclaves : la liberté proclamée en 1776 ne les concerne pas.</li>
+  <li>Dire que les colons voulaient l'indépendance dès le début : jusqu'en 1775 la plupart réclament seulement leurs <b>droits d'Anglais</b>.</li>
+  <li>Réciter des dates sans expliquer : toujours dire <b>« ce qui a provoqué… »</b> et <b>« ce qui en a résulté… »</b>.</li></ul>
+  <h3 style="margin-top:14px">Moyen mnémotechnique</h3>
+  <p>Les 4 colonies de Nouvelle‑Angleterre : <b>« Mon Chat Rêve Nuit »</b> → Massachusetts, Connecticut, Rhode Island, New Hampshire.<br>Les 4 du Centre : <b>« New York, New Jersey, Pennsylvanie, Delaware »</b>, les deux « New » puis « P‑D ».<br>Les 5 du Sud, du nord au sud : <b>« Mon Vieux Cousin Charles Grogne »</b> → Maryland, Virginie, Caroline du Nord, Caroline du Sud, Géorgie.</p></div>
+ </div>
+</div></section>
+
+<section id="glossaire"><div class="wrap">
+ <h2>Glossaire</h2>
+ <input class="search" id="gq" type="search" placeholder="Chercher un mot (ex. charte, loyaliste)" aria-label="Chercher dans le glossaire">
+ <dl class="glo" id="glo"></dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">Application de révision : les 13 colonies britanniques d'Amérique du Nord (1607‑1776). Les chiffres de population sont des estimations arrondies utilisées dans les manuels.</div></footer>
+
+<script>
+{
+const R={ne:{n:"Nouvelle‑Angleterre",c:"#2f6db0",v:"--ne"},mid:{n:"Colonies du Centre",c:"#7d4fa8",v:"--mid"},sud:{n:"Colonies du Sud",c:"#b86d1f",v:"--sud"}};
+const C=[
+ {k:"New Hampshire",r:"ne",d:"1623",f:"John Mason (et colons du Massachusetts)",t:"Royale (1679)",w:"Pêche, bois pour les navires, commerce.",x:"Longtemps rattachée au Massachusetts, elle devient une colonie royale séparée en 1679."},
+ {k:"Massachusetts",r:"ne",d:"1620 / 1630",f:"Pèlerins (Plymouth, 1620) ; puritains de John Winthrop (Baie du Massachusetts, 1630)",t:"À charte, puis royale (1691)",w:"Liberté religieuse pour les puritains ; pêche, construction navale, commerce.",x:"Cœur de la contestation : Boston connaît le massacre (1770), la Tea Party (1773) et les premiers combats (1775)."},
+ {k:"Rhode Island",r:"ne",d:"1636",f:"Roger Williams",t:"À charte",w:"Refuge pour les exclus du Massachusetts : liberté de culte et séparation Église‑État.",x:"Colonie la plus tolérante de Nouvelle‑Angleterre ; Anne Hutchinson s'y réfugie aussi."},
+ {k:"Connecticut",r:"ne",d:"1636",f:"Thomas Hooker",t:"À charte",w:"Terres fertiles de la vallée du Connecticut ; désaccords religieux avec Boston.",x:"Les Fundamental Orders (1639) sont souvent présentés comme la première constitution écrite d'Amérique."},
+ {k:"New York",r:"mid",d:"1664",f:"Duc d'York (pris aux Hollandais)",t:"Propriétaire, puis royale (1685)",w:"Les Anglais conquièrent la Nouvelle‑Néerlande ; La Nouvelle‑Amsterdam devient New York.",x:"Port commercial très diversifié : Hollandais, Anglais, Africains, Juifs, huguenots français."},
+ {k:"New Jersey",r:"mid",d:"1664",f:"Lord Berkeley et Sir George Carteret",t:"Propriétaire, puis royale (1702)",w:"Terres données par le duc d'York à deux amis ; agriculture.",x:"Divisé un temps en Jersey‑Est et Jersey‑Ouest, réunis en 1702."},
+ {k:"Pennsylvanie",r:"mid",d:"1681",f:"William Penn",t:"Propriétaire",w:"« Expérience sainte » quaker : tolérance religieuse, relations pacifiques avec les Lenapes.",x:"Philadelphie devient la plus grande ville des colonies et accueille les Congrès continentaux."},
+ {k:"Delaware",r:"mid",d:"1638 / 1664",f:"Suédois (Nouvelle‑Suède), puis Hollandais, puis Anglais",t:"Propriétaire (rattaché à Penn)",w:"Contrôle de la baie de la Delaware et du commerce.",x:"Gouverné par William Penn, il obtient sa propre assemblée en 1704."},
+ {k:"Maryland",r:"sud",d:"1634",f:"Cecil Calvert, Lord Baltimore",t:"Propriétaire",w:"Refuge pour les catholiques anglais ; tabac.",x:"Loi de tolérance de 1649 : liberté pour tous les chrétiens."},
+ {k:"Virginie",r:"sud",d:"1607",f:"Compagnie de Virginie (Jamestown) ; John Smith",t:"Commerciale, puis royale (1624)",w:"Trouver de l'or puis faire fortune avec le tabac (John Rolfe).",x:"Première colonie anglaise permanente. 1619 : première assemblée élue et arrivée des premiers Africains."},
+ {k:"Caroline du Nord",r:"sud",d:"1663 (séparée 1712)",f:"Huit lords propriétaires",t:"Propriétaire, puis royale (1729)",w:"Petites fermes, tabac, goudron et bois pour la marine.",x:"Plus pauvre et moins aristocratique que sa voisine du sud."},
+ {k:"Caroline du Sud",r:"sud",d:"1663 (séparée 1712)",f:"Huit lords propriétaires",t:"Propriétaire, puis royale (1729)",w:"Grandes plantations de riz et d'indigo.",x:"Majorité de la population réduite en esclavage ; Charleston, port très riche."},
+ {k:"Géorgie",r:"sud",d:"1732",f:"James Oglethorpe",t:"Administrée par des syndics, puis royale (1752)",w:"Zone tampon contre la Floride espagnole ; refuge pour les pauvres et endettés.",x:"Dernière des 13 colonies fondée."}
+];
+const map=document.getElementById('map'),panel=document.getElementById('panel');
+const widths=[58,70,40,48,78,60,86,44,66,96,84,74,62];
+let last='';
+map.innerHTML=C.map((c,i)=>{const lab=c.r!==last?`<div class="regLab">${R[c.r].n}</div>`:'';last=c.r;return lab+`<button class="col ${c.r}" data-i="${i}" style="width:${widths[i]}%">${c.k}<small>${c.d.split(' ')[0]}</small></button>`}).join('');
+function show(i){const c=C[i];map.querySelectorAll('.col').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ panel.innerHTML=`<span class="tag" style="background:${R[c.r].c}">${R[c.r].n}</span><h3 style="margin-top:10px">${c.k}</h3>
+ <dl class="facts"><dt>Fondée</dt><dd>${c.d}</dd><dt>Par</dt><dd>${c.f}</dd><dt>Statut</dt><dd>${c.t}</dd></dl>
+ <p><b>Pourquoi ?</b> ${c.w}</p><p>${c.x}</p><p class="mut" style="font-size:15px;margin:0">Colonie ${i+1} sur 13, classées du nord au sud.</p>`}
+map.addEventListener('click',e=>{const b=e.target.closest('.col');if(b)show(+b.dataset.i)});
+show(9);
+
+const P={a:{n:"Fondations 1607‑1732",c:"--ne"},b:{n:"Vie coloniale",c:"--mid"},c:{n:"Crise 1754‑1776",c:"--red"}};
+const T=[
+ ["a","1607","Fondation de Jamestown (Virginie)","Première colonie anglaise permanente en Amérique. Elle survit de justesse grâce au tabac."],
+ ["b","1619","Première assemblée élue et arrivée des premiers Africains en Virginie","Deux héritages opposés : la démocratie représentative et l'esclavage."],
+ ["a","1620","Arrivée du Mayflower à Plymouth","Les pèlerins signent le Mayflower Compact : se gouverner par des lois communes."],
+ ["a","1630","Les puritains fondent la colonie de la Baie du Massachusetts","Grande migration puritaine ; Boston devient le centre de la Nouvelle‑Angleterre."],
+ ["a","1634","Fondation du Maryland","Refuge pour les catholiques."],
+ ["a","1636","Roger Williams fonde Rhode Island ; fondation du Connecticut","Naissance de l'idée de liberté religieuse."],
+ ["b","1651‑1660","Actes de navigation","Le commerce colonial doit profiter à l'Angleterre : base du mercantilisme."],
+ ["a","1664","Les Anglais prennent la Nouvelle‑Néerlande → New York et New Jersey","L'Angleterre contrôle toute la côte de la Nouvelle‑Angleterre à la Virginie."],
+ ["b","1675‑1676","Guerre du roi Philip ; rébellion de Bacon en Virginie","Guerre très meurtrière contre les Amérindiens ; révolte de colons pauvres contre le gouverneur. Après Bacon, les planteurs préfèrent les esclaves aux engagés."],
+ ["a","1681","William Penn fonde la Pennsylvanie","Colonie quaker, tolérante et prospère."],
+ ["b","1686‑1689","Dominion de la Nouvelle‑Angleterre, puis Glorieuse Révolution","Le roi tente de supprimer les assemblées ; quand il est renversé en Angleterre (1688), les colons chassent son gouverneur. Ils retiennent : leurs assemblées sont un droit."],
+ ["b","1692","Procès des sorcières de Salem","Peur et tensions religieuses en Nouvelle‑Angleterre : 20 personnes exécutées."],
+ ["a","1732","Fondation de la Géorgie","Treizième et dernière colonie."],
+ ["b","1730‑1740","Grand Réveil","Renouveau religieux qui encourage l'esprit critique face aux autorités."],
+ ["c","1754","Début de la guerre de Sept Ans en Amérique ; plan d'Albany","Franklin propose d'unir les colonies (« Join, or Die ») : refusé, mais l'idée d'union est née."],
+ ["c","1763","Traité de Paris ; Proclamation royale","La France perd le Canada. Londres interdit aux colons de s'installer à l'ouest des Appalaches : colère."],
+ ["c","1764","Sugar Act (loi sur le sucre)","Taxe sur la mélasse et contrôle renforcé de la contrebande."],
+ ["c","1765","Stamp Act (loi du timbre) ; Congrès du Stamp Act","Premier impôt direct : boycotts, Fils de la Liberté. Londres recule en 1766."],
+ ["c","1767","Lois Townshend","Taxes sur le verre, le papier, le plomb, la peinture et le thé : nouveaux boycotts."],
+ ["c","1770","Massacre de Boston","Des soldats tirent sur la foule : 5 morts. La propagande (gravure de Paul Revere) enflamme les colonies."],
+ ["c","1773","Tea Act et Boston Tea Party","Des colons déguisés jettent 342 caisses de thé dans le port de Boston."],
+ ["c","1774","Lois intolérables ; Premier Congrès continental","Londres ferme le port de Boston. 12 colonies se réunissent à Philadelphie et organisent un boycott."],
+ ["c","1775","Lexington et Concord ; Second Congrès continental","Premiers coups de feu (19 avril). Washington est nommé chef de l'Armée continentale."],
+ ["c","janv. 1776","Thomas Paine publie Common Sense","Pamphlet très lu qui convainc beaucoup de colons de choisir l'indépendance."],
+ ["c","4 juillet 1776","Déclaration d'indépendance","Rédigée surtout par Thomas Jefferson : les 13 colonies deviennent les États‑Unis d'Amérique."]
+];
+const fl=document.getElementById('filters'),tl=document.getElementById('tl');
+let flt='all';
+function drawTL(){fl.innerHTML=[['all','Tout'],...Object.entries(P).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button data-k="${k}" class="${flt===k?'on':''}">${n}</button>`).join('');
+ tl.innerHTML=T.filter(t=>flt==='all'||t[0]===flt).map(t=>`<li style="--c:var(${P[t[0]].c})"><div class="y">${t[1]}</div><b>${t[2]}</b><p class="why">${t[3]}</p></li>`).join('')}
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.k;drawTL()}});
+drawTL();
+
+const RG=[
+ ["ne","4 colonies : Massachusetts, New Hampshire, Rhode Island, Connecticut",["Climat froid, sol pierreux → petites fermes familiales","Pêche, bois, construction navale, commerce maritime","Puritains ; villages autour de l'église","Démocratie locale : assemblées municipales (town meetings)","Peu d'esclaves"]],
+ ["mid","4 colonies : New York, New Jersey, Pennsylvanie, Delaware",["« Grenier à blé » : céréales, farine exportée","Grands ports : New York, Philadelphie","Population très mélangée (Hollandais, Allemands, Suédois…)","Grande tolérance religieuse (quakers)","Un peu d'esclavage, surtout à New York"]],
+ ["sud","5 colonies : Maryland, Virginie, Caroline du Nord, Caroline du Sud, Géorgie",["Climat chaud, terres fertiles → grandes plantations","Cultures commerciales : tabac, riz, indigo","Économie fondée sur l'esclavage","Société hiérarchisée dominée par les planteurs","Peu de villes ; Église anglicane"]]
+];
+document.getElementById('regionBoxes').innerHTML=RG.map(([r,s,l])=>`<div class="box" style="--c:var(${R[r].v})"><h3>${R[r].n}</h3><p class="mut">${s}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const CH=[
+ ["1763","Proclamation royale : pas de colons à l'ouest des Appalaches, pour éviter de nouvelles guerres avec les Amérindiens.","Les colons, qui ont combattu pour ces terres, se sentent trahis.",15],
+ ["1764","Sugar Act : taxe sur la mélasse pour rembourser la dette de guerre.","Premières protestations, surtout des marchands.",22],
+ ["1765","Stamp Act : timbre obligatoire sur journaux, actes, cartes à jouer. Quartering Act : loger les soldats.","Boycott des produits anglais, Fils de la Liberté, Congrès du Stamp Act. Londres abroge en 1766 mais affirme son droit de légiférer (Declaratory Act).",38],
+ ["1767","Lois Townshend : taxes sur le verre, le papier, la peinture, le plomb, le thé.","Nouveaux boycotts ; les Filles de la Liberté filent leurs vêtements. Londres envoie des soldats à Boston (1768).",50],
+ ["1770","Des soldats britanniques, harcelés par la foule, tirent : massacre de Boston (5 morts).","Colère et propagande (gravure de Paul Revere). Londres retire les taxes Townshend, sauf celle sur le thé : calme relatif jusqu'en 1773.",58],
+ ["1773","Tea Act : la Compagnie des Indes orientales vend son thé moins cher, mais toujours taxé.","Boston Tea Party : 342 caisses de thé jetées à la mer.",72],
+ ["1774","Lois intolérables (Coercive Acts) : port de Boston fermé, gouvernement du Massachusetts suspendu.","Premier Congrès continental (sauf la Géorgie) : boycott général, milices (minutemen).",85],
+ ["1775","Les soldats vont saisir les armes des milices à Concord.","Lexington et Concord : la guerre commence. Second Congrès, Armée continentale de Washington.",95],
+ ["1776","Le roi déclare les colonies en rébellion et engage des mercenaires allemands.","Common Sense, puis Déclaration d'indépendance le 4 juillet.",100]
+];
+document.getElementById('chain').innerHTML=CH.map(([y,a,b,p])=>`<div class="step"><div class="y">${y}<div class="tension" aria-label="Tension ${p} %"><i style="width:${p}%"></i></div></div><div><small>Londres agit</small>${a}</div><div class="react"><small>Les colons réagissent</small>${b}</div></div>`).join('');
+
+const PP=[
+ ["John Smith","Chef de Jamestown ; impose la discipline : « qui ne travaille pas ne mange pas »."],
+ ["Pocahontas","Fille du chef Powhatan ; épouse John Rolfe, symbole d'une paix brève entre Powhatans et colons."],
+ ["John Winthrop","Gouverneur puritain du Massachusetts : « nous serons une cité sur la colline »."],
+ ["Roger Williams","Pasteur banni du Massachusetts ; fonde Rhode Island et défend la liberté religieuse."],
+ ["William Penn","Quaker, fondateur de la Pennsylvanie ; tolérance et traités avec les Lenapes."],
+ ["James Oglethorpe","Fondateur de la Géorgie en 1732."],
+ ["Benjamin Franklin","Imprimeur, savant, homme des Lumières ; plan d'Albany (1754), signataire de la Déclaration."],
+ ["Samuel Adams","Agitateur de Boston, Fils de la Liberté, organisateur de la Tea Party."],
+ ["Patrick Henry","Député de Virginie : « Donnez‑moi la liberté ou donnez‑moi la mort ! » (1775)."],
+ ["Paul Revere","Orfèvre de Boston ; graveur du massacre de 1770 ; chevauchée de nuit pour prévenir de l'arrivée des soldats (1775)."],
+ ["George III","Roi de Grande‑Bretagne (1760‑1820), accusé de tyrannie dans la Déclaration."],
+ ["Thomas Paine","Auteur de Common Sense (1776), qui appelle à l'indépendance."],
+ ["Thomas Jefferson","Principal auteur de la Déclaration d'indépendance."],
+ ["George Washington","Planteur de Virginie, officier pendant la guerre de Sept Ans, chef de l'Armée continentale (1775)."]
+];
+document.getElementById('people').innerHTML=PP.map(([n,d])=>`<div class="box"><b>${n}</b><p style="margin:.3em 0 0">${d}</p></div>`).join('');
+
+const F=[
+ ["Combien de colonies, et lesquelles ?","13 : New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey, Pennsylvanie, Delaware, Maryland, Virginie, Caroline du Nord, Caroline du Sud, Géorgie."],
+ ["Première colonie permanente ?","Jamestown, en Virginie, 1607."],
+ ["Dernière colonie fondée ?","La Géorgie, 1732, par James Oglethorpe."],
+ ["Qu'est‑ce que le mercantilisme ?","L'idée que les colonies doivent enrichir la métropole : elles fournissent des matières premières et achètent ses produits."],
+ ["Qu'est‑ce que la « négligence salutaire » ?","La période où Londres applique peu ses lois, laissant les colonies se gouverner seules."],
+ ["Mayflower Compact (1620) ?","Accord des pèlerins pour se gouverner par des lois communes votées ensemble."],
+ ["House of Burgesses (1619) ?","Première assemblée élue des colonies, en Virginie."],
+ ["Pourquoi 1763 est un tournant ?","Fin de la guerre de Sept Ans : la Grande‑Bretagne est endettée et veut faire payer les colons ; Proclamation royale."],
+ ["« No taxation without representation » ?","Pas d'impôt sans représentation : les colons refusent les taxes votées par un Parlement où ils n'ont pas de députés."],
+ ["Stamp Act (1765) ?","Taxe sur tous les papiers imprimés ; boycotts ; abrogée en 1766."],
+ ["Boston Tea Party (1773) ?","Des colons jettent le thé de la Compagnie des Indes à la mer pour protester contre la taxe sur le thé."],
+ ["Lois intolérables (1774) ?","Punition de Boston : port fermé, gouvernement du Massachusetts suspendu."],
+ ["Premiers combats de la Révolution ?","Lexington et Concord, 19 avril 1775."],
+ ["Common Sense ?","Pamphlet de Thomas Paine (janvier 1776) qui appelle à l'indépendance."],
+ ["Date de la Déclaration d'indépendance ?","4 juillet 1776, adoptée par le Second Congrès continental à Philadelphie."],
+ ["Grand Réveil ?","Renouveau religieux des années 1730‑1740 qui encourage l'esprit critique et rapproche les colonies."]
+];
+let fi=0,back=false,order=F.map((_,i)=>i);
+const card=document.getElementById('card'),fPos=document.getElementById('fPos');
+function drawF(){const f=F[order[fi]];card.className='card'+(back?' back':'');card.innerHTML=`<span class="lab">${back?'Réponse':'Question'} · toucher pour ${back?'revenir':'retourner'}</span>${back?f[1]:f[0]}`;fPos.textContent=`${fi+1} / ${F.length}`}
+card.addEventListener('click',()=>{back=!back;drawF()});
+document.getElementById('fNext').addEventListener('click',()=>{fi=(fi+1)%F.length;back=false;drawF()});
+document.getElementById('fPrev').addEventListener('click',()=>{fi=(fi-1+F.length)%F.length;back=false;drawF()});
+document.getElementById('fShuf').addEventListener('click',()=>{order.sort(()=>Math.random()-.5);fi=0;back=false;drawF()});
+drawF();
+
+const Q=[
+ ["Quelle est la première colonie anglaise permanente en Amérique du Nord ?",["Plymouth","Jamestown","Boston","Philadelphie"],1,"Jamestown est fondée en 1607 en Virginie, 13 ans avant l'arrivée du Mayflower à Plymouth."],
+ ["Pourquoi les puritains s'installent‑ils au Massachusetts ?",["Pour trouver de l'or","Pour cultiver le tabac","Pour vivre selon leur foi","Pour fuir la France"],2,"Les puritains veulent bâtir une société conforme à leur religion, loin de l'Église d'Angleterre."],
+ ["Quelle colonie est fondée par William Penn ?",["Pennsylvanie","Géorgie","Maryland","Rhode Island"],0,"Penn, quaker, fonde la Pennsylvanie en 1681 comme une « expérience sainte » de tolérance."],
+ ["Laquelle de ces colonies fait partie de la Nouvelle‑Angleterre ?",["Delaware","Connecticut","Virginie","New Jersey"],1,"Nouvelle‑Angleterre = Massachusetts, New Hampshire, Rhode Island, Connecticut."],
+ ["Quelle est l'économie principale des colonies du Sud ?",["La pêche","La construction navale","Les plantations (tabac, riz, indigo)","L'industrie textile"],2,"Le climat chaud permet de grandes plantations, qui reposent sur le travail des esclaves."],
+ ["Que veut dire le mercantilisme pour les colonies ?",["Elles commercent librement avec tous les pays","Elles doivent enrichir la métropole","Elles ne paient aucune taxe","Elles fabriquent leurs propres produits"],1,"Selon le mercantilisme, les colonies fournissent des matières premières et achètent les produits de la métropole."],
+ ["La House of Burgesses (1619) est…",["un tribunal religieux","la première assemblée élue des colonies","une compagnie commerciale","un fort militaire"],1,"Elle siège en Virginie et montre que les colons ont l'habitude de voter leurs propres lois."],
+ ["Que décide la Proclamation royale de 1763 ?",["Elle crée la Géorgie","Elle interdit aux colons de s'installer à l'ouest des Appalaches","Elle supprime les taxes","Elle déclare la guerre à la France"],1,"Londres veut éviter des guerres avec les Amérindiens ; les colons sont furieux."],
+ ["Pourquoi Londres crée‑t‑elle de nouvelles taxes après 1763 ?",["Pour financer l'exploration de l'Afrique","Pour rembourser la dette de la guerre de Sept Ans","Pour punir la France","Pour construire des écoles"],1,"La victoire contre la France a coûté très cher ; Londres pense que les colons, protégés par l'armée, doivent payer."],
+ ["Que signifie « No taxation without representation » ?",["Les colons refusent tout impôt","Seuls des élus qui les représentent peuvent taxer les colons","Le roi seul peut taxer","Les taxes doivent être payées en tabac"],1,"Les colons n'ont pas de députés à Londres : pour eux, seules leurs assemblées peuvent voter des impôts."],
+ ["Quelle loi taxe les journaux et documents imprimés en 1765 ?",["Sugar Act","Tea Act","Stamp Act","Quartering Act"],2,"Le Stamp Act provoque boycotts et émeutes ; il est abrogé en 1766."],
+ ["Que se passe‑t‑il lors du « massacre de Boston » (1770) ?",["Des colons détruisent un fort","Des soldats britanniques tirent sur la foule","Un incendie détruit le port","Les Amérindiens attaquent la ville"],1,"5 colons sont tués ; Samuel Adams et Paul Revere s'en servent comme propagande."],
+ ["Quelle est la réaction de Londres à la Boston Tea Party ?",["Le Stamp Act","Les lois intolérables","La Déclaration d'indépendance","Le plan d'Albany"],1,"En 1774, les lois intolérables ferment le port de Boston jusqu'à ce que le thé soit remboursé."],
+ ["Où ont lieu les premiers combats de la Révolution ?",["Yorktown","Lexington et Concord","Philadelphie","Jamestown"],1,"Le 19 avril 1775, près de Boston. Yorktown (1781) est la dernière grande bataille."],
+ ["Qui a écrit Common Sense ?",["Thomas Jefferson","Benjamin Franklin","Thomas Paine","John Adams"],2,"Thomas Paine publie ce pamphlet en janvier 1776 ; il convainc beaucoup de colons de choisir l'indépendance."],
+ ["Qui est le principal auteur de la Déclaration d'indépendance ?",["George Washington","Thomas Jefferson","Samuel Adams","William Penn"],1,"Jefferson la rédige ; elle est adoptée le 4 juillet 1776."],
+ ["Quel penseur inspire l'idée de droits naturels dans la Déclaration ?",["John Locke","Machiavel","Louis XIV","Calvin"],0,"Locke (fin du XVIIe siècle) : vie, liberté, propriété ; un gouvernement qui viole ces droits peut être renversé."],
+ ["Le Premier Congrès continental se réunit en…",["1765 à New York","1774 à Philadelphie","1776 à Boston","1783 à Paris"],1,"Douze colonies (pas la Géorgie) y organisent un boycott contre les lois intolérables."],
+ ["La « négligence salutaire » désigne…",["le mauvais état des routes","la période où Londres laisse les colonies se gouverner seules","la faible santé des colons","l'abandon de la Géorgie"],1,"Jusqu'en 1763, Londres applique peu ses lois, et les colons s'habituent à l'autonomie."],
+ ["Quel traité reconnaît l'indépendance des États‑Unis ?",["Traité de Paris de 1763","Traité de Paris de 1783","Traité d'Utrecht de 1713","Traité de Versailles de 1919"],1,"Attention au piège : 1763 termine la guerre de Sept Ans ; 1783 reconnaît l'indépendance."]
+];
+const qb=document.getElementById('quizBox');let qi=0,score=0,answered=false;
+function drawQ(){if(qi>=Q.length){const pct=Math.round(score/Q.length*100);
+ qb.innerHTML=`<div class="box"><h3>Résultat : ${score} / ${Q.length}</h3><div class="prog"><i style="width:${pct}%"></i></div><p>${pct>=80?"Très bien ! Vous maîtrisez l'essentiel.":pct>=50?"Bon début. Relisez la chronologie et la section « Vers la Révolution », puis recommencez.":"Pas de panique : relisez « L'histoire en 5 étapes », faites les fiches mémo, puis refaites le quiz."}</p><button class="btn" id="qr">Recommencer</button></div>`;
+ document.getElementById('qr').addEventListener('click',()=>{qi=0;score=0;drawQ()});return}
+ const q=Q[qi];answered=false;
+ qb.innerHTML=`<div class="mut">Question ${qi+1} sur ${Q.length} · score ${score}</div><div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><div class="q">${q[0]}</div><div class="opts">${q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div id="qx"></div>`}
+qb.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||answered)return;answered=true;const q=Q[qi],i=+b.dataset.i;
+ qb.querySelectorAll('.opts button').forEach(x=>{if(+x.dataset.i===q[2])x.classList.add('good')});
+ if(i===q[2])score++;else b.classList.add('wrong');
+ document.getElementById('qx').innerHTML=`<div class="expl"><b>${i===q[2]?'Bonne réponse.':'Pas tout à fait.'}</b> ${q[3]}</div><div class="row" style="margin-top:12px"><button class="btn" id="qn">${qi+1<Q.length?'Question suivante →':'Voir mon résultat'}</button></div>`;
+ document.getElementById('qn').addEventListener('click',()=>{qi++;drawQ()});document.getElementById('qn').focus()});
+drawQ();
+
+const G=[
+ ["Colonie","Territoire contrôlé par un pays lointain (la métropole) et peuplé en partie par ses habitants."],
+ ["Métropole","Le pays qui possède les colonies, ici l'Angleterre (la Grande‑Bretagne après 1707)."],
+ ["Charte","Document officiel du roi qui autorise la création d'une colonie et fixe ses droits."],
+ ["Colonie royale","Colonie dirigée par un gouverneur nommé par le roi."],
+ ["Colonie de propriétaire","Colonie donnée par le roi à une personne ou un petit groupe (Penn, Lord Baltimore)."],
+ ["Puritains","Protestants anglais qui veulent « purifier » l'Église d'Angleterre ; fondateurs du Massachusetts."],
+ ["Pèlerins","Puritains séparatistes arrivés sur le Mayflower en 1620 à Plymouth."],
+ ["Quakers","Protestants pacifistes et tolérants, nombreux en Pennsylvanie."],
+ ["Engagé (indentured servant)","Travailleur européen sous contrat, non payé pendant 4 à 7 ans en échange de son voyage."],
+ ["Mercantilisme","Politique économique : les colonies doivent enrichir la métropole."],
+ ["Commerce triangulaire","Échanges entre l'Europe, l'Afrique et les Amériques, incluant la traite des esclaves."],
+ ["Négligence salutaire","Période où Londres laisse les colonies se gouverner largement seules."],
+ ["Boycott","Refuser d'acheter des produits pour faire pression."],
+ ["Fils de la Liberté","Groupes de patriotes qui organisent la résistance aux taxes, parfois violemment."],
+ ["Patriotes","Colons favorables à la résistance puis à l'indépendance."],
+ ["Loyalistes (tories)","Colons restés fidèles au roi (environ 15 à 20 % de la population)."],
+ ["Congrès continental","Assemblée de délégués des colonies (1774, puis 1775‑1781)."],
+ ["Minutemen","Miliciens prêts à combattre « en une minute »."],
+ ["Lumières","Mouvement d'idées du XVIIIe siècle fondé sur la raison et les droits naturels."],
+ ["Droits naturels","Droits que chacun possède dès la naissance : vie, liberté, propriété (Locke)."]
+];
+const glo=document.getElementById('glo'),gq=document.getElementById('gq');
+function drawG(){const s=gq.value.trim().toLowerCase();const r=G.filter(g=>!s||(g[0]+' '+g[1]).toLowerCase().includes(s));
+ glo.innerHTML=r.length?r.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join(''):'<p class="mut">Aucun mot trouvé.</p>'}
+gq.addEventListener('input',drawG);drawG();
+}
+</script>
+</body>
+</html>
