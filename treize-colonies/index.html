@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les 13 colonies expliquées</title>
-<meta name="claude:search" content="Application d'étude bilingue, en français et en anglais, qui explique l'histoire des treize colonies britanniques d'Amérique du Nord, de Jamestown (1607) à la Déclaration d'indépendance (1776). On change de langue avec un bouton FR / EN, on clique sur une carte schématique des colonies, on suit une chronologie, on lit les causes de la Révolution américaine, puis on révise avec des fiches mémo et un quiz corrigé. Bilingual study app on the Thirteen Colonies, like an interactive history textbook.">
+<meta name="claude:search" content="Application d'étude bilingue, en français et en anglais, qui explique l'histoire des treize colonies britanniques d'Amérique du Nord, de Jamestown (1607) à la Déclaration d'indépendance (1776) et à la guerre d'indépendance (1775-1783). On change de langue avec un bouton FR / EN, on clique sur une carte schématique des colonies, on suit une chronologie, on lit les causes de la Révolution américaine et les batailles de la guerre jusqu'à Yorktown, puis on révise avec des fiches mémo et un quiz corrigé. Bilingual study app on the Thirteen Colonies, like an interactive history textbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -86,6 +86,18 @@ nav.bar a:hover{background:var(--red);color:#fff}
 .tension{height:10px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}
 .tension i{display:block;height:100%;background:var(--red)}
 
+ .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.phases div{background:var(--card);border-radius:12px;padding:16px;border-top:6px solid var(--red)}
+.phases b{display:block;font-size:19px}.phases .y{font-family:"IM Fell English SC",Georgia,serif;font-size:24px;color:var(--red)}
+.battles{display:grid;gap:8px;margin-top:8px}
+.bt{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.bt .y{font-weight:700;color:var(--mut)}.bt b{font-size:18px}.bt p{margin:.2em 0 0;max-width:72ch}
+.win{color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.win.us{background:#2f6db0}.win.gb{background:#b3192b}.win.fr{background:#7d4fa8}
+@media(max-width:700px){.bt{grid-template-columns:minmax(0,1fr)}.bt .win{justify-self:start}}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.vs .box{border-top:6px solid var(--c)}
+.vs h4{margin:.6em 0 .2em;font-size:16px}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .people .box b{font-size:19px}
 
@@ -122,8 +134,8 @@ footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px
     <button data-lang="fr" aria-pressed="true">Français</button><button data-lang="en" aria-pressed="false">English</button>
    </div>
    <h1><span class="fr">Les 13 colonies, de Jamestown à l'indépendance</span><span class="en">The 13 colonies, from Jamestown to independence</span></h1>
-   <p class="lead fr" style="color:#e3e8f1">De 1607 à 1776, l'Angleterre fonde 13 colonies sur la côte atlantique de l'Amérique du Nord. Pendant 150 ans elles se gouvernent presque seules ; quand Londres veut les taxer après 1763, elles se révoltent. Cliquez sur une colonie pour la découvrir.</p>
-   <p class="lead en" style="color:#e3e8f1">Between 1607 and 1776, England founded 13 colonies on the Atlantic coast of North America. For 150 years they largely governed themselves; when London tried to tax them after 1763, they rebelled. Click a colony to explore it.</p>
+   <p class="lead fr" style="color:#e3e8f1">De 1607 à 1776, l'Angleterre fonde 13 colonies sur la côte atlantique de l'Amérique du Nord. Pendant 150 ans elles se gouvernent presque seules ; quand Londres veut les taxer après 1763, elles se révoltent, puis gagnent leur indépendance au terme d'une guerre de huit ans (1775‑1783). Cliquez sur une colonie pour la découvrir.</p>
+   <p class="lead en" style="color:#e3e8f1">Between 1607 and 1776, England founded 13 colonies on the Atlantic coast of North America. For 150 years they largely governed themselves; when London tried to tax them after 1763, they rebelled, then won their independence in an eight‑year war (1775‑1783). Click a colony to explore it.</p>
    <div class="map" id="map"></div>
   </div>
   <div class="panel" id="panel" aria-live="polite"></div>
@@ -136,15 +148,16 @@ footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px
 
 <main>
 <section id="essentiel"><div class="wrap">
- <h2 class="fr">L'histoire en 5 étapes</h2><h2 class="en">The story in 5 steps</h2>
- <p class="lead fr">Si vous ne retenez qu'une chose, retenez ce fil. Tout le reste de l'application détaille ces cinq étapes.</p>
- <p class="lead en">If you remember only one thing, remember this thread. The rest of the app explains these five steps in detail.</p>
+ <h2 class="fr">L'histoire en 6 étapes</h2><h2 class="en">The story in 6 steps</h2>
+ <p class="lead fr">Si vous ne retenez qu'une chose, retenez ce fil. Tout le reste de l'application détaille ces six étapes.</p>
+ <p class="lead en">If you remember only one thing, remember this thread. The rest of the app explains these six steps in detail.</p>
  <div class="five fr">
   <div><b>1. Fonder (1607‑1732)</b>Des Anglais traversent l'Atlantique pour s'enrichir (tabac en Virginie) ou pratiquer librement leur religion (puritains au Massachusetts, quakers en Pennsylvanie). 13 colonies naissent en 125 ans.</div>
   <div><b>2. Se gouverner seules</b>Londres est loin et laisse faire : c'est la « négligence salutaire ». Les colons élisent leurs propres assemblées et votent leurs propres impôts.</div>
   <div><b>3. Une guerre qui coûte cher (1754‑1763)</b>La Grande‑Bretagne bat la France dans la guerre de Sept Ans (French and Indian War). Victoire, mais dette énorme.</div>
   <div><b>4. Londres veut faire payer (1763‑1774)</b>Nouvelles taxes (timbre, thé…) votées par le Parlement de Londres, où les colons n'ont aucun député : « Pas de taxation sans représentation ! »</div>
   <div><b>5. La rupture (1775‑1776)</b>Premiers combats à Lexington et Concord (1775). Le 4 juillet 1776, le Congrès continental adopte la Déclaration d'indépendance : les colonies deviennent les États‑Unis.</div>
+  <div><b>6. Gagner la guerre (1775‑1783)</b>Washington tient bon, la victoire de Saratoga (1777) amène l'alliance française (1778), et la reddition britannique à Yorktown (1781) décide de la guerre. Le traité de Paris (1783) reconnaît l'indépendance.</div>
  </div>
  <div class="five en">
   <div><b>1. Founding (1607‑1732)</b>English settlers crossed the Atlantic to get rich (tobacco in Virginia) or to worship freely (Puritans in Massachusetts, Quakers in Pennsylvania). 13 colonies were born in 125 years.</div>
@@ -152,11 +165,12 @@ footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px
   <div><b>3. A costly war (1754‑1763)</b>Britain defeated France in the Seven Years' War (the French and Indian War). A victory, but a huge debt.</div>
   <div><b>4. London wants them to pay (1763‑1774)</b>New taxes (stamps, tea…) passed by Parliament in London, where colonists had no representatives: "No taxation without representation!"</div>
   <div><b>5. The break (1775‑1776)</b>First battles at Lexington and Concord (1775). On July 4, 1776, the Continental Congress adopted the Declaration of Independence: the colonies became the United States.</div>
+  <div><b>6. Winning the war (1775‑1783)</b>Washington held on, the victory at Saratoga (1777) brought the French alliance (1778), and the British surrender at Yorktown (1781) decided the war. The Treaty of Paris (1783) recognized independence.</div>
  </div>
 </div></section>
 
 <section id="chronologie"><div class="wrap">
- <h2 class="fr">Chronologie, 1607 → 1776</h2><h2 class="en">Timeline, 1607 → 1776</h2>
+ <h2 class="fr">Chronologie, 1607 → 1783</h2><h2 class="en">Timeline, 1607 → 1783</h2>
  <p class="lead fr">Chaque date dit ce qui s'est passé et pourquoi c'est important. Filtrez par période.</p>
  <p class="lead en">Each date tells you what happened and why it matters. Filter by period.</p>
  <div class="filters" id="filters"></div>
@@ -229,6 +243,63 @@ footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px
  <p>It was not mainly the amount, which stayed small. It was the <b>principle</b>: under the rights of Englishmen, only a parliament in which you are represented can tax you. Colonists elected no members to Parliament in London, so for them only their own assemblies could tax them: <b>"No taxation without representation"</b>. London answered that Parliament represented the whole Empire ("virtual representation"). <b>Enlightenment</b> ideas (John Locke: natural rights, government by consent) then gave colonists the arguments to go as far as independence.</p></div>
 </div></section>
 
+<section id="guerre"><div class="wrap">
+ <h2 class="fr">La guerre d'indépendance, 1775 → 1783</h2><h2 class="en">The War of Independence, 1775 → 1783</h2>
+ <p class="lead fr">Huit ans de guerre entre la première puissance du monde et des colons mal armés. Les Américains n'avaient pas besoin de battre l'armée britannique, seulement de ne pas être détruits, jusqu'à ce que Londres renonce.</p>
+ <p class="lead en">Eight years of war between the world's leading power and poorly equipped colonists. The Americans did not need to destroy the British army, only to avoid being destroyed, until London gave up.</p>
+ <h3 class="fr">Les quatre phases</h3><h3 class="en">The four phases</h3>
+ <div class="phases" id="phases"></div>
+ <h3 class="fr" style="margin-top:30px">Les batailles à connaître</h3><h3 class="en" style="margin-top:30px">Battles to know</h3>
+ <div class="battles" id="battles"></div>
+ <h3 class="fr" style="margin-top:30px">Les forces en présence</h3><h3 class="en" style="margin-top:30px">The two sides</h3>
+ <div class="vs fr">
+  <div class="box" style="--c:#b3192b"><h3>Grande‑Bretagne</h3>
+   <h4>Forces</h4><ul><li>Armée professionnelle, renforcée par environ 30 000 mercenaires allemands (les « Hessiens »)</li><li>Première marine du monde</li><li>Beaucoup d'argent</li><li>Soutien des loyalistes et de nombreuses nations amérindiennes</li></ul>
+   <h4>Faiblesses</h4><ul><li>À 5 000 km : ordres et renforts mettent des semaines à traverser l'Atlantique</li><li>Territoire immense, sans capitale à prendre pour finir la guerre</li><li>À partir de 1778, guerre mondiale contre la France, puis l'Espagne (1779)</li><li>Guerre contestée à Londres même</li></ul></div>
+  <div class="box" style="--c:#2f6db0"><h3>Patriotes américains</h3>
+   <h4>Forces</h4><ul><li>Ils défendent leur propre terre et connaissent le terrain</li><li>George Washington garde l'armée en vie malgré les défaites</li><li>Aide étrangère : argent, armes, soldats et flotte français ; Espagne ; prêts hollandais</li><li>Il suffit de tenir : chaque année de guerre use la patience de Londres</li></ul>
+   <h4>Faiblesses</h4><ul><li>Soldats peu entraînés, engagés pour peu de temps</li><li>Manque d'argent : le dollar continental perd presque toute sa valeur</li><li>Congrès faible, qui ne peut pas lever d'impôts</li><li>Colons divisés : beaucoup sont loyalistes ou neutres</li></ul></div>
+ </div>
+ <div class="vs en">
+  <div class="box" style="--c:#b3192b"><h3>Great Britain</h3>
+   <h4>Strengths</h4><ul><li>A professional army, reinforced by about 30,000 German mercenaries ("Hessians")</li><li>The world's leading navy</li><li>Plenty of money</li><li>Support from Loyalists and many Native nations</li></ul>
+   <h4>Weaknesses</h4><ul><li>3,000 miles away: orders and reinforcements took weeks to cross the Atlantic</li><li>A huge territory, with no capital to capture to end the war</li><li>From 1778, a world war against France, then Spain (1779)</li><li>The war was contested in London itself</li></ul></div>
+  <div class="box" style="--c:#2f6db0"><h3>American Patriots</h3>
+   <h4>Strengths</h4><ul><li>They defended their own land and knew the terrain</li><li>George Washington kept the army alive despite defeats</li><li>Foreign aid: French money, weapons, troops and fleet; Spain; Dutch loans</li><li>They only had to hold out: every year of war wore down London's patience</li></ul>
+   <h4>Weaknesses</h4><ul><li>Poorly trained soldiers on short enlistments</li><li>No money: the Continental dollar lost almost all its value</li><li>A weak Congress that could not levy taxes</li><li>Divided colonists: many were Loyalist or neutral</li></ul></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="box fr"><h3>Qui a combattu ?</h3><ul>
+   <li><b>Loyalistes</b> : environ 15 à 20 % des colons restent fidèles au roi ; certains combattent dans l'armée britannique.</li>
+   <li><b>Afro‑Américains</b> : environ 5 000 combattent pour les patriotes ; des milliers d'esclaves rejoignent les Britanniques, qui leur promettent la liberté (proclamation de Lord Dunmore, 1775).</li>
+   <li><b>Amérindiens</b> : la plupart s'allient aux Britanniques pour freiner l'avancée des colons ; les Iroquois se divisent (Mohawks de Joseph Brant côté britannique, Oneidas côté patriote).</li>
+   <li><b>Femmes</b> : elles tiennent fermes et commerces, suivent l'armée ; Deborah Sampson combat déguisée en homme ; Abigail Adams demande à son mari de « se souvenir des dames ».</li></ul></div>
+  <div class="box en"><h3>Who fought?</h3><ul>
+   <li><b>Loyalists</b>: about 15 to 20% of colonists stayed loyal to the king; some fought in the British army.</li>
+   <li><b>African Americans</b>: about 5,000 fought for the Patriots; thousands of enslaved people joined the British, who promised them freedom (Lord Dunmore's Proclamation, 1775).</li>
+   <li><b>Native Americans</b>: most allied with Britain to slow the settlers' advance; the Iroquois split (Joseph Brant's Mohawks with Britain, the Oneida with the Patriots).</li>
+   <li><b>Women</b>: they ran farms and shops and followed the army; Deborah Sampson fought disguised as a man; Abigail Adams asked her husband to "remember the ladies".</li></ul></div>
+  <div class="box fr"><h3>Les conséquences</h3><ul>
+   <li><b>Traité de Paris (3 septembre 1783)</b> : la Grande‑Bretagne reconnaît les États‑Unis, dont le territoire s'étend jusqu'au Mississippi.</li>
+   <li><b>Un nouveau pays à organiser</b> : Articles de Confédération (1781), trop faibles, remplacés par la Constitution (1787) ; Washington premier président (1789).</li>
+   <li><b>Loyalistes</b> : 60 000 à 80 000 quittent le pays, beaucoup vers le Canada.</li>
+   <li><b>Amérindiens</b> : grands perdants ; leurs terres sont cédées sans qu'on les consulte.</li>
+   <li><b>Esclavage</b> : quelques États du Nord commencent à l'abolir (Pennsylvanie 1780, Massachusetts 1783), mais il continue au Sud.</li>
+   <li><b>France</b> : victoire, mais dette énorme, qui contribue à la Révolution française de 1789.</li></ul></div>
+  <div class="box en"><h3>Consequences</h3><ul>
+   <li><b>Treaty of Paris (September 3, 1783)</b>: Britain recognized the United States, whose territory reached the Mississippi.</li>
+   <li><b>A new country to organize</b>: the Articles of Confederation (1781), too weak, replaced by the Constitution (1787); Washington first president (1789).</li>
+   <li><b>Loyalists</b>: 60,000 to 80,000 left the country, many for Canada.</li>
+   <li><b>Native Americans</b>: the big losers; their lands were ceded without consulting them.</li>
+   <li><b>Slavery</b>: some Northern states began abolishing it (Pennsylvania 1780, Massachusetts 1783), but it continued in the South.</li>
+   <li><b>France</b>: victory, but a huge debt that helped cause the French Revolution of 1789.</li></ul></div>
+ </div>
+ <div class="box fr" style="margin-top:18px"><h3>Sujet type : « Pourquoi les Américains ont‑ils gagné ? »</h3>
+  <p>Trois raisons, dans cet ordre : <b>1. La géographie</b> (distance, immensité du territoire, terrain connu des Américains). <b>2. La ténacité de Washington</b>, qui évite la défaite décisive et redonne espoir (Trenton). <b>3. L'aide étrangère</b>, décisive : après Saratoga, la France apporte argent, soldats et surtout sa flotte, sans laquelle Yorktown était impossible.</p></div>
+ <div class="box en" style="margin-top:18px"><h3>Typical question: "Why did the Americans win?"</h3>
+  <p>Three reasons, in this order: <b>1. Geography</b> (distance, the vast territory, terrain the Americans knew). <b>2. Washington's persistence</b>, avoiding a decisive defeat and restoring hope (Trenton). <b>3. Foreign help</b>, decisive: after Saratoga, France brought money, troops and above all its fleet, without which Yorktown would have been impossible.</p></div>
+</div></section>
+
 <section id="personnages"><div class="wrap">
  <h2 class="fr">Personnages à connaître</h2><h2 class="en">Key people</h2>
  <div class="people" id="people"></div>
@@ -249,8 +320,8 @@ footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px
 
 <section id="quiz"><div class="wrap">
  <h2 class="fr">Quiz d'entraînement</h2><h2 class="en">Practice quiz</h2>
- <p class="lead fr">20 questions de type examen. Après chaque réponse, une explication vous dit pourquoi.</p>
- <p class="lead en">20 exam‑style questions. After each answer, an explanation tells you why.</p>
+ <p class="lead fr">29 questions de type examen, de la fondation des colonies à 1783. Après chaque réponse, une explication vous dit pourquoi.</p>
+ <p class="lead en">29 exam‑style questions, from the founding of the colonies to 1783. After each answer, an explanation tells you why.</p>
  <div class="quiz" id="quizBox"></div>
 </div></section>
 
@@ -299,7 +370,7 @@ footer{background:var(--blue);color:var(--blueInk);padding:28px 0;font-size:15px
 </div></section>
 </main>
 
-<footer><div class="wrap"><span class="fr">Application de révision : les 13 colonies britanniques d'Amérique du Nord (1607‑1776). Les chiffres de population sont des estimations arrondies utilisées dans les manuels.</span><span class="en">Study app: Britain's 13 North American colonies (1607‑1776). Population figures are rounded estimates as used in textbooks.</span></div></footer>
+<footer><div class="wrap"><span class="fr">Application de révision : les 13 colonies britanniques d'Amérique du Nord et la guerre d'indépendance (1607‑1783). Les chiffres de population sont des estimations arrondies utilisées dans les manuels.</span><span class="en">Study app: Britain's 13 North American colonies and the War of Independence (1607‑1783). Population figures are rounded estimates as used in textbooks.</span></div></footer>
 
 <script>
 {
@@ -309,7 +380,7 @@ const $=id=>document.getElementById(id);
 
 const R={ne:{n:["Nouvelle‑Angleterre","New England"],c:"#2f6db0",v:"--ne"},mid:{n:["Colonies du Centre","Middle Colonies"],c:"#7d4fa8",v:"--mid"},sud:{n:["Colonies du Sud","Southern Colonies"],c:"#b86d1f",v:"--sud"}};
 
-const NAV=[["essentiel","L'essentiel","Essentials"],["chronologie","Chronologie","Timeline"],["regions","3 régions","3 regions"],["themes","Vie coloniale","Colonial life"],["revolution","Vers la Révolution","Road to Revolution"],["personnages","Personnages","People"],["fiches","Fiches mémo","Flashcards"],["quiz","Quiz","Quiz"],["methode","Réussir l'examen","Exam tips"],["glossaire","Glossaire","Glossary"]];
+const NAV=[["essentiel","L'essentiel","Essentials"],["chronologie","Chronologie","Timeline"],["regions","3 régions","3 regions"],["themes","Vie coloniale","Colonial life"],["revolution","Vers la Révolution","Road to Revolution"],["guerre","La guerre","The war"],["personnages","Personnages","People"],["fiches","Fiches mémo","Flashcards"],["quiz","Quiz","Quiz"],["methode","Réussir l'examen","Exam tips"],["glossaire","Glossaire","Glossary"]];
 
 const C=[
  {k:["New Hampshire","New Hampshire"],r:"ne",d:"1623",f:["John Mason (et colons du Massachusetts)","John Mason (and Massachusetts settlers)"],s:["Royale (1679)","Royal (1679)"],w:["Pêche, bois pour les navires, commerce.","Fishing, timber for ships, trade."],x:["Longtemps rattachée au Massachusetts, elle devient une colonie royale séparée en 1679.","Long attached to Massachusetts, it became a separate royal colony in 1679."]},
@@ -337,7 +408,7 @@ function drawMap(){let last='';
  <p><b>${t(["Pourquoi ?","Why?"])}</b> ${t(c.w)}</p><p>${t(c.x)}</p><p class="mut" style="font-size:15px;margin:0;color:#c6cfdf">${t([`Colonie ${sel+1} sur 13, classées du nord au sud.`,`Colony ${sel+1} of 13, listed north to south.`])}</p>`}
 $('map').addEventListener('click',e=>{const b=e.target.closest('.col');if(b){sel=+b.dataset.i;drawMap()}});
 
-const P={a:{n:["Fondations 1607‑1732","Founding 1607‑1732"],c:"--ne"},b:{n:["Vie coloniale","Colonial life"],c:"--mid"},c:{n:["Crise 1754‑1776","Crisis 1754‑1776"],c:"--red"}};
+const P={a:{n:["Fondations 1607‑1732","Founding 1607‑1732"],c:"--ne"},b:{n:["Vie coloniale","Colonial life"],c:"--mid"},c:{n:["Crise 1754‑1776","Crisis 1754‑1776"],c:"--red"},d:{n:["Guerre 1775‑1783","War 1775‑1783"],c:"--sud"}};
 const T=[
  ["a","1607",["Fondation de Jamestown (Virginie)","Jamestown founded (Virginia)"],["Première colonie anglaise permanente en Amérique. Elle survit de justesse grâce au tabac.","First permanent English colony in America. It barely survived, saved by tobacco."]],
  ["b","1619",["Première assemblée élue et arrivée des premiers Africains en Virginie","First elected assembly and arrival of the first Africans in Virginia"],["Deux héritages opposés : la démocratie représentative et l'esclavage.","Two opposite legacies: representative democracy and slavery."]],
@@ -363,7 +434,12 @@ const T=[
  ["c","1774",["Lois intolérables ; Premier Congrès continental","Intolerable Acts; First Continental Congress"],["Londres ferme le port de Boston. 12 colonies se réunissent à Philadelphie et organisent un boycott.","London closes Boston's port. 12 colonies meet in Philadelphia and organize a boycott."]],
  ["c","1775",["Lexington et Concord ; Second Congrès continental","Lexington and Concord; Second Continental Congress"],["Premiers coups de feu (19 avril). Washington est nommé chef de l'Armée continentale.","First shots (April 19). Washington is named commander of the Continental Army."]],
  ["c",["janv. 1776","Jan. 1776"],["Thomas Paine publie Common Sense","Thomas Paine publishes Common Sense"],["Pamphlet très lu qui convainc beaucoup de colons de choisir l'indépendance.","A widely read pamphlet that convinces many colonists to choose independence."]],
- ["c",["4 juillet 1776","July 4, 1776"],["Déclaration d'indépendance","Declaration of Independence"],["Rédigée surtout par Thomas Jefferson : les 13 colonies deviennent les États‑Unis d'Amérique.","Mainly written by Thomas Jefferson: the 13 colonies become the United States of America."]]
+ ["c",["4 juillet 1776","July 4, 1776"],["Déclaration d'indépendance","Declaration of Independence"],["Rédigée surtout par Thomas Jefferson : les 13 colonies deviennent les États‑Unis d'Amérique.","Mainly written by Thomas Jefferson: the 13 colonies become the United States of America."]],
+ ["d",["déc. 1776","Dec. 1776"],["Washington traverse le Delaware et gagne à Trenton","Washington crosses the Delaware and wins at Trenton"],["Après une série de défaites, une victoire surprise qui sauve le moral et l'armée.","After a string of defeats, a surprise victory that saves morale and the army."]],
+ ["d","1777",["Victoire américaine de Saratoga","American victory at Saratoga"],["Le tournant de la guerre : une armée britannique entière se rend.","The turning point of the war: a whole British army surrenders."]],
+ ["d","1778",["Alliance avec la France","Alliance with France"],["La France entre en guerre : argent, soldats et flotte. L'Espagne suit en 1779.","France enters the war: money, troops and a fleet. Spain follows in 1779."]],
+ ["d","1781",["Reddition britannique à Yorktown","British surrender at Yorktown"],["Cornwallis, encerclé par Washington, Rochambeau et la flotte française, se rend : fin des grands combats.","Cornwallis, surrounded by Washington, Rochambeau and the French fleet, surrenders: the end of major fighting."]],
+ ["d","1783",["Traité de Paris","Treaty of Paris"],["La Grande‑Bretagne reconnaît l'indépendance des États‑Unis.","Britain recognizes the independence of the United States."]]
 ];
 let flt='all';
 function drawTL(){$('filters').innerHTML=[['all',["Tout","All"]],...Object.entries(P).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button data-k="${k}" class="${flt===k?'on':''}">${t(n)}</button>`).join('');
@@ -390,6 +466,28 @@ const CH=[
 ];
 function drawCH(){$('chain').innerHTML=CH.map(([y,a,b,p])=>`<div class="step"><div class="y">${y}<div class="tension" aria-label="${t(["Tension","Tension"])} ${p} %"><i style="width:${p}%"></i></div></div><div><small>${t(["Londres agit","London acts"])}</small>${t(a)}</div><div class="react"><small>${t(["Les colons réagissent","The colonists react"])}</small>${t(b)}</div></div>`).join('')}
 
+const PH=[
+ ["1775‑1777",["Le Nord : survivre","The North: survival"],["Bunker Hill, évacuation de Boston, puis New York perdue. Washington recule mais évite la défaite qui détruirait son armée ; la victoire de Trenton relance l'espoir.","Bunker Hill, Boston evacuated, then New York lost. Washington retreats but avoids the defeat that would destroy his army; victory at Trenton revives hope."]],
+ ["1777‑1778",["Le tournant","The turning point"],["Victoire de Saratoga (octobre 1777). Terrible hiver à Valley Forge, où von Steuben entraîne l'armée. Alliance française en février 1778.","Victory at Saratoga (October 1777). A terrible winter at Valley Forge, where von Steuben trains the army. French alliance in February 1778."]],
+ ["1778‑1781",["Le Sud et la victoire","The South and victory"],["Les Britanniques misent sur les loyalistes du Sud : Savannah, Charleston. Guérilla patriote, Nathanael Greene épuise Cornwallis, qui finit piégé à Yorktown.","The British count on Southern Loyalists: Savannah, Charleston. Patriot guerrillas and Nathanael Greene wear down Cornwallis, who ends up trapped at Yorktown."]],
+ ["1781‑1783",["La paix","Peace"],["Londres renonce. Franklin, John Adams et John Jay négocient le traité de Paris (1783) : indépendance et frontière sur le Mississippi.","London gives up. Franklin, John Adams and John Jay negotiate the Treaty of Paris (1783): independence and a border on the Mississippi."]]
+];
+function drawPH(){$('phases').innerHTML=PH.map(([y,n,d])=>`<div><span class="y">${y}</span><b>${t(n)}</b>${t(d)}</div>`).join('')}
+const W={us:["Victoire américaine","American victory"],gb:["Victoire britannique","British victory"],fr:["Victoire française","French victory"],fu:["Victoire franco‑américaine","Franco‑American victory"]};
+const BT=[
+ [["17 juin 1775","June 17, 1775"],["Bunker Hill (Boston)","Bunker Hill (Boston)"],"gb",["Les Britanniques prennent la colline, mais perdent plus de 1 000 hommes : les miliciens peuvent tenir tête à l'armée régulière.","The British take the hill but lose over 1,000 men: militiamen can stand up to regular troops."]],
+ [["mars 1776","March 1776"],["Siège de Boston","Siege of Boston"],"us",["Les canons pris au fort Ticonderoga, amenés par Henry Knox, menacent la ville : les Britanniques évacuent Boston.","Cannons taken at Fort Ticonderoga, hauled by Henry Knox, threaten the town: the British evacuate Boston."]],
+ [["août 1776","Aug. 1776"],["Long Island (New York)","Long Island (New York)"],"gb",["Lourde défaite : New York reste britannique jusqu'en 1783.","A heavy defeat: New York stays British until 1783."]],
+ [["26 déc. 1776","Dec. 26, 1776"],["Trenton","Trenton"],"us",["Washington traverse le Delaware glacé la nuit de Noël et capture environ 900 Hessiens. Suivi de Princeton (janvier 1777).","Washington crosses the icy Delaware on Christmas night and captures about 900 Hessians. Followed by Princeton (January 1777)."]],
+ [["sept. 1777","Sept. 1777"],["Brandywine, prise de Philadelphie","Brandywine, fall of Philadelphia"],"gb",["Le Congrès doit fuir sa capitale, mais l'armée de Washington reste intacte.","Congress must flee its capital, but Washington's army survives."]],
+ [["oct. 1777","Oct. 1777"],["Saratoga","Saratoga"],"us",["Le général Burgoyne se rend avec près de 6 000 hommes. Tournant : la France est convaincue que les Américains peuvent gagner.","General Burgoyne surrenders with nearly 6,000 men. Turning point: France is convinced the Americans can win."]],
+ [["mai 1780","May 1780"],["Charleston","Charleston"],"gb",["Pire défaite américaine : environ 5 000 soldats capturés. La guerre se joue désormais au Sud.","Worst American defeat: about 5,000 soldiers captured. The war is now fought in the South."]],
+ [["janv. 1781","Jan. 1781"],["Cowpens","Cowpens"],"us",["Daniel Morgan bat les Britanniques de Tarleton ; Greene et les guérillas épuisent l'armée de Cornwallis.","Daniel Morgan beats Tarleton's British troops; Greene and the guerrillas wear down Cornwallis's army."]],
+ [["sept. 1781","Sept. 1781"],["Baie de Chesapeake","Battle of the Chesapeake"],"fr",["La flotte de l'amiral de Grasse repousse la flotte britannique : Cornwallis ne peut plus être secouru par la mer.","Admiral de Grasse's fleet drives off the British fleet: Cornwallis can no longer be rescued by sea."]],
+ [["19 oct. 1781","Oct. 19, 1781"],["Yorktown","Yorktown"],"fu",["Encerclé par Washington et le Français Rochambeau, Cornwallis se rend avec environ 8 000 hommes. Fin des grands combats.","Surrounded by Washington and France's Rochambeau, Cornwallis surrenders with about 8,000 men. The end of major fighting."]]
+];
+function drawBT(){$('battles').innerHTML=BT.map(([d,n,w,x])=>`<div class="bt"><div class="y">${t(d)}</div><div><b>${t(n)}</b><p>${t(x)}</p></div><span class="win ${w==='fu'?'fr':w}">${t(W[w])}</span></div>`).join('')}
+
 const PP=[
  ["John Smith",["Chef de Jamestown ; impose la discipline : « qui ne travaille pas ne mange pas ».","Leader of Jamestown; imposed discipline: \"he who does not work shall not eat\"."]],
  ["Pocahontas",["Fille du chef Powhatan ; épouse John Rolfe, symbole d'une paix brève entre Powhatans et colons.","Daughter of Chief Powhatan; married John Rolfe, a symbol of brief peace between the Powhatan and the settlers."]],
@@ -404,7 +502,13 @@ const PP=[
  ["George III",["Roi de Grande‑Bretagne (1760‑1820), accusé de tyrannie dans la Déclaration.","King of Great Britain (1760‑1820), accused of tyranny in the Declaration."]],
  ["Thomas Paine",["Auteur de Common Sense (1776), qui appelle à l'indépendance.","Author of Common Sense (1776), which called for independence."]],
  ["Thomas Jefferson",["Principal auteur de la Déclaration d'indépendance.","Main author of the Declaration of Independence."]],
- ["George Washington",["Planteur de Virginie, officier pendant la guerre de Sept Ans, chef de l'Armée continentale (1775).","Virginia planter, officer in the Seven Years' War, commander of the Continental Army (1775)."]]
+ ["Lafayette",["Jeune noble français, volontaire à 19 ans, général dans l'armée de Washington ; héros de Yorktown.","Young French nobleman who volunteered at 19, general in Washington's army; a hero of Yorktown."]],
+ ["Rochambeau et de Grasse",["Le général et l'amiral français dont l'armée et la flotte rendent possible la victoire de Yorktown.","The French general and admiral whose army and fleet made the victory at Yorktown possible."]],
+ ["Lord Cornwallis",["Général britannique qui mène la campagne du Sud et se rend à Yorktown (1781).","British general who led the Southern campaign and surrendered at Yorktown (1781)."]],
+ ["Friedrich von Steuben",["Officier prussien qui entraîne l'Armée continentale à Valley Forge.","Prussian officer who drilled the Continental Army at Valley Forge."]],
+ ["Benedict Arnold",["Héros américain à Saratoga, puis traître : il tente de livrer le fort de West Point aux Britanniques (1780).","American hero at Saratoga, then a traitor: he tried to hand West Point over to the British (1780)."]],
+ ["Abigail Adams",["Épouse de John Adams ; en 1776 elle lui écrit de « se souvenir des dames » dans les nouvelles lois.","Wife of John Adams; in 1776 she wrote asking him to \"remember the ladies\" in the new laws."]],
+ ["George Washington",["Planteur de Virginie, officier pendant la guerre de Sept Ans, chef de l'Armée continentale (1775‑1783), puis premier président des États‑Unis (1789).","Virginia planter, officer in the Seven Years' War, commander of the Continental Army (1775‑1783), then first president of the United States (1789)."]]
 ];
 function drawPP(){$('people').innerHTML=PP.map(([n,d])=>`<div class="box"><b>${n}</b><p style="margin:.3em 0 0">${t(d)}</p></div>`).join('')}
 
@@ -424,6 +528,12 @@ const F=[
  [["Premiers combats de la Révolution ?","First battles of the Revolution?"],["Lexington et Concord, 19 avril 1775.","Lexington and Concord, April 19, 1775."]],
  [["Common Sense ?","Common Sense?"],["Pamphlet de Thomas Paine (janvier 1776) qui appelle à l'indépendance.","Thomas Paine's pamphlet (January 1776) calling for independence."]],
  [["Date de la Déclaration d'indépendance ?","Date of the Declaration of Independence?"],["4 juillet 1776, adoptée par le Second Congrès continental à Philadelphie.","July 4, 1776, adopted by the Second Continental Congress in Philadelphia."]],
+ [["Pourquoi Saratoga (1777) est‑elle le tournant de la guerre ?","Why was Saratoga (1777) the turning point of the war?"],["Une armée britannique entière se rend ; la France, convaincue, s'allie aux Américains en 1778.","A whole British army surrendered; convinced, France allied with the Americans in 1778."]],
+ [["Valley Forge ?","Valley Forge?"],["Camp d'hiver 1777‑1778 : froid, faim et maladies, mais l'armée en sort mieux entraînée grâce à von Steuben.","Winter camp of 1777‑1778: cold, hunger and disease, but the army came out better trained thanks to von Steuben."]],
+ [["Bataille de Yorktown ?","Battle of Yorktown?"],["Octobre 1781 : Cornwallis, encerclé par Washington, Rochambeau et la flotte de de Grasse, se rend. Fin des grands combats.","October 1781: Cornwallis, surrounded by Washington, Rochambeau and de Grasse's fleet, surrendered. End of major fighting."]],
+ [["Traité de Paris de 1783 ?","Treaty of Paris of 1783?"],["La Grande‑Bretagne reconnaît l'indépendance des États‑Unis, dont la frontière ouest est le Mississippi.","Britain recognized American independence, with the Mississippi as the western border."]],
+ [["3 raisons de la victoire américaine ?","3 reasons for the American victory?"],["La géographie (distance, immensité), la ténacité de Washington, l'aide étrangère (surtout française).","Geography (distance, vast land), Washington's persistence, foreign help (above all French)."]],
+ [["Qui sont les Hessiens ?","Who were the Hessians?"],["Les soldats allemands loués par la Grande‑Bretagne pour combattre en Amérique.","German soldiers hired by Britain to fight in America."]],
  [["Grand Réveil ?","Great Awakening?"],["Renouveau religieux des années 1730‑1740 qui encourage l'esprit critique et rapproche les colonies.","A religious revival of the 1730s‑1740s that encouraged independent thinking and drew the colonies together."]]
 ];
 let fi=0,back=false;const order=F.map((_,i)=>i);
@@ -454,6 +564,14 @@ const Q=[
  [["Quel penseur inspire l'idée de droits naturels dans la Déclaration ?","Which thinker inspired the idea of natural rights in the Declaration?"],[["John Locke","John Locke"],["Machiavel","Machiavelli"],["Louis XIV","Louis XIV"],["Calvin","Calvin"]],0,["Locke (fin du XVIIe siècle) : vie, liberté, propriété ; un gouvernement qui viole ces droits peut être renversé.","Locke (late 17th century): life, liberty, property; a government that violates these rights may be overthrown."]],
  [["Le Premier Congrès continental se réunit en…","The First Continental Congress met in…"],[["1765 à New York","1765 in New York"],["1774 à Philadelphie","1774 in Philadelphia"],["1776 à Boston","1776 in Boston"],["1783 à Paris","1783 in Paris"]],1,["Douze colonies (pas la Géorgie) y organisent un boycott contre les lois intolérables.","Twelve colonies (not Georgia) organized a boycott against the Intolerable Acts."]],
  [["La « négligence salutaire » désigne…","\"Salutary neglect\" refers to…"],[["le mauvais état des routes","the poor state of the roads"],["la période où Londres laisse les colonies se gouverner seules","the period when London let the colonies govern themselves"],["la faible santé des colons","the colonists' poor health"],["l'abandon de la Géorgie","the abandonment of Georgia"]],1,["Jusqu'en 1763, Londres applique peu ses lois, et les colons s'habituent à l'autonomie.","Until 1763 London barely enforced its laws, and colonists grew used to self‑government."]],
+ [["Quelle bataille est considérée comme le tournant de la guerre ?","Which battle is seen as the turning point of the war?"],[["Bunker Hill","Bunker Hill"],["Saratoga","Saratoga"],["Charleston","Charleston"],["Long Island","Long Island"]],1,["En 1777, la reddition de Burgoyne à Saratoga convainc la France d'entrer en guerre aux côtés des Américains.","In 1777 Burgoyne's surrender at Saratoga convinced France to enter the war on the American side."]],
+ [["En quelle année la France s'allie‑t‑elle aux États‑Unis ?","In what year did France ally with the United States?"],[["1775","1775"],["1776","1776"],["1778","1778"],["1783","1783"]],2,["Le traité d'alliance est signé le 6 février 1778, quelques mois après Saratoga.","The treaty of alliance was signed on February 6, 1778, a few months after Saratoga."]],
+ [["Que fait Washington la nuit de Noël 1776 ?","What did Washington do on Christmas night 1776?"],[["Il signe la Déclaration","He signs the Declaration"],["Il traverse le Delaware et attaque les Hessiens à Trenton","He crosses the Delaware and attacks the Hessians at Trenton"],["Il se rend aux Britanniques","He surrenders to the British"],["Il part en France","He sails to France"]],1,["L'attaque surprise de Trenton capture environ 900 soldats et redonne espoir aux patriotes.","The surprise attack at Trenton captured about 900 soldiers and gave the Patriots new hope."]],
+ [["Qu'est‑ce que Valley Forge ?","What was Valley Forge?"],[["Une usine d'armes","A weapons factory"],["Le camp d'hiver 1777‑1778 de l'Armée continentale","The Continental Army's winter camp of 1777‑1778"],["Une victoire navale","A naval victory"],["La capitale des loyalistes","The Loyalist capital"]],1,["L'armée y souffre du froid et de la faim, mais von Steuben l'entraîne : elle en sort plus forte.","The army suffered from cold and hunger there, but von Steuben trained it: it came out stronger."]],
+ [["Pourquoi les Britanniques déplacent‑ils la guerre vers le Sud après 1778 ?","Why did the British move the war south after 1778?"],[["Pour le climat","For the climate"],["Ils comptent sur le soutien de nombreux loyalistes","They counted on support from many Loyalists"],["Parce que Washington y vit","Because Washington lived there"],["Pour attaquer la Floride","To attack Florida"]],1,["Londres espère que les loyalistes du Sud se soulèveront ; ils sont moins nombreux que prévu.","London hoped Southern Loyalists would rise up; there were fewer than expected."]],
+ [["Pourquoi Cornwallis ne peut‑il pas s'échapper de Yorktown en 1781 ?","Why could Cornwallis not escape from Yorktown in 1781?"],[["La flotte française bloque la baie de Chesapeake","The French fleet blocks Chesapeake Bay"],["Il n'a plus de chevaux","He has no more horses"],["Le roi lui interdit de partir","The king forbids him to leave"],["Une tempête détruit ses navires","A storm destroys his ships"]],0,["La flotte de l'amiral de Grasse empêche les secours par la mer, pendant que Washington et Rochambeau l'encerclent par la terre.","Admiral de Grasse's fleet prevents rescue by sea, while Washington and Rochambeau surround him by land."]],
+ [["Qui est Lafayette ?","Who was Lafayette?"],[["Un général britannique","A British general"],["Un jeune noble français devenu général américain","A young French noble who became an American general"],["Le roi de France","The King of France"],["Un chef amérindien","A Native American chief"]],1,["Volontaire à 19 ans, ami de Washington, il combat jusqu'à Yorktown.","A volunteer at 19 and a friend of Washington, he fought all the way to Yorktown."]],
+ [["Quel est le premier texte de gouvernement des États‑Unis (1781) ?","What was the first governing document of the United States (1781)?"],[["La Constitution","The Constitution"],["Les Articles de Confédération","The Articles of Confederation"],["Le Mayflower Compact","The Mayflower Compact"],["Common Sense","Common Sense"]],1,["Les Articles créent un gouvernement central très faible ; ils sont remplacés par la Constitution de 1787.","The Articles created a very weak central government; they were replaced by the 1787 Constitution."]],
  [["Quel traité reconnaît l'indépendance des États‑Unis ?","Which treaty recognized American independence?"],[["Traité de Paris de 1763","Treaty of Paris, 1763"],["Traité de Paris de 1783","Treaty of Paris, 1783"],["Traité d'Utrecht de 1713","Treaty of Utrecht, 1713"],["Traité de Versailles de 1919","Treaty of Versailles, 1919"]],1,["Attention au piège : 1763 termine la guerre de Sept Ans ; 1783 reconnaît l'indépendance.","Watch the trap: 1763 ended the Seven Years' War; 1783 recognized independence."]]
 ];
 let qi=0,score=0,picked=null;
@@ -489,6 +607,11 @@ const G=[
  [["Congrès continental","Continental Congress"],["Assemblée de délégués des colonies (1774, puis 1775‑1781).","An assembly of delegates from the colonies (1774, then 1775‑1781)."]],
  [["Minutemen","Minutemen"],["Miliciens prêts à combattre « en une minute ».","Militiamen ready to fight \"at a minute's notice\"."]],
  [["Lumières","Enlightenment"],["Mouvement d'idées du XVIIIe siècle fondé sur la raison et les droits naturels.","An 18th‑century movement of ideas based on reason and natural rights."]],
+ [["Armée continentale","Continental Army"],["Armée des patriotes créée par le Congrès en 1775 et commandée par Washington.","The Patriots' army created by Congress in 1775 and commanded by Washington."]],
+ [["Hessiens","Hessians"],["Soldats allemands loués par la Grande‑Bretagne.","German soldiers hired by Britain."]],
+ [["Habits rouges (redcoats)","Redcoats"],["Surnom des soldats britanniques, à cause de leur uniforme.","Nickname for British soldiers, from their uniforms."]],
+ [["Guérilla","Guerrilla warfare"],["Petits groupes qui harcèlent l'ennemi par surprise (Francis Marion, le « Renard des marais »).","Small bands harassing the enemy by surprise (Francis Marion, the \"Swamp Fox\")."]],
+ [["Articles de Confédération","Articles of Confederation"],["Premier texte de gouvernement des États‑Unis (1781), avec un pouvoir central très faible.","The first governing document of the United States (1781), with a very weak central government."]],
  [["Droits naturels","Natural rights"],["Droits que chacun possède dès la naissance : vie, liberté, propriété (Locke).","Rights everyone has from birth: life, liberty, property (Locke)."]]
 ];
 function drawG(){const s=$('gq').value.trim().toLowerCase();const r=G.filter(g=>!s||(t(g[0])+' '+t(g[1])).toLowerCase().includes(s));
@@ -502,7 +625,7 @@ function drawAll(){
  $('nav').innerHTML=NAV.map(([id,fr,en])=>`<a href="#${id}">${L==='en'?en:fr}</a>`).join('');
  $('gq').placeholder=t(["Chercher un mot (ex. charte, loyaliste)","Search a term (e.g. charter, loyalist)"]);
  $('gq').setAttribute('aria-label',t(["Chercher dans le glossaire","Search the glossary"]));
- drawMap();drawTL();drawRG();drawCH();drawPP();drawF();drawQ();drawG()}
+ drawMap();drawTL();drawRG();drawCH();drawPH();drawBT();drawPP();drawF();drawQ();drawG()}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.lang;try{localStorage.setItem('tc-lang',L)}catch(_){}drawAll()});
 try{const s=localStorage.getItem('tc-lang');if(s==='en'||s==='fr')L=s}catch(_){}
 drawAll();
