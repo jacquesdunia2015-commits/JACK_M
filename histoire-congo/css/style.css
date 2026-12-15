@@ -588,3 +588,46 @@ svg.flotte { transform-origin: 0% 50%; animation: drapeau-flotte 3.4s ease-in-ou
 .roy-extra h3 { margin-top: 0; }
 .questions-pres .bilan .col h3 { font-size: 1.02rem; }
 [data-theme="sombre"] .const-pas, [data-theme="sombre"] .const-texte, [data-theme="sombre"] .piege, [data-theme="sombre"] .citation-pape { background: rgba(255,255,255,.04); }
+
+/* ---------- Carte de la RDC qui tourne dans l'en-tête ---------- */
+.globe-rdc { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 50px; perspective: 240px; border-radius: 14px; text-decoration: none; }
+.globe-rdc:hover, .globe-rdc:focus-visible { background: color-mix(in srgb, var(--bleu) 12%, transparent); }
+.globe-tour { display: block; width: 46px; height: 46px; transform-style: preserve-3d; animation: globe-tourne 12s linear infinite; }
+.globe-rdc:hover .globe-tour, .globe-rdc:focus-visible .globe-tour { animation-play-state: paused; }
+.globe-tour svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)); }
+.globe-tour .g-pays { fill: #007FFF; stroke: #CE1021; stroke-width: 1.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.globe-tour .g-prov { fill: none; stroke: #F7D618; stroke-width: .6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.globe-tour .g-capitale { fill: #F7D618; stroke: #CE1021; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+@keyframes globe-tourne { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@media (max-width: 720px) { .globe-rdc { width: 38px; height: 38px; } .globe-tour { width: 34px; height: 34px; } }
+@media (max-width: 360px) { .globe-rdc { display: none; } }
+
+/* ---------- Explorateur et carte des peuples ---------- */
+.carte-polys .poly { stroke: #fff; stroke-width: .8px; vector-effect: non-scaling-stroke; fill-opacity: .55; cursor: pointer; transition: fill-opacity .2s; }
+.carte-polys a:hover .poly, .carte-polys .poly.peu:hover { fill-opacity: .9; }
+.carte-polys .poly.ville { fill-opacity: .8; }
+.carte-polys .poly.voisin { fill-opacity: .16; }
+.carte-polys .poly.choisi { fill-opacity: .42; stroke: #1b1a17; stroke-width: 2px; cursor: default; }
+.carte-polys .poly-ctx { fill: none; stroke: #b08a4a; stroke-opacity: .5; stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.carte-polys .poly.peu.eteint { fill-opacity: .1; }
+.carte-polys .poly.peu.hl { fill-opacity: .95; stroke: #1b1a17; stroke-width: 1.4px; }
+.carte-polys .poly.peu.sel { fill-opacity: 1; stroke: #1b1a17; stroke-width: 2.6px; }
+.carte-polys .eaux { pointer-events: none; }
+.carte-polys .lbl-poly { stroke-width: 2.5px; }
+.carte-polys.sans-langues circle.pt { display: none; }
+#carte-peuples circle.pt { stroke: #222; stroke-width: .7px; vector-effect: non-scaling-stroke; }
+.legende-vehic { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 6px 0 12px; font-size: .9rem; font-weight: 600; }
+.legende-vehic i { display: inline-block; width: 15px; height: 15px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; opacity: .8; }
+.legende-vehic label { margin-left: auto; font-weight: 500; }
+.pl-info { margin-top: 14px; }
+.fiche-peuple { margin: 12px 0; cursor: default; }
+.fiche-peuple h3 { margin-top: 4px; }
+button.chip { cursor: pointer; font-family: inherit; }
+.escalier { list-style: none; padding: 0; margin: 8px 0 4px; }
+.escalier li { margin: 5px 0 5px calc(var(--i) * 14px); padding: 6px 12px; border-left: 4px solid var(--bleu); background: var(--fond); border-radius: 8px; }
+.escalier li small { display: block; color: var(--encre-2); font-size: .82rem; }
+.nyumbakumi h4 { margin: 8px 0 2px; }
+.note-limite { font-size: .88rem; color: var(--encre-2); }
+.lieu-choisi { border-left: 6px solid #F7D618; }
+.carte-polys .pays-ter { fill: var(--terre); stroke: #b08a4a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+@media (max-width: 480px) { .globe-rdc { width: 26px; height: 30px; margin: 0 -4px; perspective: 160px; } .globe-tour { width: 26px; height: 26px; } }

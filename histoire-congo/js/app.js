@@ -52,7 +52,9 @@
     accords: { href: "#/accords", titre: "Les accords de paix expliqués", icone: "🕊️" },
     preuves: { href: "#/preuves", titre: "La bibliothèque des preuves", icone: "🔎" },
     constitutions: { href: "#/constitutions", titre: "Les constitutions du Congo, de 1908 à aujourd'hui", icone: "📜" },
-    "communaute-internationale": { href: "#/communaute-internationale", titre: "La communauté internationale face au Congo", icone: "🌍" }
+    "communaute-internationale": { href: "#/communaute-internationale", titre: "La communauté internationale face au Congo", icone: "🌍" },
+    explorer: { href: "#/explorer", titre: "Explorer la RDC : provinces, territoires, villes, quartiers", icone: "🧭" },
+    peuples: { href: "#/peuples", titre: "Les peuples du Congo et leurs langues", icone: "🗣️" }
   };
   function lien(id) {
     if (EVT[id]) return { href: "#/evenement/" + id, titre: EVT[id].titre, icone: EVT[id].icone };
@@ -185,7 +187,7 @@
       var b = $$("button", btns);
       b[0].onclick = function () { zoom(1 / 1.4); };
       b[1].onclick = function () { zoom(1.4); };
-      b[2].onclick = function () { vb = [-20, -20, 625, 615]; appliquer(); };
+      b[2].onclick = function () { vb = cadre.getAttribute("data-retour") === "local" ? base.slice() : [-20, -20, 625, 615]; appliquer(); };
     }
     appliquer();
   }
@@ -423,7 +425,7 @@
       '<p class="lead">Des harpons de Katanda aux Léopards de 2026, en passant par l\'os d\'Ishango, les royaumes Kongo, Luba, Lunda et Kuba, la résistance à Léopold II, le 30 juin 1960 et Lumumba : des centaines de milliers d\'années d\'histoire, expliquées simplement, avec des cartes, des sources et des vidéos.</p>' +
       '<div class="cta"><a class="btn btn-jaune" href="#/epoque/origines">🚀 Commencer le voyage</a><button class="btn btn-blanc" data-action="documentaire">▶️ Mode documentaire automatique</button><a class="btn btn-blanc" href="#/carte">🗺️ L’Atlas interactif</a><a class="btn btn-blanc" href="#/cours">🎓 Le cours du professeur</a></div>' +
       '<div class="compteurs"><div><b>' + nb + '</b><span>grandes histoires</span></div><div><b>' + W.EPOQUES.length + '</b><span>époques</span></div><div><b>' + W.ROYAUMES.length + '</b><span>royaumes et sociétés</span></div><div><b>' + W.PERSONNAGES.length + '</b><span>personnalités</span></div><div><b>' + W.GEO.provinces.length + '</b><span>provinces</span></div><div><b>' + W.SITES.length + '</b><span>sites touristiques</span></div><div><b>' + W.PATRIMOINE.length + '</b><span>trésors du patrimoine</span></div><div><b>' + Object.keys(REFS).length + '</b><span>références savantes</span></div></div></section>' +
-      '<section class="bloc question-accueil fade-in"><h2>❓ Pose ta question sur le Congo</h2><p>Une date, un roi, un massacre, une mine, une loi, un accord de paix : écris ta question, l\'application te répond avec ses sources.</p>' + boiteQuestion("", true) + chipsSuggestions(6) + '<div class="chips" style="margin-top:10px"><a class="chip" href="#/index">🔤 Index de A à Z</a><a class="chip" href="#/carte">🗺️ L\'Atlas</a><a class="chip" href="#/constitutions">📜 Les constitutions</a><a class="chip" href="#/communaute-internationale">🌍 La communauté internationale</a><a class="chip" href="#/apropos">📘 ' + EDITION + "</a></div></section>";
+      '<section class="bloc question-accueil fade-in"><h2>❓ Pose ta question sur le Congo</h2><p>Une date, un roi, un massacre, une mine, une loi, un accord de paix : écris ta question, l\'application te répond avec ses sources.</p>' + boiteQuestion("", true) + chipsSuggestions(6) + '<div class="chips" style="margin-top:10px"><a class="chip" href="#/index">🔤 Index de A à Z</a><a class="chip" href="#/carte">🗺️ L\'Atlas</a><a class="chip" href="#/constitutions">📜 Les constitutions</a><a class="chip" href="#/communaute-internationale">🌍 La communauté internationale</a><a class="chip" href="#/explorer">🧭 Explorer la RDC</a><a class="chip" href="#/peuples">🗣️ Peuples et langues</a><a class="chip" href="#/apropos">📘 ' + EDITION + "</a></div></section>";
 
     html += '<section class="bloc"><div class="titre-bloc"><div><h2>🧭 Votre voyage dans le temps</h2><p>Cliquez sur une époque pour plonger au fond de son histoire.</p></div>' +
       '<div class="progression"><div class="anneau" style="--p:' + pc + '"><span>' + pc + '%</span></div><div><b>' + lus + ' / ' + nb + '</b> histoires lues<br><a class="btn btn-bleu" style="margin-top:6px" href="#/evenement/' + suite.id + '">' + (lus ? "Continuer" : "Lire la première") + ' →</a></div></div></div><div class="frise-epoques">' +
@@ -597,7 +599,7 @@
     ["🕰️ Les époques", "#/carte?calque=epoques"], ["👑 Royaumes vers 1400", "#/carte?calque=royaumes&annee=1400"], ["👑 Royaumes vers 1600", "#/carte?calque=royaumes&annee=1600"], ["👑 Royaumes vers 1850", "#/carte?calque=royaumes&annee=1850"],
     ["🏛️ Découpage de 1933", "#/carte?decoupage=1933"], ["🏛️ Découpage de 1963", "#/carte?decoupage=1963"], ["🇨🇩 Les 26 provinces", "#/carte?calque=provinces"], ["📍 Toutes les histoires", "#/carte?calque=evenements"],
     ["🕯️ Massacres du rapport Mapping", "#/mapping"], ["✊ Wazalendo par territoire", "#/wazalendo"], ["💎 Richesses naturelles", "#/carte?calque=richesses"], ["🏛️ Patrimoine", "#/carte?calque=patrimoine"], ["🧭 Sites touristiques", "#/tourisme"],
-    ["🌍 Grands dossiers et leurs cartes", "#/dossiers"]
+    ["🌍 Grands dossiers et leurs cartes", "#/dossiers"], ["🧭 Explorer : provinces → territoires → villages", "#/explorer"], ["🗣️ Peuples et langues", "#/peuples"]
   ];
   function sommaireAtlas() {
     return '<details class="atlas-sommaire" open><summary>📚 Le sommaire de l\'Atlas (' + ATLAS.length + " cartes)</summary><div class=\"chips\">" + ATLAS.map(function (a) { return '<a class="chip" href="' + a[1] + '">' + a[0] + "</a>"; }).join("") + "</div></details>";
@@ -676,6 +678,202 @@
     $("#c-go").onclick = chercher;
     $("#c-q").addEventListener("keydown", function (e) { if (e.key === "Enter") chercher(); });
     dessiner();
+  };
+
+  /* ---------- Explorer la RDC : provinces → territoires et villes → localités → rues ---------- */
+  var TER = W.TERRITOIRES || { provinces: {}, unites: [], langues: [] };
+  var UNI = {}; TER.unites.forEach(function (u) { UNI[u.id] = u; });
+  var UNI_NOM = {}; TER.unites.forEach(function (u) { UNI_NOM[u.nom] = u; });
+  var PALETTE_PROV = ["#1565C0", "#2E7D32", "#C62828", "#EF6C00", "#6A1B9A", "#00838F", "#AD1457", "#558B2F", "#5D4037", "#283593", "#F9A825", "#00695C"];
+  function couleurProv(id) { var i = 0; W.GEO.provinces.some(function (p, k) { if (p.id === id) { i = k; return true; } }); return PALETTE_PROV[i % PALETTE_PROV.length]; }
+  function nomUnite(u) { return u.nom.replace(" (territoire)", ""); }
+  function titreUnite(u) { return (u.type === "ville" ? (u.id === "kinshasa" ? "Ville-province de " : "Ville de ") : "Territoire de ") + nomUnite(u); }
+  function hrefUnite(u) { return "#/explorer/" + u.prov + "?u=" + u.id; }
+  function eauxCarte() {
+    var s = "";
+    W.GEO.lacs.forEach(function (l) {
+      if (l.ell) s += '<ellipse class="lac" cx="' + X(l.ell[1]) + '" cy="' + Y(l.ell[0]) + '" rx="' + l.ell[2] * ECH + '" ry="' + l.ell[3] * ECH + '"><title>' + esc(l.nom) + "</title></ellipse>";
+      else s += '<polygon class="lac" points="' + l.poly.map(function (p) { return X(p[1]) + "," + Y(p[0]); }).join(" ") + '"><title>' + esc(l.nom) + "</title></polygon>";
+    });
+    Object.keys(W.GEO.fleuves).forEach(function (n) { s += '<polyline class="fleuve' + (n === "Fleuve Congo" ? " majeur" : "") + '" points="' + W.GEO.fleuves[n].map(function (p) { return X(p[1]) + "," + Y(p[0]); }).join(" ") + '"><title>' + esc(n) + "</title></polyline>"; });
+    return s;
+  }
+  var FOND_TER = null;
+  function fondTer() { if (FOND_TER === null) FOND_TER = Object.keys(TER.provinces).map(function (k) { return TER.provinces[k].d; }).join(""); return FOND_TER; }
+  function cadreBoite(bb, marge) {
+    var w = bb[2] - bb[0], h = bb[3] - bb[1], t = Math.max(w, h) * (1 + (marge || 0.25)), cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2;
+    t = Math.max(t, 6);
+    return [cx - t / 2, cy - t / 2, t, t].map(function (v) { return +v.toFixed(1); });
+  }
+  /* o : { id, cadre, ctx:[d], polys:[{d, fill, href, titre, cls, u}], etiquettes:[{lat, lon, x, y, t, fs}], points:[{lat, lon, label, href, color, r}], eaux } */
+  function cartePolys(o) {
+    var s = '<svg class="carte-svg carte-polys" id="' + o.id + '" viewBox="' + o.cadre.join(" ") + '" role="img" aria-label="' + esc(o.aria || "Carte de la RDC") + '"><path class="pays-ter" d="' + fondTer() + '"/>';
+    (o.ctx || []).forEach(function (d) { s += '<path class="poly-ctx" d="' + d + '"/>'; });
+    o.polys.forEach(function (p) {
+      var corps = '<path class="poly ' + (p.cls || "") + '" d="' + p.d + '" fill="' + p.fill + '"' + (p.u ? ' data-u="' + p.u + '"' : "") + "><title>" + esc(p.titre) + "</title></path>";
+      s += p.href ? '<a href="' + p.href + '">' + corps + "</a>" : corps;
+    });
+    if (o.eaux) s += '<g class="eaux">' + eauxCarte() + "</g>";
+    var fs = o.cadre[2] / 42;
+    (o.etiquettes || []).forEach(function (e) {
+      var x = e.x != null ? e.x : X(e.lon), y = e.y != null ? e.y : Y(e.lat), k = e.fs || 0.7;
+      s += '<text class="lbl lbl-poly" data-fs="' + k + '" text-anchor="middle" x="' + x.toFixed(1) + '" y="' + (y + fs * k * 0.35).toFixed(1) + '" font-size="' + (fs * k).toFixed(2) + '">' + esc(e.t) + "</text>";
+    });
+    var r = o.cadre[2] / 85;
+    (o.points || []).forEach(function (p) {
+      var rr = r * (p.r || 1);
+      s += '<a href="' + (p.href || "#") + '"' + (p.ext ? ' target="_blank" rel="noopener"' : "") + '><circle class="pt" data-r="' + (p.r || 1) + '" cx="' + X(p.lon).toFixed(2) + '" cy="' + Y(p.lat).toFixed(2) + '" r="' + rr + '" fill="' + (p.color || "#CE1021") + '"><title>' + esc(p.label) + "</title></circle></a>";
+      if (p.label && !p.sansNom) s += '<text class="lbl" data-fs="0.6" x="' + (X(p.lon) + rr * 1.4).toFixed(2) + '" y="' + (Y(p.lat) + fs * 0.2).toFixed(2) + '" font-size="' + fs * 0.6 + '">' + esc(p.label) + "</text>";
+    });
+    return s + "</svg>";
+  }
+  function blocPolys(o, legende) { return '<div class="cadre-carte" data-retour="local">' + cartePolys(o) + '<div class="zoom-btns"></div>' + (legende ? '<div class="legende-carte">' + legende + "</div>" : "") + "</div>"; }
+  var LEG_TER = "Limites : geoBoundaries (Runfola et al., 2020, CC BY 4.0) · localités : GeoNames (CC BY 4.0) · positions approximatives.";
+  function peuplesDe(u) { return (W.PEUPLES || []).filter(function (p) { return p.terr.indexOf(u.nom) >= 0; }); }
+  function peuplesProv(id) { return (W.PEUPLES || []).filter(function (p) { return p.prov.indexOf(id) >= 0; }); }
+  function languesDe(u) { return TER.langues.filter(function (l) { return l[6] === u.id; }); }
+  var FAM_FR = { "Atlantic-Congo": "Niger-Congo : bantou ou oubanguien", "Central Sudanic": "Soudanais central", Nilotic: "Nilotique", "Sign Language": "Langue des signes", Pidgin: "Pidgin" };
+  function chipLangue(l) { return '<a class="chip" target="_blank" rel="noopener" title="' + esc((FAM_FR[l[5]] || l[5]) + (l[4] ? " · ISO 639-3 : " + l[4] : "")) + '" href="https://glottolog.org/resource/languoid/id/' + l[3] + '">🗣️ ' + esc(l[0].replace(" (Democratic Republic of Congo)", "")) + " ↗</a>"; }
+  function chipPeuple(p) { return '<a class="chip" href="#/peuples?p=' + p.id + '">👥 ' + esc(p.nom) + "</a>"; }
+  function escalier(l) { return '<ol class="escalier">' + l.map(function (x, i) { return '<li style="--i:' + i + '"><b>' + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></li>"; }).join("") + "</ol>"; }
+  function boiteNyumbakumi() {
+    var D = W.DECOUPAGE_LOCAL; if (!D) return "";
+    return '<div class="encadre nyumbakumi"><h3>🏘️ Du pays à la parcelle</h3><div class="grille large"><div><h4>En ville</h4>' + escalier(D.ville) + "</div><div><h4>Au village</h4>" + escalier(D.campagne) + "</div></div><p>" + esc(D.nyumbakumi) + '</p><p class="note-limite">ℹ️ ' + esc(D.limite) + "</p></div>";
+  }
+  function chercheLieux(t) {
+    t = norm(t); var res = [];
+    if (!t) return res;
+    TER.unites.forEach(function (u) { if (norm(u.nom).indexOf(t) >= 0) res.push([titreUnite(u), hrefUnite(u)]); });
+    Object.keys(W.COMMUNES || {}).forEach(function (v) { (W.COMMUNES[v] || []).forEach(function (c, i) { var n = Array.isArray(c) ? c[0] : c; if (norm(n).indexOf(t) >= 0 && UNI[v]) res.push(["Commune de " + n + " (" + nomUnite(UNI[v]) + ")", hrefUnite(UNI[v]) + "&c=" + i]); }); });
+    TER.unites.forEach(function (u) { u.loc.forEach(function (l, i) { if (norm(l[0]).indexOf(t) >= 0) res.push([l[0] + " (" + titreUnite(u) + ")", hrefUnite(u) + "&lieu=" + i]); }); });
+    W.GEO.provinces.forEach(function (p) { if (norm(p.nom + " " + p.chef).indexOf(t) >= 0) res.unshift(["Province : " + p.nom, "#/explorer/" + p.id]); });
+    return res.slice(0, 30);
+  }
+  PAGES.explorer = function (arg, q) {
+    var P = arg && PROV[arg], u = q.u && UNI[q.u];
+    if (arg && !P) return introuvable();
+    if (u && u.prov !== arg) u = null;
+    var fil = '<div class="fil"><a href="#/">Accueil</a> › <a href="#/carte">L\'Atlas</a> › ' + (P ? '<a href="#/explorer">Explorer la RDC</a> › ' + (u ? '<a href="#/explorer/' + P.id + '">' + esc(P.nom) + "</a> › " + (q.lieu != null || q.c != null ? '<a href="' + hrefUnite(u) + '">' + esc(nomUnite(u)) + "</a> › Lieu" : esc(nomUnite(u))) : esc(P.nom)) : "Explorer la RDC") + "</div>";
+    var recherche = '<div class="filtres"><input class="champ" type="search" id="ex-q" placeholder="Cherche une province, un territoire, une ville, une commune ou un village (ex. : Shabunda, Kalamu, Bunkeya)"><button class="btn btn-bleu" id="ex-go">🔎 Trouver</button></div><div id="ex-res"></div>';
+    if (!P) {
+      var polys = W.GEO.provinces.map(function (p) { var t = TER.provinces[p.id]; return t ? { d: t.d, fill: couleurProv(p.id), href: "#/explorer/" + p.id, titre: p.nom + " (chef-lieu : " + p.chef + ")" } : null; }).filter(Boolean);
+      var et = W.GEO.provinces.map(function (p) { return { lat: p.c[0], lon: p.c[1], t: p.nom, fs: 0.62 }; });
+      return fil + bandeau("#007FFF", "🧭", "26 provinces · 145 territoires · " + TER.unites.filter(function (x) { return x.type === "ville"; }).length + " villes", "Explorer la RDC, de la province jusqu'à la rue", "Touchez une province : ses territoires et ses villes apparaissent. Touchez un territoire ou une ville : ses villages, ses communes et ses quartiers s'affichent, puis les avenues et les rues sur la carte du monde.", actionsStd() + '<a class="btn btn-jaune" href="#/peuples">🗣️ Peuples et langues</a>') +
+        recherche + '<section class="bloc">' + blocPolys({ id: "carte-explorer", cadre: [-20, -20, 625, 615], polys: polys, etiquettes: et, aria: "Les 26 provinces de la RDC" }, LEG_TER) + "</section>" +
+        '<section class="bloc"><h2>🇨🇩 Les 26 provinces et leurs chefs-lieux</h2><div class="grille">' + W.GEO.provinces.map(function (p) { var n = TER.unites.filter(function (x) { return x.prov === p.id; }); return '<a class="carte-ui" style="border-top:5px solid ' + couleurProv(p.id) + '" href="#/explorer/' + p.id + '"><div class="date">Chef-lieu : ' + esc(p.chef) + "</div><h3>" + esc(p.nom) + "</h3><p>" + n.filter(function (x) { return x.type !== "ville"; }).length + " territoires · " + n.filter(function (x) { return x.type === "ville"; }).length + " villes</p></a>"; }).join("") + "</div></section>" +
+        boiteNyumbakumi() + '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(W.DECOUPAGE_LOCAL ? W.DECOUPAGE_LOCAL.enfants : "") + "</p></div>" + listeSources(W.DECOUPAGE_LOCAL ? W.DECOUPAGE_LOCAL.refs : []);
+    }
+    var tp = TER.provinces[P.id], unites = TER.unites.filter(function (x) { return x.prov === P.id; });
+    var coul = couleurProv(P.id), veh = W.VEHICULAIRE && W.VEHICULAIRE_LEGENDE[W.VEHICULAIRE[P.id]];
+    if (!u && unites.length === 1) u = unites[0];
+    if (!u) {
+      var terrs = unites.filter(function (x) { return x.type !== "ville"; }), villes = unites.filter(function (x) { return x.type === "ville"; });
+      var ps = unites.map(function (x) { return { d: x.d, fill: x.type === "ville" ? "#CE1021" : coul, cls: x.type === "ville" ? "ville" : "", href: hrefUnite(x), titre: titreUnite(x) }; });
+      ps.sort(function (a, b) { return (a.cls === "ville") - (b.cls === "ville"); });
+      var et1 = terrs.map(function (x) { return { lat: x.c[0], lon: x.c[1], t: nomUnite(x), fs: 0.5 }; });
+      var pts1 = [{ lat: P.c[0], lon: P.c[1], label: "★ " + P.chef + " (chef-lieu)", color: "#F7D618", r: 1.1, href: UNI_NOM[P.chef] ? hrefUnite(UNI_NOM[P.chef]) : lienCarte(P.c[0], P.c[1], P.chef) }];
+      var ctx = Object.keys(TER.provinces).filter(function (k) { return k !== P.id; }).map(function (k) { return TER.provinces[k].d; });
+      var pp = peuplesProv(P.id);
+      return fil + bandeau(coul, "📍", "Province · chef-lieu : " + esc(P.chef), P.nom, terrs.length + " territoires et " + villes.length + (villes.length > 1 ? " villes" : " ville") + ". Touchez un territoire ou une ville sur la carte pour descendre jusqu'aux villages et aux quartiers.", actionsStd() + '<a class="btn btn-jaune" href="#/province/' + P.id + '">📖 L\'histoire de la province</a>') +
+        recherche + '<section class="bloc">' + blocPolys({ id: "carte-explorer", cadre: cadreBoite(tp.bb, 0.18), ctx: ctx, polys: ps, etiquettes: et1, points: pts1, aria: "Territoires et villes : " + P.nom }, "Couleur claire : territoires · rouge : villes · ★ chef-lieu. " + LEG_TER) + "</section>" +
+        '<div class="grille large"><div class="encadre"><h3>🌳 Les territoires (' + terrs.length + ')</h3><div class="chips">' + terrs.map(function (x) { return '<a class="chip" href="' + hrefUnite(x) + '">' + esc(nomUnite(x)) + "</a>"; }).join("") + '</div></div><div class="encadre"><h3>🏙️ Les villes (' + villes.length + ')</h3><div class="chips">' + villes.map(function (x) { return '<a class="chip" href="' + hrefUnite(x) + '">' + esc(nomUnite(x)) + (x.nom === P.chef ? " ★" : "") + "</a>"; }).join("") + "</div></div></div>" +
+        (pp.length || veh ? '<div class="encadre"><h3>🗣️ Peuples et langues de la province</h3>' + (veh ? '<p>Grande langue de communication : <b style="color:' + veh[1] + '">' + esc(veh[0]) + "</b>, avec le français, langue officielle.</p>" : "") + '<div class="chips">' + pp.map(chipPeuple).join("") + '<a class="chip" href="#/peuples">🗺️ La carte des peuples →</a></div></div>' : "") +
+        listeSources(["geoboundaries", "geonames", "loi2015prov"]);
+    }
+    /* Niveau territoire, ville ou lieu */
+    var communes = (W.COMMUNES || {})[u.id] || [], pts = [], lieu = null;
+    u.loc.forEach(function (l, i) { pts.push({ lat: l[1], lon: l[2], label: l[0], href: hrefUnite(u) + "&lieu=" + i, color: "#3B5B7A", r: 0.7, sansNom: u.loc.length > 18 }); });
+    communes.forEach(function (c, i) { if (Array.isArray(c)) pts.push({ lat: c[1], lon: c[2], label: c[0], href: hrefUnite(u) + "&c=" + i, color: "#CE1021", r: 0.9 }); });
+    if (q.lieu != null && u.loc[+q.lieu]) { var L = u.loc[+q.lieu]; lieu = { nom: L[0], lat: L[1], lon: L[2], type: "Localité (GeoNames)" }; }
+    if (q.c != null && communes[+q.c] != null) { var C = communes[+q.c]; lieu = Array.isArray(C) ? { nom: C[0], lat: C[1], lon: C[2], type: "Commune" } : { nom: C, lat: u.c[0], lon: u.c[1], type: "Commune", approx: true }; }
+    var cadreU = cadreBoite(u.bb, 0.3);
+    var cc = communes.filter(Array.isArray);
+    if (cc.length > 8) { var mla = cc.map(function (c) { return c[1]; }).sort()[cc.length >> 1], mlo = cc.map(function (c) { return c[2]; }).sort()[cc.length >> 1]; cadreU = [X(mlo) - 4.5, Y(mla) - 4.5, 9, 9]; }
+    if (lieu) { var lx = X(lieu.lon), ly = Y(lieu.lat), t3 = Math.min(cadreU[2], 10); cadreU = [lx - t3 / 2, ly - t3 / 2, t3, t3]; pts.push({ lat: lieu.lat, lon: lieu.lon, label: "📍 " + lieu.nom, color: "#F7D618", r: 1.3, href: urlOSM(lieu.lat, lieu.lon, 16) }); }
+    var voisins = unites.filter(function (x) { return x.id !== u.id; }).map(function (x) { return { d: x.d, fill: "#9aa5b1", cls: "voisin", href: hrefUnite(x), titre: titreUnite(x) }; });
+    var ctx2 = Object.keys(TER.provinces).filter(function (k) { return k !== P.id; }).map(function (k) { return TER.provinces[k].d; });
+    var polys2 = voisins.concat([{ d: u.d, fill: u.type === "ville" ? "#CE1021" : coul, cls: "choisi", titre: titreUnite(u) }]);
+    var et2 = voisins.length ? unites.filter(function (x) { return x.id !== u.id; }).map(function (x) { return { lat: x.c[0], lon: x.c[1], t: nomUnite(x), fs: 0.55 }; }) : [];
+    var pu = peuplesDe(u), lu = languesDe(u), quart = u.id === "kinshasa" && PROV.kinshasa && PROV.kinshasa.quartiers;
+    var zoomRue = u.type === "ville" ? 14 : 10;
+    var html = fil + bandeau(u.type === "ville" ? "#CE1021" : coul, u.type === "ville" ? "🏙️" : "🌳", (u.type === "ville" ? "Ville" : "Territoire") + " · province : " + esc(P.nom), lieu ? lieu.nom : titreUnite(u),
+      lieu ? lieu.type + " · " + titreUnite(u) + (lieu.approx ? "" : " · " + lieu.lat.toFixed(3) + "°, " + lieu.lon.toFixed(3) + "°") : (u.note ? u.note + " " : "") + (u.nloc ? "GeoNames y recense " + u.nloc + " lieux habités ; la carte en montre une sélection répartie sur tout le " + (u.type === "ville" ? "territoire de la ville" : "territoire") + "." : "Touchez la carte pour ouvrir les rues sur OpenStreetMap."),
+      actionsStd() + '<a class="btn btn-jaune" target="_blank" rel="noopener" href="' + (lieu ? urlOSM(lieu.lat, lieu.lon, 16) : urlOSM(u.c[0], u.c[1], zoomRue)) + '">🛣️ Voir les avenues et les rues ↗</a>');
+    html += recherche + '<section class="bloc">' + blocPolys({ id: "carte-explorer", cadre: cadreU, ctx: ctx2, polys: polys2, etiquettes: et2, points: pts, aria: titreUnite(u) }, (cc.length ? "Rouge : communes (centre approximatif)" + (cc.length > 8 ? ", touchez − pour voir toute la ville-province" : "") + " · " : "") + "Bleu : localités · " + LEG_TER) + "</section>";
+    if (lieu) {
+      html += '<div class="encadre lieu-choisi"><h3>📍 ' + esc(lieu.nom) + "</h3><p>" + esc(lieu.type) + " · " + esc(titreUnite(u)) + " · province : " + esc(P.nom) + (lieu.approx ? " (position de la ville, la commune n'est pas encore placée sur notre carte)" : "") + '.</p><div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + urlOSM(lieu.lat, lieu.lon, 16) + '">🛣️ Les rues et avenues (OpenStreetMap) ↗</a><a class="chip" target="_blank" rel="noopener" href="' + urlGoogle(lieu.lat, lieu.lon) + '">🛰️ Vue satellite ↗</a><a class="chip" target="_blank" rel="noopener" href="' + urlOSMRecherche(lieu.nom + ", " + nomUnite(u) + ", République démocratique du Congo") + '">🔎 Chercher le nom exact ↗</a><a class="chip" href="' + lienCarte(lieu.lat, lieu.lon, lieu.nom) + '">📖 Les histoires à proximité</a></div></div>';
+    }
+    if (communes.length) html += '<div class="encadre"><h3>🏛️ Les communes de ' + esc(nomUnite(u)) + " (" + communes.length + ')</h3><div class="chips">' + communes.map(function (c, i) { var n = Array.isArray(c) ? c[0] : c; return '<a class="chip" href="' + hrefUnite(u) + "&c=" + i + '">' + esc(n) + "</a>"; }).join("") + "</div>" + (u.id === "kinshasa" ? "<p>Kinshasa est à la fois une ville et une province : ses 24 communes sont regroupées en quatre districts (Funa, Lukunga, Mont-Amba et Tshangu).</p>" : "") + "</div>";
+    if (quart) html += '<div class="encadre"><h3>🏘️ L\'histoire des quartiers</h3>' + quart.map(function (qq) { return "<p><b>" + esc(qq[0]) + "</b> — " + esc(qq[1]) + "</p>"; }).join("") + "</div>";
+    if (u.loc.length) html += '<div class="encadre"><h3>🏡 ' + (u.type === "ville" ? "Quartiers et localités" : "Villages et localités") + " (" + u.loc.length + (u.nloc > u.loc.length ? " sur " + u.nloc : "") + ')</h3><div class="chips">' + u.loc.map(function (l, i) { return '<a class="chip" href="' + hrefUnite(u) + "&lieu=" + i + '">' + esc(l[0]) + "</a>"; }).join("") + "</div><p class=\"note-limite\">Source : GeoNames. Les noms suivent l'orthographe de la base ; certains lieux ont changé de nom ou de place.</p></div>";
+    html += '<div class="encadre"><h3>🗣️ Peuples et langues</h3>' + (pu.length ? '<div class="chips">' + pu.map(chipPeuple).join("") + "</div>" : "<p>" + (u.type === "ville" ? "Comme toutes les villes du Congo, " + esc(nomUnite(u)) + " accueille des familles venues de toutes les provinces." : "Les peuples de ce territoire ne sont pas encore décrits dans l'encyclopédie.") + "</p>") +
+      (lu.length ? "<p>Langues dont Glottolog place le point de référence ici :</p><div class=\"chips\">" + lu.map(chipLangue).join("") + "</div>" : "") + (veh ? '<p>Grande langue de communication de la province : <b style="color:' + veh[1] + '">' + esc(veh[0]) + "</b>.</p>" : "") + '<a class="chip" href="#/peuples?u=' + u.id + '">🗺️ Voir sur la carte des peuples →</a></div>';
+    html += boiteNyumbakumi() + listeSources(["geoboundaries", "geonames", "glottolog", "loi2008etd"]);
+    return html;
+  };
+  PAGES.explorer.apres = function () {
+    activerCarte($("#carte-explorer"));
+    var inp = $("#ex-q"), go = $("#ex-go");
+    function chercher() {
+      var res = chercheLieux(inp.value.trim());
+      $("#ex-res").innerHTML = !inp.value.trim() ? "" : res.length ? '<div class="chips">' + res.map(function (r) { return '<a class="chip" href="' + r[1] + '">' + esc(r[0]) + "</a>"; }).join("") + "</div>" : '<div class="encadre"><p>« ' + esc(inp.value) + ' » n\'est pas encore dans notre base.</p><a class="btn btn-bleu" target="_blank" rel="noopener" href="' + urlOSMRecherche(inp.value + ", République démocratique du Congo") + '">🌍 Le chercher sur OpenStreetMap ↗</a></div>';
+    }
+    if (go) { go.onclick = chercher; inp.addEventListener("keydown", function (e) { if (e.key === "Enter") chercher(); }); }
+  };
+
+  /* ---------- Peuples et langues ---------- */
+  PAGES.peuples = function (_, q) {
+    var LG = W.LANGUES_RDC, VL = W.VEHICULAIRE_LEGENDE;
+    var polys = TER.unites.map(function (u) { var v = VL[W.VEHICULAIRE[u.prov]] || ["", "#999"]; return { d: u.d, fill: v[1], cls: "peu" + (u.type === "ville" ? " ville" : ""), u: u.id, titre: titreUnite(u) + " · " + PROV[u.prov].nom }; });
+    polys.sort(function (a, b) { return (/ville/.test(a.cls)) - (/ville/.test(b.cls)); });
+    var familles = {}; W.PEUPLES.forEach(function (p) { familles[p.famille] = (familles[p.famille] || 0) + 1; });
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/carte">L\'Atlas</a> › Peuples et langues</div>' +
+      bandeau("#6A1B9A", "🗣️", "Plus de 200 langues · des centaines de peuples · une seule nation", "Les peuples du Congo et leurs langues", "Touchez un territoire sur la carte : vous verrez les peuples qui y vivent et les langues qu'on y parle. Touchez un peuple : ses terres s'allument.", actionsStd() + '<a class="btn btn-jaune" href="#/explorer">🧭 Explorer la RDC</a>') +
+      tuiles([[W.PEUPLES.length, "peuples présentés"], [TER.langues.length, "langues situées (Glottolog)"], [4, "langues nationales"], [1, "langue officielle"]], "#6A1B9A") +
+      '<div data-lecture><div class="encadre professeur"><h3>🎓 Le mot du professeur : l\'unité dans la diversité</h3><p>' + esc(LG.intro) + "</p><p>Aucun peuple n'est supérieur à un autre, aucun n'est « plus congolais » qu'un autre. Les colonisateurs ont souvent figé, classé et opposé nos peuples pour mieux régner ; l'historien, lui, montre comment ils ont toujours commercé, se sont mariés entre eux et ont emprunté les mots les uns des autres. Et quand des crimes ont été commis, on juge des actes et des chefs nommés, jamais un peuple entier.</p></div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Au Congo, chaque famille a sa langue : le kikongo, le tshiluba, le kilega, le mashi, le lomongo, le pazande… et presque tout le monde parle aussi une grande langue pour se comprendre partout : le lingala, le swahili, le tshiluba ou le kikongo. C\'est comme une grande maison avec beaucoup de pièces, et un même toit : le Congo.</p></div></div>' +
+      '<section class="bloc"><h2>🇨🇩 Les langues de la République</h2><p>' + esc(LG.officielle) + '</p><div class="grille">' + LG.nationales.map(function (n) { return '<div class="carte-ui" style="border-top:6px solid ' + n[1] + '"><h3>' + esc(n[0]) + "</h3><p>" + esc(n[2]) + "</p></div>"; }).join("") + '</div><p class="note-limite">' + esc(LG.note) + " " + esc(LG.signes) + "</p></section>" +
+      '<section class="bloc"><h2>🗺️ La carte : qui vit où, qui parle quoi ?</h2><div class="legende-vehic">' + Object.keys(VL).map(function (k) { return '<span><i style="background:' + VL[k][1] + '"></i>' + esc(VL[k][0]) + "</span>"; }).join("") + '<label><input type="checkbox" id="pl-langues" checked> Points des langues (Glottolog)</label></div>' +
+      '<div id="pl-carte">' + blocPolys({ id: "carte-peuples", cadre: [-20, -20, 625, 615], polys: polys, points: TER.langues.map(function (l) { return { lat: l[1], lon: l[2], label: l[0].replace(" (Democratic Republic of Congo)", "") + " · " + (FAM_FR[l[5]] || l[5]), href: "https://glottolog.org/resource/languoid/id/" + l[3], color: "#fff", r: 0.45, sansNom: true, ext: true }; }), aria: "Carte des peuples et des langues de la RDC" }, "Couleur : grande langue de communication de la province (approximation). Points blancs : position de référence de chaque langue selon Glottolog. Limites : geoBoundaries.") + '</div><div id="pl-info" class="pl-info"><div class="encadre"><p>👆 Touchez un territoire ou une ville sur la carte, ou choisissez un peuple ci-dessous.</p></div></div></section>' +
+      '<section class="bloc"><h2>👥 Les peuples, un par un</h2><div class="filtres"><input class="champ" type="search" id="pl-q" placeholder="Cherche un peuple ou une langue (ex. : Lega, mashi, Zande)"></div><div class="chips" id="pl-chips">' + W.PEUPLES.map(function (p) { return '<button type="button" class="chip" data-p="' + p.id + '">' + esc(p.nom) + "</button>"; }).join("") + "</div>" +
+      '<p class="note-limite">Familles de langues : ' + Object.keys(familles).map(function (f) { return esc(f) + " (" + familles[f] + ")"; }).join(" · ") + ". Les territoires indiqués sont les grandes zones de vie de chaque peuple ; dans toutes les villes, tous les peuples vivent ensemble, et les limites entre peuples ne sont jamais des lignes nettes. Le berceau n'est indiqué que lorsqu'il est bien établi.</p></section>" +
+      videosBloc([["Les langues de la RDC", "langues nationales RDC lingala swahili tshiluba kikongo"], ["Les peuples du Congo", "ethnies de la RDC histoire documentaire"], ["Le Bwami des Lega", "Bwami Lega art ivoire"]]) +
+      listeSources(W.PEUPLES_REFS.concat(["constitution2006", "geonames"]));
+  };
+  function videosBloc(l) { return '<section class="bloc"><h2>🎬 Pour aller plus loin en vidéo</h2>' + chipsYT(l) + "</section>"; }
+  function fichePeuple(p) {
+    return '<article class="carte-ui fiche-peuple" id="pp-' + p.id + '"><div class="date">' + esc(p.famille) + " · " + esc(p.langue) + "</div><h3>👥 " + esc(p.nom) + "</h3>" + (p.aussi ? "<p><b>Aussi :</b> " + esc(p.aussi) + "</p>" : "") +
+      "<p>" + esc(p.txt) + "</p>" + (p.berceau ? "<p><b>🌱 Berceau :</b> " + esc(p.berceau) + "</p>" : "") +
+      "<p><b>📍 Provinces :</b> " + p.prov.map(function (id) { return '<a href="#/explorer/' + id + '">' + esc(PROV[id].nom) + "</a>"; }).join(", ") + '</p><div class="chips">' + p.terr.map(function (t) { var u = UNI_NOM[t]; return u ? '<a class="chip" href="' + hrefUnite(u) + '">' + esc(nomUnite(u)) + "</a>" : ""; }).join("") + "</div>" +
+      (p.lien ? '<p style="margin-top:10px"><a class="btn btn-bleu" href="' + p.lien + '">📖 Lire la suite</a></p>' : "") + "</article>";
+  }
+  PAGES.peuples.apres = function (_, q) {
+    var svg = $("#carte-peuples"); activerCarte(svg);
+    var info = $("#pl-info");
+    function allumer(ids, sel) {
+      $$("path.peu", svg).forEach(function (p) { var id = p.getAttribute("data-u"); p.classList.toggle("hl", ids.indexOf(id) >= 0); p.classList.toggle("sel", id === sel); p.classList.toggle("eteint", ids.length > 0 && ids.indexOf(id) < 0); });
+    }
+    function montrerUnite(id) {
+      var u = UNI[id]; if (!u) return;
+      allumer([], id);
+      var pu = peuplesDe(u), lu = languesDe(u), veh = W.VEHICULAIRE_LEGENDE[W.VEHICULAIRE[u.prov]];
+      info.innerHTML = '<div class="encadre"><h3>' + (u.type === "ville" ? "🏙️ " : "🌳 ") + esc(titreUnite(u)) + ' <small>· ' + esc(PROV[u.prov].nom) + "</small></h3>" +
+        (pu.length ? "<p><b>Peuples :</b></p>" + pu.map(fichePeuple).join("") : "<p>" + (u.type === "ville" ? "Comme toutes les villes du Congo, " + esc(nomUnite(u)) + " accueille des familles venues de tout le pays." : "Les peuples de ce territoire ne sont pas encore décrits dans l'encyclopédie.") + "</p>") +
+        (lu.length ? '<p><b>Langues situées ici par Glottolog :</b></p><div class="chips">' + lu.map(chipLangue).join("") + "</div>" : "") +
+        (veh ? "<p>Grande langue de communication de la province : <b>" + esc(veh[0]) + "</b>.</p>" : "") +
+        '<div class="chips"><a class="chip" href="' + hrefUnite(u) + '">🧭 Explorer ce ' + (u.type === "ville" ? "lieu" : "territoire") + " : villages, quartiers, rues →</a></div></div>";
+    }
+    function montrerPeuple(id) {
+      var p = W.PEUPLES.find(function (x) { return x.id === id; }); if (!p) return;
+      allumer(p.terr.map(function (t) { return UNI_NOM[t] ? UNI_NOM[t].id : ""; }), "");
+      info.innerHTML = fichePeuple(p);
+      $$("#pl-chips .chip").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-p") === id); });
+    }
+    svg.addEventListener("click", function (ev) { var p = ev.target.closest && ev.target.closest("path.peu"); if (p) { montrerUnite(p.getAttribute("data-u")); info.scrollIntoView({ behavior: "smooth", block: "nearest" }); } });
+    $$("#pl-chips .chip").forEach(function (c) { c.onclick = function () { montrerPeuple(c.getAttribute("data-p")); $("#pl-carte").scrollIntoView({ behavior: "smooth", block: "start" }); }; });
+    var cb = $("#pl-langues"); cb.onchange = function () { svg.classList.toggle("sans-langues", !cb.checked); };
+    var f = $("#pl-q"); f.oninput = function () { var t = norm(f.value); $$("#pl-chips .chip").forEach(function (c) { var p = W.PEUPLES.find(function (x) { return x.id === c.getAttribute("data-p"); }); c.style.display = !t || norm(p.nom + " " + p.aussi + " " + p.langue).indexOf(t) >= 0 ? "" : "none"; }); };
+    if (q.p) montrerPeuple(q.p); else if (q.u) montrerUnite(q.u);
   };
 
   /* ---------- Provinces ---------- */
@@ -863,8 +1061,10 @@
     if (W.NATIONALITE) W.NATIONALITE.lois.forEach(function (l) { add(l.titre, "Loi officielle", "#/nationalite"); });
     if (W.CONSTITUTIONS) W.CONSTITUTIONS.textes.forEach(function (t) { add(t.titre, "Constitution", "#/constitutions", t.date); });
     if (W.CONSTITUTIONS) W.CONSTITUTIONS.pieges.forEach(function (t) { add(t.titre + " (" + t.art + ")", "Débat constitutionnel", "#/constitutions"); });
+    (W.PEUPLES || []).forEach(function (p) { add(p.nom, "Peuple et langue (" + p.langue.split(/[;(]/)[0].trim() + ")", "#/peuples?p=" + p.id); });
+    TER.unites.forEach(function (u) { add(nomUnite(u), u.type === "ville" ? "Ville" : "Territoire", hrefUnite(u), PROV[u.prov] ? PROV[u.prov].nom : ""); });
     W.GLOSSAIRE.forEach(function (g) { add(g[0], "Mot du glossaire", "#/glossaire"); });
-    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
+    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Explorer la RDC : provinces, territoires, villes", "#/explorer"], ["Les peuples et les langues du Congo", "#/peuples"], ["Nyumbakumi : du pays à la parcelle", "#/explorer"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
     L.forEach(function (e) { e.k = norm(e.t).replace(/^(le |la |les |l'|l’|un |une |des |du |de la |de l'|de l’|aux |au )/, "").replace(/^[^a-z0-9]+/, ""); e.l = /^[a-z]/.test(e.k) ? e.k[0].toUpperCase() : "0–9"; });
     L.sort(function (a, b) { return a.k.localeCompare(b.k, "fr") || a.y.localeCompare(b.y, "fr"); });
     var vu = {}; return L.filter(function (e) { var c = e.k + "|" + e.h; if (vu[c]) return false; vu[c] = 1; return true; });
@@ -969,7 +1169,9 @@
       (W.NATIONALITE ? carteRubrique("#/nationalite", "hautsplateaux", "#4E342E", "📜", "Documents officiels à télécharger", "Les lois de nationalité de 1972, 1981 et 2004", "Les articles exacts : la nationalité donnée en 1972, l'article 15 annulé en 1981, la règle de 2004 et de la Constitution.") : "") +
       (W.PREUVES ? carteRubrique("#/preuves", "accords", "#37474F", "🔎", "Rubrique · ONU, jugements, rapports", "La bibliothèque des preuves", "Les rapports des experts de l'ONU depuis 2001, les résolutions du Conseil de sécurité, les rapports annuels des droits de l'homme et les déclarations en vidéo.") : "") +
       (W.CONSTITUTIONS ? carteRubrique("#/constitutions", "accords", "#0b3d91", "📜", "Rubrique · " + W.CONSTITUTIONS.textes.length + " textes à télécharger", "Les constitutions du Congo, de 1908 à aujourd'hui", "Qui les a écrites, ce qu'elles ont changé, la critique du professeur de droit constitutionnel et le débat sur les « pièges » de la Constitution de 2006.") : "") +
-      (W.COMPLICITE ? carteRubrique("#/communaute-internationale", "resistance", "#4A148C", "🌍", "Rubrique · ONU, UE, pape François", "La communauté internationale face au Congo", "Le pillage prouvé par l'ONU, les résolutions non appliquées, l'aide aux pays mis en cause et le discours du pape : « Ôtez vos mains de l'Afrique ! »") : "");
+      (W.COMPLICITE ? carteRubrique("#/communaute-internationale", "resistance", "#4A148C", "🌍", "Rubrique · ONU, UE, pape François", "La communauté internationale face au Congo", "Le pillage prouvé par l'ONU, les résolutions non appliquées, l'aide aux pays mis en cause et le discours du pape : « Ôtez vos mains de l'Afrique ! »") : "") +
+      (TER.unites.length ? carteRubrique("#/explorer", "fleuve", "#007FFF", "🧭", "Rubrique · 26 provinces, 145 territoires", "Explorer la RDC, de la province jusqu'à la rue", "Touchez une province, puis un territoire ou une ville : villages, communes, quartiers, et les avenues sur la carte du monde.") : "") +
+      (W.PEUPLES ? carteRubrique("#/peuples", "harpe", "#6A1B9A", "🗣️", "Rubrique · " + W.PEUPLES.length + " peuples, " + TER.langues.length + " langues", "Les peuples du Congo et leurs langues", "Qui vit où, qui parle quoi : la carte, les berceaux, les quatre langues nationales et l'unité dans la diversité.") : "");
   }
   PAGES.presidents = function () {
     return '<div class="fil"><a href="#/">Accueil</a> › Présidents</div>' +
@@ -1397,13 +1599,15 @@
     if (W.MAPPING) W.MAPPING.sites.forEach(function (s) { ajout("mp", "🕯️", "Massacre : " + s.villages.split(/[,;(]/)[0].trim() + " (" + s.date + ")", "#/mapping?s=" + s.id, [s.vict + ".", "Territoire de " + s.terr + ", " + s.prov + ".", "Auteurs selon le rapport Mapping : " + s.auteurs + ".", "Victimes : " + s.cibles + ".", s.txt].join(" "), "massacre tues morts victimes " + s.terr + " " + s.villages, ["mapping_fr"], { date: s.date }); });
     (W.AUTRES_MASSACRES || []).forEach(function (m) { ajout("ms", "🕯️", "Massacre : " + m[1] + " (" + m[0] + ")", m[1].indexOf("Kasaï") >= 0 ? "#/mapping?v=1" : "#/mapping?v=1", m[1] + " (" + m[0] + ") : " + m[2] + " morts. Victimes : " + m[3] + ". Auteurs : " + m[4] + ".", "massacre tues morts victimes bilan " + m[1], [m[5]], { date: m[0] }); });
     (W.ACCORDS || []).forEach(function (a) { ajout("acc", a.icone, a.nom + " (" + Math.floor(a.annee) + ")", "#/accords", ["Signataires : " + a.signataires + ".", a.simple, a.resultat, a.promesses.join(" ")].join(" "), "accord paix negociation signe signataires signature qui a signe", a.refs, { date: a.date }); });
+    (W.PEUPLES || []).forEach(function (p) { ajout("peu", "🗣️", p.nom, "#/peuples?p=" + p.id, [p.txt, "Langue : " + p.langue + ".", p.berceau, "Territoires : " + p.terr.join(", ") + "."].join(" "), "peuple tribu ethnie langue origine berceau " + p.aussi + " " + p.langue, W.PEUPLES_REFS.slice(0, 2)); });
+    TER.unites.forEach(function (u) { ajout("ter", "🧭", titreUnite(u), hrefUnite(u), [titreUnite(u) + ", province : " + (PROV[u.prov] ? PROV[u.prov].nom : "") + ".", u.note, u.loc.length ? "Localités : " + u.loc.map(function (l) { return l[0]; }).join(", ") + "." : "", ((W.COMMUNES || {})[u.id] || []).length ? "Communes : " + W.COMMUNES[u.id].map(function (c) { return Array.isArray(c) ? c[0] : c; }).join(", ") + "." : ""].join(" "), "territoire ville commune quartier village localite " + u.nom, ["geoboundaries", "geonames"]); });
     if (W.WAZALENDO) W.WAZALENDO.zones.forEach(function (z) { ajout("wz", "✊", "Wazalendo du territoire de " + z.nom, "#/wazalendo?z=" + z.id, [z.texte].concat(z.groupes.map(function (g) { return g[0] + " : " + g[1] + "."; })).join(" "), "wazalendo groupe chef commandant " + z.nom, W.WAZALENDO.refs.slice(0, 3)); });
     if (W.NATIONALITE) W.NATIONALITE.lois.forEach(function (l) { ajout("loi", "📜", l.titre, "#/nationalite", [l.effet].concat(l.extraits.map(function (x) { return x[0] + " : " + x[1]; })).join(" "), "loi nationalite " + l.annee, [l.source]); });
     W.GLOSSAIRE.forEach(function (g) { ajout("glo", "🔤", g[0], "#/glossaire", g[0] + " : " + g[1], "definition mot signifie veut dire", []); });
     var df = {}; docs.forEach(function (d) { var vu = {}; Object.keys(d.c).concat(Object.keys(d.t), Object.keys(d.k)).forEach(function (w) { if (!vu[w]) { vu[w] = 1; df[w] = (df[w] || 0) + 1; } }); });
     INDEX = { docs: docs, df: df, n: docs.length };
   }
-  var TYPES_Q = { faq: "Réponse rapide", evt: "Histoire", pers: "Personnalité", dos: "Grand dossier", roy: "Royaume", prov: "Province", pres: "Président", agr: "Agression", pat: "Patrimoine", site: "Tourisme", res: "Richesse naturelle", mp: "Rapport Mapping", ms: "Massacre documenté (ONU, ONG)", acc: "Accord de paix", wz: "Wazalendo", loi: "Loi officielle", glo: "Glossaire" };
+  var TYPES_Q = { faq: "Réponse rapide", evt: "Histoire", pers: "Personnalité", dos: "Grand dossier", roy: "Royaume", prov: "Province", pres: "Président", agr: "Agression", pat: "Patrimoine", site: "Tourisme", res: "Richesse naturelle", mp: "Rapport Mapping", ms: "Massacre documenté (ONU, ONG)", acc: "Accord de paix", wz: "Wazalendo", peu: "Peuple et langue", ter: "Territoire ou ville", loi: "Loi officielle", glo: "Glossaire" };
   function intention(q) {
     var n = norm(q);
     if (/^(qui|who)\b/.test(n)) return "qui";
@@ -1699,7 +1903,7 @@
     drapeauxEmoji(main);
     var h1 = $("h1", main);
     if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
-    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", index: "recherche" };
+    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", explorer: "carte", peuples: "carte", index: "recherche" };
     var actif = "#/" + (nom === "accueil" ? "" : PARENT[nom] || nom);
     $$(".nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === actif); });
     $(".nav").classList.remove("ouvert");
@@ -1764,8 +1968,17 @@
       t.parentNode.replaceChild(frag, t);
     });
   }
+  /* ---------- La carte de la RDC qui tourne dans l'en-tête ---------- */
+  function remplirGlobe() {
+    var g = $("#globe-rdc svg"); if (!g) return;
+    var c = '<path class="g-pays" d="' + W.CONTOUR_RDC + '"/>';
+    Object.keys(TER.provinces).forEach(function (k) { c += '<path class="g-prov" d="' + TER.provinces[k].d + '"/>'; });
+    var k = PROV.kinshasa; if (k) c += '<circle class="g-capitale" cx="' + X(k.c[1]) + '" cy="' + Y(k.c[0]) + '" r="16"/>';
+    g.innerHTML = c;
+  }
   function init() {
     plisDrapeau();
+    remplirGlobe();
     $("#logo-drap").innerHTML = drapeau("2006", "");
     $("#pied-drap").innerHTML = drapeau("2006", "drap-mini");
     $("#maj").textContent = MISE_A_JOUR;
