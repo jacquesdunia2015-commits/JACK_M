@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Congo, mon histoire — L'histoire de la RDC des origines à nos jours</title>
+<title>Encyclopédie de l'histoire du Congo — La RDC des origines à nos jours</title>
 <meta name="claude:search" content="Application éducative sur l'histoire de la République démocratique du Congo, de la préhistoire à 2026. On y parcourt une frise, des époques, des royaumes, des personnalités, des grands dossiers sur les guerres mondiales et le Kivu, une carte interactive, une carte touristique, le patrimoine et les richesses naturelles, avec quiz et version enfants. Interface aux couleurs du drapeau congolais, cartes et illustrations dessinées. Encyclopédie, manuel d'histoire, atlas.">
 <meta name="description" content="L'histoire de la République démocratique du Congo, de la préhistoire à 2026 : royaumes, colonisation, indépendance, Lumumba, Zaïre, guerres et temps présent. Cartes, sources, vidéos, quiz et version pour les enfants.">
 <meta name="theme-color" content="#007FFF">
@@ -13,7 +13,7 @@
 <body>
 <a class="sr" href="#app">Aller au contenu</a>
 <header class="barre">
-  <a class="logo" href="#/"><span id="logo-drap"></span><span><span class="titre-long">Congo, mon histoire</span><small>De l'os d'Ishango à nos jours</small></span></a>
+  <a class="logo" href="#/"><span id="logo-drap"></span><span><span class="titre-long">Encyclopédie de l'histoire du Congo</span><small>Atlas, frise et preuves · De l'os d'Ishango à nos jours</small></span></a>
   <button class="btn-ico menu-btn" id="btn-menu" aria-label="Menu">☰ <span class="txt">Menu</span></button>
   <nav class="nav" aria-label="Navigation principale">
     <a href="#/">Accueil</a>
@@ -34,7 +34,7 @@
     <a class="lien-recherche" href="#/recherche">🔎 Rechercher</a>
   </nav>
   <div class="outils">
-    <form id="form-recherche" role="search"><input id="q" class="btn-ico" style="width:150px;padding:0 12px;font-weight:500" type="search" placeholder="🔎 Rechercher" aria-label="Rechercher"></form>
+    <form id="form-recherche" role="search"><input id="q" class="btn-ico" style="width:150px;padding:0 12px;font-weight:500" type="search" placeholder="❓ Pose ta question" aria-label="Pose ta question sur le Congo"></form>
     <button class="btn-ico" id="btn-enfant" title="Mode enfant : textes simples">🧒 <span class="txt">Enfant</span></button>
     <button class="btn-ico" id="btn-lire" title="Écouter la page">🔊</button>
     <button class="btn-ico" id="btn-theme" title="Thème clair / sombre">🌓</button>
@@ -44,7 +44,7 @@
 <main id="app" tabindex="-1"><p class="vide">Chargement de l'histoire du Congo…</p></main>
 <footer class="pied">
   <div id="pied-drap"></div>
-  <p><b>Congo, mon histoire</b> — « Debout Congolais, unis par le sort, unis dans l'effort pour l'indépendance… »</p>
+  <p><b>Encyclopédie de l'histoire du Congo</b> — « Debout Congolais, unis par le sort, unis dans l'effort pour l'indépendance… »</p>
   <p>Contenu mis à jour le <span id="maj"></span> · <a href="#/apropos">Méthode et à propos</a> · <a href="#/glossaire">Glossaire</a> · <a href="#/bibliographie">Bibliographie</a></p>
   <p style="font-size:.8rem">Contour de la RDC : Natural Earth (domaine public). Les liens vidéo et images ouvrent des recherches sur des sites tiers. Photos : Wikipédia / Wikimedia Commons (licences libres, auteurs crédités sur chaque image). Illustrations dessinées : originales.</p>
 </footer>
@@ -57,7 +57,12 @@
 <script src="js/illustrations.js"></script>
 <script src="js/data-patrimoine.js"></script>
 <script src="js/data-dossiers.js"></script>
-  <script src="js/data-memoire.js"></script>
+<script src="js/data-memoire.js"></script>
+<script src="js/data-mapping.js"></script>
+<script src="js/data-accords.js"></script>
+<script src="js/data-richesses.js"></script>
+<script src="js/data-reponses.js"></script>
 <script src="js/app.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
-# Congo, mon histoire
+# Encyclopédie de l'histoire du Congo
 
 L'histoire de la République démocratique du Congo, des premiers outils de pierre au 15 décembre 2026, racontée simplement, avec sources, cartes, vidéos et une version pour les enfants.
 
 ## Ouvrir l'application
 
-**Le plus simple : un seul fichier.** Double-cliquez sur `Congo-mon-histoire.html` : l'application s'ouvre dans le navigateur. Ce fichier contient tout (textes, cartes, dessins). On peut l'envoyer par e-mail, WhatsApp ou clé USB. Après une modification des fichiers `js/` ou `css/`, refaites-le avec `python3 outils/assembler.py`.
+**Le plus simple : un seul fichier.** Double-cliquez sur `Encyclopedie-histoire-Congo.html` : l'application s'ouvre dans le navigateur. Ce fichier contient tout (textes, cartes, dessins). On peut l'envoyer par e-mail, WhatsApp ou clé USB. Après une modification des fichiers `js/` ou `css/`, refaites-le avec `python3 outils/assembler.py`.
 
 Version de travail : ouvrez `index.html` dans un navigateur. Il n'y a rien à installer : pas de serveur, pas de dépendance. L'application fonctionne aussi hors connexion. Seules les photos Wikipédia, les vidéos et les cartes externes demandent Internet.
 

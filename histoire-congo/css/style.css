@@ -420,3 +420,92 @@ button.chip { font: inherit; font-size: .88rem; font-weight: 600; cursor: pointe
   .bandeau::after { width: 110px; right: -50px; }
   .tuile b { font-size: 1.3rem; }
 }
+
+/* ---------- Rapport Mapping, accords, preuves, victimes ---------- */
+.agresseur-tete { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.agresseur-tete .ico { font-size: 2.2rem; line-height: 1; }
+.agresseur-tete h2, .agresseur-tete h3 { margin: 0; }
+.agresseur-tete > div { flex: 1 1 260px; }
+.massacre { background: var(--fond-2); border: 1px solid var(--ligne); border-left: 7px solid var(--c); border-radius: var(--rayon); padding: 14px 18px; margin: 14px 0; scroll-margin-top: 90px; transition: box-shadow .3s; }
+.massacre header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.massacre h3 { margin: 6px 0 4px; }
+.massacre .loc { margin: 0 0 6px; color: var(--encre-2); font-size: .92rem; }
+.bilan-m { color: #c62828; font-size: 1.02rem; }
+[data-theme="sombre"] .bilan-m { color: #ef9a9a; }
+.massacre.eclaire, .wz-panneau.eclaire { box-shadow: 0 0 0 4px var(--jaune), var(--ombre); }
+.prov-titre { margin: 26px 0 4px; font-size: 1.2rem; border-bottom: 2px solid var(--ligne); padding-bottom: 4px; }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+.table-wrap .tableau { min-width: 520px; }
+.frise-liste { list-style: none; padding: 0; margin: 10px 0; border-left: 3px solid var(--ligne); }
+.frise-liste li { position: relative; padding: 4px 0 12px 18px; }
+.frise-liste li::before { content: ""; position: absolute; left: -8px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: var(--jaune); border: 2px solid var(--fond-2); }
+.frise-liste li b { display: block; color: var(--bleu); }
+[data-theme="sombre"] .frise-liste li b { color: #90caf9; }
+.badge-respect { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.perso-m { cursor: default; }
+.perso-m h4 { margin: 4px 0 2px; }
+.encadre.preuves { border-left-color: #37474F; background: color-mix(in srgb, #37474F 7%, var(--fond-2)); }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+.frise-acc { position: relative; display: block; background: var(--fond-3, rgba(127,127,127,.12)); border-radius: 10px; }
+.frise-acc a { position: absolute; top: 4px; bottom: 4px; min-width: 10px; border-radius: 6px; }
+.vbarres { display: grid; gap: 14px; margin: 16px 0; }
+.vbarre-tete { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .95rem; }
+.vbarre-tete span { font-weight: 700; white-space: nowrap; }
+.vbarre-fond { height: 18px; background: rgba(127,127,127,.15); border-radius: 9px; overflow: hidden; margin: 4px 0; }
+.vbarre-val { height: 100%; background: var(--c); border-radius: 9px; min-width: 4px; }
+.vbarre p { margin: 0; font-size: .85rem; color: var(--encre-2); }
+/* Documents officiels */
+.doc-officiel { background: #fbf8f1; color: #1b1b1b; border: 1px solid #d9cfb8; border-top: 8px solid var(--c); border-radius: 6px; padding: 22px 26px; margin: 24px 0; font-family: Georgia, "Times New Roman", serif; box-shadow: var(--ombre); }
+.doc-officiel h2 { font-size: 1.3rem; margin: 6px 0 10px; color: #1b1b1b; }
+.doc-entete { display: flex; justify-content: space-between; font: 700 .78rem/1.2 system-ui, sans-serif; letter-spacing: .08em; color: #6d5d3b; }
+.doc-effet { font-weight: 700; background: color-mix(in srgb, var(--c) 12%, #fff); padding: 8px 12px; border-radius: 6px; }
+.doc-art { margin: 14px 0 4px; font: 700 .85rem system-ui, sans-serif; color: #5d4a25; text-transform: uppercase; letter-spacing: .03em; }
+.doc-officiel blockquote { margin: 0 0 8px; padding: 10px 16px; background: #f1eadb; border-left: 4px solid #8a6d3b; font-size: 1.02rem; }
+.doc-note { font: .85rem/1.5 system-ui, sans-serif; color: #6b5a33; }
+.doc-signe { text-align: right; font-style: italic; margin: 14px 0; }
+.doc-officiel .chip { background: #fff; color: #1b1b1b; }
+.doc-officiel .sources-courtes, .doc-officiel .sources-courtes a { color: #4a4a4a; }
+/* Wazalendo */
+.wz-panneau { background: var(--fond-2); border: 1px solid var(--ligne); border-left: 8px solid #1B5E20; border-radius: var(--rayon); padding: 18px 20px; margin: 18px 0; scroll-margin-top: 90px; box-shadow: var(--ombre); }
+.wz-tete { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 18px; align-items: start; }
+.wz-tete h3 { margin: 2px 0 6px; font-size: 1.35rem; }
+.wz-morts { background: color-mix(in srgb, #c62828 10%, var(--fond-2)); border-radius: 8px; padding: 8px 12px; }
+@media (max-width: 720px) { .wz-tete { grid-template-columns: 1fr; } }
+/* Pose ta question */
+.question { display: flex; gap: 8px; align-items: center; background: var(--fond-2); border: 2px solid var(--bleu); border-radius: 999px; padding: 6px 6px 6px 14px; margin: 14px 0; box-shadow: var(--ombre); }
+.question input { flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1.02rem; padding: 8px 4px; outline: none; }
+.question .q-ico { font-size: 1.3rem; }
+.question .btn { border-radius: 999px; }
+.question.grande { padding: 8px 8px 8px 18px; }
+.question.grande input { font-size: 1.12rem; padding: 10px 4px; }
+.question-accueil { background: linear-gradient(135deg, color-mix(in srgb, var(--bleu) 10%, var(--fond-2)), var(--fond-2)); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 20px 22px; }
+.question-accueil h2 { margin-top: 0; }
+.reponse { background: var(--fond-2); border: 1px solid var(--ligne); border-left: 8px solid var(--jaune); border-radius: var(--rayon); padding: 18px 22px; margin: 18px 0; box-shadow: var(--ombre); }
+.reponse p { font-size: 1.08rem; }
+.rep-tete { display: flex; gap: 12px; align-items: center; }
+.rep-tete > span { font-size: 2.2rem; }
+.rep-tete h2 { margin: 2px 0 0; font-size: 1.3rem; }
+.rep-tete small, .resultat small { color: var(--encre-2); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .75rem; }
+.rep-note { font-size: .9rem !important; color: var(--encre-2); }
+.reponse mark, .resultat mark { background: color-mix(in srgb, var(--jaune) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+.resultats { display: grid; gap: 10px; }
+.resultat { display: flex; gap: 12px; padding: 12px 16px; background: var(--fond-2); border: 1px solid var(--ligne); border-radius: var(--rayon); color: inherit !important; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.resultat:hover { transform: translateY(-2px); box-shadow: var(--ombre); }
+.resultat h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+.resultat p { margin: 0; font-size: .92rem; color: var(--encre-2); }
+.r-ico { font-size: 1.6rem; line-height: 1.2; }
+/* Richesses : fiches */
+.mini-chiffres { list-style: none; padding: 0; margin: 8px 0; font-size: .88rem; }
+.mini-chiffres li { padding: 3px 0; border-bottom: 1px dashed var(--ligne); }
+.mini-chiffres b { color: var(--c); }
+.fiche-res { border-top: 6px solid var(--c); padding-top: 10px; scroll-margin-top: 80px; }
+
+/* ---------- Multilingue ---------- */
+.choix-langue { width: auto; max-width: 128px; padding: 0 8px; font-weight: 600; cursor: pointer; }
+#bandeau-langue { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; background: #e8f3ff; color: #0b3d75; font-size: .9rem; border-bottom: 1px solid #b9dbff; }
+#bandeau-langue .chip { padding: 4px 10px; font-size: .82rem; cursor: pointer; }
+[data-theme="sombre"] #bandeau-langue { background: #10243d; color: #cfe4ff; border-color: #1f3d63; }
+.barre[dir="rtl"] .outils { margin-left: 0; margin-right: auto; }
+@media (max-width: 720px) { .choix-langue { max-width: 92px; } }
+@media (max-width: 720px) { .logo .titre-long { white-space: normal; display: block; max-width: 190px; line-height: 1.12; font-size: .95rem; } }
+@media (max-width: 480px) { .choix-langue { max-width: 58px; padding: 0 4px; } .logo .titre-long { max-width: 150px; font-size: .88rem; } .logo svg { width: 34px; height: 23px; } }
