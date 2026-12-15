@@ -75,6 +75,13 @@ button { font: inherit; cursor: pointer; }
   .nav a { padding: 6px 9px; font-size: .88rem; }
   .outils { margin-left: auto; }
 }
+@media (min-width: 1181px) and (max-width: 1440px) {
+  .nav { gap: 0; }
+  .nav a { padding: 6px 7px; font-size: .84rem; }
+}
+@media (min-width: 1181px) and (max-width: 1260px) {
+  .nav a { padding: 6px 5px; font-size: .8rem; }
+}
 .nav a:hover, .nav a.actif { background: var(--bleu); color: #fff; }
 .outils { display: flex; gap: 6px; }
 .btn-ico { border: 1px solid var(--ligne); background: var(--fond-2); color: var(--encre); border-radius: 999px; height: 38px; min-width: 38px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .88rem; font-weight: 600; }
@@ -643,6 +650,29 @@ button.chip { cursor: pointer; font-family: inherit; }
 .carte-polys .pays-ter { fill: var(--terre); stroke: #b08a4a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 @media (max-width: 480px) { .globe-rdc { width: 26px; height: 30px; margin: 0 -4px; perspective: 160px; } .globe-tour { width: 26px; height: 26px; } }
 
+/* ---------- Bilans des morts par auteur ---------- */
+.bilan-groupe { border-left: 5px solid var(--c, #7f0000); background: #fff; border-radius: 10px; padding: 12px 16px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.bilan-groupe h3 { margin: 0 0 6px; color: var(--c, #7f0000); }
+.bilan-groupe h4 { margin: 12px 0 6px; }
+.bilan-groupe td a { white-space: nowrap; }
+[data-theme="sombre"] .bilan-groupe { background: rgba(255,255,255,.04); }
+
+/* ---------- Culture et sports, histoire de la musique ---------- */
+.cu-periode { border-top: 5px solid var(--c, #6A1B9A); padding-top: 10px; }
+.cu-tete { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.cu-tete .ico { font-size: 2.2rem; line-height: 1; }
+.cu-tete small { color: var(--c, #6A1B9A); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.cu-tete h2 { margin: 2px 0 0; }
+.cu-periode > h3 { color: var(--c, #6A1B9A); margin: 18px 0 8px; }
+.cu-carte h3 { color: var(--c, #6A1B9A); }
+.mu-frise { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; }
+.mu-etape { flex: 1 0 150px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; border: 0; border-top: 6px solid var(--c); border-radius: 10px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.1); padding: 10px 12px; cursor: pointer; font: inherit; color: inherit; }
+.mu-etape span { font-size: 1.6rem; }
+.mu-etape b { color: var(--c); }
+.mu-etape small { font-size: .82rem; line-height: 1.3; }
+.mu-etape:hover { transform: translateY(-2px); }
+[data-theme="sombre"] .mu-etape { background: rgba(255,255,255,.05); }
+
 </style>
 </head>
 <body>
@@ -663,6 +693,7 @@ button.chip { cursor: pointer; font-family: inherit; }
     <a href="#/tourisme">Tourisme</a>
     <a href="#/richesses">Richesses</a>
     <a href="#/patrimoine">Patrimoine</a>
+    <a href="#/culture">Culture</a>
     <a href="#/cours">Cours</a>
     <a href="#/symboles">Symboles</a>
     <a href="#/quiz">Quiz</a>
@@ -5785,6 +5816,124 @@ window.RESSOURCES = [
     { q: "Qui a tué Lumumba ?", k: "assassinat lumumba qui a tue responsables 1961", r: "Lumumba a été livré au Katanga sécessionniste et exécuté le 17 janvier 1961 par des gendarmes katangais, en présence d'officiers belges. En 2001, une commission parlementaire belge a reconnu la « responsabilité morale » de la Belgique ; la CIA avait aussi projeté de l'éliminer.", h: "#/evenement/lumumba-assassinat", refs: ["commission2001"] },
     { q: "Pourquoi le Congo est-il appelé un scandale géologique ?", k: "scandale geologique minerais richesses pourquoi", r: "Parce que son sous-sol contient presque tous les minerais : cobalt, cuivre, coltan, or, diamant, lithium, uranium, étain… Ces richesses ont aussi attiré les convoitises et financé des guerres.", h: "#/richesses" }
   ];
+
+  /* ------------------------------------------------------------------
+     5. LES MORTS CAUSÉS PAR LES ARMÉES ÉTRANGÈRES ET LEURS ALLIÉS
+     Chaque ligne vient d'une source citée ; un chiffre officiel d'une
+     partie au conflit est signalé comme tel. Les sommes du rapport
+     Mapping sont calculées dans app.js à partir de W.MAPPING.sites.
+     ------------------------------------------------------------------ */
+  var refsB = {
+    cij2022b: "Cour internationale de justice. Activités armées sur le territoire du Congo (RDC c. Ouganda), arrêt sur les réparations, 9 février 2022 : entre 10 000 et 15 000 morts dont l'Ouganda doit réparation ; 225 millions de dollars pour les dommages aux personnes (ONU Info, 9 février 2022).",
+    hrw2024mug: "Human Rights Watch. « DR Congo: Rwandan Forces, M23 Rebels Shell Civilians », 26 septembre 2024 (camps de Mugunga et du Lac Vert, 3 mai 2024).",
+    ohchr2025bk: "HCDH (porte-parole Ravina Shamdasani). Point de presse du 18 février 2025 : exécutions sommaires d'enfants par le M23 à Bukavu confirmées (ONU Info).",
+    ohchr2025r: "HCDH. Le Haut-Commissaire Volker Türk informe le Conseil des droits de l'homme sur le Nord et le Sud-Kivu, 6 août 2025 : au moins 319 civils tués par le M23, avec l'appui de membres de la RDF, du 9 au 21 juillet 2025 dans quatre villages du territoire de Rutshuru (ReliefWeb ; Al Jazeera, 6 août 2025).",
+    hrw2025m23: "Human Rights Watch. « RD Congo : le M23 a commis des massacres près du parc national des Virunga », 20 août 2025.",
+    hrw2026uv: "Human Rights Watch. « We Are Civilians » : meurtres, violences sexuelles et enlèvements commis par le M23 et les forces rwandaises à Uvira, 14 mai 2026.",
+    aljaz2025sk: "Al Jazeera. « Over 400 civilians killed in eastern DR Congo as US peace deal falters », 11 décembre 2025 (bilan des autorités provinciales du Sud-Kivu).",
+    hrw2026m23: "Human Rights Watch. « Death Was Everywhere » : détentions arbitraires, meurtres et recrutement forcé par le M23 et les Forces rwandaises de défense, 10 juin 2026 (78 pages, 102 anciens détenus interrogés).",
+    un2015adf: "BCNUDH (ONU). Rapport public sur les violations commises par les ADF dans le territoire de Beni, octobre – décembre 2014, mai 2015 (ONU Info, 13 mai 2015).",
+    adfkomanda2025: "Al Jazeera (d'après Reuters et la MONUSCO). « At least 38 killed in church attack in eastern DR Congo », 27 juillet 2025 ; Human Rights Watch, 6 août 2025.",
+    adfntoyo2025: "Al Jazeera. « At least 60 people killed in DRC after ISIL-linked attack on funeral », 9 septembre 2025.",
+    hrw2009fd: "Human Rights Watch. « RD Congo : augmentation massive du nombre d'attaques contre les populations civiles », 2 juillet 2009 (Busurungi, et au moins 403 civils tués par les FDLR depuis janvier 2009).",
+    gatumba2023: "Al Jazeera, d'après le gouvernement du Burundi. « Rebel attack in western Burundi kills at least 20 », 23 décembre 2023 ; revendication de RED-Tabara (Africanews, 23 décembre 2023)."
+  };
+  Object.keys(refsB).forEach(function (k) { R[k] = refsB[k]; });
+  RL.cij2022b = "https://news.un.org/en/story/2022/02/1111612";
+  RL.hrw2024mug = "https://www.hrw.org/news/2024/09/26/dr-congo-rwandan-forces-m23-rebels-shell-civilians";
+  RL.ohchr2025bk = "https://news.un.org/en/story/2025/02/1160231";
+  RL.ohchr2025r = "https://reliefweb.int/report/democratic-republic-congo/hc-turk-updates-council-situation-north-and-south-kivu-provinces-democratic-republic-congo";
+  RL.hrw2025m23 = "https://www.hrw.org/fr/news/2025/08/20/rd-congo-le-m23-a-commis-des-massacres-pres-du-parc-national-des-virunga";
+  RL.hrw2026uv = "https://www.hrw.org/news/2026/05/14/dr-congo-m23-rebels-commit-atrocities-in-eastern-city";
+  RL.aljaz2025sk = "https://www.aljazeera.com/news/2025/12/11/over-400-civilians-killed-in-eastern-dr-congo-as-us-peace-deal-falters";
+  RL.hrw2026m23 = "https://www.hrw.org/report/2026/06/10/death-was-everywhere/arbitrary-detention-killings-and-forced-recruitment-by-the";
+  RL.un2015adf = "https://news.un.org/en/story/2015/05/498662";
+  RL.adfkomanda2025 = "https://www.aljazeera.com/news/2025/7/27/at-least-38-killed-in-church-attack-in-eastern-dr-congo";
+  RL.adfntoyo2025 = "https://www.aljazeera.com/news/2025/9/9/at-least-60-people-killed-in-drc-after-isil-linked-attack-on-funeral";
+  RL.hrw2009fd = "https://www.hrw.org/fr/news/2009/07/02/rd-congo-augmentation-massive-du-nombre-dattaques-contre-les-populations-civiles";
+  RL.gatumba2023 = "https://www.aljazeera.com/news/2023/12/23/rebel-attack-in-western-burundi-kills-at-least-20";
+  RL.goma2025 = RL.goma2025 || "https://www.voanews.com/a/un-deaths-near-3-000-in-fighting-for-drc--goma/7964371.html";
+
+  W.BILANS_AGRESSEURS = {
+    intro: "Les chiffres affichés sur la carte des Wazalendo sont ceux des victimes des massacres commis dans chaque territoire, avec le nom de leurs auteurs : ce ne sont pas des morts causés par les Wazalendo. Voici, groupe par groupe, les morts que l'ONU, la Cour internationale de justice et les grandes organisations de défense des droits humains attribuent aux armées étrangères et aux groupes armés qu'elles ont soutenus.",
+    groupes: [
+      { id: "rdf", ico: "🇷🇼", couleur: "#B71C1C", mapping: true,
+        nom: "L'armée rwandaise (APR, aujourd'hui RDF) et les rébellions qu'elle a armées : AFDL (1996-1997) et RCD-Goma (1998-2003)",
+        qui: "Le rapport Mapping de l'ONU (2010) met en cause l'Armée patriotique rwandaise (APR), devenue les Forces rwandaises de défense (RDF), dans la majorité des massacres les plus meurtriers de 1996 à 2003, souvent avec l'AFDL ou l'ANC, la branche armée du RCD-Goma, et parfois avec les armées burundaise (FAB) et ougandaise (UPDF).",
+        lignes: [
+          ["1996 – 1997", "De Goma et Bukavu jusqu'à Mbandaka (1 500 km)", "des dizaines de milliers", "Réfugiés hutu et civils congolais tués pendant la poursuite par l'AFDL et l'APR. Selon le rapport, ces attaques « révèlent plusieurs éléments accablants qui, s'ils sont prouvés devant un tribunal compétent, pourraient être qualifiés de crimes de génocide ».", ["mapping_fr"]]
+        ] },
+      { id: "m23", ico: "⚔️", couleur: "#4E342E",
+        nom: "Le M23, puis l'AFC/M23 (2023-2026) et le FRN (depuis octobre 2026), appuyés par l'armée rwandaise",
+        qui: "Selon les experts de l'ONU, l'armée rwandaise commande et appuie le M23 : 3 000 à 4 000 soldats rwandais au Nord-Kivu en 2024. En octobre 2026, l'AFC est dissoute et remplacée par le Front pour la refondation de la nation (FRN), dirigé par Joseph Kabila, avec les chefs de l'AFC et du M23 comme adjoints. Le M23 et le Rwanda contestent ces accusations.",
+        lignes: [
+          ["29 nov. – 1ᵉʳ déc. 2022", "Kishishe et Bambo (Rutshuru)", "≥ 171", "Civils exécutés par le M23 (bilan révisé de l'ONU ; 131 dans le premier rapport).", ["kishishe2022"]],
+          ["3 mai 2024", "Camps de déplacés de Mugunga et du Lac Vert (Goma)", "≥ 17", "Civils tués, dont 15 enfants, par des roquettes tirées, selon Human Rights Watch, depuis des positions de l'armée rwandaise et du M23 (l'ONU compte au moins 12 morts).", ["hrw2024mug"]],
+          ["Fin janv. – févr. 2025", "Goma et ses environs", "≈ 3 000", "Corps recensés par l'ONU après l'assaut de l'AFC/M23 et de l'armée rwandaise contre l'armée congolaise et ses alliés : civils, soldats, déplacés.", ["goma2025"]],
+          ["Février 2025", "Bukavu", "3 enfants", "Exécutions sommaires de garçons de 11 à 15 ans par le M23, confirmées par le Haut-Commissariat aux droits de l'homme.", ["ohchr2025bk"]],
+          ["9 – 21 juillet 2025", "Quatre villages du territoire de Rutshuru", "≥ 319", "Civils tués, dont au moins 48 femmes et 19 enfants, par le M23 appuyé par des membres de l'armée rwandaise (Haut-Commissaire Volker Türk). Human Rights Watch documente plus de 140 exécutions sommaires, surtout de Hutu, dans au moins 14 villages du groupement de Binza. Le M23 rejette ces conclusions.", ["ohchr2025r", "hrw2025m23"]],
+          ["Décembre 2025", "Uvira et les localités entre Bukavu et Uvira", "≥ 53 exécutions (HRW)", "Exécutions sommaires par le M23 et les forces rwandaises, surtout le 10 décembre, à Uvira ; Human Rights Watch estime que ce n'est qu'une fraction du total. Les autorités provinciales parlent de plus de 413 civils tués pendant l'offensive : c'est un bilan officiel d'une partie au conflit, non vérifié de façon indépendante.", ["hrw2026uv", "aljaz2025sk"]],
+          ["2025 – 2026", "Zones occupées du Nord et du Sud-Kivu", "non chiffré", "Rafles de milliers de personnes, détentions arbitraires, meurtres de détenus et recrutement forcé par le M23 et l'armée rwandaise, d'après 102 anciens détenus interrogés par Human Rights Watch.", ["hrw2026m23"]]
+        ] },
+      { id: "updf", ico: "🇺🇬", couleur: "#E65100",
+        nom: "L'armée ougandaise (UPDF), 1998-2003",
+        qui: "La Cour internationale de justice a jugé en 2005 que l'Ouganda avait violé la souveraineté du Congo, en particulier en Ituri, où il était puissance occupante.",
+        lignes: [
+          ["1998 – 2003", "Ituri et autres zones occupées", "10 000 à 15 000", "Morts dont l'Ouganda doit réparation selon la Cour internationale de justice (9 février 2022), qui lui fait payer 225 millions de dollars pour les dommages aux personnes. Le Congo réclamait réparation pour 180 000 morts ; la Cour a jugé les preuves insuffisantes pour ce chiffre.", ["cij2022b"]],
+          ["5 – 10 juin 2000", "Kisangani", "≥ 244 (Mapping)", "Civils tués quand les armées rwandaise et ougandaise se sont combattues dans la ville (déjà comptés dans le tableau de l'armée rwandaise).", ["mapping_fr"]]
+        ] },
+      { id: "adf", ico: "🏴", couleur: "#263238",
+        nom: "Les ADF, groupe armé venu d'Ouganda et lié à l'État islamique (depuis 2014)",
+        qui: "Les Forces démocratiques alliées (ADF) sont nées en Ouganda dans les années 1990. Depuis 2014, elles massacrent des civils dans les territoires de Beni et de Lubero et en Ituri ; elles ont fait allégeance à l'État islamique.",
+        lignes: [
+          ["Oct. – déc. 2014", "Territoire de Beni", "≥ 237", "Civils tués, dont 65 femmes et 35 enfants (rapport du Bureau conjoint des Nations unies aux droits de l'homme).", ["un2015adf"]],
+          ["Depuis 2014", "Beni, Lubero, Ituri", "des milliers", "Massacres répétés ; en décembre 2026, Human Rights Watch signale encore une nouvelle vague de meurtres autour de Beni.", ["hrw2026adf"]],
+          ["27 juillet 2025", "Église catholique de Komanda (Ituri)", "38 à 43", "Fidèles tués pendant une veillée de prière.", ["adfkomanda2025"]],
+          ["9 – 16 août 2025", "Beni et Lubero", "≥ 52", "Villageois tués (ONU).", ["adf2025"]],
+          ["8 – 9 sept. 2025", "Ntoyo (Lubero)", "≥ 60", "Personnes tuées pendant une veillée funéraire.", ["adfntoyo2025"]]
+        ] },
+      { id: "fdlr", ico: "🔥", couleur: "#37474F",
+        nom: "Les FDLR, groupe armé rwandais fondé par des auteurs du génocide de 1994",
+        qui: "Les Forces démocratiques de libération du Rwanda (FDLR) sont nées des forces armées et des milices qui ont commis le génocide contre les Tutsi au Rwanda en 1994, puis ont fui au Congo. Elles ont massacré des villageois congolais, surtout au Sud-Kivu et dans le Walikale.",
+        lignes: [
+          ["Mars 2005", "Kyoka (Wakabango I, Shabunda)", "12", "Villageois de Shabunda (massacre à l'origine des Raïa Mutomboki).", ["ucdp_rm"]],
+          ["9 – 10 mai 2009", "Busurungi (Walikale)", "86 à 96", "Civils tués à la machette ou brûlés vifs, dont 25 enfants, selon Human Rights Watch (l'ONU parlait alors de plus de 60 civils). La même année, Human Rights Watch compte au moins 403 civils tués par les FDLR de janvier à juin 2009.", ["hrw2009fd"]],
+          ["Janvier 2010", "Nduma (nord de Shabunda)", "36", "Villageois de Shabunda.", ["rvi2013rm"]]
+        ] },
+      { id: "burundi", ico: "🇧🇮", couleur: "#1B5E20",
+        nom: "Les rébellions burundaises : FNL et RED-Tabara",
+        qui: "Des rebelles burundais ont utilisé le Sud-Kivu comme base arrière. Selon le Groupe d'experts de l'ONU, RED-Tabara s'est allié à Twirwaneho sur les hauts plateaux et y est combattu par l'armée burundaise.",
+        lignes: [
+          ["13 août 2004", "Camp de Gatumba (Burundi, près d'Uvira)", "≥ 152", "Réfugiés banyamulenge tués par les FNL, qui ont revendiqué l'attaque.", ["hrw2004"]],
+          ["22 décembre 2023", "Vugizo et Gatumba (Burundi, à la frontière)", "20", "Dont 19 civils et 12 enfants selon le gouvernement burundais, dans une attaque revendiquée par RED-Tabara, partie du Sud-Kivu ; le groupe affirme n'avoir tué que des militaires et un policier.", ["gatumba2023"]],
+          ["Depuis 2015", "Hauts plateaux du Sud-Kivu", "non chiffré", "Aucun bilan public de l'ONU sur les civils congolais tués par RED-Tabara n'a été trouvé : le professeur ne publie pas de chiffre qu'il ne peut pas prouver.", ["experts2025b"]]
+        ] }
+    ],
+    prudence: [
+      "Ces chiffres sont des minimums : chaque enquête ne compte que les morts qu'elle a pu vérifier.",
+      "On ne peut pas additionner toutes les lignes : certaines enquêtes se recouvrent, et les combats de Goma mêlent civils et soldats.",
+      "Les guerres de l'Est ont surtout tué par la faim et la maladie : l'International Rescue Committee estime à 5,4 millions les décès en excès de 1998 à 2007, sans pouvoir les attribuer à une seule armée.",
+      "Les abus de certains groupes wazalendo, signalés par l'ONU, restent ceux de groupes précis ; ils ne changent rien à la responsabilité première des agresseurs."
+    ],
+    enfants: "Des armées venues d'autres pays et des groupes armés qu'elles ont aidés ont tué des milliers de Congolais. L'ONU et des juges l'ont écrit dans leurs rapports. Se souvenir de ces victimes, c'est leur rendre justice.",
+    refs: ["mapping_fr", "cij2022b", "goe2024rdf", "kishishe2022", "hrw2024mug", "goma2025", "ohchr2025bk", "ohchr2025r", "hrw2025m23", "hrw2026uv", "aljaz2025sk", "hrw2026m23", "un2015adf", "hrw2026adf", "adfkomanda2025", "adf2025", "adfntoyo2025", "hrw2009fd", "ucdp_rm", "rvi2013rm", "hrw2004", "gatumba2023", "experts2025b", "irc2008"]
+  };
+
+  /* Les nouveaux massacres rejoignent la liste générale (page Mapping) */
+  [["3 mai 2024", "Camps de Mugunga et du Lac Vert (Goma)", "≥ 17", "Déplacés, dont 15 enfants", "Roquettes tirées depuis des positions RDF et M23 (HRW)", "hrw2024mug"],
+   ["9 – 21 juillet 2025", "Quatre villages de Rutshuru", "≥ 319", "Villageois, dont 48 femmes et 19 enfants", "M23 appuyé par des membres de la RDF (HCDH)", "ohchr2025r"],
+   ["27 juillet 2025", "Église de Komanda (Ituri)", "38 à 43", "Fidèles catholiques", "ADF (groupe lié à l'État islamique)", "adfkomanda2025"],
+   ["8 – 9 sept. 2025", "Ntoyo (Lubero)", "≥ 60", "Villageois en deuil", "ADF (groupe lié à l'État islamique)", "adfntoyo2025"],
+   ["Décembre 2025", "Uvira", "≥ 53", "Habitants d'Uvira (exécutions sommaires)", "M23 et forces rwandaises (HRW)", "hrw2026uv"],
+   ["9 – 10 mai 2009", "Busurungi (Walikale)", "86 à 96", "Villageois, dont 25 enfants", "FDLR (HRW)", "hrw2009fd"]
+  ].forEach(function (m) { W.AUTRES_MASSACRES.push(m); });
+
+  W.FAQ.push(
+    { q: "Combien de morts sont attribués à l'armée rwandaise, au M23 et aux autres forces étrangères ?", k: "morts bilan rdf rwanda armee rwandaise m23 afc frn red tabara adf fdlr ouganda tues combien chiffres forces etrangeres agresseurs", r: "Selon le rapport Mapping de l'ONU, l'armée rwandaise (APR) est mise en cause dans des massacres totalisant près de 12 000 morts au minimum parmi les plus meurtriers de 1996-2003, sans compter les dizaines de milliers de réfugiés tués en 1996-1997. La Cour internationale de justice attribue à l'Ouganda 10 000 à 15 000 morts (1998-2003). Pour le M23 et l'armée rwandaise : au moins 171 civils à Kishishe (2022), près de 3 000 corps à Goma (2025), au moins 319 civils à Rutshuru (juillet 2025). Les ADF ont tué des milliers de civils depuis 2014. Le tableau complet, avec les sources, est sur la page des Wazalendo.", h: "#/wazalendo?v=bilans", refs: ["mapping_fr", "cij2022b", "kishishe2022", "goma2025", "ohchr2025r"] },
+    { q: "Les chiffres de morts sur la carte des Wazalendo sont-ils des morts causés par les Wazalendo ?", k: "chiffres morts carte wazalendo causes par wazalendo victimes territoire auteurs", r: "Non. Ce sont les victimes des massacres commis dans chaque territoire, et la colonne « Auteurs » donne les responsables désignés par l'ONU : surtout l'armée rwandaise et ses alliés (AFDL, RCD-Goma, M23), les ADF et les FDLR. Les abus signalés contre certains groupes wazalendo sont présentés à part, groupe par groupe.", h: "#/wazalendo?v=bilans", refs: ["mapping_fr"] },
+    { q: "Combien de personnes le M23 a-t-il tuées ?", k: "m23 tue combien morts massacres kishishe rutshuru goma uvira bilan", r: "Il n'existe pas de total officiel. L'ONU a établi au moins 171 civils tués à Kishishe et Bambo (2022) et au moins 319 civils dans quatre villages de Rutshuru en juillet 2025, avec l'appui de membres de l'armée rwandaise ; près de 3 000 corps ont été recensés après la prise de Goma (2025) ; Human Rights Watch documente au moins 53 exécutions à Uvira (décembre 2025). Le M23 rejette ces conclusions.", h: "#/wazalendo?v=bilans", refs: ["kishishe2022", "ohchr2025r", "goma2025", "hrw2026uv"] }
+  );
+
   /* Liens depuis les histoires vers les nouvelles pages */
   var PLUS = { "nationalite-banyamulenge": ["nationalite", "victimes"], "wazalendo-2022": ["wazalendo"], "wazalendo-2025": ["wazalendo"], "mai-mai-origines": ["wazalendo"], "maimai-1998": ["wazalendo", "mapping"], "gatumba-2004": ["victimes"], "uvira-1996": ["mapping", "victimes"], "pillage": ["preuves"], "sun-city": ["accords"], "m23-2025": ["accords", "wazalendo", "preuves"], "m23-2012": ["accords", "preuves"], "afdl": ["mapping"], "deuxieme-guerre": ["mapping", "accords"] };
   (W.EVENEMENTS || []).forEach(function (e) { if (PLUS[e.id]) e.liens = (e.liens || []).concat(PLUS[e.id]); });
@@ -6053,15 +6202,16 @@ window.RESSOURCES = [
         ["James Kabarebe et l'AFDL", "James Kabarebe, officier rwandais, commande les opérations de l'AFDL en 1996-1997, puis devient chef d'état-major de l'armée congolaise (1997-1998), avant de diriger l'attaque sur Kitona en août 1998. Joseph Kabila sert dans l'AFDL à cette époque. Les deux hommes se connaissent donc ; c'est un fait de carrière, pas une preuve de parenté."],
         ["Les décisions favorables à des groupes soutenus par Kigali", "En 2009, un accord secret avec Paul Kagame conduit à l'opération conjointe Umoja Wetu (armées congolaise et rwandaise au Nord-Kivu), à l'arrestation de Laurent Nkunda au Rwanda et à l'intégration du CNDP dans l'armée (accord du 23 mars 2009). Bosco Ntaganda, recherché par la Cour pénale internationale, est fait général des FARDC et n'est pas arrêté « au nom de la paix » jusqu'en 2012. Les experts de l'ONU documentent ensuite les réseaux d'anciens officiers du CNDP dans l'armée et le commerce des minerais."],
         ["Mais aussi des actes contre ces groupes", "En 2013, l'armée congolaise, appuyée par la Brigade d'intervention de l'ONU, bat le M23 ; Bosco Ntaganda se rend à l'ambassade des États-Unis à Kigali en mars 2013 et est condamné par la CPI à 30 ans de prison en 2019."],
-        ["Les faits de 2025", "En 2025, le gouvernement l'accuse de soutenir l'AFC/M23 ; le Sénat lève ses immunités le 22 mai 2025 ; fin mai, il apparaît à Goma, alors occupée par l'AFC/M23. Le 30 septembre 2025, la Haute Cour militaire le condamne à mort par contumace pour trahison, crimes de guerre et participation à un mouvement insurrectionnel. Ses partisans dénoncent un procès politique ; il n'a pas comparu."]
+        ["Les faits de 2025", "En 2025, le gouvernement l'accuse de soutenir l'AFC/M23 ; le Sénat lève ses immunités le 22 mai 2025 ; fin mai, il apparaît à Goma, alors occupée par l'AFC/M23. Le 30 septembre 2025, la Haute Cour militaire le condamne à mort par contumace pour trahison, crimes de guerre et participation à un mouvement insurrectionnel. Ses partisans dénoncent un procès politique ; il n'a pas comparu."],
+        ["Les faits de 2026 : le chef du FRN", "Le 12 octobre 2026, dans sa résidence de Goma, ville occupée par l'AFC/M23 depuis janvier 2025, Joseph Kabila annonce la création du Front pour la refondation de la nation (FRN), un mouvement politico-militaire dont il prend la présidence. Corneille Nangaa, coordonnateur de l'AFC, et Bertrand Bisimwa, président du M23, en deviennent les vice-présidents ; le général Sultani Makenga reste le chef militaire de l'Armée révolutionnaire congolaise. Le 14 octobre, un communiqué publié à Goma annonce la dissolution de l'Alliance Fleuve Congo (AFC) : le FRN lui succède et reprend ses engagements, notamment ceux des négociations de Doha. Le gouvernement l'accuse d'officialiser la guerre contre la République ; lui reproche au pouvoir de ne chercher qu'à se maintenir. Le professeur note qu'il ne s'agit plus d'une allégation : c'est lui-même qui l'a annoncé publiquement."]
       ],
       allegue: [
         ["« Il serait d'origine rwandaise »", "Cette affirmation circule depuis 2001, surtout pendant les campagnes électorales (en 2006, le camp de Jean-Pierre Bemba se présentait comme « mwana mboka », l'enfant du pays). Selon sa biographie officielle, Joseph Kabila est né le 4 juin 1971 à Hewa Bora II (Fizi, Sud-Kivu), avec sa sœur jumelle Jaynet ; il a grandi en Tanzanie, où son père vivait en exil. Aucun document d'état civil, aucun jugement et aucune enquête publiée n'a établi une autre origine. Ses candidatures de 2006 et de 2011 ont été validées par la justice congolaise."],
         ["« James Kabarebe serait son oncle »", "Aucune source documentaire (état civil, témoignage vérifié, archive) ne l'établit. Ce qui est établi, c'est un lien de commandement militaire en 1996-1998 (voir ci-dessus)."],
         ["« Il ne serait pas le fils biologique de Laurent-Désiré Kabila »", "Laurent-Désiré Kabila l'a présenté publiquement comme son fils, et sa famille l'a toujours affirmé. Aucune preuve (test génétique, acte, témoignage vérifié) n'a été rendue publique. L'affirmation reste une rumeur."]
       ],
-      conclusion: "Le jugement du professeur : on peut critiquer sévèrement Joseph Kabila sur des actes prouvés (la désignation sans élection en 2001, l'intégration du CNDP et de Bosco Ntaganda, le report des élections de 2016-2018, sa présence à Goma occupée en 2025 et sa condamnation par la justice militaire). Mais on ne fonde pas un jugement sur l'origine supposée d'une personne : l'origine n'est pas un crime, et une rumeur ne devient pas vraie parce qu'elle est répétée. Les ennemis du Congo se servent des rumeurs pour discréditer nos vraies preuves. Notre force, ce sont les documents.",
-      refs: ["prunier2009", "reyntjens2009", "stearns2011", "mapping2010", "experts2010", "hrw2009u", "ntaganda_cpi", "senat2025", "kabila2025"]
+      conclusion: "Le jugement du professeur : on peut critiquer sévèrement Joseph Kabila sur des actes prouvés (la désignation sans élection en 2001, l'intégration du CNDP et de Bosco Ntaganda, le report des élections de 2016-2018, sa présence à Goma occupée en 2025, sa condamnation par la justice militaire et, depuis octobre 2026, la présidence du FRN, qui a pris la suite de l'AFC/M23, dont les experts de l'ONU disent les troupes commandées et appuyées par l'armée rwandaise). Un ancien président de la République à la tête d'un mouvement armé contre les institutions de son pays : c'est un fait grave, que l'histoire retiendra et que la justice devra juger. Mais on ne fonde pas un jugement sur l'origine supposée d'une personne : l'origine n'est pas un crime, et une rumeur ne devient pas vraie parce qu'elle est répétée. Les ennemis du Congo se servent des rumeurs pour discréditer nos vraies preuves. Notre force, ce sont les documents.",
+      refs: ["prunier2009", "reyntjens2009", "stearns2011", "mapping2010", "experts2010", "hrw2009u", "ntaganda_cpi", "senat2025", "kabila2025", "frn2026", "frn2026c", "frn2026d"]
     };
   }
 
@@ -6170,6 +6320,71 @@ window.RESSOURCES = [
     { q: "Quelle différence entre Maï-Maï et Wazalendo ?", k: "difference mai mai wazalendo reserve armee defense loi 23/014 legal", r: "Les Maï-Maï sont des groupes armés non étatiques nés des rébellions de 1964 et des autodéfenses du Kivu des années 1990. Les Wazalendo, apparus en 2022 contre le M23, ont depuis la loi n° 23/014 du 22 mai 2023 un cadre légal : les volontaires enrôlés font partie de la Réserve armée de la défense.", h: "#/wazalendo" },
     { q: "Qui sont les Barega (Lega) ?", k: "barega lega balega bwami shabunda mwenga pangi kamituga kindi", r: "Un peuple bantou des territoires de Shabunda et de Mwenga (Sud-Kivu), de Pangi (Maniema) et d'une partie de Walikale. Sans roi unique, ils sont unis par le Bwami, une institution de sagesse à grades dont l'art de l'ivoire est célèbre dans le monde entier. Leur sous-sol est riche en or (Kamituga), étain et coltan.", h: "#/royaume/lega" }
   );
+  /* ================================================================
+     OCTOBRE 2026 : JOSEPH KABILA À LA TÊTE DU FRN, DISSOLUTION DE L'AFC
+     ================================================================ */
+  (function () {
+    var R = W.REFERENCES, RL = W.REFERENCES_LIENS;
+    var rf = {
+      frn2026: "Al Jazeera. « Former DR Congo President Kabila joins M23 rebels in a new coalition », 13 octobre 2026 ; « Fears grow in DRC as former President Joseph Kabila joins rebellion », 18 octobre 2026.",
+      frn2026b: "Africanews. « Former DRC president Kabila to lead new group replacing AFC/M23 », 13 octobre 2026 ; AllAfrica, « DR Congo: Kabila Leads New Movement With AFC/M23 Leaders As Deputies », 13 octobre 2026.",
+      frn2026c: "Koaci. « RDC : l'Alliance Fleuve Congo annonce sa dissolution au profit du FRN de Joseph Kabila », 15 octobre 2026 (communiqué du secrétaire général Freddy Kaniki, Goma, 14 octobre 2026).",
+      frn2026d: "Agence congolaise de presse (ACP). « Kabila est venu officialiser la guerre contre le peuple » (Patrick Muyaya, porte-parole du gouvernement), octobre 2026 ; Africanews, « DRC accuses ex-president Kabila of planning 'general attack' on the country », 18 octobre 2026.",
+      frn2026e: "Democracy in Africa. « The return of Joseph Kabila: what it does and doesn't mean for Congo's war », 2026 (analyse) ; Agence Fides, « Joseph Kabila at the helm of the new political-military movement, FRN », octobre 2026."
+    };
+    Object.keys(rf).forEach(function (k) { R[k] = rf[k]; });
+    RL.frn2026 = "https://www.aljazeera.com/news/2026/10/13/former-dr-congo-president-kabila-joins-m23-rebels-in-a-new-coalition";
+    RL.frn2026b = "https://www.africanews.com/2026/10/13/former-drc-president-kabila-to-lead-new-group-replacing-afcm23/";
+    RL.frn2026c = "https://www.koaci.com/article/2026/10/15/congo-rdc/politique/rdc-lalliance-fleuve-congo-annonce-sa-dissolution-au-profit-du-frn-de-joseph-kabila_201637.html";
+    RL.frn2026d = "https://acp.cd/nation/kabila-est-venu-officialiser-la-guerre-contre-le-peuple-patrick-muyaya/";
+    RL.frn2026e = "https://democracyinafrica.org/the-return-of-joseph-kabila-what-it-does-and-doesnt-meanfor-congos-war/";
+    RL.kabila2025 = RL.kabila2025 || "https://fr.allafrica.com/stories/202510010164.html";
+
+    var E = W.EVENEMENTS, S = W.SOURCES_EVENEMENTS, A = W.ACCROCHES, V = W.VIDEOS, L = W.GEO.lieux;
+    E.push({ id: "frn-2026", epoque: "aujourdhui", annee: 2026.78, date: "12 – 14 octobre 2026",
+      titre: "Joseph Kabila prend la tête du FRN, l'AFC est dissoute", icone: "⚠️", lieu: "Goma (Nord-Kivu)",
+      resume: "À Goma occupée, l'ancien président Joseph Kabila lance le Front pour la refondation de la nation (FRN), qui prend la suite de l'AFC/M23.",
+      recit: [
+        "Le 12 octobre 2026, dans sa résidence de Goma, ville tenue par l'AFC/M23 et l'armée rwandaise depuis janvier 2025, Joseph Kabila Kabange, président de la République de 2001 à 2019, annonce la création du Front pour la refondation de la nation (FRN), un mouvement politico-militaire dont il prend la présidence. Il était apparu à Goma dès la fin mai 2025.",
+        "La direction réunit les chefs de la rébellion : Corneille Nangaa, jusque-là coordonnateur de l'Alliance Fleuve Congo (AFC), et Bertrand Bisimwa, président du M23, deviennent vice-présidents ; le général Sultani Makenga reste le chef d'état-major de l'Armée révolutionnaire congolaise (ARC), la branche armée ; Freddy Kaniki devient secrétaire général. Les comptes rendus de presse divergent un peu sur l'ordre des vice-présidents.",
+        "Le 14 octobre, un communiqué publié à Goma annonce la dissolution de l'AFC : le FRN lui succède et reprend ses droits, ses obligations et ses engagements, notamment ceux des négociations de Doha. L'AFC/M23 n'existe donc plus sous ce nom ; ses chefs dirigent désormais le FRN. Des analystes notent que le texte ne règle pas clairement le statut du M23 et de sa branche armée.",
+        "Le gouvernement réagit aussitôt : son porte-parole Patrick Muyaya accuse Joseph Kabila d'officialiser la guerre contre la République et affirme que le changement de nom ne change ni les buts ni les méthodes. Dans un discours diffusé en ligne, Joseph Kabila reproche au pouvoir de ne chercher qu'à se maintenir. Il avait été condamné à mort par contumace par la Haute Cour militaire le 30 septembre 2025, et il rejette les accusations de liens avec le Rwanda."
+      ],
+      enfants: "En octobre 2026, l'ancien président Joseph Kabila est devenu le chef d'un groupe rebelle, le FRN, dans la ville de Goma occupée. Ce groupe remplace l'AFC/M23. Le gouvernement du Congo dit que c'est une guerre contre le pays.",
+      pourquoi: "Un ancien chef de l'État à la tête d'un mouvement armé contre les institutions de son pays : c'est un fait sans précédent dans l'histoire de la RDC.",
+      saviez: "Les noms changent, les chefs restent : CNDP en 2006, M23 en 2012, AFC/M23 en 2023, FRN en 2026. Le général Sultani Makenga commandait déjà les troupes du M23 en 2012.",
+      debat: "Pour Kinshasa, le FRN n'est qu'un nouveau nom pour l'agression soutenue par le Rwanda ; pour ses fondateurs, c'est un mouvement de « refondation » contre un pouvoir qu'ils jugent illégitime. Des analystes se demandent si la dissolution de l'AFC vise à échapper aux engagements de Doha et de Washington, alors que le FRN affirme les reprendre. Les historiens jugeront sur les actes, et les juges sur les preuves.",
+      liens: ["m23-2025", "justice-trahison", "j-kabila", "nangaa", "makenga", "actualite-2026"] });
+    S["frn-2026"] = ["frn2026", "frn2026b", "frn2026c", "frn2026d", "frn2026e", "kabila2025"];
+    A["frn-2026"] = "12 octobre 2026 : un ancien président de la République prend la tête d'une rébellion à Goma. Voici les faits, et seulement les faits.";
+    V["frn-2026"] = "Joseph Kabila FRN Front pour la refondation de la nation Goma";
+    L["frn-2026"] = [[-1.68, 29.22, "Goma (12 octobre 2026)"]];
+    E.forEach(function (e) { if ((e.id === "m23-2025" || e.id === "actualite-2026" || e.id === "justice-trahison") && e.liens.indexOf("frn-2026") < 0) e.liens.push("frn-2026"); });
+
+    /* Les fiches des personnes concernées */
+    (W.PERSONNAGES || []).forEach(function (p) {
+      if (p.id === "j-kabila") { p.role = "Président (2001-2019) ; chef du FRN depuis octobre 2026"; p.bio += " Le 12 octobre 2026, à Goma occupée, il prend la tête du Front pour la refondation de la nation (FRN), qui succède à l'AFC/M23."; p.refs = (p.refs || []).concat(["frn2026", "frn2026c"]); p.liens = (p.liens || []).concat(["frn-2026"]); }
+      if (p.id === "nangaa") { p.role = "Ancien président de la CENI, fondateur de l'AFC (2023), vice-président du FRN (2026)"; p.bio += " En octobre 2026, l'AFC est dissoute et il devient vice-président du FRN dirigé par Joseph Kabila."; p.refs = p.refs.concat(["frn2026b"]); p.liens = p.liens.concat(["frn-2026"]); }
+      if (p.id === "makenga") { p.bio += " En octobre 2026, il garde le commandement militaire de l'Armée révolutionnaire congolaise au sein du FRN de Joseph Kabila."; p.refs = p.refs.concat(["frn2026b"]); p.liens = p.liens.concat(["frn-2026"]); }
+    });
+    var jp = (W.PRESIDENTS || []).filter(function (p) { return p.id === "j-kabila"; })[0];
+    if (jp) {
+      jp.negatif.push(["12 octobre 2026", "À Goma occupée, il prend la tête du Front pour la refondation de la nation (FRN), qui succède à l'AFC/M23 ; le gouvernement l'accuse d'officialiser la guerre contre la République."]);
+      jp.verdict = jp.verdict.replace("Les juges ont aujourd'hui à trancher une autre question : son rôle supposé auprès de l'AFC/M23.", "Depuis octobre 2026, ce n'est plus une supposition : il dirige lui-même le FRN, qui a pris la suite de l'AFC/M23. Un ancien président a choisi les armes contre les institutions de son pays ; les juges et l'histoire en jugeront.");
+      jp.enfants += " En 2026, il est devenu le chef d'un groupe rebelle, le FRN, à Goma.";
+      jp.refs = (jp.refs || []).concat(["frn2026", "frn2026c", "frn2026d"]);
+      jp.evts = (jp.evts || []).concat(["frn-2026"]);
+    }
+    var rw = (W.AGRESSIONS || []).filter(function (a) { return a.id === "rwanda"; })[0];
+    if (rw) { rw.faits.push(["Octobre 2026", "L'AFC est dissoute et ses chefs rejoignent le FRN, présidé par Joseph Kabila à Goma ; les troupes restent commandées par Sultani Makenga, chef militaire du M23 depuis 2012."]); rw.refs = rw.refs.concat(["frn2026b", "frn2026c"]); rw.evts = rw.evts.concat(["frn-2026"]); }
+
+    W.FAQ.push(
+      { q: "Qu'est-ce que le FRN de Joseph Kabila ?", k: "frn front pour la refondation de la nation kabila goma octobre 2026 nangaa bisimwa makenga", r: "Le Front pour la refondation de la nation (FRN) est un mouvement politico-militaire lancé le 12 octobre 2026 à Goma par l'ancien président Joseph Kabila, qui le préside. Corneille Nangaa (AFC) et Bertrand Bisimwa (M23) en sont vice-présidents, et le général Sultani Makenga commande sa branche armée. Il a pris la suite de l'AFC/M23. Kinshasa l'accuse d'officialiser la guerre contre la République.", h: "#/evenement/frn-2026", refs: ["frn2026", "frn2026b", "frn2026d"] },
+      { q: "L'AFC/M23 existe-t-elle encore ?", k: "afc m23 dissoute dissolution existe encore frn 2026 alliance fleuve congo", r: "Non, pas sous ce nom : le 14 octobre 2026, un communiqué publié à Goma a annoncé la dissolution de l'Alliance Fleuve Congo (AFC), remplacée par le FRN de Joseph Kabila, qui reprend ses engagements de Doha. Les chefs de l'AFC et du M23 dirigent désormais le FRN ; des analystes notent que le statut exact de la branche armée du M23 n'est pas clairement réglé.", h: "#/evenement/frn-2026", refs: ["frn2026c", "frn2026", "frn2026e"] }
+    );
+    var fm = (W.FAQ || []).filter(function (f) { return f.q === "Qu'est-ce que le M23 ?"; })[0];
+    if (fm) { fm.r += " En octobre 2026, l'AFC est dissoute et ses chefs, comme ceux du M23, rejoignent le Front pour la refondation de la nation (FRN), présidé par Joseph Kabila."; fm.refs = (fm.refs || []).concat(["frn2026"]); }
+  })();
 })(window);
 
 </script>
@@ -6412,6 +6627,278 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
 })(window);
 
 </script>
+<script>/* js/data-culture.js */
+/* ==========================================================================
+   CULTURE ET SPORTS : DES ROYAUMES À 2026
+   Arts de cour, paroles et musiques des royaumes, rumba, peinture,
+   lettres, cinéma, mode ; jeux traditionnels, football, boxe, basket.
+   Règle : chaque fait daté vient d'une source citée ; les liens renvoient
+   aux histoires, aux personnalités et aux trésors déjà présents.
+   Chargé après data-peuples.js.
+   ========================================================================== */
+(function (W) {
+  var R = W.REFERENCES, RL = W.REFERENCES_LIENS;
+
+  var refs = {
+    biebuyck_mwindo: "Biebuyck, Daniel et Mateene, Kahombo C. The Mwindo Epic from the Banyanga (Congo Republic). Berkeley : University of California Press, 1969 (récits recueillis en 1956).",
+    white2008: "White, Bob W. Rumba Rules: The Politics of Dance Music in Mobutu's Zaire. Durham : Duke University Press, 2008.",
+    fabian1996: "Fabian, Johannes. Remembering the Present: Painting and Popular History in Zaire (avec les tableaux de Tshibumba Kanda Matulu). Berkeley : University of California Press, 1996.",
+    lomami1948: "Lomami-Tshibamba, Paul. Ngando (Le Crocodile). Bruxelles : Deny, 1948 — premier roman d'un écrivain congolais, primé à la Foire coloniale de Bruxelles.",
+    abakin: "Académie des Beaux-Arts de Kinshasa : fondée en 1943 à Gombe-Matadi comme école Saint-Luc par le frère Marc Wallenda, transférée à Léopoldville en 1949, nom actuel depuis 1957.",
+    hangar: "University Museum and Art Gallery, Université de Hong Kong. Exposition « Le Hangar » : l'atelier de Pierre Romain-Desfossés à Élisabethville, intégré en 1954 à l'Académie des Beaux-Arts d'Élisabethville.",
+    kakuungu2022: "Brussels Times et VRT. « Belgium's King Philippe returns rare mask to DR Congo », 8 juin 2022 (masque suku kakuungu prêté pour une durée indéterminée au Musée national de Kinshasa) ; Irish Times, 8 juin 2022.",
+    clubs_rsssf: "RSSSF (Rec.Sport.Soccer Statistics Foundation). Championnats et clubs du Congo-Kinshasa, du Zaïre et de la RDC : AS Vita Club (1935), Daring Club Motema Pembe (1936), TP Mazembe (FC Saint-Georges, 1939).",
+    fifa2010: "FIFA. « TP Mazembe's moment of glory » ; finale de la Coupe du monde des clubs, Inter Milan – TP Mazembe (3-0), Abou Dhabi, 18 décembre 2010.",
+    caf_palmares: "Confédération africaine de football (CAF). Palmarès de la Coupe d'Afrique des nations, du Championnat d'Afrique des nations (CHAN) et de la Ligue des champions de la CAF.",
+    can2024geste: "Presse internationale (AFP, Al Jazeera, BBC), 7 février 2024 : avant la demi-finale de la CAN contre la Côte d'Ivoire, les Léopards dénoncent pendant l'hymne les violences dans l'Est du Congo.",
+    kuminga_fiba: "FIBA. « Kuminga ready to help DR Congo basketball's rebuilding process », août 2022 (premier joueur de la NBA à porter le maillot des Léopards du basket).",
+    makabu2020: "The Ring. « Ilunga Makabu outpoints Michal Cieslak, captures vacant WBC 200-pound title », 31 janvier 2020, Kinshasa.",
+    moma2018: "Museum of Modern Art (New York). Exposition « Bodys Isek Kingelez: City Dreams », mai 2018 – janvier 2019.",
+    magiciens1989: "Centre Georges-Pompidou et Grande Halle de la Villette. Exposition « Magiciens de la Terre », Paris, 1989 (avec Chéri Samba et Bodys Isek Kingelez).",
+    bofane2014: "Bofane, In Koli Jean. Congo Inc. Le testament de Bismarck. Arles : Actes Sud, 2014.",
+    mujila2014: "Mwanza Mujila, Fiston. Tram 83. Paris : Métailié, 2014.",
+    lavieestbelle: "Ngangura, Mweze et Lamy, Benoît. La vie est belle, film, 1987, avec Papa Wemba.",
+    tshala2022: "Radio Okapi et presse congolaise, 10 décembre 2022 : décès de Tshala Muana, « reine du mutuashi », à Kinshasa."
+  };
+  Object.keys(refs).forEach(function (k) { R[k] = refs[k]; });
+  RL.biebuyck_mwindo = "https://www.ucpress.edu/books/the-mwindo-epic-from-the-banyanga/paper";
+  RL.abakin = "https://en.wikipedia.org/wiki/Acad%C3%A9mie_des_Beaux-Arts_(Kinshasa)";
+  RL.hangar = "https://virtual.umag.hku.hk/copy-of-le-hangar-works-1";
+  RL.kakuungu2022 = "https://www.brusselstimes.com/belgium/235301/belgiums-king-philippe-returns-rare-mask-to-dr-congo/";
+  RL.clubs_rsssf = "https://rsssf.org/tablesz/zairechamp.html";
+  RL.fifa2010 = "https://inside.fifa.com/news/tp-mazembe-s-moment-of-glory";
+  RL.kuminga_fiba = "https://www.fiba.basketball/basketballworldcup/2023/african-qualifiers/news/kuminga-ready-to-help-dr-congo-basketballs-rebuilding-process";
+  RL.makabu2020 = "https://www.ringtv.com/590351-ilunga-makabu-outpoints-michal-cieslak-captures-vacant-wbc-200-pound-title/";
+
+  /* ---------------- Deux nouvelles histoires ---------------- */
+  var E = W.EVENEMENTS, S = W.SOURCES_EVENEMENTS, A = W.ACCROCHES, V = W.VIDEOS, L = W.GEO.lieux;
+  [
+    { id: "mazembe-2010", epoque: "aujourdhui", annee: 2010.96, date: "18 décembre 2010", titre: "TP Mazembe, premier club africain en finale de la Coupe du monde des clubs", icone: "⚽", lieu: "Abou Dhabi (Émirats arabes unis)",
+      resume: "Le club de Lubumbashi bat Pachuca et l'Internacional de Porto Alegre, puis dispute la finale contre l'Inter Milan.",
+      recit: ["Fondé en 1939 à Élisabethville sous le nom de FC Saint-Georges, le club devenu TP Englebert puis TP Mazembe a déjà gagné la Coupe des clubs champions africains en 1967 et 1968. Il la regagne en 2009 et 2010, ce qui l'envoie à la Coupe du monde des clubs de la FIFA.",
+        "En décembre 2010, aux Émirats arabes unis, Mazembe bat les Mexicains de Pachuca (1-0), puis les Brésiliens de l'Internacional, champions d'Amérique du Sud (2-0). Pour la première fois, un club africain atteint la finale.",
+        "Le 18 décembre 2010, l'Inter Milan l'emporte 3-0. Mais les « Corbeaux » de Lubumbashi ont montré au monde ce que vaut le football congolais. Ils remportent une nouvelle Ligue des champions africaine en 2015."],
+      enfants: "En 2010, une équipe de Lubumbashi, le TP Mazembe, est allée jusqu'en finale de la Coupe du monde des clubs. C'était la première équipe d'Afrique à réussir cet exploit !",
+      pourquoi: "Un club congolais au sommet du monde : la preuve que le talent congolais peut rivaliser avec les plus grands quand il est bien organisé.",
+      saviez: "Les supporters de Mazembe sont surnommés les « Corbeaux », à cause des maillots noir et blanc du club.",
+      liens: ["leopards", "leopards-2026"] },
+    { id: "can-2024-geste", epoque: "aujourdhui", annee: 2024.1, date: "7 février 2024", titre: "Les Léopards crient la douleur de l'Est devant toute l'Afrique", icone: "🐆", lieu: "Abidjan (Côte d'Ivoire)",
+      resume: "Pendant l'hymne national de la demi-finale de la CAN, les joueurs posent une main sur la bouche et deux doigts sur la tempe.",
+      recit: ["Le 7 février 2024, à Abidjan, avant la demi-finale de la Coupe d'Afrique des nations contre la Côte d'Ivoire, les Léopards se tiennent alignés pour l'hymne. Ils posent la main droite sur la bouche et pointent deux doigts vers leur tempe, comme une arme.",
+        "Ce geste dit le silence du monde face aux massacres et aux déplacés de l'Est du Congo. Le capitaine Chancel Mbemba et ses coéquipiers demandent que l'on parle enfin de la guerre qui frappe le Nord-Kivu.",
+        "La RDC perd la demi-finale (1-0), puis le match pour la troisième place contre l'Afrique du Sud aux tirs au but. Mais le geste fait le tour du monde."],
+      enfants: "En 2024, nos footballeurs ont fait un geste devant toute l'Afrique pour dire : « Il y a la guerre chez nous, ne l'oubliez pas ! »",
+      pourquoi: "Le sport n'est pas seulement un jeu : il peut porter la voix d'un peuple que l'on n'écoute pas.",
+      saviez: "En 2015, les Léopards avaient terminé troisièmes de la CAN, leur meilleur résultat depuis les titres de 1968 et 1974.",
+      liens: ["m23-2025", "leopards", "leopards-2026", "wazalendo"] }
+  ].forEach(function (e) { E.push(e); });
+  S["mazembe-2010"] = ["fifa2010", "clubs_rsssf", "caf_palmares"];
+  A["mazembe-2010"] = "Lubumbashi en finale de la Coupe du monde : le jour où un club congolais a fait trembler le football mondial.";
+  V["mazembe-2010"] = "TP Mazembe Inter Milan finale Coupe du monde des clubs 2010";
+  L["mazembe-2010"] = [[-11.66, 27.48, "Lubumbashi, la ville des « Corbeaux »"], [24.45, 54.38, "Abou Dhabi (finale)"]];
+  S["can-2024-geste"] = ["can2024geste", "caf_palmares"];
+  A["can-2024-geste"] = "Une main sur la bouche, deux doigts sur la tempe : 22 joueurs ont dit au monde ce que vit l'Est du Congo.";
+  V["can-2024-geste"] = "Léopards geste hymne CAN 2024 demi-finale est RDC";
+  L["can-2024-geste"] = [[5.35, -4.0, "Abidjan (stade Alassane-Ouattara)"]];
+
+  /* ---------------- Deux nouvelles personnalités ---------------- */
+  [
+    { id: "tshala-muana", nom: "Tshala Muana", dates: "1958 – 2022", cat: ["culture", "femmes"], emoji: "💃", role: "Chanteuse, « reine du mutuashi »",
+      bio: "Née à Élisabethville (Lubumbashi), elle fait connaître dans toute l'Afrique le mutuashi, danse et rythme des Luba du Kasaï, qu'elle modernise. Elle chante en tshiluba, en lingala et en français pendant plus de quarante ans. Elle meurt à Kinshasa le 10 décembre 2022.",
+      refs: ["tshala2022", "stewart2000"], liens: ["rumba", "rumba-unesco"] },
+    { id: "kuminga", nom: "Jonathan Kuminga", dates: "né en 2002", cat: ["sport"], emoji: "🏀", role: "Basketteur, champion de la NBA",
+      bio: "Né à Goma le 6 octobre 2002, choisi en septième position de la draft 2021 par les Golden State Warriors, il devient champion de la NBA dès sa première saison, en 2022. La même année, il est le premier joueur de la NBA à porter le maillot des Léopards du basket.",
+      refs: ["kuminga_fiba"], liens: ["mutombo"] }
+  ].forEach(function (p) { W.PERSONNAGES.push(p); });
+
+  /* ---------------- La rubrique ---------------- */
+  W.CULTURE = {
+    lecon: [
+      "Chers élèves, on raconte souvent l'histoire du Congo avec des rois, des guerres et des présidents. Mais un peuple, c'est aussi ce qu'il crée : ses masques et ses statues, ses chants, ses danses, ses romans, ses tableaux, ses équipes et ses champions.",
+      "Bien avant la colonisation, les royaumes kuba, luba, kongo, lunda et mangbetu avaient des artistes de cour dont les œuvres sont aujourd'hui exposées dans les plus grands musées du monde. Pendant la colonisation, on a emporté ces objets en Europe, on a méprisé nos langues et nos rythmes ; les Congolais ont répondu en inventant la rumba moderne et en créant leurs propres clubs de football.",
+      "Depuis l'indépendance, malgré les dictatures et les guerres, la culture congolaise n'a jamais cessé de conquérir l'Afrique et le monde : la rumba est devenue patrimoine de l'humanité, nos peintres sont exposés à New York et à Paris, nos footballeurs et nos basketteurs portent haut le drapeau. Voilà une victoire que personne n'a pu nous prendre."
+    ],
+    enfants: "Le Congo, ce n'est pas seulement des rois et des guerres. C'est aussi des masques magnifiques, la rumba qui fait danser toute l'Afrique, des peintres célèbres et des champions de football, de boxe et de basket. Tout cela, c'est notre histoire !",
+    chiffres: [["2021", "la rumba congolaise entre au patrimoine de l'humanité (UNESCO)"], ["1968 · 1974", "les deux Coupes d'Afrique des Léopards"], ["5", "Ligues des champions d'Afrique pour TP Mazembe (1967, 1968, 2009, 2010, 2015)"], ["1943", "fondation de l'école Saint-Luc, ancêtre de l'Académie des Beaux-Arts"], ["80 000+", "objets du Congo conservés au musée de Tervuren, en Belgique"], ["2026", "les Léopards gagnent leur premier match de Coupe du monde"]],
+    periodes: [
+      { id: "royaumes", ico: "👑", couleur: "#6D4C41", dates: "Des origines à 1885", titre: "Avant la colonisation : des royaumes d'artistes",
+        texte: "Dans les cours royales comme dans les villages, l'art n'était pas un décor : il servait à gouverner, à soigner, à initier les jeunes et à garder la mémoire des ancêtres. Le sport, lui, se pratiquait dans les jeux, la lutte, la chasse et la danse.",
+        culture: [
+          ["Les arts de cour des Kuba", "Depuis le roi Shyaam aMbul aNgoong (XVIIᵉ siècle), les rois kuba font sculpter des statues royales (ndop) et des masques comme le Mwaash aMbooy ; les femmes brodent les célèbres tissus en raphia, appelés « velours du Kasaï ».", ["vansina1978", "cornet1982"], ["kuba", "kuba-shyaam"], ["masque-kuba"]],
+          ["La mémoire luba", "Les spécialistes de la cour luba « lisent » la lukasa, une planche couverte de perles et de coquillages qui rappelle l'histoire du royaume ; les sièges à cariatide montrent la place des femmes dans le pouvoir.", ["vansina1966ethno"], [], ["lukasa", "siege-luba"]],
+          ["Les minkisi kongo", "Au royaume Kongo, les minkisi, objets chargés de force, servent à protéger, à soigner et à rendre la justice ; on y plante des clous pour sceller un serment.", ["vansina1966ethno"], ["kongo"], ["nkisi"]],
+          ["Masques, harpes et ivoires", "Le masque Mwana Pwo des Chokwe célèbre la beauté des femmes ; les harpes sculptées des Mangbetu émerveillent les voyageurs du XIXᵉ siècle ; chez les Lega, les ivoires et les masques du Bwami enseignent la sagesse.", ["biebuyck1969"], [], ["mwana-pwo", "harpe-mangbetu"]],
+          ["La parole des ancêtres", "Contes, proverbes et épopées passent de bouche à oreille. L'épopée de Mwindo, chez les Nyanga du Nord-Kivu, raconte un enfant héros aux pouvoirs magiques ; recueillie en 1956, elle est publiée en 1969.", ["biebuyck_mwindo"], [], []],
+          ["Les instruments de musique", "Le likembe (sanza), petit piano à lamelles, les xylophones, les harpes et les tambours rythment les fêtes, les deuils et les initiations ; dans la cuvette centrale, des tambours à fente transmettent des messages d'un village à l'autre.", ["vansina1966ethno"], [], ["harpe-mangbetu"]]
+        ],
+        sport: [
+          ["La lutte traditionnelle", "Dans de nombreux villages, la lutte oppose les jeunes hommes lors des fêtes et des récoltes : on y gagne l'honneur de sa famille et de son clan.", ["vansina1966ethno"], [], []],
+          ["Jeux de stratégie et d'adresse", "Les jeux de semailles de la famille du mancala, joués avec des graines dans des trous creusés, apprennent à compter et à prévoir ; le tir à l'arc et la lance s'apprennent à la chasse.", ["vansina1966ethno"], [], []],
+          ["La pirogue et la danse", "Sur le fleuve et les lacs, les piroguiers se mesurent à la pagaie ; les danses d'initiation et de fête sont de véritables épreuves d'endurance.", ["vansina1966ethno"], [], []]
+        ] },
+      { id: "colonie", ico: "⛓️", couleur: "#455A64", dates: "1885 – 1960", titre: "La colonisation : on nous prend nos œuvres, nous inventons la rumba",
+        texte: "Le pouvoir colonial emporte des dizaines de milliers d'objets et méprise les cultures africaines. Mais dans les cités indigènes de Léopoldville et d'Élisabethville, les Congolais inventent une culture urbaine nouvelle : la rumba, la peinture moderne, la presse et le football.",
+        culture: [
+          ["Des trésors partis pour l'Europe", "Des milliers de statues et de masques sont emportés en Belgique, notamment au musée de Tervuren (aujourd'hui AfricaMuseum), qui conserve plus de 80 000 objets venus du Congo. En juin 2022, le roi Philippe remet au Musée national de Kinshasa un grand masque suku, le kakuungu, sous la forme d'un prêt à durée indéterminée, en attendant un traité de restitution.", ["kakuungu2022"], ["jeux-francophonie"], []],
+          ["La naissance de la rumba moderne", "Les guitares arrivent avec des marins et des travailleurs d'Afrique de l'Ouest ; des maisons de disques s'ouvrent à Léopoldville. En 1948, « Marie-Louise » de Wendo Kolosoy devient un immense succès. En 1953, Grand Kallé fonde l'African Jazz ; en 1956 naît l'OK Jazz de Franco. En 1960, « Indépendance Cha Cha » accompagne la Table ronde de Bruxelles.", ["stewart2000"], ["rumba", "wendo", "grand-kalle", "franco"], []],
+          ["La peinture moderne", "En 1943, le frère Marc Wallenda fonde l'école Saint-Luc à Gombe-Matadi ; transférée à Léopoldville en 1949, elle devient l'Académie des Beaux-Arts en 1957. À Élisabethville, l'atelier du Hangar de Pierre Romain-Desfossés révèle des peintres comme Pilipili Mulongoy.", ["abakin", "hangar"], [], []],
+          ["Les premiers écrivains et la presse", "En 1948, Paul Lomami-Tshibamba publie Ngando (Le Crocodile), le premier roman d'un écrivain congolais. La revue La Voix du Congolais (1945-1959) donne la parole aux « évolués », dont le jeune Patrice Lumumba.", ["lomami1948"], ["lumumba"], []]
+        ],
+        sport: [
+          ["Les premiers clubs congolais", "Le football arrive avec les écoles des missions et les entreprises. Les Congolais fondent leurs clubs : l'AS Vita Club (1935, sous le nom de Renaissance), le Daring, futur DC Motema Pembe (1936), et le FC Saint-Georges d'Élisabethville (1939), futur TP Mazembe.", ["clubs_rsssf"], [], []],
+          ["Un sport séparé", "Sous la colonie, Européens et Congolais jouent dans des équipes et des compétitions séparées. Le stade Roi-Baudouin de Léopoldville, futur stade Tata-Raphaël, ouvre en 1952 : c'est là que se jouera le combat Ali-Foreman en 1974.", ["clubs_rsssf"], ["ali-foreman"], []]
+        ] },
+      { id: "zaire", ico: "🎸", couleur: "#1565C0", dates: "1960 – 1997", titre: "De l'indépendance au Zaïre : l'âge d'or",
+        texte: "Libéré de la colonie, le Congo devient la capitale musicale de l'Afrique et l'une de ses grandes puissances sportives. Le régime de Mobutu utilise la culture pour sa propagande, mais les artistes inventent sans cesse.",
+        culture: [
+          ["La rumba conquiert l'Afrique", "Franco et l'OK Jazz, Tabu Ley Rochereau, Zaïko Langa Langa (1969), Papa Wemba, M'bilia Bel, Abeti Masikini, Tshala Muana : la musique congolaise fait danser de Dakar à Nairobi.", ["stewart2000"], ["rumba", "franco", "tabu-ley", "papa-wemba", "mbilia-bel", "abeti", "tshala-muana", "rumba-afrique-est"], []],
+          ["L'authenticité et l'animation politique", "À partir de 1971, Mobutu impose l'« authenticité » : noms africains, abacost, retour aux sources. Mais les musiciens et les danseurs sont aussi enrôlés dans l'« animation politique » à la gloire du chef : la culture devient un outil du pouvoir.", ["white2008"], [], []],
+          ["Zaïre 74", "En septembre 1974, avant le combat Ali-Foreman, le festival Zaïre 74 réunit à Kinshasa James Brown, B.B. King, Miriam Makeba, Franco et Tabu Ley.", ["white2008"], ["ali-foreman"], []],
+          ["La peinture populaire et le monde de l'art", "Chéri Samba, Moké, Tshibumba Kanda Matulu peignent la ville, la politique et l'histoire du Congo. En 1989, Chéri Samba et Bodys Isek Kingelez sont exposés à Paris dans « Magiciens de la Terre ».", ["fabian1996", "magiciens1989"], ["cheri-samba", "tshibumba", "kingelez"], []],
+          ["Lettres et cinéma", "Valentin-Yves Mudimbe publie Entre les eaux (1973), puis L'Invention de l'Afrique (1988). Au cinéma, La vie est belle (1987), de Mweze Ngangura et Benoît Lamy, met en scène Papa Wemba à Kinshasa.", ["lavieestbelle"], ["mudimbe", "papa-wemba"], []],
+          ["La Sape", "La Société des ambianceurs et des personnes élégantes fait de l'élégance un art de vivre ; Papa Wemba en est le « pape ».", ["white2008"], ["papa-wemba"], []]
+        ],
+        sport: [
+          ["Les Léopards, rois d'Afrique", "Le Congo remporte la Coupe d'Afrique des nations en 1968 et, sous le nom de Zaïre, en 1974, avec les 9 buts de Ndaye Mulamba. En 1974, il est la première équipe d'Afrique subsaharienne en Coupe du monde.", ["caf_palmares"], ["leopards", "ndaye"], []],
+          ["Les clubs champions d'Afrique", "Le TP Englebert (futur TP Mazembe) gagne la Coupe des clubs champions africains en 1967 et 1968, l'AS Vita Club en 1973.", ["caf_palmares", "clubs_rsssf"], ["leopards"], []],
+          ["Le combat du siècle", "Le 30 octobre 1974, à Kinshasa, Mohamed Ali bat George Foreman devant un public qui crie « Ali, boma ye ! ».", [], ["ali-foreman"], []],
+          ["Le géant du basket", "Dikembe Mutombo entre en NBA en 1991 ; il y joue jusqu'en 2009, entre au Hall of Fame en 2015 et construit un hôpital à Kinshasa.", [], ["mutombo"], []]
+        ] },
+      { id: "aujourdhui", ico: "🌍", couleur: "#2E7D32", dates: "1997 – 2026", titre: "Depuis 1997 : une culture plus forte que la guerre",
+        texte: "Les guerres de l'Est n'ont pas éteint la création. Au contraire : musiciens, écrivains, peintres et sportifs deviennent les meilleurs ambassadeurs d'un pays que le monde connaît trop souvent par ses malheurs.",
+        culture: [
+          ["Le ndombolo et la nouvelle génération", "Koffi Olomide, Wenge Musica (Werrason, JB Mpiana), puis Ferre Gola et Fally Ipupa remplissent les salles d'Afrique et d'Europe.", [], ["rumba"], []],
+          ["La rumba, patrimoine de l'humanité", "Le 14 décembre 2021, l'UNESCO inscrit la rumba congolaise sur la liste du patrimoine culturel immatériel de l'humanité, avec le Congo-Brazzaville.", [], ["rumba-unesco"], []],
+          ["L'art contemporain", "Le Museum of Modern Art de New York consacre en 2018 une grande exposition aux villes imaginaires de Bodys Isek Kingelez ; Chéri Samba, le photographe Sammy Baloji et le sculpteur Freddy Tsimba, qui travaille avec des douilles de la guerre, sont exposés dans le monde entier.", ["moma2018"], ["kingelez", "cheri-samba"], []],
+          ["Une littérature qui voyage", "In Koli Jean Bofane (Congo Inc., 2014) et Fiston Mwanza Mujila (Tram 83, 2014) racontent Kinshasa, Lubumbashi et le pillage des richesses.", ["bofane2014", "mujila2014"], [], []],
+          ["La mémoire et la restitution", "La Belgique adopte en 2022 une loi permettant de rendre des biens culturels de l'époque coloniale ; le masque kakuungu revient à Kinshasa. Le Congo réclame aussi le retour des restes humains emportés.", ["kakuungu2022"], ["jeux-francophonie"], []]
+        ],
+        sport: [
+          ["TP Mazembe au sommet", "Ligue des champions d'Afrique en 2009, 2010 et 2015 ; finale de la Coupe du monde des clubs en 2010, une première pour l'Afrique.", ["fifa2010", "caf_palmares"], ["mazembe-2010"], []],
+          ["Les Léopards", "Champions d'Afrique des joueurs locaux (CHAN) en 2009 et 2016, troisièmes de la CAN en 2015, quatrièmes en 2024 après leur geste pour l'Est, puis enfin de retour en Coupe du monde en 2026, avec leur première victoire.", ["caf_palmares", "can2024geste"], ["can-2024-geste", "leopards-2026", "tuanzebe"], []],
+          ["Basket et boxe", "Jonathan Kuminga, né à Goma, champion de la NBA en 2022 ; Bismack Biyombo, né à Lubumbashi, en NBA depuis 2011 ; Ilunga « Junior » Makabu, champion du monde WBC des lourds-légers le 31 janvier 2020 à Kinshasa.", ["kuminga_fiba", "makabu2020"], ["kuminga", "mutombo"], []],
+          ["Le catch de Kinshasa", "Dans les quartiers de Kinshasa, le « catch » mêle lutte, spectacle et mise en scène mystique : héritier des luttes d'autrefois, il attire des foules chaque week-end.", [], [], []],
+          ["Les Jeux de la Francophonie", "En juillet-août 2023, Kinshasa accueille les IXᵉ Jeux de la Francophonie : sport et culture réunis pour la jeunesse.", [], ["jeux-francophonie"], []]
+        ] }
+    ],
+    lecons: [
+      ["🎭", "La culture est une arme de paix", "La rumba a uni les Congolais de toutes les provinces même pendant les crises : on ne demande pas la tribu de celui qui danse avec nous."],
+      ["🏛️", "Réclamer notre patrimoine", "Les masques et les statues partis en Europe sont la mémoire de nos ancêtres : leur retour se négocie avec des inventaires, des lois et des traités."],
+      ["⚽", "Le sport est une école", "Discipline, travail d'équipe et fierté nationale : les clubs et les écoles de sport doivent être soutenus dans toutes les provinces."],
+      ["📚", "Écrire notre propre histoire", "Nos écrivains, nos peintres et nos cinéastes racontent le Congo avec nos mots : les lire et les regarder, c'est déjà être patriote."]
+    ],
+    videos: [["La rumba congolaise à l'UNESCO", "rumba congolaise patrimoine UNESCO 2021"], ["L'épopée de Mwindo", "épopée de Mwindo Nyanga"], ["Wendo Kolosoy, Marie-Louise", "Wendo Kolosoy Marie-Louise 1948"], ["Franco et l'OK Jazz", "Franco Luambo OK Jazz"], ["Les Léopards 1974", "Léopards Zaïre 1974 CAN Coupe du monde"], ["TP Mazembe – Inter Milan 2010", "TP Mazembe Inter Milan 2010 finale"], ["Le geste des Léopards, CAN 2024", "Léopards geste CAN 2024 est RDC"], ["Bodys Isek Kingelez au MoMA", "Bodys Isek Kingelez City Dreams MoMA"]],
+    refs: ["vansina1978", "cornet1982", "vansina1966ethno", "biebuyck1969", "biebuyck_mwindo", "stewart2000", "white2008", "fabian1996", "lomami1948", "abakin", "hangar", "kakuungu2022", "clubs_rsssf", "caf_palmares", "fifa2010", "can2024geste", "kuminga_fiba", "makabu2020", "moma2018", "magiciens1989", "bofane2014", "mujila2014", "lavieestbelle", "tshala2022"]
+  };
+
+  /* ------------------------------------------------------------------
+     L'HISTOIRE DE LA MUSIQUE CONGOLAISE, DES ROYAUMES À 2026
+     ------------------------------------------------------------------ */
+  var refsM = {
+    tchebwa1996: "Tchebwa, Manda. Terre de la chanson : la musique zaïroise hier et aujourd'hui. Louvain-la-Neuve : Duculot / Afrique Éditions, 1996.",
+    mukuna1979: "Kazadi wa Mukuna. Contribution à l'histoire de la musique populaire du Zaïre (années 1900-1960). Bruxelles, 1979.",
+    turnbull1961: "Turnbull, Colin. The Forest People. New York : Simon & Schuster, 1961 (la vie et les chants des Mbuti de la forêt de l'Ituri).",
+    unesco_rumba: "UNESCO. « La rumba congolaise », inscrite en 2021 sur la Liste représentative du patrimoine culturel immatériel de l'humanité (RDC et République du Congo).",
+    wemba2016: "France 24 et RFI, 24 avril 2016 : Papa Wemba meurt après un malaise sur scène au Festival des musiques urbaines d'Anoumabo (FEMUA), à Abidjan.",
+    congotronics2004: "Konono Nº1. Congotronics, album, Bruxelles : Crammed Discs, 2004 (likembés électrifiés de Kinshasa).",
+    bendabilili2010: "Barret, Renaud et de La Tullaye, Florent. Benda Bilili !, film documentaire sur le Staff Benda Bilili, Festival de Cannes (Quinzaine des réalisateurs), 2010."
+  };
+  Object.keys(refsM).forEach(function (k) { R[k] = refsM[k]; });
+  RL.unesco_rumba = "https://ich.unesco.org/fr/RL/la-rumba-congolaise-01711";
+
+  W.MUSIQUE = {
+    accroche: "Des tambours parleurs des royaumes aux grandes scènes de Fally Ipupa : cinq siècles d'une musique qui a fait danser l'Afrique entière et que l'UNESCO a reconnue comme patrimoine de l'humanité.",
+    lecon: [
+      "Chers élèves, si l'on demandait à l'Afrique de choisir sa bande-son, elle choisirait sans doute la musique congolaise. De Dakar à Nairobi, de Luanda à Abidjan, on a dansé sur nos guitares. Mais cette musique n'est pas née en 1950 : elle plonge ses racines dans les tambours, les harpes et les chants de nos royaumes.",
+      "Son histoire est aussi celle du pays : elle a accompagné la colonisation, chanté l'indépendance, servi la propagande de Mobutu, consolé le peuple pendant les guerres. Écouter la musique congolaise, c'est écouter l'histoire du Congo racontée par son peuple."
+    ],
+    enfants: "La musique congolaise est très ancienne. Autrefois, on jouait du tambour, de la harpe et du likembe dans les villages et chez les rois. Puis sont arrivées les guitares, et les Congolais ont inventé la rumba, qui fait danser le monde entier !",
+    periodes: [
+      { id: "racines", ico: "🥁", couleur: "#6D4C41", dates: "Avant 1885", titre: "Les racines : la musique des royaumes et des villages",
+        texte: "Chaque peuple a ses instruments, ses rythmes et ses chants. La musique accompagne la naissance, l'initiation, le travail, la chasse, le deuil et le pouvoir des rois.",
+        faits: [
+          ["Les tambours", "Le tambour (ngoma en kikongo, en swahili et dans d'autres langues bantoues) est partout ; dans la cuvette centrale, les tambours à fente comme le lokole « parlent » et transmettent des messages d'un village à l'autre.", ["vansina1966ethno"]],
+          ["Le likembe", "Ce petit « piano à pouces », fait de lamelles de métal ou de bambou fixées sur une caisse, accompagne les chanteurs ; on le retrouvera électrifié à Kinshasa au XXIᵉ siècle.", ["congotronics2004"]],
+          ["Harpes et xylophones", "Les harpes sculptées des Mangbetu et des Zande, les xylophones des Luba et des Lunda, les trompes en ivoire de la cour kongo font partie des instruments royaux.", ["vansina1966ethno"]],
+          ["Les polyphonies de la forêt", "Dans la forêt de l'Ituri, les Mbuti chantent à plusieurs voix entrelacées, sans chef de chœur : l'anthropologue Colin Turnbull a fait connaître ces chants au monde dans les années 1950.", ["turnbull1961"]],
+          ["Les chants des épopées", "Les épopées comme celle de Mwindo, chez les Nyanga, sont racontées, chantées et dansées pendant plusieurs jours par un barde accompagné de percussions.", ["biebuyck_mwindo"]],
+          ["Un voyage forcé vers les Amériques", "Des millions de captifs d'Afrique centrale, dont beaucoup venus du royaume Kongo et de ses voisins, ont emporté leurs rythmes aux Amériques ; ils ont nourri des musiques comme la rumba cubaine, qui reviendra au Congo par les disques au XXᵉ siècle.", ["stewart2000"]]
+        ],
+        figures: [], liens: ["kuba-shyaam", "traite-atlantique"], tresors: ["harpe-mangbetu"] },
+      { id: "naissance", ico: "🎙️", couleur: "#455A64", dates: "1885 – 1960", titre: "La naissance de la musique moderne",
+        texte: "Dans les villes nouvelles, des travailleurs venus de tout le pays, des marins d'Afrique de l'Ouest, les fanfares des missions et de l'armée coloniale mélangent leurs musiques. Les disques cubains arrivent par bateau. Une musique urbaine congolaise est en train de naître.",
+        faits: [
+          ["Fanfares, chorales et maringa", "Les missions forment des chorales, la Force publique a ses fanfares ; dans les années 1920-1930, la maringa, danse venue de la côte de Loango, fait fureur dans les bars de Léopoldville avec l'accordéon et la guitare.", ["mukuna1979", "stewart2000"]],
+          ["Les disques cubains", "Les disques de la série GV de la firme britannique HMV diffusent la musique cubaine en Afrique ; les Congolais y reconnaissent des rythmes familiers et la reprennent à leur manière, d'où le nom de rumba.", ["stewart2000"]],
+          ["Les premiers studios", "À partir de 1948, des commerçants installés à Léopoldville ouvrent des maisons de disques : Ngoma, puis Opika et Loningisa. Les radios diffusent les chansons dans tout le pays.", ["stewart2000"]],
+          ["« Marie-Louise » (1948)", "La chanson de Wendo Kolosoy, ancien marin et boxeur, devient un succès immense : on dit qu'elle pouvait réveiller les morts. Wendo est considéré comme l'un des pères de la rumba congolaise.", ["stewart2000"]],
+          ["L'African Jazz (1953) et l'OK Jazz (1956)", "Joseph Kabasele, « Grand Kallé », fonde l'African Jazz, avec le guitariste Docteur Nico ; Franco Luambo Makiadi et ses amis fondent l'OK Jazz. Ces deux écoles vont dominer la musique africaine pendant trente ans.", ["stewart2000", "tchebwa1996"]],
+          ["« Indépendance Cha Cha » (1960)", "Pendant la Table ronde de Bruxelles, Grand Kallé et l'African Jazz enregistrent « Indépendance Cha Cha », qui devient l'hymne des indépendances africaines.", ["stewart2000"]]
+        ],
+        figures: ["wendo", "grand-kalle", "franco"], liens: ["rumba", "table-ronde"], tresors: [] },
+      { id: "age-or", ico: "🎸", couleur: "#1565C0", dates: "1960 – 1985", titre: "L'âge d'or : la rumba conquiert l'Afrique",
+        texte: "Kinshasa devient la capitale musicale de l'Afrique. Les orchestres se multiplient, les guitaristes inventent un style reconnaissable entre tous, et la jeunesse crée de nouvelles danses.",
+        faits: [
+          ["Franco, « le Grand Maître »", "Avec le TPOK Jazz, Franco enregistre des centaines de chansons qui racontent la vie quotidienne, l'amour, l'argent et la politique ; certaines lui valent la prison, d'autres la faveur du pouvoir.", ["stewart2000"]],
+          ["Tabu Ley Rochereau", "Venu de l'African Jazz, il fonde l'African Fiesta, puis l'Afrisa, et se produit à l'Olympia de Paris en 1970. Il révèle M'bilia Bel dans les années 1980.", ["stewart2000", "tchebwa1996"]],
+          ["Zaïko Langa Langa (1969) et la jeunesse", "Un orchestre de jeunes Kinois accélère le rythme, met les guitares et la batterie en avant et lance la génération de Papa Wemba : c'est la naissance de ce que l'Europe appellera le soukous.", ["stewart2000"]],
+          ["Authenticité et animation politique", "À partir de 1971, le régime de Mobutu exige des musiciens qu'ils chantent la gloire du chef et du parti ; l'« animation politique » occupe chaque jour des milliers de chanteurs et de danseurs.", ["white2008"]],
+          ["Zaïre 74", "En septembre 1974, avant le combat Ali-Foreman, Kinshasa accueille James Brown, B.B. King et Miriam Makeba aux côtés de Franco et de Tabu Ley.", ["white2008"]],
+          ["Les femmes au micro", "Abeti Masikini, M'pongo Love, M'bilia Bel, Tshala Muana avec le mutuashi du Kasaï : les chanteuses imposent leur voix dans un monde d'hommes.", ["tchebwa1996"]],
+          ["La rumba sur toute l'Afrique", "Des musiciens congolais s'installent au Kenya, en Tanzanie, au Cameroun, en Côte d'Ivoire : en Afrique de l'Est, des orchestres comme Super Mazembe font de la rumba la musique de toute une région.", ["stewart2000", "citizen_rumba"]]
+        ],
+        figures: ["franco", "tabu-ley", "papa-wemba", "abeti", "mbilia-bel", "tshala-muana"], liens: ["rumba", "ali-foreman", "rumba-afrique-est"], tresors: [] },
+      { id: "ndombolo", ico: "💃", couleur: "#AD1457", dates: "1985 – 2005", titre: "Soukous, Paris et ndombolo",
+        texte: "Pendant la crise économique et les guerres, beaucoup de musiciens partent pour Paris, Bruxelles ou Nairobi. À Kinshasa, une nouvelle génération invente le ndombolo, une danse que toute l'Afrique adopte.",
+        faits: [
+          ["La fin des géants", "Franco meurt en 1989, Grand Kallé était mort en 1983 : une époque se termine. Papa Wemba, à la fois à Kinshasa et à Paris, devient la grande star internationale.", ["stewart2000"]],
+          ["Koffi Olomide et le Quartier Latin", "Avec son orchestre Quartier Latin, Koffi Olomide impose une rumba lente et poétique, puis des tubes dansants qui font de lui l'un des artistes les plus vendus d'Afrique.", ["tchebwa1996"]],
+          ["Wenge Musica et la rivalité Werrason – JB Mpiana", "Né au début des années 1980, Wenge Musica se divise en 1997 : Werrason et JB Mpiana deviennent rivaux, et le ndombolo envahit les pistes de danse du continent.", ["white2008"]],
+          ["La musique religieuse", "Dans les églises de réveil, la musique chrétienne en lingala, en swahili et en français devient l'un des genres les plus écoutés du pays.", []]
+        ],
+        figures: ["papa-wemba"], liens: ["rumba"], tresors: [] },
+      { id: "aujourdhui", ico: "🌍", couleur: "#2E7D32", dates: "2005 – 2026", titre: "Aujourd'hui : patrimoine de l'humanité et nouvelle génération",
+        texte: "La musique congolaise se renouvelle sans cesse : rumba, ndombolo, gospel, rap et sons électroniques se mélangent, et la diaspora fait rayonner le Congo sur toutes les scènes du monde.",
+        faits: [
+          ["Fally Ipupa et Ferre Gola", "Issus de l'école de Koffi Olomide et de Wenge, ils mêlent rumba, ndombolo et pop internationale et remplissent les grandes salles d'Afrique et d'Europe.", []],
+          ["Papa Wemba meurt sur scène (2016)", "Le 24 avril 2016, Papa Wemba s'effondre sur scène à Abidjan, au Festival des musiques urbaines d'Anoumabo : toute l'Afrique pleure le « roi de la rumba rock ».", ["wemba2016"]],
+          ["Les sons nouveaux de Kinshasa", "Konono Nº1 électrifie le likembe (Congotronics, 2004) ; le Staff Benda Bilili, groupe de musiciens handicapés des rues de Kinshasa, fait le tour du monde après un film présenté à Cannes en 2010.", ["congotronics2004", "bendabilili2010"]],
+          ["La diaspora", "Des artistes nés au Congo ou de parents congolais, comme le rappeur Youssoupha, fils de Tabu Ley Rochereau, portent la culture congolaise dans le rap et la pop francophones.", []],
+          ["La rumba, patrimoine de l'humanité", "Le 14 décembre 2021, l'UNESCO inscrit la rumba congolaise sur sa liste du patrimoine culturel immatériel, à la demande commune de Kinshasa et de Brazzaville.", ["unesco_rumba"]],
+          ["Tshala Muana (1958-2022)", "La « reine du mutuashi » meurt à Kinshasa le 10 décembre 2022 ; elle avait fait danser l'Afrique sur les rythmes du Kasaï.", ["tshala2022"]]
+        ],
+        figures: ["tshala-muana", "papa-wemba"], liens: ["rumba-unesco"], tresors: [] }
+    ],
+    genres: [
+      ["Maringa", "1920 – 1950", "Danse de la côte de Loango jouée à l'accordéon, à la guitare et à la bouteille : l'ancêtre de la rumba urbaine."],
+      ["Rumba congolaise", "depuis les années 1940", "Rythmes congolais, influence cubaine, guitares entremêlées et chant en lingala : la base de tout."],
+      ["Soukous", "années 1970 – 1990", "La rumba accélérée, avec une longue partie dansée appelée « sebene », où les guitares solistes s'envolent."],
+      ["Ndombolo", "années 1990 – aujourd'hui", "Rythme rapide et danse des hanches, popularisés par Wenge Musica, Koffi Olomide, Werrason et JB Mpiana."],
+      ["Mutuashi", "tradition luba, modernisée", "Rythme et danse des Luba du Kasaï, portés dans le monde entier par Tshala Muana."],
+      ["Musique chrétienne", "depuis les années 1990", "Chants des églises de réveil et chorales, l'un des genres les plus écoutés du pays."]
+    ],
+    ecouter: [["Wendo Kolosoy – Marie-Louise", "Wendo Kolosoy Marie-Louise"], ["Grand Kallé – Indépendance Cha Cha", "Grand Kallé Indépendance Cha Cha 1960"], ["Franco & TPOK Jazz – Mario", "Franco TPOK Jazz Mario"], ["Tabu Ley Rochereau – Pitié", "Tabu Ley Rochereau Pitié"], ["M'bilia Bel – Nakei Nairobi", "Mbilia Bel Nakei Nairobi"], ["Zaïko Langa Langa", "Zaiko Langa Langa 1970s"], ["Papa Wemba – Yolele", "Papa Wemba Yolele"], ["Tshala Muana – Mutuashi", "Tshala Muana mutuashi"], ["Koffi Olomide", "Koffi Olomide concert"], ["Werrason et JB Mpiana", "Wenge Musica Werrason JB Mpiana"], ["Fally Ipupa", "Fally Ipupa"], ["Konono Nº1 – Congotronics", "Konono No 1 Congotronics"], ["Staff Benda Bilili", "Staff Benda Bilili"], ["Polyphonies des Mbuti de l'Ituri", "Mbuti pygmies polyphony Ituri"]],
+    refs: ["vansina1966ethno", "turnbull1961", "biebuyck_mwindo", "mukuna1979", "stewart2000", "tchebwa1996", "white2008", "citizen_rumba", "congotronics2004", "bendabilili2010", "wemba2016", "unesco_rumba", "tshala2022"]
+  };
+  W.FAQ.push(
+    { q: "Quelle est l'histoire de la musique congolaise ?", k: "histoire musique congolaise rumba origine soukous ndombolo wendo franco tabu ley papa wemba", r: "Elle commence avec les tambours, harpes, xylophones et likembés des royaumes. Sous la colonie, la maringa puis la rumba naissent à Léopoldville (« Marie-Louise » de Wendo, 1948 ; African Jazz, 1953 ; OK Jazz, 1956). Après 1960, Franco, Tabu Ley, Zaïko Langa Langa et Papa Wemba conquièrent l'Afrique ; puis viennent le ndombolo (Wenge Musica, Koffi Olomide), Fally Ipupa et Ferre Gola. En 2021, l'UNESCO a inscrit la rumba au patrimoine de l'humanité.", h: "#/musique", refs: ["stewart2000", "unesco_rumba"] },
+    { q: "Pourquoi la musique congolaise s'appelle-t-elle rumba ?", k: "pourquoi rumba nom cuba cubaine origine disques gv", r: "Parce que, dans les années 1930-1940, les disques de musique cubaine diffusés en Afrique ont été adoptés par les musiciens congolais, qui y entendaient des rythmes venus d'Afrique centrale avec les captifs de la traite ; ils les ont transformés avec leurs langues et leurs guitares, et ont gardé le nom de rumba.", h: "#/musique?p=naissance", refs: ["stewart2000"] }
+  );
+
+  /* Liens depuis les histoires existantes */
+  (W.EVENEMENTS || []).forEach(function (e) {
+    if (["rumba", "rumba-unesco", "leopards", "ali-foreman", "leopards-2026", "rumba-afrique-est", "kuba-shyaam"].indexOf(e.id) >= 0 && e.liens.indexOf("culture") < 0) e.liens.push("culture", "musique");
+  });
+
+  W.FAQ.push(
+    { q: "Quelle est l'histoire de la culture et du sport au Congo ?", k: "culture sport histoire arts musique rumba football masques peinture litterature", r: "Avant la colonisation, les royaumes kuba, luba, kongo, chokwe et mangbetu ont des artistes de cour ; la lutte et les jeux de stratégie sont pratiqués partout. Sous la colonie naissent la rumba moderne (Wendo, 1948), l'école Saint-Luc (1943) et les premiers clubs (Vita Club 1935, Daring 1936, futur Mazembe 1939). Après 1960, les Léopards gagnent deux CAN (1968, 1974) et la rumba conquiert l'Afrique ; en 2021, elle devient patrimoine de l'humanité.", h: "#/culture", refs: ["stewart2000", "clubs_rsssf", "caf_palmares"] },
+    { q: "Quand les Léopards ont-ils gagné la Coupe d'Afrique ?", k: "leopards can coupe d afrique gagne 1968 1974 champions", r: "Deux fois : en 1968 en Éthiopie et en 1974 en Égypte (sous le nom de Zaïre). Ils ont aussi gagné le CHAN, réservé aux joueurs locaux, en 2009 et 2016.", h: "#/evenement/leopards", refs: ["caf_palmares"] },
+    { q: "Qu'a fait le TP Mazembe ?", k: "tp mazembe corbeaux lubumbashi ligue des champions coupe du monde des clubs 2010 englebert", r: "Fondé en 1939 à Élisabethville (FC Saint-Georges), le club a gagné cinq fois la Coupe ou Ligue des champions d'Afrique (1967, 1968, 2009, 2010, 2015) et, en 2010, il est devenu le premier club africain à jouer la finale de la Coupe du monde des clubs (défaite 3-0 contre l'Inter Milan).", h: "#/evenement/mazembe-2010", refs: ["fifa2010", "clubs_rsssf"] },
+    { q: "Où sont les masques et les statues du Congo emportés pendant la colonisation ?", k: "masques statues objets art tervuren africamuseum restitution belgique kakuungu", r: "Une grande partie se trouve en Belgique, notamment à l'AfricaMuseum de Tervuren, qui conserve plus de 80 000 objets venus du Congo. Une loi belge de 2022 ouvre la voie aux restitutions ; en juin 2022, le roi Philippe a remis au Musée national de Kinshasa le masque suku kakuungu, en prêt à durée indéterminée.", h: "#/culture?p=colonie", refs: ["kakuungu2022"] }
+  );
+})(window);
+
+</script>
 <script>/* js/app.js */
 /* ==========================================================================
    CONGO, MON HISTOIRE — moteur de l'application (sans dépendance)
@@ -6469,7 +6956,9 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     constitutions: { href: "#/constitutions", titre: "Les constitutions du Congo, de 1908 à aujourd'hui", icone: "📜" },
     "communaute-internationale": { href: "#/communaute-internationale", titre: "La communauté internationale face au Congo", icone: "🌍" },
     explorer: { href: "#/explorer", titre: "Explorer la RDC : provinces, territoires, villes, quartiers", icone: "🧭" },
-    peuples: { href: "#/peuples", titre: "Les peuples du Congo et leurs langues", icone: "🗣️" }
+    peuples: { href: "#/peuples", titre: "Les peuples du Congo et leurs langues", icone: "🗣️" },
+    culture: { href: "#/culture", titre: "Culture et sports, des royaumes à aujourd'hui", icone: "🎭" },
+    musique: { href: "#/musique", titre: "L'histoire de la musique congolaise", icone: "🎶" }
   };
   function lien(id) {
     if (EVT[id]) return { href: "#/evenement/" + id, titre: EVT[id].titre, icone: EVT[id].icone };
@@ -7479,7 +7968,7 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     (W.PEUPLES || []).forEach(function (p) { add(p.nom, "Peuple et langue (" + p.langue.split(/[;(]/)[0].trim() + ")", "#/peuples?p=" + p.id); });
     TER.unites.forEach(function (u) { add(nomUnite(u), u.type === "ville" ? "Ville" : "Territoire", hrefUnite(u), PROV[u.prov] ? PROV[u.prov].nom : ""); });
     W.GLOSSAIRE.forEach(function (g) { add(g[0], "Mot du glossaire", "#/glossaire"); });
-    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Explorer la RDC : provinces, territoires, villes", "#/explorer"], ["Les peuples et les langues du Congo", "#/peuples"], ["Nyumbakumi : du pays à la parcelle", "#/explorer"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
+    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Explorer la RDC : provinces, territoires, villes", "#/explorer"], ["Les peuples et les langues du Congo", "#/peuples"], ["Culture et sports au Congo", "#/culture"], ["L'histoire de la musique congolaise", "#/musique"], ["La rumba congolaise", "#/musique"], ["Nyumbakumi : du pays à la parcelle", "#/explorer"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
     L.forEach(function (e) { e.k = norm(e.t).replace(/^(le |la |les |l'|l’|un |une |des |du |de la |de l'|de l’|aux |au )/, "").replace(/^[^a-z0-9]+/, ""); e.l = /^[a-z]/.test(e.k) ? e.k[0].toUpperCase() : "0–9"; });
     L.sort(function (a, b) { return a.k.localeCompare(b.k, "fr") || a.y.localeCompare(b.y, "fr"); });
     var vu = {}; return L.filter(function (e) { var c = e.k + "|" + e.h; if (vu[c]) return false; vu[c] = 1; return true; });
@@ -7586,7 +8075,9 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
       (W.CONSTITUTIONS ? carteRubrique("#/constitutions", "accords", "#0b3d91", "📜", "Rubrique · " + W.CONSTITUTIONS.textes.length + " textes à télécharger", "Les constitutions du Congo, de 1908 à aujourd'hui", "Qui les a écrites, ce qu'elles ont changé, la critique du professeur de droit constitutionnel et le débat sur les « pièges » de la Constitution de 2006.") : "") +
       (W.COMPLICITE ? carteRubrique("#/communaute-internationale", "resistance", "#4A148C", "🌍", "Rubrique · ONU, UE, pape François", "La communauté internationale face au Congo", "Le pillage prouvé par l'ONU, les résolutions non appliquées, l'aide aux pays mis en cause et le discours du pape : « Ôtez vos mains de l'Afrique ! »") : "") +
       (TER.unites.length ? carteRubrique("#/explorer", "fleuve", "#007FFF", "🧭", "Rubrique · 26 provinces, 145 territoires", "Explorer la RDC, de la province jusqu'à la rue", "Touchez une province, puis un territoire ou une ville : villages, communes, quartiers, et les avenues sur la carte du monde.") : "") +
-      (W.PEUPLES ? carteRubrique("#/peuples", "harpe", "#6A1B9A", "🗣️", "Rubrique · " + W.PEUPLES.length + " peuples, " + TER.langues.length + " langues", "Les peuples du Congo et leurs langues", "Qui vit où, qui parle quoi : la carte, les berceaux, les quatre langues nationales et l'unité dans la diversité.") : "");
+      (W.PEUPLES ? carteRubrique("#/peuples", "harpe", "#6A1B9A", "🗣️", "Rubrique · " + W.PEUPLES.length + " peuples, " + TER.langues.length + " langues", "Les peuples du Congo et leurs langues", "Qui vit où, qui parle quoi : la carte, les berceaux, les quatre langues nationales et l'unité dans la diversité.") : "") +
+      (W.CULTURE ? carteRubrique("#/culture", "rumba", "#6A1B9A", "🎭", "Rubrique · des royaumes à 2026", "Culture et sports : l'autre grande histoire du Congo", "Masques des rois, rumba, peinture, romans, Léopards, Mazembe, Mutombo, Kuminga : un peuple créateur, époque par époque.") : "") +
+      (W.MUSIQUE ? carteRubrique("#/musique", "harpe", "#AD1457", "🎶", "Rubrique · " + W.MUSIQUE.periodes.length + " grandes époques", "L'histoire de la musique congolaise", "Des tambours et des harpes des royaumes à Wendo, Franco, Tabu Ley, Papa Wemba, au ndombolo et à la rumba patrimoine de l'humanité.") : "");
   }
   PAGES.presidents = function () {
     return '<div class="fil"><a href="#/">Accueil</a> › Présidents</div>' +
@@ -7634,13 +8125,14 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
       '<div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur</h3><p>Chers élèves, un peuple qui ne connaît pas ceux qui l\'ont blessé risque d\'être blessé encore. Voici, faits et preuves à l\'appui, les principales agressions subies par le Congo depuis cinq siècles : la traite des esclaves, le régime de Léopold II, la colonisation belge, les ingérences de la guerre froide, les mercenaires, puis les invasions et les rébellions soutenues par des pays voisins depuis 1996.</p><p>Le professeur pose trois règles. Un : ce sont des gouvernements, des armées, des marchands et des chefs de guerre qui ont fait du mal au Congo, jamais des peuples entiers ; les Rwandais, les Ougandais, les Burundais, les Belges ou les Portugais d\'aujourd\'hui ne sont pas coupables des crimes de leurs dirigeants. Deux : on n\'accuse qu\'avec des preuves — jugements, rapports de l\'ONU, archives. Trois : la haine est l\'arme de ceux qui veulent la guerre ; la vérité, la justice et la mémoire sont les armes de ceux qui veulent la paix.</p></div>' +
       '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans son histoire, le Congo a été attaqué et pillé plusieurs fois : par des marchands d\'esclaves, par des colonisateurs, puis par les armées de pays voisins. Mais d\'autres pays l\'ont aidé. Il ne faut jamais détester un peuple : il faut connaître la vérité et réclamer la justice.</p></div>' +
       tuiles([["≈ 5,7 millions", "captifs embarqués d'Afrique centrale de l'Ouest (traite atlantique)"], ["325 millions $", "de réparations dues par l'Ouganda (CIJ, 2022)"], ["617", "incidents graves recensés de 1993 à 2003 (rapport Mapping de l'ONU)"], ["3 000 à 4 000", "soldats rwandais au Congo en 2024, selon les experts de l'ONU"]], "#7f0000") +
-      '<div class="chips sous-nav">' + ag.map(function (a) { return '<button class="chip" data-action="aller" data-cible="#ag-' + a.id + '">' + a.icone + " " + esc(a.nom) + "</button>"; }).join("") + "</div>" +
+      '<div class="chips sous-nav">' + ag.map(function (a) { return '<button class="chip" data-action="aller" data-cible="#ag-' + a.id + '">' + a.icone + " " + esc(a.nom) + "</button>"; }).join("") + '<button class="chip" data-action="aller" data-cible="#ag-bilans">🔥 Les bilans des morts</button></div>' +
       ag.map(function (a) {
         var ls = a.evts.map(lien).filter(Boolean);
         return '<section class="agresseur" id="ag-' + a.id + '" style="--c:' + a.couleur + '"><header><span class="ico">' + a.icone + "</span><div><small>" + esc(a.periode) + "</small><h2>" + esc(a.nom) + '</h2></div></header><p class="accroche-evt">' + esc(a.resume) + '</p><ul class="faits">' +
           a.faits.map(function (f) { return "<li><b>" + esc(f[0]) + "</b>" + esc(f[1]) + "</li>"; }).join("") + '</ul><div class="encadre saviez"><h3>⚖️ Reconnaissance et justice</h3><p>' + esc(a.reconnu) + "</p></div>" +
           (ls.length ? '<div class="chips">' + ls.map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + "</div>" : "") + sourcesCourtes(a.refs) + "</section>";
       }).join("") +
+      blocBilans("ag-bilans") +
       '<h2 style="margin-top:30px">🤝 Ceux qui ont aidé le Congo</h2><div class="grille">' + W.ALLIES.map(function (x) { return '<div class="carte-ui allie"><div class="pastille">' + x[0] + "</div><h3>" + esc(x[1]) + "</h3><p>" + esc(x[2]) + "</p></div>"; }).join("") + "</div>" +
       '<div class="encadre pourquoi"><h3>⚠️ Et les complices congolais ?</h3><p>Chaque agression a trouvé des complices à l\'intérieur : chefs qui vendaient des captifs, collaborateurs du régime colonial, politiciens et officiers qui ont servi des armées étrangères ou pillé leur propre pays. Les juges ont commencé à les nommer. <a href="#/evenement/justice-trahison">Lire « Trahisons et justice » →</a></p></div></div>' +
       '<aside class="cote">' + figure("resistance", "", "Défendre la patrie, protéger le peuple", "", "🛡️") +
@@ -7809,7 +8301,7 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
       '<div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Morts</th><th>Victimes</th><th>Auteurs</th><th>Source</th></tr></thead><tbody>' +
       W.AUTRES_MASSACRES.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + esc(m[1]) + "</td><td><b>" + esc(m[2]) + "</b></td><td>" + esc(m[3]) + "</td><td>" + esc(m[4]) + "</td><td>" + sourcesCourtes([m[5]]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div class="encadre debat"><h3>⚖️ Une mise en garde du professeur</h3><p>Ce n\'est pas une compétition entre les morts. Les Banyamulenge tués à Baraka en 1996 ou à Gatumba en 2004 sont des victimes aussi précieuses que les autres. La méthode a ses limites : ce sont les massacres les plus meurtriers parmi les 617 crimes du rapport, et le nombre des victimes est un minimum. Mais une conclusion est solide : <b>il est faux de dire qu\'une seule communauté souffre au Congo</b>. Nous jugeons des actes, jamais un peuple entier.</p></div>' +
-      '<div class="chips"><a class="chip" href="#/dossier/banyamulenge">⛰️ Le dossier des Banyamulenge</a><a class="chip" href="#/nationalite">📜 Les lois de nationalité</a><a class="chip" href="#/wazalendo">🗺️ Les Wazalendo</a></div>' +
+      '<div class="chips"><a class="chip" href="#/dossier/banyamulenge">⛰️ Le dossier des Banyamulenge</a><a class="chip" href="#/nationalite">📜 Les lois de nationalité</a><a class="chip" href="#/wazalendo">🗺️ Les Wazalendo</a><a class="chip" href="#/wazalendo?v=bilans">🔥 Les morts causés par les armées étrangères</a></div>' +
       sourcesCourtes(["mapping_fr", "irc2008", "goe2025w", "hrw2004", "kishishe2022", "kasai2017"]) + "</section>";
   }
 
@@ -7932,9 +8424,99 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
   };
 
   /* ================================================================
+     CULTURE ET SPORTS, puis L'HISTOIRE DE LA MUSIQUE CONGOLAISE
+     ================================================================ */
+  function lienTresor(id) { var t = (W.PATRIMOINE || []).filter(function (x) { return x.id === id; })[0]; return t ? '<a class="chip" href="#/tresor/' + t.id + '">🏺 ' + esc(t.titre) + "</a>" : ""; }
+  function chipsLiens(ids, tresors) {
+    var h = (ids || []).map(lien).filter(Boolean).map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + (tresors || []).map(lienTresor).join("");
+    return h ? '<div class="chips">' + h + "</div>" : "";
+  }
+  function carteCulture(x) { return '<div class="carte-ui cu-carte"><h3>' + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p>" + chipsLiens(x[3], x[4]) + (x[2] && x[2].length ? sourcesCourtes(x[2]) : "") + "</div>"; }
+  PAGES.culture = function (_, q) {
+    var C = W.CULTURE; if (!C) return introuvable();
+    var t = q.t === "sport" || q.t === "culture" ? q.t : "";
+    var figs = W.PERSONNAGES.filter(function (p) { return p.cat.indexOf("culture") >= 0 || p.cat.indexOf("sport") >= 0; }).filter(function (p) { return !t || p.cat.indexOf(t) >= 0; });
+    var arts = (W.PATRIMOINE || []).filter(function (x) { return x.cat === "arts"; });
+    return '<div class="fil"><a href="#/">Accueil</a> › Culture et sports</div>' +
+      bandeau("#6A1B9A", "🎭", "Des royaumes à 2026 · arts, musique, lettres, sports", "Culture et sports : l'autre grande histoire du Congo", "Masques des rois kuba, rumba de Wendo et de Franco, peintres exposés à New York, Léopards champions d'Afrique, Mazembe en finale mondiale : l'histoire d'un peuple créateur, des origines à aujourd'hui.",
+        '<a class="btn btn-jaune" href="#/musique">🎶 L\'histoire de la musique congolaise</a>' + C.periodes.map(function (p) { return '<button class="btn btn-blanc" data-action="aller" data-cible="#cu-' + p.id + '">' + p.ico + " " + esc(p.dates) + "</button>"; }).join("") + actionsStd()) +
+      tuiles(C.chiffres, "#6A1B9A") +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : un peuple qui crée</h3>' + C.lecon.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(C.enfants) + "</p></div>" +
+      '<div class="chips sous-nav"><a class="chip' + (!t ? " on" : "") + '" href="#/culture">🎭 Tout</a><a class="chip' + (t === "culture" ? " on" : "") + '" href="#/culture?t=culture">🎨 Arts, musique et lettres</a><a class="chip' + (t === "sport" ? " on" : "") + '" href="#/culture?t=sport">🏆 Jeux et sports</a><a class="chip" href="#/musique">🎶 L\'histoire de la musique</a></div>' +
+      C.periodes.map(function (p) {
+        return '<section class="bloc cu-periode" id="cu-' + p.id + '" style="--c:' + p.couleur + '"><header class="cu-tete"><span class="ico">' + p.ico + "</span><div><small>" + esc(p.dates) + "</small><h2>" + esc(p.titre) + "</h2></div></header><p>" + esc(p.texte) + "</p>" +
+          (t !== "sport" ? "<h3>🎨 Arts, musique et lettres</h3><div class=\"grille\">" + p.culture.map(carteCulture).join("") + "</div>" : "") +
+          (t !== "culture" ? "<h3>🏆 Jeux et sports</h3><div class=\"grille\">" + p.sport.map(carteCulture).join("") + "</div>" : "") + "</section>";
+      }).join("") +
+      '<section class="bloc"><h2>🌟 Les grandes figures</h2><div class="grille">' + figs.map(cartePers).join("") + "</div></section>" +
+      (t !== "sport" && arts.length ? '<section class="bloc"><h2>🏺 Les trésors des arts du Congo</h2><div class="chips">' + arts.map(function (x) { return lienTresor(x.id); }).join("") + "</div></section>" : "") +
+      '<section class="bloc"><h2>🕊️ Ce que la culture et le sport nous apprennent</h2><div class="grille">' + C.lecons.map(function (l) { return '<div class="carte-ui allie"><div class="pastille">' + l[0] + "</div><h3>" + esc(l[1]) + "</h3><p>" + esc(l[2]) + "</p></div>"; }).join("") + "</div></section>" +
+      '<section class="bloc"><h2>🎬 En vidéo</h2>' + chipsYT(C.videos) + "</section>" +
+      '<div class="chips" style="margin:14px 0"><a class="chip" href="#/musique">🎶 L\'histoire de la musique congolaise</a><a class="chip" href="#/patrimoine?cat=arts">🏺 Le patrimoine</a><a class="chip" href="#/peuples">🗣️ Les peuples et leurs langues</a><a class="chip" href="#/royaumes">👑 Les royaumes</a><a class="chip" href="#/personnages?cat=sport">⚽ Les sportifs</a></div>' +
+      listeSources(C.refs) + "</div>";
+  };
+  PAGES.culture.apres = function (_, q) { if (q.p) setTimeout(function () { var el = $("#cu-" + q.p); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); };
+
+  PAGES.musique = function (_, q) {
+    var M = W.MUSIQUE; if (!M) return introuvable();
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/culture">Culture et sports</a> › L\'histoire de la musique</div>' +
+      bandeau("#AD1457", "🎶", "Des tambours des royaumes à la rumba, patrimoine de l'humanité", "L'histoire de la musique congolaise", M.accroche,
+        M.periodes.map(function (p) { return '<button class="btn btn-blanc" data-action="aller" data-cible="#mu-' + p.id + '">' + p.ico + " " + esc(p.dates) + "</button>"; }).join("") + '<button class="btn btn-jaune" data-action="aller" data-cible="#mu-ecouter">🎧 Les chansons de l\'histoire</button>' + actionsStd()) +
+      tuiles([["5 siècles", "de musique, des royaumes à nos jours"], ["1948", "« Marie-Louise » de Wendo Kolosoy"], ["1960", "« Indépendance Cha Cha », hymne des indépendances"], ["2021", "la rumba entre au patrimoine de l'humanité (UNESCO)"]], "#AD1457") +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : la bande-son de l\'Afrique</h3>' + M.lecon.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(M.enfants) + "</p></div>" +
+      '<section class="bloc"><h2>🕰️ La frise de la musique congolaise</h2><div class="mu-frise">' + M.periodes.map(function (p) { return '<button class="mu-etape" style="--c:' + p.couleur + '" data-action="aller" data-cible="#mu-' + p.id + '"><span>' + p.ico + "</span><b>" + esc(p.dates) + "</b><small>" + esc(p.titre) + "</small></button>"; }).join("") + "</div></section>" +
+      M.periodes.map(function (p) {
+        var figs = p.figures.map(function (id) { return PERS[id]; }).filter(Boolean);
+        return '<section class="bloc cu-periode" id="mu-' + p.id + '" style="--c:' + p.couleur + '"><header class="cu-tete"><span class="ico">' + p.ico + "</span><div><small>" + esc(p.dates) + "</small><h2>" + esc(p.titre) + "</h2></div></header><p>" + esc(p.texte) + '</p><ul class="frise-liste">' +
+          p.faits.map(function (f) { return "<li><b>" + esc(f[0]) + "</b> " + esc(f[1]) + " " + (f[2].length ? sourcesCourtes(f[2]) : "") + "</li>"; }).join("") + "</ul>" +
+          (figs.length ? '<h3>🌟 Les artistes de cette époque</h3><div class="grille">' + figs.map(cartePers).join("") + "</div>" : "") + chipsLiens(p.liens, p.tresors) + "</section>";
+      }).join("") +
+      '<section class="bloc"><h2>📖 Les genres, du plus ancien au plus récent</h2><div class="table-wrap"><table class="tableau"><thead><tr><th>Genre</th><th>Époque</th><th>Ce qui le caractérise</th></tr></thead><tbody>' + M.genres.map(function (g) { return "<tr><td><b>" + esc(g[0]) + "</b></td><td>" + esc(g[1]) + "</td><td>" + esc(g[2]) + "</td></tr>"; }).join("") + "</tbody></table></div></section>" +
+      '<section class="bloc" id="mu-ecouter"><h2>🎧 Écouter l\'histoire</h2><p>Chaque bouton ouvre une recherche sur YouTube, dans l\'ordre de l\'histoire.</p>' + chipsYT(M.ecouter) + "</section>" +
+      '<div class="chips" style="margin:14px 0"><a class="chip" href="#/culture">🎭 Culture et sports</a><a class="chip" href="#/evenement/rumba">🎸 L\'âge d\'or de la rumba</a><a class="chip" href="#/evenement/rumba-unesco">🎶 La rumba à l\'UNESCO</a><a class="chip" href="#/evenement/rumba-afrique-est">🌍 La rumba en Afrique de l\'Est</a><a class="chip" href="#/personnages?cat=culture">🎤 Les artistes</a></div>' +
+      listeSources(M.refs) + "</div>";
+  };
+  PAGES.musique.apres = function (_, q) { if (q.p) setTimeout(function () { var el = $("#mu-" + q.p); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); };
+
+  /* ================================================================
      LES WAZALENDO : pourquoi des jeunes ont pris les armes + carte
      ================================================================ */
   function sitesTerr(z) { return (W.MAPPING ? W.MAPPING.sites : []).filter(function (s) { return z.terr.some(function (t) { return s.terr.indexOf(t) === 0; }); }); }
+  /* Les auteurs des massacres, en clair (abréviations du rapport Mapping) */
+  var AUTEURS_CLAIR = { APR: "armée rwandaise (APR)", AFDL: "AFDL", ANC: "RCD-Goma (ANC)", FAB: "armée burundaise (FAB)", UPDF: "armée ougandaise (UPDF)", FAZ: "armée zaïroise (FAZ)", FAC: "armée congolaise (FAC)", FRD: "FRD", FRPI: "FRPI", FNI: "FNI", UPC: "UPC", APC: "APC" };
+  function auteursCourts(ss) {
+    var vus = {}, l = [];
+    ss.forEach(function (s) { s.auteurs.split(/,\s*|\s+et\s+|\/|\s+avec\s+/).forEach(function (t) { t = t.trim(); var k = (t.match(/^[A-Z][A-Z-]+/) || [t])[0]; var lab = AUTEURS_CLAIR[k] || t; if (lab && !vus[lab]) { vus[lab] = 1; l.push(lab); } }); });
+    return l.join(", ");
+  }
+  /* Massacres du rapport Mapping où une armée étrangère est mise en cause */
+  function bilanMapping() {
+    var M = W.MAPPING; if (!M) return null;
+    var re = /\bAPR\b|UPDF|\bFAB\b/, ss = M.sites.filter(function (s) { return re.test(s.auteurs) && s.n; });
+    var par = {}, ordre = [];
+    ss.forEach(function (s) { if (!par[s.auteurs]) { par[s.auteurs] = []; ordre.push(s.auteurs); } par[s.auteurs].push(s); });
+    ordre.sort(function (a, b) { return sommeN(par[b]) - sommeN(par[a]); });
+    return { n: sommeN(ss), tot: sommeN(M.sites), nb: ss.length, par: par, ordre: ordre };
+  }
+  function blocBilans(id) {
+    var B = W.BILANS_AGRESSEURS; if (!B) return "";
+    var bm = bilanMapping(), pc = bm ? Math.round(bm.n / bm.tot * 100) : 0;
+    function ligne(r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td><b>" + esc(r[2]) + "</b></td><td>" + esc(r[3]) + " " + sourcesCourtes(r[4]) + "</td></tr>"; }
+    var tete = '<div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Morts</th><th>Ce qui s\'est passé · source</th></tr></thead><tbody>';
+    return '<section class="bloc bilans" id="' + id + '"><h2>🔥 Les morts causés par les armées étrangères et leurs alliés</h2><p>' + esc(B.intro) + "</p>" +
+      tuiles([[bm ? nf(bm.n) + "+" : "—", "morts au minimum dans les " + (bm ? bm.nb : 0) + " massacres du rapport Mapping où l'armée rwandaise est mise en cause, soit " + pc + " % des morts de la carte (1996-2003)"], ["10 000 – 15 000", "morts dont l'Ouganda doit réparation (Cour internationale de justice, 2022)"], ["≥ 319", "civils tués par le M23 et des soldats rwandais en juillet 2025 (ONU)"], ["≈ 3 000", "morts lors de la prise de Goma par l'AFC/M23 et l'armée rwandaise (2025)"]], "#7f0000") +
+      B.groupes.map(function (g) {
+        var tab = "";
+        if (g.mapping && bm) tab = "<h4>📕 Le rapport Mapping de l'ONU (1993-2003) : les massacres où une armée étrangère est mise en cause</h4>" + '<div class="table-wrap"><table class="tableau"><thead><tr><th>Auteurs désignés par l\'ONU</th><th>Massacres</th><th>Morts au minimum</th></tr></thead><tbody>' +
+          bm.ordre.map(function (a) { var l = bm.par[a]; return "<tr><td>" + esc(auteursCourts(l)) + "</td><td>" + l.map(function (s) { return '<a href="#/mapping?s=' + s.id + '">' + esc(s.villages.split(/[,;(]/)[0].trim()) + "</a>"; }).join(", ") + "</td><td><b>" + nf(sommeN(l)) + "</b></td></tr>"; }).join("") +
+          "<tr><td><b>Total</b></td><td>" + bm.nb + " massacres</td><td><b>" + nf(bm.n) + "</b> sur " + nf(bm.tot) + " (" + pc + " %)</td></tr></tbody></table></div>" + sourcesCourtes(["mapping_fr"]);
+        return '<div class="bilan-groupe" style="--c:' + g.couleur + '"><h3>' + g.ico + " " + esc(g.nom) + "</h3><p>" + esc(g.qui) + "</p>" + tab + (g.lignes.length ? tete + g.lignes.map(ligne).join("") + "</tbody></table></div>" : "") + "</div>";
+      }).join("") +
+      '<div class="encadre debat"><h3>⚖️ Comment lire ces chiffres</h3><ul class="puces">' + B.prudence.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + sourcesCourtes(["irc2008"]) + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(B.enfants) + "</p></div></section>";
+  }
   PAGES.wazalendo = function (_, q) {
     var Z = W.WAZALENDO; if (!Z) return introuvable();
     var sel = Z.zones.filter(function (z) { return z.id === q.z; })[0];
@@ -7942,16 +8524,16 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
       var ss = sitesTerr(z), n = sommeN(ss);
       return '<article class="wz-panneau" id="wz-' + z.id + '"><div class="wz-tete">' + figure("kivu", z.wiki, "Territoire de " + z.nom + " (" + z.prov + ")", "", "📍") +
         "<div><p class=\"date\">📍 " + esc(z.prov) + "</p><h3>Territoire de " + esc(z.nom) + "</h3><p>" + esc(z.texte) + "</p>" +
-        (n ? '<p class="wz-morts">🕯️ <b>' + nf(n) + "</b> morts au minimum dans " + ss.length + " massacres documentés par l'ONU entre 1993 et 2003</p>" : "") + "</div></div>" +
+        (n ? '<p class="wz-morts">🕯️ <b>' + nf(n) + "</b> victimes au minimum dans " + ss.length + " massacres commis dans ce territoire entre 1993 et 2003 (rapport Mapping de l'ONU). Auteurs : " + esc(auteursCourts(ss)) + ".</p>" : "") + "</div></div>" +
         "<h4>✊ Les groupes et leurs chefs (selon les rapports cités)</h4><ul class=\"puces\">" + z.groupes.map(function (g) { return "<li><b>" + esc(g[0]) + "</b> — " + esc(g[1]) + " " + sourcesCourtes([g[2]]) + "</li>"; }).join("") + "</ul>" +
-        (ss.length || z.morts.length ? '<h4>🕯️ Les morts qui ont endeuillé ce territoire</h4><div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Morts</th><th>Auteurs</th></tr></thead><tbody>' +
+        (ss.length || z.morts.length ? '<h4>🕯️ Les victimes des massacres dans ce territoire, et leurs auteurs</h4><p class="note-limite">Ces morts ne sont pas causés par les Wazalendo : la colonne « Auteurs » donne les responsables désignés par l\'ONU et par les enquêtes citées.</p><div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Victimes</th><th>Auteurs</th></tr></thead><tbody>' +
           ss.map(function (s) { return '<tr><td>' + esc(s.date) + '</td><td><a href="#/mapping?s=' + s.id + '">' + esc(s.villages) + "</a></td><td><b>" + (s.n ? nf(s.n) : "—") + "</b> " + (s.n ? "" : "<small>" + esc(s.vict) + "</small>") + "</td><td>" + esc(s.auteurs) + "</td></tr>"; }).join("") +
           z.morts.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + esc(m[1]) + "</td><td><b>" + esc(m[2]) + "</b></td><td>" + esc(m[3]) + " " + sourcesCourtes([m[4]]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") +
         '<div class="chips"><a class="chip carte-chip" href="' + lienCarte(z.c[0], z.c[1], z.nom) + '">🗺️ Le territoire sur la grande carte</a><a class="chip" target="_blank" rel="noopener" href="' + urlYT("Wazalendo " + z.nom) + '">▶️ Reportages vidéo ↗</a><a class="chip" target="_blank" rel="noopener" href="' + urlCommons(z.nom + " " + z.prov) + '">📷 Photos ↗</a></div></article>';
     }
     return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/dossier/resistance">La résistance</a> › Les Wazalendo</div>' +
       bandeau("#1B5E20", "✊", "Nord-Kivu · Sud-Kivu · depuis 2022 · racines depuis 1996", "Les Wazalendo : pourquoi des jeunes de l'Est ont pris les armes", "Des enfants nés pendant la guerre ont grandi sans père ni mère. Quand ils ont demandé où étaient leurs parents, on leur a répondu : tués par les agresseurs. Voici leur histoire, territoire par territoire, avec les chiffres, les noms et les preuves.",
-        '<button class="btn btn-jaune" data-action="aller" data-cible="#wz-carte-bloc">🗺️ La carte des Wazalendo</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-declarations">🎙️ Ce qu\'ont dit les dirigeants</button>' + (Z.distinction ? '<button class="btn btn-blanc" data-action="aller" data-cible="#wz-distinction">🔎 Maï-Maï ou Wazalendo ?</button>' : "") + actionsStd()) +
+        '<button class="btn btn-jaune" data-action="aller" data-cible="#wz-carte-bloc">🗺️ La carte des Wazalendo</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-declarations">🎙️ Ce qu\'ont dit les dirigeants</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-bilans">🔥 Les morts causés par les agresseurs</button>' + (Z.distinction ? '<button class="btn btn-blanc" data-action="aller" data-cible="#wz-distinction">🔎 Maï-Maï ou Wazalendo ?</button>' : "") + actionsStd()) +
       tuiles(Z.chiffres, "#1B5E20") +
       '<div data-lecture><section class="bloc article"><div><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : une génération née dans la guerre</h3>' +
       "<p>Chers élèves, la guerre de l'Est dure depuis plus de trente ans. Un enfant né à Rutshuru en 1996, à Kasika en 1998 ou à Shabunda en 2005 a aujourd'hui entre 20 et 30 ans. Beaucoup de ces jeunes n'ont jamais connu leurs parents. Ils ont grandi dans des camps de déplacés, dans la pauvreté, sans école, en entendant toujours la même réponse : « ton père, ta mère, tes frères ont été tués par ceux qui sont venus avec des fusils ».</p>" +
@@ -7960,11 +8542,12 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
       '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Un vrai patriote protège tous les habitants, de toutes les tribus.</p></div></div>' +
       '<aside class="cote">' + figure("resistance", "fr:Wazalendo;en:Wazalendo", "Les Wazalendo, « les patriotes »") + "</aside></section>" +
       '<section class="bloc"><h2>🕯️ De massacre en massacre : la chaîne qui pousse les jeunes à s\'armer</h2><ul class="frise-liste">' + Z.chaine.map(function (c) { return "<li><b>" + esc(c[0]) + " · " + esc(c[1]) + "</b> " + esc(c[2]) + " " + sourcesCourtes([c[3]]) + "</li>"; }).join("") + "</ul></section>" +
+      blocBilans("wz-bilans") +
       (Z.distinction ? '<section class="bloc" id="wz-distinction"><h2>🔎 Maï-Maï ou Wazalendo ? Ne pas confondre</h2><p>' + esc(Z.distinction.intro) + '</p><div class="table-wrap"><table class="tableau"><thead><tr><th></th><th>💧 Maï-Maï</th><th>🇨🇩 Wazalendo</th></tr></thead><tbody>' + Z.distinction.lignes.map(function (l) { return "<tr><td><b>" + esc(l[0]) + "</b></td><td>" + esc(l[1]) + "</td><td>" + esc(l[2]) + "</td></tr>"; }).join("") + '</tbody></table></div><div class="encadre saviez"><h3>⚖️ La frontière légale</h3><p>' + esc(Z.distinction.attention) + "</p></div>" + sourcesCourtes(Z.distinction.refs) + "</section>" : "") +
-      '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et le nombre de morts qui ont endeuillé ses villages.</p></div></div>' +
+      '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et les victimes des massacres commis dans ses villages, avec le nom de leurs auteurs.</p></div></div>' +
       '<div class="chips">' + Z.zones.map(function (z) { return '<a class="chip' + (sel === z ? " on" : "") + '" href="#/wazalendo?z=' + z.id + '">📍 ' + esc(z.nom) + "</a>"; }).join("") + '</div><div id="wz-carte" style="margin-top:12px"></div>' +
       (sel ? panneau(sel) : '<p class="vide">👆 Choisissez un territoire sur la carte ou dans la liste.</p>') + "</section>" +
-      '<section class="bloc"><h2>📋 Tous les territoires</h2><div class="grille">' + Z.zones.map(function (z) { var n = sommeN(sitesTerr(z)); return '<a class="carte-ui" style="--c:#1B5E20" href="#/wazalendo?z=' + z.id + '"><div class="date">📍 ' + esc(z.prov) + "</div><h3>" + esc(z.nom) + "</h3><p>" + z.groupes.map(function (g) { return esc(g[0].split(" (")[0]); }).join(" · ") + "</p>" + (n ? '<p class="date">🕯️ ' + nf(n) + " morts documentés (1993-2003)</p>" : "") + "</a>"; }).join("") + "</div></section>" +
+      '<section class="bloc"><h2>📋 Tous les territoires</h2><div class="grille">' + Z.zones.map(function (z) { var n = sommeN(sitesTerr(z)); return '<a class="carte-ui" style="--c:#1B5E20" href="#/wazalendo?z=' + z.id + '"><div class="date">📍 ' + esc(z.prov) + "</div><h3>" + esc(z.nom) + "</h3><p>" + z.groupes.map(function (g) { return esc(g[0].split(" (")[0]); }).join(" · ") + "</p>" + (n ? '<p class="date">🕯️ ' + nf(n) + " victimes de massacres (1993-2003) · auteurs : " + esc(auteursCourts(sitesTerr(z))) + "</p>" : "") + "</a>"; }).join("") + "</div></section>" +
       '<section class="bloc" id="wz-declarations"><h2>🎙️ Ce qu\'ont dit et décidé les dirigeants du Congo</h2>' + Z.declarations.map(function (d) {
         return '<div class="encadre pourquoi"><h3>' + esc(d.qui) + "</h3><p class=\"date\">📅 " + esc(d.quand) + " · " + esc(d.ou) + "</p><p>" + esc(d.quoi) + "</p>" + sourcesCourtes(d.refs) + '<div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + urlYT(d.yt) + '">▶️ Voir la déclaration en vidéo ↗</a></div></div>';
       }).join("") + "</section>" +
@@ -7981,7 +8564,7 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     var pts = Z.zones.map(function (z) { var n = sommeN(sitesTerr(z)); return { lat: z.c[0], lon: z.c[1], label: z.nom, href: "#/wazalendo?z=" + z.id, color: z.id === q.z ? "#F9A825" : "#1B5E20", r: 1.3 + Math.min(1.6, Math.sqrt(n) / 30) }; });
     $("#wz-carte").innerHTML = blocCarte({ points: pts, id: "carte-wz" }, "✊ Les territoires où combattent les Wazalendo — touchez un point.");
     activerCarte($("#carte-wz"));
-    if (q.z) setTimeout(function () { var el = $("#wz-" + q.z); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+    if (q.z || q.v) setTimeout(function () { var el = $(q.z ? "#wz-" + q.z : "#wz-" + q.v); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
   };
 
   /* ================================================================
@@ -8014,6 +8597,8 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     if (W.MAPPING) W.MAPPING.sites.forEach(function (s) { ajout("mp", "🕯️", "Massacre : " + s.villages.split(/[,;(]/)[0].trim() + " (" + s.date + ")", "#/mapping?s=" + s.id, [s.vict + ".", "Territoire de " + s.terr + ", " + s.prov + ".", "Auteurs selon le rapport Mapping : " + s.auteurs + ".", "Victimes : " + s.cibles + ".", s.txt].join(" "), "massacre tues morts victimes " + s.terr + " " + s.villages, ["mapping_fr"], { date: s.date }); });
     (W.AUTRES_MASSACRES || []).forEach(function (m) { ajout("ms", "🕯️", "Massacre : " + m[1] + " (" + m[0] + ")", m[1].indexOf("Kasaï") >= 0 ? "#/mapping?v=1" : "#/mapping?v=1", m[1] + " (" + m[0] + ") : " + m[2] + " morts. Victimes : " + m[3] + ". Auteurs : " + m[4] + ".", "massacre tues morts victimes bilan " + m[1], [m[5]], { date: m[0] }); });
     (W.ACCORDS || []).forEach(function (a) { ajout("acc", a.icone, a.nom + " (" + Math.floor(a.annee) + ")", "#/accords", ["Signataires : " + a.signataires + ".", a.simple, a.resultat, a.promesses.join(" ")].join(" "), "accord paix negociation signe signataires signature qui a signe", a.refs, { date: a.date }); });
+    if (W.CULTURE) W.CULTURE.periodes.forEach(function (p) { p.culture.concat(p.sport).forEach(function (x) { ajout("cul", p.ico, x[0] + " (" + p.dates + ")", "#/culture?p=" + p.id, x[1], "culture sport art " + p.titre, x[2]); }); });
+    if (W.MUSIQUE) W.MUSIQUE.periodes.forEach(function (p) { p.faits.forEach(function (f) { ajout("mus", "🎶", f[0] + " (" + p.dates + ")", "#/musique?p=" + p.id, f[1], "musique congolaise rumba chanson " + p.titre, f[2]); }); });
     (W.PEUPLES || []).forEach(function (p) { ajout("peu", "🗣️", p.nom, "#/peuples?p=" + p.id, [p.txt, "Langue : " + p.langue + ".", p.berceau, "Territoires : " + p.terr.join(", ") + "."].join(" "), "peuple tribu ethnie langue origine berceau " + p.aussi + " " + p.langue, W.PEUPLES_REFS.slice(0, 2)); });
     TER.unites.forEach(function (u) { ajout("ter", "🧭", titreUnite(u), hrefUnite(u), [titreUnite(u) + ", province : " + (PROV[u.prov] ? PROV[u.prov].nom : "") + ".", u.note, u.loc.length ? "Localités : " + u.loc.map(function (l) { return l[0]; }).join(", ") + "." : "", ((W.COMMUNES || {})[u.id] || []).length ? "Communes : " + W.COMMUNES[u.id].map(function (c) { return Array.isArray(c) ? c[0] : c; }).join(", ") + "." : ""].join(" "), "territoire ville commune quartier village localite " + u.nom, ["geoboundaries", "geonames"]); });
     if (W.WAZALENDO) W.WAZALENDO.zones.forEach(function (z) { ajout("wz", "✊", "Wazalendo du territoire de " + z.nom, "#/wazalendo?z=" + z.id, [z.texte].concat(z.groupes.map(function (g) { return g[0] + " : " + g[1] + "."; })).join(" "), "wazalendo groupe chef commandant " + z.nom, W.WAZALENDO.refs.slice(0, 3)); });
@@ -8022,7 +8607,7 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     var df = {}; docs.forEach(function (d) { var vu = {}; Object.keys(d.c).concat(Object.keys(d.t), Object.keys(d.k)).forEach(function (w) { if (!vu[w]) { vu[w] = 1; df[w] = (df[w] || 0) + 1; } }); });
     INDEX = { docs: docs, df: df, n: docs.length };
   }
-  var TYPES_Q = { faq: "Réponse rapide", evt: "Histoire", pers: "Personnalité", dos: "Grand dossier", roy: "Royaume", prov: "Province", pres: "Président", agr: "Agression", pat: "Patrimoine", site: "Tourisme", res: "Richesse naturelle", mp: "Rapport Mapping", ms: "Massacre documenté (ONU, ONG)", acc: "Accord de paix", wz: "Wazalendo", peu: "Peuple et langue", ter: "Territoire ou ville", loi: "Loi officielle", glo: "Glossaire" };
+  var TYPES_Q = { faq: "Réponse rapide", evt: "Histoire", pers: "Personnalité", dos: "Grand dossier", roy: "Royaume", prov: "Province", pres: "Président", agr: "Agression", pat: "Patrimoine", site: "Tourisme", res: "Richesse naturelle", mp: "Rapport Mapping", ms: "Massacre documenté (ONU, ONG)", acc: "Accord de paix", wz: "Wazalendo", peu: "Peuple et langue", cul: "Culture et sport", mus: "Histoire de la musique", ter: "Territoire ou ville", loi: "Loi officielle", glo: "Glossaire" };
   function intention(q) {
     var n = norm(q);
     if (/^(qui|who)\b/.test(n)) return "qui";
@@ -8318,7 +8903,7 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     drapeauxEmoji(main);
     var h1 = $("h1", main);
     if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
-    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", explorer: "carte", peuples: "carte", index: "recherche" };
+    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", explorer: "carte", peuples: "carte", musique: "culture", index: "recherche" };
     var actif = "#/" + (nom === "accueil" ? "" : PARENT[nom] || nom);
     $$(".nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === actif); });
     $(".nav").classList.remove("ouvert");
@@ -8451,6 +9036,11 @@ window.TERRITOIRES = {"provinces":{"kongo-central":{"d":"M14.4 348.1l-0.1 0-0.1-
     rn: ["Intango", "", "Amadosiye makuru", "Ubwami", "Abantu bahambaye", "Abaperezida", "Ikarata", "Intara", "Ubukerarugendo", "Itunga kamere", "", "Ivyigwa", "Ibimenyetso", "Ibibazo", "Inkomoko", "Menu", "Umwana", "", "", "Tangura urugendo", "Baza ikibazo cawe kuri Kongo", "Ishura", "Ku bana", "Wari ubizi?", "", "Ijambo ry'umwigisha", "Kumenya vyinshi", "Rondera", "Ururimi", "", "Amadosiye yose", "Baza ikibazo cawe", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     lg: ["Awaka", "", "Fayiro enkulu", "Obwakabaka", "Abantu ab'amannya", "Abapulezidenti", "Maapu", "Ebitundu", "Obulambuzi", "Obugagga", "Obusika", "Essomo", "Obubonero", "Ebibuuzo", "Ensibuko", "Menu", "Omwana", "", "", "Tandika olugendo", "Buuza ekibuuzo kyo ku Congo", "Ddamu", "Eri abaana", "Wali okimanyi?", "", "Ekigambo ky'omusomesa", "Manya ebisingawo", "Noonya", "Olulimi", "", "Fayiro zonna", "Buuza ekibuuzo kyo", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
   };
+  /* Rubrique « Culture et sports » (ajoutée en décembre 2026) */
+  (function () {
+    var X = { "Culture": { en: "Culture", es: "Cultura", pt: "Cultura", it: "Cultura", de: "Kultur", nb: "Kultur", nl: "Cultuur", ru: "Культура", ar: "الثقافة", hi: "संस्कृति", bn: "সংস্কৃতি", zh: "文化", ja: "文化", id: "Budaya", tr: "Kültür", sw: "Utamaduni", rw: "Umuco", rn: "Umuco", lg: "Obuwangwa" }, "Culture et sports": { en: "Culture & sports", es: "Cultura y deportes", pt: "Cultura e desporto", it: "Cultura e sport", de: "Kultur und Sport", nb: "Kultur og idrett", nl: "Cultuur en sport", ru: "Культура и спорт", ar: "الثقافة والرياضة", hi: "संस्कृति और खेल", bn: "সংস্কৃতি ও খেলাধুলা", zh: "文化与体育", ja: "文化とスポーツ", id: "Budaya dan olahraga", tr: "Kültür ve spor", sw: "Utamaduni na michezo", rw: "Umuco na siporo", rn: "Umuco na siporo", lg: "Obuwangwa n'emizannyo" } };
+    Object.keys(X).forEach(function (k) { KEYS.push(k); Object.keys(L).forEach(function (lg) { while (L[lg].length < KEYS.length - 1) L[lg].push(""); L[lg].push(X[k][lg] || ""); }); });
+  })();
   var LANGUES = [["fr", "Français"], ["en", "English"], ["ln", "Lingála"], ["sw", "Kiswahili"], ["lua", "Tshiluba"], ["kg", "Kikongo"], ["es", "Español"], ["pt", "Português"], ["it", "Italiano"], ["de", "Deutsch"], ["nb", "Norsk"], ["nl", "Nederlands"], ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["bn", "বাংলা"], ["zh", "中文"], ["ja", "日本語"], ["id", "Bahasa Indonesia"], ["tr", "Türkçe"], ["rw", "Ikinyarwanda"], ["rn", "Ikirundi"], ["lg", "Luganda"]];
   var ARELIRE = { ln: 1, lua: 1, kg: 1, rw: 1, rn: 1, lg: 1 };
   /* Codes pour la traduction automatique (Chrome, Google) */

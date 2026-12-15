@@ -54,7 +54,9 @@
     constitutions: { href: "#/constitutions", titre: "Les constitutions du Congo, de 1908 à aujourd'hui", icone: "📜" },
     "communaute-internationale": { href: "#/communaute-internationale", titre: "La communauté internationale face au Congo", icone: "🌍" },
     explorer: { href: "#/explorer", titre: "Explorer la RDC : provinces, territoires, villes, quartiers", icone: "🧭" },
-    peuples: { href: "#/peuples", titre: "Les peuples du Congo et leurs langues", icone: "🗣️" }
+    peuples: { href: "#/peuples", titre: "Les peuples du Congo et leurs langues", icone: "🗣️" },
+    culture: { href: "#/culture", titre: "Culture et sports, des royaumes à aujourd'hui", icone: "🎭" },
+    musique: { href: "#/musique", titre: "L'histoire de la musique congolaise", icone: "🎶" }
   };
   function lien(id) {
     if (EVT[id]) return { href: "#/evenement/" + id, titre: EVT[id].titre, icone: EVT[id].icone };
@@ -1064,7 +1066,7 @@
     (W.PEUPLES || []).forEach(function (p) { add(p.nom, "Peuple et langue (" + p.langue.split(/[;(]/)[0].trim() + ")", "#/peuples?p=" + p.id); });
     TER.unites.forEach(function (u) { add(nomUnite(u), u.type === "ville" ? "Ville" : "Territoire", hrefUnite(u), PROV[u.prov] ? PROV[u.prov].nom : ""); });
     W.GLOSSAIRE.forEach(function (g) { add(g[0], "Mot du glossaire", "#/glossaire"); });
-    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Explorer la RDC : provinces, territoires, villes", "#/explorer"], ["Les peuples et les langues du Congo", "#/peuples"], ["Nyumbakumi : du pays à la parcelle", "#/explorer"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
+    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Explorer la RDC : provinces, territoires, villes", "#/explorer"], ["Les peuples et les langues du Congo", "#/peuples"], ["Culture et sports au Congo", "#/culture"], ["L'histoire de la musique congolaise", "#/musique"], ["La rumba congolaise", "#/musique"], ["Nyumbakumi : du pays à la parcelle", "#/explorer"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
     L.forEach(function (e) { e.k = norm(e.t).replace(/^(le |la |les |l'|l’|un |une |des |du |de la |de l'|de l’|aux |au )/, "").replace(/^[^a-z0-9]+/, ""); e.l = /^[a-z]/.test(e.k) ? e.k[0].toUpperCase() : "0–9"; });
     L.sort(function (a, b) { return a.k.localeCompare(b.k, "fr") || a.y.localeCompare(b.y, "fr"); });
     var vu = {}; return L.filter(function (e) { var c = e.k + "|" + e.h; if (vu[c]) return false; vu[c] = 1; return true; });
@@ -1171,7 +1173,9 @@
       (W.CONSTITUTIONS ? carteRubrique("#/constitutions", "accords", "#0b3d91", "📜", "Rubrique · " + W.CONSTITUTIONS.textes.length + " textes à télécharger", "Les constitutions du Congo, de 1908 à aujourd'hui", "Qui les a écrites, ce qu'elles ont changé, la critique du professeur de droit constitutionnel et le débat sur les « pièges » de la Constitution de 2006.") : "") +
       (W.COMPLICITE ? carteRubrique("#/communaute-internationale", "resistance", "#4A148C", "🌍", "Rubrique · ONU, UE, pape François", "La communauté internationale face au Congo", "Le pillage prouvé par l'ONU, les résolutions non appliquées, l'aide aux pays mis en cause et le discours du pape : « Ôtez vos mains de l'Afrique ! »") : "") +
       (TER.unites.length ? carteRubrique("#/explorer", "fleuve", "#007FFF", "🧭", "Rubrique · 26 provinces, 145 territoires", "Explorer la RDC, de la province jusqu'à la rue", "Touchez une province, puis un territoire ou une ville : villages, communes, quartiers, et les avenues sur la carte du monde.") : "") +
-      (W.PEUPLES ? carteRubrique("#/peuples", "harpe", "#6A1B9A", "🗣️", "Rubrique · " + W.PEUPLES.length + " peuples, " + TER.langues.length + " langues", "Les peuples du Congo et leurs langues", "Qui vit où, qui parle quoi : la carte, les berceaux, les quatre langues nationales et l'unité dans la diversité.") : "");
+      (W.PEUPLES ? carteRubrique("#/peuples", "harpe", "#6A1B9A", "🗣️", "Rubrique · " + W.PEUPLES.length + " peuples, " + TER.langues.length + " langues", "Les peuples du Congo et leurs langues", "Qui vit où, qui parle quoi : la carte, les berceaux, les quatre langues nationales et l'unité dans la diversité.") : "") +
+      (W.CULTURE ? carteRubrique("#/culture", "rumba", "#6A1B9A", "🎭", "Rubrique · des royaumes à 2026", "Culture et sports : l'autre grande histoire du Congo", "Masques des rois, rumba, peinture, romans, Léopards, Mazembe, Mutombo, Kuminga : un peuple créateur, époque par époque.") : "") +
+      (W.MUSIQUE ? carteRubrique("#/musique", "harpe", "#AD1457", "🎶", "Rubrique · " + W.MUSIQUE.periodes.length + " grandes époques", "L'histoire de la musique congolaise", "Des tambours et des harpes des royaumes à Wendo, Franco, Tabu Ley, Papa Wemba, au ndombolo et à la rumba patrimoine de l'humanité.") : "");
   }
   PAGES.presidents = function () {
     return '<div class="fil"><a href="#/">Accueil</a> › Présidents</div>' +
@@ -1518,6 +1522,63 @@
   };
 
   /* ================================================================
+     CULTURE ET SPORTS, puis L'HISTOIRE DE LA MUSIQUE CONGOLAISE
+     ================================================================ */
+  function lienTresor(id) { var t = (W.PATRIMOINE || []).filter(function (x) { return x.id === id; })[0]; return t ? '<a class="chip" href="#/tresor/' + t.id + '">🏺 ' + esc(t.titre) + "</a>" : ""; }
+  function chipsLiens(ids, tresors) {
+    var h = (ids || []).map(lien).filter(Boolean).map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + (tresors || []).map(lienTresor).join("");
+    return h ? '<div class="chips">' + h + "</div>" : "";
+  }
+  function carteCulture(x) { return '<div class="carte-ui cu-carte"><h3>' + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p>" + chipsLiens(x[3], x[4]) + (x[2] && x[2].length ? sourcesCourtes(x[2]) : "") + "</div>"; }
+  PAGES.culture = function (_, q) {
+    var C = W.CULTURE; if (!C) return introuvable();
+    var t = q.t === "sport" || q.t === "culture" ? q.t : "";
+    var figs = W.PERSONNAGES.filter(function (p) { return p.cat.indexOf("culture") >= 0 || p.cat.indexOf("sport") >= 0; }).filter(function (p) { return !t || p.cat.indexOf(t) >= 0; });
+    var arts = (W.PATRIMOINE || []).filter(function (x) { return x.cat === "arts"; });
+    return '<div class="fil"><a href="#/">Accueil</a> › Culture et sports</div>' +
+      bandeau("#6A1B9A", "🎭", "Des royaumes à 2026 · arts, musique, lettres, sports", "Culture et sports : l'autre grande histoire du Congo", "Masques des rois kuba, rumba de Wendo et de Franco, peintres exposés à New York, Léopards champions d'Afrique, Mazembe en finale mondiale : l'histoire d'un peuple créateur, des origines à aujourd'hui.",
+        '<a class="btn btn-jaune" href="#/musique">🎶 L\'histoire de la musique congolaise</a>' + C.periodes.map(function (p) { return '<button class="btn btn-blanc" data-action="aller" data-cible="#cu-' + p.id + '">' + p.ico + " " + esc(p.dates) + "</button>"; }).join("") + actionsStd()) +
+      tuiles(C.chiffres, "#6A1B9A") +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : un peuple qui crée</h3>' + C.lecon.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(C.enfants) + "</p></div>" +
+      '<div class="chips sous-nav"><a class="chip' + (!t ? " on" : "") + '" href="#/culture">🎭 Tout</a><a class="chip' + (t === "culture" ? " on" : "") + '" href="#/culture?t=culture">🎨 Arts, musique et lettres</a><a class="chip' + (t === "sport" ? " on" : "") + '" href="#/culture?t=sport">🏆 Jeux et sports</a><a class="chip" href="#/musique">🎶 L\'histoire de la musique</a></div>' +
+      C.periodes.map(function (p) {
+        return '<section class="bloc cu-periode" id="cu-' + p.id + '" style="--c:' + p.couleur + '"><header class="cu-tete"><span class="ico">' + p.ico + "</span><div><small>" + esc(p.dates) + "</small><h2>" + esc(p.titre) + "</h2></div></header><p>" + esc(p.texte) + "</p>" +
+          (t !== "sport" ? "<h3>🎨 Arts, musique et lettres</h3><div class=\"grille\">" + p.culture.map(carteCulture).join("") + "</div>" : "") +
+          (t !== "culture" ? "<h3>🏆 Jeux et sports</h3><div class=\"grille\">" + p.sport.map(carteCulture).join("") + "</div>" : "") + "</section>";
+      }).join("") +
+      '<section class="bloc"><h2>🌟 Les grandes figures</h2><div class="grille">' + figs.map(cartePers).join("") + "</div></section>" +
+      (t !== "sport" && arts.length ? '<section class="bloc"><h2>🏺 Les trésors des arts du Congo</h2><div class="chips">' + arts.map(function (x) { return lienTresor(x.id); }).join("") + "</div></section>" : "") +
+      '<section class="bloc"><h2>🕊️ Ce que la culture et le sport nous apprennent</h2><div class="grille">' + C.lecons.map(function (l) { return '<div class="carte-ui allie"><div class="pastille">' + l[0] + "</div><h3>" + esc(l[1]) + "</h3><p>" + esc(l[2]) + "</p></div>"; }).join("") + "</div></section>" +
+      '<section class="bloc"><h2>🎬 En vidéo</h2>' + chipsYT(C.videos) + "</section>" +
+      '<div class="chips" style="margin:14px 0"><a class="chip" href="#/musique">🎶 L\'histoire de la musique congolaise</a><a class="chip" href="#/patrimoine?cat=arts">🏺 Le patrimoine</a><a class="chip" href="#/peuples">🗣️ Les peuples et leurs langues</a><a class="chip" href="#/royaumes">👑 Les royaumes</a><a class="chip" href="#/personnages?cat=sport">⚽ Les sportifs</a></div>' +
+      listeSources(C.refs) + "</div>";
+  };
+  PAGES.culture.apres = function (_, q) { if (q.p) setTimeout(function () { var el = $("#cu-" + q.p); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); };
+
+  PAGES.musique = function (_, q) {
+    var M = W.MUSIQUE; if (!M) return introuvable();
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/culture">Culture et sports</a> › L\'histoire de la musique</div>' +
+      bandeau("#AD1457", "🎶", "Des tambours des royaumes à la rumba, patrimoine de l'humanité", "L'histoire de la musique congolaise", M.accroche,
+        M.periodes.map(function (p) { return '<button class="btn btn-blanc" data-action="aller" data-cible="#mu-' + p.id + '">' + p.ico + " " + esc(p.dates) + "</button>"; }).join("") + '<button class="btn btn-jaune" data-action="aller" data-cible="#mu-ecouter">🎧 Les chansons de l\'histoire</button>' + actionsStd()) +
+      tuiles([["5 siècles", "de musique, des royaumes à nos jours"], ["1948", "« Marie-Louise » de Wendo Kolosoy"], ["1960", "« Indépendance Cha Cha », hymne des indépendances"], ["2021", "la rumba entre au patrimoine de l'humanité (UNESCO)"]], "#AD1457") +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : la bande-son de l\'Afrique</h3>' + M.lecon.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(M.enfants) + "</p></div>" +
+      '<section class="bloc"><h2>🕰️ La frise de la musique congolaise</h2><div class="mu-frise">' + M.periodes.map(function (p) { return '<button class="mu-etape" style="--c:' + p.couleur + '" data-action="aller" data-cible="#mu-' + p.id + '"><span>' + p.ico + "</span><b>" + esc(p.dates) + "</b><small>" + esc(p.titre) + "</small></button>"; }).join("") + "</div></section>" +
+      M.periodes.map(function (p) {
+        var figs = p.figures.map(function (id) { return PERS[id]; }).filter(Boolean);
+        return '<section class="bloc cu-periode" id="mu-' + p.id + '" style="--c:' + p.couleur + '"><header class="cu-tete"><span class="ico">' + p.ico + "</span><div><small>" + esc(p.dates) + "</small><h2>" + esc(p.titre) + "</h2></div></header><p>" + esc(p.texte) + '</p><ul class="frise-liste">' +
+          p.faits.map(function (f) { return "<li><b>" + esc(f[0]) + "</b> " + esc(f[1]) + " " + (f[2].length ? sourcesCourtes(f[2]) : "") + "</li>"; }).join("") + "</ul>" +
+          (figs.length ? '<h3>🌟 Les artistes de cette époque</h3><div class="grille">' + figs.map(cartePers).join("") + "</div>" : "") + chipsLiens(p.liens, p.tresors) + "</section>";
+      }).join("") +
+      '<section class="bloc"><h2>📖 Les genres, du plus ancien au plus récent</h2><div class="table-wrap"><table class="tableau"><thead><tr><th>Genre</th><th>Époque</th><th>Ce qui le caractérise</th></tr></thead><tbody>' + M.genres.map(function (g) { return "<tr><td><b>" + esc(g[0]) + "</b></td><td>" + esc(g[1]) + "</td><td>" + esc(g[2]) + "</td></tr>"; }).join("") + "</tbody></table></div></section>" +
+      '<section class="bloc" id="mu-ecouter"><h2>🎧 Écouter l\'histoire</h2><p>Chaque bouton ouvre une recherche sur YouTube, dans l\'ordre de l\'histoire.</p>' + chipsYT(M.ecouter) + "</section>" +
+      '<div class="chips" style="margin:14px 0"><a class="chip" href="#/culture">🎭 Culture et sports</a><a class="chip" href="#/evenement/rumba">🎸 L\'âge d\'or de la rumba</a><a class="chip" href="#/evenement/rumba-unesco">🎶 La rumba à l\'UNESCO</a><a class="chip" href="#/evenement/rumba-afrique-est">🌍 La rumba en Afrique de l\'Est</a><a class="chip" href="#/personnages?cat=culture">🎤 Les artistes</a></div>' +
+      listeSources(M.refs) + "</div>";
+  };
+  PAGES.musique.apres = function (_, q) { if (q.p) setTimeout(function () { var el = $("#mu-" + q.p); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); };
+
+  /* ================================================================
      LES WAZALENDO : pourquoi des jeunes ont pris les armes + carte
      ================================================================ */
   function sitesTerr(z) { return (W.MAPPING ? W.MAPPING.sites : []).filter(function (s) { return z.terr.some(function (t) { return s.terr.indexOf(t) === 0; }); }); }
@@ -1634,6 +1695,8 @@
     if (W.MAPPING) W.MAPPING.sites.forEach(function (s) { ajout("mp", "🕯️", "Massacre : " + s.villages.split(/[,;(]/)[0].trim() + " (" + s.date + ")", "#/mapping?s=" + s.id, [s.vict + ".", "Territoire de " + s.terr + ", " + s.prov + ".", "Auteurs selon le rapport Mapping : " + s.auteurs + ".", "Victimes : " + s.cibles + ".", s.txt].join(" "), "massacre tues morts victimes " + s.terr + " " + s.villages, ["mapping_fr"], { date: s.date }); });
     (W.AUTRES_MASSACRES || []).forEach(function (m) { ajout("ms", "🕯️", "Massacre : " + m[1] + " (" + m[0] + ")", m[1].indexOf("Kasaï") >= 0 ? "#/mapping?v=1" : "#/mapping?v=1", m[1] + " (" + m[0] + ") : " + m[2] + " morts. Victimes : " + m[3] + ". Auteurs : " + m[4] + ".", "massacre tues morts victimes bilan " + m[1], [m[5]], { date: m[0] }); });
     (W.ACCORDS || []).forEach(function (a) { ajout("acc", a.icone, a.nom + " (" + Math.floor(a.annee) + ")", "#/accords", ["Signataires : " + a.signataires + ".", a.simple, a.resultat, a.promesses.join(" ")].join(" "), "accord paix negociation signe signataires signature qui a signe", a.refs, { date: a.date }); });
+    if (W.CULTURE) W.CULTURE.periodes.forEach(function (p) { p.culture.concat(p.sport).forEach(function (x) { ajout("cul", p.ico, x[0] + " (" + p.dates + ")", "#/culture?p=" + p.id, x[1], "culture sport art " + p.titre, x[2]); }); });
+    if (W.MUSIQUE) W.MUSIQUE.periodes.forEach(function (p) { p.faits.forEach(function (f) { ajout("mus", "🎶", f[0] + " (" + p.dates + ")", "#/musique?p=" + p.id, f[1], "musique congolaise rumba chanson " + p.titre, f[2]); }); });
     (W.PEUPLES || []).forEach(function (p) { ajout("peu", "🗣️", p.nom, "#/peuples?p=" + p.id, [p.txt, "Langue : " + p.langue + ".", p.berceau, "Territoires : " + p.terr.join(", ") + "."].join(" "), "peuple tribu ethnie langue origine berceau " + p.aussi + " " + p.langue, W.PEUPLES_REFS.slice(0, 2)); });
     TER.unites.forEach(function (u) { ajout("ter", "🧭", titreUnite(u), hrefUnite(u), [titreUnite(u) + ", province : " + (PROV[u.prov] ? PROV[u.prov].nom : "") + ".", u.note, u.loc.length ? "Localités : " + u.loc.map(function (l) { return l[0]; }).join(", ") + "." : "", ((W.COMMUNES || {})[u.id] || []).length ? "Communes : " + W.COMMUNES[u.id].map(function (c) { return Array.isArray(c) ? c[0] : c; }).join(", ") + "." : ""].join(" "), "territoire ville commune quartier village localite " + u.nom, ["geoboundaries", "geonames"]); });
     if (W.WAZALENDO) W.WAZALENDO.zones.forEach(function (z) { ajout("wz", "✊", "Wazalendo du territoire de " + z.nom, "#/wazalendo?z=" + z.id, [z.texte].concat(z.groupes.map(function (g) { return g[0] + " : " + g[1] + "."; })).join(" "), "wazalendo groupe chef commandant " + z.nom, W.WAZALENDO.refs.slice(0, 3)); });
@@ -1642,7 +1705,7 @@
     var df = {}; docs.forEach(function (d) { var vu = {}; Object.keys(d.c).concat(Object.keys(d.t), Object.keys(d.k)).forEach(function (w) { if (!vu[w]) { vu[w] = 1; df[w] = (df[w] || 0) + 1; } }); });
     INDEX = { docs: docs, df: df, n: docs.length };
   }
-  var TYPES_Q = { faq: "Réponse rapide", evt: "Histoire", pers: "Personnalité", dos: "Grand dossier", roy: "Royaume", prov: "Province", pres: "Président", agr: "Agression", pat: "Patrimoine", site: "Tourisme", res: "Richesse naturelle", mp: "Rapport Mapping", ms: "Massacre documenté (ONU, ONG)", acc: "Accord de paix", wz: "Wazalendo", peu: "Peuple et langue", ter: "Territoire ou ville", loi: "Loi officielle", glo: "Glossaire" };
+  var TYPES_Q = { faq: "Réponse rapide", evt: "Histoire", pers: "Personnalité", dos: "Grand dossier", roy: "Royaume", prov: "Province", pres: "Président", agr: "Agression", pat: "Patrimoine", site: "Tourisme", res: "Richesse naturelle", mp: "Rapport Mapping", ms: "Massacre documenté (ONU, ONG)", acc: "Accord de paix", wz: "Wazalendo", peu: "Peuple et langue", cul: "Culture et sport", mus: "Histoire de la musique", ter: "Territoire ou ville", loi: "Loi officielle", glo: "Glossaire" };
   function intention(q) {
     var n = norm(q);
     if (/^(qui|who)\b/.test(n)) return "qui";
@@ -1938,7 +2001,7 @@
     drapeauxEmoji(main);
     var h1 = $("h1", main);
     if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
-    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", explorer: "carte", peuples: "carte", index: "recherche" };
+    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", explorer: "carte", peuples: "carte", musique: "culture", index: "recherche" };
     var actif = "#/" + (nom === "accueil" ? "" : PARENT[nom] || nom);
     $$(".nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === actif); });
     $(".nav").classList.remove("ouvert");
