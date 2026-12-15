@@ -509,3 +509,23 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 @media (max-width: 720px) { .choix-langue { max-width: 92px; } }
 @media (max-width: 720px) { .logo .titre-long { white-space: normal; display: block; max-width: 190px; line-height: 1.12; font-size: .95rem; } }
 @media (max-width: 480px) { .choix-langue { max-width: 58px; padding: 0 4px; } .logo .titre-long { max-width: 150px; font-size: .88rem; } .logo svg { width: 34px; height: 23px; } }
+
+/* ---------- Atlas, index de A à Z, citation, version enfants ---------- */
+.atlas-sommaire { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--ligne); border-radius: 14px; background: var(--fond-2); }
+.atlas-sommaire summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
+.az-barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 0; background: var(--fond); }
+.az-barre button { min-width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--ligne); background: var(--fond-2); color: var(--encre); font-weight: 700; cursor: pointer; }
+.az-barre button:hover { border-color: var(--bleu); color: var(--bleu-fonce); }
+.az-lettre h2 small { font-size: .7em; color: var(--encre-2); font-weight: 500; }
+.az-liste { columns: 2 320px; column-gap: 32px; padding-left: 0; list-style: none; margin: 0; }
+.az-liste li { break-inside: avoid; padding: 4px 0; border-bottom: 1px dotted var(--ligne); }
+.az-liste a { font-weight: 600; }
+.az-type { color: var(--encre-2); font-size: .82rem; }
+.citer { margin: 32px 0 8px; padding: 14px 18px; border-left: 4px solid var(--bleu); border-radius: 10px; background: var(--fond-2); font-size: .9rem; }
+.citer h3 { margin: 0 0 6px; font-size: 1rem; }
+.citer p { margin: 0 0 10px; font-family: var(--serif); }
+.citer .chip { cursor: pointer; }
+#bandeau-enfant { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; background: #fff6cc; color: #5a4300; font-size: .92rem; border-bottom: 1px solid #f0d76a; }
+#bandeau-enfant .chip { padding: 4px 10px; font-size: .82rem; cursor: pointer; }
+[data-theme="sombre"] #bandeau-enfant { background: #3a3210; color: #fff3c4; border-color: #6c5a14; }
+@media print { .citer { border: 1px solid #999; } .az-barre, #bandeau-enfant, .atlas-sommaire { display: none !important; } }

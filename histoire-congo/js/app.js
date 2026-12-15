@@ -6,6 +6,8 @@
   "use strict";
   var W = window;
   var MISE_A_JOUR = "15 décembre 2026";
+  var EDITION = "Édition 2026";
+  var NOM_APP = "Encyclopédie de l'histoire du Congo";
   var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
   /* ---------------- Index des données ---------------- */
@@ -410,9 +412,9 @@
       '<p class="badge">Du premier outil de pierre au ' + MISE_A_JOUR + '</p>' +
       '<h1>L\'histoire du Congo, racontée par ses enfants, pour le monde entier.</h1>' +
       '<p class="lead">Des harpons de Katanda aux Léopards de 2026, en passant par l\'os d\'Ishango, les royaumes Kongo, Luba, Lunda et Kuba, la résistance à Léopold II, le 30 juin 1960 et Lumumba : des centaines de milliers d\'années d\'histoire, expliquées simplement, avec des cartes, des sources et des vidéos.</p>' +
-      '<div class="cta"><a class="btn btn-jaune" href="#/epoque/origines">🚀 Commencer le voyage</a><button class="btn btn-blanc" data-action="documentaire">▶️ Mode documentaire automatique</button><a class="btn btn-blanc" href="#/carte">🗺️ Carte interactive</a><a class="btn btn-blanc" href="#/cours">🎓 Le cours du professeur</a></div>' +
+      '<div class="cta"><a class="btn btn-jaune" href="#/epoque/origines">🚀 Commencer le voyage</a><button class="btn btn-blanc" data-action="documentaire">▶️ Mode documentaire automatique</button><a class="btn btn-blanc" href="#/carte">🗺️ L’Atlas interactif</a><a class="btn btn-blanc" href="#/cours">🎓 Le cours du professeur</a></div>' +
       '<div class="compteurs"><div><b>' + nb + '</b><span>grandes histoires</span></div><div><b>' + W.EPOQUES.length + '</b><span>époques</span></div><div><b>' + W.ROYAUMES.length + '</b><span>royaumes et sociétés</span></div><div><b>' + W.PERSONNAGES.length + '</b><span>personnalités</span></div><div><b>' + W.GEO.provinces.length + '</b><span>provinces</span></div><div><b>' + W.SITES.length + '</b><span>sites touristiques</span></div><div><b>' + W.PATRIMOINE.length + '</b><span>trésors du patrimoine</span></div><div><b>' + Object.keys(REFS).length + '</b><span>références savantes</span></div></div></section>' +
-      '<section class="bloc question-accueil fade-in"><h2>❓ Pose ta question sur le Congo</h2><p>Une date, un roi, un massacre, une mine, une loi, un accord de paix : écris ta question, l\'application te répond avec ses sources.</p>' + boiteQuestion("", true) + chipsSuggestions(6) + "</section>";
+      '<section class="bloc question-accueil fade-in"><h2>❓ Pose ta question sur le Congo</h2><p>Une date, un roi, un massacre, une mine, une loi, un accord de paix : écris ta question, l\'application te répond avec ses sources.</p>' + boiteQuestion("", true) + chipsSuggestions(6) + '<div class="chips" style="margin-top:10px"><a class="chip" href="#/index">🔤 Index de A à Z</a><a class="chip" href="#/carte">🗺️ L\'Atlas</a><a class="chip" href="#/apropos">📘 ' + EDITION + "</a></div></section>";
 
     html += '<section class="bloc"><div class="titre-bloc"><div><h2>🧭 Votre voyage dans le temps</h2><p>Cliquez sur une époque pour plonger au fond de son histoire.</p></div>' +
       '<div class="progression"><div class="anneau" style="--p:' + pc + '"><span>' + pc + '%</span></div><div><b>' + lus + ' / ' + nb + '</b> histoires lues<br><a class="btn btn-bleu" style="margin-top:6px" href="#/evenement/' + suite.id + '">' + (lus ? "Continuer" : "Lire la première") + ' →</a></div></div></div><div class="frise-epoques">' +
@@ -579,9 +581,20 @@
   };
 
   /* ---------- Carte interactive ---------- */
+  /* L'Atlas : le sommaire de toutes les cartes de l'encyclopédie */
+  var ATLAS = [
+    ["🕰️ Les époques", "#/carte?calque=epoques"], ["👑 Royaumes vers 1400", "#/carte?calque=royaumes&annee=1400"], ["👑 Royaumes vers 1600", "#/carte?calque=royaumes&annee=1600"], ["👑 Royaumes vers 1850", "#/carte?calque=royaumes&annee=1850"],
+    ["🏛️ Découpage de 1933", "#/carte?decoupage=1933"], ["🏛️ Découpage de 1963", "#/carte?decoupage=1963"], ["🇨🇩 Les 26 provinces", "#/carte?calque=provinces"], ["📍 Toutes les histoires", "#/carte?calque=evenements"],
+    ["🕯️ Massacres du rapport Mapping", "#/mapping"], ["✊ Wazalendo par territoire", "#/wazalendo"], ["💎 Richesses naturelles", "#/carte?calque=richesses"], ["🏛️ Patrimoine", "#/carte?calque=patrimoine"], ["🧭 Sites touristiques", "#/tourisme"],
+    ["🌍 Grands dossiers et leurs cartes", "#/dossiers"]
+  ];
+  function sommaireAtlas() {
+    return '<details class="atlas-sommaire" open><summary>📚 Le sommaire de l\'Atlas (' + ATLAS.length + " cartes)</summary><div class=\"chips\">" + ATLAS.map(function (a) { return '<a class="chip" href="' + a[1] + '">' + a[0] + "</a>"; }).join("") + "</div></details>";
+  }
   PAGES.carte = function (_, q) {
-    return '<div class="fil"><a href="#/">Accueil</a> › Carte interactive</div>' +
-      '<div class="titre-bloc"><div><h1>🗺️ La carte de l\'histoire du Congo</h1><p>Choisissez un calque, déplacez-vous, zoomez, et touchez un point pour ouvrir son histoire.</p></div></div>' +
+    return '<div class="fil"><a href="#/">Accueil</a> › L\'Atlas</div>' +
+      '<div class="titre-bloc"><div><h1>🗺️ L\'Atlas de l\'histoire du Congo</h1><p>Choisissez un calque, déplacez-vous, zoomez, et touchez un point pour ouvrir son histoire. Toutes les cartes de l\'encyclopédie sont réunies ici.</p></div></div>' +
+      sommaireAtlas() +
       '<div class="filtres"><input class="champ" type="search" id="c-q" placeholder="Chercher un village, un territoire, une ville… (ex. : Nkamba, Bunkeya, Kintambo)"><button class="btn btn-bleu" id="c-go">🔎 Chercher</button></div>' +
       '<div class="calques" id="calques"></div><div id="c-options"></div><div id="c-carte"></div><div id="c-info" style="margin-top:16px"></div>';
   };
@@ -815,12 +828,70 @@
       (gl.length ? '<section class="bloc"><h2>Glossaire</h2><table class="tableau">' + gl.map(function (g) { return "<tr><th>" + esc(g[0]) + "</th><td>" + esc(g[1]) + "</td></tr>"; }).join("") + "</table></section>" : "") +
       (n ? "" : '<p class="vide">Rien trouvé. Essayez un autre mot, ou <a target="_blank" rel="noopener" href="' + urlOSMRecherche(q.q + ", République démocratique du Congo") + '">cherchez ce lieu sur la carte ↗</a>.</p>');
   };
+  /* ---------- Index de A à Z : toutes les entrées de l'encyclopédie ---------- */
+  function entreesAZ() {
+    var L = [];
+    function add(titre, type, href, detail) { if (titre) L.push({ t: String(titre), y: type, h: href, d: detail || "" }); }
+    EVTS.forEach(function (e) { add(e.titre, "Histoire", "#/evenement/" + e.id, e.date); });
+    W.PERSONNAGES.forEach(function (p) { add(p.nom, "Personnalité", "#/personnage/" + p.id, p.dates); });
+    W.ROYAUMES.forEach(function (r) { add(r.nom, "Royaume", "#/royaume/" + r.id, r.periode); });
+    W.GEO.provinces.forEach(function (p) {
+      add(p.nom, "Province", "#/province/" + p.id, "chef-lieu : " + p.chef);
+      (p.quartiers || []).forEach(function (x) { var n = Array.isArray(x) ? x[0] : x && x.nom; add(n, "Quartier, commune ou territoire", "#/province/" + p.id, p.nom); });
+    });
+    W.DOSSIERS.forEach(function (d) { add(d.titre, "Grand dossier", "#/dossier/" + d.id); });
+    (W.PRESIDENTS || []).forEach(function (p) { add(p.nom, "Président", "#/president/" + p.id, p.mandat); });
+    (W.AGRESSIONS || []).forEach(function (a) { add(a.nom, "Agression", "#/agressions"); });
+    W.PATRIMOINE.forEach(function (x) { add(x.titre, "Patrimoine", "#/tresor/" + x.id, x.lieu); });
+    W.SITES.forEach(function (x) { add(x.nom, "Site touristique", "#/site/" + x.id, x.lieu); });
+    W.RESSOURCES.forEach(function (r) { add(r.nom, "Richesse naturelle", "#/richesses?r=" + r.id); });
+    if (W.MAPPING) W.MAPPING.sites.forEach(function (x) { add(x.villages.split(/[,;(]/)[0].trim(), "Massacre (rapport Mapping)", "#/mapping?s=" + x.id, x.date + " · " + x.terr); });
+    (W.AUTRES_MASSACRES || []).forEach(function (m) { add(m[1], "Massacre", "#/mapping?v=1", m[0]); });
+    (W.ACCORDS || []).forEach(function (a) { add(a.nom, "Accord de paix", "#/accords", String(Math.floor(a.annee))); });
+    if (W.WAZALENDO) W.WAZALENDO.zones.forEach(function (z) { add("Wazalendo du territoire de " + z.nom, "Wazalendo", "#/wazalendo?z=" + z.id, z.prov); });
+    if (W.NATIONALITE) W.NATIONALITE.lois.forEach(function (l) { add(l.titre, "Loi officielle", "#/nationalite"); });
+    W.GLOSSAIRE.forEach(function (g) { add(g[0], "Mot du glossaire", "#/glossaire"); });
+    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
+    L.forEach(function (e) { e.k = norm(e.t).replace(/^(le |la |les |l'|l’|un |une |des |du |de la |de l'|de l’|aux |au )/, "").replace(/^[^a-z0-9]+/, ""); e.l = /^[a-z]/.test(e.k) ? e.k[0].toUpperCase() : "0–9"; });
+    L.sort(function (a, b) { return a.k.localeCompare(b.k, "fr") || a.y.localeCompare(b.y, "fr"); });
+    var vu = {}; return L.filter(function (e) { var c = e.k + "|" + e.h; if (vu[c]) return false; vu[c] = 1; return true; });
+  }
+  PAGES.index = function () {
+    var L = entreesAZ(), lettres = unique(L.map(function (e) { return e.l; })), parL = {};
+    L.forEach(function (e) { (parL[e.l] = parL[e.l] || []).push(e); });
+    return '<div class="fil"><a href="#/">Accueil</a> › Index de A à Z</div>' +
+      bandeau("#2F4A6B", "🔤", NOM_APP + " · " + EDITION, "L'index de A à Z", "Toutes les entrées de l'encyclopédie, rangées par ordre alphabétique : " + L.length.toLocaleString("fr-FR") + " personnes, lieux, événements, royaumes, massacres documentés, accords, lois et mots.", "") +
+      '<div class="az-barre" id="az-barre">' + lettres.map(function (l) { return '<button type="button" data-action="aller" data-cible="#az-' + (l === "0–9" ? "09" : l) + '">' + l + "</button>"; }).join("") + "</div>" +
+      '<div class="filtres"><input class="champ" type="search" id="az-q" placeholder="Filtrer l\'index : tapez quelques lettres (ex. : Kim, Kasa, Luba)…" aria-label="Filtrer l\'index"></div>' +
+      '<p class="vide" id="az-vide" hidden>Aucune entrée ne correspond. Essayez la barre « Pose ta question ».</p>' +
+      lettres.map(function (l) {
+        return '<section class="bloc az-lettre" id="az-' + (l === "0–9" ? "09" : l) + '"><h2>' + l + ' <small>(' + parL[l].length + ")</small></h2><ul class=\"az-liste\">" + parL[l].map(function (e) {
+          return '<li data-k="' + esc(e.k + " " + norm(e.y + " " + e.d)) + '"><a href="' + e.h + '">' + esc(e.t) + "</a> <span class=\"az-type\">" + esc(e.y) + (e.d ? " · " + esc(e.d) : "") + "</span></li>";
+        }).join("") + "</ul></section>";
+      }).join("");
+  };
+  PAGES.index.apres = function () {
+    var champ = $("#az-q"); if (!champ) return;
+    champ.oninput = function () {
+      var v = norm(champ.value.trim()), total = 0;
+      $$(".az-lettre").forEach(function (sec) {
+        var n = 0; $$("li", sec).forEach(function (li) { var ok = !v || li.getAttribute("data-k").indexOf(v) >= 0; li.hidden = !ok; if (ok) n++; });
+        sec.hidden = !n; total += n;
+      });
+      $("#az-vide").hidden = total > 0;
+    };
+  };
   PAGES.apropos = function () {
     return '<div class="fil"><a href="#/">Accueil</a> › À propos</div><div class="lecon intro-prof"><h1>À propos de l’« Encyclopédie de l’histoire du Congo »</h1>' +
       "<p>Cette application raconte l'histoire de la République démocratique du Congo, des origines de l'humanité jusqu'au " + MISE_A_JOUR + ", avec la fierté d'un enfant du pays et la rigueur d'un historien. Elle s'adresse aux élèves du primaire comme aux étudiants, aux familles de la diaspora et à toute personne curieuse dans le monde.</p>" +
       "<h3>Notre méthode</h3><ul class=\"puces\"><li>Chaque histoire indique ses <b>sources</b> (ouvrages, articles scientifiques, rapports officiels).</li><li>Les <b>chiffres discutés</b> (victimes, dates anciennes) sont présentés comme des estimations, avec le débat des historiens.</li><li>Chaque histoire existe en <b>deux niveaux</b> : un récit complet et une version « Pour les enfants » (bouton 🧒).</li><li>Les <b>cartes</b> utilisent le contour officiel de la RDC (Natural Earth, domaine public) ; les positions historiques sont approximatives.</li><li>Les liens <b>vidéo et images</b> ouvrent des recherches à jour sur YouTube et Wikimedia Commons ; vérifiez toujours qui a produit une vidéo.</li>" +
       "<li>Les <b>illustrations dessinées</b> (statues, masques, animaux, batailles…) sont originales. Quand l'appareil est connecté, l'application affiche aussi la <b>photo réelle</b> de l'article Wikipédia correspondant, tirée de Wikimedia Commons, avec un lien vers son auteur et sa licence. Sans connexion, l'illustration reste affichée.</li>" +
       "<li>Les <b>personnes condamnées</b> sont présentées d'après les décisions de justice publiques (CPI, juridictions congolaises) ; une condamnation par défaut peut être rejugée, et toute personne reste présumée innocente pour les faits non jugés.</li></ul>" +
+      "<h3>Un nom, trois visages</h3><ul class=\"puces\"><li><b>Encyclopédie de l'histoire du Congo</b> : le nom officiel. Une base de savoir complète, où chaque fait est daté et sourcé.</li><li><b>L'Atlas</b> : la rubrique qui réunit toutes les cartes (époques, royaumes, découpages, massacres documentés, Wazalendo, richesses, tourisme).</li><li><b>« Congo, mon histoire »</b> : la devise de l'encyclopédie et le nom de sa version pour les enfants (bouton 🧒).</li></ul>" +
+      "<h3>La charte de l'encyclopédie</h3><ul class=\"puces\"><li><b>Les faits d'abord</b> : dates, lieux, chiffres et citations sont neutres et vérifiables, avec leurs sources.</li><li><b>Le regard du professeur ensuite</b> : la fierté congolaise, les leçons et les jugements s'expriment dans les encadrés « Le mot du professeur » et « Pourquoi c'est important pour nous », séparés des faits.</li><li><b>On juge des actes, jamais un peuple entier</b> : les responsabilités sont celles de gouvernements, d'armées et de personnes nommées, d'après des rapports et des décisions de justice.</li><li><b>Ce qui n'est pas prouvé est dit</b> : une accusation non démontrée est signalée comme telle, un chiffre discuté est donné comme une estimation.</li><li><b>On corrige</b> : toute erreur signalée et vérifiée est corrigée à l'édition suivante.</li></ul>" +
+      "<h3>Les éditions</h3><p><b>" + EDITION + "</b> (première édition), contenu arrêté au <b>" + MISE_A_JOUR + "</b>. L'encyclopédie sera revue chaque année : nouvelles histoires, nouveaux villages, chiffres mis à jour. La date de chaque édition figure en bas de chaque page.</p>" +
+      "<h3>Relecture</h3><p>Pour mériter son nom, l'encyclopédie a besoin d'une relecture humaine : des historiennes et historiens congolais pour le contenu, des locuteurs natifs pour le lingala, le swahili, le tshiluba, le kikongo, le kinyarwanda, le kirundi et le luganda. Leurs noms seront cités dans les éditions suivantes.</p>" +
+      "<h3>Comment citer l'encyclopédie</h3><p>Chaque page se termine par un encadré « Comment citer cette page ». Modèle : « Titre de la page », dans <i>" + NOM_APP + "</i> (République démocratique du Congo), " + EDITION + ", mise à jour le " + MISE_A_JOUR + ", consulté le (date).</p>" +
       "<h3>Une œuvre vivante</h3><p>L'histoire du Congo est immense : des milliers de villages, de chefferies et de quartiers ont chacun leur histoire. Cette application est construite pour grandir : chaque nouvelle histoire, chaque nouveau village, chaque nouvelle personnalité peut être ajoutée dans les fichiers de données (<code>js/data-*.js</code>) et apparaît automatiquement dans la frise, la carte, la recherche et le quiz.</p>" +
       "<h3>Utilisation</h3><p>L'application fonctionne sans connexion une fois ouverte (sauf les liens externes) et peut être imprimée ou enregistrée en PDF page par page. Dernière mise à jour du contenu : <b>" + MISE_A_JOUR + "</b>.</p></div>";
   };
@@ -1517,6 +1588,17 @@
     montrer();
   }
 
+  /* ---------------- Comment citer cette page ---------------- */
+  function texteCitation(main) {
+    var h = $("h1", main), titre = h ? h.textContent.replace(/^[^A-Za-zÀ-ÿ0-9«"'(]+/, "").trim() : NOM_APP;
+    var lien = /^https?:$/.test(location.protocol) && !/claude|anthropic|localhost|127\.0\.0\.1|frame/.test(location.hostname) ? location.href : "page " + (location.hash || "#/");
+    var jour = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    return "« " + titre + " », dans " + NOM_APP + " (République démocratique du Congo), " + EDITION + ", mise à jour le " + MISE_A_JOUR + ", " + lien + ", consulté le " + jour + ".";
+  }
+  function blocCiter(main) {
+    return '<aside class="citer" aria-label="Comment citer cette page"><h3>📎 Comment citer cette page</h3><p id="citation">' + esc(texteCitation(main)) + '</p><button type="button" class="chip" data-action="copier-citation">📋 Copier la citation</button></aside>';
+  }
+
   /* ---------------- Routeur ---------------- */
   function route() {
     silence(); var bl = $("#btn-lire"); if (bl) bl.classList.remove("on");
@@ -1528,7 +1610,9 @@
     main.innerHTML = page(arg, q);
     if (page.apres) page.apres(arg, q);
     chargerPhotos(main);
-    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers" };
+    var h1 = $("h1", main);
+    if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
+    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", index: "recherche" };
     var actif = "#/" + (nom === "accueil" ? "" : PARENT[nom] || nom);
     $$(".nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === actif); });
     $(".nav").classList.remove("ouvert");
@@ -1542,13 +1626,23 @@
     var sombre = ETAT.theme ? ETAT.theme === "sombre" : THEME_HOTE ? THEME_HOTE === "dark" : (W.matchMedia && W.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", sombre ? "sombre" : "clair");
   }
-  function appliquerEnfant() { document.body.classList.toggle("enfant", !!ETAT.enfant); var b = $("#btn-enfant"); if (b) b.classList.toggle("on", !!ETAT.enfant); }
+  function appliquerEnfant() {
+    document.body.classList.toggle("enfant", !!ETAT.enfant); var b = $("#btn-enfant"); if (b) b.classList.toggle("on", !!ETAT.enfant);
+    var bd = $("#bandeau-enfant");
+    if (ETAT.enfant && !bd) { bd = document.createElement("div"); bd.id = "bandeau-enfant"; bd.innerHTML = "🧒 <b>Congo, mon histoire</b> — la version pour les enfants : des textes simples et une lecture plus lente. <button type=\"button\" class=\"chip\" id=\"quitter-enfant\">Revenir à l'encyclopédie complète</button>"; var r = $(".ruban"); r.parentNode.insertBefore(bd, r.nextSibling); $("#quitter-enfant").onclick = function () { $("#btn-enfant").click(); }; }
+    else if (!ETAT.enfant && bd) bd.remove();
+  }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest("[data-action]"); if (!a) return;
     var act = a.getAttribute("data-action");
     if (act === "lire") lirePage();
     else if (act === "documentaire") documentaire(a.getAttribute("data-epoque"));
     else if (act === "imprimer") W.print();
+    else if (act === "copier-citation") {
+      var c = $("#citation"); if (!c) return;
+      var ok = function () { toast("Citation copiée ✔"); }, rate = function () { var r = document.createRange(); r.selectNodeContents(c); var sel = W.getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Citation sélectionnée : copiez-la (Ctrl + C)."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.textContent).then(ok, rate); else rate();
+    }
     else if (act === "telecharger-nat") telecharger("lois-nationalite-1972-1981-2004.html", documentNationalite());
     else if (act === "aller") { var cible = $(a.getAttribute("data-cible")); if (cible) cible.scrollIntoView({ behavior: "smooth" }); }
     else if (act === "partager") {
@@ -1566,7 +1660,7 @@
     if ("MutationObserver" in W) new MutationObserver(function () { var t = document.documentElement.getAttribute("data-theme"); if (t === "dark" || t === "light") { THEME_HOTE = t; appliquerTheme(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     appliquerTheme(); appliquerEnfant();
     $("#btn-theme").onclick = function () { ETAT.theme = document.documentElement.getAttribute("data-theme") === "sombre" ? "clair" : "sombre"; ecrire("theme", ETAT.theme); appliquerTheme(); };
-    $("#btn-enfant").onclick = function () { ETAT.enfant = !ETAT.enfant; ecrire("enfant", ETAT.enfant); appliquerEnfant(); toast(ETAT.enfant ? "🧒 Mode enfant activé : textes simples et lecture plus lente." : "Mode complet activé."); };
+    $("#btn-enfant").onclick = function () { ETAT.enfant = !ETAT.enfant; ecrire("enfant", ETAT.enfant); appliquerEnfant(); toast(ETAT.enfant ? "🧒 « Congo, mon histoire » : la version pour les enfants est activée." : "📘 Encyclopédie complète activée."); };
     $("#btn-lire").onclick = lirePage;
     $("#btn-menu").onclick = function () { $(".nav").classList.toggle("ouvert"); };
     $("#form-recherche").onsubmit = function (e) { e.preventDefault(); var v = $("#q").value.trim(); if (v) location.hash = "#/recherche?q=" + enc(v); };

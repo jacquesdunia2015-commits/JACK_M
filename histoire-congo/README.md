@@ -12,15 +12,24 @@ Version de travail : ouvrez `index.html` dans un navigateur. Il n'y a rien à in
 
 | Rubrique | Contenu |
 | --- | --- |
-| Frise et époques | 10 époques et 101 grandes histoires, chacune avec récit, version enfants, carte, sources et vidéos |
-| Grands dossiers | Les Congolais dans les deux guerres mondiales ; le Congo, puissance des Grands Lacs ; le Kivu et l'Est (1993-2026) |
+| Frise et époques | 10 époques et 114 grandes histoires, chacune avec récit, version enfants, carte, sources et vidéos |
+| Grands dossiers | Les deux guerres mondiales, le Congo puissance des Grands Lacs, le Kivu et l'Est (1993-2026), les Banyamulenge, la résistance |
+| Mapping, accords, preuves | 57 massacres du rapport Mapping de l'ONU avec carte et victimes par groupe ; 11 accords de paix expliqués ; bibliothèque des rapports du Groupe d'experts de l'ONU |
+| Lois de nationalité | Lois de 1972, 1981 et 2004, articles cités mot pour mot, document téléchargeable |
+| Wazalendo | Origines, déclarations officielles, abus documentés, carte cliquable par territoire (groupes, chefs, morts) |
 | Royaumes | 13 royaumes et sociétés, avec leur administration, leur défense et leur culture |
-| Personnalités | 92 fiches, des rois aux chefs de guerre condamnés par la justice |
+| Personnalités et présidents | 99 fiches, dont les 5 présidents avec leur bilan positif et négatif |
 | Provinces | 26 provinces, avec histoire, quartiers, tourisme et richesses |
 | Patrimoine | 32 trésors : statues, monuments, chefs-d'œuvre, faune et nature |
-| Richesses | Minerais, forêts, eaux, terres, parcs nationaux |
+| Richesses | Minerais avec photos, gisements, réserves, production et pillage en chiffres |
 | Tourisme | Carte cliquable de 31 sites, filtrable par type et par province |
-| Outils | Carte interactive à calques, cours, quiz, glossaire, bibliographie (149 références), lecture vocale, mode documentaire |
+| L'Atlas | Toutes les cartes réunies : époques, royaumes, découpages, provinces, massacres, Wazalendo, richesses, tourisme |
+| Index de A à Z | Toutes les entrées de l'encyclopédie par ordre alphabétique, avec filtre |
+| « Pose ta question » | Réponses hors ligne tirées des fiches, avec leurs sources ; l'application dit quand elle ne sait pas |
+| Langues | Menus et grands titres en 23 langues ; traduction automatique du contenu sur Chrome |
+| Outils | Cours, quiz, glossaire, bibliographie (237 références), lecture vocale, mode documentaire, « Comment citer cette page » |
+
+**Nom et éditions.** Le nom officiel est *Encyclopédie de l'histoire du Congo*. « L'Atlas » est la rubrique des cartes. *« Congo, mon histoire »* est la devise et le nom de la version pour les enfants (bouton 🧒). Édition 2026, contenu arrêté au 15 décembre 2026. La charte (faits d'abord, regard du professeur séparé) est dans la page « Méthode, charte et éditions ».
 
 ## Ajouter du contenu
 
