@@ -250,8 +250,11 @@
   function bandeau(c, ico, sur, titre, accroche, actions) {
     return '<header class="bandeau fade-in" style="--c:' + c + '"><div class="grosse-ico">' + ico + '</div><div class="periode">' + sur + '</div><h1>' + esc(titre) + '</h1>' + (accroche ? '<p class="accroche">' + esc(accroche) + "</p>" : "") + '<div class="actions">' + (actions || "") + "</div></header>";
   }
+  /* Dans un cadre (page publiée en ligne, intégration), le navigateur bloque
+     l'impression et le partage : on n'affiche alors que la lecture vocale. */
+  var DANS_CADRE = (function () { try { return W.self !== W.top; } catch (e) { return true; } })();
   function actionsStd() {
-    return '<button class="btn btn-blanc" data-action="lire">🔊 Écouter</button><button class="btn btn-blanc" data-action="partager">🔗 Partager</button><button class="btn btn-blanc" data-action="imprimer">🖨️ Imprimer / PDF</button>';
+    return '<button class="btn btn-blanc" data-action="lire">🔊 Écouter</button>' + (DANS_CADRE ? "" : '<button class="btn btn-blanc" data-action="partager">🔗 Partager</button><button class="btn btn-blanc" data-action="imprimer">🖨️ Imprimer / PDF</button>');
   }
 
   /* ---------------- Illustrations dessinées et photos réelles ----------------
@@ -267,13 +270,16 @@
     return '<figure class="fig ' + (cls || "") + '"' + (wiki ? ' data-wiki="' + esc(wiki) + '"' : "") + '><div class="fig-media">' + dessin + "</div>" +
       (mini ? "" : "<figcaption>" + (legende ? "<span>" + esc(legende) + "</span>" : "") + '<span class="credit">' + (illus(cle) ? "🎨 Illustration originale de l'application" : "") + "</span></figcaption>") + "</figure>";
   }
-  var PHOTOS = lire("photos", {}), SANS_PHOTO = {}, EN_ATTENTE = {}, FILE = [], ACTIFS = 0;
+  /* Dans un cadre protégé (page publiée sur claude.ai), les appels vers Wikipédia sont
+     interdits : on garde directement les illustrations dessinées. */
+  var PHOTOS = lire("photos", {}), SANS_PHOTO = {}, EN_ATTENTE = {}, FILE = [], ACTIFS = 0, PHOTOS_BLOQUEES = DANS_CADRE;
   var MOTS_VIDES = ["des", "les", "the", "and", "for", "une", "pour", "sur", "aux", "dans", "par", "avec"];
   function motsCles(t) { return norm(t).split(/[^a-z0-9]+/).filter(function (m) { return m.length >= 3 && MOTS_VIDES.indexOf(m) < 0; }); }
   function requete(url, ok, ko) {
     FILE.push(function () {
       ACTIFS++;
-      fetch(url).then(function (r) { return r.json(); }).then(function (j) { ACTIFS--; suite(); ok(j); }).catch(function () { ACTIFS--; suite(); ko(); });
+      if (PHOTOS_BLOQUEES) { ACTIFS--; suite(); return ko(); }
+      fetch(url).then(function (r) { return r.json(); }).then(function (j) { ACTIFS--; suite(); ok(j); }).catch(function () { PHOTOS_BLOQUEES = true; ACTIFS--; suite(); ko(); });
     });
     suite();
     function suite() { while (ACTIFS < 4 && FILE.length) FILE.shift()(); }
@@ -281,7 +287,7 @@
   function chercherPhoto(spec, taille, cb) {
     var cle = spec + "|" + taille;
     if (PHOTOS[cle]) return cb(PHOTOS[cle]);
-    if (SANS_PHOTO[cle] || !W.fetch) return cb(null);
+    if (SANS_PHOTO[cle] || PHOTOS_BLOQUEES || !W.fetch) return cb(null);
     if (EN_ATTENTE[cle]) { EN_ATTENTE[cle].push(cb); return; }
     EN_ATTENTE[cle] = [cb];
     var cands = spec.split(";").map(function (s) { var i = s.indexOf(":"); return i > 0 && i < 4 ? { l: s.slice(0, i), t: s.slice(i + 1) } : { l: "fr", t: s }; });
@@ -290,7 +296,7 @@
       var l = EN_ATTENTE[cle]; delete EN_ATTENTE[cle]; l.forEach(function (f) { f(r); });
     }
     (function essai(i) {
-      if (i >= cands.length) return fin(null);
+      if (i >= cands.length || PHOTOS_BLOQUEES) return fin(null);
       var c = cands[i], mots = motsCles(c.t);
       if (!mots.length) return essai(i + 1);
       var url = "https://" + c.l + ".wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=3&prop=pageimages|info&inprop=url&piprop=thumbnail|name&pithumbsize=" + taille + "&gsrsearch=" + enc(c.t);
@@ -627,7 +633,7 @@
       Object.keys(W.GEO.lieux).some(function (k) { return W.GEO.lieux[k].some(function (l) { if (norm(l[2]).indexOf(t) >= 0) { trouve = l; return true; } }); });
       if (!trouve) W.GEO.provinces.some(function (p) { if (norm(p.nom + " " + p.chef).indexOf(t) >= 0) { trouve = [p.c[0], p.c[1], p.chef]; return true; } });
       if (trouve) { location.hash = lienCarte(trouve[0], trouve[1], trouve[2]); }
-      else { W.open(urlOSMRecherche($("#c-q").value + ", République démocratique du Congo"), "_blank", "noopener"); toast("Lieu absent de notre base : recherche ouverte sur OpenStreetMap."); }
+      else { $("#c-info").innerHTML = '<div class="encadre"><h3>🔎 « ' + esc($("#c-q").value) + ' » n\'est pas encore dans notre base</h3><p>Ce village ou ce territoire existe peut-être sur la carte mondiale :</p><a class="btn btn-bleu" target="_blank" rel="noopener" href="' + urlOSMRecherche($("#c-q").value + ", République démocratique du Congo") + '">🌍 Le chercher sur OpenStreetMap ↗</a></div>'; $("#c-info").scrollIntoView({ behavior: "smooth", block: "center" }); }
     }
     $("#c-go").onclick = chercher;
     $("#c-q").addEventListener("keydown", function (e) { if (e.key === "Enter") chercher(); });
@@ -656,7 +662,7 @@
       (roys.length ? '<div class="encadre"><h3>👑 Royaumes et sociétés de cette région</h3><div class="chips">' + roys.map(function (r) { return '<a class="chip" href="#/royaume/' + r.id + '">' + r.emoji + " " + esc(r.nom) + "</a>"; }).join("") + "</div></div>" : "") +
       (proches.length ? '<div class="encadre"><h3>📖 Histoires qui se sont déroulées ici</h3><div class="chips">' + proches.map(function (k) { return '<a class="chip" href="#/evenement/' + k + '">' + EVT[k].icone + " " + esc(EVT[k].titre) + "</a>"; }).join("") + "</div></div>" : "") +
       tourismeProvince(p) +
-      '<div class="encadre"><h3>🔎 Explorer un village ou un territoire de la province</h3><p>Tapez le nom d\'un village, d\'une chefferie ou d\'un territoire pour l\'ouvrir sur la carte.</p><div class="filtres" style="margin:0"><input class="champ" id="v-q" placeholder="Nom du village ou du territoire"><button class="btn btn-bleu" id="v-go">📍 Voir sur la carte</button></div></div>' +
+      '<div class="encadre"><h3>🔎 Explorer un village ou un territoire de la province</h3><p>Tapez le nom d\'un village, d\'une chefferie ou d\'un territoire pour l\'ouvrir sur la carte.</p><div class="filtres" style="margin:0"><input class="champ" id="v-q" placeholder="Nom du village ou du territoire"><a class="btn btn-bleu" id="v-go" target="_blank" rel="noopener" href="' + urlOSMRecherche(p.nom + ", République démocratique du Congo") + '">📍 Voir sur la carte ↗</a></div></div>' +
       listeSources(p.refs) + "</div>" +
       '<aside class="cote"><div>' + blocCarte({ points: pts, id: "carte-p" }, "Chef-lieu (rouge) et lieux historiques voisins.") + '</div><div class="encadre"><h3>🌍 Cartes détaillées</h3><div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + urlOSMRecherche(p.nom + ", République démocratique du Congo") + '">🗺️ La province sur OpenStreetMap ↗</a><a class="chip" target="_blank" rel="noopener" href="' + urlGoogle(p.c[0], p.c[1]) + '">🛰️ Vue satellite ↗</a></div></div>' + allerPlusLoin("histoire province " + p.nom + " RDC", p.nom + " RDC") + "</aside></div>";
   };
@@ -674,8 +680,8 @@
   PAGES.province.apres = function (id) {
     activerCarte($("#carte-p"));
     var p = PROV[id]; if (!p) return;
-    function go() { var v = $("#v-q").value.trim(); if (v) W.open(urlOSMRecherche(v + ", " + p.nom + ", République démocratique du Congo"), "_blank", "noopener"); }
-    $("#v-go").onclick = go; $("#v-q").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+    function maj() { var v = $("#v-q").value.trim(); $("#v-go").href = urlOSMRecherche((v ? v + ", " : "") + p.nom + ", République démocratique du Congo"); }
+    $("#v-q").addEventListener("input", maj); $("#v-q").addEventListener("keydown", function (e) { if (e.key === "Enter") { maj(); $("#v-go").click(); } });
   };
 
   /* ---------- Le cours magistral ---------- */
@@ -1029,8 +1035,9 @@
   }
 
   /* ---------------- Interface globale ---------------- */
+  var THEME_HOTE = null;
   function appliquerTheme() {
-    var sombre = ETAT.theme ? ETAT.theme === "sombre" : (W.matchMedia && W.matchMedia("(prefers-color-scheme: dark)").matches);
+    var sombre = ETAT.theme ? ETAT.theme === "sombre" : THEME_HOTE ? THEME_HOTE === "dark" : (W.matchMedia && W.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", sombre ? "sombre" : "clair");
   }
   function appliquerEnfant() { document.body.classList.toggle("enfant", !!ETAT.enfant); var b = $("#btn-enfant"); if (b) b.classList.toggle("on", !!ETAT.enfant); }
@@ -1052,6 +1059,8 @@
     $("#logo-drap").innerHTML = drapeau("2006", "");
     $("#pied-drap").innerHTML = drapeau("2006", "drap-mini");
     $("#maj").textContent = MISE_A_JOUR;
+    var t0 = document.documentElement.getAttribute("data-theme"); if (t0 === "dark" || t0 === "light") THEME_HOTE = t0;
+    if ("MutationObserver" in W) new MutationObserver(function () { var t = document.documentElement.getAttribute("data-theme"); if (t === "dark" || t === "light") { THEME_HOTE = t; appliquerTheme(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     appliquerTheme(); appliquerEnfant();
     $("#btn-theme").onclick = function () { ETAT.theme = document.documentElement.getAttribute("data-theme") === "sombre" ? "clair" : "sombre"; ecrire("theme", ETAT.theme); appliquerTheme(); };
     $("#btn-enfant").onclick = function () { ETAT.enfant = !ETAT.enfant; ecrire("enfant", ETAT.enfant); appliquerEnfant(); toast(ETAT.enfant ? "🧒 Mode enfant activé : textes simples et lecture plus lente." : "Mode complet activé."); };
