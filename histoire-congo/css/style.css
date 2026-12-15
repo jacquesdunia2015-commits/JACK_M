@@ -562,3 +562,29 @@ svg.flotte { transform-origin: 0% 50%; animation: drapeau-flotte 3.4s ease-in-ou
 }
 @keyframes drapeau-ondule { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(7deg) scaleX(.93); } }
 @media print { svg.flotte, .drap-ondule, .flotte-emoji { animation: none !important; } }
+
+/* ---------- Constitutions, communauté internationale, encadrés de royaume (édition 2026) ---------- */
+.const-frise { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; scroll-snap-type: x mandatory; }
+.const-pas { flex: 0 0 auto; scroll-snap-align: start; min-width: 118px; max-width: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--c); background: var(--carte, #fff); color: inherit; cursor: pointer; text-align: left; font: inherit; }
+.const-pas span { font-size: 1.3rem; }
+.const-pas b { color: var(--c); font-size: 1.05rem; }
+.const-pas small { font-size: .78rem; line-height: 1.25; color: var(--encre-2); }
+.const-pas:hover, .const-pas:focus-visible { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.const-texte { border-left: 6px solid var(--c); background: var(--carte, #fff); border-radius: 14px; padding: 18px 20px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); scroll-margin-top: 90px; }
+.const-tete { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+.const-tete h2 { margin: 0; }
+.const-tete .date { margin: 0; }
+.const-ico { font-size: 2rem; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, transparent); flex: 0 0 auto; }
+.const-texte .bilan h4, .piege .bilan h4 { margin: 0 0 6px; }
+.chip.chip-dl { background: #0b3d91; color: #fff; border-color: #0b3d91; }
+.chip.chip-dl:hover { filter: brightness(1.15); }
+.piege { border: 1px solid var(--bord, #ddd); border-radius: 14px; padding: 14px 18px; margin: 16px 0; background: var(--carte, #fff); }
+.piege h3 { margin: 4px 0 8px; }
+.piege blockquote { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid #0b3d91; background: color-mix(in srgb, #0b3d91 6%, transparent); font-style: italic; }
+.piege-verdict { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #F9A825 16%, transparent); }
+.pape { background: linear-gradient(135deg, color-mix(in srgb, #4A148C 8%, transparent), transparent); border-radius: 16px; padding: 18px 20px; }
+.citation-pape { margin: 12px 0; padding: 14px 18px; border-left: 5px solid #F9A825; font-size: 1.12rem; font-family: Georgia, "Times New Roman", serif; font-style: italic; background: var(--carte, #fff); border-radius: 0 12px 12px 0; }
+.roy-extra { border-left: 5px solid var(--c); }
+.roy-extra h3 { margin-top: 0; }
+.questions-pres .bilan .col h3 { font-size: 1.02rem; }
+[data-theme="sombre"] .const-pas, [data-theme="sombre"] .const-texte, [data-theme="sombre"] .piege, [data-theme="sombre"] .citation-pape { background: rgba(255,255,255,.04); }

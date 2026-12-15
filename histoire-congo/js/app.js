@@ -50,7 +50,9 @@
     mapping: { href: "#/mapping", titre: "Le rapport Mapping de l'ONU", icone: "🕯️" },
     victimes: { href: "#/mapping?v=1", titre: "Qui sont les victimes ? Les chiffres", icone: "👥" },
     accords: { href: "#/accords", titre: "Les accords de paix expliqués", icone: "🕊️" },
-    preuves: { href: "#/preuves", titre: "La bibliothèque des preuves", icone: "🔎" }
+    preuves: { href: "#/preuves", titre: "La bibliothèque des preuves", icone: "🔎" },
+    constitutions: { href: "#/constitutions", titre: "Les constitutions du Congo, de 1908 à aujourd'hui", icone: "📜" },
+    "communaute-internationale": { href: "#/communaute-internationale", titre: "La communauté internationale face au Congo", icone: "🌍" }
   };
   function lien(id) {
     if (EVT[id]) return { href: "#/evenement/" + id, titre: EVT[id].titre, icone: EVT[id].icone };
@@ -421,7 +423,7 @@
       '<p class="lead">Des harpons de Katanda aux Léopards de 2026, en passant par l\'os d\'Ishango, les royaumes Kongo, Luba, Lunda et Kuba, la résistance à Léopold II, le 30 juin 1960 et Lumumba : des centaines de milliers d\'années d\'histoire, expliquées simplement, avec des cartes, des sources et des vidéos.</p>' +
       '<div class="cta"><a class="btn btn-jaune" href="#/epoque/origines">🚀 Commencer le voyage</a><button class="btn btn-blanc" data-action="documentaire">▶️ Mode documentaire automatique</button><a class="btn btn-blanc" href="#/carte">🗺️ L’Atlas interactif</a><a class="btn btn-blanc" href="#/cours">🎓 Le cours du professeur</a></div>' +
       '<div class="compteurs"><div><b>' + nb + '</b><span>grandes histoires</span></div><div><b>' + W.EPOQUES.length + '</b><span>époques</span></div><div><b>' + W.ROYAUMES.length + '</b><span>royaumes et sociétés</span></div><div><b>' + W.PERSONNAGES.length + '</b><span>personnalités</span></div><div><b>' + W.GEO.provinces.length + '</b><span>provinces</span></div><div><b>' + W.SITES.length + '</b><span>sites touristiques</span></div><div><b>' + W.PATRIMOINE.length + '</b><span>trésors du patrimoine</span></div><div><b>' + Object.keys(REFS).length + '</b><span>références savantes</span></div></div></section>' +
-      '<section class="bloc question-accueil fade-in"><h2>❓ Pose ta question sur le Congo</h2><p>Une date, un roi, un massacre, une mine, une loi, un accord de paix : écris ta question, l\'application te répond avec ses sources.</p>' + boiteQuestion("", true) + chipsSuggestions(6) + '<div class="chips" style="margin-top:10px"><a class="chip" href="#/index">🔤 Index de A à Z</a><a class="chip" href="#/carte">🗺️ L\'Atlas</a><a class="chip" href="#/apropos">📘 ' + EDITION + "</a></div></section>";
+      '<section class="bloc question-accueil fade-in"><h2>❓ Pose ta question sur le Congo</h2><p>Une date, un roi, un massacre, une mine, une loi, un accord de paix : écris ta question, l\'application te répond avec ses sources.</p>' + boiteQuestion("", true) + chipsSuggestions(6) + '<div class="chips" style="margin-top:10px"><a class="chip" href="#/index">🔤 Index de A à Z</a><a class="chip" href="#/carte">🗺️ L\'Atlas</a><a class="chip" href="#/constitutions">📜 Les constitutions</a><a class="chip" href="#/communaute-internationale">🌍 La communauté internationale</a><a class="chip" href="#/apropos">📘 ' + EDITION + "</a></div></section>";
 
     html += '<section class="bloc"><div class="titre-bloc"><div><h2>🧭 Votre voyage dans le temps</h2><p>Cliquez sur une époque pour plonger au fond de son histoire.</p></div>' +
       '<div class="progression"><div class="anneau" style="--p:' + pc + '"><span>' + pc + '%</span></div><div><b>' + lus + ' / ' + nb + '</b> histoires lues<br><a class="btn btn-bleu" style="margin-top:6px" href="#/evenement/' + suite.id + '">' + (lus ? "Continuer" : "Lire la première") + ' →</a></div></div></div><div class="frise-epoques">' +
@@ -535,7 +537,7 @@
 
   /* ---------- Royaumes ---------- */
   PAGES.royaumes = function () {
-    var zs = W.ROYAUMES.map(function (r) { return { c: r.c, zone: r.zone, label: r.nom.replace(/^(Royaume|Empire|Royaumes) (du |des )?/, ""), href: "#/royaume/" + r.id, color: r.couleur }; });
+    var zs = W.ROYAUMES.map(function (r) { return { c: r.c, zone: r.zone, label: r.court || r.nom.replace(/^(Royaume|Empire|Royaumes) (du |des )?/, ""), href: "#/royaume/" + r.id, color: r.couleur }; });
     return '<div class="fil"><a href="#/">Accueil</a> › Royaumes</div>' +
       bandeau("#9C6B30", "👑", "Avant la colonisation", "Royaumes, empires et sociétés du Congo", "Ils avaient des capitales, des armées, des impôts, des tribunaux et des artistes de génie. Découvrez comment nos ancêtres gouvernaient, se défendaient et créaient.", '<a class="btn btn-jaune" href="#/carte?calque=royaumes">🗺️ Carte des royaumes dans le temps</a>') +
       '<section class="bloc">' + blocCarte({ zones: zs, cadre: [-20, -20, 625, 615], id: "carte-roy" }, "Zones d'influence approximatives (elles ont varié selon les siècles). Touchez un royaume pour l'ouvrir.") + "</section>" +
@@ -551,8 +553,10 @@
       bandeau(r.couleur, r.emoji, esc(r.periode), r.nom, r.resume, actionsStd()) +
       '<div class="article" data-lecture><div><dl class="fiche encadre"><dt>Capitale</dt><dd>' + esc(r.capitale) + '</dd><dt>Souverain</dt><dd>' + esc(r.titre) + '</dd><dt>Période</dt><dd>' + esc(r.periode) + '</dd></dl>' +
       '<div class="facettes" style="--c:' + r.couleur + '">' + facettes.map(function (f) { return '<div class="facette"><h3>' + f[0] + " " + f[1] + "</h3><p>" + esc(f[2]) + "</p></div>"; }).join("") + "</div>" +
+      (r.extra ? r.extra.map(function (x) { return '<div class="encadre roy-extra" style="--c:' + r.couleur + '"><h3>' + x.icone + " " + esc(x.titre) + "</h3>" + (x.puces ? '<ul class="puces">' + x.puces.map(function (y) { return "<li>" + esc(y) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(x.texte) + "</p>") + "</div>"; }).join("") : "") +
+      (r.liens ? '<div class="chips" style="margin:10px 0">' + r.liens.map(function (l) { return '<a class="chip" href="' + l[1] + '">' + esc(l[0]) + "</a>"; }).join("") + "</div>" : "") +
       listeSources(r.refs) + "</div>" +
-      '<aside class="cote"><div>' + blocCarte({ zones: [{ c: r.c, zone: r.zone, label: r.nom.replace(/^(Royaume|Empire|Royaumes) (du |des )?/, ""), color: r.couleur, href: lienCarte(r.c[0], r.c[1], r.capitale) }], id: "carte-r" }, "Zone d'influence approximative du royaume.") + "</div>" +
+      '<aside class="cote"><div>' + blocCarte({ zones: [{ c: r.c, zone: r.zone, label: r.court || r.nom.replace(/^(Royaume|Empire|Royaumes) (du |des )?/, ""), color: r.couleur, href: lienCarte(r.c[0], r.c[1], r.capitale) }], id: "carte-r" }, "Zone d'influence approximative du royaume.") + "</div>" +
       '<div class="encadre"><h3>📍 Sur la carte</h3>' + boutonsLieux([[r.c[0], r.c[1], r.capitale]]) + '<div class="chips" style="margin-top:8px"><a class="chip" href="#/carte?calque=royaumes&annee=' + Math.round((r.debut + Math.min(r.fin, 1885)) / 2) + '">🗺️ Voir les royaumes voisins à la même époque</a></div></div>' +
       '<div class="encadre"><h3>👥 Grandes figures</h3><ul class="puces">' + r.figures.map(function (f) { var p = W.PERSONNAGES.find(function (x) { return norm(x.nom).indexOf(norm(f.split(" (")[0].split(" –")[0])) >= 0 || norm(f).indexOf(norm(x.nom.split(" (")[0])) >= 0; }); return "<li>" + (p ? '<a href="#/personnage/' + p.id + '">' + esc(f) + "</a>" : esc(f)) + "</li>"; }).join("") + "</ul></div>" +
       (evs.length ? '<div class="encadre"><h3>📖 Histoires liées</h3><div class="chips">' + evs.map(function (e) { return '<a class="chip" href="#/evenement/' + e.id + '">' + e.icone + " " + esc(e.titre) + "</a>"; }).join("") + "</div></div>" : "") +
@@ -633,7 +637,7 @@
         if (calque === "evenements") pts.forEach(function (p) { p.label = ""; });
       } else if (calque === "royaumes") {
         opt = '<div class="encadre"><b>Année : <span id="c-an">' + annee + '</span></b> — faites glisser pour voir les royaumes apparaître et disparaître.<input type="range" id="c-annee" min="1300" max="1900" step="10" value="' + annee + '"></div>';
-        W.ROYAUMES.forEach(function (r) { if (r.debut <= annee && r.fin >= annee) zs.push({ c: r.c, zone: r.zone, label: r.nom.replace(/^(Royaume|Empire|Royaumes) (du |des )?/, "").replace(/ \(.*\)/, ""), href: "#/royaume/" + r.id, color: r.couleur }); });
+        W.ROYAUMES.forEach(function (r) { if (r.debut <= annee && r.fin >= annee) zs.push({ c: r.c, zone: r.zone, label: r.court || r.nom.replace(/^(Royaume|Empire|Royaumes) (du |des )?/, "").replace(/ \(.*\)/, ""), href: "#/royaume/" + r.id, color: r.couleur }); });
         info = '<div class="chips">' + (zs.length ? zs.map(function (z) { return '<a class="chip" href="' + z.href + '">' + esc(z.label) + "</a>"; }).join("") : "Aucun royaume répertorié pour cette année.") + "</div>";
       } else if (calque === "decoupages") {
         var d = W.GEO.decoupages.find(function (x) { return x.id === dec; }) || W.GEO.decoupages[0];
@@ -857,8 +861,10 @@
     (W.ACCORDS || []).forEach(function (a) { add(a.nom, "Accord de paix", "#/accords", String(Math.floor(a.annee))); });
     if (W.WAZALENDO) W.WAZALENDO.zones.forEach(function (z) { add("Wazalendo du territoire de " + z.nom, "Wazalendo", "#/wazalendo?z=" + z.id, z.prov); });
     if (W.NATIONALITE) W.NATIONALITE.lois.forEach(function (l) { add(l.titre, "Loi officielle", "#/nationalite"); });
+    if (W.CONSTITUTIONS) W.CONSTITUTIONS.textes.forEach(function (t) { add(t.titre, "Constitution", "#/constitutions", t.date); });
+    if (W.CONSTITUTIONS) W.CONSTITUTIONS.pieges.forEach(function (t) { add(t.titre + " (" + t.art + ")", "Débat constitutionnel", "#/constitutions"); });
     W.GLOSSAIRE.forEach(function (g) { add(g[0], "Mot du glossaire", "#/glossaire"); });
-    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
+    [["L'Atlas de l'histoire du Congo", "#/carte"], ["Le rapport Mapping de l'ONU", "#/mapping"], ["Les accords de paix", "#/accords"], ["La bibliothèque des preuves", "#/preuves"], ["Les lois de nationalité", "#/nationalite"], ["Les Wazalendo", "#/wazalendo"], ["Les constitutions du Congo", "#/constitutions"], ["La communauté internationale face au Congo", "#/communaute-internationale"], ["Le discours du pape François à Kinshasa (2023)", "#/communaute-internationale"], ["Maï-Maï et Wazalendo : la différence", "#/wazalendo"], ["Les agressions subies par le Congo", "#/agressions"], ["Les présidents", "#/presidents"], ["Les symboles de la nation", "#/symboles"], ["Le cours du professeur", "#/cours"], ["La bibliographie", "#/bibliographie"], ["Le quiz", "#/quiz"]].forEach(function (r) { add(r[0], "Rubrique", r[1]); });
     L.forEach(function (e) { e.k = norm(e.t).replace(/^(le |la |les |l'|l’|un |une |des |du |de la |de l'|de l’|aux |au )/, "").replace(/^[^a-z0-9]+/, ""); e.l = /^[a-z]/.test(e.k) ? e.k[0].toUpperCase() : "0–9"; });
     L.sort(function (a, b) { return a.k.localeCompare(b.k, "fr") || a.y.localeCompare(b.y, "fr"); });
     var vu = {}; return L.filter(function (e) { var c = e.k + "|" + e.h; if (vu[c]) return false; vu[c] = 1; return true; });
@@ -961,7 +967,9 @@
       (W.ACCORDS ? carteRubrique("#/accords", "accords", "#0D47A1", "🕊️", "Rubrique · " + W.ACCORDS.length + " négociations", "Les accords de paix : promis, signés… et trahis", "De la Table ronde de 1960 à Washington et Doha (2025) : chaque accord en mots simples, ses forces, ses faiblesses et qui n'a pas tenu parole.") : "") +
       (W.WAZALENDO ? carteRubrique("#/wazalendo", "resistance", "#1B5E20", "✊", "Rubrique · " + W.WAZALENDO.zones.length + " territoires", "Les Wazalendo : pourquoi des jeunes ont pris les armes", "Une génération d'orphelins de la guerre : la carte des groupes, leurs chefs, les morts de chaque territoire et les déclarations des dirigeants.") : "") +
       (W.NATIONALITE ? carteRubrique("#/nationalite", "hautsplateaux", "#4E342E", "📜", "Documents officiels à télécharger", "Les lois de nationalité de 1972, 1981 et 2004", "Les articles exacts : la nationalité donnée en 1972, l'article 15 annulé en 1981, la règle de 2004 et de la Constitution.") : "") +
-      (W.PREUVES ? carteRubrique("#/preuves", "accords", "#37474F", "🔎", "Rubrique · ONU, jugements, rapports", "La bibliothèque des preuves", "Les rapports des experts de l'ONU depuis 2001, les résolutions du Conseil de sécurité, les rapports annuels des droits de l'homme et les déclarations en vidéo.") : "");
+      (W.PREUVES ? carteRubrique("#/preuves", "accords", "#37474F", "🔎", "Rubrique · ONU, jugements, rapports", "La bibliothèque des preuves", "Les rapports des experts de l'ONU depuis 2001, les résolutions du Conseil de sécurité, les rapports annuels des droits de l'homme et les déclarations en vidéo.") : "") +
+      (W.CONSTITUTIONS ? carteRubrique("#/constitutions", "accords", "#0b3d91", "📜", "Rubrique · " + W.CONSTITUTIONS.textes.length + " textes à télécharger", "Les constitutions du Congo, de 1908 à aujourd'hui", "Qui les a écrites, ce qu'elles ont changé, la critique du professeur de droit constitutionnel et le débat sur les « pièges » de la Constitution de 2006.") : "") +
+      (W.COMPLICITE ? carteRubrique("#/communaute-internationale", "resistance", "#4A148C", "🌍", "Rubrique · ONU, UE, pape François", "La communauté internationale face au Congo", "Le pillage prouvé par l'ONU, les résolutions non appliquées, l'aide aux pays mis en cause et le discours du pape : « Ôtez vos mains de l'Afrique ! »") : "");
   }
   PAGES.presidents = function () {
     return '<div class="fil"><a href="#/">Accueil</a> › Présidents</div>' +
@@ -988,6 +996,7 @@
       tuiles(p.chiffres, p.couleur) +
       '<div class="bilan"><div class="col pos"><h3>✅ Ce qu\'il a fait pour la nation</h3>' + liste(p.positif) + '</div><div class="col neg"><h3>❌ Ce qui a fait du tort au pays</h3>' + liste(p.negatif) + "</div></div>" +
       '<div class="encadre debat"><h3>⚖️ Le jugement du professeur</h3><p>' + esc(p.verdict) + "</p></div>" +
+      (p.questions ? '<section class="questions-pres" id="questions-pres"><h2 style="margin-top:28px">' + esc(p.questions.titre) + '</h2><div class="encadre professeur"><p>' + esc(p.questions.intro) + '</p></div><div class="bilan"><div class="col pos"><h3>📄 Ce qui est prouvé par des documents</h3>' + liste(p.questions.prouve.map(function (x) { return [x[0], x[1]]; })) + '</div><div class="col neg"><h3>❔ Ce qui est affirmé sans preuve</h3>' + liste(p.questions.allegue.map(function (x) { return [x[0], x[1]]; })) + '</div></div><div class="encadre debat"><h3>⚖️ Ce que le professeur en conclut</h3><p>' + esc(p.questions.conclusion) + "</p></div>" + sourcesCourtes(p.questions.refs) + "</section>" : "") +
       (evs.length ? '<h2 style="margin-top:28px">📖 Les grandes histoires de son époque</h2><div class="chrono">' + evs.map(function (e) { return '<div class="item" style="--c:' + ERA[e.epoque].couleur + '">' + carteEvt(e) + "</div>"; }).join("") + "</div>" : "") +
       listeSources(p.refs) +
       '<div class="navpages">' + (prec ? '<a class="btn btn-ligne" href="#/president/' + prec.id + '">← ' + esc(prec.nom) + "</a>" : "<span></span>") + (suiv ? '<a class="btn btn-ligne" href="#/president/' + suiv.id + '">' + esc(suiv.nom) + " →</a>" : "") + "</div></div>" +
@@ -1238,6 +1247,74 @@
   };
 
   /* ================================================================
+     LES CONSTITUTIONS DU CONGO (1908 – 2026) et le débat sur 2006
+     ================================================================ */
+  function puces(l) { return '<ul class="puces">' + (l || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
+  function etiquetteRef(k) { var t = String(REFS[k] || k).split(/ \(|, /)[0]; return t.length > 90 ? t.slice(0, 88) + "…" : t; }
+  function chipsTelecharger(ids, premier) {
+    return ids.filter(function (k) { return W.REFERENCES_LIENS[k]; }).map(function (k, i) {
+      var pdf = /\.pdf$/i.test(W.REFERENCES_LIENS[k]);
+      return '<a class="chip' + (pdf ? " chip-dl" : "") + '" target="_blank" rel="noopener" href="' + W.REFERENCES_LIENS[k] + '">' + (pdf ? "⬇️ " : "🔗 ") + (i === 0 && premier ? esc(premier) : esc(etiquetteRef(k))) + (pdf ? " (PDF)" : " ↗") + "</a>";
+    }).join("");
+  }
+  PAGES.constitutions = function () {
+    var C = W.CONSTITUTIONS; if (!C) return introuvable();
+    var I = C.imposee;
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/dossiers">Grands dossiers</a> › Les constitutions</div>' +
+      bandeau("#0b3d91", "📜", "Droit constitutionnel · 1908 – 2026 · textes officiels à télécharger", "Les constitutions du Congo, de 1908 à aujourd'hui", "Qui les a écrites ? Le peuple les a-t-il votées ? Qu'ont-elles changé ? Ont-elles été respectées ? Le professeur de droit constitutionnel ouvre chaque texte, et vous pouvez tous les télécharger.",
+        '<button class="btn btn-jaune" data-action="aller" data-cible="#const-telecharger">⬇️ Télécharger les textes</button><button class="btn btn-blanc" data-action="aller" data-cible="#const-pieges">🪤 Les « pièges » de 2006 ?</button>' + actionsStd()) +
+      tuiles([["8", "textes fondamentaux depuis 1908"], ["3", "constitutions votées par référendum (1964, 1967, 2005)"], ["84,31 %", "de oui au référendum de décembre 2005"], ["2 × 5 ans", "au maximum pour un président (article 70)"]], "#0b3d91") +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur</h3>' + puces(C.lecon) + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(C.enfants) + "</p></div>" +
+      '<section class="bloc"><h2>🕰️ De texte en texte</h2><div class="const-frise">' + C.textes.map(function (t) { return '<button class="const-pas" style="--c:' + t.couleur + '" data-action="aller" data-cible="#const-' + t.id + '"><span>' + t.icone + "</span><b>" + esc(t.annee) + "</b><small>" + esc(t.titre.split(" (")[0]) + "</small></button>"; }).join("") + "</div></section>" +
+      C.textes.map(function (t) {
+        return '<article class="const-texte" id="const-' + t.id + '" style="--c:' + t.couleur + '"><div class="const-tete"><span class="const-ico">' + t.icone + '</span><div><p class="date">📅 ' + esc(t.date) + "</p><h2>" + esc(t.titre) + "</h2></div></div>" +
+          '<dl class="fiche"><dt>Qui l\'a écrite ?</dt><dd>' + esc(t.qui) + "</dd><dt>Le peuple l'a-t-il approuvée ?</dt><dd>" + esc(t.peuple) + "</dd><dt>Quel régime ?</dt><dd>" + esc(t.regime) + "</dd></dl>" +
+          "<h3>🔄 Ce qui change</h3>" + puces(t.change) +
+          '<div class="bilan"><div class="col pos"><h3>✅ Ses forces</h3>' + puces(t.forts) + '</div><div class="col neg"><h3>❌ Ses faiblesses</h3>' + puces(t.faibles) + "</div></div>" +
+          '<div class="encadre professeur"><h3>🎓 La critique du professeur de droit constitutionnel</h3><p>' + esc(t.critique) + "</p></div>" +
+          '<div class="chips">' + chipsTelecharger(t.refs, "Télécharger le texte officiel") + (t.langues ? chipsTelecharger(t.langues) : "") + "</div>" + sourcesCourtes(t.refs) + "</article>";
+      }).join("") +
+      '<section class="bloc"><h2>🌍 ' + esc(I.question) + "</h2><p>" + esc(I.contexte) + '</p><div class="bilan"><div class="col neg"><h3>🔎 Ce qui est vrai : l\'étranger était présent</h3>' + puces(I.vrai) + '</div><div class="col pos"><h3>🇨🇩 Ce qui montre que le texte est congolais</h3>' + puces(I.faux) + '</div></div><div class="encadre debat"><h3>⚖️ Le jugement du professeur</h3><p>' + esc(I.conclusion) + "</p></div>" + sourcesCourtes(["const2006jo", "ref2005", "agi2002"]) + "</section>" +
+      '<section class="bloc" id="const-pieges"><h2>🪤 Les « pièges » de la Constitution de 2006 ? Article par article</h2><p>Des Congolais affirment que la Constitution actuelle contient des pièges qui ont facilité les guerres, les massacres, le pillage et les tueries commises par des armées étrangères. Le professeur examine chaque accusation : le texte exact de l\'article, la critique, la réponse des juristes, puis son verdict.</p>' +
+      C.pieges.map(function (p) {
+        return '<article class="piege"><p class="doc-art">' + esc(p.art) + "</p><h3>" + esc(p.titre) + "</h3><blockquote>" + (p.texte.indexOf("«") >= 0 ? esc(p.texte) : "« " + esc(p.texte) + " »") + '</blockquote><div class="bilan"><div class="col neg"><h4>🚨 La critique</h4><p>' + esc(p.critique) + '</p></div><div class="col pos"><h4>🛡️ La réponse des juristes</h4><p>' + esc(p.reponse) + '</p></div></div><p class="piege-verdict">⚖️ <b>Verdict du professeur :</b> ' + esc(p.verdict) + "</p></article>";
+      }).join("") +
+      '<div class="encadre professeur"><h3>🎓 La conclusion du professeur</h3><p>Les pièges les plus dangereux ne sont pas écrits dans les articles : ils sont dans ce qui les entoure. Des accords qui ont récompensé des rébellions armées par des voisins, une armée intégrée sans tri, des contrats miniers opaques, une justice dépendante et des frontières mal gardées. Le patriote ne brûle pas la Constitution : il exige qu\'elle soit appliquée, et il la change, si le peuple le veut, par les voies qu\'elle prévoit.</p></div></section>' +
+      '<section class="bloc" id="const-telecharger"><h2>⬇️ Tous les textes officiels à télécharger</h2><p>Les fichiers sont hébergés par la bibliothèque juridique en ligne droitcongolais.info. La Constitution de la transition du 4 avril 2003 a été publiée au Journal officiel ; nous donnons ici l\'Accord global et inclusif dont elle reprend les règles.</p><div class="table-wrap"><table class="tableau"><thead><tr><th>Texte</th><th>Fichier</th></tr></thead><tbody>' +
+      C.refs.concat(["constln", "constsw", "constkg", "constlu"]).filter(function (k) { return W.REFERENCES_LIENS[k] && /\.pdf$/i.test(W.REFERENCES_LIENS[k]); }).map(function (k) { return "<tr><td>" + esc(REFS[k]) + '</td><td><a class="chip chip-dl" target="_blank" rel="noopener" href="' + W.REFERENCES_LIENS[k] + '">⬇️ PDF</a></td></tr>'; }).join("") + "</tbody></table></div></section>" +
+      '<section class="bloc"><h2>🎬 En vidéo</h2>' + chipsYT([["La Constitution de 2006 expliquée", "Constitution RDC 2006 expliquée"], ["Le référendum constitutionnel de décembre 2005", "référendum constitutionnel RDC décembre 2005"], ["La Constitution de Luluabourg (1964)", "Constitution de Luluabourg 1964"], ["Le débat sur le changement de Constitution", "RDC débat révision changement Constitution"]]) + "</section>" +
+      '<div class="chips" style="margin:14px 0"><a class="chip" href="#/evenement/constitution-2006">📖 L\'histoire de la Constitution de 2006</a><a class="chip" href="#/communaute-internationale">🌍 La communauté internationale face au Congo</a><a class="chip" href="#/accords">🕊️ Les accords de paix</a><a class="chip" href="#/nationalite">📜 Les lois de nationalité</a></div>' +
+      listeSources(C.refs) + "</div>";
+  };
+
+  /* ================================================================
+     LA COMMUNAUTÉ INTERNATIONALE FACE AU CONGO
+     ================================================================ */
+  PAGES["communaute-internationale"] = function () {
+    var K = W.COMPLICITE; if (!K) return introuvable();
+    function cartes(l, cls) { return '<div class="grille">' + l.map(function (x) { return '<div class="carte-ui ' + (cls || "") + '"><h3>' + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p>" + sourcesCourtes([x[2]]) + "</div>"; }).join("") + "</div>"; }
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/dossiers">Grands dossiers</a> › La communauté internationale</div>' +
+      bandeau("#4A148C", "🌍", "ONU · Union européenne · pape François · 2001 – 2026", "La communauté internationale face au Congo", "Le pillage établi par l'ONU, des résolutions non appliquées, une aide qui continue vers les pays mis en cause… et un pape qui lance au monde : « Ôtez vos mains de l'Afrique ! » Voici ce que prouvent les documents.",
+        '<button class="btn btn-jaune" data-action="aller" data-cible="#ci-pape">🕊️ Le discours du pape</button><button class="btn btn-blanc" data-action="aller" data-cible="#ci-resolutions">📜 Les résolutions non appliquées</button>' + actionsStd()) +
+      tuiles([["2001", "premier rapport de l'ONU sur le pillage du Congo"], ["3 000 – 4 000", "soldats rwandais au Nord-Kivu selon l'ONU (2024)"], ["325 M$", "de réparations dues par l'Ouganda (CIJ, 2022)"], ["2773", "la résolution de 2025, non appliquée"]], "#4A148C") +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : accuser avec des preuves</h3>' + K.lecon.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(K.enfants) + "</p></div>" +
+      '<section class="bloc"><h2>📕 Ce que l\'ONU et la justice internationale ont établi</h2>' + cartes(K.prouve) + "</section>" +
+      '<section class="bloc" id="ci-resolutions"><h2>📜 Des résolutions de l\'ONU qui n\'ont pas été respectées</h2><p>Le Conseil de sécurité a plusieurs fois exigé le départ des armées étrangères. Voici ce qu\'il a demandé, et ce qui s\'est passé ensuite.</p><div class="table-wrap"><table class="tableau"><thead><tr><th>Résolution</th><th>Date</th><th>Ce qu\'elle demande</th><th>Ce qui s\'est passé</th></tr></thead><tbody>' +
+      K.resolutions.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + " " + sourcesCourtes([r[4]]) + "</td></tr>"; }).join("") + "</tbody></table></div></section>" +
+      '<section class="bloc"><h2>💶 L\'argent, les minerais et les sanctions</h2>' + cartes(K.argent) + "</section>" +
+      '<section class="bloc pape" id="ci-pape"><h2>🕊️ ' + esc(K.pape.titre) + '</h2><p class="date">📅 ' + esc(K.pape.quand) + "</p>" +
+      K.pape.citations.map(function (c) { return '<blockquote class="citation-pape">« ' + esc(c) + " »</blockquote>"; }).join("") +
+      "<h3>Ce que le pape a dit encore (résumé)</h3>" + puces(K.pape.resume) + '<p class="doc-note">ℹ️ ' + esc(K.pape.note) + "</p>" +
+      '<div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + W.REFERENCES_LIENS.pape2023 + '">📄 Le discours intégral (Saint-Siège) ↗</a><a class="chip" target="_blank" rel="noopener" href="' + urlYT("pape François Kinshasa 31 janvier 2023 discours Ôtez vos mains de l'Afrique") + '">▶️ Le discours en vidéo ↗</a></div></section>' +
+      '<section class="bloc"><div class="encadre debat"><h3>⚖️ Pour être juste</h3>' + puces(K.nuance) + "</div></section>" +
+      '<section class="bloc"><h2>🎬 En vidéo</h2>' + chipsYT([["Le pape François à Kinshasa", "pape François Kinshasa Palais de la Nation 2023"], ["Le protocole UE-Rwanda sur les minerais", "protocole UE Rwanda minerais RDC"], ["La résolution 2773 du Conseil de sécurité", "résolution 2773 Conseil de sécurité RDC"], ["Le coltan de Rubaya", "Rubaya coltan M23 Rwanda"]]) + "</section>" +
+      '<div class="chips" style="margin:14px 0"><a class="chip" href="#/preuves">🔎 La bibliothèque des preuves</a><a class="chip" href="#/agressions">🛡️ Ceux qui ont fait du mal au Congo</a><a class="chip" href="#/accords">🕊️ Les accords de paix</a><a class="chip" href="#/richesses">💎 Les richesses du Congo</a><a class="chip" href="#/constitutions">📜 Les constitutions</a></div>' +
+      listeSources(K.refs) + "</div>";
+  };
+
+  /* ================================================================
      LES WAZALENDO : pourquoi des jeunes ont pris les armes + carte
      ================================================================ */
   function sitesTerr(z) { return (W.MAPPING ? W.MAPPING.sites : []).filter(function (s) { return z.terr.some(function (t) { return s.terr.indexOf(t) === 0; }); }); }
@@ -1257,7 +1334,7 @@
     }
     return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/dossier/resistance">La résistance</a> › Les Wazalendo</div>' +
       bandeau("#1B5E20", "✊", "Nord-Kivu · Sud-Kivu · depuis 2022 · racines depuis 1996", "Les Wazalendo : pourquoi des jeunes de l'Est ont pris les armes", "Des enfants nés pendant la guerre ont grandi sans père ni mère. Quand ils ont demandé où étaient leurs parents, on leur a répondu : tués par les agresseurs. Voici leur histoire, territoire par territoire, avec les chiffres, les noms et les preuves.",
-        '<button class="btn btn-jaune" data-action="aller" data-cible="#wz-carte-bloc">🗺️ La carte des Wazalendo</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-declarations">🎙️ Ce qu\'ont dit les dirigeants</button>' + actionsStd()) +
+        '<button class="btn btn-jaune" data-action="aller" data-cible="#wz-carte-bloc">🗺️ La carte des Wazalendo</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-declarations">🎙️ Ce qu\'ont dit les dirigeants</button>' + (Z.distinction ? '<button class="btn btn-blanc" data-action="aller" data-cible="#wz-distinction">🔎 Maï-Maï ou Wazalendo ?</button>' : "") + actionsStd()) +
       tuiles(Z.chiffres, "#1B5E20") +
       '<div data-lecture><section class="bloc article"><div><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : une génération née dans la guerre</h3>' +
       "<p>Chers élèves, la guerre de l'Est dure depuis plus de trente ans. Un enfant né à Rutshuru en 1996, à Kasika en 1998 ou à Shabunda en 2005 a aujourd'hui entre 20 et 30 ans. Beaucoup de ces jeunes n'ont jamais connu leurs parents. Ils ont grandi dans des camps de déplacés, dans la pauvreté, sans école, en entendant toujours la même réponse : « ton père, ta mère, tes frères ont été tués par ceux qui sont venus avec des fusils ».</p>" +
@@ -1266,6 +1343,7 @@
       '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Un vrai patriote protège tous les habitants, de toutes les tribus.</p></div></div>' +
       '<aside class="cote">' + figure("resistance", "fr:Wazalendo;en:Wazalendo", "Les Wazalendo, « les patriotes »") + "</aside></section>" +
       '<section class="bloc"><h2>🕯️ De massacre en massacre : la chaîne qui pousse les jeunes à s\'armer</h2><ul class="frise-liste">' + Z.chaine.map(function (c) { return "<li><b>" + esc(c[0]) + " · " + esc(c[1]) + "</b> " + esc(c[2]) + " " + sourcesCourtes([c[3]]) + "</li>"; }).join("") + "</ul></section>" +
+      (Z.distinction ? '<section class="bloc" id="wz-distinction"><h2>🔎 Maï-Maï ou Wazalendo ? Ne pas confondre</h2><p>' + esc(Z.distinction.intro) + '</p><div class="table-wrap"><table class="tableau"><thead><tr><th></th><th>💧 Maï-Maï</th><th>🇨🇩 Wazalendo</th></tr></thead><tbody>' + Z.distinction.lignes.map(function (l) { return "<tr><td><b>" + esc(l[0]) + "</b></td><td>" + esc(l[1]) + "</td><td>" + esc(l[2]) + "</td></tr>"; }).join("") + '</tbody></table></div><div class="encadre saviez"><h3>⚖️ La frontière légale</h3><p>' + esc(Z.distinction.attention) + "</p></div>" + sourcesCourtes(Z.distinction.refs) + "</section>" : "") +
       '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et le nombre de morts qui ont endeuillé ses villages.</p></div></div>' +
       '<div class="chips">' + Z.zones.map(function (z) { return '<a class="chip' + (sel === z ? " on" : "") + '" href="#/wazalendo?z=' + z.id + '">📍 ' + esc(z.nom) + "</a>"; }).join("") + '</div><div id="wz-carte" style="margin-top:12px"></div>' +
       (sel ? panneau(sel) : '<p class="vide">👆 Choisissez un territoire sur la carte ou dans la liste.</p>') + "</section>" +
@@ -1621,7 +1699,7 @@
     drapeauxEmoji(main);
     var h1 = $("h1", main);
     if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
-    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", index: "recherche" };
+    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", constitutions: "dossiers", "communaute-internationale": "dossiers", index: "recherche" };
     var actif = "#/" + (nom === "accueil" ? "" : PARENT[nom] || nom);
     $$(".nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === actif); });
     $(".nav").classList.remove("ouvert");

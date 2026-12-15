@@ -12,7 +12,7 @@ def js(m):
     code = open(os.path.join(src, f), encoding='utf8').read().replace('</script', '<\\/script')
     return '<script>/* ' + f + ' */\n' + code + '\n</script>'
 html, n = re.subn(r'<script src="(js/[^"]+)"></script>', js, html)
-assert n == 16, n
+assert n == 17, n
 assert 'src="js/' not in html and 'href="css/' not in html
 open(out, 'w', encoding='utf8').write(html)
 print(n, 'scripts inlined,', os.path.getsize(out), 'bytes')
