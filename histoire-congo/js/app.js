@@ -407,7 +407,7 @@
         return '<a class="tuile-epoque" style="--c:' + e.couleur + '" href="#/epoque/' + e.id + '"><span class="num">' + e.num + '</span><span class="ico">' + e.icone + '</span><h3>' + esc(e.titre) + '</h3><small>' + esc(e.periode) + '</small><div class="prog"><i style="width:' + (l / ev.length * 100) + '%"></i></div></a>';
       }).join("") + "</div></section>";
 
-    html += '<section class="bloc"><div class="titre-bloc"><div><h2>🗂️ Les grands dossiers du professeur</h2><p>Les Congolais vainqueurs à Tabora et à Saïo, le Zaïre puissance des Grands Lacs, trente ans de guerres au Kivu : enquêtes complètes, sources à l\'appui.</p></div><a class="btn btn-ligne" href="#/dossiers">Tous les dossiers →</a></div><div class="grille large">' + W.DOSSIERS.map(carteDossier).join("") + "</div></section>";
+    html += '<section class="bloc"><div class="titre-bloc"><div><h2>🗂️ Les grands dossiers du professeur</h2><p>Les Congolais vainqueurs à Tabora et à Saïo, le Zaïre puissance des Grands Lacs, trente ans de guerres au Kivu, les Banyamulenge, la résistance des Maï-Maï et des Wazalendo, le bilan des présidents, les agressions subies : enquêtes complètes, sources à l\'appui.</p></div><a class="btn btn-ligne" href="#/dossiers">Tous les dossiers →</a></div><div class="grille large">' + W.DOSSIERS.map(carteDossier).join("") + cartesRubriques() + "</div></section>";
 
     var vitrine = ["okapi", "statue-lumumba", "nyiragongo", "masque-kuba", "bonobo", "fleuve-congo", "os-ishango", "gorilles"].map(function (k) { return PAT[k]; }).filter(Boolean);
     html += '<section class="bloc"><div class="titre-bloc"><div><h2>🏛️ Patrimoine, nature et tourisme</h2><p>Statues et monuments, chefs-d\'œuvre des ancêtres, animaux uniques au monde, volcans et fleuve géant : la beauté du Congo.</p></div><div class="chips"><a class="btn btn-ligne" href="#/patrimoine">🏛️ Patrimoine</a><a class="btn btn-ligne" href="#/richesses">💎 Richesses</a><a class="btn btn-bleu" href="#/tourisme">🧭 Carte touristique</a></div></div><div class="grille">' + vitrine.map(carteTresor).join("") + "</div></section>";
@@ -560,7 +560,7 @@
     return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/personnages">Personnalités</a> › ' + esc(p.nom) + "</div>" +
       bandeau("#1E88E5", p.emoji, esc(p.dates) + " · " + p.cat.map(function (c) { return esc(W.CATEGORIES_PERSONNAGES[c]); }).join(" · "), p.nom, p.role, actionsStd()) +
       '<div class="article" data-lecture><div><div class="recit"><p>' + esc(p.bio) + "</p></div>" + (p.meconnu ? '<div class="encadre saviez"><h3>🌟 Un héros méconnu</h3><p>Cette personnalité est trop peu connue du grand public. Parlez-en autour de vous : la mémoire d\'un peuple se construit aussi avec ceux que l\'on a oubliés.</p></div>' : "") + listeSources(p.refs) + "</div>" +
-      '<aside class="cote">' + figure("", specPersonne(p), p.nom, "portrait", p.emoji) + dossiersDe(id) + (liens.length ? '<div class="encadre"><h3>📖 Dans l\'histoire</h3><div class="chips">' + liens.map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + "</div></div>" : "") +
+      '<aside class="cote">' + figure("", specPersonne(p), p.nom, "portrait", p.emoji) + dossiersDe(id) + ((W.PRESIDENTS || []).some(function (x) { return x.pers === id; }) ? '<div class="encadre dossier-lien"><a href="#/president/' + W.PRESIDENTS.filter(function (x) { return x.pers === id; })[0].id + '" style="--c:#0b3d91"><span>🏛️</span><span><small>Président de la République</small>Son bilan : le bien et le mal faits au pays</span></a></div>' : "") + (liens.length ? '<div class="encadre"><h3>📖 Dans l\'histoire</h3><div class="chips">' + liens.map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + "</div></div>" : "") +
       (lieux.length ? '<div class="encadre"><h3>📍 Lieux associés</h3>' + boutonsLieux(lieux) + "</div>" : "") + allerPlusLoin(p.nom.split(" (")[0] + " histoire Congo", p.nom.split(" (")[0]) + "</aside></div>";
   };
 
@@ -784,9 +784,13 @@
     var pat = W.PATRIMOINE.filter(function (x) { return m([x.titre, x.lieu, x.accroche, x.texte].join(" ")); });
     var sit = W.SITES.filter(function (x) { return m([x.nom, x.lieu, x.texte].join(" ")); });
     var res = W.RESSOURCES.filter(function (x) { return m([x.nom, x.texte].concat(x.lieux.map(function (l) { return l[2]; })).join(" ")); });
-    var n = ev.length + ro.length + pe.length + pr.length + gl.length + dos.length + pat.length + sit.length + res.length;
+    var prs = (W.PRESIDENTS || []).filter(function (x) { return m([x.nom, x.titre, x.resume, x.contexte, x.positif.join(" "), x.negatif.join(" ")].join(" ")); });
+    var ags = (W.AGRESSIONS || []).filter(function (x) { return m([x.nom, x.resume, x.faits.join(" "), x.reconnu].join(" ")); });
+    var n = ev.length + ro.length + pe.length + pr.length + gl.length + dos.length + pat.length + sit.length + res.length + prs.length + ags.length;
     return '<h1>🔎 « ' + esc(q.q) + " » : " + n + " résultat" + (n > 1 ? "s" : "") + "</h1>" + boite +
       (dos.length ? '<section class="bloc"><h2>Grands dossiers</h2><div class="grille large">' + dos.map(carteDossier).join("") + "</div></section>" : "") +
+      (prs.length ? '<section class="bloc"><h2>Présidents</h2><div class="grille">' + prs.map(cartePresident).join("") + "</div></section>" : "") +
+      (ags.length ? '<section class="bloc"><h2>Agressions subies par le Congo</h2><div class="chips">' + ags.map(function (a) { return '<a class="chip" href="#/agressions">' + a.icone + " " + esc(a.nom) + "</a>"; }).join("") + "</div></section>" : "") +
       (ev.length ? '<section class="bloc"><h2>Histoires</h2><div class="grille">' + ev.map(function (e) { return carteEvt(e, true); }).join("") + "</div></section>" : "") +
       (ro.length ? '<section class="bloc"><h2>Royaumes</h2><div class="grille">' + ro.map(carteRoy).join("") + "</div></section>" : "") +
       (pe.length ? '<section class="bloc"><h2>Personnalités</h2><div class="grille">' + pe.map(cartePers).join("") + "</div></section>" : "") +
@@ -812,7 +816,7 @@
   PAGES.dossiers = function () {
     return '<div class="fil"><a href="#/">Accueil</a> › Grands dossiers</div>' +
       bandeau("#3B5B7A", "🗂️", "Enquêtes d'historien, sources à l'appui", "Les grands dossiers de l'histoire du Congo", "Quand un sujet est trop grand pour une seule page, le professeur ouvre un dossier : les faits, les chiffres, les héros, les responsabilités, les cartes et toutes les références.", "") +
-      '<section class="bloc"><div class="grille large">' + W.DOSSIERS.map(carteDossier).join("") + "</div></section>";
+      '<section class="bloc"><div class="grille large">' + W.DOSSIERS.map(carteDossier).join("") + cartesRubriques() + "</div></section>";
   };
   PAGES.dossier = function (id) {
     var d = DOS[id]; if (!d) return introuvable();
@@ -837,6 +841,87 @@
       '<div class="encadre"><h3>🗂️ Les autres dossiers</h3><div class="chips">' + autres.map(function (x) { return '<a class="chip" href="#/dossier/' + x.id + '">' + x.icone + " " + esc(x.titre) + "</a>"; }).join("") + "</div></div></aside></div>";
   };
   PAGES.dossier.apres = function () { activerCarte($("#carte-d")); };
+
+  /* ================================================================
+     LES PRÉSIDENTS : le bien et le mal faits à la nation
+     ================================================================ */
+  var PRES = {}; (W.PRESIDENTS || []).forEach(function (p) { PRES[p.id] = p; });
+  function cartePresident(p) {
+    return '<a class="carte-ui carte-photo pres fade-in" style="--c:' + p.couleur + '" href="#/president/' + p.id + '">' + figure("pres-" + p.id, p.wiki, "", "mini") +
+      '<div class="date">🏛️ ' + esc(p.mandat) + (p.enCours ? ' · <span class="badge">Mandat en cours</span>' : "") + '</div><h3>' + esc(p.nom) + '</h3><p>' + esc(p.titre) + '</p><div class="bilan-mini"><span class="pos">✅ ' + p.positif.length + ' pour la nation</span><span class="neg">❌ ' + p.negatif.length + " torts</span></div></a>";
+  }
+  function frisePresidents(actif) {
+    var t0 = 1960, t1 = 2027;
+    return '<div class="mandats">' + W.PRESIDENTS.map(function (p) {
+      return '<a href="#/president/' + p.id + '" class="' + (p.id === actif ? "on" : "") + '" style="--c:' + p.couleur + ";flex:" + ((p.fin - p.debut) / (t1 - t0) * 100).toFixed(2) + ' 1 0" title="' + esc(p.nom + " · " + p.mandat) + '">' + esc(p.initiales) + "</a>";
+    }).join("") + '</div><div class="mandats-ech"><span>1960</span><span>1980</span><span>2000</span><span>2026</span></div>';
+  }
+  function carteRubrique(href, ill, c, ico, sur, titre, texte) {
+    return '<a class="carte-ui carte-photo fade-in" style="--c:' + c + '" href="' + href + '">' + figure(ill, "", "", "mini") + '<div class="date">' + ico + " " + sur + "</div><h3>" + esc(titre) + "</h3><p>" + esc(texte) + "</p></a>";
+  }
+  function cartesRubriques() {
+    if (!W.PRESIDENTS) return "";
+    return carteRubrique("#/presidents", "presidents", "#0b3d91", "🏛️", "Rubrique · " + W.PRESIDENTS.length + " présidents", "Les présidents : le bien et le mal qu'ils ont fait au pays", "Kasa-Vubu, Mobutu, Laurent-Désiré Kabila, Joseph Kabila, Félix Tshisekedi : réalisations et fautes, faits datés et sources à l'appui.") +
+      carteRubrique("#/agressions", "resistance", "#7f0000", "🛡️", "Rubrique · " + W.AGRESSIONS.length + " agresseurs", "Ceux qui ont fait du mal au Congo", "Négriers, Léopold II, colonisation, guerre froide, mercenaires, armées voisines : les faits, les preuves, les jugements — et les pays amis.");
+  }
+  PAGES.presidents = function () {
+    return '<div class="fil"><a href="#/">Accueil</a> › Présidents</div>' +
+      bandeau("#0b3d91", "🏛️", "1960 – 2026 · cinq chefs de l'État", "Les présidents du Congo : ce qu'ils ont fait pour la nation, et contre elle", "Touchez un portrait : faits datés et sources à l'appui, vous verrez le bien que chaque président a fait à la patrie, le tort qu'il lui a causé, et le jugement du professeur.", actionsStd()) +
+      '<div data-lecture><div class="encadre professeur intro-prof"><h3>🎓 Comment juger un président ?</h3><p>L\'historien ne demande pas si un président était de sa province, de sa tribu ou de son parti. Il pose quatre questions. A-t-il protégé la vie des Congolais ? A-t-il défendu la souveraineté et l\'unité du pays ? A-t-il respecté la Constitution et les libertés ? A-t-il servi le bien commun plutôt que lui-même et ses proches ?</p><p>Chaque président a fait du bien et du mal. Le professeur présente les deux, avec les dates et les sources, puis donne son jugement. À vous de réfléchir et de vous faire votre propre opinion.</p></div>' +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Depuis l\'indépendance, en 1960, le Congo a eu cinq présidents. Chacun a fait de bonnes choses pour le pays, et aussi des erreurs ou des choses graves. Touche le portrait d\'un président pour tout savoir.</p></div></div>' +
+      '<h2 style="margin-top:26px">🕰️ Les mandats sur la ligne du temps</h2>' + frisePresidents() +
+      '<section class="bloc"><div class="grille pres-grille">' + W.PRESIDENTS.map(cartePresident).join("") + "</div></section>" +
+      '<div class="encadre saviez"><h3>💡 Et Patrice Lumumba ?</h3><p>Lumumba n\'a jamais été président : il était le premier Premier ministre du Congo (juin – septembre 1960), c\'est-à-dire le chef du gouvernement, tandis que Joseph Kasa-Vubu était le chef de l\'État. <a href="#/personnage/lumumba">Lire son histoire →</a></p></div>';
+  };
+  PAGES.president = function (id) {
+    var p = PRES[id]; if (!p) return introuvable();
+    var i = W.PRESIDENTS.indexOf(p), prec = W.PRESIDENTS[i - 1], suiv = W.PRESIDENTS[i + 1];
+    var evs = p.evts.map(function (k) { return EVT[k]; }).filter(Boolean).sort(function (a, b) { return a.annee - b.annee; });
+    function liste(l) { return "<ul>" + l.map(function (x) { return "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>"; }).join("") + "</ul>"; }
+    var pe = PERS[p.pers];
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/presidents">Présidents</a> › ' + esc(p.nom) + "</div>" +
+      bandeau(p.couleur, "🏛️", "Président de la République · " + esc(p.mandat) + (p.enCours ? " · bilan provisoire" : ""), p.nom, p.titre, actionsStd()) +
+      frisePresidents(id) +
+      '<div class="article" style="--c:' + p.couleur + '" data-lecture><div>' +
+      '<p class="accroche-evt">' + esc(p.resume) + "</p>" +
+      '<div class="encadre professeur"><h3>📜 Le contexte</h3><p>' + esc(p.contexte) + "</p></div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(p.enfants) + "</p></div>" +
+      tuiles(p.chiffres, p.couleur) +
+      '<div class="bilan"><div class="col pos"><h3>✅ Ce qu\'il a fait pour la nation</h3>' + liste(p.positif) + '</div><div class="col neg"><h3>❌ Ce qui a fait du tort au pays</h3>' + liste(p.negatif) + "</div></div>" +
+      '<div class="encadre debat"><h3>⚖️ Le jugement du professeur</h3><p>' + esc(p.verdict) + "</p></div>" +
+      (evs.length ? '<h2 style="margin-top:28px">📖 Les grandes histoires de son époque</h2><div class="chrono">' + evs.map(function (e) { return '<div class="item" style="--c:' + ERA[e.epoque].couleur + '">' + carteEvt(e) + "</div>"; }).join("") + "</div>" : "") +
+      listeSources(p.refs) +
+      '<div class="navpages">' + (prec ? '<a class="btn btn-ligne" href="#/president/' + prec.id + '">← ' + esc(prec.nom) + "</a>" : "<span></span>") + (suiv ? '<a class="btn btn-ligne" href="#/president/' + suiv.id + '">' + esc(suiv.nom) + " →</a>" : "") + "</div></div>" +
+      '<aside class="cote">' + figure("pres-" + p.id, p.wiki, p.nom + " · " + p.mandat, "pres-fig") +
+      (pe ? '<div class="encadre"><h3>👤 Sa biographie</h3><div class="chips"><a class="chip" href="#/personnage/' + pe.id + '">' + pe.emoji + " " + esc(pe.nom) + "</a></div></div>" : "") +
+      '<div class="encadre"><h3>🏛️ Les autres présidents</h3><div class="chips">' + W.PRESIDENTS.filter(function (x) { return x.id !== id; }).map(function (x) { return '<a class="chip" href="#/president/' + x.id + '">' + esc(x.nom) + " · " + esc(x.mandat) + "</a>"; }).join("") + "</div></div>" +
+      allerPlusLoin(p.nom + " bilan président Congo histoire", p.nom) + "</aside></div>";
+  };
+
+  /* ================================================================
+     LES AGRESSIONS SUBIES PAR LE CONGO
+     ================================================================ */
+  PAGES.agressions = function () {
+    var ag = W.AGRESSIONS || [];
+    return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/dossiers">Grands dossiers</a> › Agressions</div>' +
+      bandeau("#7f0000", "🛡️", "Mémoire et justice · du XVIᵉ siècle à 2026", "Ceux qui ont fait du mal au Congo", "Négriers, colonisateurs, ingérences de la guerre froide, mercenaires, armées voisines : qui a agressé le peuple congolais, quand, avec quelles preuves ? Et qui l'a aidé ?", actionsStd()) +
+      '<div class="article" style="--c:#7f0000" data-lecture><div>' +
+      '<div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur</h3><p>Chers élèves, un peuple qui ne connaît pas ceux qui l\'ont blessé risque d\'être blessé encore. Voici, faits et preuves à l\'appui, les principales agressions subies par le Congo depuis cinq siècles : la traite des esclaves, le régime de Léopold II, la colonisation belge, les ingérences de la guerre froide, les mercenaires, puis les invasions et les rébellions soutenues par des pays voisins depuis 1996.</p><p>Le professeur pose trois règles. Un : ce sont des gouvernements, des armées, des marchands et des chefs de guerre qui ont fait du mal au Congo, jamais des peuples entiers ; les Rwandais, les Ougandais, les Burundais, les Belges ou les Portugais d\'aujourd\'hui ne sont pas coupables des crimes de leurs dirigeants. Deux : on n\'accuse qu\'avec des preuves — jugements, rapports de l\'ONU, archives. Trois : la haine est l\'arme de ceux qui veulent la guerre ; la vérité, la justice et la mémoire sont les armes de ceux qui veulent la paix.</p></div>' +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans son histoire, le Congo a été attaqué et pillé plusieurs fois : par des marchands d\'esclaves, par des colonisateurs, puis par les armées de pays voisins. Mais d\'autres pays l\'ont aidé. Il ne faut jamais détester un peuple : il faut connaître la vérité et réclamer la justice.</p></div>' +
+      tuiles([["≈ 5,7 millions", "captifs embarqués d'Afrique centrale de l'Ouest (traite atlantique)"], ["325 millions $", "de réparations dues par l'Ouganda (CIJ, 2022)"], ["617", "incidents graves recensés de 1993 à 2003 (rapport Mapping de l'ONU)"], ["3 000 à 4 000", "soldats rwandais au Congo en 2024, selon les experts de l'ONU"]], "#7f0000") +
+      '<div class="chips sous-nav">' + ag.map(function (a) { return '<button class="chip" data-action="aller" data-cible="#ag-' + a.id + '">' + a.icone + " " + esc(a.nom) + "</button>"; }).join("") + "</div>" +
+      ag.map(function (a) {
+        var ls = a.evts.map(lien).filter(Boolean);
+        return '<section class="agresseur" id="ag-' + a.id + '" style="--c:' + a.couleur + '"><header><span class="ico">' + a.icone + "</span><div><small>" + esc(a.periode) + "</small><h2>" + esc(a.nom) + '</h2></div></header><p class="accroche-evt">' + esc(a.resume) + '</p><ul class="faits">' +
+          a.faits.map(function (f) { return "<li><b>" + esc(f[0]) + "</b>" + esc(f[1]) + "</li>"; }).join("") + '</ul><div class="encadre saviez"><h3>⚖️ Reconnaissance et justice</h3><p>' + esc(a.reconnu) + "</p></div>" +
+          (ls.length ? '<div class="chips">' + ls.map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + "</div>" : "") + sourcesCourtes(a.refs) + "</section>";
+      }).join("") +
+      '<h2 style="margin-top:30px">🤝 Ceux qui ont aidé le Congo</h2><div class="grille">' + W.ALLIES.map(function (x) { return '<div class="carte-ui allie"><div class="pastille">' + x[0] + "</div><h3>" + esc(x[1]) + "</h3><p>" + esc(x[2]) + "</p></div>"; }).join("") + "</div>" +
+      '<div class="encadre pourquoi"><h3>⚠️ Et les complices congolais ?</h3><p>Chaque agression a trouvé des complices à l\'intérieur : chefs qui vendaient des captifs, collaborateurs du régime colonial, politiciens et officiers qui ont servi des armées étrangères ou pillé leur propre pays. Les juges ont commencé à les nommer. <a href="#/evenement/justice-trahison">Lire « Trahisons et justice » →</a></p></div></div>' +
+      '<aside class="cote">' + figure("resistance", "", "Défendre la patrie, protéger le peuple", "", "🛡️") +
+      '<div class="encadre"><h3>🗂️ Pour aller plus loin</h3><div class="chips"><a class="chip" href="#/dossier/kivu">🔥 Le Kivu : 30 ans de guerres</a><a class="chip" href="#/dossier/resistance">✊ La résistance du peuple congolais</a><a class="chip" href="#/dossier/banyamulenge">⛰️ Les Banyamulenge</a><a class="chip" href="#/presidents">🏛️ Le bilan des présidents</a></div></div>' +
+      allerPlusLoin("agressions contre le Congo histoire Rwanda Ouganda Léopold II documentaire", "histoire de la RDC") + "</aside></div>";
+  };
 
   /* ================================================================
      PATRIMOINE : statues, monuments, arts, faune, nature
@@ -1026,7 +1111,7 @@
     main.innerHTML = page(arg, q);
     if (page.apres) page.apres(arg, q);
     chargerPhotos(main);
-    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers" };
+    var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers" };
     var actif = "#/" + (nom === "accueil" ? "" : PARENT[nom] || nom);
     $$(".nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === actif); });
     $(".nav").classList.remove("ouvert");
