@@ -1219,13 +1219,14 @@
       '<div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur</h3><p>Chers élèves, un peuple qui ne connaît pas ceux qui l\'ont blessé risque d\'être blessé encore. Voici, faits et preuves à l\'appui, les principales agressions subies par le Congo depuis cinq siècles : la traite des esclaves, le régime de Léopold II, la colonisation belge, les ingérences de la guerre froide, les mercenaires, puis les invasions et les rébellions soutenues par des pays voisins depuis 1996.</p><p>Le professeur pose trois règles. Un : ce sont des gouvernements, des armées, des marchands et des chefs de guerre qui ont fait du mal au Congo, jamais des peuples entiers ; les Rwandais, les Ougandais, les Burundais, les Belges ou les Portugais d\'aujourd\'hui ne sont pas coupables des crimes de leurs dirigeants. Deux : on n\'accuse qu\'avec des preuves — jugements, rapports de l\'ONU, archives. Trois : la haine est l\'arme de ceux qui veulent la guerre ; la vérité, la justice et la mémoire sont les armes de ceux qui veulent la paix.</p></div>' +
       '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans son histoire, le Congo a été attaqué et pillé plusieurs fois : par des marchands d\'esclaves, par des colonisateurs, puis par les armées de pays voisins. Mais d\'autres pays l\'ont aidé. Il ne faut jamais détester un peuple : il faut connaître la vérité et réclamer la justice.</p></div>' +
       tuiles([["≈ 5,7 millions", "captifs embarqués d'Afrique centrale de l'Ouest (traite atlantique)"], ["325 millions $", "de réparations dues par l'Ouganda (CIJ, 2022)"], ["617", "incidents graves recensés de 1993 à 2003 (rapport Mapping de l'ONU)"], ["3 000 à 4 000", "soldats rwandais au Congo en 2024, selon les experts de l'ONU"]], "#7f0000") +
-      '<div class="chips sous-nav">' + ag.map(function (a) { return '<button class="chip" data-action="aller" data-cible="#ag-' + a.id + '">' + a.icone + " " + esc(a.nom) + "</button>"; }).join("") + "</div>" +
+      '<div class="chips sous-nav">' + ag.map(function (a) { return '<button class="chip" data-action="aller" data-cible="#ag-' + a.id + '">' + a.icone + " " + esc(a.nom) + "</button>"; }).join("") + '<button class="chip" data-action="aller" data-cible="#ag-bilans">🔥 Les bilans des morts</button></div>' +
       ag.map(function (a) {
         var ls = a.evts.map(lien).filter(Boolean);
         return '<section class="agresseur" id="ag-' + a.id + '" style="--c:' + a.couleur + '"><header><span class="ico">' + a.icone + "</span><div><small>" + esc(a.periode) + "</small><h2>" + esc(a.nom) + '</h2></div></header><p class="accroche-evt">' + esc(a.resume) + '</p><ul class="faits">' +
           a.faits.map(function (f) { return "<li><b>" + esc(f[0]) + "</b>" + esc(f[1]) + "</li>"; }).join("") + '</ul><div class="encadre saviez"><h3>⚖️ Reconnaissance et justice</h3><p>' + esc(a.reconnu) + "</p></div>" +
           (ls.length ? '<div class="chips">' + ls.map(function (l) { return '<a class="chip" href="' + l.href + '">' + l.icone + " " + esc(l.titre) + "</a>"; }).join("") + "</div>" : "") + sourcesCourtes(a.refs) + "</section>";
       }).join("") +
+      blocBilans("ag-bilans") +
       '<h2 style="margin-top:30px">🤝 Ceux qui ont aidé le Congo</h2><div class="grille">' + W.ALLIES.map(function (x) { return '<div class="carte-ui allie"><div class="pastille">' + x[0] + "</div><h3>" + esc(x[1]) + "</h3><p>" + esc(x[2]) + "</p></div>"; }).join("") + "</div>" +
       '<div class="encadre pourquoi"><h3>⚠️ Et les complices congolais ?</h3><p>Chaque agression a trouvé des complices à l\'intérieur : chefs qui vendaient des captifs, collaborateurs du régime colonial, politiciens et officiers qui ont servi des armées étrangères ou pillé leur propre pays. Les juges ont commencé à les nommer. <a href="#/evenement/justice-trahison">Lire « Trahisons et justice » →</a></p></div></div>' +
       '<aside class="cote">' + figure("resistance", "", "Défendre la patrie, protéger le peuple", "", "🛡️") +
@@ -1394,7 +1395,7 @@
       '<div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Morts</th><th>Victimes</th><th>Auteurs</th><th>Source</th></tr></thead><tbody>' +
       W.AUTRES_MASSACRES.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + esc(m[1]) + "</td><td><b>" + esc(m[2]) + "</b></td><td>" + esc(m[3]) + "</td><td>" + esc(m[4]) + "</td><td>" + sourcesCourtes([m[5]]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div class="encadre debat"><h3>⚖️ Une mise en garde du professeur</h3><p>Ce n\'est pas une compétition entre les morts. Les Banyamulenge tués à Baraka en 1996 ou à Gatumba en 2004 sont des victimes aussi précieuses que les autres. La méthode a ses limites : ce sont les massacres les plus meurtriers parmi les 617 crimes du rapport, et le nombre des victimes est un minimum. Mais une conclusion est solide : <b>il est faux de dire qu\'une seule communauté souffre au Congo</b>. Nous jugeons des actes, jamais un peuple entier.</p></div>' +
-      '<div class="chips"><a class="chip" href="#/dossier/banyamulenge">⛰️ Le dossier des Banyamulenge</a><a class="chip" href="#/nationalite">📜 Les lois de nationalité</a><a class="chip" href="#/wazalendo">🗺️ Les Wazalendo</a></div>' +
+      '<div class="chips"><a class="chip" href="#/dossier/banyamulenge">⛰️ Le dossier des Banyamulenge</a><a class="chip" href="#/nationalite">📜 Les lois de nationalité</a><a class="chip" href="#/wazalendo">🗺️ Les Wazalendo</a><a class="chip" href="#/wazalendo?v=bilans">🔥 Les morts causés par les armées étrangères</a></div>' +
       sourcesCourtes(["mapping_fr", "irc2008", "goe2025w", "hrw2004", "kishishe2022", "kasai2017"]) + "</section>";
   }
 
@@ -1520,6 +1521,39 @@
      LES WAZALENDO : pourquoi des jeunes ont pris les armes + carte
      ================================================================ */
   function sitesTerr(z) { return (W.MAPPING ? W.MAPPING.sites : []).filter(function (s) { return z.terr.some(function (t) { return s.terr.indexOf(t) === 0; }); }); }
+  /* Les auteurs des massacres, en clair (abréviations du rapport Mapping) */
+  var AUTEURS_CLAIR = { APR: "armée rwandaise (APR)", AFDL: "AFDL", ANC: "RCD-Goma (ANC)", FAB: "armée burundaise (FAB)", UPDF: "armée ougandaise (UPDF)", FAZ: "armée zaïroise (FAZ)", FAC: "armée congolaise (FAC)", FRD: "FRD", FRPI: "FRPI", FNI: "FNI", UPC: "UPC", APC: "APC" };
+  function auteursCourts(ss) {
+    var vus = {}, l = [];
+    ss.forEach(function (s) { s.auteurs.split(/,\s*|\s+et\s+|\/|\s+avec\s+/).forEach(function (t) { t = t.trim(); var k = (t.match(/^[A-Z][A-Z-]+/) || [t])[0]; var lab = AUTEURS_CLAIR[k] || t; if (lab && !vus[lab]) { vus[lab] = 1; l.push(lab); } }); });
+    return l.join(", ");
+  }
+  /* Massacres du rapport Mapping où une armée étrangère est mise en cause */
+  function bilanMapping() {
+    var M = W.MAPPING; if (!M) return null;
+    var re = /\bAPR\b|UPDF|\bFAB\b/, ss = M.sites.filter(function (s) { return re.test(s.auteurs) && s.n; });
+    var par = {}, ordre = [];
+    ss.forEach(function (s) { if (!par[s.auteurs]) { par[s.auteurs] = []; ordre.push(s.auteurs); } par[s.auteurs].push(s); });
+    ordre.sort(function (a, b) { return sommeN(par[b]) - sommeN(par[a]); });
+    return { n: sommeN(ss), tot: sommeN(M.sites), nb: ss.length, par: par, ordre: ordre };
+  }
+  function blocBilans(id) {
+    var B = W.BILANS_AGRESSEURS; if (!B) return "";
+    var bm = bilanMapping(), pc = bm ? Math.round(bm.n / bm.tot * 100) : 0;
+    function ligne(r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td><b>" + esc(r[2]) + "</b></td><td>" + esc(r[3]) + " " + sourcesCourtes(r[4]) + "</td></tr>"; }
+    var tete = '<div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Morts</th><th>Ce qui s\'est passé · source</th></tr></thead><tbody>';
+    return '<section class="bloc bilans" id="' + id + '"><h2>🔥 Les morts causés par les armées étrangères et leurs alliés</h2><p>' + esc(B.intro) + "</p>" +
+      tuiles([[bm ? nf(bm.n) + "+" : "—", "morts au minimum dans les " + (bm ? bm.nb : 0) + " massacres du rapport Mapping où l'armée rwandaise est mise en cause, soit " + pc + " % des morts de la carte (1996-2003)"], ["10 000 – 15 000", "morts dont l'Ouganda doit réparation (Cour internationale de justice, 2022)"], ["≥ 319", "civils tués par le M23 et des soldats rwandais en juillet 2025 (ONU)"], ["≈ 3 000", "morts lors de la prise de Goma par l'AFC/M23 et l'armée rwandaise (2025)"]], "#7f0000") +
+      B.groupes.map(function (g) {
+        var tab = "";
+        if (g.mapping && bm) tab = "<h4>📕 Le rapport Mapping de l'ONU (1993-2003) : les massacres où une armée étrangère est mise en cause</h4>" + '<div class="table-wrap"><table class="tableau"><thead><tr><th>Auteurs désignés par l\'ONU</th><th>Massacres</th><th>Morts au minimum</th></tr></thead><tbody>' +
+          bm.ordre.map(function (a) { var l = bm.par[a]; return "<tr><td>" + esc(auteursCourts(l)) + "</td><td>" + l.map(function (s) { return '<a href="#/mapping?s=' + s.id + '">' + esc(s.villages.split(/[,;(]/)[0].trim()) + "</a>"; }).join(", ") + "</td><td><b>" + nf(sommeN(l)) + "</b></td></tr>"; }).join("") +
+          "<tr><td><b>Total</b></td><td>" + bm.nb + " massacres</td><td><b>" + nf(bm.n) + "</b> sur " + nf(bm.tot) + " (" + pc + " %)</td></tr></tbody></table></div>" + sourcesCourtes(["mapping_fr"]);
+        return '<div class="bilan-groupe" style="--c:' + g.couleur + '"><h3>' + g.ico + " " + esc(g.nom) + "</h3><p>" + esc(g.qui) + "</p>" + tab + (g.lignes.length ? tete + g.lignes.map(ligne).join("") + "</tbody></table></div>" : "") + "</div>";
+      }).join("") +
+      '<div class="encadre debat"><h3>⚖️ Comment lire ces chiffres</h3><ul class="puces">' + B.prudence.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + sourcesCourtes(["irc2008"]) + "</div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>' + esc(B.enfants) + "</p></div></section>";
+  }
   PAGES.wazalendo = function (_, q) {
     var Z = W.WAZALENDO; if (!Z) return introuvable();
     var sel = Z.zones.filter(function (z) { return z.id === q.z; })[0];
@@ -1527,16 +1561,16 @@
       var ss = sitesTerr(z), n = sommeN(ss);
       return '<article class="wz-panneau" id="wz-' + z.id + '"><div class="wz-tete">' + figure("kivu", z.wiki, "Territoire de " + z.nom + " (" + z.prov + ")", "", "📍") +
         "<div><p class=\"date\">📍 " + esc(z.prov) + "</p><h3>Territoire de " + esc(z.nom) + "</h3><p>" + esc(z.texte) + "</p>" +
-        (n ? '<p class="wz-morts">🕯️ <b>' + nf(n) + "</b> morts au minimum dans " + ss.length + " massacres documentés par l'ONU entre 1993 et 2003</p>" : "") + "</div></div>" +
+        (n ? '<p class="wz-morts">🕯️ <b>' + nf(n) + "</b> victimes au minimum dans " + ss.length + " massacres commis dans ce territoire entre 1993 et 2003 (rapport Mapping de l'ONU). Auteurs : " + esc(auteursCourts(ss)) + ".</p>" : "") + "</div></div>" +
         "<h4>✊ Les groupes et leurs chefs (selon les rapports cités)</h4><ul class=\"puces\">" + z.groupes.map(function (g) { return "<li><b>" + esc(g[0]) + "</b> — " + esc(g[1]) + " " + sourcesCourtes([g[2]]) + "</li>"; }).join("") + "</ul>" +
-        (ss.length || z.morts.length ? '<h4>🕯️ Les morts qui ont endeuillé ce territoire</h4><div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Morts</th><th>Auteurs</th></tr></thead><tbody>' +
+        (ss.length || z.morts.length ? '<h4>🕯️ Les victimes des massacres dans ce territoire, et leurs auteurs</h4><p class="note-limite">Ces morts ne sont pas causés par les Wazalendo : la colonne « Auteurs » donne les responsables désignés par l\'ONU et par les enquêtes citées.</p><div class="table-wrap"><table class="tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Victimes</th><th>Auteurs</th></tr></thead><tbody>' +
           ss.map(function (s) { return '<tr><td>' + esc(s.date) + '</td><td><a href="#/mapping?s=' + s.id + '">' + esc(s.villages) + "</a></td><td><b>" + (s.n ? nf(s.n) : "—") + "</b> " + (s.n ? "" : "<small>" + esc(s.vict) + "</small>") + "</td><td>" + esc(s.auteurs) + "</td></tr>"; }).join("") +
           z.morts.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + esc(m[1]) + "</td><td><b>" + esc(m[2]) + "</b></td><td>" + esc(m[3]) + " " + sourcesCourtes([m[4]]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") +
         '<div class="chips"><a class="chip carte-chip" href="' + lienCarte(z.c[0], z.c[1], z.nom) + '">🗺️ Le territoire sur la grande carte</a><a class="chip" target="_blank" rel="noopener" href="' + urlYT("Wazalendo " + z.nom) + '">▶️ Reportages vidéo ↗</a><a class="chip" target="_blank" rel="noopener" href="' + urlCommons(z.nom + " " + z.prov) + '">📷 Photos ↗</a></div></article>';
     }
     return '<div class="fil"><a href="#/">Accueil</a> › <a href="#/dossier/resistance">La résistance</a> › Les Wazalendo</div>' +
       bandeau("#1B5E20", "✊", "Nord-Kivu · Sud-Kivu · depuis 2022 · racines depuis 1996", "Les Wazalendo : pourquoi des jeunes de l'Est ont pris les armes", "Des enfants nés pendant la guerre ont grandi sans père ni mère. Quand ils ont demandé où étaient leurs parents, on leur a répondu : tués par les agresseurs. Voici leur histoire, territoire par territoire, avec les chiffres, les noms et les preuves.",
-        '<button class="btn btn-jaune" data-action="aller" data-cible="#wz-carte-bloc">🗺️ La carte des Wazalendo</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-declarations">🎙️ Ce qu\'ont dit les dirigeants</button>' + (Z.distinction ? '<button class="btn btn-blanc" data-action="aller" data-cible="#wz-distinction">🔎 Maï-Maï ou Wazalendo ?</button>' : "") + actionsStd()) +
+        '<button class="btn btn-jaune" data-action="aller" data-cible="#wz-carte-bloc">🗺️ La carte des Wazalendo</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-declarations">🎙️ Ce qu\'ont dit les dirigeants</button><button class="btn btn-blanc" data-action="aller" data-cible="#wz-bilans">🔥 Les morts causés par les agresseurs</button>' + (Z.distinction ? '<button class="btn btn-blanc" data-action="aller" data-cible="#wz-distinction">🔎 Maï-Maï ou Wazalendo ?</button>' : "") + actionsStd()) +
       tuiles(Z.chiffres, "#1B5E20") +
       '<div data-lecture><section class="bloc article"><div><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : une génération née dans la guerre</h3>' +
       "<p>Chers élèves, la guerre de l'Est dure depuis plus de trente ans. Un enfant né à Rutshuru en 1996, à Kasika en 1998 ou à Shabunda en 2005 a aujourd'hui entre 20 et 30 ans. Beaucoup de ces jeunes n'ont jamais connu leurs parents. Ils ont grandi dans des camps de déplacés, dans la pauvreté, sans école, en entendant toujours la même réponse : « ton père, ta mère, tes frères ont été tués par ceux qui sont venus avec des fusils ».</p>" +
@@ -1545,11 +1579,12 @@
       '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Un vrai patriote protège tous les habitants, de toutes les tribus.</p></div></div>' +
       '<aside class="cote">' + figure("resistance", "fr:Wazalendo;en:Wazalendo", "Les Wazalendo, « les patriotes »") + "</aside></section>" +
       '<section class="bloc"><h2>🕯️ De massacre en massacre : la chaîne qui pousse les jeunes à s\'armer</h2><ul class="frise-liste">' + Z.chaine.map(function (c) { return "<li><b>" + esc(c[0]) + " · " + esc(c[1]) + "</b> " + esc(c[2]) + " " + sourcesCourtes([c[3]]) + "</li>"; }).join("") + "</ul></section>" +
+      blocBilans("wz-bilans") +
       (Z.distinction ? '<section class="bloc" id="wz-distinction"><h2>🔎 Maï-Maï ou Wazalendo ? Ne pas confondre</h2><p>' + esc(Z.distinction.intro) + '</p><div class="table-wrap"><table class="tableau"><thead><tr><th></th><th>💧 Maï-Maï</th><th>🇨🇩 Wazalendo</th></tr></thead><tbody>' + Z.distinction.lignes.map(function (l) { return "<tr><td><b>" + esc(l[0]) + "</b></td><td>" + esc(l[1]) + "</td><td>" + esc(l[2]) + "</td></tr>"; }).join("") + '</tbody></table></div><div class="encadre saviez"><h3>⚖️ La frontière légale</h3><p>' + esc(Z.distinction.attention) + "</p></div>" + sourcesCourtes(Z.distinction.refs) + "</section>" : "") +
-      '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et le nombre de morts qui ont endeuillé ses villages.</p></div></div>' +
+      '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et les victimes des massacres commis dans ses villages, avec le nom de leurs auteurs.</p></div></div>' +
       '<div class="chips">' + Z.zones.map(function (z) { return '<a class="chip' + (sel === z ? " on" : "") + '" href="#/wazalendo?z=' + z.id + '">📍 ' + esc(z.nom) + "</a>"; }).join("") + '</div><div id="wz-carte" style="margin-top:12px"></div>' +
       (sel ? panneau(sel) : '<p class="vide">👆 Choisissez un territoire sur la carte ou dans la liste.</p>') + "</section>" +
-      '<section class="bloc"><h2>📋 Tous les territoires</h2><div class="grille">' + Z.zones.map(function (z) { var n = sommeN(sitesTerr(z)); return '<a class="carte-ui" style="--c:#1B5E20" href="#/wazalendo?z=' + z.id + '"><div class="date">📍 ' + esc(z.prov) + "</div><h3>" + esc(z.nom) + "</h3><p>" + z.groupes.map(function (g) { return esc(g[0].split(" (")[0]); }).join(" · ") + "</p>" + (n ? '<p class="date">🕯️ ' + nf(n) + " morts documentés (1993-2003)</p>" : "") + "</a>"; }).join("") + "</div></section>" +
+      '<section class="bloc"><h2>📋 Tous les territoires</h2><div class="grille">' + Z.zones.map(function (z) { var n = sommeN(sitesTerr(z)); return '<a class="carte-ui" style="--c:#1B5E20" href="#/wazalendo?z=' + z.id + '"><div class="date">📍 ' + esc(z.prov) + "</div><h3>" + esc(z.nom) + "</h3><p>" + z.groupes.map(function (g) { return esc(g[0].split(" (")[0]); }).join(" · ") + "</p>" + (n ? '<p class="date">🕯️ ' + nf(n) + " victimes de massacres (1993-2003) · auteurs : " + esc(auteursCourts(sitesTerr(z))) + "</p>" : "") + "</a>"; }).join("") + "</div></section>" +
       '<section class="bloc" id="wz-declarations"><h2>🎙️ Ce qu\'ont dit et décidé les dirigeants du Congo</h2>' + Z.declarations.map(function (d) {
         return '<div class="encadre pourquoi"><h3>' + esc(d.qui) + "</h3><p class=\"date\">📅 " + esc(d.quand) + " · " + esc(d.ou) + "</p><p>" + esc(d.quoi) + "</p>" + sourcesCourtes(d.refs) + '<div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + urlYT(d.yt) + '">▶️ Voir la déclaration en vidéo ↗</a></div></div>';
       }).join("") + "</section>" +
@@ -1566,7 +1601,7 @@
     var pts = Z.zones.map(function (z) { var n = sommeN(sitesTerr(z)); return { lat: z.c[0], lon: z.c[1], label: z.nom, href: "#/wazalendo?z=" + z.id, color: z.id === q.z ? "#F9A825" : "#1B5E20", r: 1.3 + Math.min(1.6, Math.sqrt(n) / 30) }; });
     $("#wz-carte").innerHTML = blocCarte({ points: pts, id: "carte-wz" }, "✊ Les territoires où combattent les Wazalendo — touchez un point.");
     activerCarte($("#carte-wz"));
-    if (q.z) setTimeout(function () { var el = $("#wz-" + q.z); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+    if (q.z || q.v) setTimeout(function () { var el = $(q.z ? "#wz-" + q.z : "#wz-" + q.v); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
   };
 
   /* ================================================================

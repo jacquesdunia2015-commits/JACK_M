@@ -631,3 +631,10 @@ button.chip { cursor: pointer; font-family: inherit; }
 .lieu-choisi { border-left: 6px solid #F7D618; }
 .carte-polys .pays-ter { fill: var(--terre); stroke: #b08a4a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 @media (max-width: 480px) { .globe-rdc { width: 26px; height: 30px; margin: 0 -4px; perspective: 160px; } .globe-tour { width: 26px; height: 26px; } }
+
+/* ---------- Bilans des morts par auteur ---------- */
+.bilan-groupe { border-left: 5px solid var(--c, #7f0000); background: #fff; border-radius: 10px; padding: 12px 16px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.bilan-groupe h3 { margin: 0 0 6px; color: var(--c, #7f0000); }
+.bilan-groupe h4 { margin: 12px 0 6px; }
+.bilan-groupe td a { white-space: nowrap; }
+[data-theme="sombre"] .bilan-groupe { background: rgba(255,255,255,.04); }

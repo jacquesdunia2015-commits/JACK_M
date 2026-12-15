@@ -293,6 +293,124 @@
     { q: "Qui a tué Lumumba ?", k: "assassinat lumumba qui a tue responsables 1961", r: "Lumumba a été livré au Katanga sécessionniste et exécuté le 17 janvier 1961 par des gendarmes katangais, en présence d'officiers belges. En 2001, une commission parlementaire belge a reconnu la « responsabilité morale » de la Belgique ; la CIA avait aussi projeté de l'éliminer.", h: "#/evenement/lumumba-assassinat", refs: ["commission2001"] },
     { q: "Pourquoi le Congo est-il appelé un scandale géologique ?", k: "scandale geologique minerais richesses pourquoi", r: "Parce que son sous-sol contient presque tous les minerais : cobalt, cuivre, coltan, or, diamant, lithium, uranium, étain… Ces richesses ont aussi attiré les convoitises et financé des guerres.", h: "#/richesses" }
   ];
+
+  /* ------------------------------------------------------------------
+     5. LES MORTS CAUSÉS PAR LES ARMÉES ÉTRANGÈRES ET LEURS ALLIÉS
+     Chaque ligne vient d'une source citée ; un chiffre officiel d'une
+     partie au conflit est signalé comme tel. Les sommes du rapport
+     Mapping sont calculées dans app.js à partir de W.MAPPING.sites.
+     ------------------------------------------------------------------ */
+  var refsB = {
+    cij2022b: "Cour internationale de justice. Activités armées sur le territoire du Congo (RDC c. Ouganda), arrêt sur les réparations, 9 février 2022 : entre 10 000 et 15 000 morts dont l'Ouganda doit réparation ; 225 millions de dollars pour les dommages aux personnes (ONU Info, 9 février 2022).",
+    hrw2024mug: "Human Rights Watch. « DR Congo: Rwandan Forces, M23 Rebels Shell Civilians », 26 septembre 2024 (camps de Mugunga et du Lac Vert, 3 mai 2024).",
+    ohchr2025bk: "HCDH (porte-parole Ravina Shamdasani). Point de presse du 18 février 2025 : exécutions sommaires d'enfants par le M23 à Bukavu confirmées (ONU Info).",
+    ohchr2025r: "HCDH. Le Haut-Commissaire Volker Türk informe le Conseil des droits de l'homme sur le Nord et le Sud-Kivu, 6 août 2025 : au moins 319 civils tués par le M23, avec l'appui de membres de la RDF, du 9 au 21 juillet 2025 dans quatre villages du territoire de Rutshuru (ReliefWeb ; Al Jazeera, 6 août 2025).",
+    hrw2025m23: "Human Rights Watch. « RD Congo : le M23 a commis des massacres près du parc national des Virunga », 20 août 2025.",
+    hrw2026uv: "Human Rights Watch. « We Are Civilians » : meurtres, violences sexuelles et enlèvements commis par le M23 et les forces rwandaises à Uvira, 14 mai 2026.",
+    aljaz2025sk: "Al Jazeera. « Over 400 civilians killed in eastern DR Congo as US peace deal falters », 11 décembre 2025 (bilan des autorités provinciales du Sud-Kivu).",
+    hrw2026m23: "Human Rights Watch. « Death Was Everywhere » : détentions arbitraires, meurtres et recrutement forcé par le M23 et les Forces rwandaises de défense, 10 juin 2026 (78 pages, 102 anciens détenus interrogés).",
+    un2015adf: "BCNUDH (ONU). Rapport public sur les violations commises par les ADF dans le territoire de Beni, octobre – décembre 2014, mai 2015 (ONU Info, 13 mai 2015).",
+    adfkomanda2025: "Al Jazeera (d'après Reuters et la MONUSCO). « At least 38 killed in church attack in eastern DR Congo », 27 juillet 2025 ; Human Rights Watch, 6 août 2025.",
+    adfntoyo2025: "Al Jazeera. « At least 60 people killed in DRC after ISIL-linked attack on funeral », 9 septembre 2025.",
+    hrw2009fd: "Human Rights Watch. « RD Congo : augmentation massive du nombre d'attaques contre les populations civiles », 2 juillet 2009 (Busurungi, et au moins 403 civils tués par les FDLR depuis janvier 2009).",
+    gatumba2023: "Al Jazeera, d'après le gouvernement du Burundi. « Rebel attack in western Burundi kills at least 20 », 23 décembre 2023 ; revendication de RED-Tabara (Africanews, 23 décembre 2023)."
+  };
+  Object.keys(refsB).forEach(function (k) { R[k] = refsB[k]; });
+  RL.cij2022b = "https://news.un.org/en/story/2022/02/1111612";
+  RL.hrw2024mug = "https://www.hrw.org/news/2024/09/26/dr-congo-rwandan-forces-m23-rebels-shell-civilians";
+  RL.ohchr2025bk = "https://news.un.org/en/story/2025/02/1160231";
+  RL.ohchr2025r = "https://reliefweb.int/report/democratic-republic-congo/hc-turk-updates-council-situation-north-and-south-kivu-provinces-democratic-republic-congo";
+  RL.hrw2025m23 = "https://www.hrw.org/fr/news/2025/08/20/rd-congo-le-m23-a-commis-des-massacres-pres-du-parc-national-des-virunga";
+  RL.hrw2026uv = "https://www.hrw.org/news/2026/05/14/dr-congo-m23-rebels-commit-atrocities-in-eastern-city";
+  RL.aljaz2025sk = "https://www.aljazeera.com/news/2025/12/11/over-400-civilians-killed-in-eastern-dr-congo-as-us-peace-deal-falters";
+  RL.hrw2026m23 = "https://www.hrw.org/report/2026/06/10/death-was-everywhere/arbitrary-detention-killings-and-forced-recruitment-by-the";
+  RL.un2015adf = "https://news.un.org/en/story/2015/05/498662";
+  RL.adfkomanda2025 = "https://www.aljazeera.com/news/2025/7/27/at-least-38-killed-in-church-attack-in-eastern-dr-congo";
+  RL.adfntoyo2025 = "https://www.aljazeera.com/news/2025/9/9/at-least-60-people-killed-in-drc-after-isil-linked-attack-on-funeral";
+  RL.hrw2009fd = "https://www.hrw.org/fr/news/2009/07/02/rd-congo-augmentation-massive-du-nombre-dattaques-contre-les-populations-civiles";
+  RL.gatumba2023 = "https://www.aljazeera.com/news/2023/12/23/rebel-attack-in-western-burundi-kills-at-least-20";
+  RL.goma2025 = RL.goma2025 || "https://www.voanews.com/a/un-deaths-near-3-000-in-fighting-for-drc--goma/7964371.html";
+
+  W.BILANS_AGRESSEURS = {
+    intro: "Les chiffres affichés sur la carte des Wazalendo sont ceux des victimes des massacres commis dans chaque territoire, avec le nom de leurs auteurs : ce ne sont pas des morts causés par les Wazalendo. Voici, groupe par groupe, les morts que l'ONU, la Cour internationale de justice et les grandes organisations de défense des droits humains attribuent aux armées étrangères et aux groupes armés qu'elles ont soutenus.",
+    groupes: [
+      { id: "rdf", ico: "🇷🇼", couleur: "#B71C1C", mapping: true,
+        nom: "L'armée rwandaise (APR, aujourd'hui RDF) et les rébellions qu'elle a armées : AFDL (1996-1997) et RCD-Goma (1998-2003)",
+        qui: "Le rapport Mapping de l'ONU (2010) met en cause l'Armée patriotique rwandaise (APR), devenue les Forces rwandaises de défense (RDF), dans la majorité des massacres les plus meurtriers de 1996 à 2003, souvent avec l'AFDL ou l'ANC, la branche armée du RCD-Goma, et parfois avec les armées burundaise (FAB) et ougandaise (UPDF).",
+        lignes: [
+          ["1996 – 1997", "De Goma et Bukavu jusqu'à Mbandaka (1 500 km)", "des dizaines de milliers", "Réfugiés hutu et civils congolais tués pendant la poursuite par l'AFDL et l'APR. Selon le rapport, ces attaques « révèlent plusieurs éléments accablants qui, s'ils sont prouvés devant un tribunal compétent, pourraient être qualifiés de crimes de génocide ».", ["mapping_fr"]]
+        ] },
+      { id: "m23", ico: "⚔️", couleur: "#4E342E",
+        nom: "Le M23, puis l'AFC/M23 (2023-2026) et le FRN (depuis octobre 2026), appuyés par l'armée rwandaise",
+        qui: "Selon les experts de l'ONU, l'armée rwandaise commande et appuie le M23 : 3 000 à 4 000 soldats rwandais au Nord-Kivu en 2024. En octobre 2026, l'AFC est dissoute et remplacée par le Front pour la refondation de la nation (FRN), dirigé par Joseph Kabila, avec les chefs de l'AFC et du M23 comme adjoints. Le M23 et le Rwanda contestent ces accusations.",
+        lignes: [
+          ["29 nov. – 1ᵉʳ déc. 2022", "Kishishe et Bambo (Rutshuru)", "≥ 171", "Civils exécutés par le M23 (bilan révisé de l'ONU ; 131 dans le premier rapport).", ["kishishe2022"]],
+          ["3 mai 2024", "Camps de déplacés de Mugunga et du Lac Vert (Goma)", "≥ 17", "Civils tués, dont 15 enfants, par des roquettes tirées, selon Human Rights Watch, depuis des positions de l'armée rwandaise et du M23 (l'ONU compte au moins 12 morts).", ["hrw2024mug"]],
+          ["Fin janv. – févr. 2025", "Goma et ses environs", "≈ 3 000", "Corps recensés par l'ONU après l'assaut de l'AFC/M23 et de l'armée rwandaise contre l'armée congolaise et ses alliés : civils, soldats, déplacés.", ["goma2025"]],
+          ["Février 2025", "Bukavu", "3 enfants", "Exécutions sommaires de garçons de 11 à 15 ans par le M23, confirmées par le Haut-Commissariat aux droits de l'homme.", ["ohchr2025bk"]],
+          ["9 – 21 juillet 2025", "Quatre villages du territoire de Rutshuru", "≥ 319", "Civils tués, dont au moins 48 femmes et 19 enfants, par le M23 appuyé par des membres de l'armée rwandaise (Haut-Commissaire Volker Türk). Human Rights Watch documente plus de 140 exécutions sommaires, surtout de Hutu, dans au moins 14 villages du groupement de Binza. Le M23 rejette ces conclusions.", ["ohchr2025r", "hrw2025m23"]],
+          ["Décembre 2025", "Uvira et les localités entre Bukavu et Uvira", "≥ 53 exécutions (HRW)", "Exécutions sommaires par le M23 et les forces rwandaises, surtout le 10 décembre, à Uvira ; Human Rights Watch estime que ce n'est qu'une fraction du total. Les autorités provinciales parlent de plus de 413 civils tués pendant l'offensive : c'est un bilan officiel d'une partie au conflit, non vérifié de façon indépendante.", ["hrw2026uv", "aljaz2025sk"]],
+          ["2025 – 2026", "Zones occupées du Nord et du Sud-Kivu", "non chiffré", "Rafles de milliers de personnes, détentions arbitraires, meurtres de détenus et recrutement forcé par le M23 et l'armée rwandaise, d'après 102 anciens détenus interrogés par Human Rights Watch.", ["hrw2026m23"]]
+        ] },
+      { id: "updf", ico: "🇺🇬", couleur: "#E65100",
+        nom: "L'armée ougandaise (UPDF), 1998-2003",
+        qui: "La Cour internationale de justice a jugé en 2005 que l'Ouganda avait violé la souveraineté du Congo, en particulier en Ituri, où il était puissance occupante.",
+        lignes: [
+          ["1998 – 2003", "Ituri et autres zones occupées", "10 000 à 15 000", "Morts dont l'Ouganda doit réparation selon la Cour internationale de justice (9 février 2022), qui lui fait payer 225 millions de dollars pour les dommages aux personnes. Le Congo réclamait réparation pour 180 000 morts ; la Cour a jugé les preuves insuffisantes pour ce chiffre.", ["cij2022b"]],
+          ["5 – 10 juin 2000", "Kisangani", "≥ 244 (Mapping)", "Civils tués quand les armées rwandaise et ougandaise se sont combattues dans la ville (déjà comptés dans le tableau de l'armée rwandaise).", ["mapping_fr"]]
+        ] },
+      { id: "adf", ico: "🏴", couleur: "#263238",
+        nom: "Les ADF, groupe armé venu d'Ouganda et lié à l'État islamique (depuis 2014)",
+        qui: "Les Forces démocratiques alliées (ADF) sont nées en Ouganda dans les années 1990. Depuis 2014, elles massacrent des civils dans les territoires de Beni et de Lubero et en Ituri ; elles ont fait allégeance à l'État islamique.",
+        lignes: [
+          ["Oct. – déc. 2014", "Territoire de Beni", "≥ 237", "Civils tués, dont 65 femmes et 35 enfants (rapport du Bureau conjoint des Nations unies aux droits de l'homme).", ["un2015adf"]],
+          ["Depuis 2014", "Beni, Lubero, Ituri", "des milliers", "Massacres répétés ; en décembre 2026, Human Rights Watch signale encore une nouvelle vague de meurtres autour de Beni.", ["hrw2026adf"]],
+          ["27 juillet 2025", "Église catholique de Komanda (Ituri)", "38 à 43", "Fidèles tués pendant une veillée de prière.", ["adfkomanda2025"]],
+          ["9 – 16 août 2025", "Beni et Lubero", "≥ 52", "Villageois tués (ONU).", ["adf2025"]],
+          ["8 – 9 sept. 2025", "Ntoyo (Lubero)", "≥ 60", "Personnes tuées pendant une veillée funéraire.", ["adfntoyo2025"]]
+        ] },
+      { id: "fdlr", ico: "🔥", couleur: "#37474F",
+        nom: "Les FDLR, groupe armé rwandais fondé par des auteurs du génocide de 1994",
+        qui: "Les Forces démocratiques de libération du Rwanda (FDLR) sont nées des forces armées et des milices qui ont commis le génocide contre les Tutsi au Rwanda en 1994, puis ont fui au Congo. Elles ont massacré des villageois congolais, surtout au Sud-Kivu et dans le Walikale.",
+        lignes: [
+          ["Mars 2005", "Kyoka (Wakabango I, Shabunda)", "12", "Villageois de Shabunda (massacre à l'origine des Raïa Mutomboki).", ["ucdp_rm"]],
+          ["9 – 10 mai 2009", "Busurungi (Walikale)", "86 à 96", "Civils tués à la machette ou brûlés vifs, dont 25 enfants, selon Human Rights Watch (l'ONU parlait alors de plus de 60 civils). La même année, Human Rights Watch compte au moins 403 civils tués par les FDLR de janvier à juin 2009.", ["hrw2009fd"]],
+          ["Janvier 2010", "Nduma (nord de Shabunda)", "36", "Villageois de Shabunda.", ["rvi2013rm"]]
+        ] },
+      { id: "burundi", ico: "🇧🇮", couleur: "#1B5E20",
+        nom: "Les rébellions burundaises : FNL et RED-Tabara",
+        qui: "Des rebelles burundais ont utilisé le Sud-Kivu comme base arrière. Selon le Groupe d'experts de l'ONU, RED-Tabara s'est allié à Twirwaneho sur les hauts plateaux et y est combattu par l'armée burundaise.",
+        lignes: [
+          ["13 août 2004", "Camp de Gatumba (Burundi, près d'Uvira)", "≥ 152", "Réfugiés banyamulenge tués par les FNL, qui ont revendiqué l'attaque.", ["hrw2004"]],
+          ["22 décembre 2023", "Vugizo et Gatumba (Burundi, à la frontière)", "20", "Dont 19 civils et 12 enfants selon le gouvernement burundais, dans une attaque revendiquée par RED-Tabara, partie du Sud-Kivu ; le groupe affirme n'avoir tué que des militaires et un policier.", ["gatumba2023"]],
+          ["Depuis 2015", "Hauts plateaux du Sud-Kivu", "non chiffré", "Aucun bilan public de l'ONU sur les civils congolais tués par RED-Tabara n'a été trouvé : le professeur ne publie pas de chiffre qu'il ne peut pas prouver.", ["experts2025b"]]
+        ] }
+    ],
+    prudence: [
+      "Ces chiffres sont des minimums : chaque enquête ne compte que les morts qu'elle a pu vérifier.",
+      "On ne peut pas additionner toutes les lignes : certaines enquêtes se recouvrent, et les combats de Goma mêlent civils et soldats.",
+      "Les guerres de l'Est ont surtout tué par la faim et la maladie : l'International Rescue Committee estime à 5,4 millions les décès en excès de 1998 à 2007, sans pouvoir les attribuer à une seule armée.",
+      "Les abus de certains groupes wazalendo, signalés par l'ONU, restent ceux de groupes précis ; ils ne changent rien à la responsabilité première des agresseurs."
+    ],
+    enfants: "Des armées venues d'autres pays et des groupes armés qu'elles ont aidés ont tué des milliers de Congolais. L'ONU et des juges l'ont écrit dans leurs rapports. Se souvenir de ces victimes, c'est leur rendre justice.",
+    refs: ["mapping_fr", "cij2022b", "goe2024rdf", "kishishe2022", "hrw2024mug", "goma2025", "ohchr2025bk", "ohchr2025r", "hrw2025m23", "hrw2026uv", "aljaz2025sk", "hrw2026m23", "un2015adf", "hrw2026adf", "adfkomanda2025", "adf2025", "adfntoyo2025", "hrw2009fd", "ucdp_rm", "rvi2013rm", "hrw2004", "gatumba2023", "experts2025b", "irc2008"]
+  };
+
+  /* Les nouveaux massacres rejoignent la liste générale (page Mapping) */
+  [["3 mai 2024", "Camps de Mugunga et du Lac Vert (Goma)", "≥ 17", "Déplacés, dont 15 enfants", "Roquettes tirées depuis des positions RDF et M23 (HRW)", "hrw2024mug"],
+   ["9 – 21 juillet 2025", "Quatre villages de Rutshuru", "≥ 319", "Villageois, dont 48 femmes et 19 enfants", "M23 appuyé par des membres de la RDF (HCDH)", "ohchr2025r"],
+   ["27 juillet 2025", "Église de Komanda (Ituri)", "38 à 43", "Fidèles catholiques", "ADF (groupe lié à l'État islamique)", "adfkomanda2025"],
+   ["8 – 9 sept. 2025", "Ntoyo (Lubero)", "≥ 60", "Villageois en deuil", "ADF (groupe lié à l'État islamique)", "adfntoyo2025"],
+   ["Décembre 2025", "Uvira", "≥ 53", "Habitants d'Uvira (exécutions sommaires)", "M23 et forces rwandaises (HRW)", "hrw2026uv"],
+   ["9 – 10 mai 2009", "Busurungi (Walikale)", "86 à 96", "Villageois, dont 25 enfants", "FDLR (HRW)", "hrw2009fd"]
+  ].forEach(function (m) { W.AUTRES_MASSACRES.push(m); });
+
+  W.FAQ.push(
+    { q: "Combien de morts sont attribués à l'armée rwandaise, au M23 et aux autres forces étrangères ?", k: "morts bilan rdf rwanda armee rwandaise m23 afc frn red tabara adf fdlr ouganda tues combien chiffres forces etrangeres agresseurs", r: "Selon le rapport Mapping de l'ONU, l'armée rwandaise (APR) est mise en cause dans des massacres totalisant près de 12 000 morts au minimum parmi les plus meurtriers de 1996-2003, sans compter les dizaines de milliers de réfugiés tués en 1996-1997. La Cour internationale de justice attribue à l'Ouganda 10 000 à 15 000 morts (1998-2003). Pour le M23 et l'armée rwandaise : au moins 171 civils à Kishishe (2022), près de 3 000 corps à Goma (2025), au moins 319 civils à Rutshuru (juillet 2025). Les ADF ont tué des milliers de civils depuis 2014. Le tableau complet, avec les sources, est sur la page des Wazalendo.", h: "#/wazalendo?v=bilans", refs: ["mapping_fr", "cij2022b", "kishishe2022", "goma2025", "ohchr2025r"] },
+    { q: "Les chiffres de morts sur la carte des Wazalendo sont-ils des morts causés par les Wazalendo ?", k: "chiffres morts carte wazalendo causes par wazalendo victimes territoire auteurs", r: "Non. Ce sont les victimes des massacres commis dans chaque territoire, et la colonne « Auteurs » donne les responsables désignés par l'ONU : surtout l'armée rwandaise et ses alliés (AFDL, RCD-Goma, M23), les ADF et les FDLR. Les abus signalés contre certains groupes wazalendo sont présentés à part, groupe par groupe.", h: "#/wazalendo?v=bilans", refs: ["mapping_fr"] },
+    { q: "Combien de personnes le M23 a-t-il tuées ?", k: "m23 tue combien morts massacres kishishe rutshuru goma uvira bilan", r: "Il n'existe pas de total officiel. L'ONU a établi au moins 171 civils tués à Kishishe et Bambo (2022) et au moins 319 civils dans quatre villages de Rutshuru en juillet 2025, avec l'appui de membres de l'armée rwandaise ; près de 3 000 corps ont été recensés après la prise de Goma (2025) ; Human Rights Watch documente au moins 53 exécutions à Uvira (décembre 2025). Le M23 rejette ces conclusions.", h: "#/wazalendo?v=bilans", refs: ["kishishe2022", "ohchr2025r", "goma2025", "hrw2026uv"] }
+  );
+
   /* Liens depuis les histoires vers les nouvelles pages */
   var PLUS = { "nationalite-banyamulenge": ["nationalite", "victimes"], "wazalendo-2022": ["wazalendo"], "wazalendo-2025": ["wazalendo"], "mai-mai-origines": ["wazalendo"], "maimai-1998": ["wazalendo", "mapping"], "gatumba-2004": ["victimes"], "uvira-1996": ["mapping", "victimes"], "pillage": ["preuves"], "sun-city": ["accords"], "m23-2025": ["accords", "wazalendo", "preuves"], "m23-2012": ["accords", "preuves"], "afdl": ["mapping"], "deuxieme-guerre": ["mapping", "accords"] };
   (W.EVENEMENTS || []).forEach(function (e) { if (PLUS[e.id]) e.liens = (e.liens || []).concat(PLUS[e.id]); });

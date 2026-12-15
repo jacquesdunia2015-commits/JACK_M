@@ -259,15 +259,16 @@
         ["James Kabarebe et l'AFDL", "James Kabarebe, officier rwandais, commande les opérations de l'AFDL en 1996-1997, puis devient chef d'état-major de l'armée congolaise (1997-1998), avant de diriger l'attaque sur Kitona en août 1998. Joseph Kabila sert dans l'AFDL à cette époque. Les deux hommes se connaissent donc ; c'est un fait de carrière, pas une preuve de parenté."],
         ["Les décisions favorables à des groupes soutenus par Kigali", "En 2009, un accord secret avec Paul Kagame conduit à l'opération conjointe Umoja Wetu (armées congolaise et rwandaise au Nord-Kivu), à l'arrestation de Laurent Nkunda au Rwanda et à l'intégration du CNDP dans l'armée (accord du 23 mars 2009). Bosco Ntaganda, recherché par la Cour pénale internationale, est fait général des FARDC et n'est pas arrêté « au nom de la paix » jusqu'en 2012. Les experts de l'ONU documentent ensuite les réseaux d'anciens officiers du CNDP dans l'armée et le commerce des minerais."],
         ["Mais aussi des actes contre ces groupes", "En 2013, l'armée congolaise, appuyée par la Brigade d'intervention de l'ONU, bat le M23 ; Bosco Ntaganda se rend à l'ambassade des États-Unis à Kigali en mars 2013 et est condamné par la CPI à 30 ans de prison en 2019."],
-        ["Les faits de 2025", "En 2025, le gouvernement l'accuse de soutenir l'AFC/M23 ; le Sénat lève ses immunités le 22 mai 2025 ; fin mai, il apparaît à Goma, alors occupée par l'AFC/M23. Le 30 septembre 2025, la Haute Cour militaire le condamne à mort par contumace pour trahison, crimes de guerre et participation à un mouvement insurrectionnel. Ses partisans dénoncent un procès politique ; il n'a pas comparu."]
+        ["Les faits de 2025", "En 2025, le gouvernement l'accuse de soutenir l'AFC/M23 ; le Sénat lève ses immunités le 22 mai 2025 ; fin mai, il apparaît à Goma, alors occupée par l'AFC/M23. Le 30 septembre 2025, la Haute Cour militaire le condamne à mort par contumace pour trahison, crimes de guerre et participation à un mouvement insurrectionnel. Ses partisans dénoncent un procès politique ; il n'a pas comparu."],
+        ["Les faits de 2026 : le chef du FRN", "Le 12 octobre 2026, dans sa résidence de Goma, ville occupée par l'AFC/M23 depuis janvier 2025, Joseph Kabila annonce la création du Front pour la refondation de la nation (FRN), un mouvement politico-militaire dont il prend la présidence. Corneille Nangaa, coordonnateur de l'AFC, et Bertrand Bisimwa, président du M23, en deviennent les vice-présidents ; le général Sultani Makenga reste le chef militaire de l'Armée révolutionnaire congolaise. Le 14 octobre, un communiqué publié à Goma annonce la dissolution de l'Alliance Fleuve Congo (AFC) : le FRN lui succède et reprend ses engagements, notamment ceux des négociations de Doha. Le gouvernement l'accuse d'officialiser la guerre contre la République ; lui reproche au pouvoir de ne chercher qu'à se maintenir. Le professeur note qu'il ne s'agit plus d'une allégation : c'est lui-même qui l'a annoncé publiquement."]
       ],
       allegue: [
         ["« Il serait d'origine rwandaise »", "Cette affirmation circule depuis 2001, surtout pendant les campagnes électorales (en 2006, le camp de Jean-Pierre Bemba se présentait comme « mwana mboka », l'enfant du pays). Selon sa biographie officielle, Joseph Kabila est né le 4 juin 1971 à Hewa Bora II (Fizi, Sud-Kivu), avec sa sœur jumelle Jaynet ; il a grandi en Tanzanie, où son père vivait en exil. Aucun document d'état civil, aucun jugement et aucune enquête publiée n'a établi une autre origine. Ses candidatures de 2006 et de 2011 ont été validées par la justice congolaise."],
         ["« James Kabarebe serait son oncle »", "Aucune source documentaire (état civil, témoignage vérifié, archive) ne l'établit. Ce qui est établi, c'est un lien de commandement militaire en 1996-1998 (voir ci-dessus)."],
         ["« Il ne serait pas le fils biologique de Laurent-Désiré Kabila »", "Laurent-Désiré Kabila l'a présenté publiquement comme son fils, et sa famille l'a toujours affirmé. Aucune preuve (test génétique, acte, témoignage vérifié) n'a été rendue publique. L'affirmation reste une rumeur."]
       ],
-      conclusion: "Le jugement du professeur : on peut critiquer sévèrement Joseph Kabila sur des actes prouvés (la désignation sans élection en 2001, l'intégration du CNDP et de Bosco Ntaganda, le report des élections de 2016-2018, sa présence à Goma occupée en 2025 et sa condamnation par la justice militaire). Mais on ne fonde pas un jugement sur l'origine supposée d'une personne : l'origine n'est pas un crime, et une rumeur ne devient pas vraie parce qu'elle est répétée. Les ennemis du Congo se servent des rumeurs pour discréditer nos vraies preuves. Notre force, ce sont les documents.",
-      refs: ["prunier2009", "reyntjens2009", "stearns2011", "mapping2010", "experts2010", "hrw2009u", "ntaganda_cpi", "senat2025", "kabila2025"]
+      conclusion: "Le jugement du professeur : on peut critiquer sévèrement Joseph Kabila sur des actes prouvés (la désignation sans élection en 2001, l'intégration du CNDP et de Bosco Ntaganda, le report des élections de 2016-2018, sa présence à Goma occupée en 2025, sa condamnation par la justice militaire et, depuis octobre 2026, la présidence du FRN, qui a pris la suite de l'AFC/M23, dont les experts de l'ONU disent les troupes commandées et appuyées par l'armée rwandaise). Un ancien président de la République à la tête d'un mouvement armé contre les institutions de son pays : c'est un fait grave, que l'histoire retiendra et que la justice devra juger. Mais on ne fonde pas un jugement sur l'origine supposée d'une personne : l'origine n'est pas un crime, et une rumeur ne devient pas vraie parce qu'elle est répétée. Les ennemis du Congo se servent des rumeurs pour discréditer nos vraies preuves. Notre force, ce sont les documents.",
+      refs: ["prunier2009", "reyntjens2009", "stearns2011", "mapping2010", "experts2010", "hrw2009u", "ntaganda_cpi", "senat2025", "kabila2025", "frn2026", "frn2026c", "frn2026d"]
     };
   }
 
@@ -376,4 +377,69 @@
     { q: "Quelle différence entre Maï-Maï et Wazalendo ?", k: "difference mai mai wazalendo reserve armee defense loi 23/014 legal", r: "Les Maï-Maï sont des groupes armés non étatiques nés des rébellions de 1964 et des autodéfenses du Kivu des années 1990. Les Wazalendo, apparus en 2022 contre le M23, ont depuis la loi n° 23/014 du 22 mai 2023 un cadre légal : les volontaires enrôlés font partie de la Réserve armée de la défense.", h: "#/wazalendo" },
     { q: "Qui sont les Barega (Lega) ?", k: "barega lega balega bwami shabunda mwenga pangi kamituga kindi", r: "Un peuple bantou des territoires de Shabunda et de Mwenga (Sud-Kivu), de Pangi (Maniema) et d'une partie de Walikale. Sans roi unique, ils sont unis par le Bwami, une institution de sagesse à grades dont l'art de l'ivoire est célèbre dans le monde entier. Leur sous-sol est riche en or (Kamituga), étain et coltan.", h: "#/royaume/lega" }
   );
+  /* ================================================================
+     OCTOBRE 2026 : JOSEPH KABILA À LA TÊTE DU FRN, DISSOLUTION DE L'AFC
+     ================================================================ */
+  (function () {
+    var R = W.REFERENCES, RL = W.REFERENCES_LIENS;
+    var rf = {
+      frn2026: "Al Jazeera. « Former DR Congo President Kabila joins M23 rebels in a new coalition », 13 octobre 2026 ; « Fears grow in DRC as former President Joseph Kabila joins rebellion », 18 octobre 2026.",
+      frn2026b: "Africanews. « Former DRC president Kabila to lead new group replacing AFC/M23 », 13 octobre 2026 ; AllAfrica, « DR Congo: Kabila Leads New Movement With AFC/M23 Leaders As Deputies », 13 octobre 2026.",
+      frn2026c: "Koaci. « RDC : l'Alliance Fleuve Congo annonce sa dissolution au profit du FRN de Joseph Kabila », 15 octobre 2026 (communiqué du secrétaire général Freddy Kaniki, Goma, 14 octobre 2026).",
+      frn2026d: "Agence congolaise de presse (ACP). « Kabila est venu officialiser la guerre contre le peuple » (Patrick Muyaya, porte-parole du gouvernement), octobre 2026 ; Africanews, « DRC accuses ex-president Kabila of planning 'general attack' on the country », 18 octobre 2026.",
+      frn2026e: "Democracy in Africa. « The return of Joseph Kabila: what it does and doesn't mean for Congo's war », 2026 (analyse) ; Agence Fides, « Joseph Kabila at the helm of the new political-military movement, FRN », octobre 2026."
+    };
+    Object.keys(rf).forEach(function (k) { R[k] = rf[k]; });
+    RL.frn2026 = "https://www.aljazeera.com/news/2026/10/13/former-dr-congo-president-kabila-joins-m23-rebels-in-a-new-coalition";
+    RL.frn2026b = "https://www.africanews.com/2026/10/13/former-drc-president-kabila-to-lead-new-group-replacing-afcm23/";
+    RL.frn2026c = "https://www.koaci.com/article/2026/10/15/congo-rdc/politique/rdc-lalliance-fleuve-congo-annonce-sa-dissolution-au-profit-du-frn-de-joseph-kabila_201637.html";
+    RL.frn2026d = "https://acp.cd/nation/kabila-est-venu-officialiser-la-guerre-contre-le-peuple-patrick-muyaya/";
+    RL.frn2026e = "https://democracyinafrica.org/the-return-of-joseph-kabila-what-it-does-and-doesnt-meanfor-congos-war/";
+    RL.kabila2025 = RL.kabila2025 || "https://fr.allafrica.com/stories/202510010164.html";
+
+    var E = W.EVENEMENTS, S = W.SOURCES_EVENEMENTS, A = W.ACCROCHES, V = W.VIDEOS, L = W.GEO.lieux;
+    E.push({ id: "frn-2026", epoque: "aujourdhui", annee: 2026.78, date: "12 – 14 octobre 2026",
+      titre: "Joseph Kabila prend la tête du FRN, l'AFC est dissoute", icone: "⚠️", lieu: "Goma (Nord-Kivu)",
+      resume: "À Goma occupée, l'ancien président Joseph Kabila lance le Front pour la refondation de la nation (FRN), qui prend la suite de l'AFC/M23.",
+      recit: [
+        "Le 12 octobre 2026, dans sa résidence de Goma, ville tenue par l'AFC/M23 et l'armée rwandaise depuis janvier 2025, Joseph Kabila Kabange, président de la République de 2001 à 2019, annonce la création du Front pour la refondation de la nation (FRN), un mouvement politico-militaire dont il prend la présidence. Il était apparu à Goma dès la fin mai 2025.",
+        "La direction réunit les chefs de la rébellion : Corneille Nangaa, jusque-là coordonnateur de l'Alliance Fleuve Congo (AFC), et Bertrand Bisimwa, président du M23, deviennent vice-présidents ; le général Sultani Makenga reste le chef d'état-major de l'Armée révolutionnaire congolaise (ARC), la branche armée ; Freddy Kaniki devient secrétaire général. Les comptes rendus de presse divergent un peu sur l'ordre des vice-présidents.",
+        "Le 14 octobre, un communiqué publié à Goma annonce la dissolution de l'AFC : le FRN lui succède et reprend ses droits, ses obligations et ses engagements, notamment ceux des négociations de Doha. L'AFC/M23 n'existe donc plus sous ce nom ; ses chefs dirigent désormais le FRN. Des analystes notent que le texte ne règle pas clairement le statut du M23 et de sa branche armée.",
+        "Le gouvernement réagit aussitôt : son porte-parole Patrick Muyaya accuse Joseph Kabila d'officialiser la guerre contre la République et affirme que le changement de nom ne change ni les buts ni les méthodes. Dans un discours diffusé en ligne, Joseph Kabila reproche au pouvoir de ne chercher qu'à se maintenir. Il avait été condamné à mort par contumace par la Haute Cour militaire le 30 septembre 2025, et il rejette les accusations de liens avec le Rwanda."
+      ],
+      enfants: "En octobre 2026, l'ancien président Joseph Kabila est devenu le chef d'un groupe rebelle, le FRN, dans la ville de Goma occupée. Ce groupe remplace l'AFC/M23. Le gouvernement du Congo dit que c'est une guerre contre le pays.",
+      pourquoi: "Un ancien chef de l'État à la tête d'un mouvement armé contre les institutions de son pays : c'est un fait sans précédent dans l'histoire de la RDC.",
+      saviez: "Les noms changent, les chefs restent : CNDP en 2006, M23 en 2012, AFC/M23 en 2023, FRN en 2026. Le général Sultani Makenga commandait déjà les troupes du M23 en 2012.",
+      debat: "Pour Kinshasa, le FRN n'est qu'un nouveau nom pour l'agression soutenue par le Rwanda ; pour ses fondateurs, c'est un mouvement de « refondation » contre un pouvoir qu'ils jugent illégitime. Des analystes se demandent si la dissolution de l'AFC vise à échapper aux engagements de Doha et de Washington, alors que le FRN affirme les reprendre. Les historiens jugeront sur les actes, et les juges sur les preuves.",
+      liens: ["m23-2025", "justice-trahison", "j-kabila", "nangaa", "makenga", "actualite-2026"] });
+    S["frn-2026"] = ["frn2026", "frn2026b", "frn2026c", "frn2026d", "frn2026e", "kabila2025"];
+    A["frn-2026"] = "12 octobre 2026 : un ancien président de la République prend la tête d'une rébellion à Goma. Voici les faits, et seulement les faits.";
+    V["frn-2026"] = "Joseph Kabila FRN Front pour la refondation de la nation Goma";
+    L["frn-2026"] = [[-1.68, 29.22, "Goma (12 octobre 2026)"]];
+    E.forEach(function (e) { if ((e.id === "m23-2025" || e.id === "actualite-2026" || e.id === "justice-trahison") && e.liens.indexOf("frn-2026") < 0) e.liens.push("frn-2026"); });
+
+    /* Les fiches des personnes concernées */
+    (W.PERSONNAGES || []).forEach(function (p) {
+      if (p.id === "j-kabila") { p.role = "Président (2001-2019) ; chef du FRN depuis octobre 2026"; p.bio += " Le 12 octobre 2026, à Goma occupée, il prend la tête du Front pour la refondation de la nation (FRN), qui succède à l'AFC/M23."; p.refs = (p.refs || []).concat(["frn2026", "frn2026c"]); p.liens = (p.liens || []).concat(["frn-2026"]); }
+      if (p.id === "nangaa") { p.role = "Ancien président de la CENI, fondateur de l'AFC (2023), vice-président du FRN (2026)"; p.bio += " En octobre 2026, l'AFC est dissoute et il devient vice-président du FRN dirigé par Joseph Kabila."; p.refs = p.refs.concat(["frn2026b"]); p.liens = p.liens.concat(["frn-2026"]); }
+      if (p.id === "makenga") { p.bio += " En octobre 2026, il garde le commandement militaire de l'Armée révolutionnaire congolaise au sein du FRN de Joseph Kabila."; p.refs = p.refs.concat(["frn2026b"]); p.liens = p.liens.concat(["frn-2026"]); }
+    });
+    var jp = (W.PRESIDENTS || []).filter(function (p) { return p.id === "j-kabila"; })[0];
+    if (jp) {
+      jp.negatif.push(["12 octobre 2026", "À Goma occupée, il prend la tête du Front pour la refondation de la nation (FRN), qui succède à l'AFC/M23 ; le gouvernement l'accuse d'officialiser la guerre contre la République."]);
+      jp.verdict = jp.verdict.replace("Les juges ont aujourd'hui à trancher une autre question : son rôle supposé auprès de l'AFC/M23.", "Depuis octobre 2026, ce n'est plus une supposition : il dirige lui-même le FRN, qui a pris la suite de l'AFC/M23. Un ancien président a choisi les armes contre les institutions de son pays ; les juges et l'histoire en jugeront.");
+      jp.enfants += " En 2026, il est devenu le chef d'un groupe rebelle, le FRN, à Goma.";
+      jp.refs = (jp.refs || []).concat(["frn2026", "frn2026c", "frn2026d"]);
+      jp.evts = (jp.evts || []).concat(["frn-2026"]);
+    }
+    var rw = (W.AGRESSIONS || []).filter(function (a) { return a.id === "rwanda"; })[0];
+    if (rw) { rw.faits.push(["Octobre 2026", "L'AFC est dissoute et ses chefs rejoignent le FRN, présidé par Joseph Kabila à Goma ; les troupes restent commandées par Sultani Makenga, chef militaire du M23 depuis 2012."]); rw.refs = rw.refs.concat(["frn2026b", "frn2026c"]); rw.evts = rw.evts.concat(["frn-2026"]); }
+
+    W.FAQ.push(
+      { q: "Qu'est-ce que le FRN de Joseph Kabila ?", k: "frn front pour la refondation de la nation kabila goma octobre 2026 nangaa bisimwa makenga", r: "Le Front pour la refondation de la nation (FRN) est un mouvement politico-militaire lancé le 12 octobre 2026 à Goma par l'ancien président Joseph Kabila, qui le préside. Corneille Nangaa (AFC) et Bertrand Bisimwa (M23) en sont vice-présidents, et le général Sultani Makenga commande sa branche armée. Il a pris la suite de l'AFC/M23. Kinshasa l'accuse d'officialiser la guerre contre la République.", h: "#/evenement/frn-2026", refs: ["frn2026", "frn2026b", "frn2026d"] },
+      { q: "L'AFC/M23 existe-t-elle encore ?", k: "afc m23 dissoute dissolution existe encore frn 2026 alliance fleuve congo", r: "Non, pas sous ce nom : le 14 octobre 2026, un communiqué publié à Goma a annoncé la dissolution de l'Alliance Fleuve Congo (AFC), remplacée par le FRN de Joseph Kabila, qui reprend ses engagements de Doha. Les chefs de l'AFC et du M23 dirigent désormais le FRN ; des analystes notent que le statut exact de la branche armée du M23 n'est pas clairement réglé.", h: "#/evenement/frn-2026", refs: ["frn2026c", "frn2026", "frn2026e"] }
+    );
+    var fm = (W.FAQ || []).filter(function (f) { return f.q === "Qu'est-ce que le M23 ?"; })[0];
+    if (fm) { fm.r += " En octobre 2026, l'AFC est dissoute et ses chefs, comme ceux du M23, rejoignent le Front pour la refondation de la nation (FRN), présidé par Joseph Kabila."; fm.refs = (fm.refs || []).concat(["frn2026"]); }
+  })();
 })(window);
