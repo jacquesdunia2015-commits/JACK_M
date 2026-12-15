@@ -111,7 +111,7 @@
     if (apiDispo()) html += '<button type="button" class="chip" id="btn-auto">' + (auto() ? "✅ Traduction automatique activée / Auto-translation on" : "⚡ Traduire tout le contenu / Translate all content") + "</button> ";
     if (enLigne) html += '<a class="chip" target="_blank" rel="noopener" href="https://translate.google.com/translate?sl=fr&tl=' + (CODE_MT[cur] || cur) + "&u=" + encodeURIComponent(location.href) + '">Google Traduction ↗</a> ';
     if (!apiDispo() && !enLigne) html += "<small>Astuce / Tip : clic droit → Traduire / right-click → Translate.</small>";
-    html += '<button type="button" class="chip" id="btn-fr">🇨🇩 Français</button>';
+    html += '<button type="button" class="chip" id="btn-fr"><span class="flotte-emoji">🇨🇩</span> Français</button>';
     occupe = true; b.innerHTML = html; occupe = false;
     var ba = document.getElementById("btn-auto"); if (ba) ba.onclick = function () { try { localStorage.setItem("cmh-auto", auto() ? "0" : "1"); } catch (e) {} if (auto()) { traduireContenu(); tout(); } else changer(cur); if (W.choisirVoixCMH) W.choisirVoixCMH(); };
     document.getElementById("btn-fr").onclick = function () { changer("fr"); };

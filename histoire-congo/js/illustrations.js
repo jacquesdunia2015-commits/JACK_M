@@ -37,7 +37,7 @@
     var cols = ""; for (var i = 0; i < 10; i++) cols += '<rect x="' + (34 + i * 14) + '" y="72" width="6" height="40" fill="#fbfaf6"/>';
     return svg(fond("#66b3ff", "#dff0ff", "#86a35c") + '<rect x="24" y="112" width="152" height="10" fill="#d8d1c2"/><rect x="28" y="64" width="144" height="10" fill="#efe9dc"/>' + cols +
       '<rect x="28" y="58" width="144" height="6" fill="#e2dccd"/><line x1="100" y1="58" x2="100" y2="22" stroke="#555" stroke-width="2"/>' +
-      '<g transform="translate(101 22)"><rect width="30" height="20" fill="' + BL + '"/><polygon points="0,20 0,15 24,0 30,0 30,5 6,20" fill="' + J + '"/><polygon points="0,20 0,17.5 27,0 30,0 30,2.5 3,20" fill="' + R + '"/></g>', "Palais de la Nation");
+      '<g transform="translate(101 22)"><g class="drap-ondule"><rect width="30" height="20" fill="' + BL + '"/><polygon points="0,20 0,15 24,0 30,0 30,5 6,20" fill="' + J + '"/><polygon points="0,20 0,17.5 27,0 30,0 30,2.5 3,20" fill="' + R + '"/><rect width="30" height="20" fill="url(#pli-drapeau)"/></g></g>', "Palais de la Nation");
   };
   I.stade = function () {
     return svg(fond("#1a2a6c", "#3a6fd8") + '<circle cx="40" cy="30" r="3" fill="#fff"/><circle cx="160" cy="24" r="2.5" fill="#fff"/><circle cx="120" cy="18" r="2" fill="#fff"/>' +
@@ -276,7 +276,7 @@
   };
   I.paix = function () {
     return svg(fond("#cfe9ff", "#f4fbff") + '<path d="M60 90 Q80 50 120 60 Q140 40 160 48 Q146 60 150 74 Q120 100 80 98 Z" fill="#fff" stroke="#b8c6d6"/><path d="M96 66 Q110 40 140 36 Q124 56 120 70 Z" fill="#eef3f8" stroke="#b8c6d6"/><circle cx="148" cy="54" r="2" fill="#333"/><path d="M160 50 l8 2 -8 3 z" fill="' + OR + '"/>' +
-      '<path d="M70 96 Q60 110 74 116 M86 98 Q90 112 100 112" stroke="#2f7a2f" stroke-width="3" fill="none"/><g transform="translate(14 118)"><rect width="40" height="26" fill="' + BL + '"/><polygon points="0,26 0,20 32,0 40,0 40,6 8,26" fill="' + J + '"/><polygon points="0,26 0,23 36,0 40,0 40,3 4,26" fill="' + R + '"/></g>', "La paix");
+      '<path d="M70 96 Q60 110 74 116 M86 98 Q90 112 100 112" stroke="#2f7a2f" stroke-width="3" fill="none"/><g transform="translate(14 118)"><g class="drap-ondule"><rect width="40" height="26" fill="' + BL + '"/><polygon points="0,26 0,20 32,0 40,0 40,6 8,26" fill="' + J + '"/><polygon points="0,26 0,23 36,0 40,0 40,3 4,26" fill="' + R + '"/><rect width="40" height="26" fill="url(#pli-drapeau)"/></g></g>', "La paix");
   };
   I.lac = function () {
     return svg(fond("#8fc8ff", "#eaf6ff") + '<path d="M0 70 Q40 50 80 62 Q120 44 160 58 Q180 52 200 56 L200 84 L0 84 Z" fill="#4e8a3a"/><rect y="82" width="200" height="68" fill="#2f86d6"/>' +

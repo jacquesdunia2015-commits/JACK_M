@@ -77,13 +77,14 @@
     return '<polygon points="' + pts.join(" ") + '" fill="' + (couleur || "#F7D618") + '"/>';
   }
   function drapeau(id, cls) {
-    var c = cls || "drapeau", s = '<svg class="' + c + '" viewBox="0 0 300 225" role="img" aria-label="Drapeau">';
+    var c = (cls || "drapeau") + " flotte", s = '<svg class="' + c + '" viewBox="0 0 300 225" role="img" aria-label="Drapeau">';
     if (id === "eic") s += '<rect width="300" height="225" fill="#0b3d91"/>' + etoile(150, 112, 55);
     else if (id === "1960") { s += '<rect width="300" height="225" fill="#007FFF"/>' + etoile(150, 112, 62); for (var i = 0; i < 6; i++) s += etoile(30, 22 + i * 36, 13); }
     else if (id === "1963") s += '<rect width="300" height="225" fill="#007FFF"/><polygon points="0,225 0,185 255,0 300,0 300,40 45,225" fill="#F7D618"/><polygon points="0,225 0,200 275,0 300,0 300,25 25,225" fill="#CE1021"/>' + etoile(58, 52, 38);
     else if (id === "zaire") s += '<rect width="300" height="225" fill="#00843D"/><circle cx="150" cy="112" r="70" fill="#F7D618"/><path d="M118 168 l14 -62 q4 -10 16 -8 l14 3 q8 2 6 12 l-8 22 -16 -4 -10 40z" fill="#7a4a1c"/><rect x="146" y="64" width="12" height="44" rx="3" fill="#5b3714" transform="rotate(14 152 86)"/><path d="M158 64 q-16 -14 -4 -34 q4 14 12 12 q-2 -12 8 -20 q2 22 -4 34 q-4 10 -12 8z" fill="#CE1021"/>';
     else s += '<rect width="300" height="225" fill="#007FFF"/><polygon points="0,225 0,180 240,0 300,0 300,45 60,225" fill="#F7D618"/><polygon points="0,225 0,198 264,0 300,0 300,27 36,225" fill="#CE1021"/>' + etoile(56, 50, 36);
-    return s + "</svg>";
+    /* Les plis du drapeau qui flotte : un dégradé animé, défini une seule fois (voir plisDrapeau) */
+    return s + '<rect width="300" height="225" fill="url(#pli-drapeau)" pointer-events="none"/></svg>';
   }
 
   /* ---------------- Cartes géographiques SVG ---------------- */
@@ -408,7 +409,13 @@
     var duMois = EVTS.filter(function (e) { return norm(e.date).indexOf(norm(mois)) >= 0; });
     var jourIdx = Math.floor((auj - new Date(auj.getFullYear(), 0, 0)) / 864e5);
     var duJour = EVTS[jourIdx % nb];
-    var html = '<section class="heros fade-in"><div class="diag"></div><svg class="etoile" viewBox="0 0 100 100">' + etoile(50, 50, 48) + '</svg>' +
+    var pauseH = false; try { pauseH = localStorage.getItem("cmh-pause-heros") === "1"; } catch (e) {}
+    /* Petites étoiles qui traversent le fond : position, taille, durée et départ différents */
+    var petites = [[12, 22, 26, -3], [30, 14, 34, -17], [48, 30, 30, -9], [66, 18, 38, -25], [80, 26, 28, -12], [20, 12, 42, -31], [58, 16, 24, -5]].map(function (e) {
+      return '<span style="--y:' + e[0] + '%;--s:' + e[1] + 'px;--d:' + e[2] + 's;--t:' + e[3] + 's"><svg viewBox="0 0 100 100">' + etoile(50, 50, 48) + "</svg></span>";
+    }).join("");
+    var html = '<section class="heros fade-in' + (pauseH ? " pause" : "") + '"><div class="diag"></div><div class="diag diag-2"></div><div class="etoiles-fond" aria-hidden="true">' + petites + '</div><svg class="etoile" viewBox="0 0 100 100" aria-hidden="true">' + etoile(50, 50, 48) + '</svg>' +
+      '<button type="button" class="heros-pause" data-action="pause-heros" aria-label="' + (pauseH ? "Relancer l\'animation" : "Mettre l\'animation en pause") + '" title="Animation : pause / reprise">' + (pauseH ? "▶️" : "⏸️") + "</button>" +
       '<p class="badge">Du premier outil de pierre au ' + MISE_A_JOUR + '</p>' +
       '<h1>L\'histoire du Congo, racontée par ses enfants, pour le monde entier.</h1>' +
       '<p class="lead">Des harpons de Katanda aux Léopards de 2026, en passant par l\'os d\'Ishango, les royaumes Kongo, Luba, Lunda et Kuba, la résistance à Léopold II, le 30 juin 1960 et Lumumba : des centaines de milliers d\'années d\'histoire, expliquées simplement, avec des cartes, des sources et des vidéos.</p>' +
@@ -1255,8 +1262,8 @@
       '<div data-lecture><section class="bloc article"><div><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : une génération née dans la guerre</h3>' +
       "<p>Chers élèves, la guerre de l'Est dure depuis plus de trente ans. Un enfant né à Rutshuru en 1996, à Kasika en 1998 ou à Shabunda en 2005 a aujourd'hui entre 20 et 30 ans. Beaucoup de ces jeunes n'ont jamais connu leurs parents. Ils ont grandi dans des camps de déplacés, dans la pauvreté, sans école, en entendant toujours la même réponse : « ton père, ta mère, tes frères ont été tués par ceux qui sont venus avec des fusils ».</p>" +
       "<p>Quand les agresseurs reviennent, ces jeunes n'ont plus rien à perdre. Ils prennent les armes pour défendre ce qui leur reste : leur terre, leur village, leur culture, leurs morts. C'est ainsi qu'est né, en 2005, le mouvement des Raïa Mutomboki, « les citoyens en colère », après un massacre à Shabunda. C'est ainsi qu'en 2022, après le retour du M23 et le massacre de Kishishe, des milliers de jeunes ont rejoint les Wazalendo, « les patriotes ».</p>" +
-      "<p>Le professeur vous doit aussi la vérité entière : l'ONU documente que des groupes wazalendo ont recruté des enfants, rançonné des habitants et attaqué des civils, notamment des Banyamulenge. La douleur explique la colère ; elle n'excuse jamais le crime. Le vrai patriote combat l'agresseur armé, et protège tous les Congolais. Et tant que les massacres continueront et resteront impunis, de nouveaux orphelins prendront les armes : c'est pourquoi la paix exige d'abord la justice.</p></div>" +
-      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Mais un vrai patriote ne fait jamais de mal aux habitants, quelle que soit leur tribu.</p></div></div>' +
+      "<p>Le professeur vous doit la vérité entière, car c'est elle qui rend notre cause forte. La responsabilité première de cette guerre revient aux agresseurs : l'AFC/M23 et l'armée rwandaise qui la soutient, selon les experts de l'ONU. L'ONU signale aussi que certains combattants, dans des groupes précis, ont commis des abus ; ces actes ne sont pas ceux de toute une jeunesse qui défend sa terre, et l'État congolais lui-même les sanctionne. La douleur explique la colère ; elle n'excuse jamais le crime. Et tant que les massacres continueront et resteront impunis, de nouveaux orphelins prendront les armes : c'est pourquoi la paix exige d'abord la justice.</p></div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Un vrai patriote protège tous les habitants, de toutes les tribus.</p></div></div>' +
       '<aside class="cote">' + figure("resistance", "fr:Wazalendo;en:Wazalendo", "Les Wazalendo, « les patriotes »") + "</aside></section>" +
       '<section class="bloc"><h2>🕯️ De massacre en massacre : la chaîne qui pousse les jeunes à s\'armer</h2><ul class="frise-liste">' + Z.chaine.map(function (c) { return "<li><b>" + esc(c[0]) + " · " + esc(c[1]) + "</b> " + esc(c[2]) + " " + sourcesCourtes([c[3]]) + "</li>"; }).join("") + "</ul></section>" +
       '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et le nombre de morts qui ont endeuillé ses villages.</p></div></div>' +
@@ -1266,8 +1273,9 @@
       '<section class="bloc" id="wz-declarations"><h2>🎙️ Ce qu\'ont dit et décidé les dirigeants du Congo</h2>' + Z.declarations.map(function (d) {
         return '<div class="encadre pourquoi"><h3>' + esc(d.qui) + "</h3><p class=\"date\">📅 " + esc(d.quand) + " · " + esc(d.ou) + "</p><p>" + esc(d.quoi) + "</p>" + sourcesCourtes(d.refs) + '<div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + urlYT(d.yt) + '">▶️ Voir la déclaration en vidéo ↗</a></div></div>';
       }).join("") + "</section>" +
+      (Z.agresseurs ? '<section class="bloc"><h2>🔥 La cause première : les crimes des agresseurs</h2><p>Les Wazalendo n\'existeraient pas sans l\'agression. Voici ce que l\'ONU établit sur ceux qui ont attaqué le Congo.</p><div class="grille">' + Z.agresseurs.map(function (r) { return '<div class="carte-ui"><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p>" + sourcesCourtes([r[2]]) + "</div>"; }).join("") + "</div></section>" : "") +
       '<section class="bloc"><h2>🔬 Ce que disent les chercheurs et l\'ONU</h2><div class="grille">' + Z.recherche.map(function (r) { return '<div class="carte-ui allie"><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p>" + sourcesCourtes([r[2]]) + "</div>"; }).join("") + "</div></section>" +
-      '<section class="bloc"><div class="encadre debat"><h3>⚠️ Les dérives à ne jamais cacher</h3><ul class="puces">' + Z.derives.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></section>" +
+      '<section class="bloc"><div class="encadre debat"><h3>⚖️ Ce que les rapports reprochent à certains groupes</h3><p>Ces faits concernent des groupes et des personnes précis, nommés par l\'ONU et Human Rights Watch, et non l\'ensemble des jeunes qui défendent leur terre. Les citer permet de faire le tri : honorer ceux qui protègent, sanctionner ceux qui abusent.</p><ul class="puces">' + Z.derives.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></section>" +
       '<section class="bloc"><h2>🕊️ Comment briser le cycle</h2><div class="grille">' + Z.lecons.map(function (l) { return '<div class="carte-ui allie"><div class="pastille">' + l[0] + "</div><h3>" + esc(l[1]) + "</h3><p>" + esc(l[2]) + "</p></div>"; }).join("") + "</div>" +
       '<div class="chips" style="margin-top:12px"><a class="chip" href="#/dossier/resistance">✊ La résistance du peuple congolais</a><a class="chip" href="#/mapping">🕯️ Le rapport Mapping</a><a class="chip" href="#/accords">🕊️ Les accords de paix</a><a class="chip" href="#/evenement/wazalendo-2022">📖 Pinga, mai 2022</a></div></section></div>' +
       '<section class="bloc"><h2>🎬 En vidéo</h2>' + chipsYT([["Discours de Félix Tshisekedi, 3 novembre 2022", "Tshisekedi adresse à la nation 3 novembre 2022"], ["Les Wazalendo face au M23", "Wazalendo M23 reportage"], ["Le ministre de la Défense et les Wazalendo", "ministre de la Défense RDC Wazalendo déclaration"], ["La Réserve armée de la défense", "Réserve armée de la défense RDC"], ["Le massacre de Kishishe", "massacre Kishishe 2022"], ["Les Raïa Mutomboki", "Raia Mutomboki Shabunda"]]) + "</section>" +
@@ -1610,6 +1618,7 @@
     main.innerHTML = page(arg, q);
     if (page.apres) page.apres(arg, q);
     chargerPhotos(main);
+    drapeauxEmoji(main);
     var h1 = $("h1", main);
     if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
     var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", index: "recherche" };
@@ -1638,6 +1647,11 @@
     if (act === "lire") lirePage();
     else if (act === "documentaire") documentaire(a.getAttribute("data-epoque"));
     else if (act === "imprimer") W.print();
+    else if (act === "pause-heros") {
+      var hz = a.closest(".heros"), enPause = hz.classList.toggle("pause");
+      a.textContent = enPause ? "▶️" : "⏸️"; a.setAttribute("aria-label", enPause ? "Relancer l'animation" : "Mettre l'animation en pause");
+      try { localStorage.setItem("cmh-pause-heros", enPause ? "1" : "0"); } catch (e) {}
+    }
     else if (act === "copier-citation") {
       var c = $("#citation"); if (!c) return;
       var ok = function () { toast("Citation copiée ✔"); }, rate = function () { var r = document.createRange(); r.selectNodeContents(c); var sel = W.getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Citation sélectionnée : copiez-la (Ctrl + C)."); };
@@ -1652,7 +1666,28 @@
       else toast(url);
     }
   });
+  /* ---------- Drapeaux qui flottent ---------- */
+  function plisDrapeau() {
+    if (document.getElementById("pli-drapeau")) return;
+    var calme = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var d = document.createElement("div");
+    d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="pli-drapeau" x1="0" y1="0" x2="0.5" y2="0.12" spreadMethod="repeat">' +
+      '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
+      (calme ? "" : '<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0.5 0.12" dur="2.4s" repeatCount="indefinite"/>') + "</linearGradient></defs></svg>";
+    document.body.insertBefore(d.firstChild, document.body.firstChild);
+  }
+  /* Les petits drapeaux 🇨🇩 écrits dans les textes flottent aussi */
+  function drapeauxEmoji(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), liste = [], n;
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf("🇨🇩") >= 0 && !(n.parentNode.classList && n.parentNode.classList.contains("flotte-emoji")) && !/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(n.parentNode.nodeName)) liste.push(n);
+    liste.forEach(function (t) {
+      var frag = document.createDocumentFragment(), morceaux = t.nodeValue.split("🇨🇩");
+      morceaux.forEach(function (m, i) { if (m) frag.appendChild(document.createTextNode(m)); if (i < morceaux.length - 1) { var s = document.createElement("span"); s.className = "flotte-emoji"; s.textContent = "🇨🇩"; frag.appendChild(s); } });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
   function init() {
+    plisDrapeau();
     $("#logo-drap").innerHTML = drapeau("2006", "");
     $("#pied-drap").innerHTML = drapeau("2006", "drap-mini");
     $("#maj").textContent = MISE_A_JOUR;

@@ -15,6 +15,8 @@
     loi1972: "République du Zaïre. Loi n° 72-002 du 5 janvier 1972 relative à la nationalité zaïroise (exposé des motifs et texte intégral, signé J.D. Mobutu), reproduite par droitcongolais.info.",
     loi1981: "République du Zaïre. Loi n° 81-002 du 29 juin 1981 sur la nationalité zaïroise, avec son exposé des motifs, publiée par le HCR (Refworld) ; notice ecoi.net n° 1122359.",
     loi2004: "République démocratique du Congo. Loi n° 04/024 du 12 novembre 2004 relative à la nationalité congolaise (exposé des motifs, art. 6 et 52), signée Joseph Kabila.",
+    goe2024rdf: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2024/432, 4 juin 2024, par. 43 (3 000 à 4 000 soldats de la RDF au Nord-Kivu) et par. 99-108 (enlèvement et recrutement d'enfants par le M23 et la RDF, y compris dans des camps de réfugiés au Rwanda).",
+    goe2025m: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2025/446, 2025, par. 109-110 (mines de Rubaya contrôlées par l'AFC/M23 ; coltan passé en contrebande au Rwanda).",
     goe2024w: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2024/432, 4 juin 2024, par. 20-21 (ADF), 60-69 (Wazalendo et VDP), 109-110 (enfants).",
     goe2025w: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2025/446, 3 juillet 2025, par. 65-69 (Nord-Kivu) et 169-177 (Sud-Kivu, Uvira, hauts plateaux).",
     tshisekedi2022: "Tshisekedi, Félix. Adresse à la Nation suite à la situation sécuritaire de l'Est, 3 novembre 2022 (Présidence de la RDC) ; comptes rendus VOA Afrique et Africanews, 4 novembre 2022.",
@@ -40,6 +42,8 @@
   RL.loi1981 = "https://www.refworld.org/docid/3ae6b5b4c.html";
   RL.loi2004 = "https://www.droitcongolais.info/EN/files/112.11.04-Loi-du-12-novembre-2004-sur-la-nationalite--04-024-.pdf";
   RL.goe2024w = "https://digitallibrary.un.org/record/4053693/files/S_2024_432-FR.pdf";
+  RL.goe2024rdf = RL.goe2024w;
+  RL.goe2025m = "https://digitallibrary.un.org/record/4085466/files/S_2025_446-FR.pdf";
   RL.goe2025w = "https://digitallibrary.un.org/record/4085466/files/S_2025_446-FR.pdf";
   RL.tshisekedi2022 = "https://www.africanews.com/2022/11/04/drc-tshisekedi-calls-on-youth-to-mobilise-against-m23/";
   RL.rad2023 = "https://actualite.cd/2023/04/21/rdc-lassemblee-nationale-adopte-le-projet-de-loi-instituant-la-reserve-armee-de-la";
@@ -162,13 +166,13 @@
         quoi: "Venus apaiser les Wazalendo d'Uvira, qui se plaignent du manque de soutien et de logistique, le ministre annonce que tous les dirigeants wazalendo seront placés sous l'autorité de la Réserve armée de la défense (RAD).",
         refs: ["goe2025w"], yt: "Guy Kabombo Uvira Wazalendo 2025" }
     ],
-    chiffres: [["30 ans", "de guerres à l'Est depuis 1993-1996"], ["617", "crimes graves documentés par le rapport Mapping (1993-2003)"], ["≥ 171", "civils exécutés à Kishishe et Bambo en 2022 (ONU)"], ["384 / 384", "députés pour la loi sur la Réserve armée (2023)"], ["48", "chefs wazalendo reçus à Kinshasa le 8 avril 2024 (ONU)"]],
+    chiffres: [["30 ans", "de guerres à l'Est depuis 1993-1996"], ["617", "crimes graves documentés par le rapport Mapping (1993-2003)"], ["≥ 171", "civils exécutés à Kishishe et Bambo en 2022 (ONU)"], ["3 000 à 4 000", "soldats de l'armée rwandaise au Nord-Kivu en 2024 (ONU)"], ["384 / 384", "députés pour la loi sur la Réserve armée (2023)"], ["48", "chefs wazalendo reçus à Kinshasa le 8 avril 2024 (ONU)"]],
     /* Carte : territoires, groupes, chefs (selon les rapports de l'ONU et la presse), morts documentés */
     zones: [
       { id: "rutshuru", nom: "Rutshuru", prov: "Nord-Kivu", c: [-1.18, 29.45], wiki: "fr:Rutshuru;en:Rutshuru", terr: ["Rutshuru"],
         groupes: [["Nyatura CMC-FDP (Collectif des mouvements pour le changement – Forces de défense du peuple)", "Dominique Ndarurutse, dit « Domi » : a coordonné les opérations, l'administration et la logistique des VDP ; Jules Mulumba, porte-parole des VDP", "goe2024w"]],
         morts: [["29 nov. – 1ᵉʳ déc. 2022", "Kishishe et Bambo", "≥ 171", "M23", "kishishe2022"]],
-        texte: "Le territoire du parc des Virunga et de Bunagana a été le premier envahi par le M23 en 2022. Les massacres de Kishishe et Bambo ont poussé des milliers de jeunes à rejoindre les Wazalendo. Attention : l'ONU documente aussi des liens entre certains groupes nyatura et les FDLR." },
+        texte: "Le territoire du parc des Virunga et de Bunagana a été le premier envahi par le M23 en 2022. Les massacres de Kishishe et Bambo, attribués par l'ONU au M23, ont poussé des milliers de jeunes à rejoindre les Wazalendo. L'ONU signale par ailleurs des liens entre certains groupes nyatura et les FDLR." },
       { id: "masisi", nom: "Masisi", prov: "Nord-Kivu", c: [-1.40, 28.81], wiki: "fr:Masisi (territoire);en:Masisi Territory", terr: ["Masisi"],
         groupes: [["APCLS (Alliance des patriotes pour un Congo libre et souverain)", "Janvier Karairi Boingo, chef des renseignements des VDP ; Kambuzi, commandant au front de Sake", "goe2024w"], ["Shangwe Dynamique, dit « Defender » (Forces de défense des droits du peuple)", "A commandé les opérations de Sake avec l'APCLS", "goe2024w"]],
         morts: [],
@@ -180,7 +184,7 @@
       { id: "lubero", nom: "Lubero", prov: "Nord-Kivu", c: [-0.16, 29.24], wiki: "fr:Lubero;en:Lubero", terr: ["Lubero"],
         groupes: [["FPP/AP (Front patriotique pour le peuple – Armée du peuple)", "« Général » Kasereka Kasyano Kabidon. Le 7 mars 2025, il annonce le ralliement du FCR à l'AFC/M23 ; plusieurs membres du FCR le désavouent et restent fidèles au gouvernement", "goe2025w"]],
         morts: [["9 – 16 août 2025", "Beni et Lubero", "≥ 52", "ADF", "adf2025"]],
-        texte: "Entre les ADF au nord et l'AFC/M23 au sud, le Lubero est pris en étau. En 2026, la société civile dénonce aussi des exactions de combattants wazalendo contre les habitants." },
+        texte: "Entre les ADF au nord et l'AFC/M23 au sud, le Lubero est pris en étau. En 2026, la société civile dénonce aussi des exactions commises par des combattants se réclamant des Wazalendo ; des bandits usurpent également ce nom." },
       { id: "beni", nom: "Beni", prov: "Nord-Kivu", c: [0.49, 29.47], wiki: "fr:Beni (RDC);en:Beni, Democratic Republic of the Congo", terr: ["Beni"],
         groupes: [["Groupes locaux d'autodéfense contre les ADF", "L'ONU note que des groupes comme les FPP/AP ou l'Union des patriotes pour la libération du Congo utilisent l'étiquette « Wazalendo » et la lutte contre les ADF pour justifier leur expansion", "goe2024w"]],
         morts: [["Depuis 2014", "Beni, Lubero, Ituri", "des milliers", "ADF", "hrw2026adf"]],
@@ -200,22 +204,29 @@
       { id: "uvira", nom: "Uvira", prov: "Sud-Kivu", c: [-3.39, 29.14], wiki: "fr:Uvira;en:Uvira", terr: ["Uvira"],
         groupes: [["Coalition des Wazalendo d'Uvira", "« Général » William Amuri Yakutumba, coordonnateur (2025) ; « général » Pierre Rukumeta, commandant des forces de la coalition, inhumé à Uvira le 26 juin 2025", "acp2025r"], ["Maï-Maï Ebuela", "« Général » Ebuela Mtetezi, tué le 16 mars 2025 par des groupes maï-maï rivaux qui l'accusaient de soutenir l'AFC/M23", "goe2025w"]],
         morts: [],
-        texte: "En 2025, les Wazalendo ont tenu la plaine de la Ruzizi et la route Kamanyola-Sange-Uvira. L'ONU et Human Rights Watch documentent aussi leurs abus contre des Banyamulenge et des habitants d'Uvira. Le 10 décembre 2025, l'AFC/M23 entre dans Uvira." },
+        texte: "En 2025, les Wazalendo ont tenu la plaine de la Ruzizi et la route Kamanyola-Sange-Uvira. L'ONU et Human Rights Watch signalent aussi des abus commis par certains de ces groupes contre des Banyamulenge et des habitants d'Uvira. Le 10 décembre 2025, l'AFC/M23 entre dans Uvira." },
       { id: "fizi", nom: "Fizi", prov: "Sud-Kivu", c: [-4.30, 28.94], wiki: "fr:Fizi;en:Fizi", terr: ["Fizi"],
         groupes: [["Maï-Maï Yakutumba (CNPSC, Coalition nationale du peuple pour la souveraineté du Congo)", "William Amuri Yakutumba, fondateur (2007) ; dit combattre la présence rwandaise au Congo ; coordonnateur des Wazalendo d'Uvira en 2025", "rvi2013y"]],
         morts: [],
         texte: "Les Bembe de Fizi gardent la mémoire de Makobola (1998-1999). Le rapport Mapping documente aussi le massacre de Banyamulenge à Baraka (1996) : la douleur existe des deux côtés." }
     ],
+    agresseurs: [
+      ["🪖 Une armée étrangère sur notre sol", "Selon une estimation prudente des experts de l'ONU, 3 000 à 4 000 soldats de l'armée rwandaise (RDF) étaient déployés en 2024 dans les territoires de Nyiragongo, de Rutshuru et de Masisi, aux côtés du M23.", "goe2024rdf"],
+      ["🧒 Des enfants enlevés", "L'ONU établit que le M23 a « systématiquement enlevé » des hommes, des adolescents et des enfants dans les territoires conquis, et que des recrues, dont des enfants, ont été formées par des instructeurs de l'armée rwandaise.", "goe2024rdf"],
+      ["🕯️ Les massacres qui ont tout déclenché", "Kasika (1998, environ 1 000 morts) et Makobola (1998-1999, plus de 800 morts) : le rapport Mapping met en cause le RCD-Goma et l'armée rwandaise. Kishishe et Bambo (2022, au moins 171 civils exécutés) : l'ONU accuse le M23. Goma (2025) : environ 3 000 morts lors de l'offensive de l'AFC/M23 et de l'armée rwandaise.", "kishishe2022"],
+      ["💎 Le pillage qui finance la guerre", "Depuis avril 2024, l'AFC/M23 contrôle les mines de coltan de Rubaya ; selon l'ONU, ce coltan continue d'être passé en contrebande au Rwanda, puis mélangé à la production rwandaise et exporté.", "goe2025m"]
+    ],
     recherche: [
       ["🔬 Un phénomène ancien", "Dès 2002, le chercheur Koen Vlassenroot explique que les Maï-Maï ne sont pas de simples bandits : leur violence est une forme de « violence populaire », enracinée dans les villages, en réponse à l'occupation et à la misère.", "vlassenroot2002b"],
       ["🧩 Une coalition, pas une armée", "Pour l'ONU, les VDP sont restés une coalition informelle : chaque groupe garde sa hiérarchie, ses taxes et ses territoires. Rivalités, défections et soupçons de trahison minent leur efficacité.", "goe2024w"],
       ["💸 Le prix de la sous-traitance", "Selon des sources citées par l'ONU, le bureau du gouverneur militaire du Nord-Kivu recevait 300 000 dollars par mois pour gérer les VDP. Le Congo Research Group parle d'une « sous-traitance de la guerre ».", "crgwaz"],
-      ["🧒 Des enfants soldats", "L'ONU établit que presque tous les groupes wazalendo utilisent des enfants, recrutés dans des familles déplacées et sans ressources. C'est un crime de guerre, quelle que soit la cause défendue.", "goe2024w"]
+      ["🧒 Des enfants dans la guerre", "L'ONU établit que tous les acteurs armés ont recruté des enfants « à une échelle sans précédent » : le M23 et l'armée rwandaise, qui ont enlevé des garçons de 10 à 12 ans dans les champs et recruté jusque dans des camps de réfugiés au Rwanda, et aussi des groupes wazalendo, dans des familles déplacées. C'est un crime de guerre, quel que soit le camp.", "goe2024rdf"]
     ],
     derives: [
-      "L'ONU (2024 et 2025) et Human Rights Watch (2022 et 2025) documentent des abus de groupes wazalendo : taxes illégales, pillages, recrutement d'enfants, collaboration avec les FDLR, attaques contre des Banyamulenge et des habitants d'Uvira.",
-      "En 2026, la société civile de Lubero dénonce des meurtres et des tortures commis par des combattants se réclamant des Wazalendo ; des bandits se font aussi passer pour eux.",
-      "Certains chefs ont fait défection vers l'AFC/M23, comme Ephrem Kabasha (MPA/APA) ou, selon sa propre annonce de 2025, Kabidon (FPP/AP)."
+      "Selon l'ONU (2024 et 2025) et Human Rights Watch (2022 et 2025), certains groupes se réclamant des Wazalendo ont levé des taxes illégales, recruté des enfants, collaboré avec les FDLR ou attaqué des civils, dont des Banyamulenge et des habitants d'Uvira.",
+      "En 2026, la société civile de Lubero dénonce des meurtres et des tortures commis par des combattants se réclamant des Wazalendo ; des bandits usurpent aussi ce nom.",
+      "Certains chefs ont trahi la cause en passant à l'AFC/M23, comme Ephrem Kabasha (MPA/APA) ou, selon sa propre annonce de 2025, Kabidon (FPP/AP), désavoué par une partie de ses combattants.",
+      "L'État congolais agit : en avril 2025, le ministre de la Défense Guy Kabombo place tous les responsables wazalendo sous la Réserve armée de la défense ; en mars 2026, l'armée arrête à Walikale deux chefs accusés d'exactions."
     ],
     lecons: [
       ["⚖️", "La douleur explique, elle n'excuse pas", "Un jeune qui a perdu son père, sa mère, ses frères a le droit d'être en colère et de vouloir défendre sa terre. Mais la vengeance contre des innocents d'une autre communauté reproduit le crime qu'il a subi. Le vrai patriote combat l'agresseur armé, jamais le voisin désarmé."],
@@ -257,7 +268,7 @@
     { q: "Combien de morts ont fait les guerres de l'Est ?", k: "morts guerres est combien victimes millions irc deces", r: "L'International Rescue Committee a estimé à 5,4 millions les décès en excès entre 1998 et 2007, surtout causés par la faim et les maladies liées à la guerre. Ce chiffre est discuté par certains chercheurs, mais tous s'accordent sur une catastrophe humaine immense.", h: "#/mapping", refs: ["irc2008"] },
     { q: "Qu'est-ce que le rapport Mapping ?", k: "rapport mapping onu 617 crimes 1993 2003", r: "Un rapport de l'ONU publié le 1ᵉʳ octobre 2010 qui documente 617 crimes graves commis en RDC entre 1993 et 2003, avec les lieux, les dates, les victimes et les armées responsables.", h: "#/mapping", refs: ["mapping_fr"] },
     { q: "Qui sont les Wazalendo ?", k: "wazalendo patriotes qui sont vdp volontaires defense", r: "« Wazalendo » veut dire « patriotes » en swahili. Ce sont des groupes armés congolais, souvent nés de l'autodéfense des villages massacrés, unis depuis mai 2022 pour combattre le M23 et l'armée rwandaise aux côtés des FARDC.", h: "#/wazalendo", refs: ["goe2024w"] },
-    { q: "Pourquoi les jeunes Wazalendo ont-ils pris les armes ?", k: "pourquoi jeunes armes wazalendo massacres orphelins vengeance defendre terre", r: "Parce que leurs villages ont été massacrés depuis 30 ans (Kasika, Makobola, Kishishe…) et que l'État ne les protégeait pas. Le président les a appelés à se mobiliser le 3 novembre 2022. Mais l'ONU documente aussi leurs abus : la douleur explique, elle n'excuse pas le crime.", h: "#/wazalendo", refs: ["tshisekedi2022", "kishishe2022"] },
+    { q: "Pourquoi les jeunes Wazalendo ont-ils pris les armes ?", k: "pourquoi jeunes armes wazalendo massacres orphelins vengeance defendre terre", r: "Parce que leurs villages ont été massacrés depuis 30 ans (Kasika, Makobola, Kishishe…) et que l'État ne les protégeait pas. Le président les a appelés à se mobiliser le 3 novembre 2022. Ils défendent leur terre face à l'AFC/M23 et à l'armée rwandaise qui la soutient, selon l'ONU.", h: "#/wazalendo", refs: ["tshisekedi2022", "kishishe2022", "goe2024rdf"] },
     { q: "Qu'est-ce que le M23 ?", k: "m23 mouvement du 23 mars rebelles rwanda afc", r: "Le Mouvement du 23 mars, groupe armé né en 2012, soutenu par le Rwanda selon les experts de l'ONU. Vaincu en 2013, il revient en 2021-2022 et s'empare de Goma (janvier 2025), de Bukavu (février 2025) puis d'Uvira (décembre 2025).", h: "#/evenement/m23-2025", refs: ["goe2025w"] },
     { q: "Pourquoi les accords de paix ne marchent-ils pas ?", k: "accords paix echec pourquoi marchent continuent guerre", r: "Parce que des signataires ne respectent pas leurs engagements, que les criminels sont rarement jugés et que le pillage des minerais rapporte trop. Voyez les 11 accords expliqués simplement.", h: "#/accords" },
     { q: "Qui sont les Banyamulenge ?", k: "banyamulenge qui sont origine tutsi hauts plateaux itombwe", r: "Des éleveurs tutsi installés sur les hauts plateaux de l'Itombwe (Sud-Kivu) depuis au moins le XIXᵉ siècle. Leur histoire mêle injustices subies et alliances de certains d'entre eux avec des armées étrangères.", h: "#/dossier/banyamulenge" },

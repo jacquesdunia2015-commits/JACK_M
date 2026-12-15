@@ -119,8 +119,24 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 18px 80px; min-height: 7
   box-shadow: var(--ombre);
 }
 .heros::after { content: ""; position: absolute; inset: 0; background: var(--kuba); opacity: .9; mix-blend-mode: overlay; pointer-events: none; }
-.heros .diag { position: absolute; right: -80px; top: -40px; width: 520px; height: 140%; transform: rotate(28deg); background: linear-gradient(90deg, var(--jaune) 0 9%, var(--rouge) 9% 91%, var(--jaune) 91%); opacity: .22; }
-.heros .etoile { position: absolute; right: 48px; top: 36px; width: 120px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.25)); animation: briller 5s ease-in-out infinite; }
+.heros .diag { position: absolute; right: -80px; top: -40px; width: 520px; height: 140%; transform: rotate(28deg); background: linear-gradient(90deg, var(--jaune) 0 9%, var(--rouge) 9% 91%, var(--jaune) 91%); opacity: .22; overflow: hidden; animation: glisser 16s ease-in-out infinite; }
+.heros .diag::before { content: ""; position: absolute; left: 0; right: 0; height: 28%; background: linear-gradient(180deg, transparent, rgba(255,255,255,.7), transparent); animation: reflet 7s linear infinite; }
+.heros .diag-2 { right: auto; left: -260px; top: -30%; width: 300px; opacity: .14; animation: glisser-inverse 21s ease-in-out infinite; }
+.heros .diag-2::before { animation-delay: -3.5s; }
+.heros .etoile { position: absolute; right: 48px; top: 36px; width: 120px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.25)); animation: etoile-tourne 30s linear infinite; }
+.heros { background-size: 160% 160%; animation: fond-mouvant 22s ease-in-out infinite alternate; }
+.etoiles-fond { position: absolute; inset: 0; pointer-events: none; }
+.etoiles-fond span { position: absolute; left: -60px; top: var(--y); width: var(--s); height: var(--s); opacity: .55; filter: drop-shadow(0 0 6px rgba(247,214,24,.6)); animation: traverser var(--d) linear var(--t) infinite; }
+.etoiles-fond svg { width: 100%; height: 100%; display: block; }
+.heros-pause { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.18); color: #fff; font-size: .95rem; cursor: pointer; }
+.heros-pause:hover { background: rgba(0,0,0,.32); }
+.heros.pause, .heros.pause .diag, .heros.pause .diag::before, .heros.pause .etoile, .heros.pause .etoiles-fond span { animation-play-state: paused; }
+@keyframes etoile-tourne { 0% { transform: translateY(0) rotate(0) scale(1); } 25% { transform: translateY(-12px) rotate(90deg) scale(1.06); } 50% { transform: translateY(0) rotate(180deg) scale(1); } 75% { transform: translateY(10px) rotate(270deg) scale(1.06); } 100% { transform: translateY(0) rotate(360deg) scale(1); } }
+@keyframes glisser { 0%, 100% { transform: rotate(28deg) translateX(0); } 50% { transform: rotate(28deg) translateX(-150px); } }
+@keyframes glisser-inverse { 0%, 100% { transform: rotate(28deg) translateX(0); } 50% { transform: rotate(28deg) translateX(170px); } }
+@keyframes reflet { from { top: -30%; } to { top: 105%; } }
+@keyframes traverser { from { left: -60px; transform: translateY(0) rotate(0); } 50% { transform: translateY(-22px) rotate(300deg); } to { left: 105%; transform: translateY(0) rotate(600deg); } }
+@keyframes fond-mouvant { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 @keyframes briller { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.06) rotate(6deg); } }
 .heros h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); max-width: 760px; position: relative; z-index: 1; text-shadow: 0 3px 18px rgba(0,0,0,.25); }
 .heros p.lead { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 720px; position: relative; z-index: 1; opacity: .96; }
@@ -320,7 +336,7 @@ mark { background: var(--jaune); color: #1b1a17; border-radius: 4px; padding: 0 
   body { background: #fff; color: #000; }
   .bandeau { color: #000; background: none !important; border: 2px solid #000; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .heros-pause { display: none; } }
 
 
 /* ==========================================================================
@@ -540,6 +556,23 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 #bandeau-enfant .chip { padding: 4px 10px; font-size: .82rem; cursor: pointer; }
 [data-theme="sombre"] #bandeau-enfant { background: #3a3210; color: #fff3c4; border-color: #6c5a14; }
 @media print { .citer { border: 1px solid #999; } .az-barre, #bandeau-enfant, .atlas-sommaire { display: none !important; } }
+/* Le fond de l'accueil apparaît, puis bouge doucement (les deux animations ensemble) */
+.heros.fade-in { animation: apparaitre .6s ease both, fond-mouvant 22s ease-in-out infinite alternate; }
+.heros.fade-in.pause { animation-play-state: running, paused; }
+@media (max-width: 720px) { .etoiles-fond span { opacity: .4; } .heros .diag-2 { display: none; } }
+
+/* ---------- Les drapeaux du Congo flottent ---------- */
+svg.flotte { transform-origin: 0% 50%; animation: drapeau-flotte 3.4s ease-in-out infinite; will-change: transform; }
+.drap-ondule { transform-box: fill-box; transform-origin: 0% 50%; animation: drapeau-ondule 2.8s ease-in-out infinite; }
+.flotte-emoji { display: inline-block; transform-origin: 10% 60%; animation: drapeau-flotte 3s ease-in-out infinite; }
+@keyframes drapeau-flotte {
+  0%, 100% { transform: perspective(380px) rotateY(0deg) skewY(0deg); }
+  25% { transform: perspective(380px) rotateY(-14deg) skewY(2deg); }
+  50% { transform: perspective(380px) rotateY(-5deg) skewY(-1.5deg); }
+  75% { transform: perspective(380px) rotateY(-16deg) skewY(1.5deg); }
+}
+@keyframes drapeau-ondule { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(7deg) scaleX(.93); } }
+@media print { svg.flotte, .drap-ondule, .flotte-emoji { animation: none !important; } }
 
 </style>
 </head>
@@ -3236,7 +3269,7 @@ window.VIDEOS = {
     var cols = ""; for (var i = 0; i < 10; i++) cols += '<rect x="' + (34 + i * 14) + '" y="72" width="6" height="40" fill="#fbfaf6"/>';
     return svg(fond("#66b3ff", "#dff0ff", "#86a35c") + '<rect x="24" y="112" width="152" height="10" fill="#d8d1c2"/><rect x="28" y="64" width="144" height="10" fill="#efe9dc"/>' + cols +
       '<rect x="28" y="58" width="144" height="6" fill="#e2dccd"/><line x1="100" y1="58" x2="100" y2="22" stroke="#555" stroke-width="2"/>' +
-      '<g transform="translate(101 22)"><rect width="30" height="20" fill="' + BL + '"/><polygon points="0,20 0,15 24,0 30,0 30,5 6,20" fill="' + J + '"/><polygon points="0,20 0,17.5 27,0 30,0 30,2.5 3,20" fill="' + R + '"/></g>', "Palais de la Nation");
+      '<g transform="translate(101 22)"><g class="drap-ondule"><rect width="30" height="20" fill="' + BL + '"/><polygon points="0,20 0,15 24,0 30,0 30,5 6,20" fill="' + J + '"/><polygon points="0,20 0,17.5 27,0 30,0 30,2.5 3,20" fill="' + R + '"/><rect width="30" height="20" fill="url(#pli-drapeau)"/></g></g>', "Palais de la Nation");
   };
   I.stade = function () {
     return svg(fond("#1a2a6c", "#3a6fd8") + '<circle cx="40" cy="30" r="3" fill="#fff"/><circle cx="160" cy="24" r="2.5" fill="#fff"/><circle cx="120" cy="18" r="2" fill="#fff"/>' +
@@ -3475,7 +3508,7 @@ window.VIDEOS = {
   };
   I.paix = function () {
     return svg(fond("#cfe9ff", "#f4fbff") + '<path d="M60 90 Q80 50 120 60 Q140 40 160 48 Q146 60 150 74 Q120 100 80 98 Z" fill="#fff" stroke="#b8c6d6"/><path d="M96 66 Q110 40 140 36 Q124 56 120 70 Z" fill="#eef3f8" stroke="#b8c6d6"/><circle cx="148" cy="54" r="2" fill="#333"/><path d="M160 50 l8 2 -8 3 z" fill="' + OR + '"/>' +
-      '<path d="M70 96 Q60 110 74 116 M86 98 Q90 112 100 112" stroke="#2f7a2f" stroke-width="3" fill="none"/><g transform="translate(14 118)"><rect width="40" height="26" fill="' + BL + '"/><polygon points="0,26 0,20 32,0 40,0 40,6 8,26" fill="' + J + '"/><polygon points="0,26 0,23 36,0 40,0 40,3 4,26" fill="' + R + '"/></g>', "La paix");
+      '<path d="M70 96 Q60 110 74 116 M86 98 Q90 112 100 112" stroke="#2f7a2f" stroke-width="3" fill="none"/><g transform="translate(14 118)"><g class="drap-ondule"><rect width="40" height="26" fill="' + BL + '"/><polygon points="0,26 0,20 32,0 40,0 40,6 8,26" fill="' + J + '"/><polygon points="0,26 0,23 36,0 40,0 40,3 4,26" fill="' + R + '"/><rect width="40" height="26" fill="url(#pli-drapeau)"/></g></g>', "La paix");
   };
   I.lac = function () {
     return svg(fond("#8fc8ff", "#eaf6ff") + '<path d="M0 70 Q40 50 80 62 Q120 44 160 58 Q180 52 200 56 L200 84 L0 84 Z" fill="#4e8a3a"/><rect y="82" width="200" height="68" fill="#2f86d6"/>' +
@@ -4388,7 +4421,7 @@ window.RESSOURCES = [
         "En 1964, les combattants des rébellions lumumbistes — les partisans de Pierre Mulele au Kwilu, les « Simba » à l'Est — reçoivent à leur tour une eau sacrée qui devait les protéger. L'image d'un combattant populaire, protégé par les ancêtres et défendant sa terre, est née.",
         "Au début des années 1990, au Nord-Kivu (Masisi, Walikale) et au Sud-Kivu, des jeunes des communautés locales forment des milices d'autodéfense qui reprennent ce nom : les Maï-Maï. Ils disent défendre la terre des ancêtres contre les « étrangers » et contre un État absent."],
       enfants: "« Maï » veut dire « eau ». Les combattants maï-maï croyaient qu'une eau sacrée les protégeait des balles. Ce sont des jeunes des villages qui ont pris les armes pour défendre leur terre.",
-      pourquoi: "Les Maï-Maï sont nés d'un mélange de patriotisme, de croyances traditionnelles et d'absence de l'État. Ce mélange explique à la fois leur force et leurs dérives.",
+      pourquoi: "Les Maï-Maï sont nés d'un mélange de patriotisme, de croyances traditionnelles et d'absence de l'État. Ce mélange explique leur force, et parfois leurs dérives.",
       saviez: "Les rituels de protection (le dawa) existent encore dans de nombreux groupes : ils donnent du courage, mais ont aussi poussé des jeunes à affronter des armes modernes sans véritable protection.",
       debat: "Héros de la résistance ou milices ethniques ? Les Maï-Maï ont été l'un et l'autre selon les lieux et les époques. Le professeur refuse les jugements en bloc.",
       liens: ["mulele", "masisi-1993", "maimai-1998"] },
@@ -4398,8 +4431,8 @@ window.RESSOURCES = [
       recit: ["Quand la deuxième guerre éclate en août 1998, le Kivu passe sous le contrôle du RCD et de l'armée rwandaise. Dans les forêts et les collines, des groupes maï-maï prennent les armes contre l'occupant. Kinshasa, coupé de l'Est, les ravitaille et les reconnaît comme une force de résistance.",
         "Leurs chefs deviennent célèbres : le général Padiri Bulenda à Bunyakiri et Walikale, le général Dunia à Fizi et Mwenga, le groupe Mudundu 40 à Walungu, Kakule Sikuli « La Fontaine » au Nord-Kivu. Ils tendent des embuscades, coupent les routes et empêchent l'occupant de contrôler les campagnes.",
         "En 2002, à Sun City, les Maï-Maï sont reconnus comme une composante du dialogue intercongolais. Plusieurs de leurs chefs entrent dans l'armée unifiée (FARDC) et dans les institutions de la transition (2003-2006).",
-        "Mais le professeur doit dire toute la vérité : le rapport Mapping de l'ONU documente aussi des crimes commis par des groupes maï-maï contre des civils — pillages, viols, enrôlement d'enfants, violences contre les communautés rwandophones."],
-      enfants: "Quand des armées étrangères ont occupé l'Est du Congo, des jeunes des villages, les Maï-Maï, ont résisté. Mais certains ont aussi fait du mal aux habitants. Un vrai défenseur protège toujours les civils.",
+        "Le rapport Mapping de l'ONU attribue la plupart des massacres de cette période au Kivu aux forces d'occupation, le RCD-Goma et l'armée rwandaise. Le professeur doit pourtant dire toute la vérité : il documente aussi des crimes commis par certains groupes maï-maï contre des civils, comme des pillages, des viols, l'enrôlement d'enfants et des violences contre les communautés rwandophones."],
+      enfants: "Quand des armées étrangères ont occupé l'Est du Congo, des jeunes des villages, les Maï-Maï, ont résisté. Un vrai défenseur protège toujours tous les habitants.",
       pourquoi: "Sans la résistance des campagnes, l'occupation de l'Est aurait pu devenir permanente. C'est une page de fierté — mais une fierté lucide.",
       saviez: "Après 2003, Padiri Bulenda est devenu général de l'armée nationale, et d'autres chefs maï-maï ont siégé au Parlement de transition.",
       debat: "Des chefs maï-maï ont été condamnés par la justice congolaise pour des crimes graves, comme Gédéon Kyungu au Katanga (2009) ou Ntabo Ntaberi Cheka au Nord-Kivu (2020, prison à perpétuité). La résistance n'excuse jamais les crimes.",
@@ -4422,21 +4455,21 @@ window.RESSOURCES = [
       recit: ["Fin 2021, le M23 reprend les armes au Nord-Kivu, appuyé selon l'ONU par l'armée rwandaise. L'armée congolaise recule. Le 9 mai 2022, à Pinga, dans le territoire de Walikale, des responsables militaires et des chefs de nombreux groupes armés congolais se réunissent en secret : ils décident d'arrêter de se combattre et de s'unir contre le M23.",
         "On les appelle les Wazalendo, un mot swahili qui veut dire « les patriotes ». On y trouve d'anciens groupes maï-maï, des milices de différentes communautés et des milliers de jeunes volontaires. Fin 2022, le président Tshisekedi appelle les jeunes à s'enrôler ; une loi de 2023 crée une réserve armée de la défense pour encadrer les volontaires.",
         "Les Wazalendo combattent le M23 autour de Kitshanga, Sake, Masisi et Rutshuru. Beaucoup de jeunes y meurent pour défendre leurs villages ; leur courage ralentit l'avancée des rebelles. Parmi les chefs les plus connus figurent Janvier Karairi (APCLS), Kakule Sikuli « La Fontaine », Guidon Shimiray (NDC-R, sous sanctions de l'ONU) et, au Sud-Kivu, William Amuri Yakutumba.",
-        "Mais les experts de l'ONU et Human Rights Watch documentent aussi la face sombre : collaboration de certains groupes avec les FDLR, fondées par des auteurs du génocide de 1994 au Rwanda ; taxes illégales ; enrôlement d'enfants ; violences contre des civils, notamment rwandophones."],
-      enfants: "En 2022, beaucoup de jeunes Congolais se sont unis pour défendre leur pays contre les rebelles du M23. On les appelle les Wazalendo, « les patriotes ». Certains ont été très courageux ; d'autres ont fait du mal aux habitants.",
+        "Les experts de l'ONU, qui établissent le soutien de l'armée rwandaise au M23, signalent aussi des abus de certains groupes wazalendo : collaboration avec les FDLR, fondées par des auteurs du génocide de 1994 au Rwanda ; taxes illégales ; enrôlement d'enfants ; violences contre des civils, notamment rwandophones. Human Rights Watch fait le même constat."],
+      enfants: "En 2022, beaucoup de jeunes Congolais se sont unis pour défendre leur pays contre les rebelles du M23. On les appelle les Wazalendo, « les patriotes ». Beaucoup ont donné leur vie pour protéger leur village.",
       pourquoi: "Les Wazalendo montrent l'amour des Congolais pour leur terre. Ils montrent aussi le danger de confier la défense d'un pays à des milices plutôt qu'à une armée bien formée, bien payée et disciplinée.",
       saviez: "« Mzalendo » veut dire « patriote » en swahili ; « wazalendo » est son pluriel. Le mot est aussi employé en Tanzanie et au Kenya.",
       debat: "Pour beaucoup de Congolais, les Wazalendo sont des héros qui ont fait ce que l'armée ne faisait pas. Pour des chercheurs (Congo Research Group, 2025), leur emploi est une « sous-traitance de la guerre » qui renforce les milices et prolonge les violences. Les deux idées peuvent être vraies en même temps.",
       liens: ["m23-2022", "maimai-1998", "wazalendo-2025", "cirimwami"] },
 
     { id: "wazalendo-2025", epoque: "aujourdhui", annee: 2025.3, date: "2025 – 2026", titre: "Après la chute de Goma : résister, et rester des patriotes", icone: "✊", lieu: "Masisi, Walikale, Kalehe, Mwenga, Uvira",
-      resume: "Goma et Bukavu sont tombées, mais dans les campagnes les Wazalendo continuent le combat. Leurs abus et leurs désobéissances posent aussi une question grave : qui commande la défense de la patrie ?",
+      resume: "Goma et Bukavu sont tombées, mais dans les campagnes les Wazalendo continuent le combat. Leur combat pose aussi une question grave : qui commande la défense de la patrie ?",
       recit: ["Le 27 janvier 2025, Goma tombe ; le 16 février, Bukavu. Une partie de l'armée se replie ou se disperse. Dans les territoires de Masisi, Walikale, Kalehe, Mwenga, Shabunda et Uvira, les Wazalendo continuent de combattre l'AFC/M23, souvent avec très peu de moyens.",
         "Déjà, le 30 août 2023 à Goma, des membres d'une secte qui se faisait appeler « Wazalendo » avaient été massacrés par la Garde républicaine alors qu'ils préparaient une manifestation contre l'ONU : plus de 50 morts. Le nom est populaire, et chacun veut s'en servir.",
         "En septembre 2025, à Uvira, des Wazalendo s'opposent à la nomination d'un général munyamulenge, Olivier Gasita, qu'ils accusent de collusion avec le M23 : la ville est paralysée pendant huit jours et des manifestants sont tués. L'armée déclare que « les Wazalendo ne sont pas des militaires des FARDC ». Human Rights Watch dénonce des abus des milices et de l'armée contre les civils.",
         "En mars 2026, l'armée arrête à Walikale deux chefs wazalendo accusés d'exactions. Fin 2026, la question reste posée : comment honorer ceux qui ont résisté, désarmer ceux qui abusent, et bâtir une armée nationale capable de défendre seule la patrie ?"],
-      enfants: "Après 2025, les Wazalendo ont continué à se battre contre le M23. Mais certains ont aussi menacé des habitants. Le Congo a besoin d'une armée forte et juste qui protège tous ses enfants.",
-      pourquoi: "Un patriote se reconnaît à deux choses : il défend son pays, et il respecte tous ses concitoyens. Le reste n'est que de la violence qui se donne un beau nom.",
+      enfants: "Après 2025, les Wazalendo ont continué à se battre contre le M23. Le Congo a besoin d'une armée forte et juste, qui protège tous ses enfants avec ceux qui ont résisté.",
+      pourquoi: "Un patriote se reconnaît à deux choses : il défend son pays, et il respecte tous ses concitoyens.",
       saviez: "Les accords de Washington et le cadre de Doha, signés en 2025, prévoient le désarmement de tous les groupes armés, y compris, à terme, des milices alliées à l'armée.",
       debat: "Faut-il intégrer les Wazalendo dans l'armée ? Les uns disent oui, pour récompenser leur courage ; d'autres rappellent que les intégrations de chefs de guerre sans tri, en 2003 et en 2009, ont souvent préparé les rébellions suivantes.",
       liens: ["m23-2025", "wazalendo-2022", "uvira-2025", "actualite-2026"] }
@@ -4495,12 +4528,12 @@ window.RESSOURCES = [
       intro: ["Chers élèves, le Congo a souvent été attaqué. Mais il n'a jamais été un pays sans défenseurs. Des royaumes qui résistaient aux négriers jusqu'aux volontaires de 2025, chaque génération a eu ses résistants.",
         "Depuis 1993, à l'Est, la résistance a pris plusieurs visages : les Maï-Maï, groupes d'autodéfense des villages, qui ont combattu l'occupation de 1998 à 2003 ; des soldats de l'armée nationale qui ont remporté de vraies victoires, comme contre le M23 en 2013 ; les Wazalendo, « les patriotes », unis à Pinga en mai 2022 contre le retour du M23.",
         "Il y a aussi la résistance sans armes : Mgr Munzihirwa, assassiné à Bukavu en 1996 ; Floribert Bwana Chui, tué à Goma en 2007 parce qu'il refusait la corruption ; les jeunes de la LUCHA et de Filimbi ; les laïcs des marches de 2017-2018 ; le Dr Denis Mukwege, prix Nobel de la paix 2018.",
-        "Le professeur vous doit la vérité entière : des groupes maï-maï et wazalendo ont aussi commis des crimes, collaboré avec les FDLR, rançonné les habitants. Des chefs ont été condamnés. Un vrai patriote défend son pays et respecte tous ses concitoyens : c'est la seule définition qui vaille."],
+        "La responsabilité première des guerres de l'Est revient aux agresseurs et à leurs alliés. Le professeur vous doit pourtant la vérité entière : certains groupes maï-maï et wazalendo ont aussi commis des crimes, collaboré avec les FDLR ou rançonné les habitants, et des chefs ont été condamnés. Un vrai patriote défend son pays et respecte tous ses concitoyens : c'est la seule définition qui vaille."],
       enfants: "Quand le Congo a été attaqué, beaucoup de Congolais l'ont défendu : des soldats, des jeunes des villages, des évêques, des médecins et des étudiants. Certains ont donné leur vie. Être un vrai patriote, c'est défendre son pays et protéger tous ses habitants.",
       chiffres: [["1964", "naissance de l'idée maï-maï (l'eau sacrée)"], ["2002", "les Maï-Maï reconnus au dialogue de Sun City"], ["Nov. 2013", "victoire de l'armée sur le M23"], ["9 mai 2022", "naissance des Wazalendo à Pinga"]],
       sections: [
         { titre: "🎖️ Les grands noms de la résistance", texte: "Les armes à la main : le général Padiri Bulenda et le général Dunia (Maï-Maï, 1998-2003) ; Patrick Masunzu, officier munyamulenge qui tient tête à l'armée rwandaise (2002) ; le colonel Mamadou Ndala et le général Lucien Bahuma, vainqueurs du M23 (2013) ; le général Peter Cirimwami, gouverneur tombé au front (2025) ; et des milliers de soldats et de jeunes wazalendo anonymes. Sans armes : Mgr Christophe Munzihirwa (1996), Floribert Bwana Chui (2007), Floribert Chebeya (2010), Luc Nkulula (2018), Thérèse Kapangala et Rossy Mukendi (2018), le Dr Denis Mukwege." },
-        { titre: "⚠️ Les dérives à ne pas oublier", texte: "Le rapport Mapping de l'ONU (2010) et les experts de l'ONU documentent des crimes commis par des groupes maï-maï : pillages, viols, enrôlement d'enfants, attaques contre des communautés rwandophones. La justice congolaise a condamné Gédéon Kyungu (2009) et Ntabo Ntaberi Cheka (2020). Depuis 2022, Human Rights Watch dénonce des abus de groupes wazalendo et leur collaboration avec les FDLR. La résistance n'excuse jamais le crime." },
+        { titre: "⚖️ Ce que la justice et l'ONU reprochent à certains groupes", texte: "Le rapport Mapping de l'ONU (2010) et les experts de l'ONU documentent des crimes commis par certains groupes maï-maï : pillages, viols, enrôlement d'enfants, attaques contre des communautés rwandophones. La justice congolaise a condamné Gédéon Kyungu (2009) et Ntabo Ntaberi Cheka (2020). Depuis 2022, Human Rights Watch dénonce des abus de certains groupes wazalendo et la collaboration de certains d'entre eux avec les FDLR. La résistance n'excuse jamais le crime." },
         { titre: "🕊️ Les leçons pour demain", texte: "Première leçon : un pays ne peut pas sous-traiter sa défense à des milices ; il lui faut une armée bien formée, bien payée, bien commandée et sans traîtres. Deuxième leçon : intégrer des chefs de guerre sans les juger prépare les guerres suivantes. Troisième leçon : la résistance la plus durable est celle de l'école, de la justice et de l'honnêteté." }
       ],
       evts: ["mai-mai-origines", "maimai-1998", "uvira-1996", "bukavu-2004", "m23-2012", "lucha-2012", "wazalendo-2022", "m23-2025", "wazalendo-2025", "mukwege"],
@@ -4614,7 +4647,7 @@ window.RESSOURCES = [
         ["Depuis mai 2021", "L'« état de siège » au Nord-Kivu et en Ituri remplace les gouverneurs civils par des militaires, sans ramener la paix ; les massacres des ADF continuent."],
         ["30 août 2023", "À Goma, la Garde républicaine tire sur des membres d'une secte qui préparaient une manifestation contre l'ONU : plus de 50 morts. Un colonel est condamné à mort par la justice militaire."],
         ["Janvier – février 2025", "Goma (27 janvier) et Bukavu (16 février) tombent aux mains de l'AFC/M23, appuyée par l'armée rwandaise : une armée minée, selon de nombreux analystes, par la corruption et la désorganisation n'a pas tenu."],
-        ["2022 – 2026", "Le recours aux milices wazalendo, accusées par l'ONU et Human Rights Watch d'abus contre les civils et de collaboration avec les FDLR."],
+        ["2022 – 2026", "Le recours à des milices sans encadrement suffisant : l'ONU et Human Rights Watch accusent certaines d'entre elles d'abus contre les civils et de collaboration avec les FDLR."],
         ["Mars 2024", "Levée du moratoire sur la peine de mort ; arrestations d'opposants et de journalistes, comme Stanis Bujakera, détenu six mois en 2023-2024."],
         ["2024 – 2026", "Le projet de changer la Constitution divise le pays : l'opposition et les Églises craignent la fin de la limitation des mandats."]],
       verdict: "Le bilan de Félix Tshisekedi n'est pas terminé : son mandat court jusqu'en 2028. Il restera comme le premier président arrivé au pouvoir par une alternance pacifique, l'homme de l'école gratuite et d'une diplomatie qui a fait entendre la voix du Congo. Mais l'insécurité dans l'Est, la chute de Goma et de Bukavu, les élections contestées et la corruption pèsent lourd. L'histoire le jugera sur une question : la paix et la souveraineté seront-elles rétablies en 2028 ?",
@@ -5404,6 +5437,8 @@ window.RESSOURCES = [
     loi1972: "République du Zaïre. Loi n° 72-002 du 5 janvier 1972 relative à la nationalité zaïroise (exposé des motifs et texte intégral, signé J.D. Mobutu), reproduite par droitcongolais.info.",
     loi1981: "République du Zaïre. Loi n° 81-002 du 29 juin 1981 sur la nationalité zaïroise, avec son exposé des motifs, publiée par le HCR (Refworld) ; notice ecoi.net n° 1122359.",
     loi2004: "République démocratique du Congo. Loi n° 04/024 du 12 novembre 2004 relative à la nationalité congolaise (exposé des motifs, art. 6 et 52), signée Joseph Kabila.",
+    goe2024rdf: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2024/432, 4 juin 2024, par. 43 (3 000 à 4 000 soldats de la RDF au Nord-Kivu) et par. 99-108 (enlèvement et recrutement d'enfants par le M23 et la RDF, y compris dans des camps de réfugiés au Rwanda).",
+    goe2025m: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2025/446, 2025, par. 109-110 (mines de Rubaya contrôlées par l'AFC/M23 ; coltan passé en contrebande au Rwanda).",
     goe2024w: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2024/432, 4 juin 2024, par. 20-21 (ADF), 60-69 (Wazalendo et VDP), 109-110 (enfants).",
     goe2025w: "Groupe d'experts de l'ONU sur la RDC. Rapport final, S/2025/446, 3 juillet 2025, par. 65-69 (Nord-Kivu) et 169-177 (Sud-Kivu, Uvira, hauts plateaux).",
     tshisekedi2022: "Tshisekedi, Félix. Adresse à la Nation suite à la situation sécuritaire de l'Est, 3 novembre 2022 (Présidence de la RDC) ; comptes rendus VOA Afrique et Africanews, 4 novembre 2022.",
@@ -5429,6 +5464,8 @@ window.RESSOURCES = [
   RL.loi1981 = "https://www.refworld.org/docid/3ae6b5b4c.html";
   RL.loi2004 = "https://www.droitcongolais.info/EN/files/112.11.04-Loi-du-12-novembre-2004-sur-la-nationalite--04-024-.pdf";
   RL.goe2024w = "https://digitallibrary.un.org/record/4053693/files/S_2024_432-FR.pdf";
+  RL.goe2024rdf = RL.goe2024w;
+  RL.goe2025m = "https://digitallibrary.un.org/record/4085466/files/S_2025_446-FR.pdf";
   RL.goe2025w = "https://digitallibrary.un.org/record/4085466/files/S_2025_446-FR.pdf";
   RL.tshisekedi2022 = "https://www.africanews.com/2022/11/04/drc-tshisekedi-calls-on-youth-to-mobilise-against-m23/";
   RL.rad2023 = "https://actualite.cd/2023/04/21/rdc-lassemblee-nationale-adopte-le-projet-de-loi-instituant-la-reserve-armee-de-la";
@@ -5551,13 +5588,13 @@ window.RESSOURCES = [
         quoi: "Venus apaiser les Wazalendo d'Uvira, qui se plaignent du manque de soutien et de logistique, le ministre annonce que tous les dirigeants wazalendo seront placés sous l'autorité de la Réserve armée de la défense (RAD).",
         refs: ["goe2025w"], yt: "Guy Kabombo Uvira Wazalendo 2025" }
     ],
-    chiffres: [["30 ans", "de guerres à l'Est depuis 1993-1996"], ["617", "crimes graves documentés par le rapport Mapping (1993-2003)"], ["≥ 171", "civils exécutés à Kishishe et Bambo en 2022 (ONU)"], ["384 / 384", "députés pour la loi sur la Réserve armée (2023)"], ["48", "chefs wazalendo reçus à Kinshasa le 8 avril 2024 (ONU)"]],
+    chiffres: [["30 ans", "de guerres à l'Est depuis 1993-1996"], ["617", "crimes graves documentés par le rapport Mapping (1993-2003)"], ["≥ 171", "civils exécutés à Kishishe et Bambo en 2022 (ONU)"], ["3 000 à 4 000", "soldats de l'armée rwandaise au Nord-Kivu en 2024 (ONU)"], ["384 / 384", "députés pour la loi sur la Réserve armée (2023)"], ["48", "chefs wazalendo reçus à Kinshasa le 8 avril 2024 (ONU)"]],
     /* Carte : territoires, groupes, chefs (selon les rapports de l'ONU et la presse), morts documentés */
     zones: [
       { id: "rutshuru", nom: "Rutshuru", prov: "Nord-Kivu", c: [-1.18, 29.45], wiki: "fr:Rutshuru;en:Rutshuru", terr: ["Rutshuru"],
         groupes: [["Nyatura CMC-FDP (Collectif des mouvements pour le changement – Forces de défense du peuple)", "Dominique Ndarurutse, dit « Domi » : a coordonné les opérations, l'administration et la logistique des VDP ; Jules Mulumba, porte-parole des VDP", "goe2024w"]],
         morts: [["29 nov. – 1ᵉʳ déc. 2022", "Kishishe et Bambo", "≥ 171", "M23", "kishishe2022"]],
-        texte: "Le territoire du parc des Virunga et de Bunagana a été le premier envahi par le M23 en 2022. Les massacres de Kishishe et Bambo ont poussé des milliers de jeunes à rejoindre les Wazalendo. Attention : l'ONU documente aussi des liens entre certains groupes nyatura et les FDLR." },
+        texte: "Le territoire du parc des Virunga et de Bunagana a été le premier envahi par le M23 en 2022. Les massacres de Kishishe et Bambo, attribués par l'ONU au M23, ont poussé des milliers de jeunes à rejoindre les Wazalendo. L'ONU signale par ailleurs des liens entre certains groupes nyatura et les FDLR." },
       { id: "masisi", nom: "Masisi", prov: "Nord-Kivu", c: [-1.40, 28.81], wiki: "fr:Masisi (territoire);en:Masisi Territory", terr: ["Masisi"],
         groupes: [["APCLS (Alliance des patriotes pour un Congo libre et souverain)", "Janvier Karairi Boingo, chef des renseignements des VDP ; Kambuzi, commandant au front de Sake", "goe2024w"], ["Shangwe Dynamique, dit « Defender » (Forces de défense des droits du peuple)", "A commandé les opérations de Sake avec l'APCLS", "goe2024w"]],
         morts: [],
@@ -5569,7 +5606,7 @@ window.RESSOURCES = [
       { id: "lubero", nom: "Lubero", prov: "Nord-Kivu", c: [-0.16, 29.24], wiki: "fr:Lubero;en:Lubero", terr: ["Lubero"],
         groupes: [["FPP/AP (Front patriotique pour le peuple – Armée du peuple)", "« Général » Kasereka Kasyano Kabidon. Le 7 mars 2025, il annonce le ralliement du FCR à l'AFC/M23 ; plusieurs membres du FCR le désavouent et restent fidèles au gouvernement", "goe2025w"]],
         morts: [["9 – 16 août 2025", "Beni et Lubero", "≥ 52", "ADF", "adf2025"]],
-        texte: "Entre les ADF au nord et l'AFC/M23 au sud, le Lubero est pris en étau. En 2026, la société civile dénonce aussi des exactions de combattants wazalendo contre les habitants." },
+        texte: "Entre les ADF au nord et l'AFC/M23 au sud, le Lubero est pris en étau. En 2026, la société civile dénonce aussi des exactions commises par des combattants se réclamant des Wazalendo ; des bandits usurpent également ce nom." },
       { id: "beni", nom: "Beni", prov: "Nord-Kivu", c: [0.49, 29.47], wiki: "fr:Beni (RDC);en:Beni, Democratic Republic of the Congo", terr: ["Beni"],
         groupes: [["Groupes locaux d'autodéfense contre les ADF", "L'ONU note que des groupes comme les FPP/AP ou l'Union des patriotes pour la libération du Congo utilisent l'étiquette « Wazalendo » et la lutte contre les ADF pour justifier leur expansion", "goe2024w"]],
         morts: [["Depuis 2014", "Beni, Lubero, Ituri", "des milliers", "ADF", "hrw2026adf"]],
@@ -5589,22 +5626,29 @@ window.RESSOURCES = [
       { id: "uvira", nom: "Uvira", prov: "Sud-Kivu", c: [-3.39, 29.14], wiki: "fr:Uvira;en:Uvira", terr: ["Uvira"],
         groupes: [["Coalition des Wazalendo d'Uvira", "« Général » William Amuri Yakutumba, coordonnateur (2025) ; « général » Pierre Rukumeta, commandant des forces de la coalition, inhumé à Uvira le 26 juin 2025", "acp2025r"], ["Maï-Maï Ebuela", "« Général » Ebuela Mtetezi, tué le 16 mars 2025 par des groupes maï-maï rivaux qui l'accusaient de soutenir l'AFC/M23", "goe2025w"]],
         morts: [],
-        texte: "En 2025, les Wazalendo ont tenu la plaine de la Ruzizi et la route Kamanyola-Sange-Uvira. L'ONU et Human Rights Watch documentent aussi leurs abus contre des Banyamulenge et des habitants d'Uvira. Le 10 décembre 2025, l'AFC/M23 entre dans Uvira." },
+        texte: "En 2025, les Wazalendo ont tenu la plaine de la Ruzizi et la route Kamanyola-Sange-Uvira. L'ONU et Human Rights Watch signalent aussi des abus commis par certains de ces groupes contre des Banyamulenge et des habitants d'Uvira. Le 10 décembre 2025, l'AFC/M23 entre dans Uvira." },
       { id: "fizi", nom: "Fizi", prov: "Sud-Kivu", c: [-4.30, 28.94], wiki: "fr:Fizi;en:Fizi", terr: ["Fizi"],
         groupes: [["Maï-Maï Yakutumba (CNPSC, Coalition nationale du peuple pour la souveraineté du Congo)", "William Amuri Yakutumba, fondateur (2007) ; dit combattre la présence rwandaise au Congo ; coordonnateur des Wazalendo d'Uvira en 2025", "rvi2013y"]],
         morts: [],
         texte: "Les Bembe de Fizi gardent la mémoire de Makobola (1998-1999). Le rapport Mapping documente aussi le massacre de Banyamulenge à Baraka (1996) : la douleur existe des deux côtés." }
     ],
+    agresseurs: [
+      ["🪖 Une armée étrangère sur notre sol", "Selon une estimation prudente des experts de l'ONU, 3 000 à 4 000 soldats de l'armée rwandaise (RDF) étaient déployés en 2024 dans les territoires de Nyiragongo, de Rutshuru et de Masisi, aux côtés du M23.", "goe2024rdf"],
+      ["🧒 Des enfants enlevés", "L'ONU établit que le M23 a « systématiquement enlevé » des hommes, des adolescents et des enfants dans les territoires conquis, et que des recrues, dont des enfants, ont été formées par des instructeurs de l'armée rwandaise.", "goe2024rdf"],
+      ["🕯️ Les massacres qui ont tout déclenché", "Kasika (1998, environ 1 000 morts) et Makobola (1998-1999, plus de 800 morts) : le rapport Mapping met en cause le RCD-Goma et l'armée rwandaise. Kishishe et Bambo (2022, au moins 171 civils exécutés) : l'ONU accuse le M23. Goma (2025) : environ 3 000 morts lors de l'offensive de l'AFC/M23 et de l'armée rwandaise.", "kishishe2022"],
+      ["💎 Le pillage qui finance la guerre", "Depuis avril 2024, l'AFC/M23 contrôle les mines de coltan de Rubaya ; selon l'ONU, ce coltan continue d'être passé en contrebande au Rwanda, puis mélangé à la production rwandaise et exporté.", "goe2025m"]
+    ],
     recherche: [
       ["🔬 Un phénomène ancien", "Dès 2002, le chercheur Koen Vlassenroot explique que les Maï-Maï ne sont pas de simples bandits : leur violence est une forme de « violence populaire », enracinée dans les villages, en réponse à l'occupation et à la misère.", "vlassenroot2002b"],
       ["🧩 Une coalition, pas une armée", "Pour l'ONU, les VDP sont restés une coalition informelle : chaque groupe garde sa hiérarchie, ses taxes et ses territoires. Rivalités, défections et soupçons de trahison minent leur efficacité.", "goe2024w"],
       ["💸 Le prix de la sous-traitance", "Selon des sources citées par l'ONU, le bureau du gouverneur militaire du Nord-Kivu recevait 300 000 dollars par mois pour gérer les VDP. Le Congo Research Group parle d'une « sous-traitance de la guerre ».", "crgwaz"],
-      ["🧒 Des enfants soldats", "L'ONU établit que presque tous les groupes wazalendo utilisent des enfants, recrutés dans des familles déplacées et sans ressources. C'est un crime de guerre, quelle que soit la cause défendue.", "goe2024w"]
+      ["🧒 Des enfants dans la guerre", "L'ONU établit que tous les acteurs armés ont recruté des enfants « à une échelle sans précédent » : le M23 et l'armée rwandaise, qui ont enlevé des garçons de 10 à 12 ans dans les champs et recruté jusque dans des camps de réfugiés au Rwanda, et aussi des groupes wazalendo, dans des familles déplacées. C'est un crime de guerre, quel que soit le camp.", "goe2024rdf"]
     ],
     derives: [
-      "L'ONU (2024 et 2025) et Human Rights Watch (2022 et 2025) documentent des abus de groupes wazalendo : taxes illégales, pillages, recrutement d'enfants, collaboration avec les FDLR, attaques contre des Banyamulenge et des habitants d'Uvira.",
-      "En 2026, la société civile de Lubero dénonce des meurtres et des tortures commis par des combattants se réclamant des Wazalendo ; des bandits se font aussi passer pour eux.",
-      "Certains chefs ont fait défection vers l'AFC/M23, comme Ephrem Kabasha (MPA/APA) ou, selon sa propre annonce de 2025, Kabidon (FPP/AP)."
+      "Selon l'ONU (2024 et 2025) et Human Rights Watch (2022 et 2025), certains groupes se réclamant des Wazalendo ont levé des taxes illégales, recruté des enfants, collaboré avec les FDLR ou attaqué des civils, dont des Banyamulenge et des habitants d'Uvira.",
+      "En 2026, la société civile de Lubero dénonce des meurtres et des tortures commis par des combattants se réclamant des Wazalendo ; des bandits usurpent aussi ce nom.",
+      "Certains chefs ont trahi la cause en passant à l'AFC/M23, comme Ephrem Kabasha (MPA/APA) ou, selon sa propre annonce de 2025, Kabidon (FPP/AP), désavoué par une partie de ses combattants.",
+      "L'État congolais agit : en avril 2025, le ministre de la Défense Guy Kabombo place tous les responsables wazalendo sous la Réserve armée de la défense ; en mars 2026, l'armée arrête à Walikale deux chefs accusés d'exactions."
     ],
     lecons: [
       ["⚖️", "La douleur explique, elle n'excuse pas", "Un jeune qui a perdu son père, sa mère, ses frères a le droit d'être en colère et de vouloir défendre sa terre. Mais la vengeance contre des innocents d'une autre communauté reproduit le crime qu'il a subi. Le vrai patriote combat l'agresseur armé, jamais le voisin désarmé."],
@@ -5646,7 +5690,7 @@ window.RESSOURCES = [
     { q: "Combien de morts ont fait les guerres de l'Est ?", k: "morts guerres est combien victimes millions irc deces", r: "L'International Rescue Committee a estimé à 5,4 millions les décès en excès entre 1998 et 2007, surtout causés par la faim et les maladies liées à la guerre. Ce chiffre est discuté par certains chercheurs, mais tous s'accordent sur une catastrophe humaine immense.", h: "#/mapping", refs: ["irc2008"] },
     { q: "Qu'est-ce que le rapport Mapping ?", k: "rapport mapping onu 617 crimes 1993 2003", r: "Un rapport de l'ONU publié le 1ᵉʳ octobre 2010 qui documente 617 crimes graves commis en RDC entre 1993 et 2003, avec les lieux, les dates, les victimes et les armées responsables.", h: "#/mapping", refs: ["mapping_fr"] },
     { q: "Qui sont les Wazalendo ?", k: "wazalendo patriotes qui sont vdp volontaires defense", r: "« Wazalendo » veut dire « patriotes » en swahili. Ce sont des groupes armés congolais, souvent nés de l'autodéfense des villages massacrés, unis depuis mai 2022 pour combattre le M23 et l'armée rwandaise aux côtés des FARDC.", h: "#/wazalendo", refs: ["goe2024w"] },
-    { q: "Pourquoi les jeunes Wazalendo ont-ils pris les armes ?", k: "pourquoi jeunes armes wazalendo massacres orphelins vengeance defendre terre", r: "Parce que leurs villages ont été massacrés depuis 30 ans (Kasika, Makobola, Kishishe…) et que l'État ne les protégeait pas. Le président les a appelés à se mobiliser le 3 novembre 2022. Mais l'ONU documente aussi leurs abus : la douleur explique, elle n'excuse pas le crime.", h: "#/wazalendo", refs: ["tshisekedi2022", "kishishe2022"] },
+    { q: "Pourquoi les jeunes Wazalendo ont-ils pris les armes ?", k: "pourquoi jeunes armes wazalendo massacres orphelins vengeance defendre terre", r: "Parce que leurs villages ont été massacrés depuis 30 ans (Kasika, Makobola, Kishishe…) et que l'État ne les protégeait pas. Le président les a appelés à se mobiliser le 3 novembre 2022. Ils défendent leur terre face à l'AFC/M23 et à l'armée rwandaise qui la soutient, selon l'ONU.", h: "#/wazalendo", refs: ["tshisekedi2022", "kishishe2022", "goe2024rdf"] },
     { q: "Qu'est-ce que le M23 ?", k: "m23 mouvement du 23 mars rebelles rwanda afc", r: "Le Mouvement du 23 mars, groupe armé né en 2012, soutenu par le Rwanda selon les experts de l'ONU. Vaincu en 2013, il revient en 2021-2022 et s'empare de Goma (janvier 2025), de Bukavu (février 2025) puis d'Uvira (décembre 2025).", h: "#/evenement/m23-2025", refs: ["goe2025w"] },
     { q: "Pourquoi les accords de paix ne marchent-ils pas ?", k: "accords paix echec pourquoi marchent continuent guerre", r: "Parce que des signataires ne respectent pas leurs engagements, que les criminels sont rarement jugés et que le pillage des minerais rapporte trop. Voyez les 11 accords expliqués simplement.", h: "#/accords" },
     { q: "Qui sont les Banyamulenge ?", k: "banyamulenge qui sont origine tutsi hauts plateaux itombwe", r: "Des éleveurs tutsi installés sur les hauts plateaux de l'Itombwe (Sud-Kivu) depuis au moins le XIXᵉ siècle. Leur histoire mêle injustices subies et alliances de certains d'entre eux avec des armées étrangères.", h: "#/dossier/banyamulenge" },
@@ -5757,13 +5801,14 @@ window.RESSOURCES = [
     return '<polygon points="' + pts.join(" ") + '" fill="' + (couleur || "#F7D618") + '"/>';
   }
   function drapeau(id, cls) {
-    var c = cls || "drapeau", s = '<svg class="' + c + '" viewBox="0 0 300 225" role="img" aria-label="Drapeau">';
+    var c = (cls || "drapeau") + " flotte", s = '<svg class="' + c + '" viewBox="0 0 300 225" role="img" aria-label="Drapeau">';
     if (id === "eic") s += '<rect width="300" height="225" fill="#0b3d91"/>' + etoile(150, 112, 55);
     else if (id === "1960") { s += '<rect width="300" height="225" fill="#007FFF"/>' + etoile(150, 112, 62); for (var i = 0; i < 6; i++) s += etoile(30, 22 + i * 36, 13); }
     else if (id === "1963") s += '<rect width="300" height="225" fill="#007FFF"/><polygon points="0,225 0,185 255,0 300,0 300,40 45,225" fill="#F7D618"/><polygon points="0,225 0,200 275,0 300,0 300,25 25,225" fill="#CE1021"/>' + etoile(58, 52, 38);
     else if (id === "zaire") s += '<rect width="300" height="225" fill="#00843D"/><circle cx="150" cy="112" r="70" fill="#F7D618"/><path d="M118 168 l14 -62 q4 -10 16 -8 l14 3 q8 2 6 12 l-8 22 -16 -4 -10 40z" fill="#7a4a1c"/><rect x="146" y="64" width="12" height="44" rx="3" fill="#5b3714" transform="rotate(14 152 86)"/><path d="M158 64 q-16 -14 -4 -34 q4 14 12 12 q-2 -12 8 -20 q2 22 -4 34 q-4 10 -12 8z" fill="#CE1021"/>';
     else s += '<rect width="300" height="225" fill="#007FFF"/><polygon points="0,225 0,180 240,0 300,0 300,45 60,225" fill="#F7D618"/><polygon points="0,225 0,198 264,0 300,0 300,27 36,225" fill="#CE1021"/>' + etoile(56, 50, 36);
-    return s + "</svg>";
+    /* Les plis du drapeau qui flotte : un dégradé animé, défini une seule fois (voir plisDrapeau) */
+    return s + '<rect width="300" height="225" fill="url(#pli-drapeau)" pointer-events="none"/></svg>';
   }
 
   /* ---------------- Cartes géographiques SVG ---------------- */
@@ -6088,7 +6133,13 @@ window.RESSOURCES = [
     var duMois = EVTS.filter(function (e) { return norm(e.date).indexOf(norm(mois)) >= 0; });
     var jourIdx = Math.floor((auj - new Date(auj.getFullYear(), 0, 0)) / 864e5);
     var duJour = EVTS[jourIdx % nb];
-    var html = '<section class="heros fade-in"><div class="diag"></div><svg class="etoile" viewBox="0 0 100 100">' + etoile(50, 50, 48) + '</svg>' +
+    var pauseH = false; try { pauseH = localStorage.getItem("cmh-pause-heros") === "1"; } catch (e) {}
+    /* Petites étoiles qui traversent le fond : position, taille, durée et départ différents */
+    var petites = [[12, 22, 26, -3], [30, 14, 34, -17], [48, 30, 30, -9], [66, 18, 38, -25], [80, 26, 28, -12], [20, 12, 42, -31], [58, 16, 24, -5]].map(function (e) {
+      return '<span style="--y:' + e[0] + '%;--s:' + e[1] + 'px;--d:' + e[2] + 's;--t:' + e[3] + 's"><svg viewBox="0 0 100 100">' + etoile(50, 50, 48) + "</svg></span>";
+    }).join("");
+    var html = '<section class="heros fade-in' + (pauseH ? " pause" : "") + '"><div class="diag"></div><div class="diag diag-2"></div><div class="etoiles-fond" aria-hidden="true">' + petites + '</div><svg class="etoile" viewBox="0 0 100 100" aria-hidden="true">' + etoile(50, 50, 48) + '</svg>' +
+      '<button type="button" class="heros-pause" data-action="pause-heros" aria-label="' + (pauseH ? "Relancer l\'animation" : "Mettre l\'animation en pause") + '" title="Animation : pause / reprise">' + (pauseH ? "▶️" : "⏸️") + "</button>" +
       '<p class="badge">Du premier outil de pierre au ' + MISE_A_JOUR + '</p>' +
       '<h1>L\'histoire du Congo, racontée par ses enfants, pour le monde entier.</h1>' +
       '<p class="lead">Des harpons de Katanda aux Léopards de 2026, en passant par l\'os d\'Ishango, les royaumes Kongo, Luba, Lunda et Kuba, la résistance à Léopold II, le 30 juin 1960 et Lumumba : des centaines de milliers d\'années d\'histoire, expliquées simplement, avec des cartes, des sources et des vidéos.</p>' +
@@ -6935,8 +6986,8 @@ window.RESSOURCES = [
       '<div data-lecture><section class="bloc article"><div><div class="encadre professeur intro-prof"><h3>🎓 Le mot du professeur : une génération née dans la guerre</h3>' +
       "<p>Chers élèves, la guerre de l'Est dure depuis plus de trente ans. Un enfant né à Rutshuru en 1996, à Kasika en 1998 ou à Shabunda en 2005 a aujourd'hui entre 20 et 30 ans. Beaucoup de ces jeunes n'ont jamais connu leurs parents. Ils ont grandi dans des camps de déplacés, dans la pauvreté, sans école, en entendant toujours la même réponse : « ton père, ta mère, tes frères ont été tués par ceux qui sont venus avec des fusils ».</p>" +
       "<p>Quand les agresseurs reviennent, ces jeunes n'ont plus rien à perdre. Ils prennent les armes pour défendre ce qui leur reste : leur terre, leur village, leur culture, leurs morts. C'est ainsi qu'est né, en 2005, le mouvement des Raïa Mutomboki, « les citoyens en colère », après un massacre à Shabunda. C'est ainsi qu'en 2022, après le retour du M23 et le massacre de Kishishe, des milliers de jeunes ont rejoint les Wazalendo, « les patriotes ».</p>" +
-      "<p>Le professeur vous doit aussi la vérité entière : l'ONU documente que des groupes wazalendo ont recruté des enfants, rançonné des habitants et attaqué des civils, notamment des Banyamulenge. La douleur explique la colère ; elle n'excuse jamais le crime. Le vrai patriote combat l'agresseur armé, et protège tous les Congolais. Et tant que les massacres continueront et resteront impunis, de nouveaux orphelins prendront les armes : c'est pourquoi la paix exige d'abord la justice.</p></div>" +
-      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Mais un vrai patriote ne fait jamais de mal aux habitants, quelle que soit leur tribu.</p></div></div>' +
+      "<p>Le professeur vous doit la vérité entière, car c'est elle qui rend notre cause forte. La responsabilité première de cette guerre revient aux agresseurs : l'AFC/M23 et l'armée rwandaise qui la soutient, selon les experts de l'ONU. L'ONU signale aussi que certains combattants, dans des groupes précis, ont commis des abus ; ces actes ne sont pas ceux de toute une jeunesse qui défend sa terre, et l'État congolais lui-même les sanctionne. La douleur explique la colère ; elle n'excuse jamais le crime. Et tant que les massacres continueront et resteront impunis, de nouveaux orphelins prendront les armes : c'est pourquoi la paix exige d'abord la justice.</p></div>" +
+      '<div class="encadre enfants"><h3>🧒 Pour les enfants</h3><p>Dans l\'Est du Congo, des soldats venus d\'ailleurs ont attaqué des villages pendant très longtemps. Beaucoup d\'enfants ont perdu leurs parents. Devenus grands, certains ont décidé de défendre leur village : on les appelle les Wazalendo, « les patriotes ». Un vrai patriote protège tous les habitants, de toutes les tribus.</p></div></div>' +
       '<aside class="cote">' + figure("resistance", "fr:Wazalendo;en:Wazalendo", "Les Wazalendo, « les patriotes »") + "</aside></section>" +
       '<section class="bloc"><h2>🕯️ De massacre en massacre : la chaîne qui pousse les jeunes à s\'armer</h2><ul class="frise-liste">' + Z.chaine.map(function (c) { return "<li><b>" + esc(c[0]) + " · " + esc(c[1]) + "</b> " + esc(c[2]) + " " + sourcesCourtes([c[3]]) + "</li>"; }).join("") + "</ul></section>" +
       '<section class="bloc" id="wz-carte-bloc"><div class="titre-bloc"><div><h2>🗺️ La carte des Wazalendo, territoire par territoire</h2><p>Touchez un territoire : vous verrez les groupes qui s\'y battent, les noms de leurs chefs et commandants, et le nombre de morts qui ont endeuillé ses villages.</p></div></div>' +
@@ -6946,8 +6997,9 @@ window.RESSOURCES = [
       '<section class="bloc" id="wz-declarations"><h2>🎙️ Ce qu\'ont dit et décidé les dirigeants du Congo</h2>' + Z.declarations.map(function (d) {
         return '<div class="encadre pourquoi"><h3>' + esc(d.qui) + "</h3><p class=\"date\">📅 " + esc(d.quand) + " · " + esc(d.ou) + "</p><p>" + esc(d.quoi) + "</p>" + sourcesCourtes(d.refs) + '<div class="chips"><a class="chip" target="_blank" rel="noopener" href="' + urlYT(d.yt) + '">▶️ Voir la déclaration en vidéo ↗</a></div></div>';
       }).join("") + "</section>" +
+      (Z.agresseurs ? '<section class="bloc"><h2>🔥 La cause première : les crimes des agresseurs</h2><p>Les Wazalendo n\'existeraient pas sans l\'agression. Voici ce que l\'ONU établit sur ceux qui ont attaqué le Congo.</p><div class="grille">' + Z.agresseurs.map(function (r) { return '<div class="carte-ui"><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p>" + sourcesCourtes([r[2]]) + "</div>"; }).join("") + "</div></section>" : "") +
       '<section class="bloc"><h2>🔬 Ce que disent les chercheurs et l\'ONU</h2><div class="grille">' + Z.recherche.map(function (r) { return '<div class="carte-ui allie"><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + "</p>" + sourcesCourtes([r[2]]) + "</div>"; }).join("") + "</div></section>" +
-      '<section class="bloc"><div class="encadre debat"><h3>⚠️ Les dérives à ne jamais cacher</h3><ul class="puces">' + Z.derives.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></section>" +
+      '<section class="bloc"><div class="encadre debat"><h3>⚖️ Ce que les rapports reprochent à certains groupes</h3><p>Ces faits concernent des groupes et des personnes précis, nommés par l\'ONU et Human Rights Watch, et non l\'ensemble des jeunes qui défendent leur terre. Les citer permet de faire le tri : honorer ceux qui protègent, sanctionner ceux qui abusent.</p><ul class="puces">' + Z.derives.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></section>" +
       '<section class="bloc"><h2>🕊️ Comment briser le cycle</h2><div class="grille">' + Z.lecons.map(function (l) { return '<div class="carte-ui allie"><div class="pastille">' + l[0] + "</div><h3>" + esc(l[1]) + "</h3><p>" + esc(l[2]) + "</p></div>"; }).join("") + "</div>" +
       '<div class="chips" style="margin-top:12px"><a class="chip" href="#/dossier/resistance">✊ La résistance du peuple congolais</a><a class="chip" href="#/mapping">🕯️ Le rapport Mapping</a><a class="chip" href="#/accords">🕊️ Les accords de paix</a><a class="chip" href="#/evenement/wazalendo-2022">📖 Pinga, mai 2022</a></div></section></div>' +
       '<section class="bloc"><h2>🎬 En vidéo</h2>' + chipsYT([["Discours de Félix Tshisekedi, 3 novembre 2022", "Tshisekedi adresse à la nation 3 novembre 2022"], ["Les Wazalendo face au M23", "Wazalendo M23 reportage"], ["Le ministre de la Défense et les Wazalendo", "ministre de la Défense RDC Wazalendo déclaration"], ["La Réserve armée de la défense", "Réserve armée de la défense RDC"], ["Le massacre de Kishishe", "massacre Kishishe 2022"], ["Les Raïa Mutomboki", "Raia Mutomboki Shabunda"]]) + "</section>" +
@@ -7290,6 +7342,7 @@ window.RESSOURCES = [
     main.innerHTML = page(arg, q);
     if (page.apres) page.apres(arg, q);
     chargerPhotos(main);
+    drapeauxEmoji(main);
     var h1 = $("h1", main);
     if (!/^(accueil|quiz|recherche)$/.test(nom) && h1 && !/introuvable/i.test(h1.textContent)) main.insertAdjacentHTML("beforeend", blocCiter(main));
     var PARENT = { evenement: "frise", epoque: "frise", royaume: "royaumes", personnage: "personnages", province: "provinces", tresor: "patrimoine", site: "tourisme", dossier: "dossiers", president: "presidents", agressions: "dossiers", mapping: "dossiers", accords: "dossiers", preuves: "dossiers", nationalite: "dossiers", wazalendo: "dossiers", index: "recherche" };
@@ -7318,6 +7371,11 @@ window.RESSOURCES = [
     if (act === "lire") lirePage();
     else if (act === "documentaire") documentaire(a.getAttribute("data-epoque"));
     else if (act === "imprimer") W.print();
+    else if (act === "pause-heros") {
+      var hz = a.closest(".heros"), enPause = hz.classList.toggle("pause");
+      a.textContent = enPause ? "▶️" : "⏸️"; a.setAttribute("aria-label", enPause ? "Relancer l'animation" : "Mettre l'animation en pause");
+      try { localStorage.setItem("cmh-pause-heros", enPause ? "1" : "0"); } catch (e) {}
+    }
     else if (act === "copier-citation") {
       var c = $("#citation"); if (!c) return;
       var ok = function () { toast("Citation copiée ✔"); }, rate = function () { var r = document.createRange(); r.selectNodeContents(c); var sel = W.getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Citation sélectionnée : copiez-la (Ctrl + C)."); };
@@ -7332,7 +7390,28 @@ window.RESSOURCES = [
       else toast(url);
     }
   });
+  /* ---------- Drapeaux qui flottent ---------- */
+  function plisDrapeau() {
+    if (document.getElementById("pli-drapeau")) return;
+    var calme = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var d = document.createElement("div");
+    d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="pli-drapeau" x1="0" y1="0" x2="0.5" y2="0.12" spreadMethod="repeat">' +
+      '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
+      (calme ? "" : '<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0.5 0.12" dur="2.4s" repeatCount="indefinite"/>') + "</linearGradient></defs></svg>";
+    document.body.insertBefore(d.firstChild, document.body.firstChild);
+  }
+  /* Les petits drapeaux 🇨🇩 écrits dans les textes flottent aussi */
+  function drapeauxEmoji(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), liste = [], n;
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf("🇨🇩") >= 0 && !(n.parentNode.classList && n.parentNode.classList.contains("flotte-emoji")) && !/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(n.parentNode.nodeName)) liste.push(n);
+    liste.forEach(function (t) {
+      var frag = document.createDocumentFragment(), morceaux = t.nodeValue.split("🇨🇩");
+      morceaux.forEach(function (m, i) { if (m) frag.appendChild(document.createTextNode(m)); if (i < morceaux.length - 1) { var s = document.createElement("span"); s.className = "flotte-emoji"; s.textContent = "🇨🇩"; frag.appendChild(s); } });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
   function init() {
+    plisDrapeau();
     $("#logo-drap").innerHTML = drapeau("2006", "");
     $("#pied-drap").innerHTML = drapeau("2006", "drap-mini");
     $("#maj").textContent = MISE_A_JOUR;
@@ -7465,7 +7544,7 @@ window.RESSOURCES = [
     if (apiDispo()) html += '<button type="button" class="chip" id="btn-auto">' + (auto() ? "✅ Traduction automatique activée / Auto-translation on" : "⚡ Traduire tout le contenu / Translate all content") + "</button> ";
     if (enLigne) html += '<a class="chip" target="_blank" rel="noopener" href="https://translate.google.com/translate?sl=fr&tl=' + (CODE_MT[cur] || cur) + "&u=" + encodeURIComponent(location.href) + '">Google Traduction ↗</a> ';
     if (!apiDispo() && !enLigne) html += "<small>Astuce / Tip : clic droit → Traduire / right-click → Translate.</small>";
-    html += '<button type="button" class="chip" id="btn-fr">🇨🇩 Français</button>';
+    html += '<button type="button" class="chip" id="btn-fr"><span class="flotte-emoji">🇨🇩</span> Français</button>';
     occupe = true; b.innerHTML = html; occupe = false;
     var ba = document.getElementById("btn-auto"); if (ba) ba.onclick = function () { try { localStorage.setItem("cmh-auto", auto() ? "0" : "1"); } catch (e) {} if (auto()) { traduireContenu(); tout(); } else changer(cur); if (W.choisirVoixCMH) W.choisirVoixCMH(); };
     document.getElementById("btn-fr").onclick = function () { changer("fr"); };

@@ -108,8 +108,24 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 18px 80px; min-height: 7
   box-shadow: var(--ombre);
 }
 .heros::after { content: ""; position: absolute; inset: 0; background: var(--kuba); opacity: .9; mix-blend-mode: overlay; pointer-events: none; }
-.heros .diag { position: absolute; right: -80px; top: -40px; width: 520px; height: 140%; transform: rotate(28deg); background: linear-gradient(90deg, var(--jaune) 0 9%, var(--rouge) 9% 91%, var(--jaune) 91%); opacity: .22; }
-.heros .etoile { position: absolute; right: 48px; top: 36px; width: 120px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.25)); animation: briller 5s ease-in-out infinite; }
+.heros .diag { position: absolute; right: -80px; top: -40px; width: 520px; height: 140%; transform: rotate(28deg); background: linear-gradient(90deg, var(--jaune) 0 9%, var(--rouge) 9% 91%, var(--jaune) 91%); opacity: .22; overflow: hidden; animation: glisser 16s ease-in-out infinite; }
+.heros .diag::before { content: ""; position: absolute; left: 0; right: 0; height: 28%; background: linear-gradient(180deg, transparent, rgba(255,255,255,.7), transparent); animation: reflet 7s linear infinite; }
+.heros .diag-2 { right: auto; left: -260px; top: -30%; width: 300px; opacity: .14; animation: glisser-inverse 21s ease-in-out infinite; }
+.heros .diag-2::before { animation-delay: -3.5s; }
+.heros .etoile { position: absolute; right: 48px; top: 36px; width: 120px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.25)); animation: etoile-tourne 30s linear infinite; }
+.heros { background-size: 160% 160%; animation: fond-mouvant 22s ease-in-out infinite alternate; }
+.etoiles-fond { position: absolute; inset: 0; pointer-events: none; }
+.etoiles-fond span { position: absolute; left: -60px; top: var(--y); width: var(--s); height: var(--s); opacity: .55; filter: drop-shadow(0 0 6px rgba(247,214,24,.6)); animation: traverser var(--d) linear var(--t) infinite; }
+.etoiles-fond svg { width: 100%; height: 100%; display: block; }
+.heros-pause { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.18); color: #fff; font-size: .95rem; cursor: pointer; }
+.heros-pause:hover { background: rgba(0,0,0,.32); }
+.heros.pause, .heros.pause .diag, .heros.pause .diag::before, .heros.pause .etoile, .heros.pause .etoiles-fond span { animation-play-state: paused; }
+@keyframes etoile-tourne { 0% { transform: translateY(0) rotate(0) scale(1); } 25% { transform: translateY(-12px) rotate(90deg) scale(1.06); } 50% { transform: translateY(0) rotate(180deg) scale(1); } 75% { transform: translateY(10px) rotate(270deg) scale(1.06); } 100% { transform: translateY(0) rotate(360deg) scale(1); } }
+@keyframes glisser { 0%, 100% { transform: rotate(28deg) translateX(0); } 50% { transform: rotate(28deg) translateX(-150px); } }
+@keyframes glisser-inverse { 0%, 100% { transform: rotate(28deg) translateX(0); } 50% { transform: rotate(28deg) translateX(170px); } }
+@keyframes reflet { from { top: -30%; } to { top: 105%; } }
+@keyframes traverser { from { left: -60px; transform: translateY(0) rotate(0); } 50% { transform: translateY(-22px) rotate(300deg); } to { left: 105%; transform: translateY(0) rotate(600deg); } }
+@keyframes fond-mouvant { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 @keyframes briller { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.06) rotate(6deg); } }
 .heros h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); max-width: 760px; position: relative; z-index: 1; text-shadow: 0 3px 18px rgba(0,0,0,.25); }
 .heros p.lead { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 720px; position: relative; z-index: 1; opacity: .96; }
@@ -309,7 +325,7 @@ mark { background: var(--jaune); color: #1b1a17; border-radius: 4px; padding: 0 
   body { background: #fff; color: #000; }
   .bandeau { color: #000; background: none !important; border: 2px solid #000; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .heros-pause { display: none; } }
 
 
 /* ==========================================================================
@@ -529,3 +545,20 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 #bandeau-enfant .chip { padding: 4px 10px; font-size: .82rem; cursor: pointer; }
 [data-theme="sombre"] #bandeau-enfant { background: #3a3210; color: #fff3c4; border-color: #6c5a14; }
 @media print { .citer { border: 1px solid #999; } .az-barre, #bandeau-enfant, .atlas-sommaire { display: none !important; } }
+/* Le fond de l'accueil apparaît, puis bouge doucement (les deux animations ensemble) */
+.heros.fade-in { animation: apparaitre .6s ease both, fond-mouvant 22s ease-in-out infinite alternate; }
+.heros.fade-in.pause { animation-play-state: running, paused; }
+@media (max-width: 720px) { .etoiles-fond span { opacity: .4; } .heros .diag-2 { display: none; } }
+
+/* ---------- Les drapeaux du Congo flottent ---------- */
+svg.flotte { transform-origin: 0% 50%; animation: drapeau-flotte 3.4s ease-in-out infinite; will-change: transform; }
+.drap-ondule { transform-box: fill-box; transform-origin: 0% 50%; animation: drapeau-ondule 2.8s ease-in-out infinite; }
+.flotte-emoji { display: inline-block; transform-origin: 10% 60%; animation: drapeau-flotte 3s ease-in-out infinite; }
+@keyframes drapeau-flotte {
+  0%, 100% { transform: perspective(380px) rotateY(0deg) skewY(0deg); }
+  25% { transform: perspective(380px) rotateY(-14deg) skewY(2deg); }
+  50% { transform: perspective(380px) rotateY(-5deg) skewY(-1.5deg); }
+  75% { transform: perspective(380px) rotateY(-16deg) skewY(1.5deg); }
+}
+@keyframes drapeau-ondule { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(7deg) scaleX(.93); } }
+@media print { svg.flotte, .drap-ondule, .flotte-emoji { animation: none !important; } }
