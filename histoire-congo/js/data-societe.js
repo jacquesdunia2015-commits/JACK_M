@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SOCIÉTÉ : PRESSE, ÉDUCATION, SANTÉ, PARTIS POLITIQUES
-   Quatre histoires, de l'époque des royaumes à 2026.
+   SOCIÉTÉ : PRESSE, ÉDUCATION, SANTÉ, PARTIS POLITIQUES, ÉCONOMIE
+   Cinq histoires, de l'époque des royaumes à 2026.
    Règles : chaque fait daté renvoie à une source citée ; quand les sources
    divergent (dates de fondation, chiffres), on le dit ; les accusations
    sont présentées comme telles, avec la partie qui les porte.
@@ -616,7 +616,200 @@
     chips: [["#/presidents", "🏛️ Les présidents"], ["#/constitutions", "📜 Les constitutions"], ["#/presse", "📰 L'histoire de la presse"], ["#/evenement/udps", "✊🏾 L'UDPS et les treize"], ["#/personnages?cat=politique", "🗳️ Les acteurs politiques"]]
   };
 
-  [W.PRESSE, W.EDUCATION, W.SANTE, W.PARTIS].forEach(function (D) { D.refs = sourcesDe(D); });
+  /* ================================================================
+     5. L'HISTOIRE DE L'ÉCONOMIE
+     ================================================================ */
+  var refsEco = {
+    nzimbu: "World History Encyclopedia. « Kingdom of Kongo » (le nzimbu, coquillage récolté sur l'île de Luanda, monnaie du royaume contrôlée par le roi) ; Hilton, Anne. The Kingdom of Kongo, 1985.",
+    nikis2017: "Nikis, Nicolas, et Alexandre Livingstone Smith. « Copper, Trade and Polities: Exchange Networks in Southern Central Africa in the 2nd Millennium CE ». Journal of Southern African Studies, vol. 43, n° 5, 2017, p. 895-911.",
+    eic_couronne: "Wikipédia (en). « Abir Congo Company » et « Congo Free State » (domaine de la Couronne d'environ 250 000 km² ; concessions de l'Abir et de la Société anversoise).",
+    arch1906: "Archives générales du Royaume. Catalogue de l'exposition « Congo » (création simultanée, en 1906, de l'Union minière du Haut-Katanga, de la Compagnie du chemin de fer du Bas-Congo au Katanga et de la Forminière).",
+    hcb1911: "Wikipédia (en). « Huileries du Congo Belge » (convention du 14 avril 1911, 750 000 hectares) ; Port Sunlight Village Trust. Racism, the Belgian Congo and William Lever, 2022.",
+    vanmelkebeke2013: "Van Melkebeke, Sven. Étude de la politique agricole au Congo belge. Journal of Belgian History / Revue belge d'histoire contemporaine, XLIII, 2013, n° 2-3 (cultures obligatoires introduites en 1917 ; essor minier dès les années 1920).",
+    plan1949: "Chambre des représentants de Belgique. Documents parlementaires sur le Plan décennal pour le développement économique et social du Congo belge (autorisation d'emprunt de 20 milliards de francs), 1949-1950.",
+    ndele_acp: "Agence congolaise de presse. « RDC : la Présidence salue la mémoire du premier gouverneur de la Banque centrale », avril 2023 (Banque nationale du Congo créée le 23 février 1961 ; Albert Ndele nommé le 24 février 1961 ; activité effective en 1964).",
+    ndele_wiki: "Wikipédia (en). « Albert Ndele » (gouverneur de 1961 à 1970) ; « List of governors of the Banque Centrale du Congo ».",
+    gecamines_wiki: "Wikipédia (en). « Gécamines » (conflit de 1966 avec l'Union minière ; Gécomin le 1ᵉʳ janvier 1967 ; Gécamines en 1971 ; effondrement de Kamoto en 1990 ; production des années 1989-1994).",
+    zaire_monnaie: "Wikipédia (en). « Zaire (currency) » (zaïre du 23 juin 1967 : 1 zaïre = 1 000 francs ≈ 2 dollars ; nouveau zaïre de 1993 : 1 NZ = 3 000 000 de zaïres).",
+    franc_hist: "Wikipédia (en). « Congolese franc » (franc de l'État indépendant, franc du Congo belge, franc congolais de 1961 et de 1998).",
+    inga: "Wikipédia (en). « Inga–Shaba HVDC » (ligne achevée en 1982, environ 1 700 km, 900 millions de dollars, longtemps utilisée au tiers de sa capacité) ; International Rivers, fiche Inga, 2013 (Inga I en 1972, Inga II en 1982).",
+    usgs_zaire: "U.S. Bureau of Mines. Minerals Yearbook : « The Mineral Industry of Zaire », 1990 et 1992 (production de cuivre de la Gécamines : 425 000 t en 1989, 339 000 t en 1990).",
+    macgaffey1991: "MacGaffey, Janet, et al. The Real Economy of Zaire: The Contribution of Smuggling and Other Unofficial Activities to National Wealth. Londres : James Currey / Philadelphie : University of Pennsylvania Press, 1991.",
+    pillages1991: "Human Rights Watch. World Report 1993 – Zaire ; Département d'État des États-Unis. Country Report on Human Rights Practices 1993 – Zaire (mutinerie du 28 janvier 1993) ; Universalis, chronologies de septembre 1991 et janvier 1993 (117 morts selon le bilan officiel de 1991).",
+    beaugrand1997: "Beaugrand, Philippe. Zaïre's Hyperinflation, 1990-96. Document de travail du FMI WP/97/50, 1997 ; séries annuelles du FMI compilées par Thayer Watkins, San José State University.",
+    fc1998: "Décret-loi du 17 juin 1998 relatif à la nouvelle unité monétaire, Journal officiel, numéro spécial du 30 juin 1998 (1 franc congolais = 100 000 nouveaux zaïres).",
+    imf_ppte: "Fonds monétaire international. Communiqué de presse n° 10/274 : « Le FMI et la Banque mondiale annoncent un allégement de la dette de 12,3 milliards de dollars EU en faveur de la République démocratique du Congo », juillet 2010.",
+    sicomines2024: "Reuters / Mining.com. « Chinese companies to invest up to $7 bln in Congo mining infrastructure », janvier 2024 ; Le360 / AFP, « La RDC révise son contrat minier avec la Chine », mars 2024 ; Mediacongo, « Sicomines : l'IGF arrache 7 milliards US aux Chinois », janvier 2024.",
+    matata2025: "Agence congolaise de presse. « Bukanga-Lonzo trial: former Prime Minister Matata Ponyo sentenced to ten years of hard labour », 20 mai 2025 ; RTBF, « RDC : l'ancien Premier ministre Matata condamné à 10 ans de travaux forcés », mai 2025.",
+    imf2026: "Fonds monétaire international. Communiqué de presse n° 26/227 : achèvement de la 3ᵉ revue de l'accord FEC et de la 2ᵉ revue de l'accord FRD en faveur de la RDC, 26 juin 2026 (croissance réelle : 6,1 % en 2024, 5,6 % en 2025, 5,7 % prévus en 2026).",
+    inflation_acp: "Agence congolaise de presse. « RDC : l'inflation en baisse (11,7 %) en 2024 par rapport à 2023 (23,8 %) » ; « RDC : un taux d'inflation record de près de 2 % réalisé en 2025 » (déclaration du gouvernement).",
+    fc_allafrica: "AllAfrica / presse congolaise. « Franc congolais : 99,94 % de dépréciation en 28 ans, et maintenant ? », 13 octobre 2026 (1,38 franc pour un dollar en 1998 ; près de 2 882 francs en août 2025).",
+    usdrc2025: "Agence internationale de l'énergie. Fiche « DRC-US Strategic Partnership Agreement » (signé le 4 décembre 2025) ; Mongabay, « Scrutiny grows over DRC-US minerals deal », février 2026.",
+    wb_pauvrete: "Banque mondiale. Poverty & Equity Brief : République démocratique du Congo, 2024-2025 (environ 73,5 à 74,5 % de la population sous le seuil de 2,15 dollars par jour)."
+  };
+  Object.keys(refsEco).forEach(function (k) { R[k] = refsEco[k]; });
+  var liensEco = {
+    nzimbu: "https://www.worldhistory.org/Kingdom_of_Kongo/",
+    nikis2017: "https://ideas.repec.org/a/taf/cjssxx/v43y2017i5p895-911.html",
+    eic_couronne: "https://en.wikipedia.org/wiki/Abir_Congo_Company",
+    arch1906: "https://www.arch.be/docs/catalogues/catalogue_expo_congo_fr.pdf",
+    hcb1911: "https://en.wikipedia.org/wiki/Huileries_du_Congo_Belge",
+    vanmelkebeke2013: "https://journalbelgianhistory.be/nl/system/files/article_pdf/008_VanMelkebeke_Sven_2013_2_3.pdf",
+    plan1949: "https://www.dekamer.be/FLWB/pdf/digidoc/DPS/K3140/K31401922/K31401922.pdf",
+    ndele_acp: "https://acp.cd/nation/rdc-la-presidence-salue-la-memoire-du-premier-gouverneur-de-la-banque-centrale/",
+    ndele_wiki: "https://en.wikipedia.org/wiki/Albert_Ndele",
+    gecamines_wiki: "https://en.wikipedia.org/wiki/G%C3%A9camines",
+    zaire_monnaie: "https://en.wikipedia.org/wiki/Zaire_(currency)",
+    franc_hist: "https://en.wikipedia.org/wiki/Congolese_franc",
+    inga: "https://en.wikipedia.org/wiki/Inga%E2%80%93Shaba_HVDC",
+    usgs_zaire: "https://search.library.wisc.edu/digital/AVNGGJGRA3WTF38D/text/ACQKLCFORBBF3Y8T",
+    pillages1991: "https://www.refworld.org/reference/annualreport/hrw/1993/en/43417",
+    beaugrand1997: "https://www.imf.org/en/publications/wp/issues/2016/12/30/zares-hyperinflation-1990-96-2174",
+    fc1998: "https://www.droitcongolais.info/files/662.06.98-Decret-loi-du-17-juin-1998-_Nouvelle-unite-monetaire.pdf",
+    imf_ppte: "https://www.imf.org/fr/news/articles/2015/09/14/01/49/pr10274",
+    sicomines2024: "https://www.mining.com/web/chinese-companies-to-invest-up-to-7-bln-in-congo-mining-infrastructure/",
+    matata2025: "https://acp.cd/anglais/bukanga-lonzo-trial-former-prime-minister-matata-ponyo-sentenced-to-ten-years-of-hard-labour",
+    imf2026: "https://www.imf.org/fr/news/articles/2026/06/26/pr26227-drc-imf-completes-3rd-rev-under-ecf-arrangement-2nd-review-under-rsf-arrangement-for-drc",
+    inflation_acp: "https://acp.cd/economie/rdc-linflation-en-baisse-117-en-2024-par-rapport-a-2023-238/",
+    fc_allafrica: "https://fr.allafrica.com/stories/202610130466.html",
+    usdrc2025: "https://www.iea.org/policies/29541-drc-us-strategic-partnership-agreement",
+    wb_pauvrete: "https://databankfiles.worldbank.org/public/ddpext_download/poverty/987B9C90-CB9F-4D93-AE8C-750588BF00QA/current/Global_POVEQ_COD.pdf"
+  };
+  Object.keys(liensEco).forEach(function (k) { RL[k] = liensEco[k]; });
+
+  W.PERSONNAGES.push({ id: "ndele", nom: "Albert Ndele", dates: "1930 – 2023", cat: ["politique"], emoji: "🏦",
+    role: "Premier gouverneur de la Banque centrale du Congo (1961-1970)",
+    bio: "Nommé le 24 février 1961, à trente ans, à la tête de la toute nouvelle Banque nationale du Congo, il la dirige jusqu'en 1970 : c'est sous sa direction que la Banque émet le zaïre en 1967. Il meurt à Bruxelles le 1ᵉʳ avril 2023, à 92 ans ; la présidence de la République salue sa mémoire.",
+    refs: ["ndele_acp", "ndele_wiki"], liens: ["economie"], meconnu: true });
+
+  W.ECONOMIE = {
+    cle: "economie", pre: "ec", couleur: "#7B5800", ico: "💰", court: "L'histoire de l'économie",
+    parent: ["#/richesses", "Richesses"],
+    sur: "Du nzimbu au cobalt · des royaumes à 2026",
+    titre: "L'histoire de l'économie du Congo",
+    accroche: "Coquillages du roi du Kongo, croix de cuivre du Katanga, caoutchouc rouge, mines de l'Union minière, zaïre, hyperinflation, franc congolais, cobalt des batteries du monde : l'économie raconte qui a profité de nos richesses, et pourquoi un pays si riche compte encore tant de pauvres.",
+    tuiles: [["XVᵉ s.", "le nzimbu, monnaie du royaume Kongo"], ["1967", "naissance de la Gécamines et du zaïre"], ["2010", "12,3 milliards de dollars de dette effacés"], ["≈ 3 sur 4", "tonnes de cobalt extraites dans le monde viennent de la RDC"]],
+    leconTitre: "nos richesses doivent d'abord nourrir les Congolais",
+    lecon: [
+      "L'économie, c'est la façon dont un peuple produit, échange et partage ses richesses. Avant la colonisation, nos ancêtres avaient leurs monnaies, leurs marchés et leurs routes de commerce, de l'océan Atlantique à l'océan Indien.",
+      "Depuis 1885, la même question revient : qui profite du caoutchouc, du cuivre, du cobalt ? D'abord le roi Léopold II et les sociétés coloniales ; après 1960, trop souvent une petite élite au pouvoir, puis des armées étrangères qui ont pillé l'Est. Le peuple, lui, a payé : travail forcé, pillages, hyperinflation.",
+      "Le professeur ne cherche pas un coupable unique : il juge des actes. Un contrat mal négocié, une entreprise ruinée, un détournement établi par un tribunal. Et il rappelle que les Congolais ont toujours su se relever : la « débrouille » d'hier peut devenir l'industrie de demain."
+    ],
+    enfants: "Avant les billets, au royaume Kongo, on payait avec de petits coquillages appelés nzimbu ! Aujourd'hui, le cobalt de nos mines se trouve dans presque tous les téléphones et les voitures électriques du monde. Le grand défi : que cette richesse construise des écoles, des routes et des hôpitaux pour tous les enfants du Congo.",
+    periodes: [
+      { id: "avant", ico: "🐚", couleur: "#795548", dates: "Avant 1885", titre: "Avant la colonisation : monnaies, marchés et routes du commerce",
+        texte: "Le bassin du Congo n'était pas un monde fermé. Les royaumes contrôlaient des monnaies, taxaient le commerce et échangeaient sel, fer, cuivre, tissus et ivoire sur des milliers de kilomètres. Mais à partir du XVIᵉ siècle, la traite des esclaves saigne les populations.",
+        faits: [
+          ["Le nzimbu, monnaie du roi du Kongo", "Au royaume Kongo, la monnaie est un petit coquillage, le nzimbu, récolté sur l'île de Luanda. Le roi en contrôle la récolte et la distribution : battre monnaie, c'est déjà exercer le pouvoir.", ["nzimbu", "hilton1985"]],
+          ["Les croisettes de cuivre du Katanga", "Le cuivre de la Copperbelt est fondu depuis le Iᵉʳ millénaire et échangé sur de longues distances. Coulé en forme de croix, les « croisettes », il servait probablement de monnaie : on retrouve ces lingots de la dépression de l'Upemba jusqu'à la région du Grand Zimbabwe.", ["nikis2017"]],
+          ["Les grands réseaux de la savane", "Les royaumes luba et lunda organisent des réseaux qui relient l'intérieur du continent aux côtes atlantique et indienne : sel, fer, cuivre, ivoire et tissus s'échangent contre des produits venus de l'extérieur.", ["vansina1966"]],
+          ["La traite, une saignée", "À partir du XVIᵉ siècle, la traite atlantique déporte des millions d'Africains de la région du Congo et de l'Angola vers les Amériques ; au XIXᵉ siècle, des trafiquants d'ivoire et d'esclaves venus de Zanzibar, comme Tippu Tip, ravagent l'Est. Des régions entières sont ruinées.", ["vansina1990", "ndaywel1998"]],
+          ["Msiri, maître du cuivre et des routes", "Au XIXᵉ siècle, Msiri bâtit au Katanga le royaume yeke en contrôlant le cuivre, l'ivoire et les routes vers les deux océans ; sa capitale, Bunkeya, est un grand marché.", ["ndaywel1998"]]
+        ], liens: ["kongo-fondation", "afonso", "traite-atlantique", "traite-swahilie", "msiri"] },
+      { id: "eic", ico: "🩸", couleur: "#B71C1C", dates: "1885 – 1908", titre: "L'État indépendant du Congo : une économie de pillage",
+        texte: "Léopold II gère le Congo comme une entreprise. Les terres dites « vacantes » et leurs produits sont déclarés propriété de l'État ; l'ivoire, puis le caoutchouc, sont arrachés aux villageois par la terreur.",
+        faits: [
+          ["Les terres « vacantes » confisquées (1891-1892)", "Par une série de décrets, l'État indépendant se déclare propriétaire des terres « vacantes » et de leurs produits : les villageois perdent le droit de vendre librement leur ivoire ou leur caoutchouc.", ["stengers2005", "hochschild1998"]],
+          ["Le domaine de la Couronne et les concessions", "Léopold II garde pour lui un immense domaine de la Couronne, d'environ 250 000 km², et confie d'autres territoires à des sociétés concessionnaires comme l'Abir et la Société anversoise, payées en caoutchouc.", ["eic_couronne", "hochschild1998"]],
+          ["Le caoutchouc rouge", "Pour remplir les quotas, la Force publique et les agents des sociétés prennent des otages, fouettent à la chicotte, brûlent des villages et coupent des mains. Les profits financent des palais et des monuments en Belgique.", ["morel1906", "casement1904", "hochschild1998"]],
+          ["Le chemin de fer Matadi-Léopoldville (1890-1898)", "Pour contourner les chutes du fleuve, la ligne est construite au prix de milliers de vies, celles de travailleurs venus du Congo, d'Afrique de l'Ouest, des Caraïbes et de Chine. Elle sert à exporter l'ivoire et le caoutchouc.", ["vanreybrouck2010", "ndaywel1998"]]
+        ], liens: ["eic-naissance", "caoutchouc", "chemin-de-fer", "casement", "reprise-belge"] },
+      { id: "colonie", ico: "⛏️", couleur: "#5D4037", dates: "1908 – 1959", titre: "Le Congo belge : mines, plantations et cultures obligatoires",
+        texte: "Après 1908, la Belgique construit une économie puissante, mais tournée vers l'exportation et contrôlée par de grandes sociétés belges. Les Congolais fournissent le travail, souvent forcé, sans partager les bénéfices.",
+        faits: [
+          ["1906 : les trois géants", "La même année naissent l'Union minière du Haut-Katanga (cuivre), la Forminière (diamants du Kasaï) et la Compagnie du chemin de fer du Bas-Congo au Katanga. Avec la Société générale de Belgique, ces sociétés dominent l'économie coloniale.", ["arch1906", "young1965"]],
+          ["Les Huileries du Congo belge (1911)", "Le 14 avril 1911, le savonnier britannique William Lever obtient 750 000 hectares de palmeraies, surtout au Kwilu. Le contrat promet le travail libre ; dans la réalité, recruteurs, administration et chefs imposent le travail forcé aux coupeurs de noix de palme.", ["hcb1911"]],
+          ["Les cultures obligatoires (1917)", "À partir de 1917, les paysans doivent cultiver le coton, le riz ou d'autres produits imposés, et les vendre à des prix fixés par la colonie.", ["vanmelkebeke2013", "vanreybrouck2010"]],
+          ["Les mines passent devant", "Dès les années 1920, les minerais dépassent l'agriculture dans les exportations. Pendant la Seconde Guerre mondiale, le cuivre, le caoutchouc et l'uranium de Shinkolobwe soutiennent l'effort des Alliés.", ["vanmelkebeke2013", "vanreybrouck2010"]],
+          ["Le Plan décennal (1949-1959)", "La Belgique lance un plan de dix ans, financé par l'emprunt, pour construire routes, ports, centrales, écoles et hôpitaux. Le Congo des années 1950 devient l'une des colonies les plus industrialisées d'Afrique, mais les postes de direction restent fermés aux Congolais.", ["plan1949", "young1965"]]
+        ], liens: ["reprise-belge", "uranium", "saio", "evolues"] },
+      { id: "independance", ico: "🏦", couleur: "#2E7D32", dates: "1960 – 1973", titre: "L'indépendance : reprendre la monnaie et les mines",
+        texte: "Le Congo indépendant hérite d'une économie riche mais contrôlée de l'extérieur. Il crée sa banque centrale et sa monnaie, et reprend ses mines de cuivre ; mais la sécession du Katanga et de grands projets coûteux pèsent lourd.",
+        faits: [
+          ["La sécession du Katanga et l'Union minière", "Pendant la sécession katangaise (1960-1963), l'Union minière verse ses impôts au gouvernement sécessionniste de Moïse Tshombe, et non à Léopoldville : le jeune État est privé de sa principale source d'argent.", ["gerardlibois1963", "young1965"]],
+          ["Une banque centrale congolaise (1961)", "La Banque nationale du Congo est créée le 23 février 1961 ; le lendemain, Albert Ndele, 30 ans, en devient le gouverneur. Selon l'Agence congolaise de presse, elle n'entre pleinement en activité qu'en 1964.", ["ndele_acp", "ndele_wiki"]],
+          ["La Gécamines (1967)", "En 1966, Mobutu exige que l'Union minière installe son siège au Congo. Faute d'accord, l'État reprend ses installations le 1ᵉʳ janvier 1967 : naît la Gécomin, rebaptisée Gécamines en 1971.", ["gecamines_wiki", "youngturner1985"]],
+          ["Le zaïre, nouvelle monnaie (1967)", "Le 23 juin 1967, le zaïre remplace le franc : 1 zaïre vaut 1 000 francs, soit environ 2 dollars américains. Il se divise en 100 makuta.", ["zaire_monnaie"]],
+          ["Inga et la ligne Inga-Shaba", "Les barrages d'Inga I (1972) et d'Inga II (1982) captent la force du fleuve. La ligne à haute tension Inga-Shaba, longue d'environ 1 700 km et achevée en 1982, coûte quelque 900 millions de dollars ; longtemps utilisée au tiers de sa capacité, elle devient l'un des « éléphants blancs » qui alourdissent la dette.", ["inga"]]
+        ], liens: ["independance-30-juin", "katanga", "mobutu-coup", "gecamines", "authenticite"] },
+      { id: "zaire", ico: "📉", couleur: "#E65100", dates: "1973 – 1997", titre: "Le Zaïre : zaïrianisation, dette et effondrement",
+        texte: "En vingt-cinq ans, une économie prometteuse s'effondre : mesures improvisées, chute du cuivre, endettement, détournements au sommet de l'État, puis pillages et hyperinflation. Les Zaïrois survivent grâce à la « débrouille ».",
+        faits: [
+          ["La zaïrianisation (30 novembre 1973)", "Commerces, plantations et petites entreprises des étrangers sont confiés à des « acquéreurs » zaïrois, souvent proches du pouvoir et sans expérience. Les stocks sont vendus, les entreprises ferment ; en 1976, le régime doit organiser la « rétrocession ».", ["youngturner1985"]],
+          ["La chute du cuivre et la dette", "Au même moment, le prix du cuivre s'effondre (1974-1975). L'État emprunte pour boucler ses budgets et financer ses grands projets ; la dette s'accumule et le pays enchaîne les programmes avec le FMI.", ["youngturner1985", "inga"]],
+          ["Une prédation au sommet de l'État", "Les chercheurs décrivent un système où les recettes publiques, notamment celles des mines, sont détournées au profit du chef de l'État et de son entourage : on parle de « kleptocratie ». Mal payés, les fonctionnaires se « débrouillent » à leur tour.", ["youngturner1985", "macgaffey1991"]],
+          ["La Gécamines s'écroule (1990-1994)", "Dans les années 1980, la Gécamines produit environ 425 000 à 470 000 tonnes de cuivre par an selon les sources. Le 11 septembre 1990, l'effondrement de la mine souterraine de Kamoto, à Kolwezi, ampute sa production ; en 1994, elle tombe à une trentaine de milliers de tonnes.", ["usgs_zaire", "gecamines_wiki"]],
+          ["Les pillages de 1991 et 1993", "Les 23 et 24 septembre 1991, des militaires impayés pillent Kinshasa puis d'autres villes (117 morts selon le bilan officiel). En janvier 1993, une nouvelle mutinerie éclate quand les soldats sont payés avec des billets de 5 millions de zaïres que le Premier ministre Étienne Tshisekedi avait déclarés sans valeur. Commerces et usines sont détruits.", ["pillages1991"]],
+          ["L'hyperinflation", "Les prix s'envolent : selon les séries du FMI, l'inflation dépasse 20 000 % sur l'année 1994. En 1993, un nouveau zaïre remplace l'ancien au taux de 1 pour 3 millions.", ["beaugrand1997", "zaire_monnaie"]],
+          ["« Article 15 » : l'économie de la débrouille", "Pour survivre, les Zaïrois inventent une immense économie informelle : petit commerce, contrebande, services de toutes sortes, résumée par le fameux « Article 15 : débrouillez-vous ». Une étude publiée en 1991 montre qu'elle fait vivre une grande partie du pays.", ["macgaffey1991"]]
+        ], liens: ["zairianisation", "gecamines", "shaba", "cns", "udps"] },
+      { id: "guerres", ico: "💎", couleur: "#AD1457", dates: "1997 – 2002", titre: "Le franc congolais et la guerre des ressources",
+        texte: "Après la chute de Mobutu, le pays retrouve une monnaie, le franc congolais, mais plonge dans la guerre. Des armées étrangères et les rébellions qu'elles soutiennent exploitent illégalement l'or, les diamants, le coltan et le bois de l'Est.",
+        faits: [
+          ["Le retour du franc congolais (30 juin 1998)", "Le décret-loi du 17 juin 1998 crée le franc congolais, mis en circulation le 30 juin 1998 : 1 franc vaut 100 000 nouveaux zaïres. À son lancement, un dollar vaut environ 1,38 franc.", ["fc1998", "fc_allafrica"]],
+          ["Le pillage de l'Est établi par l'ONU (2001)", "Le Groupe d'experts de l'ONU établit que les armées du Rwanda, de l'Ouganda et du Burundi, avec les rébellions qu'elles soutiennent, exploitent systématiquement l'or, les diamants, le coltan et le bois de l'Est du Congo, et que ce pillage finance la guerre.", ["onu2001"]],
+          ["L'Ouganda condamné à réparer (2005 et 2022)", "La Cour internationale de justice juge en 2005 que l'Ouganda doit réparation, notamment pour le pillage des ressources congolaises ; en 2022, elle fixe la somme à 325 millions de dollars, dont 60 millions pour les ressources naturelles.", ["cij2005", "cij2022"]]
+        ], liens: ["afdl", "deuxieme-guerre", "pillage", "kabila-ld", "sun-city"] },
+      { id: "relance", ico: "🏗️", couleur: "#1565C0", dates: "2002 – 2018", titre: "La relance : code minier, dette effacée, boom du cuivre",
+        texte: "La paix revenue dans une grande partie du pays, l'État attire les investisseurs miniers et obtient l'effacement de sa dette. La production de cuivre et de cobalt s'envole, mais des contrats déséquilibrés et la corruption laissent trop peu au Trésor public.",
+        faits: [
+          ["Le Code minier de 2002", "Préparé avec l'assistance de la Banque mondiale, le Code minier du 11 juillet 2002 ouvre largement les mines aux investisseurs privés, avec des taxes faibles.", ["codeminier"]],
+          ["Minerais contre infrastructures : la Sicomines (2008)", "Le Congo cède à des entreprises chinoises des gisements de cuivre et de cobalt en échange de routes, d'hôpitaux et d'autres infrastructures. Après un audit de l'Inspection générale des finances jugeant le pays lésé, un avenant signé en 2024 porte l'engagement d'infrastructures jusqu'à 7 milliards de dollars, au lieu de 3 ; la part congolaise dans la société reste minoritaire.", ["sicomines2024"]],
+          ["La dette effacée (juillet 2010)", "Le Congo atteint le point d'achèvement de l'initiative en faveur des pays pauvres très endettés (PPTE) : le FMI et la Banque mondiale annoncent un allègement de 12,3 milliards de dollars, dont 11,1 milliards au titre de l'initiative PPTE.", ["imf_ppte", "ppte2010"]],
+          ["Le Code minier révisé (2018)", "La loi du 9 mars 2018 relève les redevances et permet de déclarer certains minerais « substances stratégiques » : le cobalt l'est, avec une redevance plus élevée.", ["codeminier"]],
+          ["Le cobalt artisanal et le travail des enfants", "Des milliers de creuseurs travaillent à la main dans des puits dangereux ; en 2016, Amnesty International documente la présence d'enfants dans les mines artisanales de cobalt qui alimentent les batteries du monde entier.", ["amnesty2016"]],
+          ["L'argent public en question", "Le parc agro-industriel de Bukanga-Lonzo, lancé en 2014, est abandonné ; le 20 mai 2025, la Cour constitutionnelle condamne l'ancien Premier ministre Augustin Matata Ponyo à dix ans de travaux forcés pour détournement, une décision que sa défense qualifie de politique. En 2021, l'enquête « Congo Hold-up » accuse l'entourage de Joseph Kabila d'avoir détourné des fonds publics par une banque ; les personnes visées contestent.", ["matata2025", "holdup2021"]]
+        ], liens: ["constitution-2006", "elections-2006", "m23-2012"] },
+      { id: "aujourdhui", ico: "🔋", couleur: "#00838F", dates: "2019 – 2026", titre: "Aujourd'hui : l'âge des batteries et la bataille de la souveraineté",
+        texte: "La RDC est devenue indispensable à la transition énergétique mondiale. Elle tente de garder plus de valeur chez elle, de stabiliser sa monnaie et de vendre ses minerais à leur juste prix, pendant que la guerre de l'Est continue de lui voler une partie de ses richesses.",
+        faits: [
+          ["Premier producteur de cobalt, deuxième de cuivre", "La RDC fournit environ les trois quarts du cobalt extrait dans le monde et, depuis 2023, elle est le deuxième producteur de cuivre, derrière le Chili. Au premier semestre 2026, elle exporte un record de 1,72 million de tonnes de cuivre.", ["usgs2026", "reuters2026cu"]],
+          ["Le cobalt sous contrôle (2025)", "Pour faire remonter les prix, l'État suspend les exportations de cobalt le 22 février 2025, puis les remplace le 16 octobre 2025 par des quotas : 87 000 tonnes par an, plus 9 600 tonnes de réserve stratégique.", ["arecoms2025"]],
+          ["Croissance et inflation", "Selon le FMI, l'économie croît de 6,1 % en 2024 et d'environ 5,6 % en 2025 ; 5,7 % sont attendus en 2026. L'inflation, de 23,8 % fin 2023, tombe à 11,7 % fin 2024, puis à près de 2 % fin 2025 selon le gouvernement, grâce à la remontée du franc.", ["imf2026", "inflation_acp"]],
+          ["Le franc congolais, de 1,38 à près de 2 900 francs pour un dollar", "Lancé à 1,38 franc pour un dollar en 1998, le franc congolais en valait près de 2 882 en août 2025 : il a perdu plus de 99,9 % de sa valeur. Il remonte ensuite nettement à la fin de 2025.", ["fc_allafrica", "inflation_acp"]],
+          ["Le partenariat minier avec les États-Unis (4 décembre 2025)", "Signé à Washington le jour des accords avec le Rwanda, il prévoit une réserve d'actifs miniers stratégiques et un droit de premier regard pour les investisseurs américains. Au Congo, des voix demandent que le Parlement, voire le peuple, l'approuve.", ["usdrc2025", "washington2025b"]],
+          ["Les minerais de l'Est toujours pillés", "En 2025, les experts de l'ONU établissent que l'AFC/M23, soutenu par l'armée rwandaise, contrôle les mines de coltan de Rubaya et que ce coltan passe en contrebande au Rwanda avant d'être vendu sur les marchés mondiaux.", ["goe2025m"]],
+          ["Une richesse encore mal partagée", "Malgré la croissance, la Banque mondiale estime qu'environ trois Congolais sur quatre vivent avec moins de 2,15 dollars par jour (73,5 à 74,5 % selon les estimations de 2023-2024).", ["wb_pauvrete"]]
+        ], liens: ["tshisekedi-2019", "ebola-covid", "m23-2025", "actualite-2026"] }
+    ],
+    figTitre: "Les figures de l'économie congolaise",
+    figIntro: "Bâtisseurs, prédateurs, dénonciateurs : on juge des actes. Touchez une carte pour lire son histoire.",
+    figures: ["afonso-i", "msiri", "tippu-tip", "leopold-ii", "morel", "casement", "panda-farnana", "tshombe", "ndele", "mobutu", "ld-kabila", "j-kabila", "f-tshisekedi"],
+    tables: [
+      { id: "monnaies", titre: "🪙 Les monnaies du Congo, d'hier à aujourd'hui", intro: "Chaque monnaie raconte une époque. Quand la monnaie s'effondre, c'est le peuple qui s'appauvrit.",
+        cols: ["Époque", "Monnaie", "Ce qu'il faut retenir", "Sources"],
+        lignes: [
+          ["Royaume Kongo (XVᵉ – XIXᵉ s.)", "Nzimbu (coquillage)", "Récolté sur l'île de Luanda, contrôlé par le roi.", ["nzimbu"]],
+          ["Katanga (IIᵉ millénaire – XIXᵉ s.)", "Croisettes de cuivre", "Lingots en forme de croix, probablement utilisés comme monnaie.", ["nikis2017"]],
+          ["1887 – 1960", "Franc de l'État indépendant, puis du Congo belge", "Monnaie coloniale, à parité avec le franc belge.", ["franc_hist"]],
+          ["1961 – 1967", "Franc congolais", "Émis par la Banque nationale du Congo.", ["franc_hist", "ndele_acp"]],
+          ["1967 – 1993", "Zaïre (100 makuta)", "1 zaïre = 1 000 francs, soit environ 2 dollars au départ.", ["zaire_monnaie"]],
+          ["1993 – 1998", "Nouveau zaïre", "1 nouveau zaïre = 3 000 000 de zaïres, en pleine hyperinflation.", ["zaire_monnaie", "beaugrand1997"]],
+          ["Depuis 1998", "Franc congolais (CDF)", "1 franc = 100 000 nouveaux zaïres ; de 1,38 à près de 2 882 francs pour un dollar entre 1998 et août 2025.", ["fc1998", "fc_allafrica"]]
+        ] },
+      { id: "cuivre", titre: "📈 Le cuivre, thermomètre de notre économie", intro: "Quand les mines vont bien, l'État a des devises ; quand elles s'écroulent, tout le pays souffre. Les chiffres varient selon les sources : ce sont des ordres de grandeur.",
+        cols: ["Année", "Cuivre", "Ce qui se passe", "Sources"],
+        lignes: [
+          ["1967", "Union minière reprise", "Naissance de la Gécomin, future Gécamines.", ["gecamines_wiki"]],
+          ["Années 1980", "≈ 425 000 à 470 000 t par an", "Apogée de la Gécamines, première source de devises du pays.", ["usgs_zaire", "gecamines_wiki"]],
+          ["1990", "≈ 339 000 à 376 000 t", "Effondrement de la mine de Kamoto, le 11 septembre.", ["usgs_zaire", "gecamines_wiki"]],
+          ["1994", "≈ 30 000 t", "Gécamines presque à l'arrêt : pillages, hyperinflation, absence d'entretien.", ["gecamines_wiki"]],
+          ["2023", "2ᵉ producteur mondial", "La RDC dépasse le Pérou, derrière le Chili.", ["usgs2026"]],
+          ["1ᵉʳ semestre 2026", "1,72 million t exportées", "Record, porté par Kamoa-Kakula et les mines du Lualaba.", ["reuters2026cu", "iisd2026"]]
+        ] }
+    ],
+    debat: { titre: "⚖️ Le grand débat : pourquoi un pays si riche reste-t-il pauvre ?",
+      points: [
+        "Le pillage venu de l'extérieur est prouvé : caoutchouc rouge sous Léopold II, bénéfices coloniaux partis en Belgique, pillage de l'Est par des armées étrangères (ONU, 2001 ; Cour internationale de justice, 2005 et 2022).",
+        "La mauvaise gouvernance intérieure l'est aussi : zaïrianisation improvisée, détournements au sommet de l'État sous le Zaïre, contrats miniers déséquilibrés, condamnations et enquêtes pour détournement depuis.",
+        "L'économie dépend trop des minerais vendus bruts : quand le prix du cuivre chute, tout le pays chute. Raffiner, transformer, fabriquer des batteries sur place : c'est le chantier du siècle.",
+        "Le professeur conclut : la « malédiction des ressources » n'est pas une fatalité. Des institutions solides, une justice indépendante, des contrats publiés et une paix durable peuvent faire de notre « scandale géologique » une prospérité partagée."
+      ], refs: ["youngturner1985", "onu2001", "cij2022", "sicomines2024"] },
+    videos: [["Le caoutchouc rouge de Léopold II", "caoutchouc rouge Léopold II Congo histoire"], ["La zaïrianisation", "zaïrianisation Mobutu 1973 économie"], ["L'histoire de la Gécamines", "Gécamines histoire cuivre Katanga"], ["L'histoire du franc congolais", "histoire franc congolais monnaie RDC"], ["Le cobalt et les batteries", "cobalt RDC batteries Kolwezi"]],
+    chips: [["#/richesses", "💎 Les richesses du Congo"], ["#/evenement/zairianisation", "📉 La zaïrianisation"], ["#/evenement/gecamines", "⛏️ La Gécamines"], ["#/evenement/pillage", "💎 Le pillage des ressources"], ["#/partis", "🗳️ L'histoire des partis"]]
+  };
+
+  [W.PRESSE, W.EDUCATION, W.SANTE, W.PARTIS, W.ECONOMIE].forEach(function (D) { D.refs = sourcesDe(D); });
 
   /* ---------------- Questions fréquentes ---------------- */
   W.FAQ.push(
@@ -632,6 +825,15 @@
     { q: "Le PPRD existe-t-il encore ?", k: "pprd existe encore dissous dissolution conseil d etat kabila parti", r: "Non. Le 30 octobre 2026, saisi par le ministère de l'Intérieur, le Conseil d'État a prononcé la dissolution du PPRD, le parti fondé par Joseph Kabila en 2002, en retenant la participation de cadres à une entreprise insurrectionnelle et les liens attribués à Joseph Kabila avec le FRN. Des critiques jugent la décision illégale et arbitraire.", h: "#/partis?p=aujourdhui", refs: ["pprd2026"] }
   );
 
+  W.FAQ.push(
+    { q: "Quelle est l'histoire de l'économie de la RDC ?", k: "histoire economie rdc congo zaire monnaie mines cuivre cobalt economique", r: "Avant 1885, des monnaies comme le nzimbu du Kongo et les croisettes de cuivre du Katanga ; sous Léopold II, l'économie de pillage du caoutchouc rouge ; au Congo belge, les mines, les plantations et les cultures obligatoires ; après 1960, la banque centrale, la reprise des mines (Gécamines, 1967) et le zaïre ; puis la zaïrianisation, la dette, les pillages et l'hyperinflation ; enfin le franc congolais (1998), l'effacement de la dette (2010) et le boom du cuivre et du cobalt.", h: "#/economie", refs: ["youngturner1985", "imf_ppte"] },
+    { q: "Qu'est-ce que la zaïrianisation ?", k: "zairianisation 1973 mobutu acquereurs retrocession commerces etrangers", r: "Annoncée le 30 novembre 1973, la zaïrianisation confie les commerces, plantations et petites entreprises des étrangers à des Zaïrois, souvent proches du pouvoir et sans expérience. Elle provoque fermetures, pénuries et inflation ; en 1976, le régime organise la « rétrocession ».", h: "#/economie?p=zaire", refs: ["youngturner1985"] },
+    { q: "Pourquoi la RDC est-elle pauvre alors qu'elle est si riche ?", k: "pourquoi pauvre riche paradoxe scandale geologique malediction ressources pauvrete", r: "Plusieurs causes se cumulent : une économie coloniale tournée vers l'exportation au profit de sociétés étrangères, les détournements et la mauvaise gestion sous le Zaïre, les guerres et le pillage de l'Est par des armées étrangères et des groupes armés, des contrats miniers déséquilibrés et des minerais vendus bruts. Selon la Banque mondiale, environ trois Congolais sur quatre vivent encore avec moins de 2,15 dollars par jour.", h: "#/economie", refs: ["youngturner1985", "onu2001", "wb_pauvrete"] },
+    { q: "Quelles monnaies le Congo a-t-il connues ?", k: "monnaies histoire nzimbu croisette franc zaire nouveau zaire franc congolais makuta", r: "Le nzimbu (coquillages) au royaume Kongo et les croisettes de cuivre au Katanga ; le franc de l'État indépendant puis du Congo belge ; le franc congolais de 1961 ; le zaïre en 1967 ; le nouveau zaïre en 1993 ; et de nouveau le franc congolais depuis le 30 juin 1998.", h: "#/economie?p=monnaies", refs: ["nzimbu", "zaire_monnaie", "fc1998"] },
+    { q: "Qu'est-ce que l'initiative PPTE pour la RDC ?", k: "ppte dette effacee 2010 point achevement fmi banque mondiale allegement", r: "En juillet 2010, la RDC a atteint le point d'achèvement de l'initiative en faveur des pays pauvres très endettés (PPTE) : le FMI et la Banque mondiale ont annoncé un allègement de sa dette de 12,3 milliards de dollars.", h: "#/economie?p=relance", refs: ["imf_ppte"] },
+    { q: "Qu'est-ce que le contrat Sicomines ?", k: "sicomines chine contrat minier infrastructures 2008 2024 avenant igf", r: "Signé en 2008, ce contrat échange des gisements de cuivre et de cobalt contre des infrastructures construites par des entreprises chinoises. Après un audit de l'Inspection générale des finances jugeant le Congo lésé, un avenant de 2024 porte l'engagement d'infrastructures jusqu'à 7 milliards de dollars, au lieu de 3.", h: "#/economie?p=relance", refs: ["sicomines2024"] }
+  );
+
   /* Liens depuis les histoires existantes vers les nouvelles rubriques */
   var versRubriques = {
     evolues: ["presse", "education", "partis"], manifestes: ["presse", "partis"], "lumumba-mnc": ["partis", "presse"], "emeutes-1959": ["partis"],
@@ -641,5 +843,6 @@
   };
   (W.EVENEMENTS || []).forEach(function (e) {
     (versRubriques[e.id] || []).forEach(function (r) { if (e.liens.indexOf(r) < 0) e.liens.push(r); });
+    if (["traite-atlantique", "traite-swahilie", "msiri", "caoutchouc", "chemin-de-fer", "uranium", "katanga", "gecamines", "zairianisation", "pillage", "actualite-2026"].indexOf(e.id) >= 0 && e.liens.indexOf("economie") < 0) e.liens.push("economie");
   });
 })(window);
