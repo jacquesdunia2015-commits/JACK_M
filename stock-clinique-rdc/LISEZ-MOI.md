@@ -51,5 +51,5 @@ Voir `MISE-EN-LIGNE.md` pour la mettre sur apsasante.com.
 ## Adresse d'installation
 
 L'écran *Réglages* montre une adresse et un code QR pour installer l'application sur un autre appareil.
-Ils pointent pour l'instant vers `https://jacquesdunia2015-commits.github.io/JACK_M/stock-clinique-rdc/`.
-Quand la version web sera sur apsasante.com, changer `ADRESSE_INSTALL` et `QR_INSTALL` dans `app.js`.
+Ils pointent vers `https://apsasante.pages.dev/app/` (version web d'APSA). Si l'adresse change,
+changer `ADRESSE_INSTALL` et `QR_INSTALL` dans `app.js`.
