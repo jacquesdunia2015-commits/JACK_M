@@ -27,4 +27,4 @@ et bouton Installer). Si vous mettez l'application à une autre adresse, changez
 et `QR_INSTALL` dans `app.js`. Claude peut le faire pour vous.
 
 Chaque fois que vous changez un fichier, changez aussi le numéro dans `sw.js`
-(`stock-clinique-rdc-v6` devient `v7`), pour que les téléphones prennent la nouvelle version.
+(`stock-clinique-rdc-v8` devient `v7`), pour que les téléphones prennent la nouvelle version.
