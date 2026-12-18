@@ -16,7 +16,7 @@ for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'abonnem
     if f == 'guide.js':
         js += '\nwindow.GUIDE_FICHIERS = ' + json.dumps(guide) + ';'
     s = s.replace(a, '<script>\n' + js + '\n</script>')
-for f in ['logo.png', 'logo-embleme.png']:
+for f in ['logo.png', 'logo-embleme.png', 'logo-apsa.png', 'logo-apsa-complet.png']:
     s = s.replace('"' + f + '"', '"data:image/png;base64,' + b64(f) + '"')
 open('StockClinique.html', 'w', encoding='utf-8').write(s)
 print('StockClinique.html :', len(s.encode()) // 1024, 'Ko')

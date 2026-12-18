@@ -286,13 +286,15 @@ function aller(o) {
   rendre(); $("#vue").focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
+/* Logo complet de l'association APSA (intégré dans le fichier unique au moment de la fabrication) */
+const LOGO_APSA = "logo-apsa-complet.png";
 function htmlCredit() {
   if (!ABO.fournisseur) return "";
   const tel = ABO.telephone ? esc(ABO.telephone) : "";
   const wa = ABO.whatsapp ? `<a href="https://wa.me/${esc(String(ABO.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${tel}</a>` : tel;
   const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a>` : "";
   const mail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ABO.email || "") ? ` · <a href="mailto:${esc(ABO.email)}">${esc(ABO.email)}</a>` : "";
-  return `<div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${mail}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}`;
+  return `<img class="logoApsa" src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77"><div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${mail}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}`;
 }
 function rendre() {
   { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
