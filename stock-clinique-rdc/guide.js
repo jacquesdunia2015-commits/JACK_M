@@ -1,4 +1,4 @@
-/* Guide d'utilisation de Stock Clinique, en 4 langues.
+/* Guide d'utilisation de Stock Clinique RDC (français, kiswahili, anglais ; le texte kinyarwanda de la v16 reste dans le fichier mais n'est plus affiché).
    Même contenu pour l'onglet « Guide » de l'application et pour les fichiers
    GUIDE-UTILISATION (Word, PDF, texte). Les mots entre « » sont les boutons. */
 window.STOCK_GUIDE = {
@@ -16,7 +16,7 @@ fr: {
       "iPhone : ouvrez l'adresse dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».",
       "Après l'installation, l'application marche même sans internet." ] },
     { t: "3. Choisir la langue", e: [
-      "En haut de l'écran, choisissez la langue : Français, English, Ikinyarwanda ou Kiswahili." ] },
+      "En haut de l'écran, choisissez la langue : Français, Lingála, Kiswahili ou English." ] },
     { t: "4. Ajouter les articles", e: [
       "Un article est un produit que la clinique garde : médicament, réactif, consommable, etc.",
       "Pour mettre toute la liste du laboratoire d'un coup : « Réglages & sauvegarde », puis « Ajouter la liste du laboratoire ».",
@@ -86,7 +86,7 @@ en: {
       "iPhone: open the address in Safari, tap the Share button, then « Add to Home Screen ».",
       "Once installed, the app works even without internet." ] },
     { t: "3. Choose the language", e: [
-      "At the top of the screen, choose the language: Français, English, Ikinyarwanda or Kiswahili." ] },
+      "At the top of the screen, choose the language: Français, Lingála, Kiswahili or English." ] },
     { t: "4. Add the items", e: [
       "An item is a product the clinic keeps: medicine, reagent, consumable, etc.",
       "To add the whole laboratory list at once: « Settings & backup », then « Add the laboratory list ».",
@@ -226,7 +226,7 @@ sw: {
       "iPhone: fungua anwani kwenye Safari, gusa kitufe cha Kushiriki (Share), kisha « Add to Home Screen ».",
       "Baada ya kusakinisha, programu inafanya kazi hata bila intaneti." ] },
     { t: "3. Kuchagua lugha", e: [
-      "Juu ya skrini, chagua lugha: Français, English, Ikinyarwanda au Kiswahili." ] },
+      "Juu ya skrini, chagua lugha: Français, Lingála, Kiswahili au English." ] },
     { t: "4. Kuongeza bidhaa", e: [
       "Bidhaa ni kitu ambacho kliniki inahifadhi: dawa, kitendanishi, bidhaa ya matumizi, n.k.",
       "Kuongeza orodha yote ya maabara mara moja: « Mipangilio na nakala », kisha « Ongeza orodha ya maabara ».",

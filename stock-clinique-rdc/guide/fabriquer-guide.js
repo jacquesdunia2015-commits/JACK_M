@@ -2,9 +2,9 @@
 // puis : soffice --headless --convert-to docx|pdf guide/GUIDE-UTILISATION.html
 const fs = require("fs"), path = require("path");
 global.window = {}; require(path.join(__dirname, "..", "guide.js"));
-const G = window.STOCK_GUIDE, ordre = [["fr", "Français"], ["rw", "Ikinyarwanda"], ["en", "English"], ["sw", "Kiswahili"]];
+const G = window.STOCK_GUIDE, ordre = [["fr", "Français"], ["sw", "Kiswahili"], ["en", "English"]];
 const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const NOM = "CLINIQUE LA MEDICALE / NGOMA BRANCH";
+const NOM = "Stock Clinique RDC";
 let html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Stock Clinique — Guide d'utilisation</title><style>
 body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.4}h1.cl{color:#1450a3;text-align:center;font-size:18pt;border-bottom:2px solid #1450a3;padding-bottom:6pt}
 h1{font-size:16pt;color:#0b5d63;page-break-before:always}h1.premier{page-break-before:auto}h2{font-size:12.5pt;margin:12pt 0 4pt}li{margin:3pt 0}.lang{color:#555}</style></head><body>

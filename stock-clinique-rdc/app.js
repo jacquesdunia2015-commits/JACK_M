@@ -344,7 +344,7 @@ function htmlGuide(dansDialogue) {
   if (!G) return "";
   return `<div class="guide" lang="${l}"><h2>📘 ${esc(G.titre)}</h2>
   <div class="bar noprint guideLangues">${LANGUES_GUIDE.filter(([k]) => GS[k]).map(([k, n]) => `<button type="button" class="sm${k === l ? " pri" : ""}" data-act="guideLangue" data-id="${k}" lang="${k}">${n}</button>`).join("")}</div>
-  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger le guide complet (4 langues)"))}</b>
+  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger le guide complet (3 langues)"))}</b>
   <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button><button type="button" data-act="guideDl" data-id="docx">📄 Word</button>${dansDialogue ? "" : `<button type="button" data-act="imprimer">🖨 Imprimer</button>`}</div></div>
   <p class="sub notr">${esc(G.intro)}</p>
   <nav class="card sommaire noprint notr"><b>${esc(T("Sommaire"))}</b><ol>${G.sections.map((x, i) => `<li><button type="button" class="lien" data-act="guideAller" data-id="${i}">${esc(x.t.replace(/^\d+\.\s*/, ""))}</button></li>`).join("")}</ol></nav>

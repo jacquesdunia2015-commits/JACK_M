@@ -187,6 +187,7 @@ const LN = {
 };
 /* Textes nouveaux de la version RDC : [anglais, kiswahili, lingala] */
 const NOUVEAUX = {
+"Télécharger le guide complet (3 langues)": ["Download the full guide (3 languages)", "Pakua mwongozo kamili (lugha 3)", "Kitisa guide mobimba (nkota 3)"],
 "Écrivez d'abord le vrai nom de votre clinique dans Réglages : le code d'activation est lié à ce nom.": [
   "First write your clinic's real name in Settings: the activation code is tied to this name.",
   "Kwanza andika jina halisi la kliniki yako kwenye Mipangilio: msimbo wa kuwezesha unahusiana na jina hili.",
