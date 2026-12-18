@@ -8,7 +8,7 @@ b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 s = open('index.html', encoding='utf-8').read()
 s = s.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace('<link rel="apple-touch-icon" href="icone-192.png">\n', '')
 s = s.replace('<link rel="icon" href="icone.svg" type="image/svg+xml">', '<link rel="icon" href="data:image/svg+xml;base64,' + b64('icone.svg') + '" type="image/svg+xml">')
-guide = {'pdf': b64('guide/GUIDE-UTILISATION.pdf'), 'docx': b64('guide/GUIDE-UTILISATION.docx')}
+guide = {f'{l}.{x}': b64(f'guide/GUIDE-UTILISATION-{l}.{x}') for l in ['fr', 'en', 'sw', 'ln', 'lua', 'kg', 'es', 'hi', 'zh', 'bm', 'wo'] for x in ['pdf', 'docx']}
 for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'abonnement.js', 'app.js']:
     a = f'<script src="{f}"></script>'
     assert a in s, a

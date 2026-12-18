@@ -14,7 +14,19 @@
 const CLE = "stockCliniqueRDC.v1";
 const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
 const CLINIQUE_DEFAUT = "Ma clinique";
-const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
+const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité",
+  "Urgences", "Hospitalisation", "Pédiatrie", "Bloc opératoire", "Médecine interne", "Vaccination", "Autre"];
+/* Liste des services : ceux de base, puis ceux que la clinique a ajoutés avec « Autre », puis « Autre » */
+function servicesListe(cur) {
+  const base = SERVICES.filter(s => s !== "Autre"), vus = new Set(SERVICES), plus = [];
+  for (const s of [...(D.reglages.services || []), ...[...D.articles, ...D.equipements, ...D.sorties, ...D.requisitions].map(x => x.service), ...[].concat(cur || [])])
+    if (s && !vus.has(s)) { vus.add(s); plus.push(s); }
+  return [...base, ...plus.sort((a, b) => a.localeCompare(b, "fr")), "Autre"];
+}
+const servicesUtilises = () => new Set([...D.articles, ...D.equipements, ...D.sorties, ...D.requisitions].map(x => x.service).filter(Boolean));
+/* Liste déroulante du service + champ pour écrire le nom quand on choisit « Autre » */
+const selService = (val, vide) => `<select name="service">${vide ? '<option value="">—</option>' : ""}${opts(servicesListe(val), val)}</select>
+  <span class="serviceAutre"${val === "Autre" ? "" : " hidden"}><input name="serviceAutre" placeholder="Nom du service (ex. : Ophtalmologie, Kinésithérapie)" aria-label="Nom de l'autre service"></span>`;
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
 const TYPES_EQ = ["Appareil", "Équipement", "Instrument", "Mobilier", "Informatique", "Autre"];
 const ETATS = ["Bon état", "À réviser", "En panne", "Hors service"];
@@ -279,7 +291,8 @@ function htmlCredit() {
   const tel = ABO.telephone ? esc(ABO.telephone) : "";
   const wa = ABO.whatsapp ? `<a href="https://wa.me/${esc(String(ABO.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${tel}</a>` : tel;
   const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a>` : "";
-  return `<div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}`;
+  const mail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ABO.email || "") ? ` · <a href="mailto:${esc(ABO.email)}">${esc(ABO.email)}</a>` : "";
+  return `<div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${mail}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}`;
 }
 function rendre() {
   { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
@@ -320,6 +333,7 @@ VUES.accueil = () => {
   const act = lotsActifs();
   const n = c => act.filter(x => x.s.c === c).length;
   const bas = D.articles.filter(a => num(a.seuil) > 0 && stockArticle(a.id) <= num(a.seuil));
+  const rupture = D.articles.filter(a => stockArticle(a.id) <= 0).length;
   const eqAReviser = D.equipements.filter(e => e.etat && e.etat !== "Bon état").length;
   const urg = act.filter(x => x.s.c === "r" || x.s.c === "x" || x.s.c === "o").sort((a, b) => a.s.j - b.s.j).slice(0, 12);
   const debut = !D.articles.length && !D.equipements.length;
@@ -341,10 +355,12 @@ VUES.accueil = () => {
   <div class="grid" style="margin-top:12px">
     <div class="card kpi"><div class="v">${D.articles.length}</div><div class="l">articles enregistrés</div></div>
     <div class="card kpi"><div class="v">${act.length}</div><div class="l">lots en stock</div></div>
+    <div class="card kpi ${rupture ? "r" : ""}"><div class="v">${rupture}</div><div class="l">articles en rupture de stock</div></div>
     <div class="card kpi"><div class="v">${D.equipements.length}</div><div class="l">équipements enregistrés</div></div>
     <div class="card kpi ${eqAReviser ? "o" : ""}"><div class="v">${eqAReviser}</div><div class="l">équipements à réviser ou en panne</div></div>
     <div class="card kpi ${maint.some(x => x.j < 0) ? "r" : maint.length ? "o" : ""}"><div class="v">${maint.length}</div><div class="l">${T("maintenances en retard ou dans ≤ {n} jours", { n: JOURS_MAINT })}</div></div>
   </div>
+  ${carteProposition()}
   <div class="bar noprint" style="margin-top:16px">
     <button class="pri" data-act="nouvelleEntree">+ Entrée de stock</button>
     <button class="pri" data-act="nouvelleSortie">− Sortie de stock</button>
@@ -367,6 +383,28 @@ VUES.accueil = () => {
   ${maint.map(x => `<tr class="lr"><td><b>${esc(x.e.nom)}</b></td><td>${esc(x.e.service)}</td><td>${fmtD(x.e.maintenance)} ${pilleMaint(x.j)}</td><td class="acts noprint"><button class="sm" data-act="editEquip" data-id="${x.e.id}">Modifier</button></td></tr>`).join("")}
   </tbody></table></div>` : ""}`;
 };
+/* Commandes proposées par l'application : dès que 3 mois complets de consommation sont
+   enregistrés, la réquisition de toute la clinique pour 1 mois est calculée seule
+   (moyenne mensuelle des 3 derniers mois − stock utilisable). Le personnel vérifie et valide. */
+function propositionAuto() {
+  const M = [-3, -2, -1].map(o => periode("m", o));
+  const dates = D.sorties.filter(s => CONSO.has(s.motif) && s.date).map(s => s.date).sort();
+  /* un mois compte s'il était déjà utilisé dans sa première semaine */
+  const mois = dates.length ? M.filter(p => ecartJours(p.d, dates[0]) <= 7).length : 0;
+  if (mois < 3) return { pret: false, mois };
+  const { L } = rapProp("", 1);
+  return { pret: true, mois, n: L.filter(x => x.q > 0).length, per: `${M[0].lib} – ${M[2].lib}` };
+}
+function carteProposition() {
+  const p = propositionAuto();
+  return `<div class="card propAuto" style="margin-top:14px">
+  <h3 style="margin-top:0">🤖 ${esc(T("Commandes proposées par l'application"))}</h3>
+  <p style="margin-top:0">${esc(T("Après 3 mois d'utilisation, l'application vous propose elle-même les commandes et les réquisitions à faire, selon la consommation moyenne mensuelle de chaque produit pendant ces 3 mois. Le personnel vérifie les quantités et valide."))}</p>
+  ${p.pret ? `<p><b>${esc(p.n ? T("Proposition prête, d'après la consommation de {p}. Produits à commander pour couvrir 1 mois : {n}.", { p: p.per, n: p.n }) : T("Proposition prête, d'après la consommation de {p} : le stock actuel suffit pour 1 mois.", { p: p.per }))}</b></p>
+  <div class="bar noprint" style="margin:0"><button class="pri" data-act="propAuto">${esc(T("Voir la proposition"))}</button>${p.n ? `<button data-act="propAutoReq">📝 Créer la réquisition</button>` : ""}</div>`
+  : `<p class="muted" style="margin-bottom:0">${esc(T("Mois complets de consommation déjà enregistrés : {n} sur 3. Enregistrez chaque sortie pour que la proposition soit juste.", { n: p.mois }))}</p>`}
+</div>`;
+}
 /* Maintenance des équipements : en retard ou dans les 30 prochains jours */
 const JOURS_MAINT = 30;
 function maintenancesAProche() {
@@ -399,14 +437,14 @@ function ouvrirResume() {
   pied(`<button type="button" data-act="annuler">Fermer</button><button type="button" data-act="copierResume">📋 ${T("Copier")}</button><button type="button" class="pri" data-act="envoyerResume">💬 ${T("Ouvrir WhatsApp")}</button>`);
 }
 
-/* Guide : lisible dans les 4 langues, sommaire cliquable, téléchargeable en PDF et Word */
+/* Guide : lisible dans les 11 langues, sommaire cliquable, téléchargeable en PDF et Word */
 const LANGUES_GUIDE = Object.entries(LANGUES).map(([k, v]) => [k, v[0]]);
 function htmlGuide(dansDialogue) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
   if (!G) return "";
   return `<div class="guide" lang="${l}"><h2>📘 ${esc(G.titre)}</h2>
   <div class="bar noprint guideLangues">${LANGUES_GUIDE.filter(([k]) => GS[k]).map(([k, n]) => `<button type="button" class="sm${k === l ? " pri" : ""}" data-act="guideLangue" data-id="${k}" lang="${k}">${n}</button>`).join("")}</div>
-  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger le guide complet (3 langues)"))}</b>
+  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger ce guide"))} : ${esc((LANGUES[l] || ["Français"])[0])}</b>
   <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button><button type="button" data-act="guideDl" data-id="docx">📄 Word</button>${dansDialogue ? "" : `<button type="button" data-act="imprimer">🖨 Imprimer</button>`}</div></div>
   <p class="sub notr">${esc(G.intro)}</p>
   <nav class="card sommaire noprint notr"><b>${esc(T("Sommaire"))}</b><ol>${G.sections.map((x, i) => `<li><button type="button" class="lien" data-act="guideAller" data-id="${i}">${esc(x.t.replace(/^\d+\.\s*/, ""))}</button></li>`).join("")}</ol></nav>
@@ -422,12 +460,13 @@ function ouvrirGuide() {
 /* Fichiers du guide : intégrés dans le fichier unique (GUIDE_FICHIERS), sinon lus dans le dossier guide/ */
 const TYPES_GUIDE = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
 async function telechargerGuide(f) {
-  const nom = "Guide-utilisation-Stock-Clinique." + f;
+  const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr");
+  const nom = `Guide-utilisation-Stock-Clinique-${l}.${f}`, cle = `${l}.${f}`;
   try {
     let u;
-    const b64 = window.GUIDE_FICHIERS && window.GUIDE_FICHIERS[f];
+    const b64 = window.GUIDE_FICHIERS && (window.GUIDE_FICHIERS[cle] || window.GUIDE_FICHIERS["fr." + f]);
     if (b64) { const s = atob(b64); u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); }
-    else { const r = await fetch("guide/GUIDE-UTILISATION." + f); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
+    else { let r = await fetch(`guide/GUIDE-UTILISATION-${l}.${f}`); if (!r.ok) r = await fetch(`guide/GUIDE-UTILISATION-fr.${f}`); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
     telecharger(nom, u, TYPES_GUIDE[f]);
     toast(f === "pdf" ? "Guide téléchargé en PDF." : "Guide téléchargé en Word.");
   } catch (e) { toast("Le fichier du guide n'est pas disponible ici. Ouvrez l'application avec internet une fois, puis réessayez."); }
@@ -458,7 +497,7 @@ VUES.articles = () => {
   <div class="bar noprint">
     <input class="grow" type="search" placeholder="Rechercher un article…" data-f="art" value="${esc(filtres.art || "")}" aria-label="Rechercher">
     <select data-f="artCat" aria-label="Catégorie" style="width:auto"><option value="">Toutes catégories</option>${opts(CATEGORIES, cat)}</select>
-    <select data-f="artSv" aria-label="Service" style="width:auto"><option value="">Tous services</option>${opts(SERVICES, sv)}</select>
+    <select data-f="artSv" aria-label="Service" style="width:auto"><option value="">Tous services</option>${opts(servicesListe(), sv)}</select>
     ${sections.length ? `<select data-f="artSec" aria-label="Section" style="width:auto"><option value="">Toutes sections</option>${opts(sections, sec)}</select>` : ""}
     <button class="pri" data-act="nouvelArticle">+ Nouvel article</button>
     <button data-act="csv" data-id="articles">Exporter (Excel)</button>
@@ -608,11 +647,11 @@ VUES.equipements = () => {
   const sv = filtres.eqSv || "", q = (filtres.eq || "").toLowerCase();
   const liste = D.equipements.filter(e => (!sv || e.service === sv) && (!q || (e.nom + " " + (e.marque || "") + " " + (e.serie || "")).toLowerCase().includes(q)))
     .sort((a, b) => (a.service || "").localeCompare(b.service || "", "fr") || a.nom.localeCompare(b.nom, "fr"));
-  const parSv = SERVICES.map(s => ({ s, n: D.equipements.filter(e => e.service === s).length })).filter(x => x.n);
+  const parSv = servicesListe().map(s => ({ s, n: D.equipements.filter(e => e.service === s).length })).filter(x => x.n);
   return `<h2>Appareils, équipements et instruments</h2>
   <p class="sub">Inventaire par service, état et nombre d'actes réalisés avec chaque appareil.</p>
   <div class="bar noprint"><input class="grow" type="search" placeholder="Rechercher (nom, marque, n° de série)…" data-f="eq" value="${esc(filtres.eq || "")}" aria-label="Rechercher">
-  <select data-f="eqSv" style="width:auto" aria-label="Service"><option value="">Tous services</option>${opts(SERVICES, sv)}</select>
+  <select data-f="eqSv" style="width:auto" aria-label="Service"><option value="">Tous services</option>${opts(servicesListe(), sv)}</select>
   <button class="pri" data-act="nouvelEquip">+ Nouvel équipement</button><button data-act="nouvelleUtil">+ Actes réalisés</button><button data-act="csv" data-id="equipements">Exporter (Excel)</button></div>
   ${parSv.length ? `<div class="legend">${parSv.map(x => `<span><b>${esc(x.s)}</b> : ${x.n}</span>`).join("")}</div>` : ""}
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Équipement</th><th>Service</th><th>État</th><th class="n">Qté</th><th class="n">Actes</th><th>Prochaine maintenance</th><th class="noprint"></th></tr></thead><tbody>
@@ -634,6 +673,14 @@ VUES.reglages = () => {
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  <h3>Services de la clinique</h3>
+  <div class="card" style="max-width:720px">
+    <p class="muted" style="margin-top:0">Ces services sont proposés dans les listes (articles, sorties, équipements, réquisitions). Ajoutez ceux de votre hôpital ou de votre clinique qui manquent.</p>
+    <div class="servicesListe" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${servicesListe().filter(x => x !== "Autre").map(x => (r.services || []).includes(x) && !servicesUtilises().has(x)
+      ? `<span class="pill"><span class="notr">${esc(x)}</span> <button type="button" class="sm" data-act="retirerService" data-id="${esc(x)}" title="Retirer ce service" aria-label="Retirer ce service" style="padding:0 6px;min-height:0">✕</button></span>`
+      : `<span class="pill">${SERVICES.includes(x) ? esc(x) : `<span class="notr">${esc(x)}</span>`}</span>`).join("")}</div>
+    <div class="bar" style="margin:0"><input id="nouveauService" style="flex:1;min-width:200px" placeholder="Nom du service (ex. : Ophtalmologie, Kinésithérapie)" aria-label="Nom de l'autre service"><button type="button" data-act="ajouterService">+ Ajouter le service</button></div>
+  </div>
   ${blocAbo()}
   <h3>Compte</h3>
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
@@ -674,7 +721,12 @@ function ouvrir(html, valider) {
 }
 function pied(boutons) { $("#dlgFoot").innerHTML = boutons; traduire($("#dlgFoot")); }
 function fermer() { if (dlg.open) dlg.close(); surValider = null; if (attenteNuage) appliquerNuage(); }
-function lireForm() { const o = {}; for (const el of dlgForm.elements) if (el.name) o[el.name] = el.value.trim(); return o; }
+function lireForm() {
+  const o = {}; for (const el of dlgForm.elements) if (el.name) o[el.name] = el.value.trim();
+  /* « Autre » service : on garde le nom écrit, qui sera proposé dans les listes la fois suivante */
+  if (o.service === "Autre" && o.serviceAutre) o.service = o.serviceAutre.charAt(0).toUpperCase() + o.serviceAutre.slice(1);
+  delete o.serviceAutre; return o;
+}
 function confirmer(msg, ok) {
   ouvrir(`<h3>Confirmation</h3><p>${esc(msg)}</p>`, () => { ok(); return true; });
   pied(`<button type="button" data-act="annuler">Annuler</button><button type="submit" class="dan">Confirmer</button>`);
@@ -698,7 +750,7 @@ function formArticle(a) {
   <div class="f2"><label><span>Nom de l'article *</span><input name="nom" required value="${esc(a.nom)}" placeholder="ex. Paracétamol 500 mg"></label>
   <label><span>Code / référence</span><input name="code" value="${esc(a.code)}"></label>
   <label><span>Catégorie</span><select name="categorie">${opts(CATEGORIES, a.categorie)}</select></label>
-  <label><span>Service principal</span><select name="service"><option value="">—</option>${opts(SERVICES, a.service)}</select></label>
+  <label><span>Service principal</span>${selService(a.service, true)}</label>
   <label><span>Section (ex. Biochimie, Sérologie…)</span><input name="section" value="${esc(a.section)}" list="sections"></label>
   <label><span>Unité</span><input name="unite" value="${esc(a.unite)}" placeholder="comprimé, flacon, boîte, test…" list="unites"></label>
   <label><span>Seuil minimum (alerte stock bas)</span><input name="seuil" type="number" min="0" step="any" value="${esc(a.seuil ?? "")}"></label></div>
@@ -758,7 +810,7 @@ function formSortie(s, preset) {
   <div class="f2"><label><span>Quantité *</span><input name="qte" type="number" min="0" step="any" required value="${esc(s.qte ?? "")}"></label>
   <label><span>Motif</span><select name="motif" id="selMotif">${MOTIFS_SAISIE.map(([k, v]) => `<option value="${k}"${k === s.motif ? " selected" : ""}>${v}</option>`).join("")}</select></label>
   <label><span>Date</span><input name="date" type="date" value="${esc(s.date)}"></label>
-  <label><span>Service demandeur</span><select name="service"><option value="">—</option>${opts(SERVICES, s.service)}</select></label>
+  <label><span>Service demandeur</span>${selService(s.service, true)}</label>
   <label><span>Patient / bénéficiaire</span><input name="beneficiaire" value="${esc(s.beneficiaire)}"></label></div>
   <div class="info" id="totS"></div>`, v => {
     if (!v.articleId) return "Choisissez l'article.";
@@ -796,7 +848,7 @@ function formEquip(e) {
   ouvrir(`<h3>${n ? "Nouvel appareil / équipement / instrument" : "Modifier l'équipement"}</h3>${zoneErr}
   <div class="f2"><label><span>Nom *</span><input name="nom" required value="${esc(e.nom)}" placeholder="ex. Fauteuil dentaire, Microscope, Échographe…"></label>
   <label><span>Type</span><select name="type">${opts(TYPES_EQ, e.type)}</select></label>
-  <label><span>Service</span><select name="service">${opts(SERVICES, e.service)}</select></label>
+  <label><span>Service</span>${selService(e.service)}</label>
   <label><span>État</span><select name="etat">${opts(ETATS, e.etat)}</select></label>
   <label><span>Marque / modèle</span><input name="marque" value="${esc(e.marque)}"></label>
   <label><span>Numéro de série</span><input name="serie" value="${esc(e.serie)}"></label>
@@ -886,7 +938,7 @@ function formReq(r, preset) {
   const groupes = [...new Set(arts.map(grp))].filter(Boolean);
   ouvrir(`<h3>${n ? "Nouvelle réquisition" : esc(T("Modifier la réquisition {n}", { n: r.numero }))}</h3>${zoneErr}
   <div class="f2"><label><span>Date *</span><input name="date" type="date" value="${esc(r.date)}"></label>
-  <label><span>Service demandeur</span><select name="service">${opts(SERVICES, r.service)}</select></label>
+  <label><span>Service demandeur</span>${selService(r.service)}</label>
   <label><span>Demandeur (nom)</span><input name="demandeur" value="${esc(r.demandeur)}"></label>
   <label><span>Adressée à</span><input name="dest" value="${esc(r.dest)}"></label></div>
   <h4 style="margin:6px 0">${T("1. Articles de l'application")} <span class="muted" id="reqCompte"></span></h4>
@@ -944,6 +996,11 @@ dlgForm.addEventListener("input", e => {
   if (t.classList.contains("reqC")) { majCompteReq(); const q = t.closest(".reqArt").querySelector(".reqQ"); if (t.checked && !num(q.value)) q.focus(); }
 });
 dlgForm.addEventListener("change", e => {
+  if (e.target.name === "service") {
+    const z = e.target.parentNode.querySelector(".serviceAutre"); if (!z) return;
+    z.hidden = e.target.value !== "Autre"; if (!z.hidden) z.querySelector("input").focus();
+    return;
+  }
   if (e.target.name !== "formule") return;
   const f = formulesActuelles()[+e.target.value] || {};
   for (const u of dlgForm.querySelectorAll(".ussd")) u.textContent = codeUssd(u.dataset.t, u.dataset.c, f);
@@ -1348,9 +1405,9 @@ VUES.rapports = () => {
   ${e.t !== "prop" ? `<div class="bar noprint">${PERIODES.map(([k, t]) => bt("rapPer", k, t, e.k === k)).join("")}
     <span class="rapNav"><button class="sm" data-act="rapNav" data-id="-1" aria-label="${esc(T("Période précédente"))}" title="${esc(T("Période précédente"))}">◀</button><b>${esc(m.p.lib)}</b><button class="sm" data-act="rapNav" data-id="1" aria-label="${esc(T("Période suivante"))}" title="${esc(T("Période suivante"))}">▶</button>${e.o ? `<button class="sm" data-act="rapNav" data-id="0">${esc(T("Période en cours"))}</button>` : ""}</span></div>` : ""}
   <div class="bar noprint">
-  ${e.t === "conso" ? `<select data-f="rapSv" aria-label="Service" style="width:auto"><option value="">${esc(T("Tous les services"))}</option>${SERVICES.map(s => `<option value="${esc(s)}"${s === e.sv ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select>` : ""}
+  ${e.t === "conso" ? `<select data-f="rapSv" aria-label="Service" style="width:auto"><option value="">${esc(T("Tous les services"))}</option>${servicesListe().map(s => `<option value="${esc(s)}"${s === e.sv ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select>` : ""}
   ${e.t === "entrees" ? `<select data-f="rapF" aria-label="${esc(T("Fournisseur / dépôt"))}" style="width:auto"><option value="">${esc(T("Tous les fournisseurs"))}</option>${fourn.map(f => `<option value="${esc(f)}"${f === e.fo ? " selected" : ""}>${esc(T(f))}</option>`).join("")}</select>` : ""}
-  ${e.t === "prop" ? `<label class="inl"><span>Pour</span><select data-f="rapPSv" style="width:auto"><option value="">${esc(T("Toute la clinique (commande au dépôt)"))}</option>${SERVICES.map(s => `<option value="${esc(s)}"${s === e.psv ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select></label>
+  ${e.t === "prop" ? `<label class="inl"><span>Pour</span><select data-f="rapPSv" style="width:auto"><option value="">${esc(T("Toute la clinique (commande au dépôt)"))}</option>${servicesListe().map(s => `<option value="${esc(s)}"${s === e.psv ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select></label>
     <label class="inl"><span>À couvrir</span><select data-f="rapCouv" style="width:auto">${[1, 1.5, 2, 3].map(v => `<option value="${v}"${v === e.couv ? " selected" : ""}>${esc(T("{n} mois", { n: fmtN(v) }))}</option>`).join("")}</select></label>` : ""}
   <span class="grow"></span>
   ${e.t === "prop" && m.L.some(x => x.q) ? `<button class="pri" data-act="rapCreerReq">📝 Créer la réquisition</button>` : ""}
@@ -1596,6 +1653,16 @@ document.addEventListener("click", ev => {
     guideAller: () => { const z = document.getElementById("guide-" + id); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); },
     guideDl: () => telechargerGuide(id),
     rapAller: () => { filtres.rapT = id; aller("rapports"); },
+    ajouterService: () => {
+      const i = $("#nouveauService"), v = (i && i.value || "").trim().replace(/\s+/g, " ");
+      if (!v) return toast("Écrivez le nom du service.");
+      const nom = v.charAt(0).toUpperCase() + v.slice(1);
+      if (servicesListe().some(x => x.toLowerCase() === nom.toLowerCase() || T(x).toLowerCase() === nom.toLowerCase())) return toast("Ce service existe déjà.");
+      (D.reglages.services = D.reglages.services || []).push(nom); sauver(); rendre(); toast("Service ajouté.");
+    },
+    retirerService: () => { D.reglages.services = (D.reglages.services || []).filter(x => x !== id); sauver(); rendre(); },
+    propAuto: () => { Object.assign(filtres, { rapT: "prop", rapPSv: "", rapCouv: "1" }); aller("rapports"); },
+    propAutoReq: () => { Object.assign(filtres, { rapT: "prop", rapPSv: "", rapCouv: "1" }); creerReqProposee(); },
     rapType: () => { filtres.rapT = id; rendre(); },
     rapPer: () => { filtres.rapK = id; filtres.rapO = 0; rendre(); },
     rapNav: () => { filtres.rapO = id === "0" ? 0 : (+filtres.rapO || 0) + +id; rendre(); },
@@ -2044,7 +2111,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }

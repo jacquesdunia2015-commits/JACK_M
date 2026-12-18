@@ -37,7 +37,8 @@ fr: {
       "L'onglet « Péremptions » montre tous les lots par couleur." ] },
     { t: "8. Les équipements", e: [
       "Allez dans « Équipements », puis « + Nouvel équipement ». Choisissez le service (laboratoire, dentisterie, maternité…), écrivez le nom, l'état et la date de la prochaine maintenance.",
-      "Pour noter le travail fait avec un appareil, touchez « + Actes réalisés »." ] },
+      "Pour noter le travail fait avec un appareil, touchez « + Actes réalisés ».",
+      "Partout où l'on choisit un service (articles, sorties, équipements, réquisitions), la liste comprend aussi Urgences, Hospitalisation, Pédiatrie, Bloc opératoire, Médecine interne et Vaccination. Si votre service n'y est pas, choisissez « Autre » et écrivez son nom (par exemple Ophtalmologie) : il sera proposé dans la liste les fois suivantes. Vous pouvez aussi les ajouter d'avance dans « Réglages & sauvegarde », partie « Services de la clinique »." ] },
     { t: "9. Faire une réquisition (demande d'articles)", e: [
       "Allez dans « Réquisitions », puis « + Nouvelle réquisition ».",
       "Écrivez la date, le service, votre nom et à qui la demande est adressée.",
@@ -56,7 +57,7 @@ fr: {
       "« Exporter (Excel) » donne un fichier pour faire un rapport." ] },
     { t: "12. L'abonnement", e: [
       "Au début, l'application est gratuite pendant une période d'essai. Le haut de l'écran montre combien de jours il reste.",
-      "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par M-Pesa, Orange Money ou Airtel Money.",
+      "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par Airtel Money (+243 999 870 833).",
       "Prix : 30 jours gratuits, puis 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois. Avec réduction : 3 mois 27 $ (−10 %), 6 mois 48 $ (−20 %), 12 mois 84 $ (−30 %), 2 ans 156 $ (−35 %), 4 ans 288 $ (−40 %), 5 ans 300 $ (−50 %).",
       "Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.",
       "Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.",
@@ -70,7 +71,8 @@ fr: {
       "« 📝 Réquisition mensuelle proposée » : l'application regarde la consommation des 3 derniers mois complets, calcule la moyenne par mois et propose la quantité à demander.",
       "Choisissez « Toute la clinique (commande au dépôt) » pour commander au dépôt : le stock encore utilisable est déduit. Ou choisissez un service pour sa demande à la pharmacie.",
       "Touchez « 📝 Créer la réquisition » : le formulaire s'ouvre déjà rempli. Vérifiez et changez les quantités si besoin, puis « Enregistrer » ou « 🖨 Imprimer ».",
-      "Chaque rapport se télécharge en « Excel », « 📄 Word » ou « 📕 PDF », ou s'imprime avec « 🖨 Imprimer »." ] },
+      "Chaque rapport se télécharge en « Excel », « 📄 Word » ou « 📕 PDF », ou s'imprime avec « 🖨 Imprimer ».",
+      "Après 3 mois d'utilisation, le tableau de bord affiche « Commandes proposées par l'application » : pour chaque produit, la quantité à commander est calculée selon sa consommation moyenne des 3 derniers mois, moins le stock encore utilisable. Touchez « Voir la proposition » pour vérifier, puis « 📝 Créer la réquisition » pour valider." ] },
     { t: "14. L'inventaire (compter le stock)", e: [
       "Une fois par mois (ou par trimestre), comptez ce qui est vraiment sur les étagères. Allez dans « Inventaire », puis « 📋 Commencer un inventaire ».",
       "Pour compter sur papier : « 🖨 Imprimer la fiche de comptage ». Sinon, comptez directement avec le téléphone.",
@@ -118,7 +120,8 @@ en: {
       "The « Expiry » tab shows all batches by colour." ] },
     { t: "8. Equipment", e: [
       "Go to « Equipment », then « + New equipment ». Choose the department (laboratory, dentistry, maternity…), type the name, the condition and the date of the next maintenance.",
-      "To note the work done with a device, tap « + Procedures done »." ] },
+      "To note the work done with a device, tap « + Procedures done ».",
+      "Wherever you choose a department (items, issues, equipment, requisitions), the list also includes Emergency, Inpatient ward, Paediatrics, Operating theatre, Internal medicine and Vaccination. If your department is not there, choose « Other » and type its name (for example Ophthalmology): it will appear in the list next time. You can also add them in advance in « Settings & backup », under « Clinic departments »." ] },
     { t: "9. Make a requisition (request for items)", e: [
       "Go to « Requisitions », then « + New requisition ».",
       "Type the date, the department, your name and who the request is addressed to.",
@@ -137,7 +140,7 @@ en: {
       "« Export (Excel) » gives a file to make a report." ] },
     { t: "12. The subscription", e: [
       "At first, the app is free for a trial period. The top of the screen shows how many days are left.",
-      "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by M-Pesa, Orange Money or Airtel Money.",
+      "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by Airtel Money (+243 999 870 833).",
       "Prices: 30 days free, then 5 $ a month for the first 6 months, then 10 $ a month. With a discount: 3 months 27 $ (−10 %), 6 months 48 $ (−20 %), 12 months 84 $ (−30 %), 2 years 156 $ (−35 %), 4 years 288 $ (−40 %), 5 years 300 $ (−50 %).",
       "Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.",
       "Paste this code in « Activation code » and tap « Activate ». The code works even without internet.",
@@ -151,7 +154,8 @@ en: {
       "« 📝 Suggested monthly requisition »: the app looks at the consumption of the last 3 full months, calculates the average per month and suggests the quantity to request.",
       "Choose « Whole clinic (order from the depot) » to order from the depot: the stock still usable is subtracted. Or choose a department for its request to the pharmacy.",
       "Touch « 📝 Create the requisition »: the form opens already filled in. Check and change the quantities if needed, then « Save » or « 🖨 Print ».",
-      "Each report can be downloaded in « Excel », « 📄 Word » or « 📕 PDF », or printed with « 🖨 Print »." ] },
+      "Each report can be downloaded in « Excel », « 📄 Word » or « 📕 PDF », or printed with « 🖨 Print ».",
+      "After 3 months of use, the dashboard shows « Orders suggested by the app »: for each product, the quantity to order is calculated from its average consumption over the last 3 months, minus the stock still usable. Tap « See the suggestion » to check it, then « 📝 Create the requisition » to approve it." ] },
     { t: "14. Stock count (inventory)", e: [
       "Once a month (or every quarter), count what is really on the shelves. Go to « Inventory », then « 📋 Start an inventory ».",
       "To count on paper: « 🖨 Print the counting sheet ». Otherwise, count directly with the phone.",
@@ -269,7 +273,8 @@ sw: {
       "Kichupo cha « Kuisha muda » kinaonyesha bechi zote kwa rangi." ] },
     { t: "8. Vifaa", e: [
       "Nenda kwenye « Vifaa », kisha « + Kifaa kipya ». Chagua kitengo (maabara, meno, uzazi…), andika jina, hali yake na tarehe ya matengenezo yajayo.",
-      "Kuandika kazi iliyofanywa na kifaa, gusa « + Huduma zilizofanywa »." ] },
+      "Kuandika kazi iliyofanywa na kifaa, gusa « + Huduma zilizofanywa ».",
+      "Kila mahali unapochagua idara (bidhaa, utoaji, vifaa, maombi), orodha pia ina Dharura, Wodi ya wagonjwa, Watoto, Chumba cha upasuaji, Tiba ya ndani na Chanjo. Ikiwa idara yako haipo, chagua « Nyingine » na uandike jina lake (kwa mfano Macho): itaonekana kwenye orodha mara zijazo. Unaweza pia kuziongeza mapema katika « Mipangilio na nakala », sehemu ya « Idara za kliniki »." ] },
     { t: "9. Kufanya ombi la bidhaa", e: [
       "Nenda kwenye « Maombi », kisha « + Ombi jipya ».",
       "Andika tarehe, kitengo, jina lako na ombi linapelekwa kwa nani.",
@@ -288,7 +293,7 @@ sw: {
       "« Hamisha (Excel) » inakupa faili ya kutengeneza ripoti." ] },
     { t: "12. Usajili", e: [
       "Mwanzoni, programu ni bure kwa kipindi cha majaribio. Juu ya skrini inaonyesha siku zilizobaki.",
-      "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa M-Pesa, Orange Money au Airtel Money.",
+      "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa Airtel Money (+243 999 870 833).",
       "Bei: siku 30 bure, kisha 5 $ kwa mwezi kwa miezi 6 ya kwanza, kisha 10 $ kwa mwezi. Kwa punguzo: miezi 3 27 $ (−10 %), miezi 6 48 $ (−20 %), miezi 12 84 $ (−30 %), miaka 2 156 $ (−35 %), miaka 4 288 $ (−40 %), miaka 5 300 $ (−50 %).",
       "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.",
       "Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.",
@@ -302,7 +307,8 @@ sw: {
       "« 📝 Ombi la mwezi lililopendekezwa »: programu inaangalia matumizi ya miezi 3 kamili iliyopita, inahesabu wastani kwa mwezi na kupendekeza kiasi cha kuomba.",
       "Chagua « Kliniki nzima (agizo kutoka bohari) » kuagiza kutoka bohari: akiba kinachoweza kutumika bado kinatolewa. Au chagua kitengo kwa ombi lake kwa famasia.",
       "Gusa « 📝 Tengeneza ombi »: fomu inafunguka ikiwa imejazwa. Kagua na ubadilishe kiasi ikiwa inahitajika, kisha « Hifadhi » au « 🖨 Chapisha ».",
-      "Kila ripoti inaweza kupakuliwa kwa « Excel », « 📄 Word » au « 📕 PDF », au kuchapishwa kwa « 🖨 Chapisha »." ] },
+      "Kila ripoti inaweza kupakuliwa kwa « Excel », « 📄 Word » au « 📕 PDF », au kuchapishwa kwa « 🖨 Chapisha ».",
+      "Baada ya miezi 3 ya matumizi, dashibodi inaonyesha « Maagizo yanayopendekezwa na programu »: kwa kila bidhaa, idadi ya kuagiza inahesabiwa kwa wastani wa matumizi yake ya miezi 3 iliyopita, ukiondoa hifadhi ambayo bado inaweza kutumika. Gusa « Ona pendekezo » ili kukagua, kisha « 📝 Tengeneza ombi » ili kuthibitisha." ] },
     { t: "14. Kuhesabu akiba (orodha ya mali)", e: [
       "Mara moja kwa mwezi (au kila robo mwaka), hesabu kilicho kweli kwenye rafu. Nenda kwenye « Hesabu ya akiba », kisha « 📋 Anza kuhesabu akiba ».",
       "Kuhesabu kwenye karatasi: « 🖨 Chapisha fomu ya kuhesabu ». Vinginevyo, hesabu moja kwa moja kwa simu.",

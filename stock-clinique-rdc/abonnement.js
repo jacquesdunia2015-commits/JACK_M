@@ -12,7 +12,7 @@ window.STOCK_ABONNEMENT = {
   site: "",                 // adresse du site web de l'APSA quand il sera en ligne (https://…)
   whatsapp: "243999870833", // numéro WhatsApp, format international sans + ni espaces
   telephone: "+243 999 870 833", // numéro à appeler
-  email: "",                // facultatif
+  email: "contact@apsasante.com", // adresse du site apsasante.com (marche quand le domaine et la boîte mail seront créés)
 
   essaiJours: 30,           // essai gratuit à la première ouverture
   rappelJours: 14,          // rappel affiché X jours avant la fin
