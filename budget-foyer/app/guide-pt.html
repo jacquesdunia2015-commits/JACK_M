@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de utilização do Orçamento do lar</title>
+<meta name="claude:search" content="Guia de utilização em português simples da aplicação Orçamento do lar.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#141210,#eee9e2);--soft:light-dark(#5f5951,#a69e94);--brick:light-dark(#c8371e,#e5583c);--wash:light-dark(#f2efea,#221f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;border-top:8px solid transparent;border-image:linear-gradient(90deg,#0a3161 0 8%,#b31942 8% 16%,#d80621 16% 24%,#0055a4 24% 32%,#ef4135 32% 40%,#000 40% 46%,#ffce00 46% 54%,#dd0000 54% 60%,#ee1c25 60% 68%,#ff9933 68% 76%,#138808 76% 84%,#009c3b 84% 92%,#006aa7 92%) 1}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px;padding-top:14px;border-top:3px solid #0a3161}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{margin:.4em 0}
+ol,ul{padding-inline-start:1.3em}
+.box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
+a{color:var(--brick)}
+b{font-weight:700}
+@media print{.toc,.back,.langs{display:none}h2{break-after:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← Voltar à aplicação</a> · <a href="Guide-Budget-du-foyer-pt.pdf">Descarregar este guia em PDF</a></p>
+<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><b>Português</b><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<h1>Guia de utilização do Orçamento do lar</h1>
+<p>O Orçamento do lar ajuda-o a saber para onde vai o seu dinheiro, quanto pode poupar por mês e quanto terá daqui a 1, 3 ou 5 anos para os seus projetos: abrir um negócio, pagar estudos, comprar um veículo ou uma casa.</p>
+<div class="box"><b>Em 3 passos:</b> 1. escreva as suas receitas. 2. escreva as suas despesas. 3. veja o Resumo: a aplicação calcula o resto.</div>
+<nav class="toc"><a href="#installer">Instalar</a><a href="#commencer">Começar</a><a href="#bilan">Resumo</a><a href="#budget">Orçamento</a><a href="#journal">Diário</a><a href="#epargne">Poupança</a><a href="#dettes">Dívidas</a><a href="#conseils">Conselhos</a><a href="#abonnement">Assinatura</a><a href="#questions">Perguntas</a></nav>
+
+<h2 id="installer">1. Instalar a aplicação</h2>
+<p>Abra o endereço da aplicação no navegador e depois:</p>
+<h3>Num telemóvel ou tablet Android</h3>
+<ol><li>Abra o separador <b>Assinatura</b> e toque em <b>Instalar com um toque</b>.</li><li>Ou: menu ⋮ do Chrome e depois <b>Instalar aplicação</b>.</li><li>O ícone vermelho “Kibo” aparece no ecrã principal.</li></ol>
+<h3>Num iPhone ou iPad</h3>
+<ol><li>Abra o endereço com o <b>Safari</b>.</li><li>Toque no botão <b>Partilhar</b> (o quadrado com uma seta para cima).</li><li>Escolha <b>Adicionar ao ecrã principal</b> e depois <b>Adicionar</b>.</li></ol>
+<h3>Num computador</h3>
+<ol><li>Com o Chrome ou o Edge, clique no ícone de instalação à direita da barra de endereço.</li><li>A aplicação abre então numa janela própria, como um programa.</li></ol>
+<p>Depois de instalada, a aplicação <b>funciona totalmente sem internet</b>: cálculos, conselhos, traduções e este guia. A internet só é precisa para fazer ou renovar a assinatura.</p>
+<p>Também a pode instalar a partir do <b>Google Play</b> ou da <b>App Store</b> quando lá estiver publicada: procure “Kibo”.</p>
+
+<h2 id="commencer">2. Começar</h2>
+<p>Na primeira abertura, a aplicação mostra <b>um exemplo</b> de família, para ver como tudo funciona.</p>
+<ul><li>Para começar do zero: toque em <b>Começar com um orçamento vazio</b>.</li><li>Escolha a sua <b>língua</b> em cima: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. A aplicação usa primeiro a língua do seu telemóvel.</li><li>Escolha a sua <b>moeda</b>: a aplicação propõe a do seu país (real, euro, kwanza, metical…); pode escolher outra na lista.</li></ul>
+<p>A faixa preta em cima mostra sempre três números: as suas <b>receitas por mês</b>, as suas <b>despesas por mês</b> e o que <b>sobra para poupar</b>.</p>
+
+<h2 id="bilan">3. O Resumo</h2>
+<p>É a página principal. Nela vê:</p>
+<ul><li><b>O que pode poupar por mês</b>, em dinheiro e em percentagem das receitas.</li><li>O <b>objetivo de poupança</b>: mova o cursor (recomenda-se 20 %). A aplicação diz-lhe quanto falta e que despesas reduzir.</li><li>A <b>pontuação de saúde financeira</b> em 100, e o que fazer para a melhorar.</li><li>O <b>modelo de orçamento</b>: 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 ou <b>Personalizado</b>. A tabela compara o objetivo e o real para cada parte (necessidades, desejos, poupança, donativos).</li><li>O <b>conselho do dia</b>.</li><li><b>Para onde vai a sua receita</b>: cada despesa em percentagem, e a poupança a vermelho.</li><li>Os <b>totais por dia, por mês, por trimestre e por ano</b>.</li></ul>
+<div class="box">A pontuação de saúde financeira olha para 5 coisas: a taxa de poupança, o fundo de emergência, o peso da habitação, as dívidas e o respeito do orçamento este mês.</div>
+<p>A faixa no topo faz desfilar as <b>taxas de câmbio do dia</b> (dólar, euro e as moedas da sua região) face à sua moeda. Atualizam-se quando há internet; sem ligação, a aplicação guarda as últimas taxas. Ao mudar de língua, o exemplo usa a moeda do país onde essa língua é falada.</p>
+<p class="cv-guide">Logo abaixo está o <b>conversor de moedas</b>: escreva um montante, escolha as duas moedas (por exemplo 10 € em libras, 1 $ em reais ou em kwanzas) e o resultado aparece sozinho. Os botões 1, 10, 100, 1 000 mudam o montante com um toque; os botões à direita mostram o mesmo montante noutras moedas. O botão ⇄ troca as duas moedas.</p>
+
+<h2 id="budget">4. Orçamento: receitas e despesas</h2>
+<h3>Receitas</h3>
+<ol><li>Toque em <b>Adicionar uma receita</b>.</li><li>Escreva a fonte: salário, casa arrendada, loja, campo…</li><li>Escolha o tipo (salário, renda recebida, negócio, outro) e o <b>membro</b> da família que a ganha.</li><li>Escreva o montante e <b>com que frequência</b>: por dia, por semana, por mês, por trimestre, por semestre ou por ano.</li></ol>
+<p>A aplicação converte tudo num <b>montante por mês</b>.</p>
+<h3>Orçamento a dois</h3>
+<p>Se duas pessoas da casa têm receitas (“Eu” e “Cônjuge”), a aplicação calcula a <b>parte justa</b> de cada um nas despesas comuns, conforme o que cada um ganha.</p>
+<h3>Despesas</h3>
+<p>Para cada despesa: a categoria (alimentação, água, comunicação, eletricidade, renda, empregados domésticos, escola, roupa, transporte, saúde, viagens, ajuda à família, caridade…), um pormenor, o montante e a frequência.</p>
+<p>Exemplos: alimentação <b>12 $ por dia</b>; renda <b>350 $ por mês</b>; escola <b>450 $ por trimestre</b>; viagens <b>800 $ por ano</b>.</p>
+<p>Para apagar uma linha: toque em <b>×</b>. Um erro? Toque em <b>Anular</b> na mensagem que aparece em baixo.</p>
+
+<h2 id="journal">5. O Diário de despesas</h2>
+<p>O Orçamento é o que <b>prevê</b>. O Diário é o que <b>gasta de facto</b>.</p>
+<ol><li>Todos os dias, escreva a data, a categoria, uma descrição e o montante, e depois <b>Adicionar ao diário</b>.</li><li>Ao lado vê o que gastou este mês, o que estava previsto e o que resta.</li><li>Uma barra vermelha indica que a categoria <b>ultrapassa</b> o orçamento.</li></ol>
+
+<h2 id="epargne">6. Poupança e projetos</h2>
+<h3>Projeção a 1, 3 e 5 anos</h3>
+<ol><li>Escreva a <b>poupança já disponível</b> (o que já tem de lado).</li><li>Escreva o que <b>poupou de facto no mês 1 e no mês 2</b>. A aplicação faz a média.</li><li>Se a sua poupança render juros, escreva o <b>rendimento anual</b> (senão, deixe vazio).</li><li>Se pensa poupar um pouco mais todos os anos, escreva o <b>aumento</b> em %.</li></ol>
+<p>Vê então quanto terá <b>daqui a 1 ano, 3 anos e 5 anos</b>, com um gráfico e uma tabela ano a ano.</p>
+<p>Ainda sem números reais? Toque em <b>Usar a minha capacidade de poupança calculada</b>.</p>
+<h3>Repartir a poupança pelos projetos</h3>
+<p>Dê a cada projeto (fundo de emergência, negócio, estudos, veículo, casa…) uma <b>parte em %</b> e um <b>montante-alvo</b>. As partes devem somar <b>100 %</b>. Para cada projeto, a aplicação calcula o montante por mês, o que terá ao fim de 5 anos e <b>quanto tempo demora a lá chegar</b>.</p>
+<p>O botão <b>Fundo de emergência = 3 meses de despesas</b> calcula sozinho o montante certo.</p>
+<h3>Cópia de segurança</h3>
+<p>Toque em <b>Copiar os meus dados</b> e cole o texto numa mensagem para si próprio (WhatsApp, e-mail). Para o recuperar noutro aparelho: cole o texto e toque em <b>Restaurar a partir do texto colado</b>.</p>
+
+<h2 id="dettes">7. Dívidas e empréstimos</h2>
+<p>Anote o dinheiro que deve (<b>Eu devo</b>) e o que lhe devem (<b>Devem-me</b>), com a data de vencimento. A aplicação:</p>
+<ul><li>soma cada lado;</li><li>avisa dos vencimentos nos próximos 14 dias e dos atrasos;</li><li>aconselha a ordem de pagamento.</li></ul>
+<p>Quando uma dívida estiver paga, marque <b>Paga</b>.</p>
+<h3 id="tontine">Grupos de poupança (xitique, likelemba, chilimba)</h3>
+<p>O separador <b>Xitique</b> organiza o seu grupo de poupança, à parte do orçamento: crie o grupo (nome, contribuição por membro, frequência, data da 1.ª volta), adicione os membros e ordene as voltas com ↑ ↓ ou <b>Sortear a ordem</b>. Para cada volta, a aplicação mostra a data, quem recebe e o valor; marque cada membro que pagou. Quando todos pagaram, a volta fica <b>Recebido</b> e a aplicação passa à seguinte.</p>
+
+<h2 id="conseils">8. Conselhos</h2>
+<p>O separador <b>Conselhos</b> reúne regras simples por tema: bases do orçamento, poupar sem sofrer, dívidas e créditos, o dinheiro do casal, filhos e escola, família e solidariedade, negócio e investimento, casa e veículo. Aplique uma de cada vez.</p>
+<p class="iv-guide">O separador <b>Investir</b> calcula sozinho quanto pode crescer um investimento mensal, o custo de comprar ações (comissões, dividendos, ganho na venda) e indica os sites oficiais das bolsas do mundo, a sua região primeiro (B3, Euronext Lisboa, BODIVA, BVM…). É informação para aprender, não aconselhamento pessoal.</p>
+
+<h2 id="abonnement">9. A assinatura</h2>
+<ul><li>Tem <b>14 semanas de teste grátis</b> (cerca de 3 meses) com todas as funções.</li><li>Depois, a assinatura mensal permite continuar a alterar os seus dados. Sem assinatura, os dados <b>continuam visíveis</b>; nada se perde.</li><li>Para assinar: separador <b>Assinatura</b> e depois <b>Assinar</b>. O pagamento passa pelo Google Play ou pela App Store.</li><li>Telemóvel novo? Toque em <b>Restaurar a minha assinatura</b>.</li><li>Para cancelar: Google Play ou App Store, menu <b>Assinaturas</b>.</li></ul>
+
+<h2 id="questions">10. Perguntas frequentes</h2>
+<h3>Onde ficam os meus dados?</h3>
+<p>No seu aparelho. Lembre-se de fazer uma cópia (<b>Copiar os meus dados</b>) de vez em quando.</p>
+<h3>As minhas receitas mudam todos os meses. O que faço?</h3>
+<p>Escreva um montante médio e corrija-o no início de cada mês.</p>
+<h3>O que quer dizer “20 % de poupança”?</h3>
+<p>Em cada 100 ganhos, põem-se 20 de lado. Se for difícil demais, comece com 5 ou 10 % e aumente aos poucos.</p>
+<h3>As projeções são garantidas?</h3>
+<p>Não. São estimativas que supõem que poupa o mesmo montante todos os meses.</p>
+</main>
+</body>
+</html>
