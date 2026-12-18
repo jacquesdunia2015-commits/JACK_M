@@ -433,7 +433,7 @@ body.dark .lock-form input { background: #16202a; color: #e4ecf4; border-color: 
 /* Co-marquage actif : trois marques sur une ligne, donc chacune plus petite */
 .brand-logos.co-brand { gap: 8px; }
 .brand-logos.co-brand .brand-logo { width: 46px; height: 46px; border-radius: 11px; }
-.brand-logos.co-brand .org-logo { max-height: 46px; max-width: 68px; border-radius: 9px; }
+.brand-logos.co-brand .org-logo { max-height: 50px; max-width: 120px; border-radius: 9px; }
 .brand-logos.co-brand .org-flag { height: 31px; }
 .org-logo {
   max-height: 80px; max-width: 120px; object-fit: contain;
