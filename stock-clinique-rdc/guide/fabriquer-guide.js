@@ -38,10 +38,10 @@ let md = `# ${NOM}\n\n${LANGUES.map(([k, n]) => `- [${n}](#${k})`).join("\n")}\n
 for (const [k, n] of LANGUES) {
   const g = G[k]; if (!g) throw new Error("guide absent : " + k);
   const html = `<!DOCTYPE html><html lang="${k}"><head><meta charset="utf-8"><title>${esc(NOM)} — ${esc(g.titre)}</title><style>
-body{font-family:${POLICE[k] || "'Liberation Sans',Arial,sans-serif"};font-size:11pt;line-height:1.45}
+body{font-family:${POLICE[k] || "'Liberation Sans',Arial,sans-serif"};font-size:12pt;line-height:1.5}
 h1.cl{color:#0057b8;text-align:center;font-size:20pt;border-bottom:3pt solid #f7d618;padding-bottom:6pt;margin-bottom:2pt}
 .bande{height:4pt;background:#ce1021;margin:0 0 10pt}
-h1{font-size:16pt;color:#0057b8}h2{font-size:12.5pt;color:#003d82;margin:14pt 0 4pt}li{margin:3pt 0}
+h1{font-size:16pt;color:#0057b8}h2{font-size:12.5pt;color:#003d82;margin:14pt 0 4pt}li{margin:4pt 0}
 table{border-collapse:collapse;width:100%;margin:6pt 0 4pt}th,td{border:1px solid #9bb7d9;padding:4pt 6pt;text-align:left}th{background:#e8f2ff}
 .credit{text-align:center;color:#444;font-size:9.5pt}</style></head><body>
 <h1 class="cl">${esc(NOM)}</h1><div class="bande"></div>

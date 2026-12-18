@@ -15,11 +15,11 @@
 ---
 
 <a id="fr"></a>
-## Guide d'utilisation (Français)
+## Guide simple (Français)
 
 Application créée par APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Cette application aide à suivre le stock de la clinique : ce qui entre, ce qui sort, les dates de péremption et les appareils. Suivez les étapes ci-dessous, dans l'ordre.
+Ce guide explique pas à pas comment utiliser Stock Clinique RDC. Lisez une partie à la fois et faites les étapes dans l'ordre. Les mots entre « » sont écrits sur les boutons à toucher.
 
 ### Prix de l'abonnement
 
@@ -35,121 +35,161 @@ Cette application aide à suivre le stock de la clinique : ce qui entre, ce qui 
 | 4 ans | 288 $ (au lieu de 480 $) | −40 % | 6 $ |
 | 5 ans | 300 $ (au lieu de 600 $) | −50 % | 5 $ |
 
-### 1. Ouvrir l'application et se connecter
+### 1. Les mots à connaître
 
-1. La première fois, créez le compte : choisissez un nom d'utilisateur et un mot de passe, écrivez le mot de passe deux fois, puis touchez « Créer le compte ».
-2. Les fois suivantes, écrivez le nom d'utilisateur et le mot de passe, puis touchez « Se connecter ».
-3. Pour fermer l'application quand vous partez, touchez le cadenas 🔒 en haut. Elle se ferme aussi seule après 30 minutes sans utilisation.
-4. Gardez bien le mot de passe. Si vous l'oubliez, il faut effacer les données de l'appareil puis les remettre avec une sauvegarde.
+1. Toucher : appuyer avec le doigt sur l'écran. Sur un ordinateur : cliquer avec la souris.
+2. Article : un produit de la clinique. Par exemple un médicament, un réactif ou des gants.
+3. Stock : la quantité d'un article qui reste dans la clinique.
+4. Entrée : un produit qui arrive dans la clinique.
+5. Sortie : un produit qui quitte le stock (donné à un malade, utilisé, perdu ou périmé).
+6. Lot : des boîtes qui ont le même numéro et la même date de fin.
+7. Date de péremption : après cette date, on ne doit plus utiliser le produit.
+8. Réquisition : une feuille pour demander des produits.
 
-### 2. Installer l'application sur l'ordinateur ou le téléphone
+### 2. Chaque jour : 4 gestes simples
 
-1. Ordinateur ou téléphone Android : ouvrez l'adresse de l'application, touchez « 📲 Installer » en haut, puis confirmez. Une icône apparaît.
-2. iPhone : ouvrez l'adresse dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».
-3. Après l'installation, l'application marche même sans internet.
+1. Le matin, ouvrez « Tableau de bord » et regardez ce qui est en rouge.
+2. Un produit arrive ? Faites une entrée tout de suite.
+3. Un produit sort ? Faites une sortie tout de suite.
+4. Une fois par semaine, faites une sauvegarde (partie 14).
 
-### 3. Choisir la langue
+### 3. La première fois : créer votre compte
 
-1. En haut de l'écran, choisissez la langue : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Toute l'application change de langue.
+1. Ouvrez l'application.
+2. Écrivez un nom d'utilisateur. Exemple : pharmacie.
+3. Écrivez un mot de passe, puis écrivez-le une deuxième fois.
+4. Touchez « Créer le compte ».
+5. Notez le mot de passe sur un papier et gardez ce papier dans un endroit sûr.
 
-### 4. Ajouter les articles
+### 4. Les autres jours : entrer dans l'application
 
-1. Un article est un produit que la clinique garde : médicament, réactif, consommable, etc.
-2. Pour mettre toute la liste du laboratoire d'un coup : « Réglages & sauvegarde », puis « Ajouter la liste du laboratoire ».
-3. Pour ajouter un seul article : « Articles & stock », puis « + Article ». Écrivez le nom, l'unité et le seuil d'alerte (la quantité minimum), puis « Enregistrer ».
+1. Écrivez votre nom d'utilisateur et votre mot de passe.
+2. Touchez « Se connecter ».
+3. Quand vous partez, touchez le cadenas 🔒 en haut. L'application se ferme.
+4. Si personne ne l'utilise pendant 30 minutes, elle se ferme seule.
 
-### 5. Enregistrer ce qui arrive (entrée)
+### 5. Mettre l'application sur le téléphone
 
-1. Quand un produit arrive, allez dans « Entrées », puis « + Nouvelle entrée ».
-2. Choisissez l'article, écrivez le numéro de lot, la date de fabrication, la date d'expiration et la quantité reçue.
-3. Touchez « Enregistrer ». Le stock augmente tout seul.
+1. Téléphone Android ou ordinateur : touchez « 📲 Installer » en haut, puis acceptez.
+2. iPhone : ouvrez l'application dans Safari. Touchez le bouton Partager, puis « Sur l'écran d'accueil ».
+3. Une icône apparaît sur l'écran. Touchez-la pour ouvrir l'application.
+4. Ensuite, l'application marche même sans internet.
 
-### 6. Enregistrer ce qui sort (sortie)
+### 6. Changer la langue
 
-1. Quand un produit est utilisé ou donné, allez dans « Sorties », puis « − Nouvelle sortie ».
-2. Choisissez l'article : l'application propose d'abord le lot qui expire le plus tôt.
-3. Écrivez la quantité et le motif (délivré au patient, usage interne, périmé, perte…), puis « Enregistrer ». Le stock diminue tout seul.
+1. En haut de l'écran, touchez la liste des langues.
+2. Choisissez votre langue parmi les 11 : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Tout l'écran change de langue.
 
-### 7. Surveiller les dates de péremption
+### 7. Ajouter vos produits
 
-1. Vert : le produit expire dans plus de 3 mois. Tout va bien.
-2. Orange : il reste 3 mois ou moins. Utilisez ce lot en premier.
-3. Rouge : il reste 1 mois ou moins. Attention, à utiliser tout de suite.
-4. Noir : le produit est périmé. Ne l'utilisez pas ; enregistrez une sortie avec le motif « Périmé ».
-5. L'onglet « Péremptions » montre tous les lots par couleur.
+1. Touchez « Articles & stock », puis « + Article ».
+2. Écrivez le nom du produit et l'unité (boîte, flacon, comprimé…).
+3. Écrivez le seuil d'alerte : la plus petite quantité à garder. En dessous, l'application vous prévient.
+4. Touchez « Enregistrer ».
+5. Pour mettre d'un coup toute la liste du laboratoire : « Réglages & sauvegarde », puis « Ajouter la liste du laboratoire ».
 
-### 8. Les équipements
+### 8. Un produit arrive : faire une entrée
 
-1. Allez dans « Équipements », puis « + Nouvel équipement ». Choisissez le service (laboratoire, dentisterie, maternité…), écrivez le nom, l'état et la date de la prochaine maintenance.
-2. Pour noter le travail fait avec un appareil, touchez « + Actes réalisés ».
-3. Partout où l'on choisit un service (articles, sorties, équipements, réquisitions), la liste comprend aussi Urgences, Hospitalisation, Pédiatrie, Bloc opératoire, Médecine interne et Vaccination. Si votre service n'y est pas, choisissez « Autre » et écrivez son nom (par exemple Ophtalmologie) : il sera proposé dans la liste les fois suivantes. Vous pouvez aussi les ajouter d'avance dans « Réglages & sauvegarde », partie « Services de la clinique ».
+1. Touchez « Entrées », puis « + Nouvelle entrée ».
+2. Choisissez le produit.
+3. Écrivez le numéro de lot, la date de fabrication et la date de péremption. Ils sont écrits sur la boîte.
+4. Écrivez la quantité reçue.
+5. Touchez « Enregistrer ». Le stock monte tout seul.
 
-### 9. Faire une réquisition (demande d'articles)
+### 9. Un produit sort : faire une sortie
 
-1. Allez dans « Réquisitions », puis « + Nouvelle réquisition ».
-2. Écrivez la date, le service, votre nom et à qui la demande est adressée.
-3. Partie 1 : cochez les articles de l'application dont vous avez besoin et écrivez la quantité demandée. Utilisez la recherche pour trouver un article vite.
-4. Partie 2 : pour un article qui n'est pas dans l'application, touchez « + Ajouter un autre article » et écrivez son nom, l'unité et la quantité.
-5. Touchez « Enregistrer ». La réquisition reçoit un numéro (par exemple REQ-2026-001).
-6. Dans la liste, touchez « 📄 Word » pour un fichier que vous pouvez modifier, « 📕 PDF » pour un fichier à envoyer, ou « 🖨 Imprimer ».
-7. Le document a des cases pour la signature de la personne qui demande, de celle qui approuve et de celle qui reçoit.
+1. Touchez « Sorties », puis « − Nouvelle sortie ».
+2. Choisissez le produit. L'application prend d'abord le lot qui finit le plus tôt.
+3. Écrivez la quantité.
+4. Choisissez le motif : donné au malade, usage interne, périmé, perte…
+5. Touchez « Enregistrer ». Le stock baisse tout seul.
 
-### 10. Sauvegarder les données
+### 10. Les couleurs des dates
 
-1. Les données sont gardées dans l'appareil. Une fois par semaine, allez dans « Réglages & sauvegarde » et touchez « Télécharger une sauvegarde ».
-2. Gardez ce fichier dans un lieu sûr (clé USB, e-mail).
-3. Pour remettre les données, ou pour les copier sur un autre appareil : « Restaurer une sauvegarde… » et choisissez le fichier.
+1. Vert : plus de 3 mois avant la fin. Tout va bien.
+2. Orange : 3 mois ou moins. Utilisez ce lot en premier.
+3. Rouge : 1 mois ou moins. Utilisez-le vite.
+4. Noir : périmé. Ne le donnez pas. Faites une sortie avec le motif « Périmé ».
+5. Touchez « Péremptions » pour voir tous les lots par couleur.
 
-### 11. Conseils
+### 11. Les appareils et les services
 
-1. Enregistrez chaque entrée et chaque sortie le jour même.
-2. Regardez le « Tableau de bord » chaque matin : il montre les produits qui vont expirer et les stocks trop bas.
-3. « Exporter (Excel) » donne un fichier pour faire un rapport.
+1. Touchez « Équipements », puis « + Nouvel équipement ».
+2. Choisissez le service. Écrivez le nom de l'appareil, son état et la date du prochain entretien.
+3. Pour noter le travail fait avec l'appareil, touchez « + Actes réalisés ».
+4. Votre service n'est pas dans la liste ? Choisissez « Autre » et écrivez son nom, par exemple Ophtalmologie. Il restera dans la liste.
+5. Vous pouvez aussi ajouter vos services dans « Réglages & sauvegarde », partie « Services de la clinique ».
 
-### 12. L'abonnement
+### 12. Demander des produits : la réquisition
 
-1. Au début, l'application est gratuite pendant une période d'essai. Le haut de l'écran montre combien de jours il reste.
-2. Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par Airtel Money (+243 999 870 833).
-3. Prix : 30 jours gratuits, puis 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois. Avec réduction : 3 mois 27 $ (−10 %), 6 mois 48 $ (−20 %), 12 mois 84 $ (−30 %), 2 ans 156 $ (−35 %), 4 ans 288 $ (−40 %), 5 ans 300 $ (−50 %).
-4. Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.
-5. Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.
-6. Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées.
+1. Touchez « Réquisitions », puis « + Nouvelle réquisition ».
+2. Écrivez la date, le service, votre nom et la personne à qui vous demandez.
+3. Cochez les produits dont vous avez besoin et écrivez la quantité.
+4. Un produit n'est pas dans la liste ? Touchez « + Ajouter un autre article » et écrivez son nom.
+5. Touchez « Enregistrer ». La réquisition reçoit un numéro.
+6. Touchez « 📄 Word », « 📕 PDF » ou « 🖨 Imprimer », puis faites signer la feuille.
 
-### 13. Les rapports et la réquisition proposée
+### 13. Compter le stock : l'inventaire
 
-1. Allez dans « Rapports ». Tout est calculé seul à partir des entrées et des sorties que vous avez enregistrées.
-2. Choisissez le rapport : « 📉 Consommation » (ce qui a été utilisé), « 📥 Entrées reçues » (ce qui est venu des dépôts et fournisseurs), « ⚖️ Entrées et sorties » (stock au début, entrées, sorties, stock à la fin).
-3. Choisissez la période : « Semaine », « Mois », « Trimestre » ou « Année ». Les flèches ◀ ▶ montrent la période d'avant ou d'après.
-4. Pour la consommation d'un seul service, choisissez le service dans la liste. Avec « Tous les services », vous voyez aussi un résumé par service.
-5. Pour les entrées d'un seul dépôt ou fournisseur, choisissez-le dans la liste.
-6. « 📝 Réquisition mensuelle proposée » : l'application regarde la consommation des 3 derniers mois complets, calcule la moyenne par mois et propose la quantité à demander.
-7. Choisissez « Toute la clinique (commande au dépôt) » pour commander au dépôt : le stock encore utilisable est déduit. Ou choisissez un service pour sa demande à la pharmacie.
-8. Touchez « 📝 Créer la réquisition » : le formulaire s'ouvre déjà rempli. Vérifiez et changez les quantités si besoin, puis « Enregistrer » ou « 🖨 Imprimer ».
-9. Chaque rapport se télécharge en « Excel », « 📄 Word » ou « 📕 PDF », ou s'imprime avec « 🖨 Imprimer ».
-10. Après 3 mois d'utilisation, le tableau de bord affiche « Commandes proposées par l'application » : pour chaque produit, la quantité à commander est calculée selon sa consommation moyenne des 3 derniers mois, moins le stock encore utilisable. Touchez « Voir la proposition » pour vérifier, puis « 📝 Créer la réquisition » pour valider.
+1. Une fois par mois, comptez ce qui est sur les étagères.
+2. Touchez « Inventaire », puis « Commencer un inventaire ».
+3. Pour compter sur papier, touchez « Imprimer la fiche de comptage ».
+4. Écrivez la quantité trouvée pour chaque lot. Rouge : il en manque. Orange : il y en a trop.
+5. À la fin, touchez « Valider l'inventaire ». Le stock est corrigé.
 
-### 14. L'inventaire (compter le stock)
+### 14. Garder vos données : la sauvegarde
 
-1. Une fois par mois (ou par trimestre), comptez ce qui est vraiment sur les étagères. Allez dans « Inventaire », puis « 📋 Commencer un inventaire ».
-2. Pour compter sur papier : « 🖨 Imprimer la fiche de comptage ». Sinon, comptez directement avec le téléphone.
-3. Pour chaque lot, écrivez la quantité trouvée. L'application montre tout de suite l'écart : « manquant » (rouge) ou « en trop » (orange). Le travail est gardé même si vous fermez l'application.
-4. À la fin, touchez « ✓ Valider l'inventaire ». Le stock est corrigé et les écarts sont enregistrés dans « Sorties » avec le motif « Écart d'inventaire ».
-5. Le compte rendu se trouve dans « Inventaires terminés » : imprimez-le ou téléchargez-le en PDF ou en Word.
+1. Vos données sont dans le téléphone ou l'ordinateur. Si l'appareil est perdu, elles sont perdues aussi.
+2. Une fois par semaine, touchez « Réglages & sauvegarde », puis « Télécharger une sauvegarde ».
+3. Envoyez ce fichier sur WhatsApp ou par e-mail, ou gardez-le sur une clé USB.
+4. Pour remettre les données, touchez « Restaurer une sauvegarde… » et choisissez le fichier.
 
-### 15. Résumé WhatsApp, maintenance et rappels
+### 15. Voir les rapports
 
-1. Sur le « Tableau de bord », « 💬 Résumé WhatsApp » prépare un message avec les produits périmés, ceux qui expirent bientôt, les stocks bas et les appareils en panne. Corrigez-le si besoin, puis « Ouvrir WhatsApp » pour l'envoyer au responsable.
-2. Écrivez la date de la prochaine maintenance de chaque appareil : le tableau de bord montre les maintenances en retard ou dans les 30 prochains jours.
-3. Si aucune sauvegarde n'a été téléchargée depuis plus de 7 jours, un rappel apparaît sur le tableau de bord. Gardez la sauvegarde ailleurs (WhatsApp, clé USB, e-mail).
+1. Touchez « Rapports ». Tout est calculé seul avec vos entrées et vos sorties.
+2. Choisissez le rapport : consommation, entrées reçues, ou entrées et sorties.
+3. Choisissez la période : semaine, mois, trimestre ou année.
+4. Pour télécharger, touchez « Excel », « 📄 Word » ou « 📕 PDF ». Pour imprimer, touchez « 🖨 Imprimer ».
+
+### 16. Après 3 mois : l'application propose vos commandes
+
+1. Après 3 mois d'entrées et de sorties, l'application connaît votre consommation moyenne.
+2. Sur « Tableau de bord », la carte « Commandes proposées par l'application » montre ce qu'il faut commander.
+3. Touchez « Voir la proposition » pour vérifier les quantités.
+4. Touchez « 📝 Créer la réquisition ». La feuille est déjà remplie. Changez les quantités si besoin, puis touchez « Enregistrer ».
+
+### 17. Le message WhatsApp pour le responsable
+
+1. Sur « Tableau de bord », touchez « Résumé WhatsApp ».
+2. Le message donne les produits périmés, les stocks bas et les appareils en panne.
+3. Touchez « Ouvrir WhatsApp » et envoyez le message.
+
+### 18. Payer l'abonnement
+
+1. Les 30 premiers jours sont gratuits. Le haut de l'écran montre les jours qui restent.
+2. Ensuite, c'est 5 $ par mois pendant 6 mois, puis 10 $ par mois.
+3. Payer plusieurs mois coûte moins cher : 3 mois 27 $, 6 mois 48 $, 12 mois 84 $, 2 ans 156 $, 4 ans 288 $, 5 ans 300 $.
+4. Touchez « S'abonner » et choisissez la durée.
+5. Payez par Airtel Money au +243 999 870 833.
+6. Envoyez sur WhatsApp le numéro de transaction reçu par SMS. Vous recevez un code.
+7. Écrivez ce code dans « Code d'activation », puis touchez « Activer ». Le code marche sans internet.
+8. Si l'abonnement finit, vos données restent. Vous pouvez toujours les voir et les sauvegarder.
+
+### 19. En cas de problème
+
+1. Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.
+2. Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.
+3. Besoin d'aide ? Écrivez sur WhatsApp au +243 999 870 833.
 
 ---
 
 <a id="en"></a>
-## User guide (English)
+## Simple guide (English)
 
 App made by APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DRC
 
-This app helps you follow the clinic's stock: what comes in, what goes out, expiry dates and equipment. Follow the steps below, in order.
+This guide explains, step by step, how to use Stock Clinique RDC. Read one part at a time and do the steps in order. The words in “ ” are written on the buttons you tap.
 
 ### Subscription prices
 
@@ -165,121 +205,161 @@ This app helps you follow the clinic's stock: what comes in, what goes out, expi
 | 4 years | 288 $ (instead of 480 $) | −40 % | 6 $ |
 | 5 years | 300 $ (instead of 600 $) | −50 % | 5 $ |
 
-### 1. Open the app and sign in
+### 1. Words to know
 
-1. The first time, create the account: choose a username and a password, type the password twice, then tap « Create account ».
-2. The next times, type the username and the password, then tap « Sign in ».
-3. To close the app when you leave, tap the padlock 🔒 at the top. It also closes by itself after 30 minutes without use.
-4. Keep the password safe. If you forget it, the data on the device must be erased and then put back from a backup.
+1. Tap: press the screen with your finger. On a computer: click with the mouse.
+2. Item: a product of the clinic. For example a medicine, a reagent or gloves.
+3. Stock: how much of an item is left in the clinic.
+4. Stock in: a product that arrives in the clinic.
+5. Stock out: a product that leaves the stock (given to a patient, used, lost or expired).
+6. Batch: boxes with the same number and the same end date.
+7. Expiry date: after this date, the product must not be used.
+8. Requisition: a form to ask for products.
 
-### 2. Install the app on the computer or the phone
+### 2. Every day: 4 simple habits
 
-1. Computer or Android phone: open the app's address, tap « 📲 Install » at the top, then confirm. An icon appears.
-2. iPhone: open the address in Safari, tap the Share button, then « Add to Home Screen ».
-3. Once installed, the app works even without internet.
+1. In the morning, open “Dashboard” and look at what is red.
+2. A product arrives? Record it as stock in right away.
+3. A product goes out? Record it as stock out right away.
+4. Once a week, make a backup (part 14).
 
-### 3. Choose the language
+### 3. The first time: create your account
 
-1. At the top of the screen, choose the language: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. The whole app changes language.
+1. Open the app.
+2. Type a user name. Example: pharmacy.
+3. Type a password, then type it a second time.
+4. Tap “Create account”.
+5. Write the password on paper and keep the paper in a safe place.
 
-### 4. Add the items
+### 4. Other days: go into the app
 
-1. An item is a product the clinic keeps: medicine, reagent, consumable, etc.
-2. To add the whole laboratory list at once: « Settings & backup », then « Add the laboratory list ».
-3. To add one item: « Items & stock », then « + Item ». Type the name, the unit and the alert threshold (the minimum quantity), then « Save ».
+1. Type your user name and password.
+2. Tap “Sign in”.
+3. When you leave, tap the padlock 🔒 at the top. The app closes.
+4. If nobody uses it for 30 minutes, it closes by itself.
 
-### 5. Record what arrives (stock in)
+### 5. Put the app on your phone
 
-1. When a product arrives, go to « Stock in », then « + New stock in ».
-2. Choose the item, type the batch number, the manufacturing date, the expiry date and the quantity received.
-3. Tap « Save ». The stock goes up by itself.
+1. Android phone or computer: tap “📲 Install” at the top, then accept.
+2. iPhone: open the app in Safari. Tap the Share button, then “Add to Home Screen”.
+3. An icon appears on the screen. Tap it to open the app.
+4. After that, the app works even without internet.
 
-### 6. Record what goes out (stock out)
+### 6. Change the language
 
-1. When a product is used or given, go to « Stock out », then « − New stock out ».
-2. Choose the item: the app first suggests the batch that expires soonest.
-3. Type the quantity and the reason (given to patient, internal use, expired, loss…), then « Save ». The stock goes down by itself.
+1. At the top of the screen, tap the list of languages.
+2. Choose your language from the 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. The whole screen changes language.
 
-### 7. Watch the expiry dates
+### 7. Add your products
 
-1. Green: the product expires in more than 3 months. All is well.
-2. Orange: 3 months or less are left. Use this batch first.
-3. Red: 1 month or less is left. Careful, use it right away.
-4. Black: the product has expired. Do not use it; record a stock out with the reason « Expired ».
-5. The « Expiry » tab shows all batches by colour.
+1. Tap “Items & stock”, then “+ Item”.
+2. Type the product name and the unit (box, bottle, tablet…).
+3. Type the alert level: the smallest quantity to keep. Below it, the app warns you.
+4. Tap “Save”.
+5. To add the whole laboratory list at once: “Settings & backup”, then “Add the laboratory list”.
 
-### 8. Equipment
+### 8. A product arrives: record stock in
 
-1. Go to « Equipment », then « + New equipment ». Choose the department (laboratory, dentistry, maternity…), type the name, the condition and the date of the next maintenance.
-2. To note the work done with a device, tap « + Procedures done ».
-3. Wherever you choose a department (items, issues, equipment, requisitions), the list also includes Emergency, Inpatient ward, Paediatrics, Operating theatre, Internal medicine and Vaccination. If your department is not there, choose « Other » and type its name (for example Ophthalmology): it will appear in the list next time. You can also add them in advance in « Settings & backup », under « Clinic departments ».
+1. Tap “Stock in”, then “+ New stock in”.
+2. Choose the product.
+3. Type the batch number, the manufacturing date and the expiry date. They are written on the box.
+4. Type the quantity received.
+5. Tap “Save”. The stock goes up by itself.
 
-### 9. Make a requisition (request for items)
+### 9. A product goes out: record stock out
 
-1. Go to « Requisitions », then « + New requisition ».
-2. Type the date, the department, your name and who the request is addressed to.
-3. Part 1: tick the items from the app that you need and type the quantity requested. Use the search to find an item quickly.
-4. Part 2: for an item that is not in the app, tap « + Add another item » and type its name, the unit and the quantity.
-5. Tap « Save ». The requisition gets a number (for example REQ-2026-001).
-6. In the list, tap « 📄 Word » for a file you can edit, « 📕 PDF » for a file to send, or « 🖨 Print ».
-7. The document has boxes for the signature of the person who requests, the person who approves and the person who receives.
+1. Tap “Stock out”, then “− New stock out”.
+2. Choose the product. The app takes first the batch that ends soonest.
+3. Type the quantity.
+4. Choose the reason: given to a patient, internal use, expired, loss…
+5. Tap “Save”. The stock goes down by itself.
 
-### 10. Back up the data
+### 10. The date colours
 
-1. The data is kept on the device. Once a week, go to « Settings & backup » and tap « Download a backup ».
-2. Keep this file in a safe place (USB key, e-mail).
-3. To put the data back, or to copy it to another device: « Restore a backup… » and choose the file.
+1. Green: more than 3 months before the end. All is well.
+2. Orange: 3 months or less. Use this batch first.
+3. Red: 1 month or less. Use it quickly.
+4. Black: expired. Do not give it. Record stock out with the reason “Expired”.
+5. Tap “Expiry” to see all batches by colour.
 
-### 11. Tips
+### 11. Equipment and departments
 
-1. Record each stock in and each stock out on the same day.
-2. Look at the « Dashboard » every morning: it shows the products that will expire and the stocks that are too low.
-3. « Export (Excel) » gives a file to make a report.
+1. Tap “Equipment”, then “+ New equipment”.
+2. Choose the department. Type the name of the device, its condition and the date of the next maintenance.
+3. To note the work done with the device, tap “+ Procedures done”.
+4. Your department is not in the list? Choose “Other” and type its name, for example Ophthalmology. It will stay in the list.
+5. You can also add your departments in “Settings & backup”, part “Clinic departments”.
 
-### 12. The subscription
+### 12. Ask for products: the requisition
 
-1. At first, the app is free for a trial period. The top of the screen shows how many days are left.
-2. To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by Airtel Money (+243 999 870 833).
-3. Prices: 30 days free, then 5 $ a month for the first 6 months, then 10 $ a month. With a discount: 3 months 27 $ (−10 %), 6 months 48 $ (−20 %), 12 months 84 $ (−30 %), 2 years 156 $ (−35 %), 4 years 288 $ (−40 %), 5 years 300 $ (−50 %).
-4. Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.
-5. Paste this code in « Activation code » and tap « Activate ». The code works even without internet.
-6. Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased.
+1. Tap “Requisitions”, then “+ New requisition”.
+2. Type the date, the department, your name and the person you are asking.
+3. Tick the products you need and type the quantity.
+4. A product is not in the list? Tap “+ Add another item” and type its name.
+5. Tap “Save”. The requisition gets a number.
+6. Tap “📄 Word”, “📕 PDF” or “🖨 Print”, then have the form signed.
 
-### 13. Reports and the suggested requisition
+### 13. Count the stock: the inventory
 
-1. Go to « Reports ». Everything is calculated automatically from the stock in and stock out you recorded.
-2. Choose the report: « 📉 Consumption » (what was used), « 📥 Items received » (what came from depots and suppliers), « ⚖️ In and out » (opening stock, stock in, stock out, closing stock).
-3. Choose the period: « Week », « Month », « Quarter » or « Year ». The arrows ◀ ▶ show the period before or after.
-4. For the consumption of one department only, choose the department in the list. With « All departments », you also see a summary by department.
-5. For the stock in from one depot or supplier only, choose it in the list.
-6. « 📝 Suggested monthly requisition »: the app looks at the consumption of the last 3 full months, calculates the average per month and suggests the quantity to request.
-7. Choose « Whole clinic (order from the depot) » to order from the depot: the stock still usable is subtracted. Or choose a department for its request to the pharmacy.
-8. Touch « 📝 Create the requisition »: the form opens already filled in. Check and change the quantities if needed, then « Save » or « 🖨 Print ».
-9. Each report can be downloaded in « Excel », « 📄 Word » or « 📕 PDF », or printed with « 🖨 Print ».
-10. After 3 months of use, the dashboard shows « Orders suggested by the app »: for each product, the quantity to order is calculated from its average consumption over the last 3 months, minus the stock still usable. Tap « See the suggestion » to check it, then « 📝 Create the requisition » to approve it.
+1. Once a month, count what is on the shelves.
+2. Tap “Stock count”, then “Start a stock count”.
+3. To count on paper, tap “Print the count sheet”.
+4. Type the quantity found for each batch. Red: some is missing. Orange: there is too much.
+5. At the end, tap “Confirm the stock count”. The stock is corrected.
 
-### 14. Stock count (inventory)
+### 14. Keep your data: the backup
 
-1. Once a month (or every quarter), count what is really on the shelves. Go to « Inventory », then « 📋 Start an inventory ».
-2. To count on paper: « 🖨 Print the counting sheet ». Otherwise, count directly with the phone.
-3. For each batch, type the quantity found. The app shows the difference at once: « missing » (red) or « extra » (orange). Your work is kept even if you close the app.
-4. At the end, tap « ✓ Validate the inventory ». The stock is corrected and the differences are recorded in « Stock out » with the reason « Inventory difference ».
-5. The report is in « Finished inventories »: print it or download it as PDF or Word.
+1. Your data is in the phone or the computer. If the device is lost, the data is lost too.
+2. Once a week, tap “Settings & backup”, then “Download a backup”.
+3. Send this file on WhatsApp or by e-mail, or keep it on a USB stick.
+4. To put the data back, tap “Restore a backup…” and choose the file.
 
-### 15. WhatsApp summary, maintenance and reminders
+### 15. See the reports
 
-1. On the « Dashboard », « 💬 WhatsApp summary » prepares a message with expired products, products expiring soon, low stock and broken devices. Correct it if needed, then « Open WhatsApp » to send it to the person in charge.
-2. Enter the next maintenance date of each device: the dashboard shows maintenance that is late or due within 30 days.
-3. If no backup has been downloaded for more than 7 days, a reminder appears on the dashboard. Keep the backup somewhere else (WhatsApp, USB stick, e-mail).
+1. Tap “Reports”. Everything is calculated by itself from your stock in and stock out.
+2. Choose the report: consumption, stock received, or stock in and out.
+3. Choose the period: week, month, quarter or year.
+4. To download, tap “Excel”, “📄 Word” or “📕 PDF”. To print, tap “🖨 Print”.
+
+### 16. After 3 months: the app suggests your orders
+
+1. After 3 months of stock in and stock out, the app knows your average consumption.
+2. On “Dashboard”, the card “Orders suggested by the app” shows what to order.
+3. Tap “See the suggestion” to check the quantities.
+4. Tap “📝 Create the requisition”. The form is already filled in. Change the quantities if needed, then tap “Save”.
+
+### 17. The WhatsApp message for the manager
+
+1. On “Dashboard”, tap “WhatsApp summary”.
+2. The message lists expired products, low stock and broken devices.
+3. Tap “Open WhatsApp” and send the message.
+
+### 18. Pay the subscription
+
+1. The first 30 days are free. The top of the screen shows the days left.
+2. After that, it is 5 $ a month for 6 months, then 10 $ a month.
+3. Paying for several months costs less: 3 months 27 $, 6 months 48 $, 12 months 84 $, 2 years 156 $, 4 years 288 $, 5 years 300 $.
+4. Tap “Subscribe” and choose the length.
+5. Pay by Airtel Money to +243 999 870 833.
+6. Send on WhatsApp the transaction number you received by SMS. You receive a code.
+7. Type this code in “Activation code”, then tap “Activate”. The code works without internet.
+8. If the subscription ends, your data stays. You can still see it and back it up.
+
+### 19. If there is a problem
+
+1. Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.
+2. This guide is also in the “Guide” tab. You can download it as PDF or Word.
+3. Need help? Write on WhatsApp to +243 999 870 833.
 
 ---
 
 <a id="sw"></a>
-## Mwongozo wa matumizi (Kiswahili)
+## Mwongozo rahisi (Kiswahili)
 
 Programu imetengenezwa na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DRC
 
-Programu hii inasaidia kufuatilia akiba ya kliniki: kinachoingia, kinachotoka, tarehe za kuisha muda na vifaa. Fuata hatua zilizo hapa chini, kwa mpangilio.
+Mwongozo huu unaeleza hatua kwa hatua jinsi ya kutumia Stock Clinique RDC. Soma sehemu moja kwa wakati, na fanya hatua kwa mpangilio. Maneno yaliyo ndani ya « » yameandikwa kwenye vitufe vya kugusa.
 
 ### Bei ya usajili
 
@@ -295,121 +375,161 @@ Siku 30 za majaribio bure. Baadaye, usajili wa mwezi 1 ni 5 $ kwa miezi 6 ya kwa
 | Miaka 4 | 288 $ (badala ya 480 $) | −40 % | 6 $ |
 | Miaka 5 | 300 $ (badala ya 600 $) | −50 % | 5 $ |
 
-### 1. Kufungua programu na kuingia
+### 1. Maneno ya kujua
 
-1. Mara ya kwanza, unda akaunti: chagua jina la mtumiaji na nenosiri, andika nenosiri mara mbili, kisha gusa « Unda akaunti ».
-2. Mara zinazofuata, andika jina la mtumiaji na nenosiri, kisha gusa « Ingia ».
-3. Ili kufunga programu unapoondoka, gusa kufuli 🔒 iliyo juu. Pia hujifunga yenyewe baada ya dakika 30 bila kutumika.
-4. Hifadhi nenosiri vizuri. Ukilisahau, data za kifaa lazima zifutwe kisha zirudishwe kutoka kwa nakala ya akiba.
+1. Gusa: bonyeza skrini kwa kidole. Kwenye kompyuta: bofya kwa kipanya.
+2. Bidhaa: kitu cha kliniki. Kwa mfano dawa, kemikali ya maabara au glavu.
+3. Akiba: kiasi cha bidhaa kilichobaki kliniki.
+4. Kuingia: bidhaa inayofika kliniki.
+5. Kutoka: bidhaa inayoondoka kwenye akiba (imepewa mgonjwa, imetumika, imepotea au imeisha muda).
+6. Bechi: maboksi yenye namba moja na tarehe moja ya mwisho.
+7. Tarehe ya kuisha muda: baada ya tarehe hii, bidhaa haitumiki tena.
+8. Ombi: karatasi ya kuomba bidhaa.
 
-### 2. Kusakinisha programu kwenye kompyuta au simu
+### 2. Kila siku: mambo 4 rahisi
 
-1. Kompyuta au simu ya Android: fungua anwani ya programu, gusa « 📲 Sakinisha » juu, kisha thibitisha. Aikoni inaonekana.
-2. iPhone: fungua anwani kwenye Safari, gusa kitufe cha Kushiriki (Share), kisha « Add to Home Screen ».
-3. Baada ya kusakinisha, programu inafanya kazi hata bila intaneti.
+1. Asubuhi, fungua « Dashibodi » na uangalie kilicho chekundu.
+2. Bidhaa imefika? Iandike kama iliyoingia mara moja.
+3. Bidhaa imetoka? Iandike kama iliyotoka mara moja.
+4. Mara moja kwa wiki, tengeneza nakala ya akiba (sehemu ya 14).
 
-### 3. Kuchagua lugha
+### 3. Mara ya kwanza: unda akaunti yako
 
-1. Juu ya skrini, chagua lugha: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Programu yote inabadilika lugha.
+1. Fungua programu.
+2. Andika jina la mtumiaji. Mfano: famasia.
+3. Andika nenosiri, kisha liandike tena mara ya pili.
+4. Gusa « Unda akaunti ».
+5. Andika nenosiri kwenye karatasi na uiweke mahali salama.
 
-### 4. Kuongeza bidhaa
+### 4. Siku nyingine: kuingia kwenye programu
 
-1. Bidhaa ni kitu ambacho kliniki inahifadhi: dawa, kitendanishi, bidhaa ya matumizi, n.k.
-2. Kuongeza orodha yote ya maabara mara moja: « Mipangilio na nakala », kisha « Ongeza orodha ya maabara ».
-3. Kuongeza bidhaa moja: « Bidhaa na akiba », kisha « + Bidhaa ». Andika jina, kipimo na kiwango cha tahadhari (kiasi cha chini kabisa), kisha « Hifadhi ».
+1. Andika jina lako la mtumiaji na nenosiri.
+2. Gusa « Ingia ».
+3. Unapoondoka, gusa kufuli 🔒 juu. Programu inafungwa.
+4. Mtu asipoitumia kwa dakika 30, inajifunga yenyewe.
 
-### 5. Kuandika kinachoingia
+### 5. Weka programu kwenye simu
 
-1. Bidhaa inapofika, nenda kwenye « Zilizoingia », kisha « + Upokeaji mpya ».
-2. Chagua bidhaa, andika namba ya bechi, tarehe ya utengenezaji, tarehe ya kuisha muda na kiasi kilichopokelewa.
-3. Gusa « Hifadhi ». Akiba inaongezeka yenyewe.
+1. Simu ya Android au kompyuta: gusa « 📲 Sakinisha » juu, kisha kubali.
+2. iPhone: fungua programu kwenye Safari. Gusa kitufe cha Kushiriki, kisha « Ongeza kwenye Skrini ya Mwanzo ».
+3. Alama inaonekana kwenye skrini. Igusa ili kufungua programu.
+4. Baada ya hapo, programu inafanya kazi hata bila intaneti.
 
-### 6. Kuandika kinachotoka
+### 6. Badilisha lugha
 
-1. Bidhaa inapotumika au kutolewa, nenda kwenye « Zilizotoka », kisha « − Utoaji mpya ».
-2. Chagua bidhaa: programu inapendekeza kwanza bechi inayoisha muda mapema zaidi.
-3. Andika kiasi na sababu (imetolewa kwa mgonjwa, matumizi ya ndani, imeisha muda, imepotea…), kisha « Hifadhi ». Akiba inapungua yenyewe.
+1. Juu ya skrini, gusa orodha ya lugha.
+2. Chagua lugha yako kati ya 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Skrini yote inabadilika lugha.
 
-### 7. Kufuatilia tarehe za kuisha muda
+### 7. Ongeza bidhaa zako
 
-1. Kijani: bidhaa itaisha muda baada ya zaidi ya miezi 3. Kila kitu kiko sawa.
-2. Machungwa: imebaki miezi 3 au chini. Tumia bechi hii kwanza.
-3. Nyekundu: umebaki mwezi 1 au chini. Kuwa makini, itumie mara moja.
-4. Nyeusi: bidhaa imeisha muda. Usiitumie; andika utoaji wenye sababu « Imeisha muda ».
-5. Kichupo cha « Kuisha muda » kinaonyesha bechi zote kwa rangi.
+1. Gusa « Bidhaa na akiba », kisha « + Bidhaa ».
+2. Andika jina la bidhaa na kipimo (boksi, chupa, kidonge…).
+3. Andika kiwango cha tahadhari: kiasi kidogo zaidi cha kubaki nacho. Chini yake, programu inakuonya.
+4. Gusa « Hifadhi ».
+5. Kuweka orodha yote ya maabara mara moja: « Mipangilio na nakala », kisha « Ongeza orodha ya maabara ».
 
-### 8. Vifaa
+### 8. Bidhaa imefika: andika kuingia
 
-1. Nenda kwenye « Vifaa », kisha « + Kifaa kipya ». Chagua kitengo (maabara, meno, uzazi…), andika jina, hali yake na tarehe ya matengenezo yajayo.
-2. Kuandika kazi iliyofanywa na kifaa, gusa « + Huduma zilizofanywa ».
-3. Kila mahali unapochagua idara (bidhaa, utoaji, vifaa, maombi), orodha pia ina Dharura, Wodi ya wagonjwa, Watoto, Chumba cha upasuaji, Tiba ya ndani na Chanjo. Ikiwa idara yako haipo, chagua « Nyingine » na uandike jina lake (kwa mfano Macho): itaonekana kwenye orodha mara zijazo. Unaweza pia kuziongeza mapema katika « Mipangilio na nakala », sehemu ya « Idara za kliniki ».
+1. Gusa « Zilizoingia », kisha « + Upokeaji mpya ».
+2. Chagua bidhaa.
+3. Andika namba ya bechi, tarehe ya utengenezaji na tarehe ya kuisha muda. Zimeandikwa kwenye boksi.
+4. Andika kiasi kilichopokelewa.
+5. Gusa « Hifadhi ». Akiba inaongezeka yenyewe.
 
-### 9. Kufanya ombi la bidhaa
+### 9. Bidhaa imetoka: andika kutoka
 
-1. Nenda kwenye « Maombi », kisha « + Ombi jipya ».
-2. Andika tarehe, kitengo, jina lako na ombi linapelekwa kwa nani.
-3. Sehemu ya 1: weka alama kwenye bidhaa za programu unazohitaji na uandike kiasi kinachoombwa. Tumia utafutaji kupata bidhaa haraka.
-4. Sehemu ya 2: kwa bidhaa ambayo haipo kwenye programu, gusa « + Ongeza bidhaa nyingine » na uandike jina lake, kipimo na kiasi.
-5. Gusa « Hifadhi ». Ombi linapewa namba (kwa mfano REQ-2026-001).
-6. Kwenye orodha, gusa « 📄 Word » kupata faili unayoweza kubadilisha, « 📕 PDF » kupata faili ya kutuma, au « 🖨 Chapisha ».
-7. Hati ina nafasi za sahihi ya anayeomba, anayeidhinisha na anayepokea.
+1. Gusa « Zilizotoka », kisha « − Utoaji mpya ».
+2. Chagua bidhaa. Programu inachukua kwanza bechi inayoisha mapema zaidi.
+3. Andika kiasi.
+4. Chagua sababu: imepewa mgonjwa, matumizi ya ndani, imeisha muda, imepotea…
+5. Gusa « Hifadhi ». Akiba inapungua yenyewe.
 
-### 10. Kuhifadhi nakala ya data
+### 10. Rangi za tarehe
 
-1. Data zinahifadhiwa kwenye kifaa. Mara moja kwa wiki, nenda kwenye « Mipangilio na nakala » na ugusa « Pakua nakala ».
-2. Hifadhi faili hiyo mahali salama (flash, barua pepe).
-3. Kurudisha data, au kuzinakili kwenye kifaa kingine: « Rejesha nakala… » na uchague faili.
+1. Kijani: zaidi ya miezi 3 kabla ya mwisho. Kila kitu kiko sawa.
+2. Machungwa: miezi 3 au chini. Tumia bechi hii kwanza.
+3. Nyekundu: mwezi 1 au chini. Itumie haraka.
+4. Nyeusi: imeisha muda. Usiitoe. Andika kutoka kwa sababu « Imeisha muda ».
+5. Gusa « Kuisha muda » kuona bechi zote kwa rangi.
 
-### 11. Ushauri
+### 11. Vifaa na vitengo
 
-1. Andika kila kinachoingia na kila kinachotoka siku hiyo hiyo.
-2. Angalia « Dashibodi » kila asubuhi: inaonyesha bidhaa zitakazoisha muda na akiba iliyo chini sana.
-3. « Hamisha (Excel) » inakupa faili ya kutengeneza ripoti.
+1. Gusa « Vifaa », kisha « + Kifaa kipya ».
+2. Chagua kitengo. Andika jina la kifaa, hali yake na tarehe ya matengenezo yajayo.
+3. Kuandika kazi iliyofanywa kwa kifaa, gusa « + Huduma zilizofanywa ».
+4. Kitengo chako hakiko kwenye orodha? Chagua « Nyingine » na uandike jina lake, kwa mfano Macho. Kitabaki kwenye orodha.
+5. Unaweza pia kuongeza vitengo vyako kwenye « Mipangilio na nakala », sehemu ya « Idara za kliniki ».
 
-### 12. Usajili
+### 12. Kuomba bidhaa: ombi
 
-1. Mwanzoni, programu ni bure kwa kipindi cha majaribio. Juu ya skrini inaonyesha siku zilizobaki.
-2. Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa Airtel Money (+243 999 870 833).
-3. Bei: siku 30 bure, kisha 5 $ kwa mwezi kwa miezi 6 ya kwanza, kisha 10 $ kwa mwezi. Kwa punguzo: miezi 3 27 $ (−10 %), miezi 6 48 $ (−20 %), miezi 12 84 $ (−30 %), miaka 2 156 $ (−35 %), miaka 4 288 $ (−40 %), miaka 5 300 $ (−50 %).
-4. Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.
-5. Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.
-6. Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe.
+1. Gusa « Maombi », kisha « + Ombi jipya ».
+2. Andika tarehe, kitengo, jina lako na mtu unayemwomba.
+3. Weka alama kwenye bidhaa unazohitaji na uandike kiasi.
+4. Bidhaa haiko kwenye orodha? Gusa « + Ongeza bidhaa nyingine » na uandike jina lake.
+5. Gusa « Hifadhi ». Ombi linapata namba.
+6. Gusa « 📄 Word », « 📕 PDF » au « 🖨 Chapisha », kisha karatasi isainiwe.
 
-### 13. Ripoti na ombi lililopendekezwa
+### 13. Kuhesabu akiba: hesabu ya akiba
 
-1. Nenda kwenye « Ripoti ». Kila kitu huhesabiwa kiotomatiki kutokana na bidhaa zilizoingia na kutoka ulizorekodi.
-2. Chagua ripoti: « 📉 Matumizi » (kilichotumika), « 📥 Bidhaa zilizopokelewa » (zilizotoka kwenye bohari na wasambazaji), « ⚖️ Zilizoingia na kutoka » (akiba cha mwanzo, zilizoingia, zilizotoka, akiba cha mwisho).
-3. Chagua kipindi: « Wiki », « Mwezi », « Robo mwaka » au « Mwaka ». Mishale ◀ ▶ inaonyesha kipindi kilichopita au kijacho.
-4. Kwa matumizi ya kitengo kimoja tu, chagua kitengo kwenye orodha. Ukichagua « Vitengo vyote », unaona pia muhtasari kwa kila kitengo.
-5. Kwa bidhaa zilizoingia kutoka bohari au msambazaji mmoja tu, mchague kwenye orodha.
-6. « 📝 Ombi la mwezi lililopendekezwa »: programu inaangalia matumizi ya miezi 3 kamili iliyopita, inahesabu wastani kwa mwezi na kupendekeza kiasi cha kuomba.
-7. Chagua « Kliniki nzima (agizo kutoka bohari) » kuagiza kutoka bohari: akiba kinachoweza kutumika bado kinatolewa. Au chagua kitengo kwa ombi lake kwa famasia.
-8. Gusa « 📝 Tengeneza ombi »: fomu inafunguka ikiwa imejazwa. Kagua na ubadilishe kiasi ikiwa inahitajika, kisha « Hifadhi » au « 🖨 Chapisha ».
-9. Kila ripoti inaweza kupakuliwa kwa « Excel », « 📄 Word » au « 📕 PDF », au kuchapishwa kwa « 🖨 Chapisha ».
-10. Baada ya miezi 3 ya matumizi, dashibodi inaonyesha « Maagizo yanayopendekezwa na programu »: kwa kila bidhaa, idadi ya kuagiza inahesabiwa kwa wastani wa matumizi yake ya miezi 3 iliyopita, ukiondoa hifadhi ambayo bado inaweza kutumika. Gusa « Ona pendekezo » ili kukagua, kisha « 📝 Tengeneza ombi » ili kuthibitisha.
+1. Mara moja kwa mwezi, hesabu kilicho kwenye rafu.
+2. Gusa « Hesabu ya akiba », kisha « Anza hesabu ya akiba ».
+3. Kuhesabu kwenye karatasi, gusa « Chapisha karatasi ya kuhesabu ».
+4. Andika kiasi ulichokuta kwa kila bechi. Nyekundu: kuna upungufu. Machungwa: kuna ziada.
+5. Mwishoni, gusa « Thibitisha hesabu ya akiba ». Akiba inarekebishwa.
 
-### 14. Kuhesabu akiba (orodha ya mali)
+### 14. Linda data zako: nakala ya akiba
 
-1. Mara moja kwa mwezi (au kila robo mwaka), hesabu kilicho kweli kwenye rafu. Nenda kwenye « Hesabu ya akiba », kisha « 📋 Anza kuhesabu akiba ».
-2. Kuhesabu kwenye karatasi: « 🖨 Chapisha fomu ya kuhesabu ». Vinginevyo, hesabu moja kwa moja kwa simu.
-3. Kwa kila kundi (lot), andika kiasi kilichopatikana. Programu inaonyesha tofauti mara moja: « kinachokosekana » (nyekundu) au « kilichozidi » (machungwa). Kazi yako inahifadhiwa hata ukifunga programu.
-4. Mwishoni, gusa « ✓ Thibitisha hesabu ya akiba ». Akiba kinarekebishwa na tofauti zinarekodiwa kwenye « Zilizotoka » kwa sababu « Tofauti ya hesabu ya akiba ».
-5. Ripoti iko kwenye « Hesabu zilizokamilika »: ichapishe au uipakue kwa PDF au Word.
+1. Data zako ziko kwenye simu au kompyuta. Kifaa kikipotea, data nazo zinapotea.
+2. Mara moja kwa wiki, gusa « Mipangilio na nakala », kisha « Pakua nakala ».
+3. Tuma faili hili kwa WhatsApp au barua pepe, au liweke kwenye flash ya USB.
+4. Kurudisha data, gusa « Rejesha nakala… » na uchague faili.
 
-### 15. Muhtasari wa WhatsApp, matengenezo na vikumbusho
+### 15. Angalia ripoti
 
-1. Kwenye « Dashibodi », « 💬 Muhtasari wa WhatsApp » huandaa ujumbe wenye bidhaa zilizoisha muda, zinazokaribia kuisha, akiba kidogo na vifaa vilivyoharibika. Urekebishe ikiwa inahitajika, kisha « Fungua WhatsApp » kumtumia msimamizi.
-2. Andika tarehe ya matengenezo yanayofuata ya kila kifaa: dashibodi inaonyesha matengenezo yaliyochelewa au ndani ya siku 30.
-3. Ikiwa hakuna nakala iliyopakuliwa kwa zaidi ya siku 7, kikumbusho kinaonekana kwenye dashibodi. Weka nakala mahali pengine (WhatsApp, flash, barua pepe).
+1. Gusa « Ripoti ». Kila kitu kinahesabiwa chenyewe kutokana na vilivyoingia na vilivyotoka.
+2. Chagua ripoti: matumizi, vilivyopokelewa, au vilivyoingia na vilivyotoka.
+3. Chagua kipindi: wiki, mwezi, robo mwaka au mwaka.
+4. Kupakua, gusa « Excel », « 📄 Word » au « 📕 PDF ». Kuchapisha, gusa « 🖨 Chapisha ».
+
+### 16. Baada ya miezi 3: programu inapendekeza maagizo yako
+
+1. Baada ya miezi 3 ya kuingiza na kutoa, programu inajua wastani wa matumizi yako.
+2. Kwenye « Dashibodi », kadi « Maagizo yanayopendekezwa na programu » inaonyesha cha kuagiza.
+3. Gusa « Ona pendekezo » kukagua viasi.
+4. Gusa « 📝 Tengeneza ombi ». Karatasi imeshajazwa. Badilisha viasi ikihitajika, kisha gusa « Hifadhi ».
+
+### 17. Ujumbe wa WhatsApp kwa msimamizi
+
+1. Kwenye « Dashibodi », gusa « Muhtasari wa WhatsApp ».
+2. Ujumbe unataja bidhaa zilizoisha muda, akiba iliyo chini na vifaa vilivyoharibika.
+3. Gusa « Fungua WhatsApp » na utume ujumbe.
+
+### 18. Lipa usajili
+
+1. Siku 30 za kwanza ni bure. Juu ya skrini kunaonyesha siku zilizobaki.
+2. Baadaye, ni 5 $ kwa mwezi kwa miezi 6, kisha 10 $ kwa mwezi.
+3. Kulipa miezi mingi ni nafuu zaidi: miezi 3 27 $, miezi 6 48 $, miezi 12 84 $, miaka 2 156 $, miaka 4 288 $, miaka 5 300 $.
+4. Gusa « Jisajili » na uchague muda.
+5. Lipa kwa Airtel Money kwa +243 999 870 833.
+6. Tuma kwa WhatsApp namba ya muamala uliyopokea kwa SMS. Utapokea msimbo.
+7. Andika msimbo huo kwenye « Msimbo wa kuwezesha », kisha gusa « Wezesha ». Msimbo unafanya kazi bila intaneti.
+8. Usajili ukiisha, data zako zinabaki. Bado unaweza kuziona na kuzihifadhi.
+
+### 19. Ukipata tatizo
+
+1. Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.
+2. Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.
+3. Unahitaji msaada? Andika kwa WhatsApp kwa +243 999 870 833.
 
 ---
 
 <a id="ln"></a>
-## Ndenge ya kosalela (Lingála)
+## Guide ya pete (Lingála)
 
 Application esalemi na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Application oyo esalisaka kolandela stock ya clinique : biloko oyo ekoti, biloko oyo ebimi, mikolo ya kosila mpe ba masini. Landa makambo oyo ezali na nse, moko na moko.
+Guide oyo elakisi, etape na etape, ndenge ya kosalela Stock Clinique RDC. Tanga eteni moko na moko, mpe salá ba etape na molongo. Maloba oyo ezali na kati ya « » ekomami na ba bouton oyo okofina.
 
 ### Ntalo ya abonnement
 
@@ -425,121 +545,161 @@ Mikolo 30 ya komeka ofele. Sima, abonnement ya sanza 1 ezali 5 $ mpo na sanza 6 
 | Mibu 4 | 288 $ (na esika ya 480 $) | −40 % | 6 $ |
 | Mibu 5 | 300 $ (na esika ya 600 $) | −50 % | 5 $ |
 
-### 1. Kofungola application mpe kokota
+### 1. Maloba ya koyeba
 
-1. Mbala ya liboso, fungola compte : pona nkombo ya mosaleli mpe liloba ya sekele, koma liloba ya sekele mbala mibale, sima finela « Fungola compte ».
-2. Mbala oyo elandi, koma nkombo ya mosaleli mpe liloba ya sekele, sima finela « Kota ».
-3. Mpo na kokanga application soki ozali kokende, finela cadenas 🔒 oyo ezali likolo. Ekangamaka mpe yango moko sima ya miniti 30 soki bazali kosalela yango te.
-4. Bomba malamu liloba ya sekele. Soki obosani yango, esengeli kolongola ba données ya masini sima kozongisa yango na sauvegarde.
+1. Kofina: kotia mosapi na écran. Na ordinateur: kofina na souris.
+2. Eloko: produit ya clinique. Ndakisa nkisi, réactif to ba gants.
+3. Stock: motango ya eloko oyo etikali na clinique.
+4. Eloko ekoti: produit oyo ekomi na clinique.
+5. Eloko ebimi: produit oyo ebimi na stock (epesami na mobeli, esalelami, ebungi to esili).
+6. Lot: ba carton oyo ezali na numéro moko mpe mokolo moko ya kosila.
+7. Mokolo ya kosila: sima ya mokolo oyo, basengeli lisusu kosalela produit te.
+8. Réquisition: mokanda ya kosenga ba produit.
 
-### 2. Kotia application na ordinateur to na telefone
+### 2. Mokolo na mokolo: makambo 4 ya pete
 
-1. Ordinateur to telefone Android : fungola adresse ya application, finela « 📲 Tia » likolo, sima ndimisa. Elilingi ekobima.
-2. iPhone : fungola adresse na Safari, finela bouton Partager, sima « Sur l'écran d'accueil ».
-3. Sima ya kotia yango, application esalaka ata internet ezali te.
+1. Na tongo, fungola « Ebandeli » mpe tala oyo ezali na langi motane.
+2. Produit ekomi? Koma yango na biloko bikoti mbala moko.
+3. Produit ebimi? Koma yango na biloko bibimi mbala moko.
+4. Mbala moko na poso, salá sauvegarde (eteni 14).
 
-### 3. Kopona lokota
+### 3. Mbala ya liboso: salá compte na yo
 
-1. Likolo ya écran, pona lokota : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Application mobimba ekobongola lokota.
+1. Fungola application.
+2. Koma nkombo ya mosaleli. Ndakisa: pharmacie.
+3. Koma mot de passe, sima koma yango lisusu mbala ya mibale.
+4. Fina « Fungola compte ».
+5. Koma mot de passe na papier mpe bomba papier yango na esika ya kobatelama.
 
-### 4. Kobakisa biloko
+### 4. Mikolo mosusu: kokota na application
 
-1. Eloko ezali produit oyo clinique ebombaka : nkisi, réactif, consommable, bongo na bongo.
-2. Mpo na kotia liste mobimba ya laboratoire mbala moko : « Mibongiseli & sauvegarde », sima « Bakisa liste ya laboratoire ».
-3. Mpo na kobakisa eloko kaka moko : « Biloko & stock », sima « + Eloko ». Koma nkombo, unité mpe ndelo ya likebisi (motango ya nse), sima « Bomba ».
+1. Koma nkombo na yo ya mosaleli mpe mot de passe.
+2. Fina « Kota ».
+3. Soki ozali kokende, fina cadenas 🔒 na likolo. Application ekokangama.
+4. Soki moto moko te asaleli yango na miniti 30, ekokangama yango moko.
 
-### 5. Kokoma biloko oyo ekomi (entrée)
+### 5. Tia application na telefone
 
-1. Soki produit moko ekomi, kende na « Biloko bikoti », sima « + Entrée ya sika ».
-2. Pona eloko, koma nimero ya lot, mokolo ya kosala, mokolo ya kosila mpe motango oyo oyambi.
-3. Finela « Bomba ». Stock ekomata yango moko.
+1. Telefone Android to ordinateur: fina « 📲 Tia » na likolo, sima ndima.
+2. iPhone: fungola application na Safari. Fina bouton Partager, sima « Sur l'écran d'accueil ».
+3. Elilingi moko ekobima na écran. Fina yango mpo na kofungola application.
+4. Sima na wana, application ekosala ata soki internet ezali te.
 
-### 6. Kokoma biloko oyo ebimi (sortie)
+### 6. Kobongola lokota
 
-1. Soki produit esalelami to epesami, kende na « Biloko bibimi », sima « − Sortie ya sika ».
-2. Pona eloko : application elakisaka liboso lot oyo ekosila noki koleka.
-3. Koma motango mpe ntina (epesami na mobeli, esalelami na kati, esili, ebungi…), sima « Bomba ». Stock ekokita yango moko.
+1. Na likolo ya écran, fina liste ya minoko.
+2. Pona lokota na yo na kati ya 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Écran mobimba ekobongola lokota.
 
-### 7. Kolandela mikolo ya kosila
+### 7. Bakisa ba produit na yo
 
-1. Vert : produit ekosila sima ya koleka sanza 3. Makambo nyonso ezali malamu.
-2. Orange : etikali sanza 3 to na nse. Salela lot oyo liboso.
-3. Motane : etikali sanza 1 to na nse. Keba, salela yango sikoyo.
-4. Moindo : produit esili. Kosalela yango te ; koma sortie na ntina « Esili ».
-5. Onglet « Mikolo ya kosila » elakisaka ba lot nyonso na langi na yango.
+1. Fina « Biloko & stock », sima « + Eloko ».
+2. Koma nkombo ya produit mpe unité (carton, molangi, kiniini…).
+3. Koma seuil d'alerte: motango ya moke oyo esengeli kotikala. Na nse na yango, application ekoyebisa yo.
+4. Fina « Bomba ».
+5. Mpo na kotia liste mobimba ya laboratoire mbala moko: « Mibongiseli & sauvegarde », sima « Bakisa liste ya laboratoire ».
 
-### 8. Bisaleli
+### 8. Produit ekomi: koma eloko ekoti
 
-1. Kende na « Bisaleli », sima « + Esaleli ya sika ». Pona service (laboratoire, dentisterie, maternité…), koma nkombo, ezalela mpe mokolo ya maintenance oyo ekoya.
-2. Mpo na kokoma mosala oyo esalemi na masini moko, finela « + Misala esalemi ».
-3. Esika nyonso oponaka service (biloko, ba sortie, bisaleli, ba réquisition), liste ezali mpe na Urgences, Hospitalisation, Pédiatrie, Bloc opératoire, Médecine interne mpe Mangwele. Soki service na yo ezali kuna te, pona « Mosusu » mpe koma nkombo na yango (ndakisa Ophtalmologie) : ekobima na liste mbala oyo elandi. Okoki mpe kobakisa yango liboso na « Mibongiseli & sauvegarde », na eteni « Ba service ya clinique ».
+1. Fina « Biloko bikoti », sima « + Entrée ya sika ».
+2. Pona produit.
+3. Koma numéro ya lot, mokolo ya kosala mpe mokolo ya kosila. Ekomami na carton.
+4. Koma motango oyo bozwi.
+5. Fina « Bomba ». Stock ekomata yango moko.
 
-### 9. Kosala réquisition (kosenga biloko)
+### 9. Produit ebimi: koma eloko ebimi
 
-1. Kende na « Réquisitions », sima « + Réquisition ya sika ».
-2. Koma mokolo, service, nkombo na yo mpe moto oyo otindeli lisenga.
-3. Eteni 1 : tia elembo na biloko ya application oyo osengeli na yango mpe koma motango oyo osengi. Salela boluki mpo na kozwa eloko noki.
-4. Eteni 2 : mpo na eloko oyo ezali na application te, finela « + Bakisa eloko mosusu » mpe koma nkombo na yango, unité mpe motango.
-5. Finela « Bomba ». Réquisition ekozwa nimero (ndakisa REQ-2026-001).
-6. Na liste, finela « 📄 Word » mpo na fichier oyo okoki kobongola, « 📕 PDF » mpo na fichier ya kotinda, to « 🖨 Imprimer ».
-7. Mokanda ezali na bisika ya signature ya moto oyo asengi, ya moto oyo andimi mpe ya moto oyo ayambi.
+1. Fina « Biloko bibimi », sima « − Sortie ya sika ».
+2. Pona produit. Application ezwaka liboso lot oyo ekosila noki.
+3. Koma motango.
+4. Pona ntina: epesami na mobeli, esalelami na kati, esili, ebungi…
+5. Fina « Bomba ». Stock ekokita yango moko.
 
-### 10. Kobomba ba données (sauvegarde)
+### 10. Ba langi ya mikolo
 
-1. Ba données ebombamaka na masini. Mbala moko na poso, kende na « Mibongiseli & sauvegarde » mpe finela « Kitisa sauvegarde ».
-2. Bomba fichier oyo na esika ya kobatama (clé USB, e-mail).
-3. Mpo na kozongisa ba données, to mpo na kokopia yango na masini mosusu : « Zongisa sauvegarde… » mpe pona fichier.
+1. Langi ya mai ya pondu: koleka sanza 3 liboso ya kosila. Makambo nyonso malamu.
+2. Langi ya orange: sanza 3 to na nse. Salela lot oyo liboso.
+3. Langi motane: sanza 1 to na nse. Salela yango noki.
+4. Langi moindo: esili. Kopesa yango te. Koma eloko ebimi na ntina « Esili ».
+5. Fina « Mikolo ya kosila » mpo na komona ba lot nyonso na langi na yango.
 
-### 11. Toli
+### 11. Bisaleli mpe ba service
 
-1. Koma entrée nyonso mpe sortie nyonso mokolo yango moko.
-2. Tala « Ebandeli » ntongo nyonso : elakisaka ba produit oyo ekosila mpe ba stock oyo ekiti mingi.
-3. « Bimisa (Excel) » epesaka fichier mpo na kosala rapport.
+1. Fina « Bisaleli », sima « + Esaleli ya sika ».
+2. Pona service. Koma nkombo ya masini, ndenge ezali mpe mokolo ya kobongisa yango oyo ekoya.
+3. Mpo na kokoma mosala oyo esalemi na masini, fina « + Misala esalemi ».
+4. Service na yo ezali na liste te? Pona « Mosusu » mpe koma nkombo na yango, ndakisa Ophtalmologie. Ekotikala na liste.
+5. Okoki mpe kobakisa ba service na yo na « Mibongiseli & sauvegarde », eteni « Ba service ya clinique ».
 
-### 12. Abonnement
+### 12. Kosenga ba produit: réquisition
 
-1. Na ebandeli, application ezali ofele mpo na période ya komeka. Likolo ya écran elakisaka mikolo boni etikali.
-2. Mpo na kofuta : finela « Kozwa abonnement » (to « Zongisa abonnement »), pona formule, sima futa na Airtel Money (+243 999 870 833).
-3. Ntalo : mikolo 30 ofele, sima 5 $ na sanza mpo na sanza 6 ya liboso, sima 10 $ na sanza. Na bokitisi : sanza 3 27 $ (−10 %), sanza 6 48 $ (−20 %), sanza 12 84 $ (−30 %), mibu 2 156 $ (−35 %), mibu 4 288 $ (−40 %), mibu 5 300 $ (−50 %).
-4. Tindela fournisseur nimero ya transaction oyo ozwi na SMS (bouton WhatsApp). Akotindela yo code d'activation.
-5. Kotisa code yango na « Code d'activation » mpe finela « Pelisa ». Code esalaka ata internet ezali te.
-6. Liboso abonnement esila, application ekokebisa yo. Soki abonnement esili, ozali naino na mikolo mwa moke ; sima na yango, okoki kaka kotala, ko-imprimer mpe kobomba sauvegarde, tii okozongisa abonnement. Ba données elongolamaka ata mokolo moko te.
+1. Fina « Réquisitions », sima « + Réquisition ya sika ».
+2. Koma mokolo, service, nkombo na yo mpe moto oyo ozali kosenga.
+3. Tia elembo na ba produit oyo osengeli na yango mpe koma motango.
+4. Produit ezali na liste te? Fina « + Bakisa eloko mosusu » mpe koma nkombo na yango.
+5. Fina « Bomba ». Réquisition ekozwa numéro.
+6. Fina « 📄 Word », « 📕 PDF » to « 🖨 Imprimer », sima tika bato ba signer mokanda.
 
-### 13. Ba rapport mpe réquisition ya likanisi
+### 13. Kotanga stock: inventaire
 
-1. Kende na « Rapports ». Nyonso etangamaka yango moko na ba entrée mpe ba sortie oyo okomaki.
-2. Pona rapport : « 📉 Consommation » (oyo esalelami), « 📥 Biloko eyambami » (oyo euti na ba dépôt mpe ba fournisseur), « ⚖️ Bikoti mpe bibimi » (stock na ebandeli, ba entrée, ba sortie, stock na nsuka).
-3. Pona période : « Poso », « Sanza », « Sanza misato » to « Mobu ». Ba flèche ◀ ▶ elakisaka période oyo eleki to oyo ekoya.
-4. Mpo na consommation ya service kaka moko, pona service na liste. Na « Ba service nyonso », okomona mpe mokuse na service moko moko.
-5. Mpo na ba entrée ya dépôt to fournisseur kaka moko, pona yango na liste.
-6. « 📝 Réquisition ya sanza (likanisi) » : application etalaka consommation ya sanza 3 ya mobimba oyo eleki, etangaka moyenne na sanza mpe epesaka likanisi ya motango ya kosenga.
-7. Pona « Clinique mobimba (commande na dépôt) » mpo na kosenga na dépôt : stock oyo ekoki naino kosalelama elongolamaka. To pona service moko mpo na lisenga na yango na pharmacie.
-8. Finela « 📝 Sala réquisition » : formulaire efungwamaka esili kotonda. Tala mpe bongola ba motango soki esengeli, sima « Bomba » to « 🖨 Imprimer ».
-9. Rapport nyonso ekoki kokitisama na « Excel », « 📄 Word » to « 📕 PDF », to ko-imprimer na « 🖨 Imprimer ».
-10. Sima ya sanza 3 ya kosalela, ebandeli elakisaka « Ba commande oyo application ezali kopesa likanisi » : mpo na produit moko moko, motango ya kosenga etangamaka na moyenne ya consommation na yango ya sanza 3 oyo eleki, kolongola stock oyo ekoki naino kosalelama. Finela « Tala likanisi » mpo na kotala, sima « 📝 Sala réquisition » mpo na kondima.
+1. Mbala moko na sanza, tanga biloko oyo ezali na ba étagère.
+2. Fina « Inventaire », sima « Banda inventaire ».
+3. Mpo na kotanga na papier, fina « Imprimer fiche ya kotanga ».
+4. Koma motango oyo omoni mpo na lot moko na moko. Motane: ekoki te. Orange: eleki.
+5. Na suka, fina « Ndima inventaire ». Stock ekobongisama.
 
-### 14. Inventaire (kotanga stock)
+### 14. Batela ba données na yo: sauvegarde
 
-1. Mbala moko na sanza (to na sanza misato), tanga biloko oyo ezali solo na ba étagère. Kende na « Inventaire », sima « 📋 Banda inventaire ».
-2. Mpo na kotanga na papier : « 🖨 Imprimer fiche ya kotanga ». Soki te, tanga mbala moko na telefone.
-3. Mpo na lot moko moko, koma motango omoni. Application elakisaka mbala moko bokeseni : « ezangi » (motane) to « eleki » (orange). Mosala ebombamaka ata soki okangi application.
-4. Na nsuka, finela « ✓ Ndima inventaire ». Stock ebongisami mpe ba bokeseni ekomami na « Biloko bibimi » na ntina « Bokeseni ya inventaire ».
-5. Compte rendu ezali na « Ba inventaire esili » : imprimer yango to kitisa yango na PDF to na Word.
+1. Ba données na yo ezali na telefone to na ordinateur. Soki appareil ebungi, ba données mpe ebungi.
+2. Mbala moko na poso, fina « Mibongiseli & sauvegarde », sima « Kitisa sauvegarde ».
+3. Tinda fichier oyo na WhatsApp to na e-mail, to bomba yango na clé USB.
+4. Mpo na kozongisa ba données, fina « Zongisa sauvegarde… » mpe pona fichier.
 
-### 15. Mokuse ya WhatsApp, maintenance mpe makebisi
+### 15. Tala ba rapport
 
-1. Na « Ebandeli », « 💬 Mokuse ya WhatsApp » ebongisaka message na ba produit oyo esili, oyo ekosila noki, ba stock oyo ekiti mpe ba masini oyo ebebi. Bongisa yango soki esengeli, sima « Fungola WhatsApp » mpo na kotindela mokonzi.
-2. Koma mokolo ya maintenance oyo ekoya mpo na masini moko moko : ebandeli elakisaka ba maintenance oyo eleki mokolo to oyo ekoya na mikolo 30.
-3. Soki sauvegarde moko te ekitisami banda koleka mikolo 7, likebisi ekobima na ebandeli. Bomba sauvegarde esika mosusu (WhatsApp, clé USB, e-mail).
+1. Fina « Rapports ». Nyonso esalemaka yango moko na biloko bikoti mpe biloko bibimi.
+2. Pona rapport: consommation, biloko oyo bozwi, to biloko bikoti mpe bibimi.
+3. Pona eleko: poso, sanza, sanza misato to mobu.
+4. Mpo na kokitisa, fina « Excel », « 📄 Word » to « 📕 PDF ». Mpo na ko imprimer, fina « 🖨 Imprimer ».
+
+### 16. Sima ya sanza 3: application ekopesa yo ba commande
+
+1. Sima ya sanza 3 ya biloko bikoti mpe bibimi, application eyebi consommation na yo ya katikati.
+2. Na « Ebandeli », carte « Ba commande oyo application ezali kopesa likanisi » elakisi oyo esengeli ko commander.
+3. Fina « Tala likanisi » mpo na kotala ba motango.
+4. Fina « 📝 Sala réquisition ». Mokanda etondisami kala. Bongola ba motango soki esengeli, sima fina « Bomba ».
+
+### 17. Message WhatsApp mpo na mokambi
+
+1. Na « Ebandeli », fina « Mokuse ya WhatsApp ».
+2. Message elakisi ba produit oyo esili, ba stock ya moke mpe ba masini oyo ebebi.
+3. Fina « Fungola WhatsApp » mpe tinda message.
+
+### 18. Kofuta abonnement
+
+1. Mikolo 30 ya liboso ezali ofele. Likolo ya écran elakisi mikolo oyo etikali.
+2. Sima, ezali 5 $ na sanza mpo na sanza 6, sima 10 $ na sanza.
+3. Kofuta sanza ebele ezali na ntalo ya moke: sanza 3 27 $, sanza 6 48 $, sanza 12 84 $, mibu 2 156 $, mibu 4 288 $, mibu 5 300 $.
+4. Fina « Kozwa abonnement » mpe pona ntango.
+5. Futa na Airtel Money na +243 999 870 833.
+6. Tinda na WhatsApp numéro ya transaction oyo ozwi na SMS. Okozwa code.
+7. Koma code yango na « Code d'activation », sima fina « Pelisa ». Code esalaka ata internet ezali te.
+8. Soki abonnement esili, ba données na yo etikalaka. Okoki kaka kotala yango mpe kosala sauvegarde.
+
+### 19. Soki likambo moko ezali
+
+1. Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.
+2. Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.
+3. Osengeli lisalisi? Koma na WhatsApp na +243 999 870 833.
 
 ---
 
 <a id="lua"></a>
-## Mukanda wa dilonga (Tshiluba)
+## Mukanda wa dilonga wa bupele (Tshiluba)
 
 Application mienzibue kudi APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Application eu udi wambuluisha bua kulondesha stock wa clinique : bidi bibuela, bidi bipatuka, matuku a kupita (péremption) ne mashinyi. Londayi bitupa bidi muinshi emu, umue ku umue.
+Mukanda eu udi uleja tshitupa ne tshitupa mua kuenza mudimu ne Stock Clinique RDC. Badilayi tshitupa tshimue tshimue, ne enzayi malu ku malu. Miaku idi munda mua « » mmifunda pa ma bouton anudi nulenga.
 
 ### Mushinga wa abonnement
 
@@ -555,121 +715,161 @@ Matuku 30 a diteta dia patupu. Pashishe, abonnement wa ngondo 1 udi 5 $ mu ngond
 | Bidimu 4 | 288 $ (pa muaba wa 480 $) | −40 % | 6 $ |
 | Bidimu 5 | 300 $ (pa muaba wa 600 $) | −50 % | 5 $ |
 
-### 1. Kubulula application ne kubuela
+### 1. Miaku ya kumanya
 
-1. Musangu wa kumpala, fundayi compte : sungulayi dîna dia utilisateur ne mot de passe, fundayi mot de passe misangu ibidi, pashishe lengayi pa « Funda compte ».
-2. Misangu ikuabo, fundayi dîna dia utilisateur ne mot de passe, pashishe lengayi pa « Buela ».
-3. Bua kukanga application panudi nuya, lengayi pa tshilukalu 🔒 tshidi muulu. Udi ukanga kabidi nkayende panyima pa minite 30 kakuyi mudimu.
-4. Lamayi mot de passe bimpe. Bikala nuenu numupue, bidi bikengela kujimija données ya tshiamu, pashishe kuyipingaja ne sauvegarde.
+1. Kulenga: kutua munu pa écran. Pa ordinateur: kulenga ne souris.
+2. Tshintu: produit wa clinique. Tshilejilu manga, réactif anyi ma gants.
+3. Stock: bungi bua tshintu bushala mu clinique.
+4. Entrée: produit udi ulua mu clinique.
+5. Sortie: produit udi umuka mu stock (mupesha muntu udi usama, muenza nende mudimu, mujimine anyi mupite matuku).
+6. Lot: ma carton adi ne nomba umue ne dituku dimue dia kupita.
+7. Dituku dia kupita: panyima pa dituku edi, kabatshienza kabidi mudimu ne produit to.
+8. Réquisition: mukanda wa kulomba ma produit.
 
-### 2. Kuinstaller application pa ordinateur anyi pa telefone
+### 2. Dituku dionso: malu 4 a bupele
 
-1. Ordinateur anyi telefone Android : bululayi adresse wa application, lengayi pa « 📲 Installer » muulu, pashishe jadikayi. Tshimfuanyi tshidi tshimueneka.
-2. iPhone : bululayi adresse mu Safari, lengayi pa bouton Partager, pashishe « Sur l'écran d'accueil ».
-3. Panyima pa kuinstaller, application udi wenza mudimu nansha kakuyi internet.
+1. Mu dinda, bululayi « Tableau de bord » ne tangilayi bidi ne tshikuna tshikunze.
+2. Produit mulue? Fundayi entrée diakamue.
+3. Produit mumuke? Fundayi sortie diakamue.
+4. Musangu umue ku lumingu, enzayi sauvegarde (tshitupa 14).
 
-### 3. Kusungula muakulu
+### 3. Musangu wa kumpala: fundayi compte wenu
 
-1. Muulu mua écran, sungulayi muakulu : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Application mujima udi ushintulula muakulu.
+1. Bululayi application.
+2. Fundayi dîna dia utilisateur. Tshilejilu: pharmacie.
+3. Fundayi mot de passe, pashishe fundayi kabidi musangu muibidi.
+4. Lengayi pa « Funda compte ».
+5. Fundayi mot de passe pa dibeji ne lamayi dibeji edi muaba mulengele.
 
-### 4. Kusakidila bintu
+### 4. Matuku makuabo: kubuela mu application
 
-1. Tshintu ntshintu tshidi clinique ulama : manga, réactif, consommable, ne bikuabo.
-2. Bua kubika liste mujima wa laboratoire musangu umue : « Réglages & sauvegarde », pashishe « Sakidila liste wa laboratoire ».
-3. Bua kusakidila tshintu tshimue : « Bintu & stock », pashishe « + Tshintu ». Fundayi dîna, unité ne seuil wa dimanyisha (bungi bua ku nshi), pashishe « Lama ».
+1. Fundayi dîna dienu dia utilisateur ne mot de passe.
+2. Lengayi pa « Buela ».
+3. Panudi nuya, lengayi pa tshilukalu 🔒 tshidi muulu. Application udi ukangibua.
+4. Biampa muntu kayi muenze nende mudimu minite 30, udi ukangibua nkayende.
 
-### 5. Kufunda bidi bilua (entrée)
+### 5. Kubika application mu telefone
 
-1. Padi tshintu tshilua, yayi mu « Entrées », pashishe « + Entrée mupia ».
-2. Sungulayi tshintu, fundayi nomba wa lot, dituku dia kuenzibua, dituku dia kupita ne bungi bunudi nupeta.
-3. Lengayi pa « Lama ». Stock udi ubanda nkayende.
+1. Telefone Android anyi ordinateur: lengayi pa « 📲 Installer » muulu, pashishe itabayi.
+2. iPhone: bululayi application mu Safari. Lengayi pa bouton Partager, pashishe « Sur l'écran d'accueil ».
+3. Tshimfuanyi tshidi tshimueneka pa écran. Lengayi patshi bua kubulula application.
+4. Panyima, application udi wenza mudimu nansha kakuyi internet.
 
-### 6. Kufunda bidi bipatuka (sortie)
+### 6. Kushintulula muakulu
 
-1. Padi tshintu tshienza mudimu anyi tshipesha, yayi mu « Sorties », pashishe « − Sortie mupia ».
-2. Sungulayi tshintu : application udi uleja kumpala lot udi upita diakamue.
-3. Fundayi bungi ne bualu (bipesha mubedi, mudimu wa munda, périmé, dijimina…), pashishe « Lama ». Stock udi upueka nkayende.
+1. Muulu mua écran, lengayi pa liste wa miakulu.
+2. Sungulayi muakulu wenu munkatshi mua 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Écran mujima udi ushintulula muakulu.
 
-### 7. Kulondesha matuku a kupita
+### 7. Kusakidila ma produit enu
 
-1. Vert : tshintu tshidi tshipita panyima pa ngondo 3 ne kupita. Bionso bidi bimpe.
-2. Orange : bishale ngondo 3 anyi mikese. Enzayi mudimu ne lot eu kumpala.
-3. Rouge : bishale ngondo 1 anyi mikese. Tangilayi bimpe, enzayi nende mudimu diakamue.
-4. Noir : tshintu tshidi tshipite (périmé). Kanuenji natshi mudimu to ; fundayi sortie ne bualu « Mupite (périmé) ».
-5. Tshitupa « Matuku a kupita » tshidi tshileja lots yonso ku langi.
+1. Lengayi pa « Bintu & stock », pashishe « + Tshintu ».
+2. Fundayi dîna dia produit ne unité (carton, mulangi, kanga…).
+3. Fundayi seuil wa dimanyisha: bungi bukese bua kushiya. Ku nshi kua buobu, application udi unumanyisha.
+4. Lengayi pa « Lama ».
+5. Bua kubika liste mujima wa laboratoire musangu umue: « Réglages & sauvegarde », pashishe « Sakidila liste wa laboratoire ».
 
-### 8. Biamu
+### 8. Produit mulue: fundayi entrée
 
-1. Yayi mu « Biamu », pashishe « + Tshiamu tshipia ». Sungulayi service (laboratoire, dentisterie, maternité…), fundayi dîna, mushindu ne dituku dia dilongolola dilonda.
-2. Bua kufunda mudimu muenza ne tshiamu, lengayi pa « + Midimu yenzibue ».
-3. Muaba wonso udi musungula service (bintu, sorties, biamu, réquisitions), liste udi kabidi ne Urgences, Hospitalisation, Pédiatrie, Bloc opératoire, Médecine interne ne Mpokolo. Bikala service wenu kayiku, sungulayi « Tshikuabo » ne fundayi dîna diende (tshilejilu Ophtalmologie) : neamueneke mu liste misangu ilonda. Nudi mua kuasakidila kumpala mu « Réglages & sauvegarde », mu tshitupa « Ma-service a clinique ».
+1. Lengayi pa « Entrées », pashishe « + Entrée mupia ».
+2. Sungulayi produit.
+3. Fundayi nomba wa lot, dituku dia kuenzibua ne dituku dia kupita. Bidi bifunda pa carton.
+4. Fundayi bungi bunudi nupeta.
+5. Lengayi pa « Lama ». Stock udi ubanda nkayende.
 
-### 9. Kuenza réquisition (dilomba dia bintu)
+### 9. Produit mumuke: fundayi sortie
 
-1. Yayi mu « Réquisitions », pashishe « + Réquisition mupia ».
-2. Fundayi dituku, service, dîna dienu ne muntu udi dilomba ditumibua.
-3. Tshitupa 1 : tuayi tshimanyinu ku bintu bia mu application bidi binukengela ne fundayi bungi bunudi nulomba. Enzayi mudimu ne Keba bua kusangana tshintu lukasa.
-4. Tshitupa 2 : bua tshintu tshidi katshiyi mu application, lengayi pa « + Sakidila tshintu tshikuabo » ne fundayi dîna diatshi, unité ne bungi.
-5. Lengayi pa « Lama ». Réquisition udi upeta nomba (tshilejilu REQ-2026-001).
-6. Mu liste, lengayi pa « 📄 Word » bua fichier unudi mua kushintulula, « 📕 PDF » bua fichier wa kutuma, anyi « 🖨 Imprimer ».
-7. Mukanda udi ne bibanza bia signature wa muntu udi ulomba, wa muntu udi witaba ne wa muntu udi upeta.
+1. Lengayi pa « Sorties », pashishe « − Sortie mupia ».
+2. Sungulayi produit. Application udi wangata kumpala lot udi ujika kumpala.
+3. Fundayi bungi.
+4. Sungulayi bualu: mupesha muntu udi usama, mudimu wa munda, mupite matuku, mujimine…
+5. Lengayi pa « Lama ». Stock udi upueka nkayende.
 
-### 10. Kulama données (sauvegarde)
+### 10. Bikuna bia matuku
 
-1. Données idi ilama mu tshiamu. Musangu umue ku dimingu, yayi mu « Réglages & sauvegarde » ne lengayi pa « Télécharger sauvegarde ».
-2. Lamayi fichier eu muaba udi kakuyi njiwu (clé USB, e-mail).
-3. Bua kupingaja données, anyi bua kuyibika pa tshiamu tshikuabo : « Pingaja sauvegarde… » ne sungulayi fichier.
+1. Tshikuna tshia mabeji: ngondo mipite 3 kumpala kua kujika. Malu onso adi bimpe.
+2. Tshikuna tshia orange: ngondo 3 anyi mishadile. Enzayi mudimu ne lot eu kumpala.
+3. Tshikuna tshikunze: ngondo 1 anyi mishadile. Enzayi nende mudimu lukasa.
+4. Tshikuna tshifiike: mupite matuku. Kanupeshi to. Fundayi sortie ne bualu « Mupite (périmé) ».
+5. Lengayi pa « Matuku a kupita » bua kumona ma lot onso ku bikuna.
 
-### 11. Mibelu
+### 11. Biamu ne ma service
 
-1. Fundayi entrée yonso ne sortie yonso dituku diodi adi.
-2. Tangilayi « Tableau de bord » dinda dionso : udi uleja bintu bidi pa buipi ne kupita ne stock udi mukese menemene.
-3. « Exporter (Excel) » udi upesha fichier bua kuenza rapport.
+1. Lengayi pa « Biamu », pashishe « + Tshiamu tshipia ».
+2. Sungulayi service. Fundayi dîna dia tshiamu, mudiatshi ne dituku dia dilongolola didi dilua.
+3. Bua kufunda mudimu muenza ne tshiamu, lengayi pa « + Midimu yenzibue ».
+4. Service wenu kena mu liste? Sungulayi « Tshikuabo » ne fundayi dîna diende, tshilejilu Ophtalmologie. Neushale mu liste.
+5. Nudi mua kusakidila kabidi ma service enu mu « Réglages & sauvegarde », tshitupa « Ma-service a clinique ».
 
-### 12. Abonnement
+### 12. Kulomba ma produit: réquisition
 
-1. Ku ntuadijilu, application udi wa patupu mu tshikondo tshia diteta. Muulu mua écran mudi muleja matuku adi ashala.
-2. Bua kufuta : lengayi pa « Angata abonnement » (anyi « Pingaja abonnement »), sungulayi formule, pashishe futayi ne Airtel Money (+243 999 870 833).
-3. Mushinga : matuku 30 a patupu, pashishe 5 $ pa ngondo mu ngondo 6 ya kumpala, pashishe 10 $ pa ngondo. Ne dikepesha : ngondo 3 27 $ (−10 %), ngondo 6 48 $ (−20 %), ngondo 12 84 $ (−30 %), bidimu 2 156 $ (−35 %), bidimu 4 288 $ (−40 %), bidimu 5 300 $ (−50 %).
-4. Tumayi kudi mufidi nomba wa transaction unuvua bapete mu SMS (bouton WhatsApp). Yeye neanutumine code d'activation.
-5. Bikayi code eu mu « Code d'activation » ne lengayi pa « Tuadija ». Code udi wenza mudimu nansha kakuyi internet.
-6. Kumpala kua ndekelu, application udi unumanyisha. Bikala abonnement mujike, nudi ne matuku makese ; pashishe, nudi mua anu kutangila, kuimprimer ne kulama sauvegarde, kufikila panudi nupingaja abonnement. Données kayena ijimijibua nansha musangu umue.
+1. Lengayi pa « Réquisitions », pashishe « + Réquisition mupia ».
+2. Fundayi dituku, service, dîna dienu ne muntu udi nulomba.
+3. Tuayi tshimanyinu pa ma produit adi nuswa ne fundayi bungi.
+4. Produit kena mu liste? Lengayi pa « + Sakidila tshintu tshikuabo » ne fundayi dîna diende.
+5. Lengayi pa « Lama ». Réquisition udi upeta nomba.
+6. Lengayi pa « 📄 Word », « 📕 PDF » anyi « 🖨 Imprimer », pashishe bantu batue signature pa mukanda.
 
-### 13. Rapports ne réquisition mulongolola
+### 13. Kubala stock: inventaire
 
-1. Yayi mu « Rapports ». Bionso bidi bibala nkayabi ku entrées ne sorties inuvua nufunde.
-2. Sungulayi rapport : « 📉 Consommation » (bidi bienza mudimu), « 📥 Bintu bipeta » (bidi bifume ku dépôts ne ku bafidi), « ⚖️ Entrées ne sorties » (stock wa ku ntuadijilu, entrées, sorties, stock wa ku ndekelu).
-3. Sungulayi tshikondo : « Dimingu », « Ngondo », « Trimestre » anyi « Tshidimu ». Mabeji ◀ ▶ adi aleja tshikondo tshivua kumpala anyi tshidi tshilonda.
-4. Bua consommation wa service umue, sungulayi service mu liste. Ne « Services yonso », nudi numona kabidi lumu lukese ku service.
-5. Bua entrées ya dépôt umue anyi mufidi umue, munsungulayi mu liste.
-6. « 📝 Réquisition wa ngondo mulongolola » : application udi utangila consommation wa ngondo 3 mijima mipite, ubala tshidimbu pa ngondo ne uleja bungi bua kulomba.
-7. Sungulayi « Clinique mujima (dilomba ku dépôt) » bua kulomba ku dépôt : stock utshidi mua kuenza mudimu udi umbushibua. Anyi sungulayi service bua dilomba diende ku pharmacie.
-8. Lengayi pa « 📝 Funda réquisition » : formulaire udi ubuluka mumane kuuja. Tangilayi bimpe ne shintululayi bungi bikala bikengela, pashishe « Lama » anyi « 🖨 Imprimer ».
-9. Rapport yonso udi utéléchargibua mu « Excel », « 📄 Word » anyi « 📕 PDF », anyi uimprimibua ne « 🖨 Imprimer ».
-10. Panyima pa ngondo 3 ya mudimu, tableau de bord udi uleja « Malomba adi application uleja » : bua tshintu tshionso, bungi bua kulomba budi bubala ne tshidimbu tshia consommation watshi wa ngondo 3 mipite, kumbusha stock utshidi mua kuenza mudimu. Lengayi pa « Mona dileja » bua kutangila, pashishe « 📝 Funda réquisition » bua kujadika.
+1. Musangu umue ku ngondo, balayi bidi pa ma étagère.
+2. Lengayi pa « Inventaire », pashishe « Tuadija inventaire ».
+3. Bua kubala pa dibeji, lengayi pa « Imprimer mukanda wa kubala ».
+4. Fundayi bungi bunudi nusangana bua lot yonso. Tshikunze: bidi bishadile. Orange: bidi bipite.
+5. Ku ndekelu, lengayi pa « Jadika inventaire ». Stock udi ulongolola.
 
-### 14. Inventaire (kubala stock)
+### 14. Kulama ma données enu: sauvegarde
 
-1. Musangu umue ku ngondo (anyi ku trimestre), balayi bidi pa étagères bulelela. Yayi mu « Inventaire », pashishe « 📋 Tuadija inventaire ».
-2. Bua kubala pa dibeji : « 🖨 Imprimer mukanda wa kubala ». Bikalaku, balayi direct ne telefone.
-3. Bua lot yonso, fundayi bungi bunudi nusangana. Application udi uleja diakamue dishilangana : « bipanga » (rouge) anyi « bivule » (orange). Mudimu udi ushala mulama nansha bikalanu nukanga application.
-4. Ku ndekelu, lengayi pa « ✓ Jadika inventaire ». Stock udi ulongolola ne mashilangana adi afundibua mu « Sorties » ne bualu « Dishilangana dia inventaire ».
-5. Lumu lua inventaire ludi mu « Inventaires mijike » : luimprimayi anyi lutéléchargeyi mu PDF anyi mu Word.
+1. Ma données enu adi mu telefone anyi mu ordinateur. Biampa appareil ujimina, ma données adi ajimina pende.
+2. Musangu umue ku lumingu, lengayi pa « Réglages & sauvegarde », pashishe « Télécharger sauvegarde ».
+3. Tumayi fichier eu ku WhatsApp anyi ku e-mail, anyi lamayi ku clé USB.
+4. Bua kupingaja ma données, lengayi pa « Pingaja sauvegarde… » ne sungulayi fichier.
 
-### 15. Lumu lukese lua WhatsApp, dilongolola ne mavuluija
+### 15. Kutangila ma rapport
 
-1. Pa « Tableau de bord », « 💬 Lumu lukese lua WhatsApp » udi ulongolola mukenji ne bintu bipite (périmés), bidi pa buipi ne kupita, stock mukese ne mashinyi manyanguke. Lulongololayi bikala bikengela, pashishe « Bulula WhatsApp » bua kulutuma kudi mukalenge.
-2. Fundayi dituku dia dilongolola dilonda dia tshiamu tshionso : tableau de bord udi uleja dilongolola dishale anyi didi mu matuku 30 alonda.
-3. Bikala kakuena sauvegarde mutéléchargé kubangila matuku 7 ne kupita, divuluija didi dimueneka pa tableau de bord. Lamayi sauvegarde kukuabo (WhatsApp, clé USB, e-mail).
+1. Lengayi pa « Rapports ». Bionso bidi bibalibua nkayabi ne ma entrée ne ma sortie enu.
+2. Sungulayi rapport: consommation, bidi bilue, anyi entrées ne sorties.
+3. Sungulayi tshikondo: lumingu, ngondo, ngondo isatu anyi tshidimu.
+4. Bua kupulula, lengayi pa « Excel », « 📄 Word » anyi « 📕 PDF ». Bua ku imprimer, lengayi pa « 🖨 Imprimer ».
+
+### 16. Panyima pa ngondo 3: application udi unuleja ma commande
+
+1. Panyima pa ngondo 3 ya ma entrée ne ma sortie, application udi umanya consommation wenu wa pankatshi.
+2. Pa « Tableau de bord », carte « Malomba adi application uleja » udi uleja tshia ku commander.
+3. Lengayi pa « Mona dileja » bua kutangila bungi.
+4. Lengayi pa « 📝 Funda réquisition ». Mukanda mmuuzuja kala. Shintululayi bungi biampa bikengela, pashishe lengayi pa « Lama ».
+
+### 17. Message wa WhatsApp bua mulombodi
+
+1. Pa « Tableau de bord », lengayi pa « Lumu lukese lua WhatsApp ».
+2. Message udi uleja ma produit mapite matuku, ma stock makese ne biamu bibole.
+3. Lengayi pa « Bulula WhatsApp » ne tumayi message.
+
+### 18. Kufuta abonnement
+
+1. Matuku 30 a kumpala adi a patupu. Muulu mua écran mudi muleja matuku ashala.
+2. Pashishe, ndi 5 $ pa ngondo mu ngondo 6, pashishe 10 $ pa ngondo.
+3. Kufuta ngondo ya bungi kudi ne mushinga mukese: ngondo 3 27 $, ngondo 6 48 $, ngondo 12 84 $, bidimu 2 156 $, bidimu 4 288 $, bidimu 5 300 $.
+4. Lengayi pa « Angata abonnement » ne sungulayi tshikondo.
+5. Futayi ku Airtel Money ku +243 999 870 833.
+6. Tumayi ku WhatsApp nomba wa transaction unudi nupeta ku SMS. Nenupete code.
+7. Fundayi code eu mu « Code d'activation », pashishe lengayi pa « Tuadija ». Code udi wenza mudimu nansha kakuyi internet.
+8. Biampa abonnement ujika, ma données enu adi ashala. Nudi mua kuatangila ne kuenza sauvegarde.
+
+### 19. Biampa kudi lutatu
+
+1. Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.
+2. Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.
+3. Nudi ne dijinga dia diambuluisha? Fundayi ku WhatsApp ku +243 999 870 833.
 
 ---
 
 <a id="kg"></a>
-## Nzila ya kusadila (Kikongo)
+## Nzila ya pete ya kusadila (Kikongo)
 
 Application me salama na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Application yai ke sadisa na kulandila stock ya clinique : bima yina ke kota, bima yina ke basika, ba kilumbu ya kumana mpi ba masini. Landa ba étape yina kele na nsi, mosi na nima ya yankaka.
+Mukanda yai ke monisa, kitini na kitini, mutindu ya kusadila Stock Clinique RDC. Tanga kitini mosi na mosi, mpi sala ba etape na ndonga. Bangogo yina kele na kati ya « » me sonamaka na ba bouton yina nge ke simba.
 
 ### Ntalu ya abonnement
 
@@ -685,121 +885,161 @@ Bilumbu 30 ya kumeka ya pamba. Na nima, abonnement ya ngonda 1 kele 5 $ na ngond
 | Bamvula 4 | 288 $ (na kisika ya 480 $) | −40 % | 6 $ |
 | Bamvula 5 | 300 $ (na kisika ya 600 $) | −50 % | 5 $ |
 
-### 1. Kuzibula application mpi kukota
+### 1. Bangogo ya kuzaba
 
-1. Mbala ya ntete, sala compte : sola zina ya musadi mpi mot de passe, sonika mot de passe mbala zole, na nima simba « Sala compte ».
-2. Ba mbala ya nkaka, sonika zina ya musadi mpi mot de passe, na nima simba « Kota ».
-3. Sambu na kukanga application kana nge ke kwenda, simba cadenas 🔒 na zulu. Yo ke kangama mpi yo mosi na nima ya minute 30 kukonda kusadila.
-4. Lunda mot de passe mbote. Kana nge me zimbakana yo, nge fwete katula bansangu ya masini, na nima kuvutula yo na sauvegarde.
+1. Kusimba: kutula nlembo na écran. Na ordinateur: kusimba na souris.
+2. Kima: produit ya clinique. Mbandu nkisi, réactif to ba gants.
+3. Stock: ntalu ya kima yina me bikala na clinique.
+4. Entrée: produit yina ke kwiza na clinique.
+5. Sortie: produit yina ke basika na stock (bo me pesa yo na mbefo, bo me sadila yo, yo me vila to yo me mana).
+6. Lot: ba carton yina kele ti numéro mosi mpi kilumbu mosi ya kumana.
+7. Kilumbu ya kumana: na nima ya kilumbu yai, bo fwete sadila produit diaka ve.
+8. Réquisition: mukanda ya kulomba ba produit.
 
-### 2. Kutula application na ordinateur to na telefone
+### 2. Konso kilumbu: mambu 4 ya pete
 
-1. Ordinateur to telefone Android : zibula adresse ya application, simba « 📲 Tula » na zulu, na nima kikisa. Icône mosi ke monika.
-2. iPhone : zibula adresse na Safari, simba bouton Partager, na nima « Sur l'écran d'accueil ».
-3. Na nima ya kutula yo, application ke sala ata internet kele ve.
+1. Na suka-suka, zibula « Lubantiku » mpi tala yina kele na langi ya mbwaki.
+2. Produit me kwiza? Sonika entrée sesepi.
+3. Produit me basika? Sonika sortie sesepi.
+4. Mbala mosi na mposo, sala sauvegarde (kitini 14).
 
-### 3. Kusola ndinga
+### 3. Mbala ya ntete: sala compte na nge
 
-1. Na zulu ya écran, sola ndinga : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Application yonso ke soba ndinga.
+1. Zibula application.
+2. Sonika zina ya musadi. Mbandu: pharmacie.
+3. Sonika mot de passe, na nima sonika yo diaka mbala ya zole.
+4. Simba « Sala compte ».
+5. Sonika mot de passe na papier mpi lunda papier yango na kisika ya kulungama.
 
-### 4. Kuyika bima
+### 4. Bilumbu ya nkaka: kukota na application
 
-1. Kima kele produit yina clinique ke lunda : nkisi, réactif, consommable, mpi bima ya nkaka.
-2. Sambu na kutula liste yonso ya laboratoire na mbala mosi : « Kuyidika & sauvegarde », na nima « Yika liste ya laboratoire ».
-3. Sambu na kuyika kima kaka mosi : « Bima & stock », na nima « + Kima ». Sonika zina, unité mpi minimum ya alerte (ntalu ya nsi), na nima « Lunda ».
+1. Sonika zina na nge ya musadi mpi mot de passe.
+2. Simba « Kota ».
+3. Kana nge ke kwenda, simba cadenas 🔒 na zulu. Application ke kangama.
+4. Kana muntu ve ke sadila yo na minute 30, yo ke kangama yo mosi.
 
-### 5. Kusonika bima yina ke kota (entrée)
+### 5. Kutula application na telefone
 
-1. Kana produit me kwiza, kwenda na « Bima me kota », na nima « + Entrée ya mpa ».
-2. Sola kima, sonika numéro ya lot, kilumbu ya kusalama, kilumbu ya kumana mpi ntalu bo me yamba.
-3. Simba « Lunda ». Stock ke mata yo mosi.
+1. Telefone Android to ordinateur: simba « 📲 Tula » na zulu, na nima ndima.
+2. iPhone: zibula application na Safari. Simba bouton Partager, na nima « Sur l'écran d'accueil ».
+3. Kifwanisu mosi ke monika na écran. Simba yo sambu na kuzibula application.
+4. Na nima, application ke sala ata internet kele ve.
 
-### 6. Kusonika bima yina ke basika (sortie)
+### 6. Kusoba ndinga
 
-1. Kana produit me sadilama to bo me pesa yo, kwenda na « Bima me basika », na nima « − Sortie ya mpa ».
-2. Sola kima : application ke songa ntete lot yina ta mana nswalu kuluta.
-3. Sonika ntalu mpi kikuma (bo me pesa mbevo, kusadila na kati, ntangu me mana, me zimbana…), na nima « Lunda ». Stock ke kulumuka yo mosi.
+1. Na zulu ya écran, simba liste ya bandinga.
+2. Sola ndinga na nge na kati ya 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Écran yonso ke soba ndinga.
 
-### 7. Kutala ba kilumbu ya kumana
+### 7. Kuyika ba produit na nge
 
-1. Vert : produit ta mana na kuluta ngonda 3. Mambu yonso kele mbote.
-2. Orange : ngonda 3 to na nsi me bikala. Sadila lot yai ntete.
-3. Rouge : ngonda 1 to na nsi me bikala. Keba, sadila yo nswalu.
-4. Noir : ntangu ya produit me mana. Sadila yo ve ; sonika sortie na kikuma « Ntangu me mana ».
-5. Onglet « Kumana ntangu » ke songa ba lot yonso na langi ya yo.
+1. Simba « Bima & stock », na nima « + Kima ».
+2. Sonika zina ya produit mpi unité (carton, mbungu, kinini…).
+3. Sonika seuil ya alerte: ntalu ya fioti yina fwete bikala. Na nsi na yo, application ke zabisa nge.
+4. Simba « Lunda ».
+5. Sambu na kutula liste yonso ya laboratoire mbala mosi: « Kuyidika & sauvegarde », na nima « Yika liste ya laboratoire ».
 
-### 8. Bisadilu
+### 8. Produit me kwiza: sonika entrée
 
-1. Kwenda na « Bisadilu », na nima « + Kisadilu ya mpa ». Sola service (laboratoire, dentisterie, maternité…), sonika zina, état mpi kilumbu ya maintenance ya ke kwiza.
-2. Sambu na kusonika kisalu yina me salama na masini, simba « + Bisalu me salama ».
-3. Konso kisika nge ke sola service (bima, ba sortie, bisadilu, ba réquisition), liste kele mpi ti Urgences, Hospitalisation, Pédiatrie, Bloc opératoire, Médecine interne mpi Mangwele. Kana service na nge kele kuna ve, sola « Ya nkaka » mpi sonika zina na yo (mbandu Ophtalmologie) : yo ta monika na liste ba mbala ya nkaka. Nge lenda mpi kuyika yo ntete na « Kuyidika & sauvegarde », na kitini « Ba service ya clinique ».
+1. Simba « Bima me kota », na nima « + Entrée ya mpa ».
+2. Sola produit.
+3. Sonika numéro ya lot, kilumbu ya kusalama mpi kilumbu ya kumana. Bo me sonikaka yo na carton.
+4. Sonika ntalu yina nge me yamba.
+5. Simba « Lunda ». Stock ke mata yo mosi.
 
-### 9. Kusala réquisition (kulomba bima)
+### 9. Produit me basika: sonika sortie
 
-1. Kwenda na « Ba réquisition », na nima « + Réquisition ya mpa ».
-2. Sonika kilumbu, service, zina ya nge mpi muntu yina nge ke tindila kulomba.
-3. Kitini 1 : tula kidimbu na bima ya application yina nge ke zola mpi sonika ntalu yina nge ke lomba. Sadila « Sosa » sambu na kumona kima nswalu.
-4. Kitini 2 : sambu na kima yina kele ve na application, simba « + Yika kima ya nkaka » mpi sonika zina ya yo, unité mpi ntalu.
-5. Simba « Lunda ». Réquisition ke baka numéro (mbandu REQ-2026-001).
-6. Na liste, simba « 📄 Word » sambu na fichier yina nge lenda soba, « 📕 PDF » sambu na fichier ya kutinda, to « 🖨 Imprimer ».
-7. Document kele na ba kisika ya signature ya muntu ke lomba, ya muntu ke kikisa mpi ya muntu ke yamba.
+1. Simba « Bima me basika », na nima « − Sortie ya mpa ».
+2. Sola produit. Application ke baka ntete lot yina ke mana nswalu.
+3. Sonika ntalu.
+4. Sola kikuma: bo me pesa na mbefo, kusadila na kati, me mana, me vila…
+5. Simba « Lunda ». Stock ke kulumuka yo mosi.
 
-### 10. Kubaka sauvegarde ya bansangu
+### 10. Balangi ya bilumbu
 
-1. Bansangu ke lundama na masini. Mbala mosi na mposo, kwenda na « Kuyidika & sauvegarde » mpi simba « Baka sauvegarde ».
-2. Lunda fichier yai na kisika ya mbote (clé USB, e-mail).
-3. Sambu na kuvutula bansangu, to kutula yo na masini ya nkaka : « Vutula sauvegarde… » mpi sola fichier.
+1. Langi ya matiti: kuluta ngonda 3 na ntwala ya kumana. Mambu yonso kele mbote.
+2. Langi ya orange: ngonda 3 to na nsi. Sadila lot yai ntete.
+3. Langi ya mbwaki: ngonda 1 to na nsi. Sadila yo nswalu.
+4. Langi ya ndombe: me mana. Kupesa yo ve. Sonika sortie ti kikuma « Ntangu me mana ».
+5. Simba « Kumana ntangu » sambu na kumona ba lot yonso na balangi.
 
-### 11. Ndongisila
+### 11. Bisadilu mpi ba service
 
-1. Sonika konso entrée mpi konso sortie kilumbu yina yo me salama.
-2. Tala « Lubantiku » konso suka : yo ke songa ba produit yina ta mana mpi ba stock yina me kulumuka mingi.
-3. « Basisa (Excel) » ke pesa fichier sambu na kusala rapport.
+1. Simba « Bisadilu », na nima « + Kisadilu ya mpa ».
+2. Sola service. Sonika zina ya masini, mutindu yo kele mpi kilumbu ya kuyidika yo ke kwiza.
+3. Sambu na kusonika kisalu yina bo me sala ti masini, simba « + Bisalu me salama ».
+4. Service na nge kele ve na liste? Sola « Ya nkaka » mpi sonika zina na yo, mbandu Ophtalmologie. Yo ta bikala na liste.
+5. Nge lenda mpi kuyika ba service na nge na « Kuyidika & sauvegarde », kitini « Ba service ya clinique ».
 
-### 12. Abonnement
+### 12. Kulomba ba produit: réquisition
 
-1. Na kubanda, application kele ya pamba na ntangu ya kumeka. Zulu ya écran ke songa bilumbu ikwa me bikala.
-2. Sambu na kufuta : simba « Baka abonnement » (to « Futa abonnement diaka »), sola formule, na nima futa na Airtel Money (+243 999 870 833).
-3. Ntalu ya mbongo : bilumbu 30 ya pamba, na nima 5 $ konso ngonda na ngonda 6 ya ntete, na nima 10 $ konso ngonda. Ti kukulumusa : ngonda 3 27 $ (−10 %), ngonda 6 48 $ (−20 %), ngonda 12 84 $ (−30 %), bamvula 2 156 $ (−35 %), bamvula 4 288 $ (−40 %), bamvula 5 300 $ (−50 %).
-4. Tinda na fournisseur numéro ya transaction yina nge me baka na SMS (bouton WhatsApp). Yandi ta tindila nge code d'activation.
-5. Tula code yai na « Code d'activation » mpi simba « Bandisa ». Code ke sala ata internet kele ve.
-6. Ntete ya nsuka, application ke zabisa nge. Kana abonnement me mana, nge kele diaka na bilumbu fioti ; na nima, bo lenda kaka tala, imprimer mpi baka sauvegarde, tii nge futa diaka. Bansangu ke katulama ata fioti ve.
+1. Simba « Ba réquisition », na nima « + Réquisition ya mpa ».
+2. Sonika kilumbu, service, zina na nge mpi muntu yina nge ke lomba.
+3. Tula kidimbu na ba produit yina nge ke zola mpi sonika ntalu.
+4. Produit kele ve na liste? Simba « + Yika kima ya nkaka » mpi sonika zina na yo.
+5. Simba « Lunda ». Réquisition ke baka numéro.
+6. Simba « 📄 Word », « 📕 PDF » to « 🖨 Imprimer », na nima bantu ba signer mukanda.
 
-### 13. Ba rapport mpi réquisition yina application ke songa
+### 13. Kutanga stock: inventaire
 
-1. Kwenda na « Ba rapport ». Yonso ke tangama yo mosi na kutadila ba entrée mpi ba sortie yina nge me sonika.
-2. Sola rapport : « 📉 Kusadila » (bima yina me sadilama), « 📥 Bima bo me yamba » (bima yina me kwiza na ba dépôt mpi ba fournisseur), « ⚖️ Bima me kota mpi me basika » (stock na kubanda, ba entrée, ba sortie, stock na nsuka).
-3. Sola période : « Mposo », « Ngonda », « Ngonda tatu » to « Mvula ». Ba flèche ◀ ▶ ke songa période ya ntete to ya nima.
-4. Sambu na kusadila ya service kaka mosi, sola service na liste. Na « Ba service yonso », nge ke mona mpi résumé na konso service.
-5. Sambu na ba entrée ya dépôt to fournisseur kaka mosi, sola yo na liste.
-6. « 📝 Réquisition ya ngonda (proposition) » : application ke tala kusadila ya ngonda 3 ya nsuka yina me mana mvimba, ke tanga moyenne na ngonda mpi ke songa ntalu ya kulomba.
-7. Sola « Clinique yonso (commande na dépôt) » sambu na kulomba na dépôt : stock yina lenda sadilama diaka ke katulama. To sola service mosi sambu na kulomba ya yo na pharmacie.
-8. Simba « 📝 Sala réquisition » : formulaire ke zibuka dezia ya kufuluka. Tala mpi soba ba ntalu kana mfunu kele, na nima « Lunda » to « 🖨 Imprimer ».
-9. Konso rapport ke bakama na « Excel », « 📄 Word » to « 📕 PDF », to ke basika na papie na « 🖨 Imprimer ».
-10. Na nima ya ngonda 3 ya kusadila, Lubantiku ke songa « Ba commande yina application ke songa » : sambu na konso produit, ntalu ya kulomba ke tangama na moyenne ya kusadila na yo ya ngonda 3 ya nsuka, kukatula stock yina lenda sadilama diaka. Simba « Tala proposition » sambu na kutala, na nima « 📝 Sala réquisition » sambu na kukikisa.
+1. Mbala mosi na ngonda, tanga bima yina kele na ba étagère.
+2. Simba « Inventaire », na nima « Banda inventaire ».
+3. Sambu na kutanga na papier, simba « Imprimer fiche ya kutanga ».
+4. Sonika ntalu yina nge me mona sambu na konso lot. Mbwaki: yo me kulumuka. Orange: yo me luta.
+5. Na nsuka, simba « Kikisa inventaire ». Stock ke yidika.
 
-### 14. Inventaire (kutanga stock)
+### 14. Kulunda ba données na nge: sauvegarde
 
-1. Mbala mosi na ngonda (to na ngonda tatu), tanga bima yina kele kibeni na ba étagère. Kwenda na « Inventaire », na nima « 📋 Banda inventaire ».
-2. Sambu na kutanga na papie : « 🖨 Imprimer fiche ya kutanga ». Kana ve, tanga kaka na telefone.
-3. Sambu na konso lot, sonika ntalu yina nge me mona. Application ke songa écart na mbala mosi : « ke konda » (rouge) to « me luta » (orange). Kisalu ke lundama ata nge me kanga application.
-4. Na nsuka, simba « ✓ Kikisa inventaire ». Stock ke sungikama mpi ba écart ke sonikama na « Bima me basika » na kikuma « Écart ya inventaire ».
-5. Rapport kele na « Ba inventaire me mana » : imprimer yo to baka yo na PDF to na Word.
+1. Ba données na nge kele na telefone to na ordinateur. Kana appareil me vila, ba données mpi ke vila.
+2. Mbala mosi na mposo, simba « Kuyidika & sauvegarde », na nima « Baka sauvegarde ».
+3. Tinda fichier yai na WhatsApp to na e-mail, to lunda yo na clé USB.
+4. Sambu na kuvutula ba données, simba « Vutula sauvegarde… » mpi sola fichier.
 
-### 15. Résumé ya WhatsApp, maintenance mpi ba nsangu ya kuyibusa
+### 15. Kutala ba rapport
 
-1. Na « Lubantiku », « 💬 Résumé ya WhatsApp » ke yidika nsangu na ba produit yina ntangu me mana, yina ta mana ntama ve, ba stock me kulumuka mpi ba masini me beba. Sungika yo kana mfunu kele, na nima « Zibula WhatsApp » sambu na kutinda yo na mfumu.
-2. Sonika kilumbu ya maintenance ya ke kwiza ya konso masini : Lubantiku ke songa ba maintenance yina me luta ntangu to yina kele na bilumbu 30 ke kwiza.
-3. Kana sauvegarde ata mosi ve me bakama banda kuluta bilumbu 7, nsangu ya kuyibusa ke monika na Lubantiku. Lunda sauvegarde na kisika ya nkaka (WhatsApp, clé USB, e-mail).
+1. Simba « Ba rapport ». Yonso ke salama yo mosi ti ba entrée mpi ba sortie na nge.
+2. Sola rapport: consommation, bima yina me kota, to entrées mpi sorties.
+3. Sola ntangu: mposo, ngonda, ngonda tatu to mvula.
+4. Sambu na kukulumusa, simba « Excel », « 📄 Word » to « 📕 PDF ». Sambu na ku imprimer, simba « 🖨 Imprimer ».
+
+### 16. Na nima ya ngonda 3: application ke pesa nge ba commande
+
+1. Na nima ya ngonda 3 ya ba entrée mpi ba sortie, application ke zaba consommation na nge ya kati-kati.
+2. Na « Lubantiku », carte « Ba commande yina application ke songa » ke monisa yina fwete commander.
+3. Simba « Tala proposition » sambu na kutala bantalu.
+4. Simba « 📝 Sala réquisition ». Mukanda me fuluka dezia. Soba bantalu kana yo kele mfunu, na nima simba « Lunda ».
+
+### 17. Message ya WhatsApp sambu na mfumu
+
+1. Na « Lubantiku », simba « Résumé ya WhatsApp ».
+2. Message ke monisa ba produit yina me mana, ba stock ya fioti mpi bamasini yina me bebisama.
+3. Simba « Zibula WhatsApp » mpi tinda message.
+
+### 18. Kufuta abonnement
+
+1. Bilumbu 30 ya ntete kele ya pamba. Zulu ya écran ke monisa bilumbu yina me bikala.
+2. Na nima, yo kele 5 $ konso ngonda na ngonda 6, na nima 10 $ konso ngonda.
+3. Kufuta ngonda mingi ke kulumusa ntalu: ngonda 3 27 $, ngonda 6 48 $, ngonda 12 84 $, bamvula 2 156 $, bamvula 4 288 $, bamvula 5 300 $.
+4. Simba « Baka abonnement » mpi sola ntangu.
+5. Futa na Airtel Money na +243 999 870 833.
+6. Tinda na WhatsApp numéro ya transaction yina nge me baka na SMS. Nge ta baka code.
+7. Sonika code yango na « Code d'activation », na nima simba « Bandisa ». Code ke sala ata internet kele ve.
+8. Kana abonnement me mana, ba données na nge ke bikala. Nge lenda kaka kutala yo mpi kusala sauvegarde.
+
+### 19. Kana mpasi mosi kele
+
+1. Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.
+2. Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.
+3. Nge ke zola lusadisu? Sonika na WhatsApp na +243 999 870 833.
 
 ---
 
 <a id="es"></a>
-## Guía de uso (Español)
+## Guía sencilla (Español)
 
 Aplicación creada por APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Esta aplicación ayuda a controlar el stock de la clínica: lo que entra, lo que sale, las fechas de vencimiento y los aparatos. Siga los pasos de abajo, en orden.
+Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte cada vez y haga los pasos en orden. Las palabras entre « » están escritas en los botones que debe tocar.
 
 ### Precios de la suscripción
 
@@ -815,121 +1055,161 @@ Esta aplicación ayuda a controlar el stock de la clínica: lo que entra, lo que
 | 4 años | 288 $ (en lugar de 480 $) | −40 % | 6 $ |
 | 5 años | 300 $ (en lugar de 600 $) | −50 % | 5 $ |
 
-### 1. Abrir la aplicación e iniciar sesión
+### 1. Palabras que hay que conocer
 
-1. La primera vez, cree la cuenta: elija un nombre de usuario y una contraseña, escriba la contraseña dos veces y luego toque «Crear la cuenta».
-2. Las veces siguientes, escriba el nombre de usuario y la contraseña y luego toque «Iniciar sesión».
-3. Para cerrar la aplicación cuando se vaya, toque el candado 🔒 de arriba. También se cierra sola después de 30 minutos sin uso.
-4. Guarde bien la contraseña. Si la olvida, hay que borrar los datos del aparato y luego recuperarlos con una copia de seguridad.
+1. Tocar: apretar la pantalla con el dedo. En un ordenador: hacer clic con el ratón.
+2. Artículo: un producto de la clínica. Por ejemplo un medicamento, un reactivo o guantes.
+3. Stock: la cantidad de un artículo que queda en la clínica.
+4. Entrada: un producto que llega a la clínica.
+5. Salida: un producto que sale del stock (dado a un paciente, usado, perdido o caducado).
+6. Lote: cajas con el mismo número y la misma fecha de fin.
+7. Fecha de caducidad: después de esta fecha, el producto ya no se debe usar.
+8. Requisición: una hoja para pedir productos.
 
-### 2. Instalar la aplicación en la computadora o el teléfono
+### 2. Cada día: 4 gestos sencillos
 
-1. Computadora o teléfono Android: abra la dirección de la aplicación, toque «📲 Instalar» arriba y luego confirme. Aparece un icono.
-2. iPhone: abra la dirección en Safari, toque el botón Compartir y luego «Agregar a inicio».
-3. Después de la instalación, la aplicación funciona incluso sin internet.
+1. Por la mañana, abra « Panel » y mire lo que está en rojo.
+2. ¿Llega un producto? Registre la entrada enseguida.
+3. ¿Sale un producto? Registre la salida enseguida.
+4. Una vez por semana, haga una copia de seguridad (parte 14).
 
-### 3. Elegir el idioma
+### 3. La primera vez: crear su cuenta
 
-1. En la parte superior de la pantalla, elija el idioma: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Toda la aplicación cambia de idioma.
+1. Abra la aplicación.
+2. Escriba un nombre de usuario. Ejemplo: farmacia.
+3. Escriba una contraseña y luego escríbala una segunda vez.
+4. Toque « Crear la cuenta ».
+5. Anote la contraseña en un papel y guárdelo en un lugar seguro.
 
-### 4. Agregar los artículos
+### 4. Los demás días: entrar en la aplicación
 
-1. Un artículo es un producto que la clínica guarda: medicamento, reactivo, consumible, etc.
-2. Para cargar toda la lista del laboratorio de una vez: «Ajustes y copia de seguridad» y luego «Agregar la lista del laboratorio».
-3. Para agregar un solo artículo: «Artículos y stock» y luego «+ Artículo». Escriba el nombre, la unidad y el umbral de alerta (la cantidad mínima) y luego «Guardar».
+1. Escriba su nombre de usuario y su contraseña.
+2. Toque « Iniciar sesión ».
+3. Cuando se vaya, toque el candado 🔒 arriba. La aplicación se cierra.
+4. Si nadie la usa durante 30 minutos, se cierra sola.
 
-### 5. Registrar lo que llega (entrada)
+### 5. Poner la aplicación en el teléfono
 
-1. Cuando llega un producto, vaya a «Entradas» y luego a «+ Nueva entrada».
-2. Elija el artículo y escriba el número de lote, la fecha de fabricación, la fecha de vencimiento y la cantidad recibida.
-3. Toque «Guardar». El stock aumenta solo.
+1. Teléfono Android u ordenador: toque « 📲 Instalar » arriba y acepte.
+2. iPhone: abra la aplicación en Safari. Toque el botón Compartir y luego « Añadir a pantalla de inicio ».
+3. Aparece un icono en la pantalla. Tóquelo para abrir la aplicación.
+4. Después, la aplicación funciona incluso sin internet.
 
-### 6. Registrar lo que sale (salida)
+### 6. Cambiar el idioma
 
-1. Cuando un producto se usa o se entrega, vaya a «Salidas» y luego a «− Nueva salida».
-2. Elija el artículo: la aplicación propone primero el lote que vence antes.
-3. Escriba la cantidad y el motivo (entregado al paciente, uso interno, vencido, pérdida…) y luego «Guardar». El stock disminuye solo.
+1. Arriba en la pantalla, toque la lista de idiomas.
+2. Elija su idioma entre los 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Toda la pantalla cambia de idioma.
 
-### 7. Vigilar las fechas de vencimiento
+### 7. Añadir sus productos
 
-1. Verde: el producto vence en más de 3 meses. Todo va bien.
-2. Naranja: quedan 3 meses o menos. Use este lote primero.
-3. Rojo: queda 1 mes o menos. Atención, hay que usarlo enseguida.
-4. Negro: el producto está vencido. No lo use; registre una salida con el motivo «Vencido».
-5. La pestaña «Vencimientos» muestra todos los lotes por color.
+1. Toque « Artículos y stock » y luego « + Artículo ».
+2. Escriba el nombre del producto y la unidad (caja, frasco, comprimido…).
+3. Escriba el umbral de alerta: la cantidad más pequeña que hay que guardar. Por debajo, la aplicación le avisa.
+4. Toque « Guardar ».
+5. Para poner de una vez toda la lista del laboratorio: « Ajustes y copia de seguridad » y luego « Agregar la lista del laboratorio ».
 
-### 8. Los equipos
+### 8. Llega un producto: registrar una entrada
 
-1. Vaya a «Equipos» y luego a «+ Nuevo equipo». Elija el servicio (laboratorio, odontología, maternidad…) y escriba el nombre, el estado y la fecha del próximo mantenimiento.
-2. Para anotar el trabajo hecho con un aparato, toque «+ Procedimientos realizados».
-3. Dondequiera que se elige un servicio (artículos, salidas, equipos, requisiciones), la lista también incluye Urgencias, Hospitalización, Pediatría, Quirófano, Medicina interna y Vacunación. Si su servicio no está, elija «Otro» y escriba su nombre (por ejemplo Oftalmología): aparecerá en la lista las veces siguientes. También puede agregarlos de antemano en «Ajustes y copia de seguridad», en la parte «Servicios de la clínica».
+1. Toque « Entradas » y luego « + Nueva entrada ».
+2. Elija el producto.
+3. Escriba el número de lote, la fecha de fabricación y la fecha de caducidad. Están escritos en la caja.
+4. Escriba la cantidad recibida.
+5. Toque « Guardar ». El stock sube solo.
 
-### 9. Hacer una requisición (pedido de artículos)
+### 9. Sale un producto: registrar una salida
 
-1. Vaya a «Requisiciones» y luego a «+ Nueva requisición».
-2. Escriba la fecha, el servicio, su nombre y a quién va dirigido el pedido.
-3. Parte 1: marque los artículos de la aplicación que necesita y escriba la cantidad solicitada. Use la búsqueda para encontrar un artículo rápido.
-4. Parte 2: para un artículo que no está en la aplicación, toque «+ Agregar otro artículo» y escriba su nombre, la unidad y la cantidad.
-5. Toque «Guardar». La requisición recibe un número (por ejemplo REQ-2026-001).
-6. En la lista, toque «📄 Word» para un archivo que puede modificar, «📕 PDF» para un archivo para enviar, o «🖨 Imprimir».
-7. El documento tiene casillas para la firma de la persona que pide, la que aprueba y la que recibe.
+1. Toque « Salidas » y luego « − Nueva salida ».
+2. Elija el producto. La aplicación toma primero el lote que caduca antes.
+3. Escriba la cantidad.
+4. Elija el motivo: dado al paciente, uso interno, caducado, pérdida…
+5. Toque « Guardar ». El stock baja solo.
 
-### 10. Hacer copias de seguridad de los datos
+### 10. Los colores de las fechas
 
-1. Los datos se guardan en el aparato. Una vez por semana, vaya a «Ajustes y copia de seguridad» y toque «Descargar una copia de seguridad».
-2. Guarde ese archivo en un lugar seguro (memoria USB, correo electrónico).
-3. Para recuperar los datos, o para copiarlos en otro aparato: «Restaurar una copia de seguridad…» y elija el archivo.
+1. Verde: más de 3 meses antes del fin. Todo va bien.
+2. Naranja: 3 meses o menos. Use este lote primero.
+3. Rojo: 1 mes o menos. Úselo pronto.
+4. Negro: caducado. No lo dé. Registre una salida con el motivo « Vencido ».
+5. Toque « Vencimientos » para ver todos los lotes por color.
 
-### 11. Consejos
+### 11. Los aparatos y los servicios
 
-1. Registre cada entrada y cada salida el mismo día.
-2. Mire el «Panel» cada mañana: muestra los productos que van a vencer y los stocks demasiado bajos.
-3. «Exportar (Excel)» da un archivo para hacer un informe.
+1. Toque « Equipos » y luego « + Nuevo equipo ».
+2. Elija el servicio. Escriba el nombre del aparato, su estado y la fecha del próximo mantenimiento.
+3. Para anotar el trabajo hecho con el aparato, toque « + Procedimientos realizados ».
+4. ¿Su servicio no está en la lista? Elija « Otro » y escriba su nombre, por ejemplo Oftalmología. Quedará en la lista.
+5. También puede añadir sus servicios en « Ajustes y copia de seguridad », parte « Servicios de la clínica ».
 
-### 12. La suscripción
+### 12. Pedir productos: la requisición
 
-1. Al principio, la aplicación es gratuita durante un período de prueba. La parte superior de la pantalla muestra cuántos días quedan.
-2. Para pagar: toque «Suscribirse» (o «Renovar la suscripción»), elija el plan y luego pague con Airtel Money (+243 999 870 833).
-3. Precio: 30 días gratis, luego 5 $ al mes durante los 6 primeros meses y después 10 $ al mes. Con descuento: 3 meses 27 $ (−10 %), 6 meses 48 $ (−20 %), 12 meses 84 $ (−30 %), 2 años 156 $ (−35 %), 4 años 288 $ (−40 %), 5 años 300 $ (−50 %).
-4. Envíe al proveedor el número de transacción recibido por SMS (botón WhatsApp). Él le envía un código de activación.
-5. Pegue ese código en «Código de activación» y toque «Activar». El código funciona incluso sin internet.
-6. Antes del final, la aplicación le avisa. Si la suscripción termina, todavía tiene algunos días; después solo se puede consultar, imprimir y hacer copias de seguridad, hasta la renovación. Los datos nunca se borran.
+1. Toque « Requisiciones » y luego « + Nueva requisición ».
+2. Escriba la fecha, el servicio, su nombre y la persona a quien pide.
+3. Marque los productos que necesita y escriba la cantidad.
+4. ¿Un producto no está en la lista? Toque « + Agregar otro artículo » y escriba su nombre.
+5. Toque « Guardar ». La requisición recibe un número.
+6. Toque « 📄 Word », « 📕 PDF » o « 🖨 Imprimir », y haga firmar la hoja.
 
-### 13. Los informes y la requisición propuesta
+### 13. Contar el stock: el inventario
 
-1. Vaya a «Informes». Todo se calcula solo a partir de las entradas y salidas que usted registró.
-2. Elija el informe: «📉 Consumo» (lo que se usó), «📥 Entradas recibidas» (lo que llegó de los depósitos y proveedores), «⚖️ Entradas y salidas» (stock inicial, entradas, salidas, stock final).
-3. Elija el período: «Semana», «Mes», «Trimestre» o «Año». Las flechas ◀ ▶ muestran el período anterior o el siguiente.
-4. Para el consumo de un solo servicio, elija el servicio en la lista. Con «Todos los servicios», también ve un resumen por servicio.
-5. Para las entradas de un solo depósito o proveedor, elíjalo en la lista.
-6. «📝 Requisición mensual propuesta»: la aplicación mira el consumo de los 3 últimos meses completos, calcula el promedio por mes y propone la cantidad a pedir.
-7. Elija «Toda la clínica (pedido al depósito)» para pedir al depósito: se descuenta el stock todavía utilizable. O elija un servicio para su pedido a la farmacia.
-8. Toque «📝 Crear la requisición»: el formulario se abre ya lleno. Verifique y cambie las cantidades si hace falta, y luego «Guardar» o «🖨 Imprimir».
-9. Cada informe se descarga en «Excel», «📄 Word» o «📕 PDF», o se imprime con «🖨 Imprimir».
-10. Después de 3 meses de uso, el panel muestra «Pedidos propuestos por la aplicación»: para cada producto, la cantidad que pedir se calcula según su consumo medio de los últimos 3 meses, menos el stock aún utilizable. Toque «Ver la propuesta» para revisarla y luego «📝 Crear la requisición» para validarla.
+1. Una vez al mes, cuente lo que hay en los estantes.
+2. Toque « Inventario » y luego « Iniciar un inventario ».
+3. Para contar en papel, toque « Imprimir la hoja de conteo ».
+4. Escriba la cantidad encontrada para cada lote. Rojo: falta. Naranja: sobra.
+5. Al final, toque « Validar el inventario ». El stock se corrige.
 
-### 14. El inventario (contar el stock)
+### 14. Guardar sus datos: la copia de seguridad
 
-1. Una vez al mes (o al trimestre), cuente lo que realmente hay en los estantes. Vaya a «Inventario» y luego a «📋 Iniciar un inventario».
-2. Para contar en papel: «🖨 Imprimir la hoja de conteo». Si no, cuente directamente con el teléfono.
-3. Para cada lote, escriba la cantidad encontrada. La aplicación muestra enseguida la diferencia: «faltante» (rojo) o «sobrante» (naranja). El trabajo se guarda aunque cierre la aplicación.
-4. Al final, toque «✓ Validar el inventario». El stock se corrige y las diferencias se registran en «Salidas» con el motivo «Diferencia de inventario».
-5. El informe se encuentra en «Inventarios terminados»: imprímalo o descárguelo en PDF o en Word.
+1. Sus datos están en el teléfono o el ordenador. Si el aparato se pierde, los datos también.
+2. Una vez por semana, toque « Ajustes y copia de seguridad » y luego « Descargar una copia de seguridad ».
+3. Envíe este archivo por WhatsApp o por correo, o guárdelo en una memoria USB.
+4. Para recuperar los datos, toque « Restaurar una copia de seguridad… » y elija el archivo.
 
-### 15. Resumen por WhatsApp, mantenimiento y recordatorios
+### 15. Ver los informes
 
-1. En el «Panel», «💬 Resumen por WhatsApp» prepara un mensaje con los productos vencidos, los que vencen pronto, los stocks bajos y los aparatos averiados. Corríjalo si hace falta y luego toque «Abrir WhatsApp» para enviarlo al responsable.
-2. Escriba la fecha del próximo mantenimiento de cada aparato: el panel muestra los mantenimientos atrasados o de los próximos 30 días.
-3. Si no se ha descargado ninguna copia de seguridad desde hace más de 7 días, aparece un recordatorio en el panel. Guarde la copia de seguridad en otro lugar (WhatsApp, memoria USB, correo electrónico).
+1. Toque « Informes ». Todo se calcula solo con sus entradas y salidas.
+2. Elija el informe: consumo, entradas recibidas, o entradas y salidas.
+3. Elija el periodo: semana, mes, trimestre o año.
+4. Para descargar, toque « Excel », « 📄 Word » o « 📕 PDF ». Para imprimir, toque « 🖨 Imprimir ».
+
+### 16. Después de 3 meses: la aplicación propone sus pedidos
+
+1. Después de 3 meses de entradas y salidas, la aplicación conoce su consumo medio.
+2. En « Panel », la tarjeta « Pedidos propuestos por la aplicación » muestra lo que hay que pedir.
+3. Toque « Ver la propuesta » para revisar las cantidades.
+4. Toque « 📝 Crear la requisición ». La hoja ya está rellena. Cambie las cantidades si hace falta y toque « Guardar ».
+
+### 17. El mensaje de WhatsApp para el responsable
+
+1. En « Panel », toque « Resumen por WhatsApp ».
+2. El mensaje indica los productos caducados, el stock bajo y los aparatos averiados.
+3. Toque « Abrir WhatsApp » y envíe el mensaje.
+
+### 18. Pagar la suscripción
+
+1. Los 30 primeros días son gratis. La parte de arriba de la pantalla muestra los días que quedan.
+2. Después, cuesta 5 $ al mes durante 6 meses y luego 10 $ al mes.
+3. Pagar varios meses cuesta menos: 3 meses 27 $, 6 meses 48 $, 12 meses 84 $, 2 años 156 $, 4 años 288 $, 5 años 300 $.
+4. Toque « Suscribirse » y elija la duración.
+5. Pague por Airtel Money al +243 999 870 833.
+6. Envíe por WhatsApp el número de transacción recibido por SMS. Recibirá un código.
+7. Escriba este código en « Código de activación » y toque « Activar ». El código funciona sin internet.
+8. Si la suscripción termina, sus datos se quedan. Puede seguir viéndolos y guardándolos.
+
+### 19. Si hay un problema
+
+1. Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.
+2. Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.
+3. ¿Necesita ayuda? Escriba por WhatsApp al +243 999 870 833.
 
 ---
 
 <a id="hi"></a>
-## उपयोग गाइड (हिन्दी)
+## आसान गाइड (हिन्दी)
 
 ऐप APSA द्वारा बनाया गया — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-यह ऐप क्लिनिक के स्टॉक पर नज़र रखने में मदद करता है: क्या आया, क्या निकला, एक्सपायरी की तारीखें और मशीनें। नीचे दिए चरण क्रम से पूरे करें।
+यह गाइड कदम-दर-कदम बताती है कि Stock Clinique RDC का उपयोग कैसे करें। एक बार में एक भाग पढ़ें और कदम क्रम से करें। “ ” के अंदर लिखे शब्द उन बटनों पर लिखे हैं जिन्हें आप दबाते हैं।
 
 ### सदस्यता की कीमतें
 
@@ -945,121 +1225,161 @@ Esta aplicación ayuda a controlar el stock de la clínica: lo que entra, lo que
 | 4 साल | 288 $ (के बजाय 480 $) | −40 % | 6 $ |
 | 5 साल | 300 $ (के बजाय 600 $) | −50 % | 5 $ |
 
-### 1. ऐप खोलें और लॉग इन करें
+### 1. जानने लायक शब्द
 
-1. पहली बार खाता बनाएँ: एक यूज़रनेम और पासवर्ड चुनें, पासवर्ड दो बार लिखें, फिर « खाता बनाएँ » छुएँ।
-2. अगली बार से यूज़रनेम और पासवर्ड लिखें, फिर « लॉग इन करें » छुएँ।
-3. जाते समय ऐप बंद करने के लिए ऊपर ताले 🔒 को छुएँ। 30 मिनट तक इस्तेमाल न होने पर यह अपने-आप भी बंद हो जाता है।
-4. पासवर्ड संभालकर रखें। अगर भूल जाएँ, तो डिवाइस का डेटा मिटाना होगा और फिर बैकअप से वापस लाना होगा।
+1. दबाना: उंगली से स्क्रीन को छूना। कंप्यूटर पर: माउस से क्लिक करना।
+2. आइटम: क्लिनिक का कोई सामान। जैसे दवा, रीएजेंट या दस्ताने।
+3. स्टॉक: क्लिनिक में किसी आइटम की बची हुई मात्रा।
+4. प्राप्ति: क्लिनिक में आने वाला सामान।
+5. निकासी: स्टॉक से जाने वाला सामान (मरीज़ को दिया, इस्तेमाल हुआ, खो गया या एक्सपायर हो गया)।
+6. बैच: एक ही नंबर और एक ही अंतिम तारीख वाले डिब्बे।
+7. एक्सपायरी तारीख: इस तारीख के बाद सामान का उपयोग नहीं करना चाहिए।
+8. माँग-पत्र: सामान माँगने का एक कागज़।
 
-### 2. ऐप को कंप्यूटर या फ़ोन पर इंस्टॉल करें
+### 2. हर दिन: 4 आसान काम
 
-1. कंप्यूटर या Android फ़ोन: ऐप का पता खोलें, ऊपर « 📲 इंस्टॉल करें » छुएँ, फिर पुष्टि करें। एक आइकन दिखेगा।
-2. iPhone: पता Safari में खोलें, शेयर बटन छुएँ, फिर « होम स्क्रीन पर जोड़ें »।
-3. इंस्टॉल होने के बाद ऐप बिना इंटरनेट भी चलता है।
+1. सुबह “डैशबोर्ड” खोलें और देखें कि क्या लाल है।
+2. सामान आया? तुरंत प्राप्ति दर्ज करें।
+3. सामान गया? तुरंत निकासी दर्ज करें।
+4. हफ़्ते में एक बार बैकअप बनाएँ (भाग 14)।
 
-### 3. भाषा चुनें
+### 3. पहली बार: अपना खाता बनाएँ
 
-1. स्क्रीन के ऊपर भाषा चुनें: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof। पूरा ऐप उस भाषा में बदल जाता है।
+1. ऐप खोलें।
+2. एक उपयोगकर्ता नाम लिखें। उदाहरण: pharmacie।
+3. एक पासवर्ड लिखें, फिर उसे दूसरी बार लिखें।
+4. “खाता बनाएँ” दबाएँ।
+5. पासवर्ड को कागज़ पर लिखें और उस कागज़ को सुरक्षित जगह रखें।
 
-### 4. आइटम जोड़ें
+### 4. बाकी दिन: ऐप में जाना
 
-1. आइटम वह उत्पाद है जो क्लिनिक रखता है: दवा, रीएजेंट, कंज़्यूमेबल आदि।
-2. लैब की पूरी सूची एक साथ डालने के लिए: « सेटिंग्स और बैकअप », फिर « लैब की सूची जोड़ें »।
-3. एक आइटम जोड़ने के लिए: « आइटम और स्टॉक », फिर « + आइटम »। नाम, यूनिट और अलर्ट स्तर (न्यूनतम मात्रा) लिखें, फिर « सेव करें »।
+1. अपना उपयोगकर्ता नाम और पासवर्ड लिखें।
+2. “लॉग इन करें” दबाएँ।
+3. जाते समय ऊपर ताला 🔒 दबाएँ। ऐप बंद हो जाता है।
+4. अगर 30 मिनट तक कोई उपयोग न करे, तो यह अपने आप बंद हो जाता है।
 
-### 5. जो आया उसे दर्ज करें (प्राप्ति)
+### 5. ऐप को फ़ोन में रखें
 
-1. जब कोई उत्पाद आए, तो « प्राप्ति » में जाएँ, फिर « + नई प्राप्ति »।
-2. आइटम चुनें, बैच नंबर, निर्माण तारीख, एक्सपायरी तारीख और प्राप्त मात्रा लिखें।
-3. « सेव करें » छुएँ। स्टॉक अपने-आप बढ़ जाता है।
+1. Android फ़ोन या कंप्यूटर: ऊपर “📲 इंस्टॉल करें” दबाएँ, फिर स्वीकार करें।
+2. iPhone: ऐप को Safari में खोलें। शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें”।
+3. स्क्रीन पर एक आइकन आता है। ऐप खोलने के लिए उसे दबाएँ।
+4. इसके बाद ऐप बिना इंटरनेट के भी चलता है।
 
-### 6. जो निकला उसे दर्ज करें (निकासी)
+### 6. भाषा बदलें
 
-1. जब कोई उत्पाद इस्तेमाल हो या दिया जाए, तो « निकासी » में जाएँ, फिर « − नई निकासी »।
-2. आइटम चुनें: ऐप पहले वह बैच दिखाता है जो सबसे पहले एक्सपायर होगा।
-3. मात्रा और कारण लिखें (मरीज़ को दिया गया, आंतरिक उपयोग, एक्सपायर्ड, नुकसान…), फिर « सेव करें »। स्टॉक अपने-आप घट जाता है।
+1. स्क्रीन के ऊपर भाषाओं की सूची दबाएँ।
+2. 11 में से अपनी भाषा चुनें: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof।
+3. पूरी स्क्रीन की भाषा बदल जाती है।
 
-### 7. एक्सपायरी तारीखों पर नज़र रखें
+### 7. अपना सामान जोड़ें
 
-1. हरा: उत्पाद 3 महीने से ज़्यादा बाद एक्सपायर होगा। सब ठीक है।
-2. नारंगी: 3 महीने या कम बचे हैं। यह बैच पहले इस्तेमाल करें।
-3. लाल: 1 महीना या कम बचा है। ध्यान दें, तुरंत इस्तेमाल करें।
-4. काला: उत्पाद एक्सपायर हो चुका है। इसे इस्तेमाल न करें; « एक्सपायर्ड » कारण के साथ निकासी दर्ज करें।
-5. « एक्सपायरी » टैब सभी बैच रंग के अनुसार दिखाता है।
+1. “आइटम और स्टॉक” दबाएँ, फिर “+ आइटम”।
+2. सामान का नाम और इकाई लिखें (डिब्बा, शीशी, गोली…)।
+3. चेतावनी सीमा लिखें: रखने लायक सबसे कम मात्रा। इससे नीचे जाने पर ऐप आपको बताता है।
+4. “सेव करें” दबाएँ।
+5. प्रयोगशाला की पूरी सूची एक बार में डालने के लिए: “सेटिंग्स और बैकअप”, फिर “लैब की सूची जोड़ें”।
 
-### 8. उपकरण
+### 8. सामान आया: प्राप्ति दर्ज करें
 
-1. « उपकरण » में जाएँ, फिर « + नया उपकरण »। विभाग चुनें (लैब, दंत चिकित्सा, प्रसूति…), नाम, हालत और अगले मेंटेनेंस की तारीख लिखें।
-2. किसी मशीन से किया गया काम दर्ज करने के लिए « + की गई प्रक्रियाएँ » छुएँ।
-3. जहाँ भी विभाग चुना जाता है (वस्तुएँ, निकासी, उपकरण, माँग-पत्र), सूची में आपातकालीन, भर्ती वार्ड, बाल रोग, ऑपरेशन थिएटर, आंतरिक चिकित्सा और टीकाकरण भी हैं। अगर आपका विभाग सूची में नहीं है, तो « अन्य » चुनें और उसका नाम लिखें (जैसे नेत्र रोग): अगली बार वह सूची में दिखेगा। आप इन्हें पहले से « सेटिंग्स और बैकअप » में, « क्लिनिक के विभाग » भाग में भी जोड़ सकते हैं।
+1. “प्राप्ति” दबाएँ, फिर “+ नई प्राप्ति”।
+2. सामान चुनें।
+3. बैच नंबर, बनने की तारीख और एक्सपायरी तारीख लिखें। ये डिब्बे पर लिखे होते हैं।
+4. मिली हुई मात्रा लिखें।
+5. “सेव करें” दबाएँ। स्टॉक अपने आप बढ़ जाता है।
 
-### 9. माँग-पत्र बनाएँ (आइटम की माँग)
+### 9. सामान गया: निकासी दर्ज करें
 
-1. « माँग-पत्र » में जाएँ, फिर « + नया माँग-पत्र »।
-2. तारीख, विभाग, अपना नाम और माँग किसे भेजी जा रही है, यह लिखें।
-3. भाग 1: ऐप के जिन आइटम की ज़रूरत है उन पर टिक करें और माँगी गई मात्रा लिखें। आइटम जल्दी ढूँढने के लिए खोज इस्तेमाल करें।
-4. भाग 2: जो आइटम ऐप में नहीं है, उसके लिए « + दूसरा आइटम जोड़ें » छुएँ और उसका नाम, यूनिट और मात्रा लिखें।
-5. « सेव करें » छुएँ। माँग-पत्र को एक नंबर मिलता है (जैसे REQ-2026-001)।
-6. सूची में, बदली जा सकने वाली फ़ाइल के लिए « 📄 Word », भेजने लायक फ़ाइल के लिए « 📕 PDF », या « 🖨 प्रिंट करें » छुएँ।
-7. दस्तावेज़ में माँगने वाले, स्वीकृत करने वाले और प्राप्त करने वाले के हस्ताक्षर के लिए खाने होते हैं।
+1. “निकासी” दबाएँ, फिर “− नई निकासी”।
+2. सामान चुनें। ऐप पहले वह बैच लेता है जो सबसे पहले खत्म होता है।
+3. मात्रा लिखें।
+4. कारण चुनें: मरीज़ को दिया, अंदरूनी उपयोग, एक्सपायर, नुकसान…
+5. “सेव करें” दबाएँ। स्टॉक अपने आप घट जाता है।
 
-### 10. डेटा का बैकअप लें
+### 10. तारीखों के रंग
 
-1. डेटा डिवाइस में रखा जाता है। हफ़्ते में एक बार « सेटिंग्स और बैकअप » में जाएँ और « बैकअप डाउनलोड करें » छुएँ।
-2. इस फ़ाइल को सुरक्षित जगह रखें (USB ड्राइव, ई-मेल)।
-3. डेटा वापस लाने या दूसरे डिवाइस पर कॉपी करने के लिए: « बैकअप वापस लाएँ… » छुएँ और फ़ाइल चुनें।
+1. हरा: खत्म होने में 3 महीने से ज़्यादा। सब ठीक है।
+2. नारंगी: 3 महीने या कम। इस बैच को पहले इस्तेमाल करें।
+3. लाल: 1 महीना या कम। इसे जल्दी इस्तेमाल करें।
+4. काला: एक्सपायर हो चुका। इसे न दें। कारण “एक्सपायर्ड” के साथ निकासी दर्ज करें।
+5. रंग के हिसाब से सभी बैच देखने के लिए “एक्सपायरी” दबाएँ।
 
-### 11. सुझाव
+### 11. उपकरण और विभाग
 
-1. हर प्राप्ति और हर निकासी उसी दिन दर्ज करें।
-2. हर सुबह « डैशबोर्ड » देखें: यह जल्द एक्सपायर होने वाले उत्पाद और बहुत कम स्टॉक दिखाता है।
-3. « एक्सपोर्ट करें (Excel) » रिपोर्ट बनाने के लिए एक फ़ाइल देता है।
+1. “उपकरण” दबाएँ, फिर “+ नया उपकरण”।
+2. विभाग चुनें। उपकरण का नाम, उसकी हालत और अगले रखरखाव की तारीख लिखें।
+3. उपकरण से किया गया काम लिखने के लिए “+ की गई प्रक्रियाएँ” दबाएँ।
+4. आपका विभाग सूची में नहीं है? “अन्य” चुनें और उसका नाम लिखें, जैसे नेत्र विभाग। वह सूची में रहेगा।
+5. आप अपने विभाग “सेटिंग्स और बैकअप” में, “क्लिनिक के विभाग” भाग में भी जोड़ सकते हैं।
 
-### 12. सदस्यता
+### 12. सामान माँगना: माँग-पत्र
 
-1. शुरू में, ट्रायल अवधि के दौरान ऐप मुफ़्त है। स्क्रीन के ऊपर दिखता है कि कितने दिन बाकी हैं।
-2. भुगतान के लिए: « सदस्यता लें » (या « सदस्यता रिन्यू करें ») छुएँ, प्लान चुनें, फिर Airtel Money (+243 999 870 833) से भुगतान करें।
-3. कीमत: 30 दिन मुफ़्त, फिर पहले 6 महीने 5 $ प्रति महीना, उसके बाद 10 $ प्रति महीना। छूट के साथ: 3 महीने 27 $ (−10 %), 6 महीने 48 $ (−20 %), 12 महीने 84 $ (−30 %), 2 साल 156 $ (−35 %), 4 साल 288 $ (−40 %), 5 साल 300 $ (−50 %)।
-4. SMS से मिला ट्रांज़ैक्शन नंबर प्रदाता को भेजें (WhatsApp बटन)। वे आपको एक्टिवेशन कोड भेजेंगे।
-5. यह कोड « एक्टिवेशन कोड » में पेस्ट करें और « एक्टिवेट करें » छुएँ। कोड बिना इंटरनेट भी काम करता है।
-6. समाप्ति से पहले ऐप आपको याद दिलाता है। सदस्यता खत्म होने के बाद भी कुछ दिन काम कर सकते हैं; उसके बाद रिन्यू होने तक केवल देख, प्रिंट और बैकअप कर सकते हैं। डेटा कभी नहीं मिटता।
+1. “माँग-पत्र” दबाएँ, फिर “+ नया माँग-पत्र”।
+2. तारीख, विभाग, अपना नाम और जिससे माँग रहे हैं उसका नाम लिखें।
+3. ज़रूरी सामान पर निशान लगाएँ और मात्रा लिखें।
+4. सामान सूची में नहीं है? “+ दूसरा आइटम जोड़ें” दबाएँ और उसका नाम लिखें।
+5. “सेव करें” दबाएँ। माँग-पत्र को एक नंबर मिलता है।
+6. “📄 Word”, “📕 PDF” या “🖨 प्रिंट करें” दबाएँ, फिर कागज़ पर हस्ताक्षर करवाएँ।
 
-### 13. रिपोर्ट और सुझाया गया माँग-पत्र
+### 13. स्टॉक गिनना: स्टॉक गिनती
 
-1. « रिपोर्ट » में जाएँ। सब कुछ आपकी दर्ज प्राप्ति और निकासी से अपने-आप गणना होता है।
-2. रिपोर्ट चुनें: « 📉 खपत » (जो इस्तेमाल हुआ), « 📥 प्राप्त आइटम » (जो डिपो और सप्लायर से आया), « ⚖️ प्राप्ति और निकासी » (शुरुआती स्टॉक, प्राप्ति, निकासी, अंतिम स्टॉक)।
-3. अवधि चुनें: « सप्ताह », « महीना », « तिमाही » या « वर्ष »। तीर ◀ ▶ पिछली या अगली अवधि दिखाते हैं।
-4. किसी एक विभाग की खपत के लिए सूची से विभाग चुनें। « सभी विभाग » चुनने पर विभाग के अनुसार सारांश भी दिखता है।
-5. किसी एक डिपो या सप्लायर की प्राप्ति के लिए उसे सूची से चुनें।
-6. « 📝 सुझाया गया मासिक माँग-पत्र »: ऐप पिछले 3 पूरे महीनों की खपत देखता है, मासिक औसत निकालता है और माँगने के लिए मात्रा सुझाता है।
-7. डिपो से ऑर्डर के लिए « पूरा क्लिनिक (डिपो से ऑर्डर) » चुनें: अभी इस्तेमाल योग्य स्टॉक घटा दिया जाता है। या फ़ार्मेसी से माँग के लिए कोई विभाग चुनें।
-8. « 📝 माँग-पत्र बनाएँ » छुएँ: फ़ॉर्म पहले से भरा हुआ खुलता है। जाँचें और ज़रूरत हो तो मात्राएँ बदलें, फिर « सेव करें » या « 🖨 प्रिंट करें »।
-9. हर रिपोर्ट « Excel », « 📄 Word » या « 📕 PDF » में डाउनलोड होती है, या « 🖨 प्रिंट करें » से प्रिंट होती है।
-10. 3 महीने इस्तेमाल के बाद, डैशबोर्ड पर « ऐप द्वारा सुझाए गए ऑर्डर » दिखता है: हर उत्पाद की ऑर्डर मात्रा पिछले 3 महीनों की उसकी औसत खपत से निकाली जाती है, जिसमें से अभी इस्तेमाल योग्य स्टॉक घटाया जाता है। जाँचने के लिए « सुझाव देखें » दबाएँ, फिर मंज़ूरी के लिए « 📝 माँग-पत्र बनाएँ » दबाएँ।
+1. महीने में एक बार अलमारियों पर रखा सामान गिनें।
+2. “स्टॉक गिनती” दबाएँ, फिर “स्टॉक गिनती शुरू करें”।
+3. कागज़ पर गिनने के लिए “गिनती शीट प्रिंट करें” दबाएँ।
+4. हर बैच के लिए मिली मात्रा लिखें। लाल: कम है। नारंगी: ज़्यादा है।
+5. अंत में “स्टॉक गिनती पूरी करें” दबाएँ। स्टॉक ठीक हो जाता है।
 
-### 14. स्टॉक गिनती (स्टॉक गिनना)
+### 14. अपना डेटा बचाएँ: बैकअप
 
-1. महीने में एक बार (या हर तिमाही), जो सच में शेल्फ़ पर है उसे गिनें। « स्टॉक गिनती » में जाएँ, फिर « 📋 स्टॉक गिनती शुरू करें »।
-2. कागज़ पर गिनने के लिए: « 🖨 गिनती शीट प्रिंट करें »। नहीं तो सीधे फ़ोन से गिनें।
-3. हर बैच की मिली मात्रा लिखें। ऐप तुरंत अंतर दिखाता है: « कम » (लाल) या « ज़्यादा » (नारंगी)। ऐप बंद करने पर भी काम सेव रहता है।
-4. अंत में « ✓ स्टॉक गिनती पूरी करें » छुएँ। स्टॉक ठीक हो जाता है और अंतर « गिनती का अंतर » कारण के साथ « निकासी » में दर्ज हो जाते हैं।
-5. रिपोर्ट « पूरी हुई स्टॉक गिनती » में मिलती है: इसे प्रिंट करें या PDF या Word में डाउनलोड करें।
+1. आपका डेटा फ़ोन या कंप्यूटर में है। अगर उपकरण खो जाए, तो डेटा भी खो जाता है।
+2. हफ़्ते में एक बार “सेटिंग्स और बैकअप” दबाएँ, फिर “बैकअप डाउनलोड करें”।
+3. इस फ़ाइल को WhatsApp या ई-मेल से भेजें, या USB में रखें।
+4. डेटा वापस लाने के लिए “बैकअप वापस लाएँ…” दबाएँ और फ़ाइल चुनें।
 
-### 15. WhatsApp सारांश, मेंटेनेंस और रिमाइंडर
+### 15. रिपोर्ट देखें
 
-1. « डैशबोर्ड » पर, « 💬 WhatsApp सारांश » एक संदेश तैयार करता है जिसमें एक्सपायर्ड उत्पाद, जल्द एक्सपायर होने वाले उत्पाद, कम स्टॉक और खराब मशीनें होती हैं। ज़रूरत हो तो इसे ठीक करें, फिर ज़िम्मेदार व्यक्ति को भेजने के लिए « WhatsApp खोलें » छुएँ।
-2. हर मशीन के अगले मेंटेनेंस की तारीख लिखें: डैशबोर्ड देर से हुए या अगले 30 दिनों में होने वाले मेंटेनेंस दिखाता है।
-3. अगर 7 दिन से ज़्यादा समय से कोई बैकअप डाउनलोड नहीं हुआ, तो डैशबोर्ड पर रिमाइंडर दिखता है। बैकअप कहीं और रखें (WhatsApp, USB ड्राइव, ई-मेल)।
+1. “रिपोर्ट” दबाएँ। सब कुछ आपकी प्राप्ति और निकासी से अपने आप गिना जाता है।
+2. रिपोर्ट चुनें: खपत, मिला सामान, या प्राप्ति और निकासी।
+3. अवधि चुनें: हफ़्ता, महीना, तिमाही या साल।
+4. डाउनलोड के लिए “Excel”, “📄 Word” या “📕 PDF” दबाएँ। छापने के लिए “🖨 प्रिंट करें” दबाएँ।
+
+### 16. 3 महीने बाद: ऐप आपके ऑर्डर सुझाता है
+
+1. 3 महीने की प्राप्ति और निकासी के बाद ऐप आपकी औसत खपत जानता है।
+2. “डैशबोर्ड” पर “ऐप द्वारा सुझाए गए ऑर्डर” कार्ड बताता है कि क्या मँगाना है।
+3. मात्राएँ जाँचने के लिए “सुझाव देखें” दबाएँ।
+4. “📝 माँग-पत्र बनाएँ” दबाएँ। कागज़ पहले से भरा होता है। ज़रूरत हो तो मात्राएँ बदलें, फिर “सेव करें” दबाएँ।
+
+### 17. ज़िम्मेदार व्यक्ति के लिए WhatsApp संदेश
+
+1. “डैशबोर्ड” पर “WhatsApp सारांश” दबाएँ।
+2. संदेश में एक्सपायर सामान, कम स्टॉक और खराब उपकरण होते हैं।
+3. “WhatsApp खोलें” दबाएँ और संदेश भेजें।
+
+### 18. सदस्यता का भुगतान
+
+1. पहले 30 दिन मुफ़्त हैं। स्क्रीन के ऊपर बचे हुए दिन दिखते हैं।
+2. इसके बाद 6 महीने तक 5 $ प्रति महीना, फिर 10 $ प्रति महीना।
+3. कई महीने एक साथ देने पर कम लगता है: 3 महीने 27 $, 6 महीने 48 $, 12 महीने 84 $, 2 साल 156 $, 4 साल 288 $, 5 साल 300 $।
+4. “सदस्यता लें” दबाएँ और अवधि चुनें।
+5. Airtel Money से +243 999 870 833 पर भुगतान करें।
+6. SMS से मिला लेन-देन नंबर WhatsApp पर भेजें। आपको एक कोड मिलेगा।
+7. यह कोड “एक्टिवेशन कोड” में लिखें, फिर “एक्टिवेट करें” दबाएँ। कोड बिना इंटरनेट के भी चलता है।
+8. अगर सदस्यता खत्म हो जाए, तो आपका डेटा रहता है। आप उसे देख और बचा सकते हैं।
+
+### 19. कोई समस्या हो तो
+
+1. पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।
+2. यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।
+3. मदद चाहिए? WhatsApp पर +243 999 870 833 को लिखें।
 
 ---
 
 <a id="zh"></a>
-## 使用指南 (中文)
+## 简明使用指南 (中文)
 
 应用由 APSA 开发 — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-本应用帮助您跟踪诊所的库存：入库、出库、有效期以及仪器设备。请按顺序完成以下步骤。
+本指南一步一步说明如何使用 Stock Clinique RDC。每次读一部分，并按顺序操作。“ ”里的字就是您要点的按钮上的字。
 
 ### 订阅价格
 
@@ -1075,121 +1395,161 @@ Esta aplicación ayuda a controlar el stock de la clínica: lo que entra, lo que
 | 4 年 | 288 $ (原价 480 $) | −40 % | 6 $ |
 | 5 年 | 300 $ (原价 600 $) | −50 % | 5 $ |
 
-### 1. 打开应用并登录
+### 1. 需要知道的词
 
-1. 第一次使用时，请创建账户：设置用户名和密码，将密码输入两次，然后点击「创建账户」。
-2. 以后每次使用时，输入用户名和密码，然后点击「登录」。
-3. 离开时如需关闭应用，请点击顶部的锁形图标 🔒。无操作 30 分钟后，应用也会自动锁定。
-4. 请妥善保管密码。如果忘记密码，需要清除设备上的数据，然后用备份恢复数据。
+1. 点：用手指按屏幕。在电脑上：用鼠标点击。
+2. 物品：诊所的一种产品。例如药品、试剂或手套。
+3. 库存：诊所里某种物品剩下的数量。
+4. 入库：到达诊所的产品。
+5. 出库：离开库存的产品（发给病人、已使用、丢失或过期）。
+6. 批号：编号相同、到期日相同的一批包装。
+7. 到期日：过了这一天，产品就不能再用。
+8. 领用申请：用来申请产品的单子。
 
-### 2. 在电脑或手机上安装应用
+### 2. 每天：4 个简单习惯
 
-1. 电脑或 Android 手机：打开应用地址，点击顶部的「📲 安装」，然后确认。桌面上会出现一个图标。
-2. iPhone：在 Safari 中打开地址，点击「分享」按钮，然后点击「添加到主屏幕」。
-3. 安装后，即使没有网络，应用也能使用。
+1. 早上打开“仪表盘”，看看哪些是红色的。
+2. 产品到了？马上登记入库。
+3. 产品发出？马上登记出库。
+4. 每周做一次备份（第 14 部分）。
 
-### 3. 选择语言
+### 3. 第一次：创建账户
 
-1. 在屏幕顶部选择语言：Français、English、Kiswahili、Lingála、Tshiluba、Kikongo、Español、हिन्दी、中文、Bamanankan、Wolof。整个应用会切换为所选语言。
+1. 打开应用。
+2. 输入用户名。例如：pharmacie。
+3. 输入密码，再输入一次。
+4. 点“创建账户”。
+5. 把密码写在纸上，并把纸放在安全的地方。
 
-### 4. 添加物品
+### 4. 以后：进入应用
 
-1. 物品是诊所保存的产品：药品、试剂、耗材等。
-2. 一次性添加整个实验室清单：进入「设置与备份」，然后点击「添加实验室清单」。
-3. 添加单个物品：进入「物品与库存」，然后点击「+ 物品」。填写名称、单位和预警线（最低库存量），然后点击「保存」。
+1. 输入用户名和密码。
+2. 点“登录”。
+3. 离开时，点上方的锁 🔒。应用会关闭。
+4. 30 分钟没人使用，它会自动关闭。
 
-### 5. 登记到货（入库）
+### 5. 把应用装到手机上
 
-1. 产品到货时，进入「入库」，然后点击「+ 新入库」。
-2. 选择物品，填写批号、生产日期、有效期和接收数量。
-3. 点击「保存」。库存会自动增加。
+1. 安卓手机或电脑：点上方的“📲 安装”，然后确认。
+2. iPhone：在 Safari 中打开应用。点“分享”按钮，再点“添加到主屏幕”。
+3. 屏幕上会出现一个图标。点它就能打开应用。
+4. 之后，没有网络也能使用。
 
-### 6. 登记出库
+### 6. 更改语言
 
-1. 产品被使用或发放时，进入「出库」，然后点击「− 新出库」。
-2. 选择物品：应用会优先推荐最早过期的批次。
-3. 填写数量和原因（发给患者、内部使用、过期、损耗…），然后点击「保存」。库存会自动减少。
+1. 在屏幕上方，点语言列表。
+2. 从 11 种语言中选择：Français、English、Kiswahili、Lingála、Tshiluba、Kikongo、Español、हिन्दी、中文、Bamanankan、Wolof。
+3. 整个屏幕都会换成这种语言。
 
-### 7. 监控有效期
+### 7. 添加您的产品
 
-1. 绿色：产品有效期还有 3 个月以上。一切正常。
-2. 橙色：有效期剩余 3 个月或更短。请优先使用此批次。
-3. 红色：有效期剩余 1 个月或更短。注意，请立即使用。
-4. 黑色：产品已过期。请勿使用；请以「已过期」为原因登记出库。
-5. 「效期管理」页面按颜色显示所有批次。
+1. 点“物品与库存”，再点“+ 物品”。
+2. 输入产品名称和单位（盒、瓶、片……）。
+3. 输入预警线：需要保留的最少数量。低于这个数，应用会提醒您。
+4. 点“保存”。
+5. 要一次加入整个化验室清单：点“设置与备份”，再点“添加实验室清单”。
 
-### 8. 设备
+### 8. 产品到了：登记入库
 
-1. 进入「设备」，然后点击「+ 新设备」。选择科室（实验室、牙科、产科…），填写名称、状态和下次维护日期。
-2. 如需记录某台仪器完成的工作，请点击「+ 已完成操作」。
-3. 凡是需要选择科室的地方（物品、出库、设备、领用申请），列表中还包括急诊、住院部、儿科、手术室、内科和疫苗接种。如果您的科室不在列表中，请选择「其他」并输入科室名称（例如眼科）：下次它会出现在列表中。您也可以提前在「设置与备份」的「诊所科室」部分添加。
+1. 点“入库”，再点“+ 新入库”。
+2. 选择产品。
+3. 输入批号、生产日期和到期日。它们写在包装盒上。
+4. 输入收到的数量。
+5. 点“保存”。库存会自动增加。
 
-### 9. 填写领用申请（申请物品）
+### 9. 产品发出：登记出库
 
-1. 进入「领用申请」，然后点击「+ 新领用申请」。
-2. 填写日期、科室、您的姓名以及申请的呈送对象。
-3. 第 1 部分：勾选应用中您需要的物品，并填写申请数量。可使用搜索快速查找物品。
-4. 第 2 部分：如果物品不在应用中，请点击「+ 添加其他物品」，填写其名称、单位和数量。
-5. 点击「保存」。领用申请会获得一个编号（例如 REQ-2026-001）。
-6. 在列表中，点击「📄 Word」获取可编辑的文件，点击「📕 PDF」获取用于发送的文件，或点击「🖨 打印」。
-7. 文件中设有申请人、批准人和接收人的签名栏。
+1. 点“出库”，再点“− 新出库”。
+2. 选择产品。应用会先用最早到期的批号。
+3. 输入数量。
+4. 选择原因：发给病人、内部使用、过期、损失……
+5. 点“保存”。库存会自动减少。
 
-### 10. 备份数据
+### 10. 日期的颜色
 
-1. 数据保存在设备中。每周一次，进入「设置与备份」并点击「下载备份」。
-2. 请将此文件保存在安全的地方（U 盘、电子邮件）。
-3. 如需恢复数据或将数据复制到另一台设备：点击「恢复备份…」并选择该文件。
+1. 绿色：离到期还有 3 个月以上。一切正常。
+2. 橙色：3 个月或更少。先用这一批。
+3. 红色：1 个月或更少。尽快使用。
+4. 黑色：已过期。不要发出。用原因“已过期”登记出库。
+5. 点“效期管理”可以按颜色查看所有批号。
 
-### 11. 使用建议
+### 11. 设备和科室
 
-1. 每次入库和出库都请在当天登记。
-2. 每天早上查看「仪表盘」：它会显示即将过期的产品和库存过低的物品。
-3. 「导出（Excel）」可生成用于制作报表的文件。
+1. 点“设备”，再点“+ 新设备”。
+2. 选择科室。输入设备名称、状态和下次保养日期。
+3. 要记录用设备做的工作，点“+ 已完成操作”。
+4. 列表里没有您的科室？选“其他”并输入科室名称，例如眼科。以后它会留在列表里。
+5. 也可以在“设置与备份”的“诊所科室”部分添加科室。
 
-### 12. 订阅
+### 12. 申请产品：领用申请
 
-1. 刚开始时，应用在试用期内免费。屏幕顶部会显示剩余天数。
-2. 付款方法：点击「立即订阅」（或「续订」），选择套餐，然后通过 Airtel Money（+243 999 870 833） 付款。
-3. 价格：前 30 天免费，之后前 6 个月每月 5 $，之后每月 10 $。优惠：3 个月 27 $（−10 %），6 个月 48 $（−20 %），12 个月 84 $（−30 %），2 年 156 $（−35 %），4 年 288 $（−40 %），5 年 300 $（−50 %）。
-4. 将短信中收到的交易号发送给服务商（WhatsApp 按钮）。服务商会发给您激活码。
-5. 将此激活码粘贴到「激活码」中，然后点击「激活」。激活码在没有网络时也能使用。
-6. 订阅到期前，应用会提醒您。订阅到期后，您还有几天时间可以继续使用；之后只能查看、打印和备份，直到续订为止。数据永远不会被删除。
+1. 点“领用申请”，再点“+ 新领用申请”。
+2. 输入日期、科室、您的名字和向谁申请。
+3. 勾选需要的产品并输入数量。
+4. 列表里没有这个产品？点“+ 添加其他物品”并输入名称。
+5. 点“保存”。申请单会得到一个编号。
+6. 点“📄 Word”、“📕 PDF”或“🖨 打印”，然后请人签字。
 
-### 13. 报表和建议领用申请
+### 13. 清点库存：盘点
 
-1. 进入「报表」。所有内容都根据您登记的入库和出库自动计算。
-2. 选择报表：「📉 消耗」（已使用的物品）、「📥 已接收入库」（来自药库和供应商的物品）、「⚖️ 出入库」（期初库存、入库、出库、期末库存）。
-3. 选择期间：「周」、「月」、「季度」或「年」。箭头 ◀ ▶ 可显示上一期或下一期。
-4. 如需查看单个科室的消耗，请在列表中选择该科室。选择「所有科室」时，还会显示按科室汇总。
-5. 如需查看单个药库或供应商的入库，请在列表中选择它。
-6. 「📝 建议月度领用申请」：应用会查看最近 3 个完整月的消耗，计算月平均值，并建议申请数量。
-7. 选择「全院（向药库订货）」向药库订货：会扣除仍可使用的库存。也可以选择某个科室，向药房提出该科室的申请。
-8. 点击「📝 创建领用申请」：表单会自动填好打开。请核对并按需修改数量，然后点击「保存」或「🖨 打印」。
-9. 每份报表都可以下载为「Excel」、「📄 Word」或「📕 PDF」，或通过「🖨 打印」打印。
-10. 使用 3 个月后，仪表盘会显示「应用建议的订货」：每种产品的订货量按其最近 3 个月的平均消耗量计算，并减去仍可使用的库存。点击「查看建议」核对，然后点击「📝 创建领用申请」确认。
+1. 每月清点一次货架上的东西。
+2. 点“盘点”，再点“开始盘点”。
+3. 要在纸上清点，点“打印盘点表”。
+4. 为每个批号输入实际数量。红色：少了。橙色：多了。
+5. 最后点“确认盘点”。库存会被更正。
 
-### 14. 盘点（清点库存）
+### 14. 保护您的数据：备份
 
-1. 每月（或每季度）一次，清点货架上的实际数量。进入「盘点」，然后点击「📋 开始盘点」。
-2. 如需在纸上清点：点击「🖨 打印盘点表」。也可以直接用手机清点。
-3. 为每个批次填写实盘数量。应用会立即显示差异：「短缺」（红色）或「多出」（橙色）。即使关闭应用，进度也会保存。
-4. 完成后，点击「✓ 确认盘点」。库存会被纠正，差异会以「盘点差异」为原因登记到「出库」中。
-5. 盘点报告保存在「已完成的盘点」中：可以打印，或下载为 PDF 或 Word。
+1. 您的数据在手机或电脑里。设备丢了，数据也会丢。
+2. 每周点一次“设置与备份”，再点“下载备份”。
+3. 把这个文件用 WhatsApp 或电子邮件发出去，或存在 U 盘里。
+4. 要恢复数据，点“恢复备份…”并选择文件。
 
-### 15. WhatsApp 摘要、维护和提醒
+### 15. 查看报表
 
-1. 在「仪表盘」上，「💬 WhatsApp 摘要」会生成一条消息，列出已过期的产品、即将过期的产品、低库存物品和故障仪器。如有需要可修改，然后点击「打开 WhatsApp」发送给负责人。
-2. 请填写每台仪器的下次维护日期：仪表盘会显示已逾期或未来 30 天内到期的维护。
-3. 如果超过 7 天未下载备份，仪表盘上会出现提醒。请将备份保存在其他地方（WhatsApp、U 盘、电子邮件）。
+1. 点“报表”。一切都会根据您的入库和出库自动计算。
+2. 选择报表：消耗、收到的入库、或入库和出库。
+3. 选择时间：周、月、季度或年。
+4. 要下载，点“Excel”、“📄 Word”或“📕 PDF”。要打印，点“🖨 打印”。
+
+### 16. 3 个月后：应用会建议您订货
+
+1. 有了 3 个月的入库和出库记录后，应用就知道您的平均消耗。
+2. 在“仪表盘”上，“应用建议的订货”卡片会显示需要订的货。
+3. 点“查看建议”检查数量。
+4. 点“📝 创建领用申请”。单子已经填好。需要时修改数量，然后点“保存”。
+
+### 17. 发给负责人的 WhatsApp 消息
+
+1. 在“仪表盘”上，点“WhatsApp 摘要”。
+2. 消息列出过期产品、库存不足和坏掉的设备。
+3. 点“打开 WhatsApp”并发送消息。
+
+### 18. 支付订阅费
+
+1. 前 30 天免费。屏幕上方显示剩余天数。
+2. 之后，前 6 个月每月 5 $，然后每月 10 $。
+3. 一次付几个月更便宜：3 个月 27 $，6 个月 48 $，12 个月 84 $，2 年 156 $，4 年 288 $，5 年 300 $。
+4. 点“立即订阅”并选择时长。
+5. 用 Airtel Money 付款到 +243 999 870 833。
+6. 把短信收到的交易号用 WhatsApp 发过去。您会收到一个代码。
+7. 把代码输入“激活码”，然后点“激活”。没有网络也能用。
+8. 订阅结束后，您的数据仍然保留。您仍然可以查看和备份。
+
+### 19. 遇到问题时
+
+1. 忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。
+2. 本指南也在“指南”标签里。可以下载 PDF 或 Word 版。
+3. 需要帮助？用 WhatsApp 联系 +243 999 870 833。
 
 ---
 
 <a id="bm"></a>
-## Baarakɛcogo ɲɛfɔli (Bamanankan)
+## Ɲɛfɔli nɔgɔman (Bamanankan)
 
 Application dilanna APSA fɛ — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Nin application bɛ dɛmɛ ka dɔgɔtɔrɔso stock kɔlɔsi : min bɛ don, min bɛ bɔ, waati banni donw ani masinw. Taabolo minnu bɛ duguma, olu tugu ɲɔgɔn kɔ.
+Ɲɛfɔli nin bɛ a jira cogo min na ka Stock Clinique RDC baara, sen o sen. Yɔrɔ kelen kelen kalan, ka baaraw kɛ u tugun ɲɔgɔn na. Kumaden minnu bɛ « » kɔnɔ, olu sɛbɛnnen bɛ butɔn minnu digi la.
 
 ### Abonnement sɔngɔ
 
@@ -1205,121 +1565,161 @@ Tile 30 lajɛli fu. O kɔ, kalo 1 abonnement ye 5 $ ye kalo 6 fɔlɔw kɔnɔ (da
 | San 4 | 288 $ (nɔ na 480 $) | −40 % | 6 $ |
 | San 5 | 300 $ (nɔ na 600 $) | −50 % | 5 $ |
 
-### 1. Application da wuli ka don a kɔnɔ
+### 1. Kumaden minnu ka kan ka dɔn
 
-1. Siɲɛ fɔlɔ, compte dilan : baarakɛla tɔgɔ ni gundo daɲɛ sugandi, gundo daɲɛ sɛbɛn siɲɛ fila, o kɔ « Compte dilan » digi.
-2. Siɲɛ nataw la, baarakɛla tɔgɔ ni gundo daɲɛ sɛbɛn, o kɔ « Don a kɔnɔ » digi.
-3. Ni i bɛ taa, walasa ka application datugu, kadenas 🔒 digi sanfɛ. A bɛ datugu a yɛrɛ ma fana ni baara si ma kɛ miniti 30 kɔnɔ.
-4. Gundo daɲɛ mara kosɛbɛ. Ni i ɲinna a kɔ, a ka kan ka masin kunnafoniw jɔsi, o kɔ k'u segin ni sauvegarde ye.
+1. Digi: i bolokɔni da ekaran kan. Ordinatɛri kan: souris digi.
+2. Fɛn: dɔgɔtɔrɔso fɛn dɔ. Misali la fura, réactif walima gants.
+3. Stock: fɛn hakɛ min tora dɔgɔtɔrɔso la.
+4. Donni: fɛn min bɛ na dɔgɔtɔrɔso la.
+5. Bɔli: fɛn min bɛ bɔ stock la (a dira banabagatɔ ma, a baarala, a tunun walima a waati banna).
+6. Lot: kesu minnu nimɔrɔ ye kelen ye, u banni don ye kelen ye.
+7. Waati banni don: o don kɔ, fɛn man kan ka baara tugun.
+8. Réquisition: sɛbɛn min bɛ kɛ ka fɛnw ɲini.
 
-### 2. Application sigi ordinatɛri walima telefɔni kan
+### 2. Don o don: baara 4 nɔgɔman
 
-1. Ordinatɛri walima telefɔni Android : application adresse da wuli, « 📲 A sigi » digi sanfɛ, o kɔ a sinsin. Ja (icône) dɔ bɛ bɔ.
-2. iPhone : adresse da wuli Safari kɔnɔ, Partager butɔn digi, o kɔ « Sur l'écran d'accueil ».
-3. Ni a sigira, application bɛ baara kɛ hali internet kɔ.
+1. Sɔgɔma, « Kunnafoni tablo » da wuli ka filɛ min ye bilenman ye.
+2. Fɛn dɔ nana? A sɛbɛn donni la o yɔrɔnin bɛɛ.
+3. Fɛn dɔ bɔra? A sɛbɛn bɔli la o yɔrɔnin bɛɛ.
+4. Dɔgɔkun o dɔgɔkun siɲɛ kelen, sauvegarde kɛ (yɔrɔ 14).
 
-### 3. Kan sugandi
+### 3. Siɲɛ fɔlɔ: i ka compte dilan
 
-1. Ekaran sanfɛ, kan sugandi : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Application bɛɛ bɛ yɛlɛma ka taa o kan na.
+1. Application da wuli.
+2. Baarakɛla tɔgɔ sɛbɛn. Misali: pharmacie.
+3. Gundo daɲɛ sɛbɛn, o kɔ a sɛbɛn siɲɛ filanan.
+4. « Compte dilan » digi.
+5. Gundo daɲɛ sɛbɛn papiye kan, ka o papiye mara yɔrɔ lakananen na.
 
-### 4. Fɛnw fara a kan
+### 4. Don wɛrɛw: don application kɔnɔ
 
-1. Fɛn ye dɔgɔtɔrɔso bɛ fɛn min mara : fura, réactif, consommable, a ɲɔgɔnnaw.
-2. Walasa ka laboratoire lisi bɛɛ don siɲɛ kelen : « Labɛnw & sauvegarde », o kɔ « Laboratoire lisi fara a kan ».
-3. Walasa ka fɛn kelen fara a kan : « Fɛnw & stock », o kɔ « + Fɛn ». Tɔgɔ, unité ani lasɔmini dan (hakɛ dɔgɔman) sɛbɛn, o kɔ « A mara ».
+1. I ka baarakɛla tɔgɔ ni i ka gundo daɲɛ sɛbɛn.
+2. « Don a kɔnɔ » digi.
+3. Ni i bɛ taa, kadenas 🔒 digi sanfɛ. Application bɛ datugu.
+4. Ni mɔgɔ si m'a baara miniti 30 kɔnɔ, a bɛ datugu a yɛrɛ ma.
 
-### 5. Min bɛ na, o sɛbɛn (donni)
+### 5. Application bila telefɔni kan
 
-1. Ni fɛn dɔ nana, taa « Donniw » kɔnɔ, o kɔ « + Donni kura ».
-2. Fɛn sugandi, lot nimɔrɔ sɛbɛn, dilanni don, waati banni don ani hakɛ sɔrɔlen.
-3. « A mara » digi. Stock bɛ caya a yɛrɛ ma.
+1. Telefɔni Android walima ordinatɛri: « 📲 A sigi » digi sanfɛ, o kɔ a sɔn.
+2. iPhone: application da wuli Safari kɔnɔ. Partager butɔn digi, o kɔ « Sur l'écran d'accueil ».
+3. Ja dɔ bɛ bɔ ekaran kan. A digi ka application da wuli.
+4. O kɔ, application bɛ baara kɛ hali internet tɛ yen.
 
-### 6. Min bɛ bɔ, o sɛbɛn (bɔli)
+### 6. Kan yɛlɛma
 
-1. Ni fɛn dɔ tara baara la walima a dira, taa « Bɔliw » kɔnɔ, o kɔ « − Bɔli kura ».
-2. Fɛn sugandi : application bɛ lot min waati bɛ ban joona, o de jira fɔlɔ.
-3. Hakɛ ni kun sɛbɛn (di banabagatɔ ma, kɔnɔ baara, waati tɛmɛnen, tununni…), o kɔ « A mara ». Stock bɛ dɔgɔya a yɛrɛ ma.
+1. Ekaran sanfɛ, kanw lisi digi.
+2. I ka kan sugandi 11 cɛma: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Ekaran bɛɛ bɛ yɛlɛma ka taa o kan na.
 
-### 7. Waati banni donw kɔlɔsi
+### 7. I ka fɛnw fara a kan
 
-1. Binkɛnɛ : fɛn waati bɛ ban ka tɛmɛ kalo 3 kan. Foyi tɛ.
-2. Orange : kalo 3 walima a dɔgɔ de tora. Nin lot in ta fɔlɔ.
-3. Bilenman : kalo 1 walima a dɔgɔ de tora. I janto, a ta joona.
-4. Finman : fɛn waati tɛmɛna. Kana a ta ; bɔli dɔ sɛbɛn ni kun « Waati tɛmɛnen » ye.
-5. « Waati banniw » bɛ lot bɛɛ jira u kulɛri la.
+1. « Fɛnw & stock » digi, o kɔ « + Fɛn ».
+2. Fɛn tɔgɔ ni unité sɛbɛn (kesu, butɛli, kisɛ…).
+3. Lasɔmini dan sɛbɛn: hakɛ fitinin min ka kan ka to. N'a jigira o duguma, application bɛ i lasɔmi.
+4. « A mara » digi.
+5. Walasa ka laboratoire lisi bɛɛ don siɲɛ kelen: « Labɛnw & sauvegarde », o kɔ « Laboratoire lisi fara a kan ».
 
-### 8. Minɛnw
+### 8. Fɛn dɔ nana: donni sɛbɛn
 
-1. Taa « Minɛnw » kɔnɔ, o kɔ « + Minɛn kura ». Baarada sugandi (laboratoire, ɲin furakɛli, jiginniso…), tɔgɔ sɛbɛn, a cogo ani labɛnni nata don.
-2. Walasa ka baara min kɛra ni masin dɔ ye, o sɛbɛn, « + Baara kɛlenw » digi.
-3. Yɔrɔ o yɔrɔ i bɛ service sugandi (fɛnw, bɔliw, minɛnw, réquisitionw), Teliya furakɛyɔrɔ, Banabagatɔw lada, Denmisɛnw furakɛli, Operasiyɔn bulon, Médecine interne ani Pikiri fana bɛ lisi kɔnɔ. Ni i ka service tɛ yen, « Wɛrɛ » sugandi ka a tɔgɔ sɛbɛn (misali la Ɲɛ furakɛli) : a bɛna bɔ lisi kɔnɔ siɲɛ nataw la. I bɛ se k'u fara a kan ka kɔn fana « Labɛnw & sauvegarde » kɔnɔ, « Dɔgɔtɔrɔso ka servicew » yɔrɔ la.
+1. « Donniw » digi, o kɔ « + Donni kura ».
+2. Fɛn sugandi.
+3. Lot nimɔrɔ, dilanni don ani waati banni don sɛbɛn. U sɛbɛnnen bɛ kesu kan.
+4. Hakɛ sɔrɔlen sɛbɛn.
+5. « A mara » digi. Stock bɛ caya a yɛrɛ ma.
 
-### 9. Réquisition kɛ (fɛnw ɲinini)
+### 9. Fɛn dɔ bɔra: bɔli sɛbɛn
 
-1. Taa « Réquisitions » kɔnɔ, o kɔ « + Réquisition kura ».
-2. Don sɛbɛn, baarada, i tɔgɔ ani mɔgɔ min ma ɲinini bɛ ci.
-3. Tilayɔrɔ 1 : application fɛn minnu ka kan i ma, taamasiyɛn kɛ olu kan ka hakɛ ɲininen sɛbɛn. Ɲinini ta walasa ka fɛn sɔrɔ joona.
-4. Tilayɔrɔ 2 : fɛn min tɛ application kɔnɔ, « + Fɛn wɛrɛ fara a kan » digi ka a tɔgɔ, unité ani hakɛ sɛbɛn.
-5. « A mara » digi. Réquisition bɛ nimɔrɔ dɔ sɔrɔ (misali REQ-2026-001).
-6. Lisi kɔnɔ, « 📄 Word » digi fichier kama i bɛ se ka min yɛlɛma, « 📕 PDF » fichier kama min bɛ ci, walima « 🖨 A bɔ papiye kan ».
-7. Sɛbɛn in na, yɔrɔ bɛ bolonɔ kama : ɲinibaga ta, sɔnbaga ta ani sɔrɔbaga ta.
+1. « Bɔliw » digi, o kɔ « − Bɔli kura ».
+2. Fɛn sugandi. Application bɛ lot min bɛ ban joona, o ta fɔlɔ.
+3. Hakɛ sɛbɛn.
+4. Kun sugandi: a dira banabagatɔ ma, kɔnɔna baara, a waati banna, a tununna…
+5. « A mara » digi. Stock bɛ dɔgɔya a yɛrɛ ma.
 
-### 10. Kunnafoniw mara (sauvegarde)
+### 10. Donw kulɛriw
 
-1. Kunnafoniw bɛ mara masin kɔnɔ. Dɔgɔkun o dɔgɔkun, taa « Labɛnw & sauvegarde » kɔnɔ ka « Sauvegarde jigin » digi.
-2. Nin fichier mara yɔrɔ lakananen na (clé USB, e-mail).
-3. Walasa ka kunnafoniw segin, walima k'u kopi masin wɛrɛ kan : « Sauvegarde segin… », o kɔ fichier sugandi.
+1. Binkɛnɛ: kalo 3 ni kɔ ka se a banni ma. Fɛn bɛɛ ka ɲi.
+2. Orange: kalo 3 walima o duguma. Nin lot baara fɔlɔ.
+3. Bilenman: kalo 1 walima o duguma. A baara joona.
+4. Finman: a waati banna. I kana a di. Bɔli sɛbɛn ni kun « Waati tɛmɛnen » ye.
+5. « Waati banniw » digi ka lotw bɛɛ ye u kulɛri la.
 
-### 11. Ladilikanw
+### 11. Minɛnw ani services
 
-1. Donni kelen kelen bɛɛ ni bɔli kelen kelen bɛɛ sɛbɛn o don kelen.
-2. « Kunnafoni tablo » lajɛ sɔgɔma o sɔgɔma : a bɛ fɛn minnu waati bɛ ban sɔɔni ani stock minnu dɔgɔyara kojugu, olu jira.
-3. « A bɔ (Excel) » bɛ fichier dɔ di walasa ka rapport dilan.
+1. « Minɛnw » digi, o kɔ « + Minɛn kura ».
+2. Service sugandi. Minɛn tɔgɔ, a cogo ani a labɛnni nata don sɛbɛn.
+3. Walasa ka baara min kɛra ni minɛn ye o sɛbɛn, « + Baara kɛlenw » digi.
+4. I ka service tɛ lisi la? « Wɛrɛ » sugandi ka a tɔgɔ sɛbɛn, misali la Ophtalmologie. A bɛ to lisi la.
+5. I bɛ se ka i ka services fara a kan fana « Labɛnw & sauvegarde » kɔnɔ, yɔrɔ « Dɔgɔtɔrɔso ka servicew ».
 
-### 12. Abonnement
+### 12. Fɛnw ɲini: réquisition
 
-1. A daminɛ na, application ye fu ye lajɛli waati dɔ kɔnɔ. Ekaran sanfɛ bɛ tile hakɛ min tora, o jira.
-2. Walasa ka sara : « Abonnement ta » (walima « Abonnement kuraya ») digi, formule sugandi, o kɔ i ka sara ni Airtel Money (+243 999 870 833) ye.
-3. Sɔngɔ : tile 30 fu, o kɔ 5 $ kalo o kalo kalo 6 fɔlɔw kɔnɔ, o kɔ 10 $ kalo o kalo. Ni dɔgɔyali ye : kalo 3 27 $ (−10 %), kalo 6 48 $ (−20 %), kalo 12 84 $ (−30 %), san 2 156 $ (−35 %), san 4 288 $ (−40 %), san 5 300 $ (−50 %).
-4. Transaction nimɔrɔ min sɔrɔla SMS fɛ, o ci feerekɛla ma (WhatsApp butɔn). A bɛ code d'activation ci i ma.
-5. Nin code nɔrɔ « Code d'activation » kɔnɔ ka « A daminɛ » digi. Code bɛ baara kɛ hali internet kɔ.
-6. Sani a ka ban, application bɛ i lasɔmi. Ni abonnement banna, tile dama bɛ to i ye hali bi ; o kɔ, i bɛ se ka lajɛli kɛ, ka a bɔ papiye kan ani ka sauvegarde kɛ dɔrɔn, fo ka se abonnement kurayali ma. Kunnafoniw tɛ jɔsi abada.
+1. « Réquisitions » digi, o kɔ « + Réquisition kura ».
+2. Don, service, i tɔgɔ ani i bɛ min fɛ ka ɲini, olu sɛbɛn.
+3. Taamasyɛn da i mago bɛ fɛn minnu na, ka hakɛ sɛbɛn.
+4. Fɛn dɔ tɛ lisi la? « + Fɛn wɛrɛ fara a kan » digi ka a tɔgɔ sɛbɛn.
+5. « A mara » digi. Réquisition bɛ nimɔrɔ sɔrɔ.
+6. « 📄 Word », « 📕 PDF » walima « 🖨 A bɔ papiye kan » digi, o kɔ mɔgɔw ka sɛbɛn bolonɔ bila.
 
-### 13. Rapports ani réquisition jiralen
+### 13. Stock jate: jateli
 
-1. Taa « Rapports » kɔnɔ. A bɛɛ bɛ jate a yɛrɛ ma ka bɔ i ye donni ni bɔli minnu sɛbɛn, olu la.
-2. Rapport sugandi : « 📉 Consommation » (min tara baara la), « 📥 Donni sɔrɔlenw » (min nana ka bɔ dépôtw ni feerekɛlaw yɔrɔ), « ⚖️ Donniw ni bɔliw » (stock daminɛ na, donniw, bɔliw, stock laban na).
-3. Waati sugandi : « Dɔgɔkun », « Kalo », « Kalo saba » walima « San ». Taamasiyɛn ◀ ▶ bɛ waati kɔrɔ walima waati nata jira.
-4. Walasa ka baarada kelen consommation lajɛ, baarada sugandi lisi kɔnɔ. Ni « Baaradaw bɛɛ » ye, i bɛ baarada kelen kelen kunnafoni surun fana ye.
-5. Walasa ka dépôt walima feerekɛla kelen donniw lajɛ, a sugandi lisi kɔnɔ.
-6. « 📝 Kalo réquisition jiralen » : application bɛ kalo 3 laban dafalenw consommation lajɛ, ka kalo cɛmancɛ jate ani ka hakɛ min ka kan ka ɲini, o jira.
-7. « Dɔgɔtɔrɔso bɛɛ (komandi dépôt la) » sugandi walasa ka komandi kɛ dépôt la : stock min bɛ se ka baara hali bi, o bɛ bɔ a la. Walima baarada dɔ sugandi a ka ɲinini kama furabutigi la.
-8. « 📝 Réquisition dilan » digi : formulaire bɛ da wuli a fanin kaban. Hakɛw lajɛ ka u yɛlɛma ni a ka kan, o kɔ « A mara » walima « 🖨 A bɔ papiye kan ».
-9. Rapport kelen kelen bɛɛ bɛ se ka jigin « Excel », « 📄 Word » walima « 📕 PDF » la, walima ka bɔ papiye kan ni « 🖨 A bɔ papiye kan » ye.
-10. Kalo 3 baarali kɔfɛ, Kunnafoni tablo bɛ « Komandi minnu application bɛ u fɔ » jira : fɛn kelen kelen bɛɛ ta, komandi hakɛ bɛ jate ka da a baarali hakɛ cɛmancɛ kan kalo 3 tɛmɛnenw kɔnɔ, ka stock min bɛ se ka baara fɔlɔ bɔ o la. « Hakilina lajɛ » digi walasa ka a lajɛ, o kɔ « 📝 Réquisition dilan » walasa ka sɔn a ma.
+1. Kalo o kalo siɲɛ kelen, fɛn minnu bɛ étagèrew kan, olu jate.
+2. « Jateli » digi, o kɔ « Jateli daminɛ ».
+3. Walasa ka jate papiye kan, « Jateli sɛbɛn bɔ papiye kan » digi.
+4. Lot kelen kelen bɛɛ hakɛ sɔrɔlen sɛbɛn. Bilenman: dɔ dɛsɛra. Orange: dɔ tɛmɛna.
+5. A laban na, « Jateli sinsin » digi. Stock bɛ latilen.
 
-### 14. Jateli (stock jate)
+### 14. I ka données mara: sauvegarde
 
-1. Kalo o kalo (walima kalo saba o kalo saba), fɛn minnu bɛ yɔrɔ la tiɲɛ na, olu jate. Taa « Jateli » kɔnɔ, o kɔ « 📋 Jateli daminɛ ».
-2. Walasa ka jate papiye kan : « 🖨 Jateli sɛbɛn bɔ papiye kan ». N'o tɛ, i ka jateli kɛ telefɔni kan yɛrɛ.
-3. Lot kelen kelen bɛɛ hakɛ sɔrɔlen sɛbɛn. Application bɛ danfara jira o yɔrɔnin bɛɛ : « dɛsɛlen » (bilenman) walima « cayalen » (orange). Baara bɛ mara hali ni i ye application datugu.
-4. A laban na, « ✓ Jateli sinsin » digi. Stock bɛ latilen ani danfaraw bɛ sɛbɛn « Bɔliw » kɔnɔ ni kun « Jateli danfara » ye.
-5. Rapport bɛ « Jateli banninw » kɔnɔ : a bɔ papiye kan walima a jigin PDF walima Word la.
+1. I ka données bɛ telefɔni walima ordinatɛri kɔnɔ. Ni minɛn tununna, données fana bɛ tunun.
+2. Dɔgɔkun o dɔgɔkun siɲɛ kelen, « Labɛnw & sauvegarde » digi, o kɔ « Sauvegarde jigin ».
+3. Nin fichier ci WhatsApp walima e-mail fɛ, walima a mara clé USB kan.
+4. Walasa ka données segin, « Sauvegarde segin… » digi ka fichier sugandi.
 
-### 15. WhatsApp kunnafoni surun, labɛnni ani hakilijigin
+### 15. Rapportw filɛ
 
-1. « Kunnafoni tablo » kan, « 💬 WhatsApp kunnafoni surun » bɛ cikan dɔ labɛn ni fɛn waati tɛmɛnenw ye, minnu waati bɛ ban sɔɔni, stock dɔgɔyalenw ani masin tiɲɛnenw. A latilen ni a ka kan, o kɔ « WhatsApp da wuli » walasa k'a ci ɲɛmɔgɔ ma.
-2. Masin kelen kelen bɛɛ labɛnni nata don sɛbɛn : kunnafoni tablo bɛ labɛnni minnu tɛmɛna walima minnu bɛ tile 30 nataw kɔnɔ, olu jira.
-3. Ni sauvegarde si ma jigin ka tɛmɛ tile 7 kan, hakilijigin dɔ bɛ bɔ kunnafoni tablo kan. Sauvegarde mara yɔrɔ wɛrɛ (WhatsApp, clé USB, e-mail).
+1. « Rapports » digi. Fɛn bɛɛ bɛ jate a yɛrɛ ma ni i ka donniw ni bɔliw ye.
+2. Rapport sugandi: baarali, donni sɔrɔlenw, walima donniw ni bɔliw.
+3. Waati sugandi: dɔgɔkun, kalo, kalo saba walima san.
+4. Walasa ka jigin, « Excel », « 📄 Word » walima « 📕 PDF » digi. Walasa ka imprimer, « 🖨 A bɔ papiye kan » digi.
+
+### 16. Kalo 3 kɔ: application bɛ i ka commandew jira
+
+1. Kalo 3 donniw ni bɔliw kɔ, application bɛ i ka baarali cɛmancɛ dɔn.
+2. « Kunnafoni tablo » kan, carte « Komandi minnu application bɛ u fɔ » bɛ min ka kan ka commander, o jira.
+3. « Hakilina lajɛ » digi ka hakɛw lajɛ.
+4. « 📝 Réquisition dilan » digi. Sɛbɛn fara kaban. Hakɛw yɛlɛma ni a ka kan, o kɔ « A mara » digi.
+
+### 17. WhatsApp bataki ɲɛmɔgɔ ye
+
+1. « Kunnafoni tablo » kan, « WhatsApp kunnafoni surun » digi.
+2. Bataki bɛ fɛn waati bannenw, stock dɔgɔmanw ani minɛn tiɲɛnenw jira.
+3. « WhatsApp da wuli » digi ka bataki ci.
+
+### 18. Abonnement sara
+
+1. Tile 30 fɔlɔw ye fu ye. Ekaran sanfɛ bɛ tile tolenw jira.
+2. O kɔ, a ye 5 $ ye kalo o kalo kalo 6 kɔnɔ, o kɔ 10 $ kalo o kalo.
+3. Ni i ye kalo caman sara ɲɔgɔn fɛ, a sɔngɔ ka dɔgɔ: kalo 3 27 $, kalo 6 48 $, kalo 12 84 $, san 2 156 $, san 4 288 $, san 5 300 $.
+4. « Abonnement ta » digi ka waati sugandi.
+5. A sara Airtel Money fɛ +243 999 870 833 kan.
+6. I ye transaction nimɔrɔ min sɔrɔ SMS fɛ, o ci WhatsApp fɛ. I bɛ code dɔ sɔrɔ.
+7. O code sɛbɛn « Code d'activation » kɔnɔ, o kɔ « A daminɛ » digi. Code bɛ baara kɛ hali internet tɛ yen.
+8. Ni abonnement banna, i ka données bɛ to. I bɛ se ka u filɛ ka sauvegarde kɛ.
+
+### 19. Ni gɛlɛya dɔ bɛ yen
+
+1. I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.
+2. Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.
+3. I mago bɛ dɛmɛ na? Sɛbɛn WhatsApp fɛ +243 999 870 833 ma.
 
 ---
 
 <a id="wo"></a>
-## Guide jëfandikoo (Wolof)
+## Guide bu yomb (Wolof)
 
 Application bi APSA moo ko def — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Application bii dafay dimbali ngir topp stock bu clinique bi : li dugg, li génn, bési périmé yi ak masin yi. Toppal pas yi ci suuf, ci seen toftalin.
+Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo Stock Clinique RDC. Jàngal benn pàcc ci benn yoon, te def jëf yi ci seen toftaloo. Baat yi nekk ci biir « » ñoo bind ci bouton yi ngay bës.
 
 ### Njëgu abonnement
 
@@ -1335,109 +1735,149 @@ Application bii dafay dimbali ngir topp stock bu clinique bi : li dugg, li génn
 | 4 at | 288 $ (ci barabu 480 $) | −40 % | 6 $ |
 | 5 at | 300 $ (ci barabu 600 $) | −50 % | 5 $ |
 
-### 1. Ubbi application bi te konekte
+### 1. Baat yi war a xam
 
-1. Bu jëkk, sosal compte bi : tànnal turu jëfandikukat ak baatu jàll, bindal baatu jàll bi ñaari yoon, ba noppi bësal « Sos compte bi ».
-2. Yeneen yoon yi, bindal turu jëfandikukat bi ak baatu jàll bi, ba noppi bësal « Konekte ».
-3. Ngir tëj application bi bu ngay dem, bësal cadenas 🔒 bi ci kaw. Dafay tëju itam ci boppam ginnaaw 30 simili yu kenn jëfandikoowul ko.
-4. Dencal baatu jàll bi bu baax. Boo ko fàttee, fàww ñu far données yi ci masin bi, ba noppi delloo leen ak benn sauvegarde.
+1. Bës: teg sa baaraam ci écran bi. Ci ordinatëer: bës ak souris bi.
+2. Article: benn produit bu clinique bi. Misaal garab, réactif walla gants.
+3. Stock: lim bi article bi des ci clinique bi.
+4. Li dugg: produit bu ñëw ci clinique bi.
+5. Li génn: produit bu génn ci stock bi (ñu jox ko feebar, ñu jëfandikoo ko, mu réer walla mu périmé).
+6. Lot: ay carton yu am benn nimero ak benn bés bu jeex.
+7. Bésu périmé: ginnaaw bés boobu, warul ñu jëfandikoo produit bi.
+8. Réquisition: benn kayit ngir laaj ay produit.
 
-### 2. Istale application bi ci ordinatëer walla ci telefon
+### 2. Bés bu nekk: 4 jëf yu yomb
 
-1. Ordinatëer walla telefon Android : ubbil adresu application bi, bësal « 📲 Istale » ci kaw, ba noppi dëggal. Benn icône dina feeñ.
-2. iPhone : ubbil adres bi ci Safari, bësal bouton Partager, ba noppi « Sur l'écran d'accueil ».
-3. Ginnaaw istale bi, application bi dafay dox doonte amul internet.
+1. Ci suba, ubbil « Tableau de bord » te xool li xonq.
+2. Benn produit ñëw na? Bindal ko ci li dugg ci saa si.
+3. Benn produit génn na? Bindal ko ci li génn ci saa si.
+4. Benn yoon ci ayubés, defal sauvegarde (pàcc 14).
 
-### 3. Tànn làkk bi
+### 3. Bu jëkk: sos sa compte
 
-1. Ci kaw écran bi, tànnal làkk bi : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Application bi yépp dafay soppi làkk.
+1. Ubbil application bi.
+2. Bindal benn turu jëfandikukat. Misaal: pharmacie.
+3. Bindal baatu jàll, ba noppi bind ko ñaareelu yoon.
+4. Bësal « Sos compte bi ».
+5. Bindal baatu jàll bi ci benn kayit te denc kayit boobu ci béreb bu wóor.
 
-### 4. Yokk article yi
+### 4. Yeneen bés yi: dugg ci application bi
 
-1. Article mooy benn produit bu clinique bi di denc : garab, réactif, consommable, ak yeneen.
-2. Ngir duggal listu laboratoire bi yépp benn yoon : « Réglage & sauvegarde », ba noppi « Yokk listu laboratoire bi ».
-3. Ngir yokk benn article rekk : « Article & stock », ba noppi « + Article ». Bindal tur bi, unité bi ak seuil alerte bi (lim bi gën a tuuti), ba noppi « Denc ».
+1. Bindal sa turu jëfandikukat ak sa baatu jàll.
+2. Bësal « Konekte ».
+3. Bu ngay dem, bësal cadenas 🔒 bi ci kaw. Application bi dafay tëju.
+4. Su kenn jëfandikoowul ko ci 30 simili, dafay tëju ci boppam.
 
-### 5. Bind li dugg (dugg)
+### 5. Teg application bi ci telefon bi
 
-1. Bu benn produit ñëwee, demal ci « Li dugg », ba noppi « + Dugg bu bees ».
-2. Tànnal article bi, bindal nimerowu lot bi, bésu fabrication bi, bésu périmé bi ak lim bi ñu jot.
-3. Bësal « Denc ». Stock bi dafay yokku ci boppam.
+1. Telefon Android walla ordinatëer: bësal « 📲 Istale » ci kaw, ba noppi nangu.
+2. iPhone: ubbil application bi ci Safari. Bësal bouton Partager, ba noppi « Sur l'écran d'accueil ».
+3. Benn icône dina feeñ ci écran bi. Bës ko ngir ubbi application bi.
+4. Ginnaaw loolu, application bi dafay dox doonte amul internet.
 
-### 6. Bind li génn (génn)
+### 6. Soppi làkk bi
 
-1. Bu ñu jëfandikoo walla jox benn produit, demal ci « Li génn », ba noppi « − Génn bu bees ».
-2. Tànnal article bi : application bi dafay jëkk a won lot bi gën a gaaw a périmé.
-3. Bindal lim bi ak sabab bi (jox jarag, jëfandikoo ci biir, périmé, réer…), ba noppi « Denc ». Stock bi dafay wàññiku ci boppam.
+1. Ci kaw écran bi, bësal listu làkk yi.
+2. Tànnal sa làkk ci 11 yi: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.
+3. Écran bi yépp dafay soppi làkk.
 
-### 7. Topp bési périmé yi
+### 7. Yokk say produit
 
-1. Wert : produit bi dina périmé ci lu ëpp 3 weer. Lépp baax na.
-2. Orange : des na 3 weer walla lu gën a tuuti. Jëkkal jëfandikoo lot bii.
-3. Xonq : des na 1 weer walla lu gën a tuuti. Moytul, jëfandikool ko léegi.
-4. Ñuul : produit bi périmé na. Bul ko jëfandikoo ; bindal benn génn ak sabab « Périmé na ».
-5. Onglet « Bési périmé » dafay won lépp lot yi ci seen melo.
+1. Bësal « Article & stock », ba noppi « + Article ».
+2. Bindal turu produit bi ak unité bi (carton, butéel, ñaq…).
+3. Bindal seuil alerte bi: lim bi gën a tuuti bi war a des. Su wàccee ci suufam, application bi dina la xamal.
+4. Bësal « Denc ».
+5. Ngir duggal listu laboratoire bi yépp benn yoon: « Réglage & sauvegarde », ba noppi « Yokk listu laboratoire bi ».
 
-### 8. Jumtukaay yi
+### 8. Benn produit ñëw na: bind li dugg
 
-1. Demal ci « Jumtukaay yi », ba noppi « + Jumtukaay bu bees ». Tànnal service bi (laboratoire, fajum bëñ, maternité…), bindal tur bi, nekkin bi ak bésu maintenance bi ci topp.
-2. Ngir bind liggéey bi ñu def ak benn masin, bësal « + Jëf yi ñu def ».
-3. Fépp fu ñuy tànn service (produit yi, génn yi, jumtukaay yi, réquisition yi), liste bi am na itam Urgences, Hospitalisation, Pédiatrie, Bloc opératoire, Médecine interne ak Mbeññ. Bu sa service nekkul ci, tànnal « Leneen » te bind turam (misaal Ophtalmologie) : dina feeñ ci liste bi yeneen yoon yi. Mën nga leen itam yokk bu jiitu ci « Réglage & sauvegarde », ci pàcc « Service yi ci clinique bi ».
+1. Bësal « Li dugg », ba noppi « + Dugg bu bees ».
+2. Tànnal produit bi.
+3. Bindal nimerowu lot bi, bésu fabrication bi ak bésu périmé bi. Ñu bind leen ci carton bi.
+4. Bindal lim bi ngeen jot.
+5. Bësal « Denc ». Stock bi dafay yokku ci boppam.
 
-### 9. Def réquisition (laaj ay article)
+### 9. Benn produit génn na: bind li génn
 
-1. Demal ci « Réquisition yi », ba noppi « + Réquisition bu bees ».
-2. Bindal bés bi, service bi, sa tur ak ki ñu yónnee laaj bi.
-3. Pàcc 1 : tànnal article yi ci application bi yi nga soxla te bind lim bi ñu laaj. Jëfandikool seet bi ngir gaaw a gis benn article.
-4. Pàcc 2 : ngir benn article bu nekkul ci application bi, bësal « + Yokk beneen article » te bind turam, unité bi ak lim bi.
-5. Bësal « Denc ». Réquisition bi dina am benn nimero (misaal REQ-2026-001).
-6. Ci list bi, bësal « 📄 Word » ngir am fichier boo mën a soppi, « 📕 PDF » ngir am fichier boo mën a yónnee, walla « 🖨 Imprimer ».
-7. Document bi am na barab yu ñu war a xaatim : ki laaj, ki ko nangu ak ki ko jot.
+1. Bësal « Li génn », ba noppi « − Génn bu bees ».
+2. Tànnal produit bi. Application bi dafay jël bu jëkk lot bi gën a gaaw a jeex.
+3. Bindal lim bi.
+4. Tànnal sabab bi: ñu jox ko feebar, jëfandikoo ci biir, périmé na, réer na…
+5. Bësal « Denc ». Stock bi dafay wàññiku ci boppam.
 
-### 10. Denc données yi (sauvegarde)
+### 10. Melo bési yi
 
-1. Données yi ci masin bi lañu leen di denc. Benn yoon ci ayu-bés bu nekk, demal ci « Réglage & sauvegarde » te bës « Yebbi sauvegarde ».
-2. Dencal fichier boobu ci barab bu wóor (clé USB, e-mail).
-3. Ngir delloo données yi, walla ngir duppi leen ci beneen masin : « Delloo sauvegarde… » te tànn fichier bi.
+1. Wert: lu ëpp 3 weer laata mu jeex. Lépp baax na.
+2. Orange: 3 weer walla lu ko yées. Jëfandikool lot bii bu jëkk.
+3. Xonq: 1 weer walla lu ko yées. Jëfandikool ko gaaw.
+4. Ñuul: périmé na. Bul ko jox kenn. Bindal li génn ak sabab « Périmé na ».
+5. Bësal « Bési périmé » ngir gis lot yi yépp ci seen melo.
 
-### 11. Ay digle
+### 11. Jumtukaay yi ak service yi
 
-1. Bindal bépp dugg ak bépp génn ci bés bi ci boppam.
-2. Xoolal « Tableau de bord » suba su nekk : dafay won produit yi di jege périmé ak stock yi néew lool.
-3. « Exporter (Excel) » dafay joxe benn fichier ngir def rapport.
+1. Bësal « Jumtukaay yi », ba noppi « + Jumtukaay bu bees ».
+2. Tànnal service bi. Bindal turu jumtukaay bi, ni mu mel ak bésu entretien bi di ñëw.
+3. Ngir bind liggéey bi ñu def ak jumtukaay bi, bësal « + Jëf yi ñu def ».
+4. Sa service nekkul ci list bi? Tànnal « Leneen » te bind turam, misaal Ophtalmologie. Dina des ci list bi.
+5. Mën nga itam yokk say service ci « Réglage & sauvegarde », pàcc « Service yi ci clinique bi ».
 
-### 12. Abonnement bi
+### 12. Laaj ay produit: réquisition
 
-1. Ci tàmbali, application bi ci neen la ci benn jamonoy jéem. Kaw écran bi dafay won ñaata fan ñoo des.
-2. Ngir fey : bësal « Jël abonnement » (walla « Yeesal abonnement bi »), tànnal formule bi, ba noppi feyal ak Airtel Money (+243 999 870 833).
-3. Njëg : 30 fan ci neen, ba noppi 5 $ ci weer ci 6 weer yu jëkk yi, ba noppi 10 $ ci weer. Ak wàññi : 3 weer 27 $ (−10 %), 6 weer 48 $ (−20 %), 12 weer 84 $ (−30 %), 2 at 156 $ (−35 %), 4 at 288 $ (−40 %), 5 at 300 $ (−50 %).
-4. Yónneel fournisseur bi nimerowu transaction bi nga jot ci SMS (bouton WhatsApp). Dina la yónnee benn code d'activation.
-5. Taqal code boobu ci « Code d'activation » te bës « Doxal ». Code bi dafay dox doonte amul internet.
-6. Balaa abonnement bi di jeex, application bi dina la ko yégal. Bu abonnement bi jeexee, am nga ay fan yu des ; ginnaaw loolu, mën ngaa xool, imprimer ak sauvegarder rekk, ba nga yeesal ko. Duñu far données yi mukk.
+1. Bësal « Réquisition yi », ba noppi « + Réquisition bu bees ».
+2. Bindal bés bi, service bi, sa tur ak ki ngay laaj.
+3. Tegal màndarga ci produit yi nga soxla te bind lim bi.
+4. Benn produit nekkul ci list bi? Bësal « + Yokk beneen article » te bind turam.
+5. Bësal « Denc ». Réquisition bi dafay jot benn nimero.
+6. Bësal « 📄 Word », « 📕 PDF » walla « 🖨 Imprimer », ba noppi nañu xaatim kayit bi.
 
-### 13. Rapport yi ak réquisition bi ñu digle
+### 13. Waññ stock bi: inventaire
 
-1. Demal ci « Rapport yi ». Lépp dañu koy waññ ci boppam, ci li dugg ak li génn yi nga bind.
-2. Tànnal rapport bi : « 📉 Jëfandikoo » (li ñu jëfandikoo), « 📥 Li ñu jot » (li jóge ci dépôt yi ak fournisseur yi), « ⚖️ Li dugg ak li génn » (stock ci tàmbali, li dugg, li génn, stock ci mujj).
-3. Tànnal jamono ji : « Ayu-bés », « Weer », « Ñetti weer » walla « At ». Fleche ◀ ▶ yi dañuy won jamono ji jiitu walla ji ci topp.
-4. Ngir jëfandikoo bu benn service rekk, tànnal service bi ci list bi. Ak « Lépp service yi », dinga gis itam benn gàttal ci service bu nekk.
-5. Ngir li dugg ci benn dépôt walla benn fournisseur rekk, tànnal ko ci list bi.
-6. « 📝 Réquisition weer bu ñu digle » : application bi dafay xool jëfandikoo bu 3 weer yu mat yi weesu, waññ moyenne ci weer te digle lim bi ñu war a laaj.
-7. Tànnal « Clinique bi yépp (commande ci dépôt bi) » ngir def commande ci dépôt bi : stock bi des te mën a jëfandikoo dañu koy wàññi. Walla tànnal benn service ngir laaj bu mu war a def ci farmasi bi.
-8. Bësal « 📝 Sos réquisition bi » : formulaire bi dafay ubbiku te fees na ba noppi. Seetal te soppi lim yi su soxlaa, ba noppi « Denc » walla « 🖨 Imprimer ».
-9. Bépp rapport mën nga ko yebbi ci « Excel », « 📄 Word » walla « 📕 PDF », walla nga imprimer ko ak « 🖨 Imprimer ».
-10. Ginnaaw 3 weeri jëfandikoo, Tableau de bord bi dina wone « Ndigal yi application bi di ko digle » : ci benn-benn produit, lim bi ñu war a laaj ñu ngi koy waññ ci jëfandikoo bu diggu ci 3 weer yu mujj yi, te ñu wàññi ci stock bi ñu mën a jëfandikoo ba leegi. Bësal « Seet digle bi » ngir seet ko, ba noppi « 📝 Sos réquisition bi » ngir nangu ko.
+1. Benn yoon ci weer, waññal li nekk ci étagère yi.
+2. Bësal « Inventaire », ba noppi « Tàmbali inventaire ».
+3. Ngir waññ ci kayit, bësal « Imprimer kayitu waññ bi ».
+4. Bindal lim bi nga gis ci lot bu nekk. Xonq: dafa des. Orange: dafa ëpp.
+5. Ci mujj gi, bësal « Dëggal inventaire bi ». Stock bi dañu koy jubbanti.
 
-### 14. Inventaire (waññ stock bi)
+### 14. Denc say données: sauvegarde
 
-1. Benn yoon ci weer (walla ci ñetti weer), waññal li nekk dëgg ci étagère yi. Demal ci « Inventaire », ba noppi « 📋 Tàmbali inventaire ».
-2. Ngir waññ ci kayit : « 🖨 Imprimer kayitu waññ bi ». Lu ko moy, waññal ak telefon bi ci saa si.
-3. Ci lot bu nekk, bindal lim bi nga gis. Application bi dafay won écart bi ci saa si : « ñàkk » (xonq) walla « lu ëpp » (orange). Liggéey bi dina des, doonte tëj nga application bi.
-4. Ci mujj, bësal « ✓ Dëggal inventaire bi ». Stock bi dina jub te écart yi dañu leen di bind ci « Li génn » ak sabab « Écart inventaire ».
-5. Compte rendu bi mi ngi ci « Inventaire yu jeex » : imprimer ko walla yebbi ko ci PDF walla ci Word.
+1. Say données ñu ngi ci telefon bi walla ci ordinatëer bi. Su appareil bi réeree, données yi itam dañuy réer.
+2. Benn yoon ci ayubés, bësal « Réglage & sauvegarde », ba noppi « Yebbi sauvegarde ».
+3. Yónnee fichier bii ci WhatsApp walla ci e-mail, walla denc ko ci clé USB.
+4. Ngir delloo données yi, bësal « Delloo sauvegarde… » te tànn fichier bi.
 
-### 15. Gàttal WhatsApp, maintenance ak fàttali
+### 15. Xool rapport yi
 
-1. Ci « Tableau de bord », « 💬 Gàttal WhatsApp » dafay waajal benn bataaxal ak produit yi périmé, yi jege périmé, stock yi néew ak masin yi yàqu. Jubbantil ko su soxlaa, ba noppi « Ubbi WhatsApp » ngir yónnee ko ki yor kilifteef gi.
-2. Bindal bésu maintenance bi ci topp ci masin bu nekk : tableau de bord bi dafay won maintenance yi yéex walla yi nekk ci 30 fan yii di ñëw.
-3. Su ñu yebbiwul benn sauvegarde li ëpp 7 fan, benn fàttali dina feeñ ci tableau de bord bi. Dencal sauvegarde bi feneen (WhatsApp, clé USB, e-mail).
+1. Bësal « Rapport yi ». Lépp dañu koy waññ ci boppam ak li dugg ak li génn.
+2. Tànnal rapport bi: consommation, li ñu jot, walla li dugg ak li génn.
+3. Tànnal diir bi: ayubés, weer, ñetti weer walla at.
+4. Ngir yebbi, bësal « Excel », « 📄 Word » walla « 📕 PDF ». Ngir imprimer, bësal « 🖨 Imprimer ».
+
+### 16. Ginnaaw 3 weer: application bi dafay la won say commande
+
+1. Ginnaaw 3 weer yu am li dugg ak li génn, application bi xam na sa consommation ci diggu.
+2. Ci « Tableau de bord », carte « Ndigal yi application bi di ko digle » dafay won li war a commander.
+3. Bësal « Seet digle bi » ngir seet lim yi.
+4. Bësal « 📝 Sos réquisition bi ». Kayit bi fees na ba noppi. Soppil lim yi su soxlaa, ba noppi bësal « Denc ».
+
+### 17. Message WhatsApp ngir njiit li
+
+1. Ci « Tableau de bord », bësal « Gàttal WhatsApp ».
+2. Message bi dafay won produit yu périmé, stock yu wàññiku ak jumtukaay yu yàqu.
+3. Bësal « Ubbi WhatsApp » te yónnee message bi.
+
+### 18. Fey abonnement bi
+
+1. 30 fan yu jëkk yi ñu ngi ci neen. Kaw écran bi dafay won fan yi des.
+2. Ginnaaw loolu, 5 $ ci weer ci 6 weer, ba noppi 10 $ ci weer.
+3. Fey ay weer yu bare dafa gën a yomb: 3 weer 27 $, 6 weer 48 $, 12 weer 84 $, 2 at 156 $, 4 at 288 $, 5 at 300 $.
+4. Bësal « Jël abonnement » te tànn diir bi.
+5. Feyal ak Airtel Money ci +243 999 870 833.
+6. Yónnee ci WhatsApp nimerowu transaction bi nga jot ci SMS. Dinga jot benn code.
+7. Bindal code boobu ci « Code d'activation », ba noppi bësal « Doxal ». Code bi dafay dox doonte amul internet.
+8. Su abonnement bi jeexee, say données dañuy des. Mën nga leen xool ak def sauvegarde.
+
+### 19. Su am jafe-jafe
+
+1. Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.
+2. Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.
+3. Soxla nga ndimbal? Bindal ci WhatsApp ci +243 999 870 833.
