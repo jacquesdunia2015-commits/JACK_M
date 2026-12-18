@@ -816,3 +816,9 @@ button.gj-colonne, button.gj-colonne:hover, button.gj-colonne:focus, button.gj-c
 .panier-vendeur { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.75rem; padding: 0.75rem; border-radius: var(--rayon); background: var(--vert-clair); }
 .reception-ligne { display: grid; gap: 0.3rem; padding: 0.5rem; border: 1px solid var(--bord); border-radius: var(--rayon); }
 .alertes-interactions { display: grid; gap: 0.4rem; margin-top: 1rem; }
+
+/* Logo de l'association APSA : toujours sur fond blanc, jamais déformé. */
+.signature-apsa { display: block; height: auto; max-width: 100%; box-sizing: border-box; background: #fff; border-radius: 10px; padding: 5px 9px; }
+.auth-card .signature-apsa { margin: 0 auto 1.1rem; }
+.sidebar .signature-apsa { flex: none; margin: 0.6rem 0.4rem 0; }
+@media (max-width: 860px) { .sidebar .signature-apsa { width: 96px; margin: 0; } }

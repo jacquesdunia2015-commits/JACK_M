@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import BoutonDeconnexion from '@/components/BoutonDeconnexion';
 import Logo from '@/components/Logo';
+import SignatureApsa from '@/components/SignatureApsa';
 import Navigation, { LienNav } from '@/components/Navigation';
 import SelecteurLangue from '@/components/SelecteurLangue';
 import { traduire } from '@/lib/i18n';
@@ -58,6 +59,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
             <span className="brand-sub">{t('app.back_office')}</span>
           </span>
         </div>
+        <SignatureApsa largeur={150} />
         <Navigation liens={liens} />
       </aside>
 

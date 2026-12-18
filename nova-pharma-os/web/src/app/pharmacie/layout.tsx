@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import BoutonDeconnexion from '@/components/BoutonDeconnexion';
 import Logo from '@/components/Logo';
+import SignatureApsa from '@/components/SignatureApsa';
 import Navigation, { LienNav } from '@/components/Navigation';
 import SelecteurLangue from '@/components/SelecteurLangue';
 import ServiceWorker from '@/components/ServiceWorker';
@@ -76,6 +77,7 @@ export default async function LayoutPharmacie({
             <span className="brand-sub">{session.organizationSlug}</span>
           </span>
         </div>
+        <SignatureApsa largeur={150} />
         <Navigation liens={liens} />
         {onboarding && onboarding.progressPercent < 100 && (
           <div className="small" style={{ marginTop: 'auto', padding: '0 0.4rem' }}>

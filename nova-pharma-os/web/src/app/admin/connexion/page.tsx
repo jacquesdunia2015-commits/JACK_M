@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import FormulaireConnexion from '@/components/FormulaireConnexion';
 import Logo from '@/components/Logo';
+import SignatureApsa from '@/components/SignatureApsa';
 import SelecteurLangue from '@/components/SelecteurLangue';
 import { libellesConnexion, traduire } from '@/lib/i18n';
 
@@ -15,6 +16,7 @@ export default async function ConnexionAdmin() {
         <div className="auth-langue">
           <SelecteurLangue courante={langue.code} libelle={t('general.langue')} />
         </div>
+        <SignatureApsa largeur={200} />
 
         <div className="brand" style={{ marginBottom: '1.25rem', padding: 0 }}>
           <Logo taille={40} />
