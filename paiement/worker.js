@@ -1,0 +1,240 @@
+/* Paiement des abonnements de l'APSA : Mobile Money et cartes par FlexPay (FlexPaie, RDC),
+ * cartes internationales par Stripe. Ce programme tourne sur Cloudflare, à côté du site.
+ *
+ *   GET  …/api/moyens          moyens de paiement réellement en service
+ *   POST …/api/payer           {app, formule, moyen, structure, nom, telephone}
+ *   GET  …/api/statut/<ref>    attente | paye (avec le code d'activation) | echec
+ *   POST …/api/stripe          avis de paiement envoyé par Stripe (signature vérifiée)
+ *   POST …/api/flexpay         avis de paiement envoyé par FlexPay (toujours revérifié auprès de FlexPay)
+ *   GET  …/api/journal         liste des ventes en CSV, pour la comptabilité (mot de passe administrateur)
+ *   POST …/api/demande         demande d'adhésion ou de documents envoyée par le site
+ *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
+ *
+ * Aucun numéro de carte ni code secret ne passe ici. Un moyen de paiement n'apparaît sur le site
+ * que si ses clés sont enregistrées. Les clés sont des « secrets » Cloudflare, jamais dans ce fichier. */
+import { DurableObject } from "cloudflare:workers";
+
+const DEVISE = "USD";
+/* Mêmes formules, dans le même ordre, que sur le site. Les prix d'ici font foi. */
+const APPS = {
+  stock: {
+    nom: "Stock Clinique", prefixe: "SC1", lancement: { formule: 0, prix: 5, fois: 6 },
+    formules: [["1 mois", 31, 10], ["3 mois", 92, 27], ["6 mois", 183, 48], ["12 mois", 366, 84], ["2 ans", 731, 156], ["4 ans", 1461, 288], ["5 ans", 1826, 300]],
+  },
+};
+const MOBILE = ["airtel", "mpesa", "orange", "afrimoney"], CARTE = ["visa", "mastercard"];
+
+/* ---------- Outils ---------- */
+const enc = new TextEncoder();
+const rep = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const propre = (t, n) => String(t ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const nomNormal = t => propre(t, 120).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+const auj = () => new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);                  // heure de Goma
+const plus = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+function numeroRDC(t) {                                                                           // → 243XXXXXXXXX
+  let d = String(t ?? "").replace(/\D/g, "").replace(/^00/, "");
+  if (/^0\d{9}$/.test(d)) d = "243" + d.slice(1); else if (/^[89]\d{8}$/.test(d)) d = "243" + d;
+  return /^243[89]\d{8}$/.test(d) ? d : null;
+}
+const memeTexte = (a, b) => { const x = enc.encode(a), y = enc.encode(b); let r = x.length ^ y.length; for (let i = 0; i < x.length; i++) r |= x[i] ^ (y[i % (y.length || 1)] ?? 0); return r === 0; };
+async function signerCode(env, prefixe, charge) {
+  const j = JSON.parse(env.CLE_PRIVEE_JWK), k = j.d ? j : (j.cle || j.privee || j.privateKey);
+  const cle = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: k.x, y: k.y, d: k.d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const p = b64u(enc.encode(JSON.stringify(charge)));
+  return `${prefixe}.${p}.${b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, cle, enc.encode(p)))}`;
+}
+
+/* ---------- Prestataires ---------- */
+const aFlex = e => !!(e.FLEXPAY_MARCHAND && e.FLEXPAY_JETON), aStripe = e => !!e.STRIPE_SECRET_KEY;
+const moyens = e => !e.CLE_PRIVEE_JWK ? [] : [...(aFlex(e) ? [...MOBILE, ...CARTE] : []), ...(aStripe(e) ? ["stripe", ...(aFlex(e) ? [] : CARTE)] : [])];
+async function flex(e, methode, url, corps) {
+  const r = await fetch(url, { method: methode, headers: { Accept: "application/json", "Content-Type": "application/json", Authorization: "Bearer " + e.FLEXPAY_JETON.replace(/^Bearer\s+/i, "") }, body: corps ? JSON.stringify({ merchant: e.FLEXPAY_MARCHAND, ...corps }) : undefined, signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error("FlexPay " + r.status);
+  return r.json();
+}
+const FP = e => e.FLEXPAY_PAIEMENT || "https://corporateapi.flexpay.cd/api/rest/v1", FV = e => e.FLEXPAY_VERIFICATION || "https://apicheck.flexpaie.com/api/rest/v1";
+async function stripe(e, methode, chemin, champs) {
+  const r = await fetch((e.STRIPE_API || "https://api.stripe.com") + chemin, { method: methode, headers: { Authorization: "Bearer " + e.STRIPE_SECRET_KEY, ...(champs ? { "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": champs.client_reference_id } : {}) }, body: champs ? new URLSearchParams(champs) : undefined, signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error("Stripe " + r.status);
+  return r.json();
+}
+/* Démarre le paiement. Renvoie { prestataire, idExterne, url? } */
+async function demarrer(e, v, base) {
+  const retour = `${base}/?paiement=${v.ref}`, annule = `${base}/#abonnement`;
+  if (aFlex(e) && v.moyen !== "stripe") {
+    const commun = { amount: v.montant, currency: DEVISE, reference: v.ref, callback_url: `${base}/api/flexpay` };
+    const r = MOBILE.includes(v.moyen)
+      ? await flex(e, "POST", FP(e) + "/paymentService", { type: "1", phone: v.telephone, ...commun })
+      : await flex(e, "POST", FP(e) + "/paymentService", { type: "2", approve_url: retour, cancel_url: annule, decline_url: annule, ...commun });
+    if (String(r.code) !== "0" || !r.orderNumber) throw new Error("FlexPay : demande refusée");
+    const carte = CARTE.includes(v.moyen);
+    if (carte && !/^https:\/\//.test(r.url || "")) throw new Error("FlexPay : page de carte absente");
+    return { prestataire: "flexpay", idExterne: String(r.orderNumber), url: carte ? r.url : "" };
+  }
+  const s = await stripe(e, "POST", "/v1/checkout/sessions", {
+    mode: "payment", client_reference_id: v.ref, success_url: retour, cancel_url: annule, locale: "fr", "metadata[ref]": v.ref,
+    "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "usd", "line_items[0][price_data][unit_amount]": String(Math.round(v.montant * 100)),
+    "line_items[0][price_data][product_data][name]": `${APPS[v.app].nom}, ${v.formule}`,
+  });
+  if (!/^https:\/\//.test(s.url || "")) throw new Error("Stripe : page de paiement absente");
+  return { prestataire: "stripe", idExterne: s.id, url: s.url };
+}
+/* Demande au prestataire où en est le paiement : "paye", "echec" ou "attente". Montant, devise et référence doivent correspondre. */
+async function verifier(e, v) {
+  if (v.prestataire === "flexpay") {
+    const r = await flex(e, "GET", `${FV(e)}/check/${encodeURIComponent(v.idExterne)}`), t = r.transaction;
+    if (!t) return "attente";
+    if (String(t.status) === "1") return "echec";
+    if (String(t.status) !== "0") return "attente";
+    return t.reference === v.ref && t.currency === DEVISE && Number(t.amount) >= v.montant ? "paye" : "anomalie";
+  }
+  const s = await stripe(e, "GET", "/v1/checkout/sessions/" + encodeURIComponent(v.idExterne));
+  if (s.payment_status === "paid") return s.client_reference_id === v.ref && s.currency === "usd" && s.amount_total >= Math.round(v.montant * 100) ? "paye" : "anomalie";
+  return s.status === "expired" ? "echec" : "attente";
+}
+
+/* ---------- Registre des ventes (une seule instance, écritures l'une après l'autre) ---------- */
+export class Caisse extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env); this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS ventes(ref TEXT PRIMARY KEY, cree TEXT, app TEXT, structure TEXT, cle TEXT, nom TEXT, telephone TEXT, idx INTEGER, formule TEXT, jours INTEGER, montant REAL, moyen TEXT,
+      prestataire TEXT DEFAULT '', idExterne TEXT DEFAULT '', statut TEXT DEFAULT 'attente', paye TEXT DEFAULT '', fin TEXT DEFAULT '', recu TEXT DEFAULT '', code TEXT DEFAULT '', verifie INTEGER DEFAULT 0);
+      CREATE INDEX IF NOT EXISTS parCle ON ventes(app, cle, statut); CREATE TABLE IF NOT EXISTS essais(cle TEXT, t INTEGER);
+      CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);`);
+  }
+  un(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
+  trop(cle, max, minutes) {
+    const t = Date.now(); this.sql.exec("DELETE FROM essais WHERE t < ?", t - 3600e3);
+    this.sql.exec("INSERT INTO essais VALUES(?,?)", cle, t);
+    return this.un("SELECT count(*) n FROM essais WHERE cle=? AND t>?", cle, t - minutes * 60e3).n > max;
+  }
+  bloque(cle) { return this.un("SELECT count(*) n FROM essais WHERE cle=? AND t>?", cle, Date.now() - 600e3).n >= 10; }
+  creer(v) {                                                                                      // fixe le prix et enregistre la commande
+    const a = APPS[v.app], [formule, jours, plein] = a.formules[v.idx], L = a.lancement;
+    const deja = this.un("SELECT count(*) n FROM ventes WHERE app=? AND cle=? AND idx=? AND statut='paye'", v.app, v.cle, L.formule).n;
+    const montant = v.idx === L.formule && deja < L.fois ? L.prix : plein, ref = crypto.randomUUID();
+    this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, montant, v.moyen);
+    return this.lire(ref);
+  }
+  lire(ref) { return this.un("SELECT * FROM ventes WHERE ref=?", ref) || null; }
+  parExterne(id) { return this.un("SELECT * FROM ventes WHERE idExterne=? AND idExterne<>''", id) || null; }
+  relier(ref, x) { this.sql.exec("UPDATE ventes SET prestataire=?, idExterne=? WHERE ref=?", x.prestataire, x.idExterne, ref); }
+  etat(ref, s) { this.sql.exec("UPDATE ventes SET statut=? WHERE ref=? AND statut<>'paye'", s, ref); }
+  peutVerifier(ref) {                                                                             // au plus une vérification toutes les 2 secondes
+    const t = Date.now(), v = this.un("SELECT verifie FROM ventes WHERE ref=?", ref); if (!v || t - v.verifie < 2000) return false;
+    this.sql.exec("UPDATE ventes SET verifie=? WHERE ref=?", t, ref); return true;
+  }
+  async accorder(ref) {                                                                           // paiement confirmé : reçu, durée et code, une seule fois
+    let v = this.lire(ref); if (!v) return null;
+    if (v.statut !== "paye") {
+      const ici = auj(), der = this.un("SELECT max(fin) f FROM ventes WHERE app=? AND cle=? AND statut='paye'", v.app, v.cle).f || "";
+      const fin = der >= ici ? plus(der, v.jours) : plus(ici, v.jours - 1), an = ici.slice(0, 4);
+      const n = this.un("SELECT count(*) n FROM ventes WHERE recu LIKE ?", `APSA-${an}-%`).n + 1;
+      this.sql.exec("UPDATE ventes SET statut='paye', paye=?, fin=?, recu=? WHERE ref=?", new Date().toISOString(), fin, `APSA-${an}-${String(n).padStart(5, "0")}`, ref);
+      v = this.lire(ref);
+    }
+    if (!v.code) {
+      const code = await signerCode(this.env, APPS[v.app].prefixe, { v: 1, c: v.structure, d: v.fin, f: v.formule, e: v.paye.slice(0, 10), i: ref.replace(/-/g, "").slice(0, 8) });
+      if (!this.lire(ref).code) this.sql.exec("UPDATE ventes SET code=? WHERE ref=?", code, ref);
+      v = this.lire(ref);
+    }
+    return v;
+  }
+  demande(d) {                                                                                    // le même identifiant n'est enregistré qu'une fois
+    if (this.un("SELECT count(*) n FROM demandes").n >= 20000) return false;
+    this.sql.exec("INSERT OR IGNORE INTO demandes VALUES(?,?,?,?,?,?,?,?)", d.id, new Date().toISOString(), d.type, d.objet, d.nom, d.telephone, d.courriel, d.texte); return true;
+  }
+  demandes() { return this.sql.exec("SELECT * FROM demandes ORDER BY cree DESC LIMIT 5000").toArray(); }
+  effacer(id) { this.sql.exec("DELETE FROM demandes WHERE id=?", id); }
+  journal() { return this.sql.exec("SELECT recu,paye,app,structure,nom,telephone,formule,montant,moyen,prestataire,idExterne,statut,cree,ref FROM ventes ORDER BY cree").toArray(); }
+}
+
+/* ---------- Adresses ---------- */
+async function controler(env, caisse, v) {
+  if (v.statut !== "attente" || !v.idExterne) return v;
+  if (!(await caisse.peutVerifier(v.ref))) return v;
+  let s; try { s = await verifier(env, v); } catch (e) { console.error("vérification", v.ref, e.message); return v; }
+  if (s === "paye") return caisse.accorder(v.ref);
+  if (s === "echec" || s === "anomalie") { if (s === "anomalie") console.error("ANOMALIE montant ou référence", v.ref); await caisse.etat(v.ref, s); }
+  return caisse.lire(v.ref);
+}
+async function signatureStripe(env, req, texte) {
+  const h = Object.create(null); for (const x of (req.headers.get("stripe-signature") || "").split(",")) { const i = x.indexOf("="); (h[x.slice(0, i).trim()] ??= []).push(x.slice(i + 1)); }
+  const t = +h.t?.[0]; if (!env.STRIPE_WEBHOOK_SECRET || !t || Math.abs(Date.now() / 1000 - t) > 300) return false;
+  const k = await crypto.subtle.importKey("raw", enc.encode(env.STRIPE_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const bon = [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(`${t}.${texte}`)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  return (h.v1 || []).some(x => memeTexte(bon, x));
+}
+async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
+  const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
+  if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
+  if (await caisse.bloque(ip)) return rep({ erreur: "Trop d’essais. Attendez dix minutes." }, 429);
+  if (memeTexte(env.JETON_ADMIN, j)) return null;
+  await caisse.trop(ip, 0, 10); return rep({ erreur: "Mot de passe refusé." }, 401);
+}
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url), m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
+    if (!m) return env.ASSETS.fetch(req);
+    const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
+    try {
+      if (quoi === "moyens" && req.method === "GET") return rep({ moyens: moyens(env), demandes: true });
+      if (quoi === "payer" && req.method === "POST") {
+        if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
+        const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
+        const t = await req.text(); if (t.length > 4000) return rep({ erreur: "Demande trop longue." }, 413);
+        let b; try { b = JSON.parse(t); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+        const a = Object.hasOwn(APPS, b.app) ? APPS[b.app] : null, idx = b.formule, structure = propre(b.structure, 120), nom = propre(b.nom, 100);
+        if (!a || !Number.isInteger(idx) || !a.formules[idx]) return rep({ erreur: "Choisissez une formule." }, 400);
+        if (!structure || !nom) return rep({ erreur: "Indiquez le nom de la structure et votre nom." }, 400);
+        if (!moyens(env).includes(b.moyen)) return rep({ erreur: "Ce moyen de paiement n’est pas encore en service." }, 400);
+        const mobile = MOBILE.includes(b.moyen), tel = mobile ? numeroRDC(b.telephone) : propre(b.telephone, 30);
+        if (mobile && !tel) return rep({ erreur: "Ce numéro Mobile Money n’est pas valide. Exemple : +243 990 000 000." }, 400);
+        const ip = req.headers.get("cf-connecting-ip") || "local";
+        if (await caisse.trop("ip:" + ip, 8, 10) || (mobile && await caisse.trop("tel:" + tel, 3, 10))) return rep({ erreur: "Trop de demandes. Réessayez dans dix minutes." }, 429);
+        const v = await caisse.creer({ app: b.app, idx, structure, cle: nomNormal(structure), nom, telephone: tel, moyen: b.moyen });
+        let x; try { x = await demarrer(env, v, base); } catch (e) { console.error("démarrage", v.ref, e.message); await caisse.etat(v.ref, "echec"); return rep({ erreur: "Le service de paiement ne répond pas. Réessayez plus tard ou choisissez un autre moyen." }, 502); }
+        await caisse.relier(v.ref, x);
+        return rep({ ref: v.ref, montant: v.montant, devise: DEVISE, ...(x.url ? { url: x.url } : {}) });
+      }
+      if (quoi === "statut" && ref && req.method === "GET") {
+        let v = await caisse.lire(ref); if (!v) return rep({ erreur: "Paiement inconnu." }, 404);
+        v = await controler(env, caisse, v);
+        return rep(v.statut === "paye" ? { statut: "paye", code: v.code, fin: v.fin, recu: v.recu, formule: v.formule, montant: v.montant } : { statut: v.statut === "attente" ? "attente" : "echec" });
+      }
+      if (quoi === "stripe" && req.method === "POST") {
+        const t = await req.text(); if (!(await signatureStripe(env, req, t))) return rep({ erreur: "Signature refusée." }, 400);
+        const ev = JSON.parse(t), s = ev.data?.object; if (/^checkout\.session\./.test(ev.type) && s?.id) { const v = await caisse.parExterne(s.id); if (v) await controler(env, caisse, v); }
+        return rep({ recu: true });
+      }
+      if (quoi === "flexpay" && req.method === "POST") {
+        let b = {}; try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch { /* corps illisible */ }
+        const v = b.orderNumber ? await caisse.parExterne(String(b.orderNumber)) : null; if (v) await controler(env, caisse, v);
+        return rep({ recu: true });
+      }
+      if (quoi === "journal" && req.method === "GET") {
+        const non = await refus(env, caisse, req); if (non) return non;
+        const L = await caisse.journal(), K = ["recu", "paye", "app", "structure", "nom", "telephone", "formule", "montant", "moyen", "prestataire", "idExterne", "statut", "cree", "ref"];
+        const c = x => { let s = String(x ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+        return new Response("\ufeff" + [K.join(";"), ...L.map(l => K.map(k => c(l[k])).join(";"))].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
+      }
+      if (quoi === "demande" && req.method === "POST") {
+        if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
+        const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
+        const t = await req.text(); if (t.length > 20000) return rep({ erreur: "Demande trop longue." }, 413);
+        let b; try { b = JSON.parse(t); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+        const d = { id: String(b?.id ?? ""), type: b?.type === "adhesion" ? "adhesion" : "message", objet: propre(b?.objet, 120), nom: propre(b?.nom, 160), telephone: propre(b?.telephone, 40), courriel: propre(b?.courriel, 140), texte: String(b?.texte ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").slice(0, 8000).trim() };
+        if (!/^[0-9a-f-]{36}$/.test(d.id) || !d.nom || !(d.telephone || d.courriel) || !d.texte) return rep({ erreur: "Il manque des informations." }, 400);
+        if (await caisse.trop("dem:" + (req.headers.get("cf-connecting-ip") || "local"), 10, 10)) return rep({ erreur: "Trop de demandes. Réessayez dans dix minutes." }, 429);
+        return (await caisse.demande(d)) ? rep({ recu: true }) : rep({ erreur: "Le registre est plein." }, 503);
+      }
+      if (quoi === "demandes") {
+        const non = await refus(env, caisse, req); if (non) return non;
+        if (req.method === "DELETE" && ref) { await caisse.effacer(ref); return rep({ efface: true }); }
+        if (req.method === "GET") return rep({ demandes: await caisse.demandes() });
+      }
+      return rep({ erreur: "Introuvable." }, 404);
+    } catch (e) { console.error("erreur", quoi, e.message); return rep({ erreur: "Le service de paiement a rencontré un problème. Réessayez plus tard." }, 500); }
+  },
+};
