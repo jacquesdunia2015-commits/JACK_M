@@ -2,7 +2,7 @@
   "id": "./stock-clinique-rdc",
   "name": "Stock Clinique RDC — Gestion des stocks",
   "short_name": "Stock Clinique",
-  "description": "Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements par service.",
+  "description": "Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements par service. Application créée par APSA (Actions pour la Promotion de la Santé en Afrique).",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

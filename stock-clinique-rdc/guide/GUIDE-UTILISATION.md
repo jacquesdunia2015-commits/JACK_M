@@ -2,6 +2,8 @@
 
 **Stock Clinique** — Guide d'utilisation · Mwongozo wa matumizi · User guide
 
+Application créée par APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
+
 - [Français](#fr)
 - [Kiswahili](#sw)
 - [English](#en)

@@ -187,6 +187,9 @@ const LN = {
 };
 /* Textes nouveaux de la version RDC : [anglais, kiswahili, lingala] */
 const NOUVEAUX = {
+"Application créée par": ["App created by", "Programu imetengenezwa na", "Application esalemi na"],
+"À propos": ["About", "Kuhusu", "Na ntina na yango"],
+"Assistance, abonnement et code d'activation : écrivez sur WhatsApp au numéro ci-dessus.": ["Help, subscription and activation code: write on WhatsApp to the number above.", "Msaada, usajili na msimbo wa kuwezesha: andika kwenye WhatsApp kwa namba iliyo juu.", "Lisalisi, abonnement mpe code d'activation : komela na WhatsApp na nimero oyo ezali likolo."],
 "Télécharger le guide complet (3 langues)": ["Download the full guide (3 languages)", "Pakua mwongozo kamili (lugha 3)", "Kitisa guide mobimba (nkota 3)"],
 "Écrivez d'abord le vrai nom de votre clinique dans Réglages : le code d'activation est lié à ce nom.": [
   "First write your clinic's real name in Settings: the activation code is tied to this name.",

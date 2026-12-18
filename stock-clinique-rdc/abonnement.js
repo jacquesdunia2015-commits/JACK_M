@@ -6,9 +6,12 @@
    il ne sera pas affiché aux clients.
    ================================================================ */
 window.STOCK_ABONNEMENT = {
-  fournisseur: "",          // votre nom ou celui de votre entreprise
-  whatsapp: "250789437134", // votre numéro WhatsApp, format international sans + ni espaces (RDC : 243…)
-  telephone: "+250 789 437 134", // numéro à appeler ; mettez de préférence un numéro congolais, ex. +243 81 234 5678
+  fournisseur: "APSA — Actions pour la Promotion de la Santé en Afrique", // affiché dans l'application (« Créée par »)
+  sigle: "APSA",
+  adresse: "Avenue Mulige n° 29, quartier Kasika, commune de Karisimbi, Goma (Nord-Kivu), RDC",
+  site: "",                 // adresse du site web de l'APSA quand il sera en ligne (https://…)
+  whatsapp: "243999870833", // numéro WhatsApp, format international sans + ni espaces
+  telephone: "+243 999 870 833", // numéro à appeler
   email: "",                // facultatif
 
   essaiJours: 30,           // essai gratuit à la première ouverture
@@ -28,7 +31,7 @@ window.STOCK_ABONNEMENT = {
   mobileMoney: [
     { titre: "M-Pesa (Vodacom)", numero: "", nom: "", ussd: "" },
     { titre: "Orange Money",     numero: "", nom: "", ussd: "" },
-    { titre: "Airtel Money",     numero: "", nom: "", ussd: "" },
+    { titre: "Airtel Money",     numero: "+243 999 870 833", nom: "APSA", ussd: "" },
   ],
 
   mtn: { code: "", nom: "", ussd: "" },      // MTN n'existe pas en RDC : laisser vide

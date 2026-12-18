@@ -261,7 +261,16 @@ function aller(o) {
   onglet = o; if (location.hash !== "#" + o) history.replaceState(null, "", "#" + o);
   rendre(); $("#vue").focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
+/* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
+function htmlCredit() {
+  if (!ABO.fournisseur) return "";
+  const tel = ABO.telephone ? esc(ABO.telephone) : "";
+  const wa = ABO.whatsapp ? `<a href="https://wa.me/${esc(String(ABO.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${tel}</a>` : tel;
+  const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a>` : "";
+  return `<div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}`;
+}
 function rendre() {
+  { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
   nav();
   document.body.classList.toggle("verrouille", !ouvert);
   const f = !ouvert ? (lireCompte() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
@@ -492,6 +501,7 @@ VUES.reglages = () => {
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
   <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div>
   <p class="muted" style="margin-bottom:0">Version : ${esc(VERSION_APP)}</p></div>
+  ${ABO.fournisseur ? `<h3>${T("À propos")}</h3><div class="card" style="max-width:720px">${htmlCredit()}<p class="muted" style="margin-bottom:0">${T("Assistance, abonnement et code d'activation : écrivez sur WhatsApp au numéro ci-dessus.")}</p></div>` : ""}
   <h3>Langue</h3>
   <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${Object.entries(LANGUES).map(([k, v]) => `<button class="${k === LANGUE ? "pri" : ""}" data-act="langue" data-id="${k}">${v[0]}</button>`).join("")}</div></div>
   <h3>Liste du laboratoire</h3>

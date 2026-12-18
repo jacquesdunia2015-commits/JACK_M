@@ -1,5 +1,10 @@
 # Stock Clinique RDC
 
+Application créée par **APSA — Actions pour la Promotion de la Santé en Afrique** (Goma, RDC).
+Contact, WhatsApp et Airtel Money : **+243 999 870 833**. Ces informations sont dans `abonnement.js`
+(`fournisseur`, `adresse`, `whatsapp`, `telephone`, `site` à remplir quand le site web sera en ligne).
+Elles s'affichent en bas de chaque écran, dans *Réglages → À propos* et dans la fenêtre *Abonnement*.
+
 Version pour la **République démocratique du Congo** de Stock Clinique (copie de la v16 du dossier
 `stock-clinique/`, qui reste la version de la clinique La Médicale au Rwanda et n'est pas modifiée).
 
