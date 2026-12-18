@@ -315,6 +315,7 @@ const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
   <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
+  ${boutonGuideDebutant()}
   <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
   <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
   <form id="formCreerCompte">${champsCompte("", "new-password")}
@@ -324,6 +325,7 @@ VUES.creerCompte = () => `<div class="card connexion">
   <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p></div>`;
 VUES.connexion = () => `<div class="card connexion">
   <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
+  ${boutonGuideDebutant()}
   <h2 style="margin-top:0">🔒 Connexion</h2>
   <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
   <form id="formConnexion">${champsCompte("", "current-password")}
@@ -347,7 +349,7 @@ VUES.accueil = () => {
   ${rappelSauv ? `<div class="card info rappelSauv noprint"><span>${ds ? esc(T("Dernière sauvegarde le {d}. Pensez à en télécharger une nouvelle : si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues.", { d: fmtD(ds) })) : esc(T("Aucune sauvegarde téléchargée. Si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues. Téléchargez une sauvegarde et gardez-la ailleurs (WhatsApp, clé USB, e-mail)."))}</span><button class="sm pri" data-act="sauvegarder">💾 ${T("Télécharger une sauvegarde")}</button></div>` : ""}
   ${debut ? `<div class="card info" style="margin-bottom:14px">
      ${T("<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».")}
-     <div class="bar"><button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button><button data-act="nouvelArticle">+ Premier article</button><button data-act="exemple">Charger des données d'exemple</button></div></div>` : ""}
+     <div class="bar"><button class="grandGuide" data-act="ouvrirGuide" style="width:auto">${esc(T("📘 Guide pour débutants"))}</button><button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button><button data-act="nouvelArticle">+ Premier article</button><button data-act="exemple">Charger des données d'exemple</button></div></div>` : ""}
   <div class="grid">
     <div class="card kpi r"><div class="v">${n("x") + n("r")}</div><div class="l">${T("lots périmés ou expirant dans ≤ {n} jours", { n: D.reglages.joursRouge })}</div></div>
     <div class="card kpi o"><div class="v">${n("o")}</div><div class="l">${T("lots expirant dans ≤ {n} jours", { n: D.reglages.joursOrange })}</div></div>
@@ -458,6 +460,24 @@ function ouvrirGuide() {
   ouvrir(htmlGuide(true), () => true);
   pied(`<button type="submit" class="pri">Fermer</button>`);
   dlg.classList.add("large");
+}
+/* Guide pour débutants dès l'ouverture : grand bouton sur l'écran de connexion,
+   et fenêtre d'accueil (langue, guide, PDF, Word) tant qu'on n'a pas choisi « Lire le guide » ou « Commencer » */
+const CLE_ACCUEIL = "stockCliniqueRDC.accueilVu";
+const boutonGuideDebutant = () => `<div class="guideDebutant noprint"><button type="button" class="grandGuide" data-act="ouvrirGuide">${esc(T("📘 Guide pour débutants"))}</button>
+  <small>${esc(T("Nouveau ? Le guide explique chaque écran pas à pas."))}</small></div>`;
+function htmlAccueil() {
+  return `<div class="accueilGuide"><h2 style="margin-top:0">👋 ${esc(T("Bienvenue dans Stock Clinique"))}</h2>
+  <p style="margin-bottom:6px"><b>${esc(T("Votre langue"))}</b></p>
+  <div class="bar notr" style="margin-top:0">${Object.entries(LANGUES).map(([k, v]) => `<button type="button" class="sm${k === LANGUE ? " pri" : ""}" data-act="langueAccueil" data-id="${k}" lang="${k}">${v[0]}</button>`).join("")}</div>
+  <p>${esc(T("Le guide pour débutants explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
+  <button type="button" class="grandGuide" data-act="accueilGuide">${esc(T("📘 Lire le guide pour débutants"))}</button>
+  <div class="bar"><button type="button" data-act="guideDl" data-id="pdf">${esc(T("📕 Guide en PDF"))}</button><button type="button" data-act="guideDl" data-id="docx">${esc(T("📄 Guide en Word"))}</button></div></div>`;
+}
+function accueilVu() { try { localStorage.setItem(CLE_ACCUEIL, "1"); } catch (e) { } }
+function ouvrirAccueil() {
+  ouvrir(htmlAccueil(), () => { accueilVu(); return true; });
+  pied(`<button type="submit" class="pri">${esc(T("Commencer"))}</button>`);
 }
 /* Fichiers du guide : intégrés dans le fichier unique (GUIDE_FICHIERS), sinon lus dans le dossier guide/ */
 const TYPES_GUIDE = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
@@ -1600,7 +1620,7 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-o],[data-act]"); if (!b) return;
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
-  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl"].includes(act) && !(dlg.open && act === "annuler")) return;
+  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide"].includes(act) && !(dlg.open && act === "annuler")) return;
   if (lectureSeule() && !ACTIONS_LECTURE.has(act)) return ouvrirAbonnement("Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.");
   const actions = {
     annuler: fermer,
@@ -1651,6 +1671,8 @@ document.addEventListener("click", ev => {
     reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pourPdf(() => pdfReq(reqModele(r))), "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Réquisition téléchargée en PDF."); },
     reqImprimer: () => imprimerReq(requisition(id)),
     ouvrirGuide: () => ouvrirGuide(),
+    langueAccueil: () => { filtres.guideL = id; changerLangue(id); ouvrirAccueil(); },
+    accueilGuide: () => { accueilVu(); filtres.guideL = LANGUE; if (ouvert) { fermer(); aller("guide"); } else ouvrirGuide(); },
     guideLangue: () => { filtres.guideL = id; if (dlg.open && !ouvert) { const z = dlgForm.querySelector(".guide"); z.outerHTML = htmlGuide(true); traduire(dlgForm.querySelector(".guide")); } else rendre(); },
     guideAller: () => { const z = document.getElementById("guide-" + id); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); },
     guideDl: () => telechargerGuide(id),
@@ -2113,13 +2135,14 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
 initAbo();
 rendre();
 demarrerNuage();
+try { if (!localStorage.getItem(CLE_ACCUEIL)) ouvrirAccueil(); } catch (e) { }
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
 setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); initAbo(); if (!dlg.open) rendre(); } }, 60000);
