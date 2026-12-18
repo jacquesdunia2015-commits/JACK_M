@@ -9,7 +9,8 @@ window.STOCK_ABONNEMENT = {
   fournisseur: "APSA — Actions pour la Promotion de la Santé en Afrique", // affiché dans l'application (« Créée par »)
   sigle: "APSA",
   adresse: "Avenue Mulige n° 29, quartier Kasika, commune de Karisimbi, Goma (Nord-Kivu), RDC",
-  site: "",                 // adresse du site web de l'APSA quand il sera en ligne (https://…)
+  site: "https://apsasante.jacquesdunia2015.workers.dev", // site web de l'APSA en ligne aujourd'hui (https://…)
+  siteProchain: "apsasante.com", // domaine prévu : quand il sera acheté, mettez-le dans « site » (https://apsasante.com) et videz cette ligne
   whatsapp: "243999870833", // numéro WhatsApp, format international sans + ni espaces
   telephone: "+243 999 870 833", // numéro à appeler
   email: "contact@apsasante.com", // adresse du site apsasante.com (marche quand le domaine et la boîte mail seront créés)
@@ -43,9 +44,32 @@ window.STOCK_ABONNEMENT = {
      ce qui reste vide n'est pas montré aux clients. « ussd » : laissez "" tant que le code exact
      (envoi d'argent avec numéro et montant) n'a pas été vérifié auprès de l'opérateur. */
   mobileMoney: [
-    { titre: "M-Pesa (Vodacom)", numero: "", nom: "", ussd: "" },
-    { titre: "Orange Money",     numero: "", nom: "", ussd: "" },
-    { titre: "Airtel Money",     numero: "+243 999 870 833", nom: "APSA", ussd: "" },
+    { titre: "M-Pesa (Vodacom)", numero: "", nom: "", ussd: "", pays: "RDC" },
+    { titre: "Orange Money",     numero: "", nom: "", ussd: "", pays: "RDC" },
+    { titre: "Airtel Money",     numero: "+243 999 870 833", nom: "APSA", ussd: "", pays: "RDC" },
+    /* Autres pays : remplissez le numéro quand vous aurez un compte dans ce pays.
+       « pays » sert au choix « Votre pays » de l'écran de paiement. */
+    { titre: "MTN Mobile Money", numero: "", nom: "", ussd: "", pays: "Rwanda" },
+    { titre: "Airtel Money",     numero: "", nom: "", ussd: "", pays: "Rwanda" },
+    { titre: "M-Pesa",           numero: "", nom: "", ussd: "", pays: "Kenya" },
+    { titre: "M-Pesa (Vodacom)", numero: "", nom: "", ussd: "", pays: "Tanzanie" },
+    { titre: "Wave",             numero: "", nom: "", ussd: "", pays: "Sénégal" },
+    { titre: "Orange Money",     numero: "", nom: "", ussd: "", pays: "Sénégal" },
+    { titre: "Wave",             numero: "", nom: "", ussd: "", pays: "Côte d'Ivoire" },
+    { titre: "MTN Mobile Money", numero: "", nom: "", ussd: "", pays: "Côte d'Ivoire" },
+    { titre: "Orange Money",     numero: "", nom: "", ussd: "", pays: "Mali" },
+    { titre: "MTN Mobile Money", numero: "", nom: "", ussd: "", pays: "Cameroun" },
+    { titre: "MTN Mobile Money", numero: "", nom: "", ussd: "", pays: "Ghana" },
+  ],
+
+  /* Paiement en ligne pour le reste du monde (PayPal, Flutterwave, Paystack, Stripe…).
+     Mettez le lien de paiement fourni par le service (https://…). Ce qui reste vide n'est pas montré.
+     Le choix des services est préparé dans la tâche « paiements et plan mondial ». */
+  liensPaiement: [
+    { titre: "PayPal", lien: "", pays: "" },
+    { titre: "Flutterwave", lien: "", pays: "" },
+    { titre: "Paystack", lien: "", pays: "" },
+    { titre: "Stripe", lien: "", pays: "" },
   ],
 
   mtn: { code: "", nom: "", ussd: "" },      // MTN n'existe pas en RDC : laisser vide

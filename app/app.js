@@ -116,7 +116,18 @@ const LANGUES = {
   fr: ["Français", "fr-CD"], en: ["English", "en-GB"], sw: ["Kiswahili", "sw-CD"], ln: ["Lingála", "ln-CD"],
   lua: ["Tshiluba", "fr-CD"], kg: ["Kikongo", "fr-CD"], es: ["Español", "es-ES"], hi: ["हिन्दी (Hindi)", "hi-IN"],
   zh: ["中文 (Chinese)", "zh-CN"], bm: ["Bamanankan (Bambara)", "fr-ML"], wo: ["Wolof", "fr-SN"],
+  rw: ["Kinyarwanda", "rw-RW"],
+  /* Langues du monde (traduction automatique par IA, à faire relire par des locuteurs natifs) */
+  ar: ["العربية (Arabic)", "ar-u-nu-latn"], pt: ["Português", "pt-BR"], de: ["Deutsch", "de-DE"], it: ["Italiano", "it-IT"],
+  ha: ["Hausa", "ha-NG"], yo: ["Yorùbá", "yo-NG"], ig: ["Igbo", "ig-NG"], ff: ["Pulaar", "fr-SN"], tw: ["Twi", "ak-GH"],
+  ht: ["Kreyòl ayisyen", "fr-HT"], ja: ["日本語 (Japanese)", "ja-JP"], ko: ["한국어 (Korean)", "ko-KR"], id: ["Bahasa Indonesia", "id-ID"],
+  vi: ["Tiếng Việt", "vi-VN"], th: ["ไทย (Thai)", "th-TH-u-ca-gregory-nu-latn"], bn: ["বাংলা (Bengali)", "bn-BD-u-nu-latn"], ur: ["اردو (Urdu)", "ur-PK-u-nu-latn"],
 };
+/* Langues écrites de droite à gauche */
+const LANGUES_RTL = new Set(["ar", "ur"]);
+const majSens = () => { document.documentElement.lang = LANGUE; document.documentElement.dir = LANGUES_RTL.has(LANGUE) ? "rtl" : "ltr"; };
+/* Liste déroulante des langues (beaucoup de langues : plus simple qu'une rangée de boutons) */
+const choixLangues = (act, cur, liste) => `<select class="choixLangue notr" data-chg="${act}" aria-label="Langue">${(liste || Object.entries(LANGUES).map(([k, v]) => [k, v[0]])).map(([k, n]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
 const CLE_LANGUE = "stockCliniqueRDC.langue";
 let LANGUE = (() => {
   try { const l = localStorage.getItem(CLE_LANGUE); if (LANGUES[l]) return l; } catch (e) { }
@@ -155,7 +166,7 @@ function traduire(racine) {
 function changerLangue(l) {
   if (!LANGUES[l]) return;
   LANGUE = l; try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { }
-  document.documentElement.lang = l;
+  majSens();
   rendre();
 }
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -280,7 +291,7 @@ function nav() {
   $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
-  document.documentElement.lang = LANGUE;
+  majSens();
 }
 function aller(o) {
   onglet = o; if (location.hash !== "#" + o) { try { history.replaceState(null, "", "#" + o); } catch (e) { /* fichier ouvert d'un double-clic : certains navigateurs refusent, sans gêner l'application */ } }
@@ -481,13 +492,28 @@ function ouvrirResume() {
   pied(`<button type="button" data-act="annuler">Fermer</button><button type="button" data-act="copierResume">📋 ${T("Copier")}</button><button type="button" class="pri" data-act="envoyerResume">💬 ${T("Ouvrir WhatsApp")}</button>`);
 }
 
-/* Guide : lisible dans les 11 langues, sommaire cliquable, téléchargeable en PDF et Word */
+/* Guide : lisible dans toutes les langues, sommaire cliquable, téléchargeable en PDF et Word */
 const LANGUES_GUIDE = Object.entries(LANGUES).map(([k, v]) => [k, v[0]]);
+/* En-tête de chaque guide : logo officiel APSA, coordonnées de l'association, puis nom de l'application */
+function enteteGuide(l) {
+  /* Libellés dans la langue du guide (pas forcément celle de l'application) */
+  const tg = k => (l && l !== "fr" && DICO[k] && DICO[k][l]) || k;
+  const tel = ABO.telephone || "", wa = String(ABO.whatsapp || "").replace(/\D/g, "");
+  const sites = [/^https:\/\//.test(ABO.site || "") ? ABO.site : "", ABO.siteProchain || ""].filter(Boolean);
+  const lignes = [
+    tel && `<span>📞 ${esc(tg("Téléphone et WhatsApp"))} : ${wa ? `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(tel)}</a>` : esc(tel)}</span>`,
+    sites.length && `<span>🌐 ${esc(tg("Site web"))} : ${sites.map(u => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, ""))}</a>` : esc(u)).join(" · ")}</span>`,
+    ABO.email && `<span>✉ ${esc(tg("E-mail"))} : ${esc(ABO.email)}</span>`,
+  ].filter(Boolean);
+  return `<header class="guideEntete notr"><img src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="240" height="92">
+  <div class="guideContacts">${lignes.join("")}</div>
+  <div class="guideApp"><b class="notr">Stock Clinique</b><span>${esc(tg("Guide d'utilisation"))}</span></div></header>`;
+}
 function htmlGuide(dansDialogue) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
   if (!G) return "";
-  return `<div class="guide" lang="${l}"><h2>📘 ${esc(G.titre)}</h2>
-  <div class="bar noprint guideLangues">${LANGUES_GUIDE.filter(([k]) => GS[k]).map(([k, n]) => `<button type="button" class="sm${k === l ? " pri" : ""}" data-act="guideLangue" data-id="${k}" lang="${k}">${n}</button>`).join("")}</div>
+  return `<div class="guide" lang="${l}">${enteteGuide(l)}<h2>📘 ${esc(G.titre)}</h2>
+  <div class="bar noprint guideLangues"><label>🌐 ${choixLangues("guideLangue", l, LANGUES_GUIDE.filter(([k]) => GS[k]))}</label></div>
   <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger ce guide"))} : ${esc((LANGUES[l] || ["Français"])[0])}</b>
   <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button><button type="button" data-act="guideDl" data-id="docx">📄 Word</button>${dansDialogue ? "" : `<button type="button" data-act="imprimer">🖨 Imprimer</button>`}</div></div>
   <p class="sub notr">${esc(G.intro)}</p>
@@ -502,7 +528,7 @@ function ouvrirGuide() {
   dlg.classList.add("large");
 }
 /* Publicité sur l'écran d'ouverture : ce que fait l'application */
-const PUB_FONCTIONS = ["📦 Stock, entrées et sorties de chaque médicament, réactif et consommable", "⏰ Alertes avant la péremption et quand le stock est bas", "🤖 Commandes et réquisitions proposées automatiquement", "🩺 Équipements et maintenance par service", "📊 Rapports PDF, Word et Excel en un clic", "📶 Marche sans internet, sur téléphone et ordinateur, en 11 langues"];
+const PUB_FONCTIONS = ["📦 Stock, entrées et sorties de chaque médicament, réactif et consommable", "⏰ Alertes avant la péremption et quand le stock est bas", "🤖 Commandes et réquisitions proposées automatiquement", "🩺 Équipements et maintenance par service", "📊 Rapports PDF, Word et Excel en un clic", "📶 Marche sans internet, sur téléphone et ordinateur, en 29 langues"];
 const pubAccroche = () => `<p class="pubAccroche">${esc(T("La gestion simple du stock de votre clinique, même sans internet."))}</p>`;
 const pubUtilite = () => `<div class="pubUtilite noprint"><b>${esc(T("À quoi sert Stock Clinique ?"))}</b><p>${esc(T("Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander."))}</p></div>`;
 const pubFonctions = () => `<div class="pubFonctions noprint"><b>${esc(T("Ce que fait Stock Clinique"))}</b><ul>${PUB_FONCTIONS.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div>`;
@@ -514,7 +540,7 @@ const boutonGuideDebutant = () => `<div class="guideDebutant noprint"><button ty
 function htmlAccueil() {
   return `<div class="accueilGuide"><h2 style="margin-top:0">👋 ${esc(T("Bienvenue dans Stock Clinique"))}</h2>
   <p style="margin-bottom:6px"><b>${esc(T("Votre langue"))}</b></p>
-  <div class="bar notr" style="margin-top:0">${Object.entries(LANGUES).map(([k, v]) => `<button type="button" class="sm${k === LANGUE ? " pri" : ""}" data-act="langueAccueil" data-id="${k}" lang="${k}">${v[0]}</button>`).join("")}</div>
+  <div class="bar notr" style="margin-top:0">${choixLangues("langueAccueil", LANGUE)}</div>
   <p>${esc(T("Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
   <button type="button" class="grandGuide" data-act="accueilGuide">${esc(T("📘 Lire le guide d'utilisation"))}</button>
   <div class="bar"><button type="button" data-act="guideDl" data-id="pdf">${esc(T("📕 Guide en PDF"))}</button><button type="button" data-act="guideDl" data-id="docx">${esc(T("📄 Guide en Word"))}</button></div></div>`;
@@ -528,10 +554,14 @@ function ouvrirAccueil() {
 const TYPES_GUIDE = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
 async function telechargerGuide(f) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr");
-  const nom = `Guide-utilisation-Stock-Clinique-${l}.${f}`, cle = `${l}.${f}`;
+  let nom = `Guide-utilisation-Stock-Clinique-${l}.${f}`; const cle = `${l}.${f}`;
   try {
     let u;
-    const b64 = window.GUIDE_FICHIERS && (window.GUIDE_FICHIERS[cle] || window.GUIDE_FICHIERS["fr." + f]);
+    const GF = window.GUIDE_FICHIERS;
+    /* Fichier unique sans ce PDF : l'ouvrir sur le site s'il y a internet, sinon donner le guide en français */
+    if (GF && !GF[cle] && navigator.onLine !== false && /^https:\/\//.test(ABO.site || "")) { window.open(`${ABO.site.replace(/\/+$/, "")}/app/guide/GUIDE-UTILISATION-${l}.${f}`, "_blank", "noopener"); return; }
+    const b64 = GF && (GF[cle] || GF["fr." + f]);
+    if (GF && !GF[cle]) nom = nom.replace(`-${l}.`, "-fr.");
     if (b64) { const s = atob(b64); u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); }
     else { let r = await fetch(`guide/GUIDE-UTILISATION-${l}.${f}`); if (!r.ok) r = await fetch(`guide/GUIDE-UTILISATION-fr.${f}`); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
     telecharger(nom, u, TYPES_GUIDE[f]);
@@ -762,7 +792,7 @@ VUES.reglages = () => {
   <p class="muted" style="margin-bottom:0">Version : ${esc(VERSION_APP)}</p></div>
   ${ABO.fournisseur ? `<h3>${T("À propos")}</h3><div class="card" style="max-width:720px">${htmlCredit()}<p class="muted" style="margin-bottom:0">${T("Assistance, abonnement et code d'activation : écrivez sur WhatsApp au numéro ci-dessus.")}</p></div>` : ""}
   <h3>Langue</h3>
-  <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${Object.entries(LANGUES).map(([k, v]) => `<button class="${k === LANGUE ? "pri" : ""}" data-act="langue" data-id="${k}">${v[0]}</button>`).join("")}</div></div>
+  <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${choixLangues("langue", LANGUE)}</div></div>
   <h3>Liste du laboratoire</h3>
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Ajoute les {n} intrants et matériels du laboratoire (biochimie, hormonologie, sérologie, microbiologie, phlébotomie, hématologie) comme articles, avec une quantité de 0. Les articles déjà présents (même nom) ne sont pas ajoutés en double.", { n: LISTE_LABO.length })}</p>
   <button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button></div>
@@ -1672,6 +1702,17 @@ function exemple() {
 /* ------------------------------------------------------------------ */
 /* Événements                                                          */
 /* ------------------------------------------------------------------ */
+/* Listes déroulantes d'action (data-chg) : le choix déclenche la même action qu'un bouton */
+/* Écran de paiement : n'afficher que les moyens du pays choisi (ceux sans pays restent visibles) */
+document.addEventListener("change", ev => {
+  if (ev.target.id !== "aboPays") return;
+  const p = ev.target.value;
+  document.querySelectorAll(".moyens .moyen").forEach(m => { m.hidden = !!(p && m.dataset.pays && m.dataset.pays !== p); });
+});
+document.addEventListener("change", ev => {
+  const s = ev.target.closest && ev.target.closest("select[data-chg]"); if (!s) return;
+  s.dataset.act = s.dataset.chg; s.dataset.id = s.value; s.click(); delete s.dataset.act;
+});
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-o],[data-act]"); if (!b) return;
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
@@ -2076,9 +2117,9 @@ function ouvrirAbonnement(motif) {
   const mtn = ABO.mtn || {}, air = ABO.airtel || {}, carte = ABO.carte || {};
   /* Bloc d'un moyen Mobile Money : numéro, bouton « Payer » qui ouvre le composeur du téléphone
      avec le code déjà écrit (tel:), et bouton « Copier le numéro » */
-  const momo = (titre, num, nom, u) => {
+  const momo = (titre, num, nom, u, pays) => {
     const loc = numLocal(num), code = codeUssd(u, loc, F[0]);
-    return `<div class="moyen"><b>${titre}</b><div>${T("Numéro : <b>{c}</b>", { c: esc(num) })}${nom ? ` · ${esc(nom)}` : ""}</div>
+    return `<div class="moyen"${pays ? ` data-pays="${esc(pays)}"` : ""}><b>${titre}</b>${pays ? ` <small class="muted">${esc(pays)}</small>` : ""}<div>${T("Numéro : <b>{c}</b>", { c: esc(num) })}${nom ? ` · ${esc(nom)}` : ""}</div>
     ${u ? `<a class="btn pri payer" href="${esc(lienTel(code))}" data-t="${esc(u)}" data-c="${esc(loc)}">📲 ${T("Payer maintenant")}</a>` : ""}
     <button type="button" class="sm" data-act="aboCopier" data-id="${esc(num)}">📋 ${T("Copier le numéro")}</button>
     ${u ? `<div class="muted">${T("Code composé :")} <b class="ussd" data-t="${esc(u)}" data-c="${esc(loc)}">${esc(code)}</b></div>` : ""}</div>`;
@@ -2086,8 +2127,13 @@ function ouvrirAbonnement(motif) {
   const moyens = [];
   if (mtn.code) moyens.push(momo("MTN Mobile Money (MoMo)", mtn.code, mtn.nom, mtn.ussd));
   if (air.numero) moyens.push(momo("Airtel Money", air.numero, air.nom, air.ussd));
-  for (const m of ABO.mobileMoney || []) if (m && m.numero) moyens.push(momo(esc(m.titre || "Mobile Money"), m.numero, m.nom, m.ussd));
+  for (const m of ABO.mobileMoney || []) if (m && m.numero) moyens.push(momo(esc(m.titre || "Mobile Money"), m.numero, m.nom, m.ussd, m.pays));
   if (/^https:\/\//.test(carte.lien || "")) moyens.push(`<div class="moyen"><b>${T("Carte Visa / Mastercard")}</b><div><a class="btn" href="${esc(carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div></div>`);
+  /* Liens de paiement en ligne (PayPal, Flutterwave, Paystack, Stripe…), pour tous les pays sauf si « pays » est rempli */
+  for (const l of ABO.liensPaiement || []) if (l && /^https:\/\//.test(l.lien || "")) moyens.push(`<div class="moyen"${l.pays ? ` data-pays="${esc(l.pays)}"` : ""}><b>${esc(l.titre || T("Payer en ligne"))}</b><div><a class="btn" href="${esc(l.lien)}" target="_blank" rel="noopener">🌍 ${T("Payer en ligne")}</a></div></div>`);
+  /* Choix du pays : seulement si les moyens affichés couvrent plusieurs pays */
+  const paysMoyens = [...new Set(moyens.map(h => (h.match(/^<div class="moyen" data-pays="([^"]*)"/) || [])[1]).filter(Boolean))];
+  const choixPays = paysMoyens.length > 1 ? `<label class="choixPays"><span>${T("Votre pays")}</span><select id="aboPays" class="notr"><option value="">${esc(T("Tous les pays"))}</option>${paysMoyens.map(p => `<option>${p}</option>`).join("")}</select></label>` : "";
   const contact = [ABO.telephone && `<a href="tel:${esc(String(ABO.telephone).replace(/[^\d+]/g, ""))}">📞 ${esc(ABO.telephone)}</a>`, ABO.email && `✉ ${esc(ABO.email)}`].filter(Boolean).join(" · ");
   const etatTxt = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
   ouvrir(`<h3>💳 ${T("Abonnement")}</h3>${motif ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${esc(T(motif))}</div>` : ""}${zoneErr}
@@ -2103,7 +2149,7 @@ function ouvrirAbonnement(motif) {
     <div class="info" id="aboAutoEtat" role="status" aria-live="polite" ${D.reglages.paiementEnCours ? "" : "hidden"}>${D.reglages.paiementEnCours ? esc(T("Un paiement est en cours de vérification…")) : ""}</div>
     <p class="muted" style="margin:6px 0 0">${T("Une demande de paiement arrive sur ce téléphone : tapez votre code secret MoMo pour confirmer. L'abonnement s'active tout seul, sans code à recopier.")}</p></div>
     ${moyens.length ? `<p style="margin:12px 0 6px"><b>${T("Ou payez vous-même, puis envoyez la preuve (étape 3) :")}</b></p>` : ""}` : ""}
-  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (M-Pesa, Orange Money, Airtel Money, carte). Contactez-le.")}</p>`}
+  ${moyens.length ? `${choixPays}<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (M-Pesa, Orange Money, Airtel Money, carte). Contactez-le.")}</p>`}
   <h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
   ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
