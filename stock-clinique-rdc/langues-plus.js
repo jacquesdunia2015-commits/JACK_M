@@ -672,6 +672,118 @@ const PLUS = {"Services de la clinique": {"en":"Clinic departments","sw":"Idara 
 "5 ans":{"en":"5 years","sw":"Miaka 5","ln":"Mibu 5","lua":"Bidimu 5","kg":"Bamvula 5","es":"5 años","hi":"5 साल","zh":"5 年","bm":"San 5","wo":"5 at"}};
 const D = window.STOCK_TRADUCTIONS = window.STOCK_TRADUCTIONS || {};
 for (const k in PLUS) { D[k] = D[k] || {}; for (const l in PLUS[k]) if (PLUS[k][l]) D[k][l] = PLUS[k][l]; }
+/* Guide pour débutants dès l'ouverture (traductions faites par l'IA, à faire relire) */
+const ACCUEIL = {
+"📘 Guide pour débutants": {
+"en": "📘 Beginner's guide",
+"sw": "📘 Mwongozo kwa wanaoanza",
+"ln": "📘 Guide mpo na babandi",
+"lua": "📘 Mukanda wa batuadiji",
+"kg": "📘 Guide sambu na bantu ya ke yantika",
+"es": "📘 Guía para principiantes",
+"hi": "📘 शुरुआती लोगों के लिए गाइड",
+"zh": "📘 新手指南",
+"bm": "📘 Daminɛbaaw ka gafe",
+"wo": "📘 Gindikaay ngir ñi di tàmbali"
+},
+"Nouveau ? Le guide explique chaque écran pas à pas.": {
+"en": "New here? The guide explains every screen step by step.",
+"sw": "Mgeni? Mwongozo unaeleza kila skrini hatua kwa hatua.",
+"ln": "Ozali sika? Guide elimboli écran nyonso etape na etape.",
+"lua": "Udi mupiamupia? Mukanda udi umvuija écran yonso tshitupa ne tshitupa.",
+"kg": "Nge ke mpa? Guide ke tendula écran yonso dyambu na dyambu.",
+"es": "¿Es nuevo? La guía explica cada pantalla paso a paso.",
+"hi": "नए हैं? गाइड हर स्क्रीन को कदम-दर-कदम समझाती है।",
+"zh": "第一次使用？指南会一步一步讲解每个界面。",
+"bm": "I ye kura ye wa? Gafe bɛ ɛkaran bɛɛ ɲɛfɔ kelen kelen.",
+"wo": "Yaa ngi tàmbali? Gindikaay bi dafay leeral écran bu nekk ndànk ndànk."
+},
+"Bienvenue dans Stock Clinique": {
+"en": "Welcome to Stock Clinique",
+"sw": "Karibu Stock Clinique",
+"ln": "Boyei malamu na Stock Clinique",
+"lua": "Wakatuala bimpe mu Stock Clinique",
+"kg": "Beto ke yamba nge na Stock Clinique",
+"es": "Bienvenido a Stock Clinique",
+"hi": "Stock Clinique में आपका स्वागत है",
+"zh": "欢迎使用 Stock Clinique",
+"bm": "I bisimila Stock Clinique la",
+"wo": "Dalal ak jàmm ci Stock Clinique"
+},
+"Votre langue": {
+"en": "Your language",
+"sw": "Lugha yako",
+"ln": "Lokota na yo",
+"lua": "Muakulu webe",
+"kg": "Ndinga na nge",
+"es": "Su idioma",
+"hi": "आपकी भाषा",
+"zh": "您的语言",
+"bm": "I ka kan",
+"wo": "Sa làkk"
+},
+"Le guide pour débutants explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran.": {
+"en": "The beginner's guide explains every screen step by step. You can open it again at any time with the 📘 button at the top of the screen.",
+"sw": "Mwongozo kwa wanaoanza unaeleza kila skrini hatua kwa hatua. Unaweza kuufungua tena wakati wowote kwa kitufe cha 📘 juu ya skrini.",
+"ln": "Guide mpo na babandi elimboli écran nyonso etape na etape. Okoki kofungola yango lisusu ntango nyonso na bouton 📘 na likolo ya écran.",
+"lua": "Mukanda wa batuadiji udi umvuija écran yonso tshitupa ne tshitupa. Udi mua kuwubulula kabidi tshikondo tshionso ne bouton 📘 kuulu kua écran.",
+"kg": "Guide sambu na bantu ya ke yantika ke tendula écran yonso dyambu na dyambu. Nge lenda kangula yo diaka ntangu yonso na bouton 📘 na zulu ya écran.",
+"es": "La guía para principiantes explica cada pantalla paso a paso. Puede volver a abrirla en cualquier momento con el botón 📘 en la parte superior de la pantalla.",
+"hi": "शुरुआती गाइड हर स्क्रीन को कदम-दर-कदम समझाती है। आप इसे कभी भी स्क्रीन के ऊपर 📘 बटन से फिर से खोल सकते हैं।",
+"zh": "新手指南会一步一步讲解每个界面。您可以随时点击屏幕上方的 📘 按钮再次打开。",
+"bm": "Daminɛbaaw ka gafe bɛ ɛkaran bɛɛ ɲɛfɔ kelen kelen. I bɛ se k'a da wuli tugun waati bɛɛ ni 📘 butɔn ye ɛkaran sanfɛ.",
+"wo": "Gindikaay ngir ñi di tàmbali dafay leeral écran bu nekk ndànk ndànk. Mën nga koo ubbi ci saa su la neexee ak bouton 📘 bi ci kaw écran bi."
+},
+"📘 Lire le guide pour débutants": {
+"en": "📘 Read the beginner's guide",
+"sw": "📘 Soma mwongozo kwa wanaoanza",
+"ln": "📘 Tanga guide mpo na babandi",
+"lua": "📘 Bala mukanda wa batuadiji",
+"kg": "📘 Tanga guide sambu na bantu ya ke yantika",
+"es": "📘 Leer la guía para principiantes",
+"hi": "📘 शुरुआती गाइड पढ़ें",
+"zh": "📘 阅读新手指南",
+"bm": "📘 Daminɛbaaw ka gafe kalan",
+"wo": "📘 Jàng gindikaay ngir ñi di tàmbali"
+},
+"📕 Guide en PDF": {
+"en": "📕 Guide as PDF",
+"sw": "📕 Mwongozo kwa PDF",
+"ln": "📕 Guide na PDF",
+"lua": "📕 Mukanda mu PDF",
+"kg": "📕 Guide na PDF",
+"es": "📕 Guía en PDF",
+"hi": "📕 PDF में गाइड",
+"zh": "📕 PDF 版指南",
+"bm": "📕 Gafe PDF la",
+"wo": "📕 Gindikaay ci PDF"
+},
+"📄 Guide en Word": {
+"en": "📄 Guide as Word",
+"sw": "📄 Mwongozo kwa Word",
+"ln": "📄 Guide na Word",
+"lua": "📄 Mukanda mu Word",
+"kg": "📄 Guide na Word",
+"es": "📄 Guía en Word",
+"hi": "📄 Word में गाइड",
+"zh": "📄 Word 版指南",
+"bm": "📄 Gafe Word la",
+"wo": "📄 Gindikaay ci Word"
+},
+"Commencer": {
+"en": "Start",
+"sw": "Anza",
+"ln": "Kobanda",
+"lua": "Tuadija",
+"kg": "Yantika",
+"es": "Empezar",
+"hi": "शुरू करें",
+"zh": "开始",
+"bm": "A daminɛ",
+"wo": "Tàmbali"
+}
+};
+for (const k in ACCUEIL) { D[k] = D[k] || {}; for (const l in ACCUEIL[k]) D[k][l] = ACCUEIL[k][l]; }
 const GUIDES = {}; // les guides simples des 11 langues sont dans guide.js
 const GS = window.STOCK_GUIDE = window.STOCK_GUIDE || {};
 for (const l in GUIDES) GS[l] = GUIDES[l];
