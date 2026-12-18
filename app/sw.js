@@ -1,7 +1,7 @@
 // Service worker de Stock Clinique : rend l'application installable et
 // utilisable HORS LIGNE. Les données restent dans le navigateur (localStorage),
 // jamais dans ce cache.
-const CACHE = "stock-clinique-rdc-v7";
+const CACHE = "stock-clinique-rdc-v8";
 const FICHIERS = ["./", "./index.html", "./langues.js", "./langues-ln.js", "./guide.js", "./langues-plus.js", "./abonnement.js", "./app.js", "./guide/GUIDE-UTILISATION-fr.pdf", "./guide/GUIDE-UTILISATION-fr.docx", "./guide/GUIDE-UTILISATION-en.pdf", "./guide/GUIDE-UTILISATION-en.docx", "./guide/GUIDE-UTILISATION-sw.pdf", "./guide/GUIDE-UTILISATION-sw.docx", "./guide/GUIDE-UTILISATION-ln.pdf", "./guide/GUIDE-UTILISATION-ln.docx", "./guide/GUIDE-UTILISATION-lua.pdf", "./guide/GUIDE-UTILISATION-lua.docx", "./guide/GUIDE-UTILISATION-kg.pdf", "./guide/GUIDE-UTILISATION-kg.docx", "./guide/GUIDE-UTILISATION-es.pdf", "./guide/GUIDE-UTILISATION-es.docx", "./guide/GUIDE-UTILISATION-hi.pdf", "./guide/GUIDE-UTILISATION-hi.docx", "./guide/GUIDE-UTILISATION-zh.pdf", "./guide/GUIDE-UTILISATION-zh.docx", "./guide/GUIDE-UTILISATION-bm.pdf", "./guide/GUIDE-UTILISATION-bm.docx", "./guide/GUIDE-UTILISATION-wo.pdf", "./guide/GUIDE-UTILISATION-wo.docx", "./manifest.webmanifest", "./icone.svg", "./icone-192.png", "./icone-512.png", "./logo.png", "./logo-embleme.png", "./logo-apsa.png", "./logo-apsa-complet.png"];
 
 self.addEventListener("install", e => {

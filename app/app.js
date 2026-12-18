@@ -314,7 +314,7 @@ function rendre() {
 const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
-  <img class="logoGrand" src="${LOGO_URL}" alt="Logo de la clinique">
+  <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
   <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
   <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
   <form id="formCreerCompte">${champsCompte("", "new-password")}
@@ -323,7 +323,7 @@ VUES.creerCompte = () => `<div class="card connexion">
   <button class="pri" type="submit" style="width:100%">Créer le compte</button></form>
   <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p></div>`;
 VUES.connexion = () => `<div class="card connexion">
-  <img class="logoGrand" src="${LOGO_URL}" alt="Logo de la clinique">
+  <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
   <h2 style="margin-top:0">🔒 Connexion</h2>
   <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
   <form id="formConnexion">${champsCompte("", "current-password")}

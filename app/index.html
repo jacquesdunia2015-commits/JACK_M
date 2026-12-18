@@ -50,13 +50,19 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 @media (prefers-reduced-motion:reduce){.drapeau .tissu i{animation:none}}
 @media print{.drapeau{display:none}}
 .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.brand .logo{width:44px;height:44px;background:#fff;border-radius:10px;padding:3px;box-sizing:border-box;flex:none;box-shadow:0 1px 4px #0003}
-.connexion .logoGrand{display:block;margin:0 auto 12px;width:150px;max-width:60%;height:auto;background:#fff}
-.brand .logo,.connexion .logoGrand{animation:logoTourne 6s linear infinite;backface-visibility:visible}
 @keyframes logoTourne{from{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}
-@media (prefers-reduced-motion:reduce){.brand .logo,.connexion .logoGrand{animation:none}}
+/* Emblème APSA qui tourne, entouré d'un anneau aux couleurs de drapeaux africains (RDC, Kenya, Ghana, Sénégal, Rwanda, Cameroun, Afrique du Sud, Éthiopie, Tanzanie, Nigeria, Mali, Côte d'Ivoire, Ouganda, Burundi) */
+.apsaBadge{--t:120px;position:relative;display:inline-block;width:var(--t);height:var(--t);flex:none;border-radius:50%;box-shadow:0 1px 6px #0004}
+.apsaTexte{position:absolute;inset:0;width:100%;height:100%;animation:texteTourne 20s linear infinite}
+@keyframes texteTourne{to{transform:rotate(360deg)}}
+.apsaBadge .apsaRond{position:absolute;left:15%;top:15%;display:grid;place-items:center;width:70%;height:70%;border-radius:50%;padding:5%;box-sizing:border-box;background:conic-gradient(#007fff 0.0% 33.33%,#f7d618 33.33% 66.67%,#ce1021 66.67% 100.0%);animation:logoTourne 6s linear infinite,couleursAfrique 28s step-end infinite;backface-visibility:visible}
+.apsaRond img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:contain;padding:7%;box-sizing:border-box}
+.connexion .apsaBadge{display:block;margin:0 auto 12px}
+@media (max-width:380px){.brand .apsaBadge{--t:104px}}
+@keyframes couleursAfrique{0.0%{background:conic-gradient(#007fff 0.0% 33.33%,#f7d618 33.33% 66.67%,#ce1021 66.67% 100.0%)}7.14%{background:conic-gradient(#000000 0.0% 33.33%,#bb0000 33.33% 66.67%,#006600 66.67% 100.0%)}14.29%{background:conic-gradient(#ce1126 0.0% 33.33%,#fcd116 33.33% 66.67%,#006b3f 66.67% 100.0%)}21.43%{background:conic-gradient(#00853f 0.0% 33.33%,#fdef42 33.33% 66.67%,#e31b23 66.67% 100.0%)}28.57%{background:conic-gradient(#00a1de 0.0% 33.33%,#fad201 33.33% 66.67%,#20603d 66.67% 100.0%)}35.71%{background:conic-gradient(#007a5e 0.0% 33.33%,#ce1126 33.33% 66.67%,#fcd116 66.67% 100.0%)}42.86%{background:conic-gradient(#007749 0.0% 25.0%,#ffb81c 25.0% 50.0%,#de3831 50.0% 75.0%,#001489 75.0% 100.0%)}50.0%{background:conic-gradient(#078930 0.0% 25.0%,#fcdd09 25.0% 50.0%,#da121a 50.0% 75.0%,#0f47af 75.0% 100.0%)}57.14%{background:conic-gradient(#1eb53a 0.0% 25.0%,#fcd116 25.0% 50.0%,#000000 50.0% 75.0%,#00a3dd 75.0% 100.0%)}64.29%{background:conic-gradient(#008751 0.0% 33.33%,#9fd9b8 33.33% 66.67%,#008751 66.67% 100.0%)}71.43%{background:conic-gradient(#14b53a 0.0% 33.33%,#fcd116 33.33% 66.67%,#ce1126 66.67% 100.0%)}78.57%{background:conic-gradient(#f77f00 0.0% 33.33%,#ffffff 33.33% 66.67%,#009e60 66.67% 100.0%)}85.71%{background:conic-gradient(#000000 0.0% 33.33%,#fcdc04 33.33% 66.67%,#d90000 66.67% 100.0%)}92.86%{background:conic-gradient(#ce1126 0.0% 33.33%,#1eb53a 33.33% 66.67%,#ffffff 66.67% 100.0%)}}
+@media (prefers-reduced-motion:reduce){.apsaRond,.apsaTexte{animation:none}}
+@media print{.apsaRond,.apsaTexte{animation:none}.apsaBadge{box-shadow:none}}
 .brand .emblemes{display:inline-flex;align-items:center;gap:8px;flex:none}
-.brand .logoApsa{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;box-sizing:border-box;flex:none;box-shadow:0 1px 4px #0003}
 .credit .logoApsa,.card .logoApsa{display:block;width:200px;max-width:70%;height:auto;margin:0 auto 8px;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:content-box}
 .brand h1{font-size:20px;margin:0;line-height:1.2}
 .brand small{opacity:.85;font-size:13px}
@@ -174,9 +180,8 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <header class="top">
   <div class="brand">
     <span class="emblemes">
-      <img id="logoClinique" class="logo" src="logo-embleme.png" alt="Stock Clinique" width="44" height="44">
+      <span class="apsaBadge" id="logoApsa" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleHaut" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleHaut" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
       <span class="drapeau" role="img" aria-label="Drapeau de la République démocratique du Congo" title="République démocratique du Congo"><span class="mat"></span><span class="tissu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-      <img id="logoApsa" class="logoApsa" src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" title="APSA, Actions pour la Promotion de la Santé en Afrique" width="40" height="40">
     </span>
     <h1 id="nomClinique">Stock Clinique</h1>
     <span class="sp"></span>
