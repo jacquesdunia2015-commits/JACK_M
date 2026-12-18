@@ -22,9 +22,9 @@ une icône comme une vraie application, et marche ensuite sans internet.
 
 ## Après la mise en ligne
 
-L'application montre déjà l'adresse `https://apsasante.pages.dev/app/` et son code QR (écran Réglages
+L'application montre déjà l'adresse `https://apsasante.jacquesdunia2015.workers.dev/app/` et son code QR (écran Réglages
 et bouton Installer). Si vous mettez l'application à une autre adresse, changez `ADRESSE_INSTALL`
 et `QR_INSTALL` dans `app.js`. Claude peut le faire pour vous.
 
 Chaque fois que vous changez un fichier, changez aussi le numéro dans `sw.js`
-(`stock-clinique-rdc-v5` devient `v6`), pour que les téléphones prennent la nouvelle version.
+(`stock-clinique-rdc-v6` devient `v7`), pour que les téléphones prennent la nouvelle version.

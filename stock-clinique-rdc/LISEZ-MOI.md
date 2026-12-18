@@ -51,5 +51,5 @@ Voir `MISE-EN-LIGNE.md` pour la mettre sur apsasante.com.
 ## Adresse d'installation
 
 L'écran *Réglages* montre une adresse et un code QR pour installer l'application sur un autre appareil.
-Ils pointent vers `https://apsasante.pages.dev/app/` (version web d'APSA). Si l'adresse change,
+Ils pointent vers `https://apsasante.jacquesdunia2015.workers.dev/app/` (version web d'APSA). Si l'adresse change,
 changer `ADRESSE_INSTALL` et `QR_INSTALL` dans `app.js`.
