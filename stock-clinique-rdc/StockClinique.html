@@ -165,7 +165,7 @@ dialog.large{width:min(920px,96vw)}
 .formule.promo{border-color:color-mix(in srgb,var(--rdc-jaune) 70%,var(--line))}
 .moyen a.payer{display:inline-flex;margin:6px 8px 4px 0;font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}.moyen .sm{vertical-align:middle}
 .moyen.auto{border:2px solid #ffcc00;background:#fffbe6;margin-bottom:6px}.moyen.auto #btnAuto{font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}
-.moyen[hidden]{display:none}.choixPays{display:block;margin:0 0 8px;max-width:320px}.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+.moyen[hidden]{display:none}.codePartage{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25em;letter-spacing:1px;word-break:break-all;user-select:all}p.codePartage{text-align:center;padding:10px;border:2px dashed var(--bord,#ccc);border-radius:10px}.choixPartage{border:0;padding:0;margin:8px 0;display:grid;gap:8px}.choixPartage label{display:flex;gap:8px;align-items:flex-start}.choixPays{display:block;margin:0 0 8px;max-width:320px}.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
 a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
 .rapTypes button{font-weight:600}.rapNav{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.rapNav b{min-width:9em;text-align:center}
@@ -21392,6 +21392,1934 @@ for (const l in GUIDES) GS[l] = GUIDES[l];
   for (const k in M) { D[k] = D[k] || {}; for (const l in M[k]) D[k][l] = M[k][l]; }
 })();
 
+/* Partage entre téléphones (Réglages) : toutes les langues. Traduction IA, à relire. */
+(function () {
+  const D = window.STOCK_TRADUCTIONS = window.STOCK_TRADUCTIONS || {};
+  const M = {
+"⚠ Hors ligne : les changements partiront plus tard": {
+"en": "⚠ Offline: changes will be sent later",
+"es": "⚠ Sin conexión: los cambios se enviarán más tarde",
+"pt": "⚠ Sem conexão: as alterações serão enviadas depois",
+"de": "⚠ Offline: Änderungen werden später gesendet",
+"it": "⚠ Offline: le modifiche saranno inviate più tardi",
+"ht": "⚠ San entènèt: chanjman yo ap pati pita",
+"id": "⚠ Luring: perubahan akan dikirim nanti",
+"sw": "⚠ Nje ya mtandao: mabadiliko yatatumwa baadaye",
+"ln": "⚠ Internet ezali te: mbongwana ekotindama sima",
+"lua": "⚠ Kakuyi internet: bishintulula nebituminyibue pashishe",
+"kg": "⚠ Internet kele ve: nsoba ta kwenda na nima",
+"rw": "⚠ Nta murandasi: impinduka zizoherezwa nyuma",
+"bm": "⚠ Ɛntɛrinɛti tɛ: yɛlɛmaliw bɛna ci kɔfɛ",
+"wo": "⚠ Amul internet: soppi yi dinañu yónne ci kanam",
+"hi": "⚠ ऑफ़लाइन: बदलाव बाद में भेजे जाएँगे",
+"zh": "⚠ 离线：更改将稍后发送",
+"ar": "⚠ دون اتصال: ستُرسل التغييرات لاحقًا",
+"ja": "⚠ オフライン：変更は後で送信されます",
+"ko": "⚠ 오프라인: 변경 사항은 나중에 전송됩니다",
+"vi": "⚠ Ngoại tuyến: thay đổi sẽ được gửi sau",
+"th": "⚠ ออฟไลน์: การเปลี่ยนแปลงจะถูกส่งภายหลัง",
+"bn": "⚠ অফলাইন: পরিবর্তন পরে পাঠানো হবে",
+"ur": "⚠ آف لائن: تبدیلیاں بعد میں بھیجی جائیں گی",
+"ha": "⚠ Babu intanet: za a aika canje-canje daga baya",
+"yo": "⚠ Kò sí íntánẹ́ẹ̀tì: a ó fi àwọn àyípadà ránṣẹ́ lẹ́yìn",
+"ig": "⚠ Enweghị ịntanetị: a ga-ezipụ mgbanwe ma emechaa",
+"ff": "⚠ Alaa enternet: waylooji ɗii neldete ɓaawo",
+"tw": "⚠ Intanɛt nni hɔ: wɔde nsakrae bɛkɔ akyiri yi"
+},
+"⟳ Synchronisation…": {
+"en": "⟳ Syncing…",
+"es": "⟳ Sincronizando…",
+"pt": "⟳ Sincronizando…",
+"de": "⟳ Synchronisierung…",
+"it": "⟳ Sincronizzazione…",
+"ht": "⟳ Senkwonizasyon…",
+"id": "⟳ Menyinkronkan…",
+"sw": "⟳ Inasawazisha…",
+"ln": "⟳ Kosangisa…",
+"lua": "⟳ Kusangisha…",
+"kg": "⟳ Kuwakanisa…",
+"rw": "⟳ Birahuzwa…",
+"bm": "⟳ Ka bɛn…",
+"wo": "⟳ Mi ngi boole…",
+"hi": "⟳ सिंक हो रहा है…",
+"zh": "⟳ 正在同步…",
+"ar": "⟳ جارٍ المزامنة…",
+"ja": "⟳ 同期中…",
+"ko": "⟳ 동기화 중…",
+"vi": "⟳ Đang đồng bộ…",
+"th": "⟳ กำลังซิงค์…",
+"bn": "⟳ সিঙ্ক হচ্ছে…",
+"ur": "⟳ ہم آہنگ ہو رہا ہے…",
+"ha": "⟳ Ana daidaitawa…",
+"yo": "⟳ Ń mú ṣiṣẹ́pọ̀…",
+"ig": "⟳ Na-emekọ ọnụ…",
+"ff": "⟳ Ina humpita…",
+"tw": "⟳ Ɛreka abom…"
+},
+"Votre compte a été modifié sur un autre téléphone. Reconnectez-vous.": {
+"en": "Your account was changed on another phone. Please sign in again.",
+"es": "Su cuenta se modificó en otro teléfono. Vuelva a iniciar sesión.",
+"pt": "Sua conta foi alterada em outro telefone. Entre novamente.",
+"de": "Ihr Konto wurde auf einem anderen Telefon geändert. Bitte melden Sie sich erneut an.",
+"it": "Il suo account è stato modificato su un altro telefono. Acceda di nuovo.",
+"ht": "Yo chanje kont ou sou yon lòt telefòn. Konekte ankò.",
+"id": "Akun Anda diubah di ponsel lain. Silakan masuk lagi.",
+"sw": "Akaunti yako imebadilishwa kwenye simu nyingine. Ingia tena.",
+"ln": "Bambongoli compte na yo na telefone mosusu. Kota lisusu.",
+"lua": "Bashintulula compte webe ku telefone mukuabu. Buela kabidi.",
+"kg": "Bo me soba compte na nge na telefone ya nkaka. Kota diaka.",
+"rw": "Konti yawe yahinduwe kuri telefoni indi. Ongera winjire.",
+"bm": "I ka jatebɔsɛbɛn yɛlɛmana telefɔni wɛrɛ kan. I ka don kokura.",
+"wo": "Soppi nañu sa compte ci beneen telefon. Duggaatal.",
+"hi": "आपका खाता किसी दूसरे फ़ोन पर बदला गया है। फिर से लॉग इन करें।",
+"zh": "您的账户已在另一部手机上被修改。请重新登录。",
+"ar": "تم تعديل حسابك على هاتف آخر. سجّل الدخول من جديد.",
+"ja": "あなたのアカウントは別の電話で変更されました。もう一度ログインしてください。",
+"ko": "다른 휴대폰에서 계정이 변경되었습니다. 다시 로그인하세요.",
+"vi": "Tài khoản của bạn đã được thay đổi trên điện thoại khác. Hãy đăng nhập lại.",
+"th": "บัญชีของคุณถูกแก้ไขบนโทรศัพท์เครื่องอื่น โปรดเข้าสู่ระบบอีกครั้ง",
+"bn": "আপনার অ্যাকাউন্ট অন্য একটি ফোনে পরিবর্তন করা হয়েছে। আবার লগ ইন করুন।",
+"ur": "آپ کا اکاؤنٹ کسی دوسرے فون پر بدلا گیا ہے۔ دوبارہ لاگ ان کریں۔",
+"ha": "An canza asusunka a wata waya. Sake shiga.",
+"yo": "A ti yí àkáǹtì rẹ padà lórí fóònù míì. Tún wọlé.",
+"ig": "E gbanwere akaụntụ gị na ekwentị ọzọ. Banye ọzọ.",
+"ff": "Konte maa waylaama e telefon goɗɗo. Naatu kadi.",
+"tw": "Wɔasesa wo akawnt wɔ fon foforo so. San kɔ mu bio."
+},
+"⇅ Synchronisé": {
+"en": "⇅ Synced",
+"es": "⇅ Sincronizado",
+"pt": "⇅ Sincronizado",
+"de": "⇅ Synchronisiert",
+"it": "⇅ Sincronizzato",
+"ht": "⇅ Senkwonize",
+"id": "⇅ Tersinkron",
+"sw": "⇅ Imesawazishwa",
+"ln": "⇅ Esangisami",
+"lua": "⇅ Biasangishibua",
+"kg": "⇅ Me wakana",
+"rw": "⇅ Byahujwe",
+"bm": "⇅ A bɛnna",
+"wo": "⇅ Boole na",
+"hi": "⇅ सिंक हो गया",
+"zh": "⇅ 已同步",
+"ar": "⇅ تمت المزامنة",
+"ja": "⇅ 同期済み",
+"ko": "⇅ 동기화됨",
+"vi": "⇅ Đã đồng bộ",
+"th": "⇅ ซิงค์แล้ว",
+"bn": "⇅ সিঙ্ক হয়েছে",
+"ur": "⇅ ہم آہنگ ہو گیا",
+"ha": "⇅ An daidaita",
+"yo": "⇅ Ó ti ṣiṣẹ́pọ̀",
+"ig": "⇅ Emekọọla ọnụ",
+"ff": "⇅ Humpitaama",
+"tw": "⇅ Aka abom"
+},
+"⚠ Partage arrêté": {
+"en": "⚠ Sharing stopped",
+"es": "⚠ Uso compartido detenido",
+"pt": "⚠ Compartilhamento interrompido",
+"de": "⚠ Teilen beendet",
+"it": "⚠ Condivisione interrotta",
+"ht": "⚠ Pataj la kanpe",
+"id": "⚠ Berbagi dihentikan",
+"sw": "⚠ Ushirikiano umesimamishwa",
+"ln": "⚠ Kokabola etelemi",
+"lua": "⚠ Kabanya kimane",
+"kg": "⚠ Kukabula me telama",
+"rw": "⚠ Gusangira byahagaze",
+"bm": "⚠ Tilali jɔra",
+"wo": "⚠ Séddoo bi taxaw na",
+"hi": "⚠ साझा करना बंद है",
+"zh": "⚠ 共享已停止",
+"ar": "⚠ توقّفت المشاركة",
+"ja": "⚠ 共有が停止しました",
+"ko": "⚠ 공유 중지됨",
+"vi": "⚠ Đã dừng chia sẻ",
+"th": "⚠ หยุดการแชร์แล้ว",
+"bn": "⚠ শেয়ার বন্ধ",
+"ur": "⚠ شیئرنگ بند ہے",
+"ha": "⚠ An dakatar da rabawa",
+"yo": "⚠ Pínpín ti dúró",
+"ig": "⚠ Nkekọrịta akwụsịla",
+"ff": "⚠ Rokkondiral darii",
+"tw": "⚠ Nkyɛmu agyae"
+},
+"Le code de partage a changé ou le partage a été supprimé. Demandez le nouveau code à l'administrateur.": {
+"en": "The sharing code has changed or the sharing was deleted. Ask the administrator for the new code.",
+"es": "El código para compartir ha cambiado o se eliminó el uso compartido. Pida el nuevo código al administrador.",
+"pt": "O código de compartilhamento mudou ou o compartilhamento foi excluído. Peça o novo código ao administrador.",
+"de": "Der Freigabecode wurde geändert oder die Freigabe gelöscht. Fragen Sie den Administrator nach dem neuen Code.",
+"it": "Il codice di condivisione è cambiato o la condivisione è stata eliminata. Chieda il nuovo codice all'amministratore.",
+"ht": "Kòd pataj la chanje oswa yo efase pataj la. Mande administratè a nouvo kòd la.",
+"id": "Kode berbagi telah berubah atau berbagi telah dihapus. Mintalah kode baru kepada administrator.",
+"sw": "Msimbo wa kushiriki umebadilika au ushirikiano umefutwa. Muulize msimamizi msimbo mpya.",
+"ln": "Code ya kokabola ebongwani to balongoli kokabola. Senga mokambi code ya sika.",
+"lua": "Code wa kabanya mushintuluke anyi bajimije kabanya. Lomba mulombodi code mupiamupia.",
+"kg": "Code ya kukabula me soba to bo me katula kukabula. Lomba mfumu code ya mpa.",
+"rw": "Kode yo gusangira yarahindutse cyangwa gusangira byasibwe. Saba umuyobozi kode nshya.",
+"bm": "Tilali kode yɛlɛmana walima tilali jɔsira. Kode kura ɲini ɲɛmɔgɔ fɛ.",
+"wo": "Code séddoo bi soppiku na walla dindi nañu séddoo bi. Laajal njiit li code bu bees bi.",
+"hi": "साझा कोड बदल गया है या साझा करना हटा दिया गया है। व्यवस्थापक से नया कोड माँगें।",
+"zh": "共享码已更改或共享已被删除。请向管理员索取新的共享码。",
+"ar": "تغيّر رمز المشاركة أو حُذفت المشاركة. اطلب الرمز الجديد من المسؤول.",
+"ja": "共有コードが変わったか、共有が削除されました。管理者に新しいコードを聞いてください。",
+"ko": "공유 코드가 바뀌었거나 공유가 삭제되었습니다. 관리자에게 새 코드를 요청하세요.",
+"vi": "Mã chia sẻ đã thay đổi hoặc việc chia sẻ đã bị xóa. Hãy xin quản trị viên mã mới.",
+"th": "รหัสแชร์เปลี่ยนไปหรือการแชร์ถูกลบ โปรดขอรหัสใหม่จากผู้ดูแล",
+"bn": "শেয়ার কোড বদলেছে বা শেয়ার মুছে ফেলা হয়েছে। প্রশাসকের কাছে নতুন কোড চান।",
+"ur": "شیئر کوڈ بدل گیا ہے یا شیئرنگ حذف کر دی گئی ہے۔ منتظم سے نیا کوڈ مانگیں۔",
+"ha": "Lambar rabawa ta canza ko an goge rabawa. Nemi sabuwar lamba daga mai gudanarwa.",
+"yo": "Kóòdù pínpín ti yípadà tàbí a ti pa pínpín rẹ́. Béèrè kóòdù tuntun lọ́wọ́ alábòójútó.",
+"ig": "Koodu nkekọrịta agbanweela ma ọ bụ e hichapụla nkekọrịta. Rịọ onye nchịkwa koodu ọhụrụ.",
+"ff": "Kod rokkondiral waylii walla rokkondiral momtaama. Ƴaam hooreejo oo kod kesol.",
+"tw": "Nkyɛmu koodu no asesa anaa wɔayi nkyɛmu no afi hɔ. Bisa ɔhwɛfo no koodu foforo."
+},
+"⚠ Code de partage refusé": {
+"en": "⚠ Sharing code refused",
+"es": "⚠ Código para compartir rechazado",
+"pt": "⚠ Código de compartilhamento recusado",
+"de": "⚠ Freigabecode abgelehnt",
+"it": "⚠ Codice di condivisione rifiutato",
+"ht": "⚠ Kòd pataj la refize",
+"id": "⚠ Kode berbagi ditolak",
+"sw": "⚠ Msimbo wa kushiriki umekataliwa",
+"ln": "⚠ Code ya kokabola eboyami",
+"lua": "⚠ Code wa kabanya mupidibue",
+"kg": "⚠ Code ya kukabula me ndimba",
+"rw": "⚠ Kode yo gusangira yanzwe",
+"bm": "⚠ Tilali kode banna",
+"wo": "⚠ Code séddoo bi ñu bañ ko",
+"hi": "⚠ साझा कोड अस्वीकार",
+"zh": "⚠ 共享码被拒绝",
+"ar": "⚠ رُفض رمز المشاركة",
+"ja": "⚠ 共有コードが拒否されました",
+"ko": "⚠ 공유 코드 거부됨",
+"vi": "⚠ Mã chia sẻ bị từ chối",
+"th": "⚠ รหัสแชร์ถูกปฏิเสธ",
+"bn": "⚠ শেয়ার কোড প্রত্যাখ্যাত",
+"ur": "⚠ شیئر کوڈ مسترد",
+"ha": "⚠ An ƙi lambar rabawa",
+"yo": "⚠ A kọ kóòdù pínpín",
+"ig": "⚠ A jụrụ koodu nkekọrịta",
+"ff": "⚠ Kod rokkondiral salaama",
+"tw": "⚠ Wɔapo nkyɛmu koodu no"
+},
+"⚠ Partage indisponible pour l'instant": {
+"en": "⚠ Sharing unavailable for now",
+"es": "⚠ Uso compartido no disponible por ahora",
+"pt": "⚠ Compartilhamento indisponível no momento",
+"de": "⚠ Teilen derzeit nicht verfügbar",
+"it": "⚠ Condivisione non disponibile per ora",
+"ht": "⚠ Pataj la pa disponib kounye a",
+"id": "⚠ Berbagi tidak tersedia untuk saat ini",
+"sw": "⚠ Ushirikiano haupatikani kwa sasa",
+"ln": "⚠ Kokabola ezali te sikoyo",
+"lua": "⚠ Kabanya kakuyi mpindieu",
+"kg": "⚠ Kukabula kele ve sesepi",
+"rw": "⚠ Gusangira ntibiboneka ubu",
+"bm": "⚠ Tilali tɛ sɔrɔ sisan",
+"wo": "⚠ Séddoo bi amul léegi",
+"hi": "⚠ साझा करना अभी उपलब्ध नहीं",
+"zh": "⚠ 共享暂时不可用",
+"ar": "⚠ المشاركة غير متاحة حاليًا",
+"ja": "⚠ 共有は現在利用できません",
+"ko": "⚠ 지금은 공유를 사용할 수 없습니다",
+"vi": "⚠ Hiện chưa thể chia sẻ",
+"th": "⚠ ยังใช้การแชร์ไม่ได้ในขณะนี้",
+"bn": "⚠ শেয়ার এখন পাওয়া যাচ্ছে না",
+"ur": "⚠ شیئرنگ ابھی دستیاب نہیں",
+"ha": "⚠ Rabawa ba ta samuwa yanzu",
+"yo": "⚠ Pínpín kò sí báyìí",
+"ig": "⚠ Nkekọrịta adịghị ugbu a",
+"ff": "⚠ Rokkondiral alaa jooni",
+"tw": "⚠ Nkyɛmu nni hɔ seesei"
+},
+"Donnez ce code seulement aux personnes de votre établissement. Sur leur téléphone : Réglages, « Rejoindre avec un code ».": {
+"en": "Give this code only to people in your facility. On their phone: Settings, “Join with a code”.",
+"es": "Dé este código solo a las personas de su establecimiento. En su teléfono: Ajustes, «Unirse con un código».",
+"pt": "Dê este código somente às pessoas do seu estabelecimento. No telefone delas: Configurações, «Entrar com um código».",
+"de": "Geben Sie diesen Code nur Personen Ihrer Einrichtung. Auf deren Telefon: Einstellungen, „Mit einem Code beitreten“.",
+"it": "Dia questo codice solo alle persone della sua struttura. Sul loro telefono: Impostazioni, «Unisciti con un codice».",
+"ht": "Bay kòd sa a sèlman moun nan etablisman ou. Sou telefòn yo: Paramèt, « Rantre ak yon kòd ».",
+"id": "Berikan kode ini hanya kepada orang di fasilitas Anda. Di ponsel mereka: Pengaturan, “Bergabung dengan kode”.",
+"sw": "Wape msimbo huu watu wa kituo chako tu. Kwenye simu zao: Mipangilio, «Jiunge kwa msimbo».",
+"ln": "Pesa code oyo kaka na bato ya lopitalo na yo. Na telefone na bango: Bobongisi, « Kota na code ».",
+"lua": "Pesha code eu anu bantu ba lupitadi luebe. Ku telefone yabu: Malongolola, « Buela ne code ».",
+"kg": "Pesa code yai kaka na bantu ya lupitalu na nge. Na telefone na bo: Bilongi, « Kota na code ».",
+"rw": "Iyi kode yihe gusa abantu bo mu kigo cyawe. Kuri telefoni zabo: Igenamiterere, « Injira ukoresheje kode ».",
+"bm": "Nin kode di i ka dɔgɔtɔrɔso mɔgɔw dɔrɔn ma. U ka telefɔni kan: Labɛnw, « Don ni kode ye ».",
+"wo": "Joxal code bii rekk nit ñi ci sa barab paj. Ci seen telefon: Parametar yi, « Dugg ak code ».",
+"hi": "यह कोड केवल अपनी संस्था के लोगों को दें। उनके फ़ोन पर: सेटिंग्स, «कोड से जुड़ें»।",
+"zh": "只把这个码交给本机构的人员。在他们的手机上：设置，«用共享码加入»。",
+"ar": "أعطِ هذا الرمز لأفراد مؤسستك فقط. على هواتفهم: الإعدادات، «الانضمام برمز».",
+"ja": "このコードは施設のスタッフだけに渡してください。相手の電話で：設定、「コードで参加」。",
+"ko": "이 코드는 기관 사람들에게만 주세요. 그들의 휴대폰에서: 설정, «코드로 참여».",
+"vi": "Chỉ đưa mã này cho người trong cơ sở của bạn. Trên điện thoại của họ: Cài đặt, «Tham gia bằng mã».",
+"th": "ให้รหัสนี้เฉพาะคนในสถานพยาบาลของคุณ บนโทรศัพท์ของพวกเขา: การตั้งค่า «เข้าร่วมด้วยรหัส»",
+"bn": "এই কোড শুধু আপনার প্রতিষ্ঠানের লোকদের দিন। তাদের ফোনে: সেটিংস, «কোড দিয়ে যোগ দিন»।",
+"ur": "یہ کوڈ صرف اپنے ادارے کے لوگوں کو دیں۔ ان کے فون پر: ترتیبات، «کوڈ سے شامل ہوں»۔",
+"ha": "Ka ba wa mutanen cibiyarka kaɗai wannan lamba. A wayoyinsu: Saituna, «Shiga da lamba».",
+"yo": "Fún àwọn ènìyàn ilé ìwòsàn rẹ nìkan ní kóòdù yìí. Lórí fóònù wọn: Ètò, «Darapọ̀ pẹ̀lú kóòdù».",
+"ig": "Nye naanị ndị ụlọ ọgwụ gị koodu a. Na ekwentị ha: Ntọala, «Sonye na koodu».",
+"ff": "Rokku kod ngal tan yimɓe nokku safrorde maa. E telefon maɓɓe: Teelte, « Naatu e kod ».",
+"tw": "Fa koodu yi ma wo ayaresabea no mufo nko ara. Wɔ wɔn fon so: Nhyehyɛe, « Fa koodu kɔ mu »."
+},
+"Notez-le dans un endroit sûr : avec ce code, on peut voir et modifier le stock de l'établissement.": {
+"en": "Write it down somewhere safe: with this code, anyone can see and change the facility's stock.",
+"es": "Anótelo en un lugar seguro: con este código se puede ver y modificar el stock del establecimiento.",
+"pt": "Anote-o em um lugar seguro: com este código, é possível ver e alterar o estoque do estabelecimento.",
+"de": "Bewahren Sie ihn sicher auf: Mit diesem Code kann man den Bestand der Einrichtung sehen und ändern.",
+"it": "Lo annoti in un posto sicuro: con questo codice si può vedere e modificare lo stock della struttura.",
+"ht": "Note l yon kote ki an sekirite: ak kòd sa a, moun ka wè epi chanje stòk etablisman an.",
+"id": "Simpan di tempat aman: dengan kode ini, orang dapat melihat dan mengubah stok fasilitas.",
+"sw": "Uandike mahali salama: kwa msimbo huu, mtu anaweza kuona na kubadilisha akiba ya kituo.",
+"ln": "Koma yango esika ya kobatela: na code oyo, moto akoki komona mpe kobongola stock ya lopitalo.",
+"lua": "Ufunde muaba mulengele: ne code eu, muntu udi mua kumona ne kushintulula stock wa lupitadi.",
+"kg": "Sonika yo na kisika ya kulunda: na code yai, muntu lenda mona mpi soba stock ya lupitalu.",
+"rw": "Yandike ahantu hizewe: ufite iyi kode ashobora kubona no guhindura ububiko bw'ikigo.",
+"bm": "A sɛbɛn yɔrɔ lakananen na: ni nin kode ye, mɔgɔ bɛ se ka dɔgɔtɔrɔso ka marali ye ani k'a yɛlɛma.",
+"wo": "Bindal ko ci barab bu wóor: ku am code bii mën na gis te soppi stock bu barab paj bi.",
+"hi": "इसे सुरक्षित जगह लिखें: इस कोड से कोई भी संस्था का स्टॉक देख और बदल सकता है।",
+"zh": "请记在安全的地方：有了这个码，就能查看和修改本机构的库存。",
+"ar": "دوّنه في مكان آمن: بهذا الرمز يمكن رؤية مخزون المؤسسة وتعديله.",
+"ja": "安全な場所にメモしてください：このコードがあれば施設の在庫を見たり変更したりできます。",
+"ko": "안전한 곳에 적어 두세요: 이 코드가 있으면 기관의 재고를 보고 수정할 수 있습니다.",
+"vi": "Hãy ghi lại ở nơi an toàn: có mã này là có thể xem và sửa kho của cơ sở.",
+"th": "จดไว้ในที่ปลอดภัย: ผู้ที่มีรหัสนี้สามารถดูและแก้ไขสต็อกของสถานพยาบาลได้",
+"bn": "নিরাপদ জায়গায় লিখে রাখুন: এই কোড দিয়ে প্রতিষ্ঠানের স্টক দেখা ও বদলানো যায়।",
+"ur": "اسے محفوظ جگہ لکھ لیں: اس کوڈ سے ادارے کا اسٹاک دیکھا اور بدلا جا سکتا ہے۔",
+"ha": "Rubuta ta a wuri mai aminci: da wannan lamba, ana iya gani da canza kayan cibiya.",
+"yo": "Kọ ọ́ sí ibi tí ó dájú: pẹ̀lú kóòdù yìí, ẹnìkan lè rí kí ó sì yí ọjà ilé ìwòsàn padà.",
+"ig": "Dee ya n'ebe nchekwa: onye nwere koodu a nwere ike ịhụ ma gbanwee ngwaahịa ụlọ ọgwụ.",
+"ff": "Winndu ngal e nokku hisnaaɗo: e kod ngal, neɗɗo ina waawi yiyde e waylude stock nokku safrorde.",
+"tw": "Kyerɛw no sie baabi a ɛyɛ: obi a ɔwɔ koodu yi betumi ahu ayaresabea no nneɛma na wasesa."
+},
+"Copier le code": {
+"en": "Copy the code",
+"es": "Copiar el código",
+"pt": "Copiar o código",
+"de": "Code kopieren",
+"it": "Copia il codice",
+"ht": "Kopye kòd la",
+"id": "Salin kode",
+"sw": "Nakili msimbo",
+"ln": "Kokopa code",
+"lua": "Kopia code",
+"kg": "Kukopia code",
+"rw": "Koporora kode",
+"bm": "Kode ladege",
+"wo": "Koppi code bi",
+"hi": "कोड कॉपी करें",
+"zh": "复制共享码",
+"ar": "نسخ الرمز",
+"ja": "コードをコピー",
+"ko": "코드 복사",
+"vi": "Sao chép mã",
+"th": "คัดลอกรหัส",
+"bn": "কোড কপি করুন",
+"ur": "کوڈ کاپی کریں",
+"ha": "Kwafi lamba",
+"yo": "Ṣe ẹ̀dà kóòdù",
+"ig": "Detuo koodu",
+"ff": "Nattu kod",
+"tw": "Yɛ koodu no bi"
+},
+"Rejoindre le partage de l'établissement": {
+"en": "Join the facility's sharing",
+"es": "Unirse al uso compartido del establecimiento",
+"pt": "Entrar no compartilhamento do estabelecimento",
+"de": "Der Freigabe der Einrichtung beitreten",
+"it": "Unisciti alla condivisione della struttura",
+"ht": "Rantre nan pataj etablisman an",
+"id": "Bergabung dengan berbagi fasilitas",
+"sw": "Jiunge na ushirikiano wa kituo",
+"ln": "Kota na kokabola ya lopitalo",
+"lua": "Buela mu kabanya ka lupitadi",
+"kg": "Kota na kukabula ya lupitalu",
+"rw": "Injira mu gusangira kw'ikigo",
+"bm": "Don dɔgɔtɔrɔso ka tilali la",
+"wo": "Dugg ci séddoo bu barab paj bi",
+"hi": "संस्था के साझा से जुड़ें",
+"zh": "加入本机构的共享",
+"ar": "الانضمام إلى مشاركة المؤسسة",
+"ja": "施設の共有に参加",
+"ko": "기관 공유에 참여",
+"vi": "Tham gia chia sẻ của cơ sở",
+"th": "เข้าร่วมการแชร์ของสถานพยาบาล",
+"bn": "প্রতিষ্ঠানের শেয়ারে যোগ দিন",
+"ur": "ادارے کی شیئرنگ میں شامل ہوں",
+"ha": "Shiga rabawar cibiya",
+"yo": "Darapọ̀ mọ́ pínpín ilé ìwòsàn",
+"ig": "Sonye na nkekọrịta ụlọ ọgwụ",
+"ff": "Naatu e rokkondiral nokku safrorde",
+"tw": "Kɔ ayaresabea no nkyɛmu mu"
+},
+"Code de partage": {
+"en": "Sharing code",
+"es": "Código para compartir",
+"pt": "Código de compartilhamento",
+"de": "Freigabecode",
+"it": "Codice di condivisione",
+"ht": "Kòd pataj",
+"id": "Kode berbagi",
+"sw": "Msimbo wa kushiriki",
+"ln": "Code ya kokabola",
+"lua": "Code wa kabanya",
+"kg": "Code ya kukabula",
+"rw": "Kode yo gusangira",
+"bm": "Tilali kode",
+"wo": "Code séddoo",
+"hi": "साझा कोड",
+"zh": "共享码",
+"ar": "رمز المشاركة",
+"ja": "共有コード",
+"ko": "공유 코드",
+"vi": "Mã chia sẻ",
+"th": "รหัสแชร์",
+"bn": "শেয়ার কোড",
+"ur": "شیئر کوڈ",
+"ha": "Lambar rabawa",
+"yo": "Kóòdù pínpín",
+"ig": "Koodu nkekọrịta",
+"ff": "Kod rokkondiral",
+"tw": "Nkyɛmu koodu"
+},
+"Remplacer les données de ce téléphone par celles de l'établissement (conseillé)": {
+"en": "Replace this phone's data with the facility's data (recommended)",
+"es": "Reemplazar los datos de este teléfono por los del establecimiento (recomendado)",
+"pt": "Substituir os dados deste telefone pelos do estabelecimento (recomendado)",
+"de": "Daten dieses Telefons durch die der Einrichtung ersetzen (empfohlen)",
+"it": "Sostituisci i dati di questo telefono con quelli della struttura (consigliato)",
+"ht": "Ranplase done telefòn sa a ak done etablisman an (rekòmande)",
+"id": "Ganti data ponsel ini dengan data fasilitas (disarankan)",
+"sw": "Badilisha data za simu hii kwa za kituo (inapendekezwa)",
+"ln": "Kozongisa ba données ya telefone oyo na oyo ya lopitalo (elendisami)",
+"lua": "Shintulula bintu bia telefone eu ne bia lupitadi (bidi bimpe)",
+"kg": "Kusoba ba données ya telefone yai na yina ya lupitalu (ya mbote)",
+"rw": "Simbuza amakuru y'iyi telefoni ay'ikigo (birasabwa)",
+"bm": "Nin telefɔni kunnafoniw falen ni dɔgɔtɔrɔso taw ye (a ka ɲi)",
+"wo": "Wecciku données yu telefon bii ak yu barab paj bi (moo gën)",
+"hi": "इस फ़ोन का डेटा संस्था के डेटा से बदलें (सुझाया गया)",
+"zh": "用本机构的数据替换这部手机的数据（推荐）",
+"ar": "استبدال بيانات هذا الهاتف ببيانات المؤسسة (مُستحسن)",
+"ja": "この電話のデータを施設のデータに置き換える（おすすめ）",
+"ko": "이 휴대폰의 데이터를 기관 데이터로 바꾸기 (권장)",
+"vi": "Thay dữ liệu của điện thoại này bằng dữ liệu của cơ sở (khuyên dùng)",
+"th": "แทนที่ข้อมูลในโทรศัพท์นี้ด้วยข้อมูลของสถานพยาบาล (แนะนำ)",
+"bn": "এই ফোনের ডেটা প্রতিষ্ঠানের ডেটা দিয়ে বদলান (প্রস্তাবিত)",
+"ur": "اس فون کا ڈیٹا ادارے کے ڈیٹا سے بدلیں (تجویز کردہ)",
+"ha": "Maye bayanan wannan waya da na cibiya (an ba da shawara)",
+"yo": "Fi data ilé ìwòsàn rọ́pò data fóònù yìí (a gbà á níyànjú)",
+"ig": "Jiri data ụlọ ọgwụ dochie data ekwentị a (a na-atụ aro ya)",
+"ff": "Lomtin keɓe telefon ngol e keɓe nokku safrorde (ina moƴƴi)",
+"tw": "Fa ayaresabea no data si fon yi data ananmu (yɛhyɛ ho nkuran)"
+},
+"Ajouter les données de ce téléphone à celles de l'établissement": {
+"en": "Add this phone's data to the facility's data",
+"es": "Añadir los datos de este teléfono a los del establecimiento",
+"pt": "Adicionar os dados deste telefone aos do estabelecimento",
+"de": "Daten dieses Telefons zu denen der Einrichtung hinzufügen",
+"it": "Aggiungi i dati di questo telefono a quelli della struttura",
+"ht": "Ajoute done telefòn sa a nan done etablisman an",
+"id": "Tambahkan data ponsel ini ke data fasilitas",
+"sw": "Ongeza data za simu hii kwenye za kituo",
+"ln": "Kobakisa ba données ya telefone oyo na oyo ya lopitalo",
+"lua": "Kudisha bintu bia telefone eu ku bia lupitadi",
+"kg": "Kubakisa ba données ya telefone yai na yina ya lupitalu",
+"rw": "Ongeraho amakuru y'iyi telefoni ku y'ikigo",
+"bm": "Nin telefɔni kunnafoniw fara dɔgɔtɔrɔso taw kan",
+"wo": "Yokk données yu telefon bii ci yu barab paj bi",
+"hi": "इस फ़ोन का डेटा संस्था के डेटा में जोड़ें",
+"zh": "把这部手机的数据添加到本机构的数据中",
+"ar": "إضافة بيانات هذا الهاتف إلى بيانات المؤسسة",
+"ja": "この電話のデータを施設のデータに追加する",
+"ko": "이 휴대폰의 데이터를 기관 데이터에 추가하기",
+"vi": "Thêm dữ liệu của điện thoại này vào dữ liệu của cơ sở",
+"th": "เพิ่มข้อมูลในโทรศัพท์นี้เข้ากับข้อมูลของสถานพยาบาล",
+"bn": "এই ফোনের ডেটা প্রতিষ্ঠানের ডেটায় যোগ করুন",
+"ur": "اس فون کا ڈیٹا ادارے کے ڈیٹا میں شامل کریں",
+"ha": "Ƙara bayanan wannan waya cikin na cibiya",
+"yo": "Fi data fóònù yìí kún ti ilé ìwòsàn",
+"ig": "Tinye data ekwentị a na nke ụlọ ọgwụ",
+"ff": "Ɓeydu keɓe telefon ngol e keɓe nokku safrorde",
+"tw": "Fa fon yi data ka ayaresabea no de ho"
+},
+"Rejoindre": {
+"en": "Join",
+"es": "Unirse",
+"pt": "Entrar",
+"de": "Beitreten",
+"it": "Unisciti",
+"ht": "Rantre",
+"id": "Bergabung",
+"sw": "Jiunge",
+"ln": "Kota",
+"lua": "Buela",
+"kg": "Kota",
+"rw": "Injira",
+"bm": "Don",
+"wo": "Dugg",
+"hi": "जुड़ें",
+"zh": "加入",
+"ar": "انضمام",
+"ja": "参加",
+"ko": "참여",
+"vi": "Tham gia",
+"th": "เข้าร่วม",
+"bn": "যোগ দিন",
+"ur": "شامل ہوں",
+"ha": "Shiga",
+"yo": "Darapọ̀",
+"ig": "Sonye",
+"ff": "Naatu",
+"tw": "Kɔ mu"
+},
+"Le code de partage compte 20 lettres et chiffres. Vérifiez-le.": {
+"en": "The sharing code has 20 letters and digits. Please check it.",
+"es": "El código para compartir tiene 20 letras y cifras. Compruébelo.",
+"pt": "O código de compartilhamento tem 20 letras e números. Verifique-o.",
+"de": "Der Freigabecode hat 20 Buchstaben und Ziffern. Bitte prüfen Sie ihn.",
+"it": "Il codice di condivisione ha 20 lettere e cifre. Lo controlli.",
+"ht": "Kòd pataj la gen 20 lèt ak chif. Verifye l.",
+"id": "Kode berbagi terdiri dari 20 huruf dan angka. Periksa kembali.",
+"sw": "Msimbo wa kushiriki una herufi na tarakimu 20. Uhakiki.",
+"ln": "Code ya kokabola ezali na mikanda mpe mitango 20. Tala yango malamu.",
+"lua": "Code wa kabanya udi ne mikanda ne nomba 20. Umukonkonone.",
+"kg": "Code ya kukabula kele na bisono mpi bitalu 20. Tala yo mbote.",
+"rw": "Kode yo gusangira igizwe n'inyuguti n'imibare 20. Yigenzure.",
+"bm": "Tilali kode ye sɛbɛnni ni jate 20 ye. A lajɛ.",
+"wo": "Code séddoo bi am na 20 araf ak siffar. Saytu ko.",
+"hi": "साझा कोड में 20 अक्षर और अंक होते हैं। जाँच लें।",
+"zh": "共享码由 20 个字母和数字组成。请检查。",
+"ar": "يتكوّن رمز المشاركة من 20 حرفًا ورقمًا. تحقّق منه.",
+"ja": "共有コードは英数字20文字です。確認してください。",
+"ko": "공유 코드는 문자와 숫자 20자입니다. 확인하세요.",
+"vi": "Mã chia sẻ gồm 20 chữ và số. Hãy kiểm tra lại.",
+"th": "รหัสแชร์มีตัวอักษรและตัวเลข 20 ตัว โปรดตรวจสอบ",
+"bn": "শেয়ার কোডে ২০টি অক্ষর ও সংখ্যা থাকে। যাচাই করুন।",
+"ur": "شیئر کوڈ میں 20 حروف اور ہندسے ہوتے ہیں۔ جانچ لیں۔",
+"ha": "Lambar rabawa tana da haruffa da lambobi 20. Duba ta.",
+"yo": "Kóòdù pínpín ní lẹ́tà àti nọ́mbà 20. Ṣàyẹ̀wò rẹ̀.",
+"ig": "Koodu nkekọrịta nwere mkpụrụedemede na ọnụọgụ 20. Lelee ya.",
+"ff": "Kod rokkondiral ina jogii alkulaaji e limoore 20. Ƴeewto ngal.",
+"tw": "Nkyɛmu koodu no wɔ nkyerɛwde ne nɔma 20. Hwɛ mu yiye."
+},
+"Téléphone relié au partage. Réception des données…": {
+"en": "Phone joined to the sharing. Receiving data…",
+"es": "Teléfono unido al uso compartido. Recibiendo datos…",
+"pt": "Telefone ligado ao compartilhamento. Recebendo dados…",
+"de": "Telefon mit der Freigabe verbunden. Daten werden empfangen…",
+"it": "Telefono collegato alla condivisione. Ricezione dei dati…",
+"ht": "Telefòn nan konekte ak pataj la. N ap resevwa done yo…",
+"id": "Ponsel tersambung ke berbagi. Menerima data…",
+"sw": "Simu imeunganishwa na ushirikiano. Inapokea data…",
+"ln": "Telefone ekangami na kokabola. Kozwa ba données…",
+"lua": "Telefone muikale mu kabanya. Kupeta bintu…",
+"kg": "Telefone me kangama na kukabula. Kubaka ba données…",
+"rw": "Telefoni yahujwe n'isangira. Kwakira amakuru…",
+"bm": "Telefɔni sirilen don tilali la. Kunnafoniw bɛ sɔrɔ…",
+"wo": "Telefon bi boolewoo na ak séddoo bi. Mi ngi jot données yi…",
+"hi": "फ़ोन साझा से जुड़ गया। डेटा आ रहा है…",
+"zh": "手机已连接到共享。正在接收数据…",
+"ar": "الهاتف متصل بالمشاركة. جارٍ استلام البيانات…",
+"ja": "電話が共有につながりました。データを受信中…",
+"ko": "휴대폰이 공유에 연결되었습니다. 데이터를 받는 중…",
+"vi": "Điện thoại đã kết nối với chia sẻ. Đang nhận dữ liệu…",
+"th": "โทรศัพท์เชื่อมกับการแชร์แล้ว กำลังรับข้อมูล…",
+"bn": "ফোন শেয়ারের সাথে যুক্ত হয়েছে। ডেটা আসছে…",
+"ur": "فون شیئرنگ سے جڑ گیا۔ ڈیٹا آ رہا ہے…",
+"ha": "Waya ta haɗu da rabawa. Ana karɓar bayanai…",
+"yo": "Fóònù ti so mọ́ pínpín. Ń gba data…",
+"ig": "Ekwentị jikọrọ na nkekọrịta. Na-anata data…",
+"ff": "Telefon jokkondirii e rokkondiral. Ina heɓa keɓe…",
+"tw": "Fon no aka nkyɛmu no ho. Ɛregye data…"
+},
+"Rôle": {
+"en": "Role",
+"es": "Función",
+"pt": "Função",
+"de": "Rolle",
+"it": "Ruolo",
+"ht": "Wòl",
+"id": "Peran",
+"sw": "Jukumu",
+"ln": "Mokumba",
+"lua": "Mudimu",
+"kg": "Kisalu",
+"rw": "Inshingano",
+"bm": "Jɔyɔrɔ",
+"wo": "Wàll",
+"hi": "भूमिका",
+"zh": "角色",
+"ar": "الدور",
+"ja": "役割",
+"ko": "역할",
+"vi": "Vai trò",
+"th": "บทบาท",
+"bn": "ভূমিকা",
+"ur": "کردار",
+"ha": "Matsayi",
+"yo": "Ipa",
+"ig": "Ọrụ",
+"ff": "Golle",
+"tw": "Dwumadi"
+},
+"Personnel : travaille sur le stock. Administrateur : voit aussi le code de partage, gère les utilisateurs et peut tout effacer.": {
+"en": "Staff: works on the stock. Administrator: also sees the sharing code, manages users and can erase everything.",
+"es": "Personal: trabaja con el stock. Administrador: también ve el código para compartir, gestiona los usuarios y puede borrarlo todo.",
+"pt": "Equipe: trabalha no estoque. Administrador: também vê o código de compartilhamento, gerencia os usuários e pode apagar tudo.",
+"de": "Personal: arbeitet mit dem Bestand. Administrator: sieht auch den Freigabecode, verwaltet die Benutzer und kann alles löschen.",
+"it": "Personale: lavora sullo stock. Amministratore: vede anche il codice di condivisione, gestisce gli utenti e può cancellare tutto.",
+"ht": "Pèsonèl: travay sou stòk la. Administratè: wè kòd pataj la tou, jere itilizatè yo epi ka efase tout bagay.",
+"id": "Staf: mengelola stok. Administrator: juga melihat kode berbagi, mengelola pengguna, dan dapat menghapus semuanya.",
+"sw": "Mfanyakazi: anafanya kazi kwenye akiba. Msimamizi: anaona pia msimbo wa kushiriki, anasimamia watumiaji na anaweza kufuta kila kitu.",
+"ln": "Mosali: asalaka na stock. Mokambi: amonaka mpe code ya kokabola, akambaka basaleli mpe akoki kolongola nyonso.",
+"lua": "Mudimushi: udi wenza mudimu ku stock. Mulombodi: udi umona kabidi code wa kabanya, ulombola bena kuenza nayi ne udi mua kujimija bionso.",
+"kg": "Musadi: kesalaka na stock. Mfumu: kemonaka mpi code ya kukabula, ketwadisaka basadi mpi lenda katula yonso.",
+"rw": "Umukozi: akora ku bubiko. Umuyobozi: abona kandi kode yo gusangira, acunga abakoresha kandi ashobora gusiba byose.",
+"bm": "Baarakɛla: a bɛ baara kɛ marali kan. Ɲɛmɔgɔ: a bɛ tilali kode fana ye, a bɛ baarakɛlaw ɲɛmɔgɔya ani a bɛ se ka fɛn bɛɛ jɔsi.",
+"wo": "Liggéeykat: day liggéey ci stock bi. Njiit: day gis it code séddoo bi, di saytu jëfandikukat yi te mën na far lépp.",
+"hi": "कर्मचारी: स्टॉक पर काम करता है। व्यवस्थापक: साझा कोड भी देखता है, उपयोगकर्ता संभालता है और सब कुछ मिटा सकता है।",
+"zh": "员工：负责库存工作。管理员：还能看到共享码、管理用户，并可以删除全部数据。",
+"ar": "موظف: يعمل على المخزون. مسؤول: يرى أيضًا رمز المشاركة ويدير المستخدمين ويمكنه مسح كل شيء.",
+"ja": "スタッフ：在庫の作業をします。管理者：共有コードも見られ、ユーザーを管理し、すべてを消去できます。",
+"ko": "직원: 재고 작업을 합니다. 관리자: 공유 코드도 보고, 사용자를 관리하며, 모든 것을 지울 수 있습니다.",
+"vi": "Nhân viên: làm việc với kho. Quản trị viên: còn xem được mã chia sẻ, quản lý người dùng và có thể xóa tất cả.",
+"th": "เจ้าหน้าที่: ทำงานกับสต็อก ผู้ดูแล: เห็นรหัสแชร์ด้วย จัดการผู้ใช้ และลบทุกอย่างได้",
+"bn": "কর্মী: স্টকের কাজ করেন। প্রশাসক: শেয়ার কোডও দেখেন, ব্যবহারকারী পরিচালনা করেন এবং সব মুছে ফেলতে পারেন।",
+"ur": "عملہ: اسٹاک پر کام کرتا ہے۔ منتظم: شیئر کوڈ بھی دیکھتا ہے، صارفین سنبھالتا ہے اور سب کچھ مٹا سکتا ہے۔",
+"ha": "Ma'aikaci: yana aiki kan kaya. Mai gudanarwa: yana ganin lambar rabawa, yana kula da masu amfani kuma zai iya goge komai.",
+"yo": "Òṣìṣẹ́: ń ṣiṣẹ́ lórí ọjà. Alábòójútó: tún ń rí kóòdù pínpín, ń ṣàkóso àwọn olùlò, ó sì lè pa gbogbo rẹ̀ rẹ́.",
+"ig": "Onye ọrụ: na-arụ ọrụ na ngwaahịa. Onye nchịkwa: na-ahụkwa koodu nkekọrịta, na-achịkwa ndị ọrụ ma nwee ike ihichapụ ihe niile.",
+"ff": "Golloowo: ina gollira stock. Hooreejo: ina yiya kadi kod rokkondiral, ina ardina huutortooɓe, ina waawi momtude fof.",
+"tw": "Odwumayɛni: ɔyɛ adwuma wɔ nneɛma no so. Ɔhwɛfo: ɔhu nkyɛmu koodu no nso, ɔhwɛ wɔn a wɔde di dwuma so, na obetumi apopa ne nyinaa."
+},
+"Ce nom d'utilisateur existe déjà.": {
+"en": "This username already exists.",
+"es": "Este nombre de usuario ya existe.",
+"pt": "Este nome de usuário já existe.",
+"de": "Dieser Benutzername existiert bereits.",
+"it": "Questo nome utente esiste già.",
+"ht": "Non itilizatè sa a egziste deja.",
+"id": "Nama pengguna ini sudah ada.",
+"sw": "Jina hili la mtumiaji tayari lipo.",
+"ln": "Nkombo oyo ya mosaleli esili ezali.",
+"lua": "Dina edi dia muenzeji didiku kale.",
+"kg": "Zina yai ya musadi kele dezia.",
+"rw": "Iri zina ry'ukoresha risanzwe rihari.",
+"bm": "Nin baarakɛla tɔgɔ bɛ yen kaban.",
+"wo": "Tur jëfandikukat bii am na ba noppi.",
+"hi": "यह उपयोगकर्ता नाम पहले से मौजूद है।",
+"zh": "该用户名已存在。",
+"ar": "اسم المستخدم هذا موجود بالفعل.",
+"ja": "このユーザー名はすでにあります。",
+"ko": "이 사용자 이름은 이미 있습니다.",
+"vi": "Tên người dùng này đã tồn tại.",
+"th": "ชื่อผู้ใช้นี้มีอยู่แล้ว",
+"bn": "এই ব্যবহারকারীর নাম আগেই আছে।",
+"ur": "یہ صارف نام پہلے سے موجود ہے۔",
+"ha": "Wannan sunan mai amfani ya riga ya kasance.",
+"yo": "Orúkọ olùlò yìí ti wà tẹ́lẹ̀.",
+"ig": "Aha onye ọrụ a adịlarị.",
+"ff": "Innde huutoroowo ndee ina woodi koo.",
+"tw": "Saa din yi wɔ hɔ dedaw."
+},
+"Partager entre téléphones": {
+"en": "Share between phones",
+"es": "Compartir entre teléfonos",
+"pt": "Compartilhar entre telefones",
+"de": "Zwischen Telefonen teilen",
+"it": "Condividi tra telefoni",
+"ht": "Pataje ant telefòn",
+"id": "Berbagi antarponsel",
+"sw": "Shiriki kati ya simu",
+"ln": "Kokabola kati na ba telefone",
+"lua": "Kabanya pankatshi pa telefone",
+"kg": "Kukabula na kati ya ba telefone",
+"rw": "Sangira hagati ya telefoni",
+"bm": "Tila telefɔniw cɛ",
+"wo": "Séddoo ci diggante telefon yi",
+"hi": "फ़ोनों के बीच साझा करें",
+"zh": "在手机之间共享",
+"ar": "المشاركة بين الهواتف",
+"ja": "電話の間で共有",
+"ko": "휴대폰 간 공유",
+"vi": "Chia sẻ giữa các điện thoại",
+"th": "แชร์ระหว่างโทรศัพท์",
+"bn": "ফোনগুলোর মধ্যে শেয়ার করুন",
+"ur": "فونوں کے درمیان شیئر کریں",
+"ha": "Raba tsakanin wayoyi",
+"yo": "Pín láàárín àwọn fóònù",
+"ig": "Kekọrịta n'etiti ekwentị",
+"ff": "Rokkondir hakkunde telefonji",
+"tw": "Kyɛ ntam wɔ fon ahorow mu"
+},
+"Plusieurs personnes de l'établissement voient et mettent à jour le même stock, chacune sur son téléphone. Sans internet, l'application marche comme d'habitude : les changements partent quand la connexion revient.": {
+"en": "Several people in the facility see and update the same stock, each on their own phone. Without internet, the app works as usual: changes are sent when the connection comes back.",
+"es": "Varias personas del establecimiento ven y actualizan el mismo stock, cada una en su teléfono. Sin internet, la aplicación funciona como siempre: los cambios se envían cuando vuelve la conexión.",
+"pt": "Várias pessoas do estabelecimento veem e atualizam o mesmo estoque, cada uma no seu telefone. Sem internet, o aplicativo funciona normalmente: as alterações são enviadas quando a conexão volta.",
+"de": "Mehrere Personen der Einrichtung sehen und aktualisieren denselben Bestand, jede auf ihrem Telefon. Ohne Internet funktioniert die App wie gewohnt: Änderungen werden gesendet, sobald die Verbindung zurück ist.",
+"it": "Più persone della struttura vedono e aggiornano lo stesso stock, ognuna sul proprio telefono. Senza internet, l'app funziona come sempre: le modifiche partono quando torna la connessione.",
+"ht": "Plizyè moun nan etablisman an wè epi mete menm stòk la ajou, chak sou telefòn pa l. San entènèt, aplikasyon an mache kòm dabitid: chanjman yo pati lè koneksyon an tounen.",
+"id": "Beberapa orang di fasilitas melihat dan memperbarui stok yang sama, masing-masing di ponselnya. Tanpa internet, aplikasi tetap berjalan seperti biasa: perubahan dikirim saat koneksi kembali.",
+"sw": "Watu kadhaa wa kituo wanaona na kusasisha akiba ileile, kila mmoja kwenye simu yake. Bila intaneti, programu inafanya kazi kama kawaida: mabadiliko yanatumwa mtandao ukirudi.",
+"ln": "Bato ebele ya lopitalo bamonaka mpe babongisaka stock moko, moto na moto na telefone na ye. Soki internet ezali te, application esalaka lokola momesano: mbongwana etindamaka ntango internet ezongi.",
+"lua": "Bantu ba bungi ba lupitadi badi bamona ne balongolola stock umue, muntu ne muntu ku telefone wende. Kakuyi internet, application udi wenza bu tshiibidilu: bishintulula bidi biya pavua internet mupingane.",
+"kg": "Bantu mingi ya lupitalu kemonaka mpi kesobaka stock mosi, konso muntu na telefone na yandi. Kukonda internet, application kesalaka bonso bilumbu yonso: nsoba kekwendaka ntangu internet me vutuka.",
+"rw": "Abantu benshi bo mu kigo babona kandi bavugurura ububiko bumwe, buri wese kuri telefoni ye. Nta murandasi, porogaramu ikora nk'ibisanzwe: impinduka zoherezwa iyo murandasi igarutse.",
+"bm": "Dɔgɔtɔrɔso mɔgɔ caman bɛ marali kelen ye ani k'a kuraya, mɔgɔ kelen-kelen bɛɛ a ka telefɔni kan. Ni ɛntɛrinɛti tɛ, application bɛ baara kɛ i n'a fɔ a bɛ cogo min na: yɛlɛmaliw bɛ taa ni ɛntɛrinɛti seginna.",
+"wo": "Ay nit ci barab paj bi ñoo gis te yeesal benn stock, ku nekk ci sa telefon. Bu amul internet, application bi dina dox ni mu baaxoo: soppi yi dañuy dem bu internet bi delsee.",
+"hi": "संस्था के कई लोग एक ही स्टॉक देखते और अपडेट करते हैं, हर कोई अपने फ़ोन पर। इंटरनेट न हो तो ऐप सामान्य रूप से चलता है: कनेक्शन लौटने पर बदलाव भेजे जाते हैं।",
+"zh": "本机构的多人可以查看和更新同一份库存，每人用自己的手机。没有网络时，应用照常使用：恢复连接后自动发送更改。",
+"ar": "يرى عدة أشخاص في المؤسسة المخزون نفسه ويحدّثونه، كلٌّ على هاتفه. دون إنترنت يعمل التطبيق كالمعتاد: تُرسل التغييرات عند عودة الاتصال.",
+"ja": "施設の複数の人が、それぞれ自分の電話で同じ在庫を見て更新できます。インターネットがなくても普段どおり使えます：接続が戻ると変更が送信されます。",
+"ko": "기관의 여러 사람이 각자의 휴대폰에서 같은 재고를 보고 업데이트합니다. 인터넷이 없어도 앱은 평소처럼 작동하며, 연결이 돌아오면 변경 사항이 전송됩니다.",
+"vi": "Nhiều người trong cơ sở cùng xem và cập nhật một kho, mỗi người trên điện thoại của mình. Không có internet, ứng dụng vẫn chạy bình thường: thay đổi được gửi khi có kết nối lại.",
+"th": "หลายคนในสถานพยาบาลดูและอัปเดตสต็อกเดียวกัน แต่ละคนบนโทรศัพท์ของตนเอง ไม่มีอินเทอร์เน็ตก็ใช้งานได้ตามปกติ: การเปลี่ยนแปลงจะถูกส่งเมื่อกลับมาเชื่อมต่อ",
+"bn": "প্রতিষ্ঠানের কয়েকজন একই স্টক দেখেন ও হালনাগাদ করেন, প্রত্যেকে নিজের ফোনে। ইন্টারনেট না থাকলেও অ্যাপ স্বাভাবিকভাবে চলে: সংযোগ ফিরলে পরিবর্তন পাঠানো হয়।",
+"ur": "ادارے کے کئی لوگ ایک ہی اسٹاک دیکھتے اور اپ ڈیٹ کرتے ہیں، ہر کوئی اپنے فون پر۔ انٹرنیٹ نہ ہو تو ایپ معمول کے مطابق چلتی ہے: کنکشن واپس آنے پر تبدیلیاں بھیجی جاتی ہیں۔",
+"ha": "Mutane da yawa a cibiya suna gani da sabunta kaya ɗaya, kowa a wayarsa. Ba tare da intanet ba, manhajar tana aiki kamar yadda ta saba: ana aika canje-canje idan intanet ta dawo.",
+"yo": "Ọ̀pọ̀ ènìyàn ní ilé ìwòsàn ń rí wọ́n sì ń ṣe àtúnṣe ọjà kan náà, olúkúlùkù lórí fóònù rẹ̀. Láìsí íntánẹ́ẹ̀tì, áàpù ń ṣiṣẹ́ bí ó ti máa ń ṣe: àwọn àyípadà ń lọ nígbà tí ìsopọ̀ bá padà.",
+"ig": "Ọtụtụ ndị n'ụlọ ọgwụ na-ahụ ma na-emelite otu ngwaahịa, onye ọ bụla na ekwentị ya. Na-enweghị ịntanetị, ngwa ahụ na-arụ ọrụ dị ka ọ na-adị: a na-ezipụ mgbanwe mgbe njikọ lọghachiri.",
+"ff": "Yimɓe heewɓe e nokku safrorde ina ndiya, ina kesitina stock gooto, kala gooto e telefon mum. So enternet alaa, jaaɓnirgal ngal ina gollo no woowi: waylooji ina njaha so jokkondiral artii.",
+"tw": "Ayaresabea no mu nnipa pii hu na wɔsesa nneɛma koro no ara, obiara wɔ ne fon so. Sɛ intanɛt nni hɔ a, app no yɛ adwuma sɛnea ɛyɛ daa: wɔde nsakrae kɔ bere a intanɛt aba bio."
+},
+"🔗 Créer le partage": {
+"en": "🔗 Create the sharing",
+"es": "🔗 Crear el uso compartido",
+"pt": "🔗 Criar o compartilhamento",
+"de": "🔗 Freigabe erstellen",
+"it": "🔗 Crea la condivisione",
+"ht": "🔗 Kreye pataj la",
+"id": "🔗 Buat berbagi",
+"sw": "🔗 Unda ushirikiano",
+"ln": "🔗 Kokela kokabola",
+"lua": "🔗 Kufuka kabanya",
+"kg": "🔗 Kusala kukabula",
+"rw": "🔗 Tangiza gusangira",
+"bm": "🔗 Tilali daminɛ",
+"wo": "🔗 Sos séddoo bi",
+"hi": "🔗 साझा बनाएँ",
+"zh": "🔗 创建共享",
+"ar": "🔗 إنشاء المشاركة",
+"ja": "🔗 共有を作成",
+"ko": "🔗 공유 만들기",
+"vi": "🔗 Tạo chia sẻ",
+"th": "🔗 สร้างการแชร์",
+"bn": "🔗 শেয়ার তৈরি করুন",
+"ur": "🔗 شیئرنگ بنائیں",
+"ha": "🔗 Ƙirƙiri rabawa",
+"yo": "🔗 Ṣẹ̀dá pínpín",
+"ig": "🔗 Mepụta nkekọrịta",
+"ff": "🔗 Sos rokkondiral",
+"tw": "🔗 Yɛ nkyɛmu"
+},
+"Rejoindre avec un code": {
+"en": "Join with a code",
+"es": "Unirse con un código",
+"pt": "Entrar com um código",
+"de": "Mit einem Code beitreten",
+"it": "Unisciti con un codice",
+"ht": "Rantre ak yon kòd",
+"id": "Bergabung dengan kode",
+"sw": "Jiunge kwa msimbo",
+"ln": "Kota na code",
+"lua": "Buela ne code",
+"kg": "Kota na code",
+"rw": "Injira ukoresheje kode",
+"bm": "Don ni kode ye",
+"wo": "Dugg ak code",
+"hi": "कोड से जुड़ें",
+"zh": "用共享码加入",
+"ar": "الانضمام برمز",
+"ja": "コードで参加",
+"ko": "코드로 참여",
+"vi": "Tham gia bằng mã",
+"th": "เข้าร่วมด้วยรหัส",
+"bn": "কোড দিয়ে যোগ দিন",
+"ur": "کوڈ سے شامل ہوں",
+"ha": "Shiga da lamba",
+"yo": "Darapọ̀ pẹ̀lú kóòdù",
+"ig": "Sonye na koodu",
+"ff": "Naatu e kod",
+"tw": "Fa koodu kɔ mu"
+},
+"Les données partent chiffrées : seuls les téléphones qui ont le code peuvent les lire.": {
+"en": "Data is sent encrypted: only phones that have the code can read it.",
+"es": "Los datos se envían cifrados: solo los teléfonos que tienen el código pueden leerlos.",
+"pt": "Os dados são enviados criptografados: só os telefones que têm o código podem lê-los.",
+"de": "Die Daten werden verschlüsselt gesendet: Nur Telefone mit dem Code können sie lesen.",
+"it": "I dati partono cifrati: solo i telefoni che hanno il codice possono leggerli.",
+"ht": "Done yo pati chifre: se sèlman telefòn ki gen kòd la ki ka li yo.",
+"id": "Data dikirim terenkripsi: hanya ponsel yang memiliki kode yang dapat membacanya.",
+"sw": "Data zinatumwa zikiwa zimesimbwa: simu zenye msimbo tu ndizo zinaweza kuzisoma.",
+"ln": "Ba données etindamaka na sekele: kaka ba telefone oyo ezali na code nde ekoki kotanga yango.",
+"lua": "Bintu bidi biya mu musokoko: anu telefone idi ne code ke idi mua kubibala.",
+"kg": "Ba données kekwendaka na kinsweki: kaka ba telefone ya kele na code lenda tanga yo.",
+"rw": "Amakuru yoherezwa ahishwe: telefoni zifite kode gusa ni zo zishobora kuyasoma.",
+"bm": "Kunnafoniw bɛ taa dogolen: telefɔni minnu bɛ ni kode ye, olu dɔrɔn bɛ se k'u kalan.",
+"wo": "Données yi dañuy dem ñu nëbb leen: telefon yi am code bi rekk ñoo leen mën a jàng.",
+"hi": "डेटा एन्क्रिप्ट होकर जाता है: केवल कोड वाले फ़ोन ही उसे पढ़ सकते हैं।",
+"zh": "数据加密后发送：只有拥有共享码的手机才能读取。",
+"ar": "تُرسل البيانات مشفّرة: لا يقرؤها إلا الهواتف التي لديها الرمز.",
+"ja": "データは暗号化して送られます：コードを持つ電話だけが読めます。",
+"ko": "데이터는 암호화되어 전송됩니다: 코드가 있는 휴대폰만 읽을 수 있습니다.",
+"vi": "Dữ liệu được gửi đi đã mã hóa: chỉ điện thoại có mã mới đọc được.",
+"th": "ข้อมูลถูกส่งแบบเข้ารหัส: เฉพาะโทรศัพท์ที่มีรหัสเท่านั้นที่อ่านได้",
+"bn": "ডেটা এনক্রিপ্ট করে পাঠানো হয়: শুধু কোড থাকা ফোনগুলোই পড়তে পারে।",
+"ur": "ڈیٹا خفیہ کر کے بھیجا جاتا ہے: صرف کوڈ والے فون ہی اسے پڑھ سکتے ہیں۔",
+"ha": "Ana aika bayanai a ɓoye: wayoyin da ke da lambar ne kaɗai za su iya karanta su.",
+"yo": "Data ń lọ ní ìkọ̀kọ̀: àwọn fóònù tí ó ní kóòdù nìkan ló lè kà á.",
+"ig": "A na-ezipụ data na nzuzo: naanị ekwentị nwere koodu nwere ike ịgụ ya.",
+"ff": "Keɓe ina njaha e suuɗaare: telefonji jogiiɗi kod tan waawi tarde ɗi.",
+"tw": "Wɔde data no kɔ wɔ kokoam: fon a wɔwɔ koodu no nko ara na wobetumi akenkan."
+},
+"Utilisateurs de l'établissement": {
+"en": "Facility users",
+"es": "Usuarios del establecimiento",
+"pt": "Usuários do estabelecimento",
+"de": "Benutzer der Einrichtung",
+"it": "Utenti della struttura",
+"ht": "Itilizatè etablisman an",
+"id": "Pengguna fasilitas",
+"sw": "Watumiaji wa kituo",
+"ln": "Basaleli ya lopitalo",
+"lua": "Bena kuenza nayi ba lupitadi",
+"kg": "Basadi ya lupitalu",
+"rw": "Abakoresha b'ikigo",
+"bm": "Dɔgɔtɔrɔso baarakɛlaw",
+"wo": "Jëfandikukati barab paj bi",
+"hi": "संस्था के उपयोगकर्ता",
+"zh": "本机构的用户",
+"ar": "مستخدمو المؤسسة",
+"ja": "施設のユーザー",
+"ko": "기관 사용자",
+"vi": "Người dùng của cơ sở",
+"th": "ผู้ใช้ของสถานพยาบาล",
+"bn": "প্রতিষ্ঠানের ব্যবহারকারী",
+"ur": "ادارے کے صارفین",
+"ha": "Masu amfani na cibiya",
+"yo": "Àwọn olùlò ilé ìwòsàn",
+"ig": "Ndị ọrụ ụlọ ọgwụ",
+"ff": "Huutortooɓe nokku safrorde",
+"tw": "Ayaresabea no adwumayɛfo"
+},
+"Chaque personne se connecte avec son nom et son mot de passe, sur n'importe quel téléphone du partage.": {
+"en": "Each person signs in with their name and password, on any phone in the sharing.",
+"es": "Cada persona inicia sesión con su nombre y contraseña, en cualquier teléfono del uso compartido.",
+"pt": "Cada pessoa entra com seu nome e senha, em qualquer telefone do compartilhamento.",
+"de": "Jede Person meldet sich mit ihrem Namen und Passwort an, auf jedem Telefon der Freigabe.",
+"it": "Ogni persona accede con il proprio nome e password, su qualsiasi telefono della condivisione.",
+"ht": "Chak moun konekte ak non l ak modpas li, sou nenpòt telefòn nan pataj la.",
+"id": "Setiap orang masuk dengan nama dan kata sandinya, di ponsel mana pun dalam berbagi.",
+"sw": "Kila mtu anaingia kwa jina lake na nenosiri lake, kwenye simu yoyote ya ushirikiano.",
+"ln": "Moto na moto akotaka na nkombo na ye mpe mot de passe na ye, na telefone nyonso ya kokabola.",
+"lua": "Muntu ne muntu udi ubuela ne dina diende ne mot de passe wende, ku telefone yonso ya kabanya.",
+"kg": "Konso muntu kekotaka na zina na yandi mpi mot de passe na yandi, na konso telefone ya kukabula.",
+"rw": "Buri muntu yinjira akoresheje izina rye n'ijambo ry'ibanga rye, kuri telefoni iyo ari yo yose yo mu isangira.",
+"bm": "Mɔgɔ kelen-kelen bɛɛ bɛ don ni a tɔgɔ ni a ka gundosɛbɛn ye, tilali telefɔni o telefɔni kan.",
+"wo": "Ku nekk day dugg ak turam ak mot de passe-am, ci bépp telefon bu bokk ci séddoo bi.",
+"hi": "हर व्यक्ति अपने नाम और पासवर्ड से, साझा के किसी भी फ़ोन पर लॉग इन करता है।",
+"zh": "每个人在共享中的任何一部手机上，用自己的用户名和密码登录。",
+"ar": "يسجّل كل شخص الدخول باسمه وكلمة مروره، على أي هاتف في المشاركة.",
+"ja": "各自が自分の名前とパスワードで、共有中のどの電話からでもログインします。",
+"ko": "각자 자신의 이름과 비밀번호로, 공유 중인 어느 휴대폰에서든 로그인합니다.",
+"vi": "Mỗi người đăng nhập bằng tên và mật khẩu của mình, trên bất kỳ điện thoại nào trong chia sẻ.",
+"th": "แต่ละคนเข้าสู่ระบบด้วยชื่อและรหัสผ่านของตน บนโทรศัพท์เครื่องใดก็ได้ในการแชร์",
+"bn": "প্রত্যেকে নিজের নাম ও পাসওয়ার্ড দিয়ে, শেয়ারের যেকোনো ফোনে লগ ইন করেন।",
+"ur": "ہر شخص اپنے نام اور پاس ورڈ سے، شیئرنگ کے کسی بھی فون پر لاگ ان کرتا ہے۔",
+"ha": "Kowane mutum yana shiga da sunansa da kalmar sirrinsa, a kowace waya ta rabawa.",
+"yo": "Olúkúlùkù ń wọlé pẹ̀lú orúkọ rẹ̀ àti ọ̀rọ̀ aṣínà rẹ̀, lórí fóònù èyíkéyìí nínú pínpín.",
+"ig": "Onye ọ bụla na-abanye na aha ya na paswọọdụ ya, na ekwentị ọ bụla nke nkekọrịta.",
+"ff": "Kala neɗɗo ina naata e innde mum e finnde mum, e kala telefon rokkondiral.",
+"tw": "Obiara de ne din ne ne password kɔ mu, wɔ nkyɛmu no fon biara so."
+},
+"Nouveau mot de passe": {
+"en": "New password",
+"es": "Nueva contraseña",
+"pt": "Nova senha",
+"de": "Neues Passwort",
+"it": "Nuova password",
+"ht": "Nouvo modpas",
+"id": "Kata sandi baru",
+"sw": "Nenosiri jipya",
+"ln": "Mot de passe ya sika",
+"lua": "Mot de passe mupiamupia",
+"kg": "Mot de passe ya mpa",
+"rw": "Ijambo ry'ibanga rishya",
+"bm": "Gundosɛbɛn kura",
+"wo": "Mot de passe bu bees",
+"hi": "नया पासवर्ड",
+"zh": "新密码",
+"ar": "كلمة مرور جديدة",
+"ja": "新しいパスワード",
+"ko": "새 비밀번호",
+"vi": "Mật khẩu mới",
+"th": "รหัสผ่านใหม่",
+"bn": "নতুন পাসওয়ার্ড",
+"ur": "نیا پاس ورڈ",
+"ha": "Sabuwar kalmar sirri",
+"yo": "Ọ̀rọ̀ aṣínà tuntun",
+"ig": "Paswọọdụ ọhụrụ",
+"ff": "Finnde kesre",
+"tw": "Password foforo"
+},
+"+ Ajouter un utilisateur": {
+"en": "+ Add a user",
+"es": "+ Añadir un usuario",
+"pt": "+ Adicionar um usuário",
+"de": "+ Benutzer hinzufügen",
+"it": "+ Aggiungi un utente",
+"ht": "+ Ajoute yon itilizatè",
+"id": "+ Tambah pengguna",
+"sw": "+ Ongeza mtumiaji",
+"ln": "+ Kobakisa mosaleli",
+"lua": "+ Kudisha muenzeji",
+"kg": "+ Kubakisa musadi",
+"rw": "+ Ongeraho ukoresha",
+"bm": "+ Baarakɛla fara a kan",
+"wo": "+ Yokk jëfandikukat",
+"hi": "+ उपयोगकर्ता जोड़ें",
+"zh": "+ 添加用户",
+"ar": "+ إضافة مستخدم",
+"ja": "+ ユーザーを追加",
+"ko": "+ 사용자 추가",
+"vi": "+ Thêm người dùng",
+"th": "+ เพิ่มผู้ใช้",
+"bn": "+ ব্যবহারকারী যোগ করুন",
+"ur": "+ صارف شامل کریں",
+"ha": "+ Ƙara mai amfani",
+"yo": "+ Fi olùlò kún",
+"ig": "+ Tinye onye ọrụ",
+"ff": "+ Ɓeydu huutoroowo",
+"tw": "+ Fa obi ka ho"
+},
+"Votre rôle : {r}.": {
+"en": "Your role: {r}.",
+"es": "Su función: {r}.",
+"pt": "Sua função: {r}.",
+"de": "Ihre Rolle: {r}.",
+"it": "Il suo ruolo: {r}.",
+"ht": "Wòl ou: {r}.",
+"id": "Peran Anda: {r}.",
+"sw": "Jukumu lako: {r}.",
+"ln": "Mokumba na yo: {r}.",
+"lua": "Mudimu webe: {r}.",
+"kg": "Kisalu na nge: {r}.",
+"rw": "Inshingano yawe: {r}.",
+"bm": "I ka jɔyɔrɔ: {r}.",
+"wo": "Sa wàll: {r}.",
+"hi": "आपकी भूमिका: {r}।",
+"zh": "您的角色：{r}。",
+"ar": "دورك: {r}.",
+"ja": "あなたの役割：{r}。",
+"ko": "내 역할: {r}.",
+"vi": "Vai trò của bạn: {r}.",
+"th": "บทบาทของคุณ: {r}",
+"bn": "আপনার ভূমিকা: {r}।",
+"ur": "آپ کا کردار: {r}۔",
+"ha": "Matsayinka: {r}.",
+"yo": "Ipa rẹ: {r}.",
+"ig": "Ọrụ gị: {r}.",
+"ff": "Golle maa: {r}.",
+"tw": "Wo dwumadi: {r}."
+},
+"✓ Partage actif.": {
+"en": "✓ Sharing active.",
+"es": "✓ Uso compartido activo.",
+"pt": "✓ Compartilhamento ativo.",
+"de": "✓ Freigabe aktiv.",
+"it": "✓ Condivisione attiva.",
+"ht": "✓ Pataj aktif.",
+"id": "✓ Berbagi aktif.",
+"sw": "✓ Ushirikiano unafanya kazi.",
+"ln": "✓ Kokabola ezali kosala.",
+"lua": "✓ Kabanya kadi kenza.",
+"kg": "✓ Kukabula kele kusala.",
+"rw": "✓ Gusangira birakora.",
+"bm": "✓ Tilali bɛ baara la.",
+"wo": "✓ Séddoo bi mi ngi dox.",
+"hi": "✓ साझा सक्रिय है।",
+"zh": "✓ 共享已启用。",
+"ar": "✓ المشاركة مفعّلة.",
+"ja": "✓ 共有は有効です。",
+"ko": "✓ 공유가 켜져 있습니다.",
+"vi": "✓ Chia sẻ đang bật.",
+"th": "✓ การแชร์เปิดอยู่",
+"bn": "✓ শেয়ার চালু আছে।",
+"ur": "✓ شیئرنگ فعال ہے۔",
+"ha": "✓ Rabawa tana aiki.",
+"yo": "✓ Pínpín ń ṣiṣẹ́.",
+"ig": "✓ Nkekọrịta na-arụ ọrụ.",
+"ff": "✓ Rokkondiral ina gollo.",
+"tw": "✓ Nkyɛmu no reyɛ adwuma."
+},
+"Dernière synchronisation : {d}.": {
+"en": "Last sync: {d}.",
+"es": "Última sincronización: {d}.",
+"pt": "Última sincronização: {d}.",
+"de": "Letzte Synchronisierung: {d}.",
+"it": "Ultima sincronizzazione: {d}.",
+"ht": "Dènye senkwonizasyon: {d}.",
+"id": "Sinkronisasi terakhir: {d}.",
+"sw": "Usawazishaji wa mwisho: {d}.",
+"ln": "Kosangisa ya suka: {d}.",
+"lua": "Kusangisha kua ndekelu: {d}.",
+"kg": "Kuwakanisa ya nsuka: {d}.",
+"rw": "Guhuza kwa nyuma: {d}.",
+"bm": "Bɛnni laban: {d}.",
+"wo": "Boole gu mujj: {d}.",
+"hi": "पिछला सिंक: {d}।",
+"zh": "上次同步：{d}。",
+"ar": "آخر مزامنة: {d}.",
+"ja": "最終同期：{d}。",
+"ko": "마지막 동기화: {d}.",
+"vi": "Đồng bộ lần cuối: {d}.",
+"th": "ซิงค์ล่าสุด: {d}",
+"bn": "শেষ সিঙ্ক: {d}।",
+"ur": "آخری ہم آہنگی: {d}۔",
+"ha": "Daidaitawa ta ƙarshe: {d}.",
+"yo": "Ìṣiṣẹ́pọ̀ tó kẹ́yìn: {d}.",
+"ig": "Mmekọ ọnụ ikpeazụ: {d}.",
+"ff": "Humpitagol sakkitiingol: {d}.",
+"tw": "Abom a etwa to: {d}."
+},
+"Pas encore synchronisé.": {
+"en": "Not synced yet.",
+"es": "Aún no sincronizado.",
+"pt": "Ainda não sincronizado.",
+"de": "Noch nicht synchronisiert.",
+"it": "Non ancora sincronizzato.",
+"ht": "Poko senkwonize.",
+"id": "Belum disinkronkan.",
+"sw": "Bado haijasawazishwa.",
+"ln": "Esangisami naino te.",
+"lua": "Kabiyi biasangishibua.",
+"kg": "Me wakana ntete ve.",
+"rw": "Ntibirahuzwa.",
+"bm": "A ma bɛn fɔlɔ.",
+"wo": "Booleegul.",
+"hi": "अभी तक सिंक नहीं हुआ।",
+"zh": "尚未同步。",
+"ar": "لم تتم المزامنة بعد.",
+"ja": "まだ同期していません。",
+"ko": "아직 동기화되지 않았습니다.",
+"vi": "Chưa đồng bộ.",
+"th": "ยังไม่ได้ซิงค์",
+"bn": "এখনও সিঙ্ক হয়নি।",
+"ur": "ابھی ہم آہنگ نہیں ہوا۔",
+"ha": "Ba a daidaita ba tukuna.",
+"yo": "Kò tíì ṣiṣẹ́pọ̀.",
+"ig": "Emekọbeghị ọnụ.",
+"ff": "Humpitaaka tawo.",
+"tw": "Ɛnkaa abom ɛ."
+},
+"{n} changements attendent la connexion.": {
+"en": "{n} changes are waiting for a connection.",
+"es": "{n} cambios esperan la conexión.",
+"pt": "{n} alterações aguardam a conexão.",
+"de": "{n} Änderungen warten auf eine Verbindung.",
+"it": "{n} modifiche attendono la connessione.",
+"ht": "{n} chanjman ap tann koneksyon an.",
+"id": "{n} perubahan menunggu koneksi.",
+"sw": "Mabadiliko {n} yanasubiri mtandao.",
+"ln": "Mbongwana {n} ezali kozela internet.",
+"lua": "Bishintulula {n} bidi bindila internet.",
+"kg": "Nsoba {n} kele kuvingila internet.",
+"rw": "Impinduka {n} zitegereje murandasi.",
+"bm": "Yɛlɛmali {n} bɛ ɛntɛrinɛti makɔnɔ.",
+"wo": "{n} soppi ñu ngi xaar internet.",
+"hi": "{n} बदलाव कनेक्शन की प्रतीक्षा में हैं।",
+"zh": "{n} 项更改正在等待网络连接。",
+"ar": "{n} تغييرات بانتظار الاتصال.",
+"ja": "{n} 件の変更が接続を待っています。",
+"ko": "변경 사항 {n}개가 연결을 기다리고 있습니다.",
+"vi": "{n} thay đổi đang chờ kết nối.",
+"th": "มีการเปลี่ยนแปลง {n} รายการรอการเชื่อมต่อ",
+"bn": "{n}টি পরিবর্তন সংযোগের অপেক্ষায়।",
+"ur": "{n} تبدیلیاں کنکشن کا انتظار کر رہی ہیں۔",
+"ha": "Canje-canje {n} suna jiran intanet.",
+"yo": "Àyípadà {n} ń dúró de ìsopọ̀.",
+"ig": "Mgbanwe {n} na-eche njikọ.",
+"ff": "Waylooji {n} ina ndaara jokkondiral.",
+"tw": "Nsakrae {n} retwɛn intanɛt."
+},
+"Code de partage :": {
+"en": "Sharing code:",
+"es": "Código para compartir:",
+"pt": "Código de compartilhamento:",
+"de": "Freigabecode:",
+"it": "Codice di condivisione:",
+"ht": "Kòd pataj:",
+"id": "Kode berbagi:",
+"sw": "Msimbo wa kushiriki:",
+"ln": "Code ya kokabola:",
+"lua": "Code wa kabanya:",
+"kg": "Code ya kukabula:",
+"rw": "Kode yo gusangira:",
+"bm": "Tilali kode:",
+"wo": "Code séddoo:",
+"hi": "साझा कोड:",
+"zh": "共享码：",
+"ar": "رمز المشاركة:",
+"ja": "共有コード：",
+"ko": "공유 코드:",
+"vi": "Mã chia sẻ:",
+"th": "รหัสแชร์:",
+"bn": "শেয়ার কোড:",
+"ur": "شیئر کوڈ:",
+"ha": "Lambar rabawa:",
+"yo": "Kóòdù pínpín:",
+"ig": "Koodu nkekọrịta:",
+"ff": "Kod rokkondiral:",
+"tw": "Nkyɛmu koodu:"
+},
+"⇅ Synchroniser maintenant": {
+"en": "⇅ Sync now",
+"es": "⇅ Sincronizar ahora",
+"pt": "⇅ Sincronizar agora",
+"de": "⇅ Jetzt synchronisieren",
+"it": "⇅ Sincronizza ora",
+"ht": "⇅ Senkwonize kounye a",
+"id": "⇅ Sinkronkan sekarang",
+"sw": "⇅ Sawazisha sasa",
+"ln": "⇅ Kosangisa sikoyo",
+"lua": "⇅ Sangisha mpindieu",
+"kg": "⇅ Kuwakanisa sesepi",
+"rw": "⇅ Huza ubu",
+"bm": "⇅ Bɛn sisan",
+"wo": "⇅ Boole léegi",
+"hi": "⇅ अभी सिंक करें",
+"zh": "⇅ 立即同步",
+"ar": "⇅ مزامنة الآن",
+"ja": "⇅ 今すぐ同期",
+"ko": "⇅ 지금 동기화",
+"vi": "⇅ Đồng bộ ngay",
+"th": "⇅ ซิงค์ตอนนี้",
+"bn": "⇅ এখনই সিঙ্ক করুন",
+"ur": "⇅ ابھی ہم آہنگ کریں",
+"ha": "⇅ Daidaita yanzu",
+"yo": "⇅ Ṣiṣẹ́pọ̀ báyìí",
+"ig": "⇅ Mekọọ ọnụ ugbu a",
+"ff": "⇅ Humpito jooni",
+"tw": "⇅ Ka bom seesei"
+},
+"Changer le code": {
+"en": "Change the code",
+"es": "Cambiar el código",
+"pt": "Mudar o código",
+"de": "Code ändern",
+"it": "Cambia il codice",
+"ht": "Chanje kòd la",
+"id": "Ganti kode",
+"sw": "Badilisha msimbo",
+"ln": "Kobongola code",
+"lua": "Shintulula code",
+"kg": "Kusoba code",
+"rw": "Hindura kode",
+"bm": "Kode yɛlɛma",
+"wo": "Soppi code bi",
+"hi": "कोड बदलें",
+"zh": "更换共享码",
+"ar": "تغيير الرمز",
+"ja": "コードを変更",
+"ko": "코드 변경",
+"vi": "Đổi mã",
+"th": "เปลี่ยนรหัส",
+"bn": "কোড বদলান",
+"ur": "کوڈ بدلیں",
+"ha": "Canza lamba",
+"yo": "Yí kóòdù padà",
+"ig": "Gbanwee koodu",
+"ff": "Waylu kod",
+"tw": "Sesa koodu"
+},
+"Arrêter le partage sur ce téléphone": {
+"en": "Stop sharing on this phone",
+"es": "Dejar de compartir en este teléfono",
+"pt": "Parar o compartilhamento neste telefone",
+"de": "Teilen auf diesem Telefon beenden",
+"it": "Interrompi la condivisione su questo telefono",
+"ht": "Kanpe pataj sou telefòn sa a",
+"id": "Hentikan berbagi di ponsel ini",
+"sw": "Simamisha ushirikiano kwenye simu hii",
+"ln": "Kotelemisa kokabola na telefone oyo",
+"lua": "Imanyika kabanya ku telefone eu",
+"kg": "Kutelemisa kukabula na telefone yai",
+"rw": "Hagarika gusangira kuri iyi telefoni",
+"bm": "Tilali jɔ nin telefɔni kan",
+"wo": "Taxawal séddoo bi ci telefon bii",
+"hi": "इस फ़ोन पर साझा बंद करें",
+"zh": "在这部手机上停止共享",
+"ar": "إيقاف المشاركة على هذا الهاتف",
+"ja": "この電話で共有を停止",
+"ko": "이 휴대폰에서 공유 중지",
+"vi": "Dừng chia sẻ trên điện thoại này",
+"th": "หยุดการแชร์บนโทรศัพท์นี้",
+"bn": "এই ফোনে শেয়ার বন্ধ করুন",
+"ur": "اس فون پر شیئرنگ بند کریں",
+"ha": "Dakatar da rabawa a wannan waya",
+"yo": "Dá pínpín dúró lórí fóònù yìí",
+"ig": "Kwụsị nkekọrịta na ekwentị a",
+"ff": "Darnu rokkondiral e telefon ngol",
+"tw": "Gyae nkyɛmu wɔ fon yi so"
+},
+"Créer le partage de l'établissement ? Un code secret sera créé : donnez-le seulement aux personnes de votre établissement. Les données de ce téléphone partiront, chiffrées, sur le serveur de l'APSA.": {
+"en": "Create the facility's sharing? A secret code will be created: give it only to people in your facility. This phone's data will be sent, encrypted, to the APSA server.",
+"es": "¿Crear el uso compartido del establecimiento? Se creará un código secreto: déselo solo a las personas de su establecimiento. Los datos de este teléfono se enviarán, cifrados, al servidor de APSA.",
+"pt": "Criar o compartilhamento do estabelecimento? Um código secreto será criado: dê-o somente às pessoas do seu estabelecimento. Os dados deste telefone serão enviados, criptografados, ao servidor da APSA.",
+"de": "Freigabe der Einrichtung erstellen? Ein geheimer Code wird erstellt: Geben Sie ihn nur Personen Ihrer Einrichtung. Die Daten dieses Telefons werden verschlüsselt an den Server der APSA gesendet.",
+"it": "Creare la condivisione della struttura? Sarà creato un codice segreto: lo dia solo alle persone della sua struttura. I dati di questo telefono saranno inviati, cifrati, al server dell'APSA.",
+"ht": "Kreye pataj etablisman an? Y ap kreye yon kòd sekrè: bay li sèlman moun nan etablisman ou. Done telefòn sa a ap pati, chifre, sou sèvè APSA a.",
+"id": "Buat berbagi untuk fasilitas? Kode rahasia akan dibuat: berikan hanya kepada orang di fasilitas Anda. Data ponsel ini akan dikirim, terenkripsi, ke server APSA.",
+"sw": "Unda ushirikiano wa kituo? Msimbo wa siri utaundwa: uwape watu wa kituo chako tu. Data za simu hii zitatumwa, zikiwa zimesimbwa, kwenye seva ya APSA.",
+"ln": "Kokela kokabola ya lopitalo? Code ya sekele ekosalema: pesa yango kaka na bato ya lopitalo na yo. Ba données ya telefone oyo ekotindama, na sekele, na serveur ya APSA.",
+"lua": "Kufuka kabanya ka lupitadi? Code wa musokoko neafukibue: umupeshe anu bantu ba lupitadi luebe. Bintu bia telefone eu nebiye, mu musokoko, ku serveur wa APSA.",
+"kg": "Kusala kukabula ya lupitalu? Code ya kinsweki ta salama: pesa yo kaka na bantu ya lupitalu na nge. Ba données ya telefone yai ta kwenda, na kinsweki, na serveur ya APSA.",
+"rw": "Gutangiza gusangira kw'ikigo? Hazakorwa kode y'ibanga: uyihe gusa abantu bo mu kigo cyawe. Amakuru y'iyi telefoni azoherezwa, ahishwe, kuri seriveri ya APSA.",
+"bm": "Dɔgɔtɔrɔso ka tilali daminɛ? Gundo kode bɛna dilan: a di i ka dɔgɔtɔrɔso mɔgɔw dɔrɔn ma. Nin telefɔni kunnafoniw bɛna taa, dogolen, APSA ka serveur kan.",
+"wo": "Sos séddoo bu barab paj bi? Dinañu sos code bu kumpa: joxal ko rekk nit ñi ci sa barab paj. Données yu telefon bii dinañu dem, ñu nëbb leen, ci serveur bu APSA.",
+"hi": "संस्था का साझा बनाएँ? एक गुप्त कोड बनेगा: इसे केवल अपनी संस्था के लोगों को दें। इस फ़ोन का डेटा एन्क्रिप्ट होकर APSA सर्वर पर भेजा जाएगा।",
+"zh": "创建本机构的共享？将生成一个秘密共享码：只交给本机构的人员。这部手机的数据将加密后发送到 APSA 服务器。",
+"ar": "إنشاء مشاركة المؤسسة؟ سيُنشأ رمز سري: أعطه لأفراد مؤسستك فقط. ستُرسل بيانات هذا الهاتف مشفّرة إلى خادم APSA.",
+"ja": "施設の共有を作成しますか？秘密のコードが作られます：施設のスタッフだけに渡してください。この電話のデータは暗号化してAPSAのサーバーに送られます。",
+"ko": "기관 공유를 만들까요? 비밀 코드가 만들어집니다: 기관 사람들에게만 주세요. 이 휴대폰의 데이터는 암호화되어 APSA 서버로 전송됩니다.",
+"vi": "Tạo chia sẻ cho cơ sở? Một mã bí mật sẽ được tạo: chỉ đưa cho người trong cơ sở của bạn. Dữ liệu của điện thoại này sẽ được mã hóa và gửi đến máy chủ APSA.",
+"th": "สร้างการแชร์ของสถานพยาบาลไหม? จะมีการสร้างรหัสลับ: ให้เฉพาะคนในสถานพยาบาลของคุณ ข้อมูลในโทรศัพท์นี้จะถูกเข้ารหัสและส่งไปยังเซิร์ฟเวอร์ของ APSA",
+"bn": "প্রতিষ্ঠানের শেয়ার তৈরি করবেন? একটি গোপন কোড তৈরি হবে: শুধু আপনার প্রতিষ্ঠানের লোকদের দিন। এই ফোনের ডেটা এনক্রিপ্ট করে APSA সার্ভারে পাঠানো হবে।",
+"ur": "ادارے کی شیئرنگ بنائیں؟ ایک خفیہ کوڈ بنے گا: اسے صرف اپنے ادارے کے لوگوں کو دیں۔ اس فون کا ڈیٹا خفیہ کر کے APSA سرور پر بھیجا جائے گا۔",
+"ha": "Ƙirƙiri rabawar cibiya? Za a ƙirƙiri lambar sirri: ka ba wa mutanen cibiyarka kaɗai. Za a aika bayanan wannan waya, a ɓoye, zuwa sabar APSA.",
+"yo": "Ṣẹ̀dá pínpín ilé ìwòsàn? A ó ṣẹ̀dá kóòdù àṣírí: fún àwọn ènìyàn ilé ìwòsàn rẹ nìkan. A ó fi data fóònù yìí ránṣẹ́, ní ìkọ̀kọ̀, sí sáfà APSA.",
+"ig": "Mepụta nkekọrịta ụlọ ọgwụ? A ga-emepụta koodu nzuzo: nye naanị ndị ụlọ ọgwụ gị. A ga-ezipụ data ekwentị a, na nzuzo, na sava APSA.",
+"ff": "Sos rokkondiral nokku safrorde? Kod suuɗiingol sosoyte: rokku ngal tan yimɓe nokku safrorde maa. Keɓe telefon ngol neldete, e suuɗaare, e serwer APSA.",
+"tw": "Yɛ ayaresabea no nkyɛmu? Wɔbɛyɛ koodu a ɛyɛ kokoam: fa ma wo ayaresabea no mufo nko ara. Wɔde fon yi data bɛkɔ APSA server so wɔ kokoam."
+},
+"Partage créé": {
+"en": "Sharing created",
+"es": "Uso compartido creado",
+"pt": "Compartilhamento criado",
+"de": "Freigabe erstellt",
+"it": "Condivisione creata",
+"ht": "Pataj kreye",
+"id": "Berbagi dibuat",
+"sw": "Ushirikiano umeundwa",
+"ln": "Kokabola esalemi",
+"lua": "Kabanya kafukibue",
+"kg": "Kukabula me salama",
+"rw": "Gusangira byatangijwe",
+"bm": "Tilali daminɛna",
+"wo": "Séddoo bi sosu na",
+"hi": "साझा बन गया",
+"zh": "共享已创建",
+"ar": "تم إنشاء المشاركة",
+"ja": "共有を作成しました",
+"ko": "공유를 만들었습니다",
+"vi": "Đã tạo chia sẻ",
+"th": "สร้างการแชร์แล้ว",
+"bn": "শেয়ার তৈরি হয়েছে",
+"ur": "شیئرنگ بن گئی",
+"ha": "An ƙirƙiri rabawa",
+"yo": "A ti ṣẹ̀dá pínpín",
+"ig": "Emepụtala nkekọrịta",
+"ff": "Rokkondiral sosaama",
+"tw": "Wɔayɛ nkyɛmu"
+},
+"Synchronisé.": {
+"en": "Synced.",
+"es": "Sincronizado.",
+"pt": "Sincronizado.",
+"de": "Synchronisiert.",
+"it": "Sincronizzato.",
+"ht": "Senkwonize.",
+"id": "Tersinkron.",
+"sw": "Imesawazishwa.",
+"ln": "Esangisami.",
+"lua": "Biasangishibua.",
+"kg": "Me wakana.",
+"rw": "Byahujwe.",
+"bm": "A bɛnna.",
+"wo": "Boole na.",
+"hi": "सिंक हो गया।",
+"zh": "已同步。",
+"ar": "تمت المزامنة.",
+"ja": "同期しました。",
+"ko": "동기화되었습니다.",
+"vi": "Đã đồng bộ.",
+"th": "ซิงค์แล้ว",
+"bn": "সিঙ্ক হয়েছে।",
+"ur": "ہم آہنگ ہو گیا۔",
+"ha": "An daidaita.",
+"yo": "Ó ti ṣiṣẹ́pọ̀.",
+"ig": "Emekọọla ọnụ.",
+"ff": "Humpitaama.",
+"tw": "Aka abom."
+},
+"Code copié.": {
+"en": "Code copied.",
+"es": "Código copiado.",
+"pt": "Código copiado.",
+"de": "Code kopiert.",
+"it": "Codice copiato.",
+"ht": "Kòd la kopye.",
+"id": "Kode disalin.",
+"sw": "Msimbo umenakiliwa.",
+"ln": "Code ekopami.",
+"lua": "Code mukopiibue.",
+"kg": "Code me kopiama.",
+"rw": "Kode yakoporowe.",
+"bm": "Kode ladegera.",
+"wo": "Code bi koppi nañu ko.",
+"hi": "कोड कॉपी हो गया।",
+"zh": "共享码已复制。",
+"ar": "تم نسخ الرمز.",
+"ja": "コードをコピーしました。",
+"ko": "코드를 복사했습니다.",
+"vi": "Đã sao chép mã.",
+"th": "คัดลอกรหัสแล้ว",
+"bn": "কোড কপি হয়েছে।",
+"ur": "کوڈ کاپی ہو گیا۔",
+"ha": "An kwafi lamba.",
+"yo": "A ti ṣe ẹ̀dà kóòdù.",
+"ig": "Edetuola koodu.",
+"ff": "Kod nattaama.",
+"tw": "Wɔayɛ koodu no bi."
+},
+"Changer le code de partage ? Les autres téléphones devront entrer le nouveau code. À faire si un téléphone est perdu ou si une personne quitte l'établissement.": {
+"en": "Change the sharing code? The other phones will have to enter the new code. Do this if a phone is lost or someone leaves the facility.",
+"es": "¿Cambiar el código para compartir? Los demás teléfonos tendrán que introducir el nuevo código. Hágalo si se pierde un teléfono o si una persona deja el establecimiento.",
+"pt": "Mudar o código de compartilhamento? Os outros telefones terão de digitar o novo código. Faça isso se um telefone for perdido ou se uma pessoa sair do estabelecimento.",
+"de": "Freigabecode ändern? Die anderen Telefone müssen den neuen Code eingeben. Tun Sie das, wenn ein Telefon verloren geht oder jemand die Einrichtung verlässt.",
+"it": "Cambiare il codice di condivisione? Gli altri telefoni dovranno inserire il nuovo codice. Da fare se un telefono viene perso o se una persona lascia la struttura.",
+"ht": "Chanje kòd pataj la? Lòt telefòn yo ap oblije antre nouvo kòd la. Fè sa si yon telefòn pèdi oswa si yon moun kite etablisman an.",
+"id": "Ganti kode berbagi? Ponsel lain harus memasukkan kode baru. Lakukan ini jika ponsel hilang atau seseorang keluar dari fasilitas.",
+"sw": "Badilisha msimbo wa kushiriki? Simu nyingine zitalazimika kuingiza msimbo mpya. Fanya hivi simu ikipotea au mtu akiondoka kituoni.",
+"ln": "Kobongola code ya kokabola? Ba telefone mosusu ekosengela kokotisa code ya sika. Sala yango soki telefone ebungi to moto atiki lopitalo.",
+"lua": "Shintulula code wa kabanya? Telefone mikuabu neyibuele ne code mupiamupia. Uenze nunku padi telefone mujimine anyi muntu mumbuke mu lupitadi.",
+"kg": "Kusoba code ya kukabula? Ba telefone ya nkaka ta fwana kukotisa code ya mpa. Sala yo kana telefone me vila to muntu me basika na lupitalu.",
+"rw": "Guhindura kode yo gusangira? Izindi telefoni zizasabwa kwinjiza kode nshya. Bikore iyo telefoni yatakaye cyangwa umuntu avuye mu kigo.",
+"bm": "Tilali kode yɛlɛma? Telefɔni tɔw ka kan ka kode kura don. O kɛ ni telefɔni tununa walima mɔgɔ bɔra dɔgɔtɔrɔso la.",
+"wo": "Soppi code séddoo bi? Yeneen telefon yi dañuy war a dugal code bu bees bi. Defal ko bu telefon réeree walla nit génn ci barab paj bi.",
+"hi": "साझा कोड बदलें? दूसरे फ़ोनों को नया कोड डालना होगा। फ़ोन खो जाने या किसी के संस्था छोड़ने पर ऐसा करें।",
+"zh": "更换共享码？其他手机需要输入新的共享码。手机丢失或有人离开机构时请这样做。",
+"ar": "تغيير رمز المشاركة؟ سيتعيّن على الهواتف الأخرى إدخال الرمز الجديد. افعل ذلك إذا ضاع هاتف أو غادر شخص المؤسسة.",
+"ja": "共有コードを変更しますか？ほかの電話は新しいコードを入力する必要があります。電話をなくしたときや、誰かが施設を離れたときに行ってください。",
+"ko": "공유 코드를 바꿀까요? 다른 휴대폰은 새 코드를 입력해야 합니다. 휴대폰을 잃어버렸거나 누군가 기관을 떠났을 때 하세요.",
+"vi": "Đổi mã chia sẻ? Các điện thoại khác sẽ phải nhập mã mới. Hãy làm khi mất điện thoại hoặc có người rời cơ sở.",
+"th": "เปลี่ยนรหัสแชร์ไหม? โทรศัพท์เครื่องอื่นต้องใส่รหัสใหม่ ทำเมื่อโทรศัพท์หายหรือมีคนออกจากสถานพยาบาล",
+"bn": "শেয়ার কোড বদলাবেন? অন্য ফোনগুলোতে নতুন কোড দিতে হবে। ফোন হারালে বা কেউ প্রতিষ্ঠান ছাড়লে এটি করুন।",
+"ur": "شیئر کوڈ بدلیں؟ دوسرے فونوں کو نیا کوڈ ڈالنا ہوگا۔ فون گم ہونے یا کسی کے ادارہ چھوڑنے پر ایسا کریں۔",
+"ha": "Canza lambar rabawa? Sauran wayoyi za su shigar da sabuwar lamba. Yi haka idan waya ta ɓace ko wani ya bar cibiya.",
+"yo": "Yí kóòdù pínpín padà? Àwọn fóònù míì yóò ní láti tẹ kóòdù tuntun. Ṣe é bí fóònù bá sọnù tàbí ẹnìkan bá kúrò ní ilé ìwòsàn.",
+"ig": "Gbanwee koodu nkekọrịta? Ekwentị ndị ọzọ ga-etinye koodu ọhụrụ. Mee nke a ma ekwentị furu efu ma ọ bụ mmadụ hapụrụ ụlọ ọgwụ.",
+"ff": "Waylu kod rokkondiral? Telefonji goɗɗi ɗii naatna kod kesol. Waɗ ɗum so telefon majjii walla neɗɗo yaltii nokku safrorde.",
+"tw": "Sesa nkyɛmu koodu no? Fon afoforo no bɛhyɛ koodu foforo no mu. Yɛ eyi sɛ fon ayera anaa obi afi ayaresabea no a."
+},
+"Nouveau code de partage": {
+"en": "New sharing code",
+"es": "Nuevo código para compartir",
+"pt": "Novo código de compartilhamento",
+"de": "Neuer Freigabecode",
+"it": "Nuovo codice di condivisione",
+"ht": "Nouvo kòd pataj",
+"id": "Kode berbagi baru",
+"sw": "Msimbo mpya wa kushiriki",
+"ln": "Code ya sika ya kokabola",
+"lua": "Code mupiamupia wa kabanya",
+"kg": "Code ya mpa ya kukabula",
+"rw": "Kode nshya yo gusangira",
+"bm": "Tilali kode kura",
+"wo": "Code séddoo bu bees",
+"hi": "नया साझा कोड",
+"zh": "新的共享码",
+"ar": "رمز مشاركة جديد",
+"ja": "新しい共有コード",
+"ko": "새 공유 코드",
+"vi": "Mã chia sẻ mới",
+"th": "รหัสแชร์ใหม่",
+"bn": "নতুন শেয়ার কোড",
+"ur": "نیا شیئر کوڈ",
+"ha": "Sabuwar lambar rabawa",
+"yo": "Kóòdù pínpín tuntun",
+"ig": "Koodu nkekọrịta ọhụrụ",
+"ff": "Kod rokkondiral kesol",
+"tw": "Nkyɛmu koodu foforo"
+},
+"Arrêter le partage sur ce téléphone ? Les données restent ici et sur les autres téléphones, mais ne seront plus mises à jour ici.": {
+"en": "Stop sharing on this phone? The data stays here and on the other phones, but will no longer be updated here.",
+"es": "¿Dejar de compartir en este teléfono? Los datos se quedan aquí y en los demás teléfonos, pero ya no se actualizarán aquí.",
+"pt": "Parar o compartilhamento neste telefone? Os dados ficam aqui e nos outros telefones, mas não serão mais atualizados aqui.",
+"de": "Teilen auf diesem Telefon beenden? Die Daten bleiben hier und auf den anderen Telefonen, werden hier aber nicht mehr aktualisiert.",
+"it": "Interrompere la condivisione su questo telefono? I dati restano qui e sugli altri telefoni, ma qui non saranno più aggiornati.",
+"ht": "Kanpe pataj sou telefòn sa a? Done yo rete isit la ak sou lòt telefòn yo, men yo p ap mete ajou isit la ankò.",
+"id": "Hentikan berbagi di ponsel ini? Data tetap ada di sini dan di ponsel lain, tetapi tidak akan diperbarui lagi di sini.",
+"sw": "Simamisha ushirikiano kwenye simu hii? Data zinabaki hapa na kwenye simu nyingine, lakini hazitasasishwa tena hapa.",
+"ln": "Kotelemisa kokabola na telefone oyo? Ba données etikali awa mpe na ba telefone mosusu, kasi ekobongisama lisusu awa te.",
+"lua": "Imanyika kabanya ku telefone eu? Bintu bidi bishala muaba eu ne ku telefone mikuabu, kadi kabiakulongolola kabidi muaba eu.",
+"kg": "Kutelemisa kukabula na telefone yai? Ba données ke bikala awa mpi na ba telefone ya nkaka, kansi bo ta soba yo diaka ve awa.",
+"rw": "Guhagarika gusangira kuri iyi telefoni? Amakuru agumaho hano no ku zindi telefoni, ariko ntazongera kuvugururwa hano.",
+"bm": "Tilali jɔ nin telefɔni kan? Kunnafoniw bɛ to yan ani telefɔni tɔw kan, nka u tɛna kuraya yan tun.",
+"wo": "Taxawal séddoo bi ci telefon bii? Données yi dañuy des fii ak ci yeneen telefon yi, waaye duñu leen yeesalaat fii.",
+"hi": "इस फ़ोन पर साझा बंद करें? डेटा यहाँ और दूसरे फ़ोनों पर रहेगा, पर यहाँ अब अपडेट नहीं होगा।",
+"zh": "在这部手机上停止共享？数据会保留在这里和其他手机上，但这里将不再更新。",
+"ar": "إيقاف المشاركة على هذا الهاتف؟ تبقى البيانات هنا وعلى الهواتف الأخرى، لكنها لن تُحدَّث هنا بعد الآن.",
+"ja": "この電話で共有を停止しますか？データはここにもほかの電話にも残りますが、ここではもう更新されません。",
+"ko": "이 휴대폰에서 공유를 중지할까요? 데이터는 여기와 다른 휴대폰에 남지만, 여기서는 더 이상 업데이트되지 않습니다.",
+"vi": "Dừng chia sẻ trên điện thoại này? Dữ liệu vẫn còn ở đây và trên các điện thoại khác, nhưng ở đây sẽ không được cập nhật nữa.",
+"th": "หยุดการแชร์บนโทรศัพท์นี้ไหม? ข้อมูลยังอยู่ที่นี่และบนโทรศัพท์เครื่องอื่น แต่จะไม่อัปเดตที่นี่อีก",
+"bn": "এই ফোনে শেয়ার বন্ধ করবেন? ডেটা এখানে ও অন্য ফোনে থাকবে, কিন্তু এখানে আর হালনাগাদ হবে না।",
+"ur": "اس فون پر شیئرنگ بند کریں؟ ڈیٹا یہاں اور دوسرے فونوں پر رہے گا، لیکن یہاں مزید اپ ڈیٹ نہیں ہوگا۔",
+"ha": "Dakatar da rabawa a wannan waya? Bayanai suna nan a nan da a sauran wayoyi, amma ba za a ƙara sabunta su a nan ba.",
+"yo": "Dá pínpín dúró lórí fóònù yìí? Data yóò wà níbí àti lórí àwọn fóònù míì, ṣùgbọ́n a kò ní ṣe àtúnṣe rẹ̀ níbí mọ́.",
+"ig": "Kwụsị nkekọrịta na ekwentị a? Data ga-anọgide ebe a na n'ekwentị ndị ọzọ, mana a gaghị emelite ya ebe a ọzọ.",
+"ff": "Darnu rokkondiral e telefon ngol? Keɓe ina ngoni ɗoo e e telefonji goɗɗi, kono ɗi kesitintaake ɗoo kadi.",
+"tw": "Gyae nkyɛmu wɔ fon yi so? Data no bɛtena ha ne fon afoforo no so, nanso wɔrensesa ha bio."
+},
+"Partage arrêté sur ce téléphone.": {
+"en": "Sharing stopped on this phone.",
+"es": "Uso compartido detenido en este teléfono.",
+"pt": "Compartilhamento interrompido neste telefone.",
+"de": "Teilen auf diesem Telefon beendet.",
+"it": "Condivisione interrotta su questo telefono.",
+"ht": "Pataj kanpe sou telefòn sa a.",
+"id": "Berbagi dihentikan di ponsel ini.",
+"sw": "Ushirikiano umesimamishwa kwenye simu hii.",
+"ln": "Kokabola etelemi na telefone oyo.",
+"lua": "Kabanya kimane ku telefone eu.",
+"kg": "Kukabula me telama na telefone yai.",
+"rw": "Gusangira byahagaritswe kuri iyi telefoni.",
+"bm": "Tilali jɔra nin telefɔni kan.",
+"wo": "Séddoo bi taxaw na ci telefon bii.",
+"hi": "इस फ़ोन पर साझा बंद हो गया।",
+"zh": "已在这部手机上停止共享。",
+"ar": "توقّفت المشاركة على هذا الهاتف.",
+"ja": "この電話で共有を停止しました。",
+"ko": "이 휴대폰에서 공유를 중지했습니다.",
+"vi": "Đã dừng chia sẻ trên điện thoại này.",
+"th": "หยุดการแชร์บนโทรศัพท์นี้แล้ว",
+"bn": "এই ফোনে শেয়ার বন্ধ হয়েছে।",
+"ur": "اس فون پر شیئرنگ بند ہو گئی۔",
+"ha": "An dakatar da rabawa a wannan waya.",
+"yo": "Pínpín ti dúró lórí fóònù yìí.",
+"ig": "Nkekọrịta akwụsịla na ekwentị a.",
+"ff": "Rokkondiral darii e telefon ngol.",
+"tw": "Nkyɛmu agyae wɔ fon yi so."
+},
+"Il faut garder au moins un administrateur.": {
+"en": "At least one administrator must remain.",
+"es": "Debe quedar al menos un administrador.",
+"pt": "É preciso manter pelo menos um administrador.",
+"de": "Mindestens ein Administrator muss bleiben.",
+"it": "Deve restare almeno un amministratore.",
+"ht": "Fòk gen omwen yon administratè.",
+"id": "Harus ada setidaknya satu administrator.",
+"sw": "Lazima abaki angalau msimamizi mmoja.",
+"ln": "Esengeli kotika ata mokambi moko.",
+"lua": "Bidi bikengela kushiya mulombodi umue nansha.",
+"kg": "Fwete bikisa ata mfumu mosi.",
+"rw": "Hagomba gusigara nibura umuyobozi umwe.",
+"bm": "Ɲɛmɔgɔ kelen ka kan ka to yen dɔɔnin.",
+"wo": "War nañu bàyyi lu néew lool benn njiit.",
+"hi": "कम से कम एक व्यवस्थापक रखना ज़रूरी है।",
+"zh": "至少需要保留一名管理员。",
+"ar": "يجب الإبقاء على مسؤول واحد على الأقل.",
+"ja": "管理者を少なくとも1人残す必要があります。",
+"ko": "관리자를 최소 한 명은 남겨야 합니다.",
+"vi": "Phải giữ lại ít nhất một quản trị viên.",
+"th": "ต้องมีผู้ดูแลอย่างน้อยหนึ่งคน",
+"bn": "অন্তত একজন প্রশাসক রাখতে হবে।",
+"ur": "کم از کم ایک منتظم رکھنا ضروری ہے۔",
+"ha": "Dole a bar aƙalla mai gudanarwa ɗaya.",
+"yo": "Ó yẹ kí alábòójútó kan ó kéré tán wà.",
+"ig": "Ọ dị mkpa ịhapụ opekata mpe otu onye nchịkwa.",
+"ff": "Hooreejo gooto ina foti heddaade tal.",
+"tw": "Ɛsɛ sɛ ɔhwɛfo baako fi aseɛ tena hɔ."
+},
+"Vous ne pouvez pas retirer votre propre compte.": {
+"en": "You cannot remove your own account.",
+"es": "No puede quitar su propia cuenta.",
+"pt": "Você não pode remover sua própria conta.",
+"de": "Sie können Ihr eigenes Konto nicht entfernen.",
+"it": "Non può rimuovere il proprio account.",
+"ht": "Ou pa ka retire pwòp kont ou.",
+"id": "Anda tidak dapat menghapus akun Anda sendiri.",
+"sw": "Huwezi kuondoa akaunti yako mwenyewe.",
+"ln": "Okoki kolongola compte na yo moko te.",
+"lua": "Kuena mua kumbusha compte webe nkayebe.",
+"kg": "Nge lenda katula ve compte na nge mosi.",
+"rw": "Ntushobora gukuraho konti yawe bwite.",
+"bm": "I tɛ se ka i yɛrɛ ka jatebɔsɛbɛn bɔ.",
+"wo": "Mënuloo dindi sa compte.",
+"hi": "आप अपना खुद का खाता नहीं हटा सकते।",
+"zh": "您不能删除自己的账户。",
+"ar": "لا يمكنك إزالة حسابك الخاص.",
+"ja": "自分のアカウントは削除できません。",
+"ko": "자신의 계정은 삭제할 수 없습니다.",
+"vi": "Bạn không thể xóa tài khoản của chính mình.",
+"th": "คุณไม่สามารถลบบัญชีของตัวเองได้",
+"bn": "আপনি নিজের অ্যাকাউন্ট সরাতে পারবেন না।",
+"ur": "آپ اپنا اکاؤنٹ نہیں ہٹا سکتے۔",
+"ha": "Ba za ka iya cire asusunka ba.",
+"yo": "O kò lè yọ àkáǹtì tìrẹ kúrò.",
+"ig": "Ị nweghị ike iwepụ akaụntụ nke gị.",
+"ff": "A waawaa ittude konte maa e hoore maa.",
+"tw": "Wuntumi nyi w'ankasa w'akawnt."
+},
+"Retirer {u} ? Cette personne ne pourra plus se connecter sur les téléphones du partage.": {
+"en": "Remove {u}? This person will no longer be able to sign in on the sharing phones.",
+"es": "¿Quitar a {u}? Esta persona ya no podrá iniciar sesión en los teléfonos del uso compartido.",
+"pt": "Remover {u}? Esta pessoa não poderá mais entrar nos telefones do compartilhamento.",
+"de": "{u} entfernen? Diese Person kann sich nicht mehr auf den Telefonen der Freigabe anmelden.",
+"it": "Rimuovere {u}? Questa persona non potrà più accedere ai telefoni della condivisione.",
+"ht": "Retire {u}? Moun sa a p ap ka konekte sou telefòn pataj yo ankò.",
+"id": "Hapus {u}? Orang ini tidak akan bisa masuk lagi di ponsel berbagi.",
+"sw": "Ondoa {u}? Mtu huyu hataweza tena kuingia kwenye simu za ushirikiano.",
+"ln": "Kolongola {u}? Moto oyo akokoka lisusu kokota na ba telefone ya kokabola te.",
+"lua": "Kumbusha {u}? Muntu eu kakuakubuela kabidi ku telefone ya kabanya.",
+"kg": "Kukatula {u}? Muntu yai ta kuka diaka ve kukota na ba telefone ya kukabula.",
+"rw": "Gukuraho {u}? Uyu muntu ntazongera kwinjira kuri telefoni zo mu isangira.",
+"bm": "{u} bɔ? Nin mɔgɔ tɛna se ka don tilali telefɔniw kan tun.",
+"wo": "Dindi {u}? Nit kii mënatul dugg ci telefon yu séddoo bi.",
+"hi": "{u} को हटाएँ? यह व्यक्ति अब साझा वाले फ़ोनों पर लॉग इन नहीं कर पाएगा।",
+"zh": "删除 {u}？此人将无法再登录共享中的手机。",
+"ar": "إزالة {u}؟ لن يتمكن هذا الشخص من تسجيل الدخول على هواتف المشاركة بعد الآن.",
+"ja": "{u} を削除しますか？この人は共有中の電話にログインできなくなります。",
+"ko": "{u}을(를) 삭제할까요? 이 사람은 더 이상 공유 중인 휴대폰에 로그인할 수 없습니다.",
+"vi": "Xóa {u}? Người này sẽ không thể đăng nhập trên các điện thoại chia sẻ nữa.",
+"th": "ลบ {u} ไหม? บุคคลนี้จะเข้าสู่ระบบบนโทรศัพท์ในการแชร์ไม่ได้อีก",
+"bn": "{u} কে সরাবেন? এই ব্যক্তি আর শেয়ারের ফোনগুলোতে লগ ইন করতে পারবেন না।",
+"ur": "{u} کو ہٹائیں؟ یہ شخص اب شیئرنگ کے فونوں پر لاگ ان نہیں کر سکے گا۔",
+"ha": "Cire {u}? Wannan mutumin ba zai ƙara iya shiga wayoyin rabawa ba.",
+"yo": "Yọ {u} kúrò? Ẹni yìí kò ní lè wọlé sí àwọn fóònù pínpín mọ́.",
+"ig": "Wepụ {u}? Onye a agaghị enwe ike ịbanye na ekwentị nkekọrịta ọzọ.",
+"ff": "Itt {u}? Neɗɗo oo waawataa naatde kadi e telefonji rokkondiral.",
+"tw": "Yi {u}? Saa onipa yi rentumi nkɔ nkyɛmu fon no mu bio."
+},
+"Un administrateur de l'établissement peut vous donner un nouveau mot de passe (Réglages, sur son téléphone). Sinon, ce téléphone quitte le partage et son compte et ses données sont effacés ici, sans toucher aux autres téléphones. Continuer ?": {
+"en": "A facility administrator can give you a new password (Settings, on their phone). Otherwise, this phone leaves the sharing and its account and data are erased here, without affecting the other phones. Continue?",
+"es": "Un administrador del establecimiento puede darle una nueva contraseña (Ajustes, en su teléfono). Si no, este teléfono deja el uso compartido y su cuenta y sus datos se borran aquí, sin afectar a los demás teléfonos. ¿Continuar?",
+"pt": "Um administrador do estabelecimento pode lhe dar uma nova senha (Configurações, no telefone dele). Caso contrário, este telefone sai do compartilhamento e sua conta e seus dados são apagados aqui, sem afetar os outros telefones. Continuar?",
+"de": "Ein Administrator der Einrichtung kann Ihnen ein neues Passwort geben (Einstellungen, auf seinem Telefon). Andernfalls verlässt dieses Telefon die Freigabe, und Konto und Daten werden hier gelöscht, ohne die anderen Telefone zu berühren. Fortfahren?",
+"it": "Un amministratore della struttura può darle una nuova password (Impostazioni, sul suo telefono). Altrimenti, questo telefono lascia la condivisione e il suo account e i suoi dati vengono cancellati qui, senza toccare gli altri telefoni. Continuare?",
+"ht": "Yon administratè etablisman an ka ba ou yon nouvo modpas (Paramèt, sou telefòn li). Sinon, telefòn sa a kite pataj la epi kont li ak done li efase isit la, san manyen lòt telefòn yo. Kontinye?",
+"id": "Administrator fasilitas dapat memberi Anda kata sandi baru (Pengaturan, di ponselnya). Jika tidak, ponsel ini keluar dari berbagi dan akun serta datanya dihapus di sini, tanpa memengaruhi ponsel lain. Lanjutkan?",
+"sw": "Msimamizi wa kituo anaweza kukupa nenosiri jipya (Mipangilio, kwenye simu yake). La sivyo, simu hii inatoka kwenye ushirikiano na akaunti na data zake zinafutwa hapa, bila kugusa simu nyingine. Endelea?",
+"ln": "Mokambi ya lopitalo akoki kopesa yo mot de passe ya sika (Bobongisi, na telefone na ye). Soki te, telefone oyo ekobima na kokabola mpe compte na yango na ba données ekolongwa awa, kozanga kosimba ba telefone mosusu. Kokoba?",
+"lua": "Mulombodi wa lupitadi udi mua kukupesha mot de passe mupiamupia (Malongolola, ku telefone wende). Bikalaku nanku, telefone eu udi upatuka mu kabanya ne compte wende ne bintu biende bidi bijimijibua muaba eu, kakuyi kulenga telefone mikuabu. Kutungunuka?",
+"kg": "Mfumu ya lupitalu lenda pesa nge mot de passe ya mpa (Bilongi, na telefone na yandi). Kana ve, telefone yai ke basika na kukabula mpi compte na yo ti ba données na yo ke katuka awa, kukonda kusimba ba telefone ya nkaka. Kulanda?",
+"rw": "Umuyobozi w'ikigo ashobora kuguha ijambo ry'ibanga rishya (Igenamiterere, kuri telefoni ye). Bitabaye ibyo, iyi telefoni ivamo mu isangira kandi konti yayo n'amakuru yayo bigasibwa hano, nta ngaruka ku zindi telefoni. Komeza?",
+"bm": "Dɔgɔtɔrɔso ɲɛmɔgɔ bɛ se ka gundosɛbɛn kura di i ma (Labɛnw, a ka telefɔni kan). N'o tɛ, nin telefɔni bɛ bɔ tilali la ani a ka jatebɔsɛbɛn ni a ka kunnafoniw bɛ jɔsi yan, k'a sɔrɔ telefɔni tɔw ma maga. Ka taa a fɛ?",
+"wo": "Njiitu barab paj bi mën na la jox mot de passe bu bees (Parametar yi, ci telefonam). Su dul loolu, telefon bii dina génn ci séddoo bi te sa compte ak ay données-am dinañu far fii, te duñu laal yeneen telefon yi. Ñu wéy?",
+"hi": "संस्था का व्यवस्थापक आपको नया पासवर्ड दे सकता है (सेटिंग्स, उसके फ़ोन पर)। नहीं तो यह फ़ोन साझा से निकल जाएगा और इसका खाता व डेटा यहाँ मिटा दिया जाएगा, दूसरे फ़ोनों को छुए बिना। जारी रखें?",
+"zh": "本机构的管理员可以给您一个新密码（在其手机的设置中）。否则，这部手机将退出共享，其账户和数据将在这里被删除，不影响其他手机。继续吗？",
+"ar": "يمكن لمسؤول المؤسسة أن يعطيك كلمة مرور جديدة (الإعدادات، على هاتفه). وإلا يخرج هذا الهاتف من المشاركة ويُمسح حسابه وبياناته هنا، دون المساس بالهواتف الأخرى. هل تريد المتابعة؟",
+"ja": "施設の管理者が新しいパスワードを設定できます（管理者の電話の設定から）。そうでなければ、この電話は共有から外れ、アカウントとデータはここで消去されます。ほかの電話には影響しません。続けますか？",
+"ko": "기관 관리자가 새 비밀번호를 줄 수 있습니다(관리자 휴대폰의 설정). 그렇지 않으면 이 휴대폰은 공유에서 빠지고 계정과 데이터가 여기서 지워지며, 다른 휴대폰에는 영향이 없습니다. 계속할까요?",
+"vi": "Quản trị viên của cơ sở có thể cho bạn mật khẩu mới (Cài đặt, trên điện thoại của họ). Nếu không, điện thoại này sẽ rời chia sẻ và tài khoản cùng dữ liệu sẽ bị xóa ở đây, không ảnh hưởng đến các điện thoại khác. Tiếp tục?",
+"th": "ผู้ดูแลของสถานพยาบาลตั้งรหัสผ่านใหม่ให้คุณได้ (การตั้งค่า บนโทรศัพท์ของผู้ดูแล) มิฉะนั้น โทรศัพท์นี้จะออกจากการแชร์ และบัญชีกับข้อมูลจะถูกลบที่นี่ โดยไม่กระทบโทรศัพท์เครื่องอื่น ดำเนินการต่อไหม?",
+"bn": "প্রতিষ্ঠানের প্রশাসক আপনাকে নতুন পাসওয়ার্ড দিতে পারেন (সেটিংস, তাঁর ফোনে)। না হলে এই ফোন শেয়ার থেকে বেরিয়ে যাবে এবং এর অ্যাকাউন্ট ও ডেটা এখানে মুছে যাবে, অন্য ফোনে কিছু না করে। চালিয়ে যাবেন?",
+"ur": "ادارے کا منتظم آپ کو نیا پاس ورڈ دے سکتا ہے (ترتیبات، اس کے فون پر)۔ ورنہ یہ فون شیئرنگ سے نکل جائے گا اور اس کا اکاؤنٹ اور ڈیٹا یہاں مٹا دیا جائے گا، دوسرے فونوں کو چھوئے بغیر۔ جاری رکھیں؟",
+"ha": "Mai gudanarwar cibiya zai iya ba ka sabuwar kalmar sirri (Saituna, a wayarsa). Idan ba haka ba, wannan waya za ta fita daga rabawa kuma za a goge asusunta da bayananta a nan, ba tare da taɓa sauran wayoyi ba. A ci gaba?",
+"yo": "Alábòójútó ilé ìwòsàn lè fún ọ ní ọ̀rọ̀ aṣínà tuntun (Ètò, lórí fóònù rẹ̀). Bí kò bá rí bẹ́ẹ̀, fóònù yìí yóò kúrò nínú pínpín, a ó sì pa àkáǹtì àti data rẹ̀ rẹ́ níbí, láì fọwọ́ kan àwọn fóònù míì. Tẹ̀síwájú?",
+"ig": "Onye nchịkwa ụlọ ọgwụ nwere ike inye gị paswọọdụ ọhụrụ (Ntọala, na ekwentị ya). Ma ọ bụghị ya, ekwentị a ga-apụ na nkekọrịta, a ga-ehichapụkwa akaụntụ ya na data ya ebe a, n'emetụghị ekwentị ndị ọzọ. Gaa n'ihu?",
+"ff": "Hooreejo nokku safrorde ina waawi rokkude ma finnde kesre (Teelte, e telefon mum). So wonaa ɗum, telefon ngol yaltan rokkondiral, konte mum e keɓe mum momtete ɗoo, tawa telefonji goɗɗi meemaaka. Jokku?",
+"tw": "Ayaresabea no hwɛfo betumi ama wo password foforo (Nhyehyɛe, wɔ ne fon so). Sɛ ɛnte saa a, fon yi bɛfi nkyɛmu no mu na wɔapopa n'akawnt ne ne data wɔ ha, a wɔremfa ensɔ fon afoforo no. Toa so?"
+},
+"Avec le partage, elles seront aussi effacées sur les autres téléphones.": {
+"en": "With sharing, they will also be erased on the other phones.",
+"es": "Con el uso compartido, también se borrarán en los demás teléfonos.",
+"pt": "Com o compartilhamento, eles também serão apagados nos outros telefones.",
+"de": "Mit der Freigabe werden sie auch auf den anderen Telefonen gelöscht.",
+"it": "Con la condivisione, saranno cancellati anche sugli altri telefoni.",
+"ht": "Ak pataj la, y ap efase sou lòt telefòn yo tou.",
+"id": "Dengan berbagi, data itu juga akan dihapus di ponsel lain.",
+"sw": "Kwa ushirikiano, zitafutwa pia kwenye simu nyingine.",
+"ln": "Na kokabola, ekolongwa mpe na ba telefone mosusu.",
+"lua": "Ne kabanya, nebijimijibue kabidi ku telefone mikuabu.",
+"kg": "Na kukabula, bo ta katula yo mpi na ba telefone ya nkaka.",
+"rw": "Mu isangira, bizasibwa no ku zindi telefoni.",
+"bm": "Ni tilali ye, u bɛna jɔsi telefɔni tɔw fana kan.",
+"wo": "Ak séddoo bi, dinañu leen far it ci yeneen telefon yi.",
+"hi": "साझा के साथ, ये दूसरे फ़ोनों पर भी मिट जाएँगे।",
+"zh": "开启共享后，其他手机上的数据也会被删除。",
+"ar": "مع المشاركة، ستُمسح أيضًا على الهواتف الأخرى.",
+"ja": "共有中なので、ほかの電話でも消去されます。",
+"ko": "공유 중이므로 다른 휴대폰에서도 지워집니다.",
+"vi": "Khi đang chia sẻ, dữ liệu cũng sẽ bị xóa trên các điện thoại khác.",
+"th": "เมื่อแชร์อยู่ ข้อมูลจะถูกลบบนโทรศัพท์เครื่องอื่นด้วย",
+"bn": "শেয়ার থাকায় এগুলো অন্য ফোন থেকেও মুছে যাবে।",
+"ur": "شیئرنگ کی وجہ سے یہ دوسرے فونوں پر بھی مٹ جائیں گے۔",
+"ha": "Da rabawa, za a goge su a sauran wayoyi ma.",
+"yo": "Pẹ̀lú pínpín, a ó pa wọ́n rẹ́ lórí àwọn fóònù míì pẹ̀lú.",
+"ig": "Na nkekọrịta, a ga-ehichapụkwa ha n'ekwentị ndị ọzọ.",
+"ff": "E rokkondiral, ɗi momtete kadi e telefonji goɗɗi.",
+"tw": "Esiane nkyɛmu nti, wɔbɛpopa wɔ fon afoforo no so nso."
+},
+"Les données sont <b>partagées entre les téléphones de l'établissement</b> et gardées en ligne, chiffrées. Téléchargez quand même une sauvegarde de temps en temps.": {
+"en": "Data is <b>shared between the facility's phones</b> and kept online, encrypted. Still download a backup from time to time.",
+"es": "Los datos se <b>comparten entre los teléfonos del establecimiento</b> y se guardan en línea, cifrados. Aun así, descargue una copia de seguridad de vez en cuando.",
+"pt": "Os dados são <b>compartilhados entre os telefones do estabelecimento</b> e guardados on-line, criptografados. Mesmo assim, baixe um backup de vez em quando.",
+"de": "Die Daten werden <b>zwischen den Telefonen der Einrichtung geteilt</b> und verschlüsselt online aufbewahrt. Laden Sie trotzdem ab und zu eine Sicherung herunter.",
+"it": "I dati sono <b>condivisi tra i telefoni della struttura</b> e conservati online, cifrati. Scarichi comunque un backup di tanto in tanto.",
+"ht": "Done yo <b>pataje ant telefòn etablisman an</b> epi yo kenbe sou entènèt, chifre. Kanmenm, telechaje yon sovgad de tanzantan.",
+"id": "Data <b>dibagikan antarponsel fasilitas</b> dan disimpan daring, terenkripsi. Tetap unduh cadangan sesekali.",
+"sw": "Data <b>zinashirikiwa kati ya simu za kituo</b> na zinahifadhiwa mtandaoni, zikiwa zimesimbwa. Hata hivyo, pakua nakala ya akiba mara kwa mara.",
+"ln": "Ba données <b>ekabolami kati na ba telefone ya lopitalo</b> mpe ebatelami na internet, na sekele. Atako bongo, kitisa sauvegarde mbala na mbala.",
+"lua": "Bintu <b>bidi bibanyibua pankatshi pa telefone ya lupitadi</b> ne bilamibua ku internet, mu musokoko. Nansha nanku, pupula sauvegarde misangu ne misangu.",
+"kg": "Ba données <b>kekabulama na kati ya ba telefone ya lupitalu</b> mpi kelundamaka na internet, na kinsweki. Ata mpidina, kulumusa sauvegarde mbala na mbala.",
+"rw": "Amakuru <b>asangirwa hagati ya telefoni z'ikigo</b> kandi abikwa kuri murandasi, ahishwe. Nubwo bimeze bityo, jya ukuramo kopi y'ububiko rimwe na rimwe.",
+"bm": "Kunnafoniw <b>bɛ tila dɔgɔtɔrɔso telefɔniw cɛ</b> ani u bɛ mara ɛntɛrinɛti kan, dogolen. O bɛɛ n'a ta, sauvegarde jigin tuma ni tuma.",
+"wo": "Données yi <b>ñu ngi leen séddoo ci diggante telefon yu barab paj bi</b> te denc leen ci internet, ñu nëbb leen. Teewul, yebbil sauvegarde saa yu nekk.",
+"hi": "डेटा <b>संस्था के फ़ोनों के बीच साझा</b> है और ऑनलाइन एन्क्रिप्ट होकर रखा जाता है। फिर भी, समय-समय पर बैकअप डाउनलोड करें।",
+"zh": "数据<b>在本机构的手机之间共享</b>，并加密保存在网上。即便如此，也请定期下载备份。",
+"ar": "البيانات <b>مشتركة بين هواتف المؤسسة</b> ومحفوظة على الإنترنت بشكل مشفّر. ومع ذلك، نزّل نسخة احتياطية من وقت لآخر.",
+"ja": "データは<b>施設の電話の間で共有</b>され、暗号化してオンラインに保存されます。それでも、ときどきバックアップをダウンロードしてください。",
+"ko": "데이터는 <b>기관의 휴대폰 간에 공유</b>되고 암호화되어 온라인에 보관됩니다. 그래도 가끔 백업을 내려받으세요.",
+"vi": "Dữ liệu <b>được chia sẻ giữa các điện thoại của cơ sở</b> và được lưu trực tuyến ở dạng mã hóa. Dù vậy, hãy tải bản sao lưu thường xuyên.",
+"th": "ข้อมูล<b>ถูกแชร์ระหว่างโทรศัพท์ของสถานพยาบาล</b>และเก็บออนไลน์แบบเข้ารหัส ถึงอย่างนั้นก็ควรดาวน์โหลดข้อมูลสำรองเป็นระยะ",
+"bn": "ডেটা <b>প্রতিষ্ঠানের ফোনগুলোর মধ্যে শেয়ার করা</b> এবং অনলাইনে এনক্রিপ্ট করে রাখা হয়। তবুও মাঝে মাঝে ব্যাকআপ ডাউনলোড করুন।",
+"ur": "ڈیٹا <b>ادارے کے فونوں کے درمیان شیئر</b> ہوتا ہے اور آن لائن خفیہ طور پر محفوظ رہتا ہے۔ پھر بھی وقتاً فوقتاً بیک اپ ڈاؤن لوڈ کریں۔",
+"ha": "Bayanai <b>ana raba su tsakanin wayoyin cibiya</b> kuma ana adana su a intanet a ɓoye. Duk da haka, sauke ajiyar bayanai lokaci-lokaci.",
+"yo": "Data <b>ni a pín láàárín àwọn fóònù ilé ìwòsàn</b> a sì ń tọ́jú rẹ̀ lórí íntánẹ́ẹ̀tì ní ìkọ̀kọ̀. Síbẹ̀, máa ṣe ìgbàsílẹ̀ ẹ̀dà ìpamọ́ lẹ́ẹ̀kọ̀ọ̀kan.",
+"ig": "Data <b>ka a na-ekekọrịta n'etiti ekwentị ụlọ ọgwụ</b> ma na-echekwa ya n'ịntanetị na nzuzo. Ka o sina dị, budata ndabere oge ụfọdụ.",
+"ff": "Keɓe <b>ina rokkondiraa hakkunde telefonji nokku safrorde</b> ina ndeenee e enternet e suuɗaare. Kono, aawto sauvegarde sahaa e sahaa.",
+"tw": "Data no <b>wɔkyɛ ntam wɔ ayaresabea no fon mu</b> na wɔde sie intanɛt so wɔ kokoam. Nanso, twe backup bere ne bere."
+},
+"Administrateur": {
+"en": "Administrator",
+"es": "Administrador",
+"pt": "Administrador",
+"de": "Administrator",
+"it": "Amministratore",
+"ht": "Administratè",
+"id": "Administrator",
+"sw": "Msimamizi",
+"ln": "Mokambi",
+"lua": "Mulombodi",
+"kg": "Mfumu",
+"rw": "Umuyobozi",
+"bm": "Ɲɛmɔgɔ",
+"wo": "Njiit",
+"hi": "व्यवस्थापक",
+"zh": "管理员",
+"ar": "مسؤول",
+"ja": "管理者",
+"ko": "관리자",
+"vi": "Quản trị viên",
+"th": "ผู้ดูแล",
+"bn": "প্রশাসক",
+"ur": "منتظم",
+"ha": "Mai gudanarwa",
+"yo": "Alábòójútó",
+"ig": "Onye nchịkwa",
+"ff": "Hooreejo",
+"tw": "Ɔhwɛfo"
+},
+"Personnel": {
+"en": "Staff",
+"es": "Personal",
+"pt": "Equipe",
+"de": "Personal",
+"it": "Personale",
+"ht": "Pèsonèl",
+"id": "Staf",
+"sw": "Mfanyakazi",
+"ln": "Mosali",
+"lua": "Mudimushi",
+"kg": "Musadi",
+"rw": "Umukozi",
+"bm": "Baarakɛla",
+"wo": "Liggéeykat",
+"hi": "कर्मचारी",
+"zh": "员工",
+"ar": "موظف",
+"ja": "スタッフ",
+"ko": "직원",
+"vi": "Nhân viên",
+"th": "เจ้าหน้าที่",
+"bn": "কর্মী",
+"ur": "عملہ",
+"ha": "Ma'aikaci",
+"yo": "Òṣìṣẹ́",
+"ig": "Onye ọrụ",
+"ff": "Golloowo",
+"tw": "Odwumayɛni"
+},
+"Mettre en personnel": {
+"en": "Make staff",
+"es": "Pasar a personal",
+"pt": "Passar para equipe",
+"de": "Zu Personal machen",
+"it": "Rendi personale",
+"ht": "Mete kòm pèsonèl",
+"id": "Jadikan staf",
+"sw": "Fanya mfanyakazi",
+"ln": "Kokomisa mosali",
+"lua": "Kuvuija mudimushi",
+"kg": "Kukumisa musadi",
+"rw": "Gira umukozi",
+"bm": "A kɛ baarakɛla ye",
+"wo": "Def ko liggéeykat",
+"hi": "कर्मचारी बनाएँ",
+"zh": "设为员工",
+"ar": "جعله موظفًا",
+"ja": "スタッフにする",
+"ko": "직원으로 지정",
+"vi": "Đặt làm nhân viên",
+"th": "ตั้งเป็นเจ้าหน้าที่",
+"bn": "কর্মী করুন",
+"ur": "عملہ بنائیں",
+"ha": "Mai da shi ma'aikaci",
+"yo": "Sọ di òṣìṣẹ́",
+"ig": "Mee ka ọ bụrụ onye ọrụ",
+"ff": "Waɗ mo golloowo",
+"tw": "Yɛ no odwumayɛni"
+},
+"Mettre en administrateur": {
+"en": "Make administrator",
+"es": "Pasar a administrador",
+"pt": "Passar para administrador",
+"de": "Zu Administrator machen",
+"it": "Rendi amministratore",
+"ht": "Mete kòm administratè",
+"id": "Jadikan administrator",
+"sw": "Fanya msimamizi",
+"ln": "Kokomisa mokambi",
+"lua": "Kuvuija mulombodi",
+"kg": "Kukumisa mfumu",
+"rw": "Gira umuyobozi",
+"bm": "A kɛ ɲɛmɔgɔ ye",
+"wo": "Def ko njiit",
+"hi": "व्यवस्थापक बनाएँ",
+"zh": "设为管理员",
+"ar": "جعله مسؤولًا",
+"ja": "管理者にする",
+"ko": "관리자로 지정",
+"vi": "Đặt làm quản trị viên",
+"th": "ตั้งเป็นผู้ดูแล",
+"bn": "প্রশাসক করুন",
+"ur": "منتظم بنائیں",
+"ha": "Mai da shi mai gudanarwa",
+"yo": "Sọ di alábòójútó",
+"ig": "Mee ka ọ bụrụ onye nchịkwa",
+"ff": "Waɗ mo hooreejo",
+"tw": "Yɛ no ɔhwɛfo"
+},
+"Ajouter un utilisateur": {
+"en": "Add a user",
+"es": "Añadir un usuario",
+"pt": "Adicionar um usuário",
+"de": "Benutzer hinzufügen",
+"it": "Aggiungi un utente",
+"ht": "Ajoute yon itilizatè",
+"id": "Tambah pengguna",
+"sw": "Ongeza mtumiaji",
+"ln": "Kobakisa mosaleli",
+"lua": "Kudisha muenzeji",
+"kg": "Kubakisa musadi",
+"rw": "Ongeraho ukoresha",
+"bm": "Baarakɛla fara a kan",
+"wo": "Yokk jëfandikukat",
+"hi": "उपयोगकर्ता जोड़ें",
+"zh": "添加用户",
+"ar": "إضافة مستخدم",
+"ja": "ユーザーを追加",
+"ko": "사용자 추가",
+"vi": "Thêm người dùng",
+"th": "เพิ่มผู้ใช้",
+"bn": "ব্যবহারকারী যোগ করুন",
+"ur": "صارف شامل کریں",
+"ha": "Ƙara mai amfani",
+"yo": "Fi olùlò kún",
+"ig": "Tinye onye ọrụ",
+"ff": "Ɓeydu huutoroowo",
+"tw": "Fa obi ka ho"
+},
+"Mot de passe modifié.": {
+"en": "Password changed.",
+"es": "Contraseña cambiada.",
+"pt": "Senha alterada.",
+"de": "Passwort geändert.",
+"it": "Password modificata.",
+"ht": "Modpas la chanje.",
+"id": "Kata sandi diubah.",
+"sw": "Nenosiri limebadilishwa.",
+"ln": "Mot de passe ebongwani.",
+"lua": "Mot de passe mushintuluke.",
+"kg": "Mot de passe me soba.",
+"rw": "Ijambo ry'ibanga ryahinduwe.",
+"bm": "Gundosɛbɛn yɛlɛmana.",
+"wo": "Mot de passe bi soppiku na.",
+"hi": "पासवर्ड बदल गया।",
+"zh": "密码已修改。",
+"ar": "تم تغيير كلمة المرور.",
+"ja": "パスワードを変更しました。",
+"ko": "비밀번호를 변경했습니다.",
+"vi": "Đã đổi mật khẩu.",
+"th": "เปลี่ยนรหัสผ่านแล้ว",
+"bn": "পাসওয়ার্ড বদলানো হয়েছে।",
+"ur": "پاس ورڈ بدل گیا۔",
+"ha": "An canza kalmar sirri.",
+"yo": "A ti yí ọ̀rọ̀ aṣínà padà.",
+"ig": "Agbanweela paswọọdụ.",
+"ff": "Finnde waylaama.",
+"tw": "Wɔasesa password no."
+},
+"Utilisateur ajouté.": {
+"en": "User added.",
+"es": "Usuario añadido.",
+"pt": "Usuário adicionado.",
+"de": "Benutzer hinzugefügt.",
+"it": "Utente aggiunto.",
+"ht": "Itilizatè a ajoute.",
+"id": "Pengguna ditambahkan.",
+"sw": "Mtumiaji ameongezwa.",
+"ln": "Mosaleli abakisami.",
+"lua": "Muenzeji mudishibue.",
+"kg": "Musadi me bakisama.",
+"rw": "Ukoresha yongeweho.",
+"bm": "Baarakɛla farala a kan.",
+"wo": "Jëfandikukat bi yokku na.",
+"hi": "उपयोगकर्ता जोड़ा गया।",
+"zh": "用户已添加。",
+"ar": "تمت إضافة المستخدم.",
+"ja": "ユーザーを追加しました。",
+"ko": "사용자를 추가했습니다.",
+"vi": "Đã thêm người dùng.",
+"th": "เพิ่มผู้ใช้แล้ว",
+"bn": "ব্যবহারকারী যোগ হয়েছে।",
+"ur": "صارف شامل ہو گیا۔",
+"ha": "An ƙara mai amfani.",
+"yo": "A ti fi olùlò kún.",
+"ig": "Etinyela onye ọrụ.",
+"ff": "Huutoroowo ɓeydaama.",
+"tw": "Wɔde obi aka ho."
+},
+"Réservé à un administrateur de l'établissement.": {
+"en": "For a facility administrator only.",
+"es": "Solo para un administrador del establecimiento.",
+"pt": "Somente para um administrador do estabelecimento.",
+"de": "Nur für einen Administrator der Einrichtung.",
+"it": "Solo per un amministratore della struttura.",
+"ht": "Se pou yon administratè etablisman an sèlman.",
+"id": "Hanya untuk administrator fasilitas.",
+"sw": "Ni kwa msimamizi wa kituo tu.",
+"ln": "Kaka mpo na mokambi ya lopitalo.",
+"lua": "Anu bua mulombodi wa lupitadi.",
+"kg": "Kaka sambu na mfumu ya lupitalu.",
+"rw": "Ni iby'umuyobozi w'ikigo gusa.",
+"bm": "Dɔgɔtɔrɔso ɲɛmɔgɔ dɔrɔn ta don.",
+"wo": "Njiitu barab paj bi rekk.",
+"hi": "केवल संस्था के व्यवस्थापक के लिए।",
+"zh": "仅限本机构的管理员。",
+"ar": "مخصّص لمسؤول المؤسسة.",
+"ja": "施設の管理者のみ。",
+"ko": "기관 관리자 전용입니다.",
+"vi": "Chỉ dành cho quản trị viên của cơ sở.",
+"th": "สำหรับผู้ดูแลของสถานพยาบาลเท่านั้น",
+"bn": "শুধু প্রতিষ্ঠানের প্রশাসকের জন্য।",
+"ur": "صرف ادارے کے منتظم کے لیے۔",
+"ha": "Na mai gudanarwar cibiya kaɗai.",
+"yo": "Fún alábòójútó ilé ìwòsàn nìkan.",
+"ig": "Naanị maka onye nchịkwa ụlọ ọgwụ.",
+"ff": "Ko hooreejo nokku safrorde tan.",
+"tw": "Ayaresabea no hwɛfo nko ara."
+},
+"Compte effacé. Créez un nouveau compte.": {
+"en": "Account erased. Create a new account.",
+"es": "Cuenta borrada. Cree una cuenta nueva.",
+"pt": "Conta apagada. Crie uma nova conta.",
+"de": "Konto gelöscht. Erstellen Sie ein neues Konto.",
+"it": "Account cancellato. Crei un nuovo account.",
+"ht": "Kont lan efase. Kreye yon nouvo kont.",
+"id": "Akun dihapus. Buat akun baru.",
+"sw": "Akaunti imefutwa. Unda akaunti mpya.",
+"ln": "Compte elongwami. Kela compte ya sika.",
+"lua": "Compte mujimijibue. Fuka compte mupiamupia.",
+"kg": "Compte me katuka. Sala compte ya mpa.",
+"rw": "Konti yasibwe. Fungura konti nshya.",
+"bm": "Jatebɔsɛbɛn jɔsira. Jatebɔsɛbɛn kura dilan.",
+"wo": "Compte bi far nañu ko. Sosal compte bu bees.",
+"hi": "खाता मिटा दिया गया। नया खाता बनाएँ।",
+"zh": "账户已删除。请创建新账户。",
+"ar": "تم مسح الحساب. أنشئ حسابًا جديدًا.",
+"ja": "アカウントを消去しました。新しいアカウントを作成してください。",
+"ko": "계정이 삭제되었습니다. 새 계정을 만드세요.",
+"vi": "Đã xóa tài khoản. Hãy tạo tài khoản mới.",
+"th": "ลบบัญชีแล้ว โปรดสร้างบัญชีใหม่",
+"bn": "অ্যাকাউন্ট মুছে ফেলা হয়েছে। নতুন অ্যাকাউন্ট তৈরি করুন।",
+"ur": "اکاؤنٹ مٹا دیا گیا۔ نیا اکاؤنٹ بنائیں۔",
+"ha": "An goge asusu. Ƙirƙiri sabon asusu.",
+"yo": "A ti pa àkáǹtì rẹ́. Ṣẹ̀dá àkáǹtì tuntun.",
+"ig": "Ehichapụla akaụntụ. Mepụta akaụntụ ọhụrụ.",
+"ff": "Konte momtaama. Sos konte kesre.",
+"tw": "Wɔapopa akawnt no. Yɛ akawnt foforo."
+},
+"Pas de connexion internet. Réessayez quand le téléphone est connecté.": {
+"en": "No internet connection. Try again when the phone is connected.",
+"es": "Sin conexión a internet. Vuelva a intentarlo cuando el teléfono esté conectado.",
+"pt": "Sem conexão com a internet. Tente de novo quando o telefone estiver conectado.",
+"de": "Keine Internetverbindung. Versuchen Sie es erneut, wenn das Telefon verbunden ist.",
+"it": "Nessuna connessione internet. Riprovi quando il telefono è connesso.",
+"ht": "Pa gen koneksyon entènèt. Eseye ankò lè telefòn nan konekte.",
+"id": "Tidak ada koneksi internet. Coba lagi saat ponsel tersambung.",
+"sw": "Hakuna intaneti. Jaribu tena simu ikiunganishwa.",
+"ln": "Internet ezali te. Meka lisusu ntango telefone ekangami.",
+"lua": "Kakuyi internet. Teta kabidi pikala telefone mulamatangane.",
+"kg": "Internet kele ve. Meka diaka ntangu telefone me kangama.",
+"rw": "Nta murandasi. Ongera ugerageze telefoni imaze guhuzwa.",
+"bm": "Ɛntɛrinɛti tɛ. A lajɛ kokura ni telefɔni sirilen don.",
+"wo": "Amul internet. Jéemaatal bu telefon bi boolewoo.",
+"hi": "इंटरनेट कनेक्शन नहीं है। फ़ोन कनेक्ट होने पर फिर कोशिश करें।",
+"zh": "没有网络连接。请在手机联网后重试。",
+"ar": "لا يوجد اتصال بالإنترنت. أعد المحاولة عندما يتصل الهاتف.",
+"ja": "インターネットに接続されていません。電話が接続されたらもう一度お試しください。",
+"ko": "인터넷에 연결되어 있지 않습니다. 휴대폰이 연결되면 다시 시도하세요.",
+"vi": "Không có kết nối internet. Hãy thử lại khi điện thoại có kết nối.",
+"th": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองอีกครั้งเมื่อโทรศัพท์เชื่อมต่อแล้ว",
+"bn": "ইন্টারনেট সংযোগ নেই। ফোন সংযুক্ত হলে আবার চেষ্টা করুন।",
+"ur": "انٹرنیٹ کنکشن نہیں ہے۔ فون جڑنے پر دوبارہ کوشش کریں۔",
+"ha": "Babu intanet. Sake gwadawa idan waya ta haɗu.",
+"yo": "Kò sí ìsopọ̀ íntánẹ́ẹ̀tì. Tún gbìyànjú nígbà tí fóònù bá so pọ̀.",
+"ig": "Enweghị njikọ ịntanetị. Nwaa ọzọ mgbe ekwentị jikọrọ.",
+"ff": "Alaa jokkondiral enternet. Fuɗɗito so telefon jokkondirii.",
+"tw": "Intanɛt nni hɔ. San sɔ hwɛ bere a fon no aka."
+},
+"Ce code de partage n'existe pas. Vérifiez-le auprès de l'administrateur.": {
+"en": "This sharing code does not exist. Check it with the administrator.",
+"es": "Este código para compartir no existe. Compruébelo con el administrador.",
+"pt": "Este código de compartilhamento não existe. Verifique-o com o administrador.",
+"de": "Dieser Freigabecode existiert nicht. Prüfen Sie ihn mit dem Administrator.",
+"it": "Questo codice di condivisione non esiste. Lo verifichi con l'amministratore.",
+"ht": "Kòd pataj sa a pa egziste. Verifye l ak administratè a.",
+"id": "Kode berbagi ini tidak ada. Periksa dengan administrator.",
+"sw": "Msimbo huu wa kushiriki haupo. Uhakiki kwa msimamizi.",
+"ln": "Code oyo ya kokabola ezali te. Tala yango na mokambi.",
+"lua": "Code eu wa kabanya kena. Umukonkonone ne mulombodi.",
+"kg": "Code yai ya kukabula kele ve. Tala yo na mfumu.",
+"rw": "Iyi kode yo gusangira ntibaho. Yigenzure ku muyobozi.",
+"bm": "Nin tilali kode tɛ yen. A lajɛ ɲɛmɔgɔ fɛ.",
+"wo": "Code séddoo bii amul. Saytu ko ak njiit li.",
+"hi": "यह साझा कोड मौजूद नहीं है। व्यवस्थापक से जाँच लें।",
+"zh": "此共享码不存在。请向管理员核实。",
+"ar": "رمز المشاركة هذا غير موجود. تحقّق منه لدى المسؤول.",
+"ja": "この共有コードは存在しません。管理者に確認してください。",
+"ko": "이 공유 코드는 존재하지 않습니다. 관리자에게 확인하세요.",
+"vi": "Mã chia sẻ này không tồn tại. Hãy kiểm tra với quản trị viên.",
+"th": "ไม่มีรหัสแชร์นี้ โปรดตรวจสอบกับผู้ดูแล",
+"bn": "এই শেয়ার কোড নেই। প্রশাসকের সাথে যাচাই করুন।",
+"ur": "یہ شیئر کوڈ موجود نہیں۔ منتظم سے تصدیق کریں۔",
+"ha": "Wannan lambar rabawa ba ta wanzu. Duba ta wurin mai gudanarwa.",
+"yo": "Kóòdù pínpín yìí kò sí. Ṣàyẹ̀wò rẹ̀ lọ́dọ̀ alábòójútó.",
+"ig": "Koodu nkekọrịta a adịghị. Lelee ya n'aka onye nchịkwa.",
+"ff": "Kod rokkondiral ngal woodaani. Ƴeewto ngal e hooreejo.",
+"tw": "Saa nkyɛmu koodu yi nni hɔ. Hwɛ ho wɔ ɔhwɛfo no nkyɛn."
+}
+};
+  for (const k in M) { D[k] = D[k] || {}; for (const l in M[k]) D[k][l] = M[k][l]; }
+})();
+
 </script>
 <script>
 /* ================================================================
@@ -21501,6 +23429,7 @@ window.STOCK_ABONNEMENT = {
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockCliniqueRDC.v1";
+const CLE_PARTAGE = "stockCliniqueRDC.partage"; /* partage entre téléphones : code, état de synchronisation */
 const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
 const CLINIQUE_DEFAUT = "Stock Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité",
@@ -21550,7 +23479,7 @@ function vide() {
   return {
     version: 1,
     reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [],
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [],
   };
 }
 /* L'application ne garde aucun montant d'argent : les anciens prix, coûts et
@@ -21567,6 +23496,10 @@ function nettoyerArgent(d) {
   return change;
 }
 let D = charger();
+let PT = lirePartage();
+function lirePartage() {
+  try { const p = JSON.parse(localStorage.getItem(CLE_PARTAGE) || "null"); return p && typeof p.code === "string" && p.code.length === 20 ? Object.assign({ seq: 0, base: {}, attente: {} }, p) : null; } catch (e) { return null; }
+}
 function charger() {
   try {
     const t = localStorage.getItem(CLE);
@@ -21588,6 +23521,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(D)); }
   catch (e) { if (!NUAGE) toast("⚠ Impossible d'enregistrer : mémoire du navigateur pleine ou bloquée. Faites une sauvegarde."); }
   if (NUAGE) planifierSync();
+  if (PT) planifierPartage();
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -21736,7 +23670,24 @@ function bilanEquip(e) {
 const CLE_COMPTE = "stockCliniqueRDC.compte", CLE_SESSION = "stockCliniqueRDC.session";
 const DELAI_VERROU = 30 * 60 * 1000; /* verrouillage après 30 min sans activité */
 const lireCompte = () => { try { const c = JSON.parse(localStorage.getItem(CLE_COMPTE) || "null"); return c && c.user && c.hash ? c : null; } catch (e) { return null; } };
-let ouvert = !!lireCompte() && (() => { try { return sessionStorage.getItem(CLE_SESSION) === lireCompte().hash; } catch (e) { return false; } })();
+/* Avec le partage, chaque personne de l'établissement a son compte (liste D.utilisateurs, partagée
+   entre les téléphones) ; le compte de ce téléphone y figure aussi. Sans partage, seul le compte du téléphone compte. */
+let sessionMem = ""; /* au cas où le navigateur refuse sessionStorage (fichier ouvert d'un double-clic) */
+function sessionCourante() { try { return sessionStorage.getItem(CLE_SESSION) || sessionMem; } catch (e) { return sessionMem; } }
+function noterSession(h) { sessionMem = h; try { sessionStorage.setItem(CLE_SESSION, h); } catch (e) { } }
+const avecUtilisateurs = () => !!(PT && D.utilisateurs && D.utilisateurs.length);
+function sessionValide() {
+  const h = sessionCourante(); if (!h) return false;
+  if (avecUtilisateurs()) return D.utilisateurs.some(u => u.hash === h);
+  const c = lireCompte(); return !!c && c.hash === h;
+}
+function utilisateurCourant() {
+  const h = sessionCourante(), c = lireCompte();
+  return (avecUtilisateurs() && D.utilisateurs.find(u => u.hash === h)) || (c && c.hash === h ? c : null);
+}
+function role() { if (!avecUtilisateurs()) return "admin"; const u = D.utilisateurs.find(x => x.hash === sessionCourante()); return u ? u.role : "personnel"; }
+const estAdmin = () => role() === "admin";
+let ouvert = sessionValide();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 async function empreinte(mdp, sel, iter) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp), "PBKDF2", false, ["deriveBits"]);
@@ -21748,13 +23699,17 @@ async function enregistrerCompte(user, mdp) {
   localStorage.setItem(CLE_COMPTE, JSON.stringify(c));
   return c;
 }
+async function verifierContre(c, mdp) { return !!c && await empreinte(mdp, c.sel, c.iter || 150000) === c.hash; }
+/* Renvoie le compte qui correspond (administrateurs d'abord), ou null */
 async function verifier(user, mdp) {
-  const c = lireCompte(); if (!c) return false;
-  return c.user.toLowerCase() === user.trim().toLowerCase() && await empreinte(mdp, c.sel, c.iter) === c.hash;
+  const n = user.trim().toLowerCase(), c = lireCompte();
+  const liste = avecUtilisateurs() ? D.utilisateurs.slice().sort((a, b) => (a.role === "admin" ? 0 : 1) - (b.role === "admin" ? 0 : 1)) : (c ? [c] : []);
+  for (const u of liste) if (u.user && u.user.toLowerCase() === n && await verifierContre(u, mdp)) return u;
+  return null;
 }
-function ouvrirSession(c) { ouvert = true; try { sessionStorage.setItem(CLE_SESSION, c.hash); } catch (e) { } activite(); rendre(); }
+function ouvrirSession(c) { ouvert = true; noterSession(c.hash); activite(); rendre(); }
 function verrouiller() {
-  ouvert = false; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
+  ouvert = false; sessionMem = ""; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
   if (dlg.open) { surValider = null; dlg.close(); }
   rendre(); window.scrollTo(0, 0);
 }
@@ -21833,7 +23788,7 @@ function rendre() {
   { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
   nav();
   document.body.classList.toggle("verrouille", !ouvert);
-  const f = !ouvert ? (lireCompte() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
+  const f = !ouvert ? (lireCompte() || avecUtilisateurs() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
   $("#vue").innerHTML = (ouvert ? banniereAbo() : "") + f();
   traduire($("#tabs")); traduire($("#vue"));
   if (dernierEtat) { const z = $("#etatSync"); if (z) z.textContent = T(dernierEtat); }
@@ -21882,7 +23837,7 @@ VUES.accueil = () => {
   const urg = act.filter(x => x.s.c === "r" || x.s.c === "x" || x.s.c === "o").sort((a, b) => a.s.j - b.s.j).slice(0, 12);
   const debut = !D.articles.length && !D.equipements.length;
   const maint = maintenancesAProche();
-  const ds = D.reglages.derniereSauvegarde, rappelSauv = !NUAGE && !debut && (!ds || ecartJours(ds, aujourdhui()) > 7);
+  const ds = D.reglages.derniereSauvegarde, rappelSauv = !NUAGE && !PT && !debut && (!ds || ecartJours(ds, aujourdhui()) > 7);
   return `
   <h2>Tableau de bord</h2>
   <p class="sub">Vue d'ensemble du stock et des péremptions.</p>
@@ -22276,9 +24231,10 @@ VUES.reglages = () => {
   </div>
   ${blocAbo()}
   <h3>Compte</h3>
-  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
+  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc((utilisateurCourant() || lireCompte())?.user || "") })}</p>
   <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div>
   <p class="muted" style="margin-bottom:0">Version : ${esc(VERSION_APP)}</p></div>
+  ${blocPartage()}
   ${ABO.fournisseur ? `<h3>${T("À propos")}</h3><div class="card" style="max-width:720px">${htmlCredit()}<p class="muted" style="margin-bottom:0">${T("Assistance, abonnement et code d'activation : écrivez sur WhatsApp au numéro ci-dessus.")}</p></div>` : ""}
   <h3>Langue</h3>
   <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${choixLangues("langue", LANGUE)}</div></div>
@@ -22287,7 +24243,7 @@ VUES.reglages = () => {
   <button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button></div>
   <h3>Sauvegarde</h3>
   <div class="card" style="max-width:720px">
-    ${NUAGE ? `<p style="margin-top:0">${T("Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.")}</p>`
+    ${PT && !NUAGE ? `<p style="margin-top:0">${T("Les données sont <b>partagées entre les téléphones de l'établissement</b> et gardées en ligne, chiffrées. Téléchargez quand même une sauvegarde de temps en temps.")}</p>` : NUAGE ? `<p style="margin-top:0">${T("Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.")}</p>`
     : `<p style="margin-top:0">${T("Les données sont enregistrées <b>sur cet appareil uniquement</b> ({n} Ko). Faites une sauvegarde régulière : elle permet aussi de transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».", { n: fmtN(taille / 1024) })}</p>`}
     <div class="bar"><button class="pri" data-act="sauvegarder">Télécharger une sauvegarde</button><button data-act="restaurer">Restaurer une sauvegarde…</button></div>
     <p class="muted">${T("{a} articles · {l} entrées (lots) · {s} sorties · {e} équipements · {u} enregistrements d'actes", { a: D.articles.length, l: D.lots.length, s: D.sorties.length, e: D.equipements.length, u: D.utilisations.length })}</p>
@@ -23292,16 +25248,21 @@ document.addEventListener("click", ev => {
     installer: () => installer(),
     deconnexion: () => verrouiller(),
     changerMdp: () => formMdp(),
-    mdpOublie: () => NUAGE ? confirmer(T("Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?"), () => {
+    mdpOublie: () => PT ? confirmer(T("Un administrateur de l'établissement peut vous donner un nouveau mot de passe (Réglages, sur son téléphone). Sinon, ce téléphone quitte le partage et son compte et ses données sont effacés ici, sans toucher aux autres téléphones. Continuer ?"), () => {
+      try { localStorage.removeItem(CLE_COMPTE); localStorage.removeItem(CLE); } catch (e) { }
+      PT = null; ecrirePartage(); const r = D.reglages; D = vide(); D.reglages = r; toast("Compte effacé. Créez un nouveau compte.");
+    }) : NUAGE ? confirmer(T("Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?"), () => {
       try { localStorage.removeItem(CLE_COMPTE); } catch (e) { }
       toast("Compte supprimé. Créez un nouveau compte.");
     }) : confirmer(T("Sans le mot de passe, l'application ne peut pas être ouverte. La seule solution est d'effacer le compte ET toutes les données de cet appareil, puis de créer un nouveau compte (vous pourrez ensuite restaurer une sauvegarde). Continuer ?"), () => {
       try { localStorage.removeItem(CLE_COMPTE); localStorage.removeItem(CLE); } catch (e) { }
       const r = D.reglages; D = vide(); D.reglages = r; toast("Compte et données effacés. Créez un nouveau compte.");
     }),
-    toutEffacer: () => confirmer(T("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant."), () => { const r = D.reglages; D = vide(); D.reglages = r; toast("Données effacées."); }),
+    toutEffacer: () => confirmer(T("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant.") + (PT ? " " + T("Avec le partage, elles seront aussi effacées sur les autres téléphones.") : ""), () => { const r = D.reglages, us = D.utilisateurs; D = vide(); D.reglages = r; D.utilisateurs = us || []; toast("Données effacées."); }),
   };
+  if (ACTIONS_ADMIN.has(act) && !estAdmin()) return toast("Réservé à un administrateur de l'établissement.");
   if (actions[act]) { ev.preventDefault(); actions[act](); }
+  else if (actionsPartage[act]) { ev.preventDefault(); actionsPartage[act](id); }
 });
 document.addEventListener("input", ev => {
   const f = ev.target.dataset?.f; if (!f) return;
@@ -23326,7 +25287,7 @@ document.addEventListener("submit", async ev => {
       if (mdp !== String(f.get("mdp2") || "")) return err("Les deux mots de passe ne sont pas identiques.");
       ouvrirSession(await enregistrerCompte(user, mdp)); toast("Compte créé. Bienvenue !");
     } else {
-      if (await verifier(user, mdp)) { ouvrirSession(lireCompte()); return; }
+      const u = await verifier(user, mdp); if (u) { ouvrirSession(u); return; }
       await new Promise(r => setTimeout(r, 800));
       err("Nom d'utilisateur ou mot de passe incorrect.");
       ev.target.elements.mdp.value = ""; ev.target.elements.mdp.focus();
@@ -23334,7 +25295,7 @@ document.addEventListener("submit", async ev => {
   } finally { btn.disabled = false; }
 });
 function formMdp() {
-  const c = lireCompte();
+  const c = utilisateurCourant() || lireCompte();
   ouvrir(`<h3>Changer le nom ou le mot de passe</h3>${zoneErr}
   <label><span>Mot de passe actuel *</span><input name="ancien" type="password" required autocomplete="current-password"></label>
   <label><span>Nom d'utilisateur *</span><input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(c?.user)}"></label>
@@ -23343,12 +25304,16 @@ function formMdp() {
   pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnMdp">Enregistrer</button>`);
   $("#btnMdp").addEventListener("click", async () => {
     const g = n => dlgForm.elements[n].value, v = { ancien: g("ancien"), user: g("user").trim(), mdp: g("mdp"), mdp2: g("mdp2") }, e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
-    if (!(await verifier(c.user, v.ancien))) return e("Le mot de passe actuel est incorrect.");
+    if (!(await verifierContre(c, v.ancien))) return e("Le mot de passe actuel est incorrect.");
     if (v.user.length < 3) return e("Le nom d'utilisateur doit compter au moins 3 caractères.");
     if (v.mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
     if (v.mdp !== v.mdp2) return e("Les deux mots de passe ne sont pas identiques.");
-    const n = await enregistrerCompte(v.user, v.mdp);
-    try { sessionStorage.setItem(CLE_SESSION, n.hash); } catch (er) { }
+    if (avecUtilisateurs() && v.user.toLowerCase() !== c.user.toLowerCase() && D.utilisateurs.some(x => x.hash !== c.hash && x.user.toLowerCase() === v.user.toLowerCase())) return e("Ce nom d'utilisateur existe déjà.");
+    const dev = lireCompte(), estDev = dev && dev.hash === c.hash, rec = (D.utilisateurs || []).find(x => x.hash === c.hash);
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, n = { user: v.user, sel, iter, hash: await empreinte(v.mdp, sel, iter) };
+    if (estDev || !avecUtilisateurs()) localStorage.setItem(CLE_COMPTE, JSON.stringify(n));
+    if (rec) { Object.assign(rec, n); sauver(); }
+    noterSession(n.hash);
     fermer(); rendre(); toast("Nom d'utilisateur et mot de passe modifiés.");
   });
 }
@@ -23369,13 +25334,15 @@ $("#fichierImport").addEventListener("change", async ev => {
     if (!d || !Array.isArray(d.articles) || !Array.isArray(d.lots)) throw new Error("format");
     confirmer(T("Remplacer les données actuelles par la sauvegarde « {f} » ({a} articles, {l} lots, {e} équipements) ?", { f: f.name, a: d.articles.length, l: d.lots.length, e: (d.equipements || []).length }), () => {
       const base = vide(); for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-      d.reglages = Object.assign(base.reglages, d.reglages || {}); nettoyerArgent(d); D = d; toast("Sauvegarde restaurée.");
+      d.reglages = Object.assign(base.reglages, d.reglages || {}); nettoyerArgent(d);
+      if (PT) d.utilisateurs = D.utilisateurs; /* avec le partage, les comptes de l'établissement restent ceux d'aujourd'hui */
+      D = d; toast("Sauvegarde restaurée.");
     });
   } catch (e) { toast("Ce fichier n'est pas une sauvegarde valide de Stock Clinique."); }
 });
 { const sl = $("#langue"); if (sl) { sl.innerHTML = Object.entries(LANGUES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(""); sl.value = LANGUE; sl.addEventListener("change", () => changerLangue(sl.value)); } }
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h) && h !== onglet) { onglet = h; rendre(); } });
-window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); rendre(); } });
+window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); rendre(); } if (e.key === CLE_PARTAGE) PT = lirePartage(); });
 
 /* ------------------------------------------------------------------ */
 /* Installation (PWA) : en 2 clics                                     */
@@ -23730,13 +25697,279 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+
+/* ------------------------------------------------------------------ */
+/* Partage entre les téléphones d'un même établissement                */
+/* ------------------------------------------------------------------ */
+/* Chaque téléphone garde toutes les données et marche sans internet. Dès qu'il y a
+   une connexion, il envoie ses changements au serveur de l'APSA et reçoit ceux des
+   autres. Les données partent chiffrées avec une clé tirée du code de partage : le
+   serveur ne peut pas les lire. Pour un même enregistrement modifié sur deux
+   téléphones, la modification la plus récente l'emporte ; les entrées et sorties
+   de stock sont des lignes séparées, elles s'additionnent. */
+const URL_PARTAGE = ABO.partage || (/^https:\/\//.test(ABO.site || "") ? ABO.site.replace(/\/+$/, "") + "/api/partage" : "");
+const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs"];
+const REGLAGES_LOCAUX = ["derniereSauvegarde", "paiementEnCours", "telMomo"];
+const ID_OK = /^[\w.-]{1,80}$/;
+const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function ecrirePartage() { try { if (PT) localStorage.setItem(CLE_PARTAGE, JSON.stringify(PT)); else localStorage.removeItem(CLE_PARTAGE); } catch (e) { } }
+const empreinteTexte = t => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+const normCode = t => String(t || "").toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, "").split("").filter(c => ALPHA.includes(c)).join("");
+const afficherCode = c => normCode(c).replace(/(.{5})(?=.)/g, "$1-");
+function nouveauCode() { return [...crypto.getRandomValues(new Uint8Array(20))].map(x => ALPHA[x & 31]).join(""); }
+const reglagesPartages = () => { const r = Object.assign({}, D.reglages); for (const k of REGLAGES_LOCAUX) delete r[k]; return r; };
+function cartePartage() {
+  const m = { "config/reglages": reglagesPartages() };
+  for (const c of COLS_PARTAGE) for (const x of D[c] || []) if (x && ID_OK.test(String(x.id || ""))) m[c + "/" + x.id] = x;
+  return m;
+}
+/* Repère ce qui a changé sur ce téléphone depuis la dernière synchronisation, avec l'heure du changement */
+function noterChangements() {
+  if (!PT) return;
+  const m = cartePartage(), now = Date.now(), A = PT.attente;
+  for (const k in m) {
+    const h = empreinteTexte(stable(m[k]));
+    if (PT.base[k] === h) { delete A[k]; continue; }
+    if (!A[k] || A[k].h !== h) A[k] = { t: now, h };
+  }
+  for (const k in PT.base) if (!(k in m) && !(A[k] && A[k].del)) A[k] = { t: now, del: 1 };
+  for (const k in A) if (!(k in m) && !(k in PT.base)) delete A[k];
+  ecrirePartage();
+}
+const b64 = { enc: u => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }, dec: t => Uint8Array.from(atob(t), c => c.charCodeAt(0)) };
+const clesCache = {};
+async function clesPartage(code) {
+  const c = normCode(code); if (clesCache[c]) return clesCache[c];
+  const dig = async t => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+  const aes = await crypto.subtle.importKey("raw", await dig("cle:" + c), "AES-GCM", false, ["encrypt", "decrypt"]);
+  return (clesCache[c] = { salle: hex(await dig("salle:" + c)), auth: hex(await dig("auth:" + c)), aes });
+}
+async function chiffrer(k, o) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k.aes, new TextEncoder().encode(JSON.stringify(o))));
+  const u = new Uint8Array(12 + ct.length); u.set(iv); u.set(ct, 12); return b64.enc(u);
+}
+async function dechiffrer(k, v) {
+  const u = b64.dec(v);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12) }, k.aes, u.subarray(12))));
+}
+async function appelPartage(chemin, corps) {
+  const r = await fetch(URL_PARTAGE + "/" + chemin, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.erreur || "HTTP " + r.status); e.statut = r.status; e.inconnu = !!j.inconnu; throw e; }
+  return j;
+}
+function placerLocal(k, v) {
+  const i = k.indexOf("/"), col = k.slice(0, i), id = k.slice(i + 1);
+  if (k === "config/reglages") { const loc = {}; for (const c of REGLAGES_LOCAUX) if (c in D.reglages) loc[c] = D.reglages[c]; D.reglages = Object.assign(vide().reglages, v, loc); return; }
+  if (!COLS_PARTAGE.includes(col)) return;
+  const arr = D[col] || (D[col] = []), n = arr.findIndex(x => x && String(x.id) === id);
+  if (v === null) { if (n >= 0) arr.splice(n, 1); } else if (n >= 0) arr[n] = v; else arr.push(v);
+}
+var ptEnCours = false, ptRelancer = false, ptMinut = null, ptDernierEssai = 0, ptRendre = false;
+function planifierPartage(ms) { if (!PT || PT.perdu) return; clearTimeout(ptMinut); ptMinut = setTimeout(() => syncPartage(), ms ?? 1500); }
+/* Envoie les changements de ce téléphone et reçoit ceux des autres. Renvoie true si tout s'est bien passé. */
+async function syncPartage(opts = {}) {
+  if (!PT || !URL_PARTAGE || NUAGE || (PT.perdu && !opts.creer)) return false;
+  if (ptEnCours) { ptRelancer = true; return false; }
+  noterChangements();
+  if (navigator.onLine === false) { etat("⚠ Hors ligne : les changements partiront plus tard"); return false; }
+  ptEnCours = true; ptDernierEssai = Date.now(); etat("⟳ Synchronisation…");
+  const moi = PT;
+  try {
+    const k = await clesPartage(moi.code);
+    let creer = !!opts.creer, tour = 0, encore = true, recu = false;
+    while (encore && tour++ < 60) {
+      const m = cartePartage(), envoi = []; let taille = 0;
+      for (const [key, a] of Object.entries(moi.attente)) {
+        if (taille > 1500000) break;
+        if (!a.del && !(key in m)) continue;
+        const v = a.del ? "" : await chiffrer(k, m[key]);
+        envoi.push({ k: key, t: a.t, del: a.del ? 1 : 0, v, h: a.h }); taille += v.length + 60;
+      }
+      const j = await appelPartage("sync", { salle: k.salle, auth: k.auth, creer, depuis: moi.seq || 0, appareil: moi.appareil, changes: envoi.map(c => ({ k: c.k, t: c.t, del: c.del, v: c.v })) });
+      if (PT !== moi) return false;
+      creer = false;
+      for (const c of envoi) {
+        const a = moi.attente[c.k];
+        if (c.del) delete moi.base[c.k]; else moi.base[c.k] = c.h;
+        if (a && (c.del ? a.del : a.h === c.h)) delete moi.attente[c.k];
+      }
+      for (const r of j.rows || []) {
+        if (moi.attente[r.k]) continue; /* changement fait ici pendant l'envoi : il partira au tour suivant */
+        if (r.del) { placerLocal(r.k, null); delete moi.base[r.k]; recu = true; continue; }
+        let v; try { v = await dechiffrer(k, r.v); } catch (e) { continue; }
+        const h = empreinteTexte(stable(v)), cur = cartePartage()[r.k];
+        if (!cur || empreinteTexte(stable(cur)) !== h) { placerLocal(r.k, v); recu = true; }
+        moi.base[r.k] = r.k === "config/reglages" ? empreinteTexte(stable(reglagesPartages())) : h;
+      }
+      moi.seq = j.seq;
+      encore = !!j.encore || (envoi.length > 0 && Object.keys(moi.attente).length > 0);
+      ecrirePartage();
+    }
+    moi.dernier = Date.now(); delete moi.perdu; ecrirePartage();
+    if (recu) {
+      nettoyerArgent(D);
+      try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
+      initAbo();
+      if (ouvert && !sessionValide()) { verrouiller(); toast("Votre compte a été modifié sur un autre téléphone. Reconnectez-vous."); }
+      else if (dlg.open) ptRendre = true; else rendre();
+    } else if (onglet === "reglages" && !dlg.open) rendre();
+    etat("⇅ Synchronisé");
+    return true;
+  } catch (e) {
+    if (e.statut === 404 && e.inconnu && PT === moi) { moi.perdu = true; ecrirePartage(); etat("⚠ Partage arrêté"); toast("Le code de partage a changé ou le partage a été supprimé. Demandez le nouveau code à l'administrateur."); if (!dlg.open) rendre(); }
+    else if (e.statut === 403) { etat("⚠ Code de partage refusé"); }
+    else if (e.statut) { etat("⚠ Partage indisponible pour l'instant"); console.warn(e); }
+    else etat("⚠ Hors ligne : les changements partiront plus tard");
+    if (opts.creer || opts.signaler) throw e;
+    return false;
+  } finally {
+    ptEnCours = false;
+    if (ptRelancer) { ptRelancer = false; planifierPartage(300); }
+  }
+}
+dlg.addEventListener("close", () => { if (ptRendre) { ptRendre = false; setTimeout(rendre, 0); } });
+window.addEventListener("online", () => planifierPartage(500));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - ptDernierEssai > 20000) planifierPartage(300); });
+setInterval(() => { if (PT && document.visibilityState !== "hidden" && Date.now() - ptDernierEssai > 100000) syncPartage(); }, 120000);
+
+/* Utilisateurs de l'établissement (partagés entre les téléphones) */
+const ROLES = { admin: "Administrateur", personnel: "Personnel" };
+function compteDansListe(c, role) {
+  if (!c) return;
+  D.utilisateurs = D.utilisateurs || [];
+  if (D.utilisateurs.some(u => u.hash === c.hash)) return;
+  D.utilisateurs.push({ id: uid(), user: c.user, sel: c.sel, iter: c.iter, hash: c.hash, role });
+}
+function messagePartage(e) {
+  return e && e.statut ? (e.message || "Le partage a rencontré un problème. Réessayez plus tard.") : "Pas de connexion internet. Réessayez quand le téléphone est connecté.";
+}
+async function creerPartage(code) {
+  const ancien = PT;
+  PT = { code, seq: 0, base: {}, attente: {}, appareil: (ancien && ancien.appareil) || uid() };
+  if (!(D.utilisateurs || []).length) compteDansListe(utilisateurCourant() || lireCompte(), "admin");
+  try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
+  ecrirePartage();
+  try { await syncPartage({ creer: true }); }
+  catch (e) { PT = ancien; ecrirePartage(); throw e; }
+  return ancien;
+}
+function dlgCode(titre) {
+  const c = afficherCode(PT.code);
+  ouvrir(`<h3>${esc(T(titre))}</h3><p>${T("Donnez ce code seulement aux personnes de votre établissement. Sur leur téléphone : Réglages, « Rejoindre avec un code ».")}</p>
+  <p class="codePartage notr">${esc(c)}</p>
+  <p class="muted">${T("Notez-le dans un endroit sûr : avec ce code, on peut voir et modifier le stock de l'établissement.")}</p>`, () => true);
+  pied(`<button type="button" data-act="ptCopier">${T("Copier le code")}</button><button type="submit" class="pri">${T("Fermer")}</button>`);
+}
+function dlgRejoindre() {
+  const aDesDonnees = D.articles.length || D.lots.length || D.equipements.length;
+  ouvrir(`<h3>${T("Rejoindre le partage de l'établissement")}</h3>${zoneErr}
+  <label><span>${T("Code de partage")}</span><input name="code" class="notr" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>
+  ${aDesDonnees ? `<fieldset class="choixPartage"><label><input type="radio" name="mode" value="remplacer" checked> ${T("Remplacer les données de ce téléphone par celles de l'établissement (conseillé)")}</label>
+  <label><input type="radio" name="mode" value="ajouter"> ${T("Ajouter les données de ce téléphone à celles de l'établissement")}</label></fieldset>` : ""}`, () => false);
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnRejoindre">${T("Rejoindre")}</button>`);
+  $("#btnRejoindre").addEventListener("click", async ev => {
+    const e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    const code = normCode(dlgForm.elements.code.value), mode = (dlgForm.querySelector("input[name=mode]:checked") || {}).value || "remplacer";
+    if (code.length !== 20) return e("Le code de partage compte 20 lettres et chiffres. Vérifiez-le.");
+    ev.target.disabled = true;
+    try {
+      const k = await clesPartage(code);
+      await appelPartage("sync", { salle: k.salle, auth: k.auth, depuis: 1e15, changes: [] });
+    } catch (er) { ev.target.disabled = false; return e(er.inconnu ? "Ce code de partage n'existe pas. Vérifiez-le auprès de l'administrateur." : messagePartage(er)); }
+    if (mode === "remplacer") { const r = D.reglages, loc = {}; for (const c of REGLAGES_LOCAUX) if (c in r) loc[c] = r[c]; D = vide(); Object.assign(D.reglages, loc); }
+    if (!D.utilisateurs) D.utilisateurs = [];
+    PT = { code, seq: 0, base: {}, attente: {}, appareil: (PT && PT.appareil) || uid() };
+    compteDansListe(utilisateurCourant() || lireCompte(), "personnel");
+    try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (er) { }
+    ecrirePartage(); fermer(); rendre();
+    toast("Téléphone relié au partage. Réception des données…");
+    syncPartage();
+  });
+}
+function dlgUtilisateur(u) {
+  ouvrir(`<h3>${T(u ? "Nouveau mot de passe" : "Ajouter un utilisateur")}</h3>${zoneErr}
+  ${u ? `<p><b class="notr">${esc(u.user)}</b></p>` : `<label><span>Nom d'utilisateur</span><input name="user" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>`}
+  <div class="f2"><label><span>Mot de passe</span><input name="mdp" type="password" required autocomplete="new-password"></label>
+  <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label></div>
+  ${u ? "" : `<label><span>${T("Rôle")}</span><select name="role"><option value="personnel">${T(ROLES.personnel)}</option><option value="admin">${T(ROLES.admin)}</option></select></label>
+  <p class="muted">${T("Personnel : travaille sur le stock. Administrateur : voit aussi le code de partage, gère les utilisateurs et peut tout effacer.")}</p>`}`, () => false);
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnUtil">Enregistrer</button>`);
+  $("#btnUtil").addEventListener("click", async () => {
+    const g = n => (dlgForm.elements[n] || {}).value || "", e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    const user = u ? u.user : g("user").trim(), mdp = g("mdp");
+    if (user.length < 3) return e("Le nom d'utilisateur doit compter au moins 3 caractères.");
+    if (mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
+    if (mdp !== g("mdp2")) return e("Les deux mots de passe ne sont pas identiques.");
+    if (!u && D.utilisateurs.some(x => x.user.toLowerCase() === user.toLowerCase())) return e("Ce nom d'utilisateur existe déjà.");
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, hash = await empreinte(mdp, sel, iter);
+    if (u) Object.assign(u, { sel, iter, hash }); else D.utilisateurs.push({ id: uid(), user, sel, iter, hash, role: g("role") === "admin" ? "admin" : "personnel" });
+    fermer(); sauver(); rendre(); toast(u ? "Mot de passe modifié." : "Utilisateur ajouté.");
+  });
+}
+function blocPartage() {
+  if (!URL_PARTAGE || NUAGE) return "";
+  const adm = estAdmin();
+  if (!PT) return `<h3>${T("Partager entre téléphones")}</h3><div class="card" style="max-width:720px">
+  <p style="margin-top:0">${T("Plusieurs personnes de l'établissement voient et mettent à jour le même stock, chacune sur son téléphone. Sans internet, l'application marche comme d'habitude : les changements partent quand la connexion revient.")}</p>
+  <div class="bar" style="margin:0">${adm ? `<button class="pri" data-act="ptCreer">${T("🔗 Créer le partage")}</button>` : ""}<button data-act="ptRejoindre">${T("Rejoindre avec un code")}</button></div>
+  <p class="muted" style="margin-bottom:0">${T("Les données partent chiffrées : seuls les téléphones qui ont le code peuvent les lire.")}</p></div>`;
+  const util = adm ? `<h4>${T("Utilisateurs de l'établissement")}</h4>
+  <p class="muted" style="margin-top:0">${T("Chaque personne se connecte avec son nom et son mot de passe, sur n'importe quel téléphone du partage.")}</p>
+  <div class="tablewrap"><table><tbody>${(D.utilisateurs || []).map(u => `<tr><td class="notr"><b>${esc(u.user)}</b></td><td>${T(ROLES[u.role] || ROLES.personnel)}</td><td class="acts"><button class="sm" data-act="ptRole" data-id="${esc(u.id)}">${T(u.role === "admin" ? "Mettre en personnel" : "Mettre en administrateur")}</button><button class="sm" data-act="ptMdp" data-id="${esc(u.id)}">${T("Nouveau mot de passe")}</button><button class="sm" data-act="ptRetirer" data-id="${esc(u.id)}">${T("Retirer")}</button></td></tr>`).join("")}</tbody></table></div>
+  <button data-act="ptAjouter">${T("+ Ajouter un utilisateur")}</button>` : `<p class="muted">${T("Votre rôle : {r}.", { r: T(ROLES[role()] || ROLES.personnel) })}</p>`;
+  return `<h3>${T("Partager entre téléphones")}</h3><div class="card" style="max-width:720px">
+  ${PT.perdu ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${T("Le code de partage a changé ou le partage a été supprimé. Demandez le nouveau code à l'administrateur.")}</div>`
+    : `<p style="margin-top:0">${T("✓ Partage actif.")} ${PT.dernier ? T("Dernière synchronisation : {d}.", { d: new Date(PT.dernier).toLocaleString(LANGUES[LANGUE]?.[1] || "fr") }) : T("Pas encore synchronisé.")} ${Object.keys(PT.attente).length ? T("{n} changements attendent la connexion.", { n: Object.keys(PT.attente).length }) : ""}</p>`}
+  ${adm && !PT.perdu ? `<p>${T("Code de partage :")} <b class="codePartage notr">${esc(afficherCode(PT.code))}</b></p>` : ""}
+  <div class="bar">${PT.perdu ? `<button class="pri" data-act="ptRejoindre">${T("Rejoindre avec un code")}</button>` : `<button class="pri" data-act="ptSync">${T("⇅ Synchroniser maintenant")}</button>`}${adm && !PT.perdu ? `<button data-act="ptCopier">${T("Copier le code")}</button><button data-act="ptChanger">${T("Changer le code")}</button>` : ""}<button data-act="ptQuitter">${T("Arrêter le partage sur ce téléphone")}</button></div>
+  ${util}</div>`;
+}
+const actionsPartage = {
+  ptCreer: () => confirmer(T("Créer le partage de l'établissement ? Un code secret sera créé : donnez-le seulement aux personnes de votre établissement. Les données de ce téléphone partiront, chiffrées, sur le serveur de l'APSA."), () => {
+    setTimeout(async () => {
+      try { await creerPartage(nouveauCode()); rendre(); dlgCode("Partage créé"); }
+      catch (e) { rendre(); toast(messagePartage(e)); }
+    }, 0);
+  }),
+  ptRejoindre: () => dlgRejoindre(),
+  ptSync: async () => { try { await syncPartage({ signaler: true }); toast("Synchronisé."); } catch (e) { toast(messagePartage(e)); } },
+  ptCopier: () => { const c = afficherCode(PT.code); navigator.clipboard?.writeText(c).then(() => toast("Code copié."), () => toast(c)) ?? toast(c); },
+  ptChanger: () => confirmer(T("Changer le code de partage ? Les autres téléphones devront entrer le nouveau code. À faire si un téléphone est perdu ou si une personne quitte l'établissement."), () => {
+    setTimeout(async () => {
+      const ancien = PT;
+      try {
+        await creerPartage(nouveauCode());
+        try { const k = await clesPartage(ancien.code); await appelPartage("suppr", { salle: k.salle, auth: k.auth }); } catch (e) { console.warn(e); }
+        rendre(); dlgCode("Nouveau code de partage");
+      } catch (e) { rendre(); toast(messagePartage(e)); }
+    }, 0);
+  }),
+  ptQuitter: () => confirmer(T("Arrêter le partage sur ce téléphone ? Les données restent ici et sur les autres téléphones, mais ne seront plus mises à jour ici."), () => { PT = null; ecrirePartage(); etat(""); toast("Partage arrêté sur ce téléphone."); }),
+  ptAjouter: () => dlgUtilisateur(),
+  ptMdp: id => { const u = (D.utilisateurs || []).find(x => x.id === id); if (u) dlgUtilisateur(u); },
+  ptRole: id => {
+    const u = D.utilisateurs.find(x => x.id === id); if (!u) return;
+    if (u.role === "admin" && D.utilisateurs.filter(x => x.role === "admin").length < 2) return toast("Il faut garder au moins un administrateur.");
+    u.role = u.role === "admin" ? "personnel" : "admin"; sauver(); rendre();
+  },
+  ptRetirer: id => {
+    const u = D.utilisateurs.find(x => x.id === id); if (!u) return;
+    if (u.role === "admin" && D.utilisateurs.filter(x => x.role === "admin").length < 2) return toast("Il faut garder au moins un administrateur.");
+    if (u.hash === sessionCourante()) return toast("Vous ne pouvez pas retirer votre propre compte.");
+    confirmer(T("Retirer {u} ? Cette personne ne pourra plus se connecter sur les téléphones du partage.", { u: u.user }), () => { D.utilisateurs = D.utilisateurs.filter(x => x.id !== id); });
+  },
+};
+const ACTIONS_ADMIN = new Set(["ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
 initAbo();
 rendre();
 demarrerNuage();
+if (PT) planifierPartage(800);
 try { if (!localStorage.getItem(CLE_ACCUEIL)) ouvrirAccueil(); } catch (e) { }
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();

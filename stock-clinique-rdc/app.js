@@ -12,6 +12,7 @@
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockCliniqueRDC.v1";
+const CLE_PARTAGE = "stockCliniqueRDC.partage"; /* partage entre téléphones : code, état de synchronisation */
 const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
 const CLINIQUE_DEFAUT = "Stock Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité",
@@ -61,7 +62,7 @@ function vide() {
   return {
     version: 1,
     reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [],
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [],
   };
 }
 /* L'application ne garde aucun montant d'argent : les anciens prix, coûts et
@@ -78,6 +79,10 @@ function nettoyerArgent(d) {
   return change;
 }
 let D = charger();
+let PT = lirePartage();
+function lirePartage() {
+  try { const p = JSON.parse(localStorage.getItem(CLE_PARTAGE) || "null"); return p && typeof p.code === "string" && p.code.length === 20 ? Object.assign({ seq: 0, base: {}, attente: {} }, p) : null; } catch (e) { return null; }
+}
 function charger() {
   try {
     const t = localStorage.getItem(CLE);
@@ -99,6 +104,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(D)); }
   catch (e) { if (!NUAGE) toast("⚠ Impossible d'enregistrer : mémoire du navigateur pleine ou bloquée. Faites une sauvegarde."); }
   if (NUAGE) planifierSync();
+  if (PT) planifierPartage();
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -247,7 +253,24 @@ function bilanEquip(e) {
 const CLE_COMPTE = "stockCliniqueRDC.compte", CLE_SESSION = "stockCliniqueRDC.session";
 const DELAI_VERROU = 30 * 60 * 1000; /* verrouillage après 30 min sans activité */
 const lireCompte = () => { try { const c = JSON.parse(localStorage.getItem(CLE_COMPTE) || "null"); return c && c.user && c.hash ? c : null; } catch (e) { return null; } };
-let ouvert = !!lireCompte() && (() => { try { return sessionStorage.getItem(CLE_SESSION) === lireCompte().hash; } catch (e) { return false; } })();
+/* Avec le partage, chaque personne de l'établissement a son compte (liste D.utilisateurs, partagée
+   entre les téléphones) ; le compte de ce téléphone y figure aussi. Sans partage, seul le compte du téléphone compte. */
+let sessionMem = ""; /* au cas où le navigateur refuse sessionStorage (fichier ouvert d'un double-clic) */
+function sessionCourante() { try { return sessionStorage.getItem(CLE_SESSION) || sessionMem; } catch (e) { return sessionMem; } }
+function noterSession(h) { sessionMem = h; try { sessionStorage.setItem(CLE_SESSION, h); } catch (e) { } }
+const avecUtilisateurs = () => !!(PT && D.utilisateurs && D.utilisateurs.length);
+function sessionValide() {
+  const h = sessionCourante(); if (!h) return false;
+  if (avecUtilisateurs()) return D.utilisateurs.some(u => u.hash === h);
+  const c = lireCompte(); return !!c && c.hash === h;
+}
+function utilisateurCourant() {
+  const h = sessionCourante(), c = lireCompte();
+  return (avecUtilisateurs() && D.utilisateurs.find(u => u.hash === h)) || (c && c.hash === h ? c : null);
+}
+function role() { if (!avecUtilisateurs()) return "admin"; const u = D.utilisateurs.find(x => x.hash === sessionCourante()); return u ? u.role : "personnel"; }
+const estAdmin = () => role() === "admin";
+let ouvert = sessionValide();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 async function empreinte(mdp, sel, iter) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp), "PBKDF2", false, ["deriveBits"]);
@@ -259,13 +282,17 @@ async function enregistrerCompte(user, mdp) {
   localStorage.setItem(CLE_COMPTE, JSON.stringify(c));
   return c;
 }
+async function verifierContre(c, mdp) { return !!c && await empreinte(mdp, c.sel, c.iter || 150000) === c.hash; }
+/* Renvoie le compte qui correspond (administrateurs d'abord), ou null */
 async function verifier(user, mdp) {
-  const c = lireCompte(); if (!c) return false;
-  return c.user.toLowerCase() === user.trim().toLowerCase() && await empreinte(mdp, c.sel, c.iter) === c.hash;
+  const n = user.trim().toLowerCase(), c = lireCompte();
+  const liste = avecUtilisateurs() ? D.utilisateurs.slice().sort((a, b) => (a.role === "admin" ? 0 : 1) - (b.role === "admin" ? 0 : 1)) : (c ? [c] : []);
+  for (const u of liste) if (u.user && u.user.toLowerCase() === n && await verifierContre(u, mdp)) return u;
+  return null;
 }
-function ouvrirSession(c) { ouvert = true; try { sessionStorage.setItem(CLE_SESSION, c.hash); } catch (e) { } activite(); rendre(); }
+function ouvrirSession(c) { ouvert = true; noterSession(c.hash); activite(); rendre(); }
 function verrouiller() {
-  ouvert = false; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
+  ouvert = false; sessionMem = ""; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
   if (dlg.open) { surValider = null; dlg.close(); }
   rendre(); window.scrollTo(0, 0);
 }
@@ -344,7 +371,7 @@ function rendre() {
   { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
   nav();
   document.body.classList.toggle("verrouille", !ouvert);
-  const f = !ouvert ? (lireCompte() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
+  const f = !ouvert ? (lireCompte() || avecUtilisateurs() ? VUES.connexion : VUES.creerCompte) : (VUES[onglet] || VUES.accueil);
   $("#vue").innerHTML = (ouvert ? banniereAbo() : "") + f();
   traduire($("#tabs")); traduire($("#vue"));
   if (dernierEtat) { const z = $("#etatSync"); if (z) z.textContent = T(dernierEtat); }
@@ -393,7 +420,7 @@ VUES.accueil = () => {
   const urg = act.filter(x => x.s.c === "r" || x.s.c === "x" || x.s.c === "o").sort((a, b) => a.s.j - b.s.j).slice(0, 12);
   const debut = !D.articles.length && !D.equipements.length;
   const maint = maintenancesAProche();
-  const ds = D.reglages.derniereSauvegarde, rappelSauv = !NUAGE && !debut && (!ds || ecartJours(ds, aujourdhui()) > 7);
+  const ds = D.reglages.derniereSauvegarde, rappelSauv = !NUAGE && !PT && !debut && (!ds || ecartJours(ds, aujourdhui()) > 7);
   return `
   <h2>Tableau de bord</h2>
   <p class="sub">Vue d'ensemble du stock et des péremptions.</p>
@@ -787,9 +814,10 @@ VUES.reglages = () => {
   </div>
   ${blocAbo()}
   <h3>Compte</h3>
-  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc(lireCompte()?.user || "") })}</p>
+  <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc((utilisateurCourant() || lireCompte())?.user || "") })}</p>
   <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div>
   <p class="muted" style="margin-bottom:0">Version : ${esc(VERSION_APP)}</p></div>
+  ${blocPartage()}
   ${ABO.fournisseur ? `<h3>${T("À propos")}</h3><div class="card" style="max-width:720px">${htmlCredit()}<p class="muted" style="margin-bottom:0">${T("Assistance, abonnement et code d'activation : écrivez sur WhatsApp au numéro ci-dessus.")}</p></div>` : ""}
   <h3>Langue</h3>
   <div class="card" style="max-width:720px"><div class="bar" style="margin:0">${choixLangues("langue", LANGUE)}</div></div>
@@ -798,7 +826,7 @@ VUES.reglages = () => {
   <button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button></div>
   <h3>Sauvegarde</h3>
   <div class="card" style="max-width:720px">
-    ${NUAGE ? `<p style="margin-top:0">${T("Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.")}</p>`
+    ${PT && !NUAGE ? `<p style="margin-top:0">${T("Les données sont <b>partagées entre les téléphones de l'établissement</b> et gardées en ligne, chiffrées. Téléchargez quand même une sauvegarde de temps en temps.")}</p>` : NUAGE ? `<p style="margin-top:0">${T("Les données sont enregistrées <b>en ligne</b> : on retrouve les mêmes données sur l'ordinateur et sur le téléphone en ouvrant ce même lien. Téléchargez quand même une sauvegarde de temps en temps.")}</p>`
     : `<p style="margin-top:0">${T("Les données sont enregistrées <b>sur cet appareil uniquement</b> ({n} Ko). Faites une sauvegarde régulière : elle permet aussi de transférer les données d'un ordinateur à un téléphone (ou l'inverse) en ouvrant le fichier avec « Restaurer ».", { n: fmtN(taille / 1024) })}</p>`}
     <div class="bar"><button class="pri" data-act="sauvegarder">Télécharger une sauvegarde</button><button data-act="restaurer">Restaurer une sauvegarde…</button></div>
     <p class="muted">${T("{a} articles · {l} entrées (lots) · {s} sorties · {e} équipements · {u} enregistrements d'actes", { a: D.articles.length, l: D.lots.length, s: D.sorties.length, e: D.equipements.length, u: D.utilisations.length })}</p>
@@ -1803,16 +1831,21 @@ document.addEventListener("click", ev => {
     installer: () => installer(),
     deconnexion: () => verrouiller(),
     changerMdp: () => formMdp(),
-    mdpOublie: () => NUAGE ? confirmer(T("Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?"), () => {
+    mdpOublie: () => PT ? confirmer(T("Un administrateur de l'établissement peut vous donner un nouveau mot de passe (Réglages, sur son téléphone). Sinon, ce téléphone quitte le partage et son compte et ses données sont effacés ici, sans toucher aux autres téléphones. Continuer ?"), () => {
+      try { localStorage.removeItem(CLE_COMPTE); localStorage.removeItem(CLE); } catch (e) { }
+      PT = null; ecrirePartage(); const r = D.reglages; D = vide(); D.reglages = r; toast("Compte effacé. Créez un nouveau compte.");
+    }) : NUAGE ? confirmer(T("Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?"), () => {
       try { localStorage.removeItem(CLE_COMPTE); } catch (e) { }
       toast("Compte supprimé. Créez un nouveau compte.");
     }) : confirmer(T("Sans le mot de passe, l'application ne peut pas être ouverte. La seule solution est d'effacer le compte ET toutes les données de cet appareil, puis de créer un nouveau compte (vous pourrez ensuite restaurer une sauvegarde). Continuer ?"), () => {
       try { localStorage.removeItem(CLE_COMPTE); localStorage.removeItem(CLE); } catch (e) { }
       const r = D.reglages; D = vide(); D.reglages = r; toast("Compte et données effacés. Créez un nouveau compte.");
     }),
-    toutEffacer: () => confirmer(T("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant."), () => { const r = D.reglages; D = vide(); D.reglages = r; toast("Données effacées."); }),
+    toutEffacer: () => confirmer(T("Effacer TOUTES les données (articles, lots, sorties, équipements) de cet appareil ? Pensez à télécharger une sauvegarde avant.") + (PT ? " " + T("Avec le partage, elles seront aussi effacées sur les autres téléphones.") : ""), () => { const r = D.reglages, us = D.utilisateurs; D = vide(); D.reglages = r; D.utilisateurs = us || []; toast("Données effacées."); }),
   };
+  if (ACTIONS_ADMIN.has(act) && !estAdmin()) return toast("Réservé à un administrateur de l'établissement.");
   if (actions[act]) { ev.preventDefault(); actions[act](); }
+  else if (actionsPartage[act]) { ev.preventDefault(); actionsPartage[act](id); }
 });
 document.addEventListener("input", ev => {
   const f = ev.target.dataset?.f; if (!f) return;
@@ -1837,7 +1870,7 @@ document.addEventListener("submit", async ev => {
       if (mdp !== String(f.get("mdp2") || "")) return err("Les deux mots de passe ne sont pas identiques.");
       ouvrirSession(await enregistrerCompte(user, mdp)); toast("Compte créé. Bienvenue !");
     } else {
-      if (await verifier(user, mdp)) { ouvrirSession(lireCompte()); return; }
+      const u = await verifier(user, mdp); if (u) { ouvrirSession(u); return; }
       await new Promise(r => setTimeout(r, 800));
       err("Nom d'utilisateur ou mot de passe incorrect.");
       ev.target.elements.mdp.value = ""; ev.target.elements.mdp.focus();
@@ -1845,7 +1878,7 @@ document.addEventListener("submit", async ev => {
   } finally { btn.disabled = false; }
 });
 function formMdp() {
-  const c = lireCompte();
+  const c = utilisateurCourant() || lireCompte();
   ouvrir(`<h3>Changer le nom ou le mot de passe</h3>${zoneErr}
   <label><span>Mot de passe actuel *</span><input name="ancien" type="password" required autocomplete="current-password"></label>
   <label><span>Nom d'utilisateur *</span><input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(c?.user)}"></label>
@@ -1854,12 +1887,16 @@ function formMdp() {
   pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnMdp">Enregistrer</button>`);
   $("#btnMdp").addEventListener("click", async () => {
     const g = n => dlgForm.elements[n].value, v = { ancien: g("ancien"), user: g("user").trim(), mdp: g("mdp"), mdp2: g("mdp2") }, e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
-    if (!(await verifier(c.user, v.ancien))) return e("Le mot de passe actuel est incorrect.");
+    if (!(await verifierContre(c, v.ancien))) return e("Le mot de passe actuel est incorrect.");
     if (v.user.length < 3) return e("Le nom d'utilisateur doit compter au moins 3 caractères.");
     if (v.mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
     if (v.mdp !== v.mdp2) return e("Les deux mots de passe ne sont pas identiques.");
-    const n = await enregistrerCompte(v.user, v.mdp);
-    try { sessionStorage.setItem(CLE_SESSION, n.hash); } catch (er) { }
+    if (avecUtilisateurs() && v.user.toLowerCase() !== c.user.toLowerCase() && D.utilisateurs.some(x => x.hash !== c.hash && x.user.toLowerCase() === v.user.toLowerCase())) return e("Ce nom d'utilisateur existe déjà.");
+    const dev = lireCompte(), estDev = dev && dev.hash === c.hash, rec = (D.utilisateurs || []).find(x => x.hash === c.hash);
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, n = { user: v.user, sel, iter, hash: await empreinte(v.mdp, sel, iter) };
+    if (estDev || !avecUtilisateurs()) localStorage.setItem(CLE_COMPTE, JSON.stringify(n));
+    if (rec) { Object.assign(rec, n); sauver(); }
+    noterSession(n.hash);
     fermer(); rendre(); toast("Nom d'utilisateur et mot de passe modifiés.");
   });
 }
@@ -1880,13 +1917,15 @@ $("#fichierImport").addEventListener("change", async ev => {
     if (!d || !Array.isArray(d.articles) || !Array.isArray(d.lots)) throw new Error("format");
     confirmer(T("Remplacer les données actuelles par la sauvegarde « {f} » ({a} articles, {l} lots, {e} équipements) ?", { f: f.name, a: d.articles.length, l: d.lots.length, e: (d.equipements || []).length }), () => {
       const base = vide(); for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-      d.reglages = Object.assign(base.reglages, d.reglages || {}); nettoyerArgent(d); D = d; toast("Sauvegarde restaurée.");
+      d.reglages = Object.assign(base.reglages, d.reglages || {}); nettoyerArgent(d);
+      if (PT) d.utilisateurs = D.utilisateurs; /* avec le partage, les comptes de l'établissement restent ceux d'aujourd'hui */
+      D = d; toast("Sauvegarde restaurée.");
     });
   } catch (e) { toast("Ce fichier n'est pas une sauvegarde valide de Stock Clinique."); }
 });
 { const sl = $("#langue"); if (sl) { sl.innerHTML = Object.entries(LANGUES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(""); sl.value = LANGUE; sl.addEventListener("change", () => changerLangue(sl.value)); } }
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h) && h !== onglet) { onglet = h; rendre(); } });
-window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); rendre(); } });
+window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); rendre(); } if (e.key === CLE_PARTAGE) PT = lirePartage(); });
 
 /* ------------------------------------------------------------------ */
 /* Installation (PWA) : en 2 clics                                     */
@@ -2241,13 +2280,279 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+
+/* ------------------------------------------------------------------ */
+/* Partage entre les téléphones d'un même établissement                */
+/* ------------------------------------------------------------------ */
+/* Chaque téléphone garde toutes les données et marche sans internet. Dès qu'il y a
+   une connexion, il envoie ses changements au serveur de l'APSA et reçoit ceux des
+   autres. Les données partent chiffrées avec une clé tirée du code de partage : le
+   serveur ne peut pas les lire. Pour un même enregistrement modifié sur deux
+   téléphones, la modification la plus récente l'emporte ; les entrées et sorties
+   de stock sont des lignes séparées, elles s'additionnent. */
+const URL_PARTAGE = ABO.partage || (/^https:\/\//.test(ABO.site || "") ? ABO.site.replace(/\/+$/, "") + "/api/partage" : "");
+const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs"];
+const REGLAGES_LOCAUX = ["derniereSauvegarde", "paiementEnCours", "telMomo"];
+const ID_OK = /^[\w.-]{1,80}$/;
+const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function ecrirePartage() { try { if (PT) localStorage.setItem(CLE_PARTAGE, JSON.stringify(PT)); else localStorage.removeItem(CLE_PARTAGE); } catch (e) { } }
+const empreinteTexte = t => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+const normCode = t => String(t || "").toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, "").split("").filter(c => ALPHA.includes(c)).join("");
+const afficherCode = c => normCode(c).replace(/(.{5})(?=.)/g, "$1-");
+function nouveauCode() { return [...crypto.getRandomValues(new Uint8Array(20))].map(x => ALPHA[x & 31]).join(""); }
+const reglagesPartages = () => { const r = Object.assign({}, D.reglages); for (const k of REGLAGES_LOCAUX) delete r[k]; return r; };
+function cartePartage() {
+  const m = { "config/reglages": reglagesPartages() };
+  for (const c of COLS_PARTAGE) for (const x of D[c] || []) if (x && ID_OK.test(String(x.id || ""))) m[c + "/" + x.id] = x;
+  return m;
+}
+/* Repère ce qui a changé sur ce téléphone depuis la dernière synchronisation, avec l'heure du changement */
+function noterChangements() {
+  if (!PT) return;
+  const m = cartePartage(), now = Date.now(), A = PT.attente;
+  for (const k in m) {
+    const h = empreinteTexte(stable(m[k]));
+    if (PT.base[k] === h) { delete A[k]; continue; }
+    if (!A[k] || A[k].h !== h) A[k] = { t: now, h };
+  }
+  for (const k in PT.base) if (!(k in m) && !(A[k] && A[k].del)) A[k] = { t: now, del: 1 };
+  for (const k in A) if (!(k in m) && !(k in PT.base)) delete A[k];
+  ecrirePartage();
+}
+const b64 = { enc: u => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }, dec: t => Uint8Array.from(atob(t), c => c.charCodeAt(0)) };
+const clesCache = {};
+async function clesPartage(code) {
+  const c = normCode(code); if (clesCache[c]) return clesCache[c];
+  const dig = async t => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+  const aes = await crypto.subtle.importKey("raw", await dig("cle:" + c), "AES-GCM", false, ["encrypt", "decrypt"]);
+  return (clesCache[c] = { salle: hex(await dig("salle:" + c)), auth: hex(await dig("auth:" + c)), aes });
+}
+async function chiffrer(k, o) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k.aes, new TextEncoder().encode(JSON.stringify(o))));
+  const u = new Uint8Array(12 + ct.length); u.set(iv); u.set(ct, 12); return b64.enc(u);
+}
+async function dechiffrer(k, v) {
+  const u = b64.dec(v);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12) }, k.aes, u.subarray(12))));
+}
+async function appelPartage(chemin, corps) {
+  const r = await fetch(URL_PARTAGE + "/" + chemin, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.erreur || "HTTP " + r.status); e.statut = r.status; e.inconnu = !!j.inconnu; throw e; }
+  return j;
+}
+function placerLocal(k, v) {
+  const i = k.indexOf("/"), col = k.slice(0, i), id = k.slice(i + 1);
+  if (k === "config/reglages") { const loc = {}; for (const c of REGLAGES_LOCAUX) if (c in D.reglages) loc[c] = D.reglages[c]; D.reglages = Object.assign(vide().reglages, v, loc); return; }
+  if (!COLS_PARTAGE.includes(col)) return;
+  const arr = D[col] || (D[col] = []), n = arr.findIndex(x => x && String(x.id) === id);
+  if (v === null) { if (n >= 0) arr.splice(n, 1); } else if (n >= 0) arr[n] = v; else arr.push(v);
+}
+var ptEnCours = false, ptRelancer = false, ptMinut = null, ptDernierEssai = 0, ptRendre = false;
+function planifierPartage(ms) { if (!PT || PT.perdu) return; clearTimeout(ptMinut); ptMinut = setTimeout(() => syncPartage(), ms ?? 1500); }
+/* Envoie les changements de ce téléphone et reçoit ceux des autres. Renvoie true si tout s'est bien passé. */
+async function syncPartage(opts = {}) {
+  if (!PT || !URL_PARTAGE || NUAGE || (PT.perdu && !opts.creer)) return false;
+  if (ptEnCours) { ptRelancer = true; return false; }
+  noterChangements();
+  if (navigator.onLine === false) { etat("⚠ Hors ligne : les changements partiront plus tard"); return false; }
+  ptEnCours = true; ptDernierEssai = Date.now(); etat("⟳ Synchronisation…");
+  const moi = PT;
+  try {
+    const k = await clesPartage(moi.code);
+    let creer = !!opts.creer, tour = 0, encore = true, recu = false;
+    while (encore && tour++ < 60) {
+      const m = cartePartage(), envoi = []; let taille = 0;
+      for (const [key, a] of Object.entries(moi.attente)) {
+        if (taille > 1500000) break;
+        if (!a.del && !(key in m)) continue;
+        const v = a.del ? "" : await chiffrer(k, m[key]);
+        envoi.push({ k: key, t: a.t, del: a.del ? 1 : 0, v, h: a.h }); taille += v.length + 60;
+      }
+      const j = await appelPartage("sync", { salle: k.salle, auth: k.auth, creer, depuis: moi.seq || 0, appareil: moi.appareil, changes: envoi.map(c => ({ k: c.k, t: c.t, del: c.del, v: c.v })) });
+      if (PT !== moi) return false;
+      creer = false;
+      for (const c of envoi) {
+        const a = moi.attente[c.k];
+        if (c.del) delete moi.base[c.k]; else moi.base[c.k] = c.h;
+        if (a && (c.del ? a.del : a.h === c.h)) delete moi.attente[c.k];
+      }
+      for (const r of j.rows || []) {
+        if (moi.attente[r.k]) continue; /* changement fait ici pendant l'envoi : il partira au tour suivant */
+        if (r.del) { placerLocal(r.k, null); delete moi.base[r.k]; recu = true; continue; }
+        let v; try { v = await dechiffrer(k, r.v); } catch (e) { continue; }
+        const h = empreinteTexte(stable(v)), cur = cartePartage()[r.k];
+        if (!cur || empreinteTexte(stable(cur)) !== h) { placerLocal(r.k, v); recu = true; }
+        moi.base[r.k] = r.k === "config/reglages" ? empreinteTexte(stable(reglagesPartages())) : h;
+      }
+      moi.seq = j.seq;
+      encore = !!j.encore || (envoi.length > 0 && Object.keys(moi.attente).length > 0);
+      ecrirePartage();
+    }
+    moi.dernier = Date.now(); delete moi.perdu; ecrirePartage();
+    if (recu) {
+      nettoyerArgent(D);
+      try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
+      initAbo();
+      if (ouvert && !sessionValide()) { verrouiller(); toast("Votre compte a été modifié sur un autre téléphone. Reconnectez-vous."); }
+      else if (dlg.open) ptRendre = true; else rendre();
+    } else if (onglet === "reglages" && !dlg.open) rendre();
+    etat("⇅ Synchronisé");
+    return true;
+  } catch (e) {
+    if (e.statut === 404 && e.inconnu && PT === moi) { moi.perdu = true; ecrirePartage(); etat("⚠ Partage arrêté"); toast("Le code de partage a changé ou le partage a été supprimé. Demandez le nouveau code à l'administrateur."); if (!dlg.open) rendre(); }
+    else if (e.statut === 403) { etat("⚠ Code de partage refusé"); }
+    else if (e.statut) { etat("⚠ Partage indisponible pour l'instant"); console.warn(e); }
+    else etat("⚠ Hors ligne : les changements partiront plus tard");
+    if (opts.creer || opts.signaler) throw e;
+    return false;
+  } finally {
+    ptEnCours = false;
+    if (ptRelancer) { ptRelancer = false; planifierPartage(300); }
+  }
+}
+dlg.addEventListener("close", () => { if (ptRendre) { ptRendre = false; setTimeout(rendre, 0); } });
+window.addEventListener("online", () => planifierPartage(500));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - ptDernierEssai > 20000) planifierPartage(300); });
+setInterval(() => { if (PT && document.visibilityState !== "hidden" && Date.now() - ptDernierEssai > 100000) syncPartage(); }, 120000);
+
+/* Utilisateurs de l'établissement (partagés entre les téléphones) */
+const ROLES = { admin: "Administrateur", personnel: "Personnel" };
+function compteDansListe(c, role) {
+  if (!c) return;
+  D.utilisateurs = D.utilisateurs || [];
+  if (D.utilisateurs.some(u => u.hash === c.hash)) return;
+  D.utilisateurs.push({ id: uid(), user: c.user, sel: c.sel, iter: c.iter, hash: c.hash, role });
+}
+function messagePartage(e) {
+  return e && e.statut ? (e.message || "Le partage a rencontré un problème. Réessayez plus tard.") : "Pas de connexion internet. Réessayez quand le téléphone est connecté.";
+}
+async function creerPartage(code) {
+  const ancien = PT;
+  PT = { code, seq: 0, base: {}, attente: {}, appareil: (ancien && ancien.appareil) || uid() };
+  if (!(D.utilisateurs || []).length) compteDansListe(utilisateurCourant() || lireCompte(), "admin");
+  try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { }
+  ecrirePartage();
+  try { await syncPartage({ creer: true }); }
+  catch (e) { PT = ancien; ecrirePartage(); throw e; }
+  return ancien;
+}
+function dlgCode(titre) {
+  const c = afficherCode(PT.code);
+  ouvrir(`<h3>${esc(T(titre))}</h3><p>${T("Donnez ce code seulement aux personnes de votre établissement. Sur leur téléphone : Réglages, « Rejoindre avec un code ».")}</p>
+  <p class="codePartage notr">${esc(c)}</p>
+  <p class="muted">${T("Notez-le dans un endroit sûr : avec ce code, on peut voir et modifier le stock de l'établissement.")}</p>`, () => true);
+  pied(`<button type="button" data-act="ptCopier">${T("Copier le code")}</button><button type="submit" class="pri">${T("Fermer")}</button>`);
+}
+function dlgRejoindre() {
+  const aDesDonnees = D.articles.length || D.lots.length || D.equipements.length;
+  ouvrir(`<h3>${T("Rejoindre le partage de l'établissement")}</h3>${zoneErr}
+  <label><span>${T("Code de partage")}</span><input name="code" class="notr" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>
+  ${aDesDonnees ? `<fieldset class="choixPartage"><label><input type="radio" name="mode" value="remplacer" checked> ${T("Remplacer les données de ce téléphone par celles de l'établissement (conseillé)")}</label>
+  <label><input type="radio" name="mode" value="ajouter"> ${T("Ajouter les données de ce téléphone à celles de l'établissement")}</label></fieldset>` : ""}`, () => false);
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnRejoindre">${T("Rejoindre")}</button>`);
+  $("#btnRejoindre").addEventListener("click", async ev => {
+    const e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    const code = normCode(dlgForm.elements.code.value), mode = (dlgForm.querySelector("input[name=mode]:checked") || {}).value || "remplacer";
+    if (code.length !== 20) return e("Le code de partage compte 20 lettres et chiffres. Vérifiez-le.");
+    ev.target.disabled = true;
+    try {
+      const k = await clesPartage(code);
+      await appelPartage("sync", { salle: k.salle, auth: k.auth, depuis: 1e15, changes: [] });
+    } catch (er) { ev.target.disabled = false; return e(er.inconnu ? "Ce code de partage n'existe pas. Vérifiez-le auprès de l'administrateur." : messagePartage(er)); }
+    if (mode === "remplacer") { const r = D.reglages, loc = {}; for (const c of REGLAGES_LOCAUX) if (c in r) loc[c] = r[c]; D = vide(); Object.assign(D.reglages, loc); }
+    if (!D.utilisateurs) D.utilisateurs = [];
+    PT = { code, seq: 0, base: {}, attente: {}, appareil: (PT && PT.appareil) || uid() };
+    compteDansListe(utilisateurCourant() || lireCompte(), "personnel");
+    try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (er) { }
+    ecrirePartage(); fermer(); rendre();
+    toast("Téléphone relié au partage. Réception des données…");
+    syncPartage();
+  });
+}
+function dlgUtilisateur(u) {
+  ouvrir(`<h3>${T(u ? "Nouveau mot de passe" : "Ajouter un utilisateur")}</h3>${zoneErr}
+  ${u ? `<p><b class="notr">${esc(u.user)}</b></p>` : `<label><span>Nom d'utilisateur</span><input name="user" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>`}
+  <div class="f2"><label><span>Mot de passe</span><input name="mdp" type="password" required autocomplete="new-password"></label>
+  <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label></div>
+  ${u ? "" : `<label><span>${T("Rôle")}</span><select name="role"><option value="personnel">${T(ROLES.personnel)}</option><option value="admin">${T(ROLES.admin)}</option></select></label>
+  <p class="muted">${T("Personnel : travaille sur le stock. Administrateur : voit aussi le code de partage, gère les utilisateurs et peut tout effacer.")}</p>`}`, () => false);
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnUtil">Enregistrer</button>`);
+  $("#btnUtil").addEventListener("click", async () => {
+    const g = n => (dlgForm.elements[n] || {}).value || "", e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+    const user = u ? u.user : g("user").trim(), mdp = g("mdp");
+    if (user.length < 3) return e("Le nom d'utilisateur doit compter au moins 3 caractères.");
+    if (mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
+    if (mdp !== g("mdp2")) return e("Les deux mots de passe ne sont pas identiques.");
+    if (!u && D.utilisateurs.some(x => x.user.toLowerCase() === user.toLowerCase())) return e("Ce nom d'utilisateur existe déjà.");
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, hash = await empreinte(mdp, sel, iter);
+    if (u) Object.assign(u, { sel, iter, hash }); else D.utilisateurs.push({ id: uid(), user, sel, iter, hash, role: g("role") === "admin" ? "admin" : "personnel" });
+    fermer(); sauver(); rendre(); toast(u ? "Mot de passe modifié." : "Utilisateur ajouté.");
+  });
+}
+function blocPartage() {
+  if (!URL_PARTAGE || NUAGE) return "";
+  const adm = estAdmin();
+  if (!PT) return `<h3>${T("Partager entre téléphones")}</h3><div class="card" style="max-width:720px">
+  <p style="margin-top:0">${T("Plusieurs personnes de l'établissement voient et mettent à jour le même stock, chacune sur son téléphone. Sans internet, l'application marche comme d'habitude : les changements partent quand la connexion revient.")}</p>
+  <div class="bar" style="margin:0">${adm ? `<button class="pri" data-act="ptCreer">${T("🔗 Créer le partage")}</button>` : ""}<button data-act="ptRejoindre">${T("Rejoindre avec un code")}</button></div>
+  <p class="muted" style="margin-bottom:0">${T("Les données partent chiffrées : seuls les téléphones qui ont le code peuvent les lire.")}</p></div>`;
+  const util = adm ? `<h4>${T("Utilisateurs de l'établissement")}</h4>
+  <p class="muted" style="margin-top:0">${T("Chaque personne se connecte avec son nom et son mot de passe, sur n'importe quel téléphone du partage.")}</p>
+  <div class="tablewrap"><table><tbody>${(D.utilisateurs || []).map(u => `<tr><td class="notr"><b>${esc(u.user)}</b></td><td>${T(ROLES[u.role] || ROLES.personnel)}</td><td class="acts"><button class="sm" data-act="ptRole" data-id="${esc(u.id)}">${T(u.role === "admin" ? "Mettre en personnel" : "Mettre en administrateur")}</button><button class="sm" data-act="ptMdp" data-id="${esc(u.id)}">${T("Nouveau mot de passe")}</button><button class="sm" data-act="ptRetirer" data-id="${esc(u.id)}">${T("Retirer")}</button></td></tr>`).join("")}</tbody></table></div>
+  <button data-act="ptAjouter">${T("+ Ajouter un utilisateur")}</button>` : `<p class="muted">${T("Votre rôle : {r}.", { r: T(ROLES[role()] || ROLES.personnel) })}</p>`;
+  return `<h3>${T("Partager entre téléphones")}</h3><div class="card" style="max-width:720px">
+  ${PT.perdu ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${T("Le code de partage a changé ou le partage a été supprimé. Demandez le nouveau code à l'administrateur.")}</div>`
+    : `<p style="margin-top:0">${T("✓ Partage actif.")} ${PT.dernier ? T("Dernière synchronisation : {d}.", { d: new Date(PT.dernier).toLocaleString(LANGUES[LANGUE]?.[1] || "fr") }) : T("Pas encore synchronisé.")} ${Object.keys(PT.attente).length ? T("{n} changements attendent la connexion.", { n: Object.keys(PT.attente).length }) : ""}</p>`}
+  ${adm && !PT.perdu ? `<p>${T("Code de partage :")} <b class="codePartage notr">${esc(afficherCode(PT.code))}</b></p>` : ""}
+  <div class="bar">${PT.perdu ? `<button class="pri" data-act="ptRejoindre">${T("Rejoindre avec un code")}</button>` : `<button class="pri" data-act="ptSync">${T("⇅ Synchroniser maintenant")}</button>`}${adm && !PT.perdu ? `<button data-act="ptCopier">${T("Copier le code")}</button><button data-act="ptChanger">${T("Changer le code")}</button>` : ""}<button data-act="ptQuitter">${T("Arrêter le partage sur ce téléphone")}</button></div>
+  ${util}</div>`;
+}
+const actionsPartage = {
+  ptCreer: () => confirmer(T("Créer le partage de l'établissement ? Un code secret sera créé : donnez-le seulement aux personnes de votre établissement. Les données de ce téléphone partiront, chiffrées, sur le serveur de l'APSA."), () => {
+    setTimeout(async () => {
+      try { await creerPartage(nouveauCode()); rendre(); dlgCode("Partage créé"); }
+      catch (e) { rendre(); toast(messagePartage(e)); }
+    }, 0);
+  }),
+  ptRejoindre: () => dlgRejoindre(),
+  ptSync: async () => { try { await syncPartage({ signaler: true }); toast("Synchronisé."); } catch (e) { toast(messagePartage(e)); } },
+  ptCopier: () => { const c = afficherCode(PT.code); navigator.clipboard?.writeText(c).then(() => toast("Code copié."), () => toast(c)) ?? toast(c); },
+  ptChanger: () => confirmer(T("Changer le code de partage ? Les autres téléphones devront entrer le nouveau code. À faire si un téléphone est perdu ou si une personne quitte l'établissement."), () => {
+    setTimeout(async () => {
+      const ancien = PT;
+      try {
+        await creerPartage(nouveauCode());
+        try { const k = await clesPartage(ancien.code); await appelPartage("suppr", { salle: k.salle, auth: k.auth }); } catch (e) { console.warn(e); }
+        rendre(); dlgCode("Nouveau code de partage");
+      } catch (e) { rendre(); toast(messagePartage(e)); }
+    }, 0);
+  }),
+  ptQuitter: () => confirmer(T("Arrêter le partage sur ce téléphone ? Les données restent ici et sur les autres téléphones, mais ne seront plus mises à jour ici."), () => { PT = null; ecrirePartage(); etat(""); toast("Partage arrêté sur ce téléphone."); }),
+  ptAjouter: () => dlgUtilisateur(),
+  ptMdp: id => { const u = (D.utilisateurs || []).find(x => x.id === id); if (u) dlgUtilisateur(u); },
+  ptRole: id => {
+    const u = D.utilisateurs.find(x => x.id === id); if (!u) return;
+    if (u.role === "admin" && D.utilisateurs.filter(x => x.role === "admin").length < 2) return toast("Il faut garder au moins un administrateur.");
+    u.role = u.role === "admin" ? "personnel" : "admin"; sauver(); rendre();
+  },
+  ptRetirer: id => {
+    const u = D.utilisateurs.find(x => x.id === id); if (!u) return;
+    if (u.role === "admin" && D.utilisateurs.filter(x => x.role === "admin").length < 2) return toast("Il faut garder au moins un administrateur.");
+    if (u.hash === sessionCourante()) return toast("Vous ne pouvez pas retirer votre propre compte.");
+    confirmer(T("Retirer {u} ? Cette personne ne pourra plus se connecter sur les téléphones du partage.", { u: u.user }), () => { D.utilisateurs = D.utilisateurs.filter(x => x.id !== id); });
+  },
+};
+const ACTIONS_ADMIN = new Set(["ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
 initAbo();
 rendre();
 demarrerNuage();
+if (PT) planifierPartage(800);
 try { if (!localStorage.getItem(CLE_ACCUEIL)) ouvrirAccueil(); } catch (e) { }
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
