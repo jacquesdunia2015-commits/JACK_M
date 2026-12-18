@@ -13,7 +13,7 @@
 /* ------------------------------------------------------------------ */
 const CLE = "stockCliniqueRDC.v1";
 const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
-const CLINIQUE_DEFAUT = "Ma clinique";
+const CLINIQUE_DEFAUT = "Stock Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité",
   "Urgences", "Hospitalisation", "Pédiatrie", "Bloc opératoire", "Médecine interne", "Vaccination", "Autre"];
 /* Liste des services : ceux de base, puis ceux que la clinique a ajoutés avec « Autre », puis « Autre » */
@@ -274,6 +274,7 @@ function nav() {
   $("#tabs").innerHTML = ONGLETS.map(([k, t]) =>
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
+  majLogoEtab();
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
   $("#dateJour").textContent = dateLongue(new Date()) + " · RDC v2";
   $("#dateJour").title = "Version " + VERSION_APP;
@@ -284,6 +285,38 @@ function nav() {
 function aller(o) {
   onglet = o; if (location.hash !== "#" + o) { try { history.replaceState(null, "", "#" + o); } catch (e) { /* fichier ouvert d'un double-clic : certains navigateurs refusent, sans gêner l'application */ } }
   rendre(); $("#vue").focus({ preventScroll: true }); window.scrollTo(0, 0);
+}
+/* Logo de l'établissement : image enregistrée dans les réglages (data:image/…) */
+const logoEtab = () => { const l = D.reglages && D.reglages.logo; return typeof l === "string" && /^data:image\/(png|jpeg|webp|gif);base64,/.test(l) ? l : ""; };
+function majLogoEtab() {
+  const l = logoEtab(), im = $("#logoEtab");
+  if (im) { if (l) { if (im.getAttribute("src") !== l) im.src = l; im.hidden = false; } else { im.removeAttribute("src"); im.hidden = true; } }
+  const fav = $("#favicon"); if (fav) { if (!fav.dataset.base) fav.dataset.base = fav.getAttribute("href"); const h = l || fav.dataset.base; if (fav.getAttribute("href") !== h) { fav.setAttribute("href", h); fav.setAttribute("type", l ? l.slice(5, l.indexOf(";")) : "image/svg+xml"); } }
+}
+/* Envoi du logo : réduit à 400 px au plus (PNG, ou JPEG s'il reste lourd) pour ne pas remplir la mémoire */
+async function chargerLogo(f) {
+  if (!f) return;
+  if (!/^image\//.test(f.type || "")) return toast("Choisissez une image (PNG ou JPEG).");
+  if (f.size > 15 * 1024 * 1024) return toast("Image trop lourde (plus de 15 Mo).");
+  const url = URL.createObjectURL(f);
+  try {
+    const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const k = Math.min(1, 400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height);
+    let d = c.toDataURL("image/png");
+    if (d.length > 160000) { const c2 = document.createElement("canvas"); c2.width = c.width; c2.height = c.height; const y = c2.getContext("2d"); y.fillStyle = "#fff"; y.fillRect(0, 0, c2.width, c2.height); y.drawImage(c, 0, 0); d = c2.toDataURL("image/jpeg", 0.85); }
+    if (!/^data:image\/(png|jpeg);base64,/.test(d)) throw new Error("format");
+    D.reglages.logo = d; sauver(); preparerLogoDoc(); rendre(); toast("Logo enregistré : il s'affiche en haut et sur les documents.");
+  } catch (e) { toast("Cette image n'a pas pu être lue. Essayez une autre image (PNG ou JPEG)."); }
+  finally { URL.revokeObjectURL(url); }
+}
+/* Pas de logo : demande d'un logo gratuit à APSA (WhatsApp, sinon e-mail) */
+function demanderLogo() {
+  const n = D.reglages.clinique || "";
+  const msg = `Bonjour APSA, notre établissement n'a pas encore de logo. Pouvez-vous nous en faire un gratuitement pour Stock Clinique ?\nÉtablissement : ${n || "…"}\nVille : …`;
+  if (ABO.whatsapp) window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  else if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Logo gratuit pour Stock Clinique")}&body=${encodeURIComponent(msg)}`;
 }
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
 /* Logo complet de l'association APSA (intégré dans le fichier unique au moment de la fabrication) */
@@ -315,23 +348,30 @@ const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
   <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
+  ${pubAccroche()}
   ${boutonGuideDebutant()}
+  ${pubUtilite()}
   <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
   <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
   <form id="formCreerCompte">${champsCompte("", "new-password")}
   <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label>
   <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
   <button class="pri" type="submit" style="width:100%">Créer le compte</button></form>
-  <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p></div>`;
+  <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p>
+  ${pubFonctions()}</div>`;
 VUES.connexion = () => `<div class="card connexion">
   <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
+  ${pubAccroche()}
   ${boutonGuideDebutant()}
+  ${pubUtilite()}
   <h2 style="margin-top:0">🔒 Connexion</h2>
+  ${logoEtab() ? `<img class="logoEtabConnexion" src="${esc(logoEtab())}" alt="">` : ""}
   <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
   <form id="formConnexion">${champsCompte("", "current-password")}
   <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
   <button class="pri" type="submit" style="width:100%">Se connecter</button></form>
-  <p style="margin-bottom:0"><button type="button" class="sm" data-act="mdpOublie">Mot de passe oublié ?</button></p></div>`;
+  <p><button type="button" class="sm" data-act="mdpOublie">Mot de passe oublié ?</button></p>
+  ${pubFonctions()}</div>`;
 
 VUES.accueil = () => {
   const act = lotsActifs();
@@ -349,7 +389,7 @@ VUES.accueil = () => {
   ${rappelSauv ? `<div class="card info rappelSauv noprint"><span>${ds ? esc(T("Dernière sauvegarde le {d}. Pensez à en télécharger une nouvelle : si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues.", { d: fmtD(ds) })) : esc(T("Aucune sauvegarde téléchargée. Si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues. Téléchargez une sauvegarde et gardez-la ailleurs (WhatsApp, clé USB, e-mail)."))}</span><button class="sm pri" data-act="sauvegarder">💾 ${T("Télécharger une sauvegarde")}</button></div>` : ""}
   ${debut ? `<div class="card info" style="margin-bottom:14px">
      ${T("<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».")}
-     <div class="bar"><button class="grandGuide" data-act="ouvrirGuide" style="width:auto">${esc(T("📘 Guide pour débutants"))}</button><button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button><button data-act="nouvelArticle">+ Premier article</button><button data-act="exemple">Charger des données d'exemple</button></div></div>` : ""}
+     <div class="bar"><button class="grandGuide" data-act="ouvrirGuide" style="width:auto">${esc(T("📘 Guide d'utilisation"))}</button><button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button><button data-act="nouvelArticle">+ Premier article</button><button data-act="exemple">Charger des données d'exemple</button></div></div>` : ""}
   <div class="grid">
     <div class="card kpi r"><div class="v">${n("x") + n("r")}</div><div class="l">${T("lots périmés ou expirant dans ≤ {n} jours", { n: D.reglages.joursRouge })}</div></div>
     <div class="card kpi o"><div class="v">${n("o")}</div><div class="l">${T("lots expirant dans ≤ {n} jours", { n: D.reglages.joursOrange })}</div></div>
@@ -461,17 +501,22 @@ function ouvrirGuide() {
   pied(`<button type="submit" class="pri">Fermer</button>`);
   dlg.classList.add("large");
 }
-/* Guide pour débutants dès l'ouverture : grand bouton sur l'écran de connexion,
+/* Publicité sur l'écran d'ouverture : ce que fait l'application */
+const PUB_FONCTIONS = ["📦 Stock, entrées et sorties de chaque médicament, réactif et consommable", "⏰ Alertes avant la péremption et quand le stock est bas", "🤖 Commandes et réquisitions proposées automatiquement", "🩺 Équipements et maintenance par service", "📊 Rapports PDF, Word et Excel en un clic", "📶 Marche sans internet, sur téléphone et ordinateur, en 11 langues"];
+const pubAccroche = () => `<p class="pubAccroche">${esc(T("La gestion simple du stock de votre clinique, même sans internet."))}</p>`;
+const pubUtilite = () => `<div class="pubUtilite noprint"><b>${esc(T("À quoi sert Stock Clinique ?"))}</b><p>${esc(T("Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander."))}</p></div>`;
+const pubFonctions = () => `<div class="pubFonctions noprint"><b>${esc(T("Ce que fait Stock Clinique"))}</b><ul>${PUB_FONCTIONS.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div>`;
+/* Guide d'utilisation dès l'ouverture : grand bouton sur l'écran de connexion,
    et fenêtre d'accueil (langue, guide, PDF, Word) tant qu'on n'a pas choisi « Lire le guide » ou « Commencer » */
 const CLE_ACCUEIL = "stockCliniqueRDC.accueilVu";
-const boutonGuideDebutant = () => `<div class="guideDebutant noprint"><button type="button" class="grandGuide" data-act="ouvrirGuide">${esc(T("📘 Guide pour débutants"))}</button>
+const boutonGuideDebutant = () => `<div class="guideDebutant noprint"><button type="button" class="grandGuide" data-act="ouvrirGuide">${esc(T("📘 Guide d'utilisation"))}</button>
   <small>${esc(T("Nouveau ? Le guide explique chaque écran pas à pas."))}</small></div>`;
 function htmlAccueil() {
   return `<div class="accueilGuide"><h2 style="margin-top:0">👋 ${esc(T("Bienvenue dans Stock Clinique"))}</h2>
   <p style="margin-bottom:6px"><b>${esc(T("Votre langue"))}</b></p>
   <div class="bar notr" style="margin-top:0">${Object.entries(LANGUES).map(([k, v]) => `<button type="button" class="sm${k === LANGUE ? " pri" : ""}" data-act="langueAccueil" data-id="${k}" lang="${k}">${v[0]}</button>`).join("")}</div>
-  <p>${esc(T("Le guide pour débutants explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
-  <button type="button" class="grandGuide" data-act="accueilGuide">${esc(T("📘 Lire le guide pour débutants"))}</button>
+  <p>${esc(T("Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
+  <button type="button" class="grandGuide" data-act="accueilGuide">${esc(T("📘 Lire le guide d'utilisation"))}</button>
   <div class="bar"><button type="button" data-act="guideDl" data-id="pdf">${esc(T("📕 Guide en PDF"))}</button><button type="button" data-act="guideDl" data-id="docx">${esc(T("📄 Guide en Word"))}</button></div></div>`;
 }
 function accueilVu() { try { localStorage.setItem(CLE_ACCUEIL, "1"); } catch (e) { } }
@@ -691,10 +736,17 @@ VUES.reglages = () => {
   let taille = 0; try { taille = (localStorage.getItem(CLE) || "").length; } catch (e) { }
   return `<h2>Réglages & sauvegarde</h2><p class="sub">Paramètres de la clinique, seuils d'alerte et sauvegarde des données.</p>
   <form class="card" id="formReglages" style="max-width:720px"><div class="f2">
-    <label><span>Nom de la clinique</span><input name="clinique" value="${esc(r.clinique)}"></label>
+    <label><span>Nom de la clinique</span><input name="clinique" value="${esc(r.clinique)}" placeholder="${esc(T("Nom de votre clinique, hôpital ou centre de santé"))}"></label>
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
   </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  <h3>${T("Logo de l'établissement")}</h3>
+  <div class="card logoEtabCarte" style="max-width:720px">
+    <p class="muted" style="margin-top:0">${T("Le logo de votre clinique, hôpital ou centre de santé s'affiche en haut de l'application et sur les réquisitions, PDF et Word. Sans logo, c'est le nom de l'établissement qui s'affiche.")}</p>
+    <div class="apercuLogo">${logoEtab() ? `<img src="${esc(logoEtab())}" alt="${esc(T("Logo de l'établissement"))}">` : `<span class="notr">${esc(r.clinique || "Stock Clinique")}</span>`}</div>
+    <div class="bar"><button type="button" class="pri" data-act="choisirLogo">${T("📷 Choisir le logo")}</button>${logoEtab() ? `<button type="button" data-act="retirerLogo">${T("Retirer le logo")}</button>` : ""}</div>
+    ${ABO.whatsapp || ABO.email ? `<div class="info" style="margin:0"><span>${T("<b>Pas de logo ?</b> APSA vous en fait un gratuitement.")}</span> <button type="button" class="sm" data-act="demanderLogo">${T("💬 Demander un logo gratuit")}</button></div>` : ""}
+  </div>
   <h3>Services de la clinique</h3>
   <div class="card" style="max-width:720px">
     <p class="muted" style="margin-top:0">Ces services sont proposés dans les listes (articles, sorties, équipements, réquisitions). Ajoutez ceux de votre hôpital ou de votre clinique qui manquent.</p>
@@ -1030,10 +1082,13 @@ dlgForm.addEventListener("change", e => {
 });
 dlgForm.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "reqCherche") e.preventDefault(); });
 
-/* Logo de la clinique pour les documents : préparé une fois en JPEG (fond blanc) pour Word et PDF */
-const LOGO_URL = "logo.png";
+/* Logo de l'établissement (clinique, hôpital, centre de santé) envoyé dans Réglages.
+   Sans logo, les documents et l'en-tête montrent seulement le nom de l'établissement.
+   Préparé en JPEG (fond blanc) pour Word et PDF. */
 let LOGO_DOC = null; // { bin: chaîne binaire JPEG, u8, w, h }
-(function preparerLogo() {
+function preparerLogoDoc() {
+  LOGO_DOC = null;
+  const src = logoEtab(); if (!src) return;
   const im = new Image();
   im.onload = () => {
     try {
@@ -1044,8 +1099,9 @@ let LOGO_DOC = null; // { bin: chaîne binaire JPEG, u8, w, h }
       LOGO_DOC = { bin, u8, w: c.width, h: c.height };
     } catch (e) { LOGO_DOC = null; }
   };
-  im.src = LOGO_URL;
-})();
+  im.src = src;
+}
+preparerLogoDoc();
 const LOGO_H_PT = 62; // hauteur du logo sur les documents (points)
 
 /* Contenu commun du document (Word, PDF, impression), dans la langue choisie */
@@ -1066,7 +1122,7 @@ const ALIGN_REQ = ["center", "left", "left", "right", "right", "right", "left"];
 /* --- Impression --- */
 function htmlReq(m) {
   const A = m.align || ALIGN_REQ, al = i => ` style="text-align:${A[i]}"`;
-  return `<div class="docReq"><img class="dq-logo" src="${LOGO_URL}" alt=""><div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
+  return `<div class="docReq">${logoEtab() ? `<img class="dq-logo" src="${esc(logoEtab())}" alt="">` : ""}<div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
   <div class="dq-i">${m.infos.map(([a, b]) => `<div><b>${esc(a)} :</b> ${esc(b)}</div>`).join("")}</div>
   <table><thead><tr>${m.entetes.map((h, i) => `<th${al(i)}>${esc(h)}</th>`).join("")}</tr></thead>
   <tbody>${m.lignes.map(l => `<tr>${l.map((c, i) => `<td${al(i)}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
@@ -1671,6 +1727,9 @@ document.addEventListener("click", ev => {
     reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pourPdf(() => pdfReq(reqModele(r))), "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Réquisition téléchargée en PDF."); },
     reqImprimer: () => imprimerReq(requisition(id)),
     ouvrirGuide: () => ouvrirGuide(),
+    choisirLogo: () => { const i = $("#fichierLogo"); if (i) { i.value = ""; i.click(); } },
+    retirerLogo: () => confirmer(T("Retirer le logo de l'établissement ? Le nom de l'établissement s'affichera à sa place."), () => { delete D.reglages.logo; preparerLogoDoc(); toast("Logo retiré."); }),
+    demanderLogo: () => demanderLogo(),
     langueAccueil: () => { filtres.guideL = id; changerLangue(id); ouvrirAccueil(); },
     accueilGuide: () => { accueilVu(); filtres.guideL = LANGUE; if (ouvert) { fermer(); aller("guide"); } else ouvrirGuide(); },
     guideLangue: () => { filtres.guideL = id; if (dlg.open && !ouvert) { const z = dlgForm.querySelector(".guide"); z.outerHTML = htmlGuide(true); traduire(dlgForm.querySelector(".guide")); } else rendre(); },
@@ -1772,6 +1831,7 @@ document.addEventListener("submit", ev => {
   r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 90);
   sauver(); rendre(); toast("Réglages enregistrés.");
 });
+{ const fl = $("#fichierLogo"); if (fl) fl.addEventListener("change", ev => chargerLogo(ev.target.files && ev.target.files[0])); }
 $("#fichierImport").addEventListener("change", async ev => {
   const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
   try {
@@ -2135,7 +2195,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
