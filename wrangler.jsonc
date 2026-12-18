@@ -1,0 +1,6 @@
+// Réglages Cloudflare : ce Worker sert simplement les fichiers de ce dossier (site + application dans app/).
+{
+  "name": "apsasante",
+  "compatibility_date": "2025-12-01",
+  "assets": { "directory": "./" }
+}
