@@ -32,6 +32,13 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .bar{display:flex;align-items:center;gap:16px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:800 20px Outfit,sans-serif;text-decoration:none}
 .logo svg{width:36px;height:36px;flex:none}
+.apsa{display:flex;align-items:center;gap:8px;text-decoration:none;padding-left:14px;border-left:1px solid var(--line)}
+.apsa img{display:block;background:#fff;border-radius:8px;padding:3px 6px}
+.apsa .complet{height:38px;width:auto}
+.apsa .embleme{display:none;height:34px;width:34px;padding:2px;border-radius:50%}
+@media(max-width:520px){.apsa .complet{display:none}.apsa .embleme{display:block}.apsa{padding-left:10px}}
+.apsa-pied{display:inline-block;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.apsa-pied img{display:block;height:64px;width:auto}
 nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
 nav a:hover{color:var(--ink)}
@@ -123,6 +130,7 @@ footer b{color:#fff}
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a6fd6"/><path d="M14 22l6-8h24l6 8z" fill="#f7d618"/><rect x="14" y="22" width="36" height="28" rx="4" fill="#fff"/><path d="M28 27h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#ce1021"/></svg>
       Stock Clinique
     </a>
+    <a class="apsa" href="#contact" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="logo-apsa.png" alt="APSA" width="34" height="34"></a>
     <nav>
       <a href="#fonctions" data-i="n1">Fonctions</a>
       <a href="#prix" data-i="n2">Prix</a>
@@ -268,7 +276,7 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><b>Stock Clinique</b><br><span data-i="fo1">Une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique, Goma, République démocratique du Congo. APSA crée des applications de santé numérique pour innover dans la santé et le bien-être en Afrique.</span></div>
+    <div><span class="apsa-pied"><img src="logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="167" height="64"></span><br><b>Stock Clinique</b><br><span data-i="fo1">Une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique, Goma, République démocratique du Congo. APSA crée des applications de santé numérique pour innover dans la santé et le bien-être en Afrique.</span></div>
     <div>WhatsApp : +243 999 870 833<br>contact@apsasante.com<br>© <span id="yr"></span> APSA</div>
   </div>
 </footer>
