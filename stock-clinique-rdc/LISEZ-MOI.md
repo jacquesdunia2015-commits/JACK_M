@@ -20,7 +20,7 @@ La description complète est dans `../stock-clinique/LISEZ-MOI.md`.
   Le lingala couvre les écrans principaux (`langues-ln.js`) ; le reste s'affiche en français.
   À faire relire par un locuteur de Kinshasa. Le kiswahili est celui de la v16 (standard) :
   à faire relire par quelqu'un de Goma ou Bukavu.
-- **Abonnement en dollars** : 15 $ par mois, 45 $ pour 3 mois, 150 $ pour 12 mois (réglable dans `abonnement.js`).
+- **Abonnement en dollars** : 30 jours gratuits, puis 5 $ par mois pendant les 6 premiers mois (tarif de lancement), puis 10 $ par mois pour toutes les formations sanitaires. Formules avec réduction : 6 mois à 48 $ (−20 %) et 12 mois à 84 $ (−30 %). Réglable dans `abonnement.js`.
 - **Mobile Money de RDC** : M-Pesa (Vodacom), Orange Money, Airtel Money. Il suffit d'écrire vos numéros
   dans `abonnement.js` (rubrique `mobileMoney`). Tant qu'ils sont vides, l'application dit au client
   de vous contacter.

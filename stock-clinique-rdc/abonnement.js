@@ -19,11 +19,17 @@ window.STOCK_ABONNEMENT = {
   graceJours: 7,            // jours d'utilisation encore permis après la fin
 
   devise: "USD",            // en RDC, les cliniques paient en dollars
-  formules: [               // prix en dollars ; null = « prix à demander »
-    { nom: "1 mois",  jours: 31,  prix: 15 },
-    { nom: "3 mois",  jours: 92,  prix: 45 },
-    { nom: "12 mois", jours: 366, prix: 150 },   // 2 mois offerts
+  /* Prix standard pour toutes les formations sanitaires (en dollars).
+     6 mois : 20 % de réduction (60 $ → 48 $, soit 8 $ par mois).
+     12 mois : 30 % de réduction (120 $ → 84 $, soit 7 $ par mois). */
+  formules: [
+    { nom: "1 mois",  jours: 31,  prix: 10 },
+    { nom: "6 mois",  jours: 183, prix: 48, sansRemise: 60,  remise: 20 },
+    { nom: "12 mois", jours: 366, prix: 84, sansRemise: 120, remise: 30 },
   ],
+  /* Tarif de lancement : après l'essai gratuit, l'abonnement d'un mois coûte 5 $
+     pendant les 6 premiers mois de chaque clinique, puis 10 $. */
+  lancement: { prix: 5, mois: 6 },
 
   /* Mobile Money en RDC. Écrivez votre numéro (ou code marchand) pour chaque opérateur utilisé ;
      ce qui reste vide n'est pas montré aux clients. « ussd » : laissez "" tant que le code exact

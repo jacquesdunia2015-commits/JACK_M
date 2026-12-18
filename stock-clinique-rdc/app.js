@@ -12,7 +12,7 @@
 /* Constantes                                                          */
 /* ------------------------------------------------------------------ */
 const CLE = "stockCliniqueRDC.v1";
-const VERSION_APP = "18 décembre 2026 (RDC v1, base v16)";
+const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
 const CLINIQUE_DEFAUT = "Ma clinique";
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité", "Autre"];
 const CATEGORIES = ["Médicament", "Réactif", "Consommable", "Produit", "Autre"];
@@ -24,7 +24,10 @@ const MOTIFS = {
   perime: "Périmé / détruit",
   perte: "Perte / casse",
   retour: "Retour fournisseur",
+  inventaire: "Écart d'inventaire",
 };
+/* Motifs qu'on peut choisir à la main (l'écart d'inventaire est créé par l'onglet Inventaire) */
+const MOTIFS_SAISIE = Object.entries(MOTIFS).filter(([k]) => k !== "inventaire");
 const ONGLETS = [
   ["accueil", "Tableau de bord"],
   ["articles", "Articles & stock"],
@@ -33,6 +36,7 @@ const ONGLETS = [
   ["requisitions", "Réquisitions"],
   ["rapports", "Rapports"],
   ["peremptions", "Péremptions"],
+  ["inventaire", "Inventaire"],
   ["equipements", "Équipements"],
   ["reglages", "Réglages & sauvegarde"],
   ["guide", "Guide"],
@@ -45,7 +49,7 @@ function vide() {
   return {
     version: 1,
     reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [],
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [],
   };
 }
 /* L'application ne garde aucun montant d'argent : les anciens prix, coûts et
@@ -94,11 +98,17 @@ const $ = s => document.querySelector(s);
 /* ------------------------------------------------------------------ */
 /* Langues                                                             */
 /* ------------------------------------------------------------------ */
-const LANGUES = { fr: ["Français", "fr-CD"], ln: ["Lingála", "ln-CD"], sw: ["Kiswahili", "sw-CD"], en: ["English", "en-GB"] };
+/* Code de langue : [nom affiché, format des dates et des nombres]. Pour les langues que les navigateurs
+   ne connaissent pas (tshiluba, kikongo, bambara, wolof), les dates s'écrivent comme en français. */
+const LANGUES = {
+  fr: ["Français", "fr-CD"], en: ["English", "en-GB"], sw: ["Kiswahili", "sw-CD"], ln: ["Lingála", "ln-CD"],
+  lua: ["Tshiluba", "fr-CD"], kg: ["Kikongo", "fr-CD"], es: ["Español", "es-ES"], hi: ["हिन्दी (Hindi)", "hi-IN"],
+  zh: ["中文 (Chinese)", "zh-CN"], bm: ["Bamanankan (Bambara)", "fr-ML"], wo: ["Wolof", "fr-SN"],
+};
 const CLE_LANGUE = "stockCliniqueRDC.langue";
 let LANGUE = (() => {
   try { const l = localStorage.getItem(CLE_LANGUE); if (LANGUES[l]) return l; } catch (e) { }
-  const n = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  const n = (navigator.language || "fr").split("-")[0].toLowerCase();
   return LANGUES[n] ? n : "fr";
 })();
 const DICO = (typeof window !== "undefined" && window.STOCK_TRADUCTIONS) || {};
@@ -251,7 +261,7 @@ function nav() {
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
   $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
-  $("#dateJour").textContent = dateLongue(new Date()) + " · RDC v1";
+  $("#dateJour").textContent = dateLongue(new Date()) + " · RDC v2";
   $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
@@ -311,9 +321,12 @@ VUES.accueil = () => {
   const eqAReviser = D.equipements.filter(e => e.etat && e.etat !== "Bon état").length;
   const urg = act.filter(x => x.s.c === "r" || x.s.c === "x" || x.s.c === "o").sort((a, b) => a.s.j - b.s.j).slice(0, 12);
   const debut = !D.articles.length && !D.equipements.length;
+  const maint = maintenancesAProche();
+  const ds = D.reglages.derniereSauvegarde, rappelSauv = !NUAGE && !debut && (!ds || ecartJours(ds, aujourdhui()) > 7);
   return `
   <h2>Tableau de bord</h2>
   <p class="sub">Vue d'ensemble du stock et des péremptions.</p>
+  ${rappelSauv ? `<div class="card info rappelSauv noprint"><span>${ds ? esc(T("Dernière sauvegarde le {d}. Pensez à en télécharger une nouvelle : si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues.", { d: fmtD(ds) })) : esc(T("Aucune sauvegarde téléchargée. Si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues. Téléchargez une sauvegarde et gardez-la ailleurs (WhatsApp, clé USB, e-mail)."))}</span><button class="sm pri" data-act="sauvegarder">💾 ${T("Télécharger une sauvegarde")}</button></div>` : ""}
   ${debut ? `<div class="card info" style="margin-bottom:14px">
      ${T("<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».")}
      <div class="bar"><button class="pri" data-act="listeLabo">Ajouter la liste du laboratoire</button><button data-act="nouvelArticle">+ Premier article</button><button data-act="exemple">Charger des données d'exemple</button></div></div>` : ""}
@@ -328,6 +341,7 @@ VUES.accueil = () => {
     <div class="card kpi"><div class="v">${act.length}</div><div class="l">lots en stock</div></div>
     <div class="card kpi"><div class="v">${D.equipements.length}</div><div class="l">équipements enregistrés</div></div>
     <div class="card kpi ${eqAReviser ? "o" : ""}"><div class="v">${eqAReviser}</div><div class="l">équipements à réviser ou en panne</div></div>
+    <div class="card kpi ${maint.some(x => x.j < 0) ? "r" : maint.length ? "o" : ""}"><div class="v">${maint.length}</div><div class="l">${T("maintenances en retard ou dans ≤ {n} jours", { n: JOURS_MAINT })}</div></div>
   </div>
   <div class="bar noprint" style="margin-top:16px">
     <button class="pri" data-act="nouvelleEntree">+ Entrée de stock</button>
@@ -337,17 +351,54 @@ VUES.accueil = () => {
     <button data-act="nouvelleReq">📝 Réquisition</button>
     <button data-act="rapAller" data-id="conso">📊 Rapports</button>
     <button data-act="rapAller" data-id="prop">📝 Réquisition proposée</button>
+    <button data-act="aller" data-id="inventaire">📋 Inventaire</button>
+    <button data-act="resumeWa">💬 Résumé WhatsApp</button>
   </div>
   <h3>À surveiller en priorité</h3>
   ${urg.length ? tableLots(urg, false) : `<div class="card empty">${T("Aucun lot n'expire dans les {n} prochains jours.", { n: D.reglages.joursOrange })}</div>`}
   ${bas.length ? `<h3>Stock bas (sous le seuil)</h3>
   <div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th class="n">En stock</th><th class="n">Seuil</th></tr></thead><tbody>
   ${bas.map(a => `<tr class="lr"><td>${esc(a.nom)}</td><td>${esc(a.categorie)}</td><td class="n">${fmtN(stockArticle(a.id))} ${esc(a.unite)}</td><td class="n">${fmtN(num(a.seuil))}</td></tr>`).join("")}
+  </tbody></table></div>` : ""}
+  ${maint.length ? `<h3>Maintenance des équipements</h3>
+  <div class="tw"><table class="stack"><thead><tr><th>Équipement</th><th>Service</th><th>Prochaine maintenance</th><th class="noprint"></th></tr></thead><tbody>
+  ${maint.map(x => `<tr class="lr"><td><b>${esc(x.e.nom)}</b></td><td>${esc(x.e.service)}</td><td>${fmtD(x.e.maintenance)} ${pilleMaint(x.j)}</td><td class="acts noprint"><button class="sm" data-act="editEquip" data-id="${x.e.id}">Modifier</button></td></tr>`).join("")}
   </tbody></table></div>` : ""}`;
 };
+/* Maintenance des équipements : en retard ou dans les 30 prochains jours */
+const JOURS_MAINT = 30;
+function maintenancesAProche() {
+  return D.equipements.filter(e => e.maintenance && e.etat !== "Hors service").map(e => ({ e, j: joursAvant(e.maintenance) }))
+    .filter(x => x.j <= JOURS_MAINT).sort((a, b) => a.j - b.j);
+}
+const pilleMaint = j => j < 0 ? `<span class="pill r">${esc(T("En retard de {n} j", { n: -j }))}</span>` : j <= JOURS_MAINT ? `<span class="pill o">${esc(j === 0 ? T("Aujourd'hui") : T("Dans {n} j", { n: j }))}</span>` : "";
+
+/* Résumé à envoyer par WhatsApp (au responsable, au médecin-chef, à la zone de santé…) */
+function texteResume() {
+  const act = lotsActifs(), r = D.reglages, L = [];
+  const perimes = act.filter(x => x.s.c === "x"), rouges = act.filter(x => x.s.c === "r");
+  const bas = D.articles.filter(a => num(a.seuil) > 0 && stockArticle(a.id) <= num(a.seuil));
+  const panne = D.equipements.filter(e => e.etat === "En panne" || e.etat === "À réviser"), maint = maintenancesAProche();
+  const ligne = x => `- ${x.a.nom} (${T("lot")} ${x.l.numero || "—"}) : ${fmtN(x.reste)} ${T(x.a.unite || "")}, ${T("exp. {d}", { d: fmtD(x.l.expiration) })}`;
+  L.push(`*${r.clinique || CLINIQUE_DEFAUT}*`, T("Point du stock au {d}", { d: fmtD(aujourdhui()) }), "");
+  L.push(`🔴 ${T("Lots périmés encore en stock : {n}", { n: perimes.length })}`, ...perimes.slice(0, 10).map(ligne));
+  L.push(`🟠 ${T("Lots qui expirent dans ≤ {n} jours : {m}", { n: r.joursRouge, m: rouges.length })}`, ...rouges.slice(0, 10).map(ligne));
+  L.push(`📉 ${T("Articles sous le seuil minimum : {n}", { n: bas.length })}`, ...bas.slice(0, 15).map(a => `- ${a.nom} : ${fmtN(stockArticle(a.id))} ${T(a.unite || "")} (${T("seuil")} ${fmtN(num(a.seuil))})`));
+  if (panne.length) L.push(`🔧 ${T("Équipements en panne ou à réviser : {n}", { n: panne.length })}`, ...panne.slice(0, 10).map(e => `- ${e.nom} (${T(e.service || "")}) : ${T(e.etat)}`));
+  if (maint.length) L.push(`🛠 ${T("Maintenances en retard ou proches : {n}", { n: maint.length })}`, ...maint.slice(0, 10).map(x => `- ${x.e.nom} : ${fmtD(x.e.maintenance)}`));
+  L.push("", T("Envoyé depuis Stock Clinique RDC"));
+  return L.join("\n");
+}
+function ouvrirResume() {
+  const t = texteResume();
+  ouvrir(`<h3>💬 ${T("Résumé à envoyer par WhatsApp")}</h3>
+  <p class="muted" style="margin-top:0">${T("Vous pouvez corriger le texte avant de l'envoyer. Il ne contient aucun nom de patient.")}</p>
+  <label><span>${T("Message")}</span><textarea id="resumeTxt" rows="14" spellcheck="false">${esc(t)}</textarea></label>`, () => true);
+  pied(`<button type="button" data-act="annuler">Fermer</button><button type="button" data-act="copierResume">📋 ${T("Copier")}</button><button type="button" class="pri" data-act="envoyerResume">💬 ${T("Ouvrir WhatsApp")}</button>`);
+}
 
 /* Guide : lisible dans les 4 langues, sommaire cliquable, téléchargeable en PDF et Word */
-const LANGUES_GUIDE = [["fr", "Français"], ["sw", "Kiswahili"], ["en", "English"]];
+const LANGUES_GUIDE = Object.entries(LANGUES).map(([k, v]) => [k, v[0]]);
 function htmlGuide(dansDialogue) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
   if (!G) return "";
@@ -446,7 +497,7 @@ VUES.sorties = () => {
   <button class="pri" data-act="nouvelleSortie">− Nouvelle sortie</button><button data-act="csv" data-id="sorties">Exporter (Excel)</button></div>
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th class="n">Quantité</th><th>Motif</th><th>Service / patient</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${l.fabrication ? T("fab. {d}", { d: fmtD(l.fabrication) }) + " · " : ""}${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
-  <td class="n">${fmtN(num(s.qte))} ${esc(a.unite)}</td><td>${s.motif === "vente" ? `<span class="pill g">Patient</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
+  <td class="n">${num(s.qte) < 0 ? `+${fmtN(-num(s.qte))} ${esc(a.unite)}<div class="muted">${T("surplus trouvé")}</div>` : `${fmtN(num(s.qte))} ${esc(a.unite)}`}</td><td>${s.motif === "vente" ? `<span class="pill g">Patient</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
   <td>${esc(s.service || "")}${s.beneficiaire ? `<div class="muted">${esc(s.beneficiaire)}</div>` : ""}</td>
   <td class="acts noprint"><button class="sm" data-act="editSortie" data-id="${s.id}">Modifier</button></td></tr>`).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune sortie enregistrée.</div>`}`;
@@ -466,6 +517,91 @@ VUES.peremptions = () => {
   ${liste.length ? tableLots(liste) : `<div class="card empty">Aucun lot dans cette catégorie.</div>`}`;
 };
 
+/* ------------------------------------------------------------------ */
+/* Inventaire physique : compter ce qui est vraiment sur les étagères  */
+/* ------------------------------------------------------------------ */
+/* Les lots à compter : ceux qui ont encore du stock, plus ceux déjà comptés */
+function lignesInventaire(inv) {
+  const ids = new Set([...D.lots.filter(l => resteLot(l) > 0).map(l => l.id), ...Object.keys(inv.comptes || {})]);
+  return [...ids].map(id => lot(id)).filter(l => l && article(l.articleId))
+    .map(l => ({ l, a: article(l.articleId), theo: resteLot(l), c: (inv.comptes || {})[l.id] }))
+    .sort((x, y) => x.a.nom.localeCompare(y.a.nom, "fr") || (x.l.expiration || "").localeCompare(y.l.expiration || ""));
+}
+const compteSaisi = c => c !== undefined && c !== null && String(c).trim() !== "";
+VUES.inventaire = () => {
+  const inv = D.invEnCours, hist = (D.inventaires || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const ro = lectureSeule() ? " disabled" : "";
+  let corps;
+  if (!inv) corps = `<div class="card" style="max-width:760px"><p style="margin-top:0">${T("Comptez ce qui est vraiment sur les étagères, lot par lot. L'application compare avec le stock enregistré et corrige les différences (produits manquants ou en trop).")}</p>
+    <ol class="muted"><li>${T("Imprimez la fiche de comptage, ou comptez directement avec le téléphone.")}</li><li>${T("Écrivez la quantité trouvée pour chaque lot. Le travail est gardé même si vous fermez l'application.")}</li><li>${T("Touchez « Valider l'inventaire » : le stock est corrigé et un compte rendu est gardé.")}</li></ol>
+    <button class="pri" data-act="invDebut"${D.lots.length ? "" : " disabled"}>📋 ${T("Commencer un inventaire")}</button>${D.lots.length ? "" : `<p class="muted">${T("Enregistrez d'abord des entrées de stock.")}</p>`}</div>`;
+  else {
+    const L = lignesInventaire(inv), nC = L.filter(x => compteSaisi(x.c)).length, nE = L.filter(x => compteSaisi(x.c) && Math.abs(num(x.c) - x.theo) > 1e-9).length;
+    corps = `<div class="card info noprint"><b>${T("Inventaire en cours depuis le {d}", { d: fmtD(inv.date) })}</b> · <span id="invCompte">${T("{c} lot(s) compté(s) sur {n}, {e} écart(s)", { c: nC, n: L.length, e: nE })}</span></div>
+    <div class="bar noprint"><input class="grow" type="search" placeholder="Rechercher un article ou un lot…" data-f="inv" value="${esc(filtres.inv || "")}" aria-label="Rechercher">
+    <button data-act="invFiche">🖨 ${T("Imprimer la fiche de comptage")}</button><button class="pri" data-act="invValider"${ro}>✓ ${T("Valider l'inventaire")}</button><button class="dan" data-act="invAbandon"${ro}>${T("Abandonner")}</button></div>
+    <div class="tw"><table class="stack inv"><thead><tr><th>Article</th><th>N° de lot</th><th>Expiration</th><th class="n">${T("Stock enregistré")}</th><th class="n">${T("Quantité comptée")}</th><th class="n">${T("Écart")}</th></tr></thead><tbody>
+    ${L.filter(x => { const q = (filtres.inv || "").toLowerCase(); return !q || (x.a.nom + " " + (x.l.numero || "")).toLowerCase().includes(q); }).map(x => `<tr><td><b>${esc(x.a.nom)}</b><div class="muted">${esc(T(x.a.unite || ""))}</div></td><td>${esc(x.l.numero || "—")}</td><td>${fmtD(x.l.expiration)} ${pastille(statut(x.l.expiration))}</td>
+    <td class="n">${fmtN(x.theo)}</td><td class="n"><input class="invQ" type="number" min="0" step="any" inputmode="decimal" data-id="${x.l.id}" data-t="${x.theo}" value="${esc(compteSaisi(x.c) ? x.c : "")}" aria-label="${esc(T("Quantité comptée") + " : " + x.a.nom + " " + (x.l.numero || ""))}"${ro}></td>
+    <td class="n invE" data-id="${x.l.id}">${htmlEcart(x.c, x.theo)}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  }
+  return `<h2>Inventaire</h2><p class="sub">Comptage physique du stock et correction des écarts.</p>${corps}
+  <h3>Inventaires terminés</h3>
+  ${hist.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th class="n">${T("Lots comptés")}</th><th class="n">${T("Écarts")}</th><th class="noprint"></th></tr></thead><tbody>
+  ${hist.map(h => `<tr><td>${fmtD(h.date)}</td><td class="n">${h.lignes.length}</td><td class="n">${h.lignes.filter(l => Math.abs(num(l.compte) - num(l.theo)) > 1e-9).length}</td>
+  <td class="acts noprint"><button class="sm" data-act="invImprimer" data-id="${h.id}">🖨 ${T("Imprimer")}</button><button class="sm" data-act="invPdf" data-id="${h.id}">PDF</button><button class="sm" data-act="invWord" data-id="${h.id}">Word</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">${T("Aucun inventaire terminé.")}</div>`}`;
+};
+function htmlEcart(c, theo) {
+  if (!compteSaisi(c)) return `<span class="muted">—</span>`;
+  const e = num(c) - theo;
+  if (Math.abs(e) < 1e-9) return `<span class="pill g">${T("Juste")}</span>`;
+  return `<span class="pill ${e < 0 ? "r" : "o"}">${e > 0 ? "+" : "−"}${fmtN(Math.abs(e))}</span><div class="muted">${e < 0 ? T("manquant") : T("en trop")}</div>`;
+}
+/* Fiche ou compte rendu d'inventaire, au même format que les rapports (impression, PDF, Word) */
+function modeleInventaire(h) {
+  const fiche = !h, inv = h || D.invEnCours || { date: aujourdhui(), comptes: {} };
+  const L = fiche ? lignesInventaire(inv).map(x => ({ a: x.a, l: x.l, theo: x.theo, compte: "" }))
+    : h.lignes.map(x => ({ a: article(x.articleId) || { nom: x.nom || "?" }, l: lot(x.lotId) || { numero: x.numero, expiration: x.expiration }, theo: num(x.theo), compte: num(x.compte) }));
+  const ecart = x => { const e = num(x.compte) - x.theo; return Math.abs(e) < 1e-9 ? "0" : (e > 0 ? "+" : "−") + fmtN(Math.abs(e)); };
+  return {
+    clinique: D.reglages.clinique || CLINIQUE_DEFAUT, titre: fiche ? T("FICHE DE COMPTAGE (INVENTAIRE)") : T("COMPTE RENDU D'INVENTAIRE"),
+    numero: T("Inventaire du {d}", { d: fmtD(inv.date) }), titreDoc: T("Inventaire du {d}", { d: fmtD(inv.date) }),
+    infos: [[T("Date"), fmtD(inv.date)], [T("Lots"), String(L.length)]],
+    entetes: [T("N°"), T("Article"), T("N° de lot"), T("Expiration"), T("Stock enregistré"), T("Quantité comptée"), T("Écart")],
+    align: ["center", "left", "left", "left", "right", "right", "right"], W: [0.06, 0.30, 0.15, 0.13, 0.12, 0.12, 0.12],
+    lignes: L.map((x, i) => [String(i + 1), x.a.nom, x.l.numero || "—", fmtD(x.l.expiration), fmtN(x.theo), fiche ? "" : fmtN(x.compte), fiche ? "" : ecart(x)]),
+    obsTitre: T("Observation"), obs: "", notes: fiche ? [T("Comptez chaque lot séparément et écrivez la quantité trouvée. Écart = quantité comptée − stock enregistré.")] : [T("Les écarts ont été enregistrés comme sorties « Écart d'inventaire » (un surplus est compté en moins).")],
+    signatures: [T("Compté par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
+    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), fichier: `inventaire_${inv.date}`,
+  };
+}
+function validerInventaire() {
+  const inv = D.invEnCours; if (!inv) return;
+  const L = lignesInventaire(inv), comptes = L.filter(x => compteSaisi(x.c));
+  if (!comptes.length) return toast("Écrivez d'abord au moins une quantité comptée.");
+  const ecarts = comptes.filter(x => Math.abs(num(x.c) - x.theo) > 1e-9), nonComptes = L.length - comptes.length;
+  confirmer(T("Valider l'inventaire ? {c} lot(s) compté(s), {e} écart(s) à corriger.", { c: comptes.length, e: ecarts.length }) + (nonComptes ? " " + T("{n} lot(s) non compté(s) resteront comme ils sont.", { n: nonComptes }) : ""), () => {
+    const date = aujourdhui(), id = uid();
+    for (const x of ecarts) D.sorties.push({ id: uid(), articleId: x.a.id, lotId: x.l.id, qte: Math.round((x.theo - num(x.c)) * 1000) / 1000, motif: "inventaire", date, service: "", beneficiaire: T("Inventaire du {d}", { d: fmtD(date) }), inventaireId: id });
+    D.inventaires = D.inventaires || [];
+    D.inventaires.push({ id, date, debut: inv.date, lignes: comptes.map(x => ({ lotId: x.l.id, articleId: x.a.id, nom: x.a.nom, numero: x.l.numero, expiration: x.l.expiration, theo: x.theo, compte: num(x.c) })) });
+    delete D.invEnCours;
+    toast(ecarts.length ? T("Inventaire validé : {n} écart(s) corrigé(s) dans le stock.", { n: ecarts.length }) : "Inventaire validé : aucun écart, le stock est juste.");
+  });
+}
+let minuterieInv = null;
+document.addEventListener("input", ev => {
+  const t = ev.target; if (!t.classList?.contains("invQ") || !D.invEnCours || lectureSeule()) return;
+  const v = t.value.trim();
+  if (v === "") delete D.invEnCours.comptes[t.dataset.id]; else D.invEnCours.comptes[t.dataset.id] = Math.max(0, num(v));
+  const c = document.querySelector(`.invE[data-id="${t.dataset.id}"]`); if (c) { c.innerHTML = htmlEcart(D.invEnCours.comptes[t.dataset.id], num(t.dataset.t)); traduire(c); }
+  const L = lignesInventaire(D.invEnCours), nC = L.filter(x => compteSaisi(x.c)).length, nE = L.filter(x => compteSaisi(x.c) && Math.abs(num(x.c) - x.theo) > 1e-9).length;
+  const z = $("#invCompte"); if (z) z.textContent = T("{c} lot(s) compté(s) sur {n}, {e} écart(s)", { c: nC, n: L.length, e: nE });
+  clearTimeout(minuterieInv); minuterieInv = setTimeout(sauver, 400);
+});
+
 VUES.equipements = () => {
   const sv = filtres.eqSv || "", q = (filtres.eq || "").toLowerCase();
   const liste = D.equipements.filter(e => (!sv || e.service === sv) && (!q || (e.nom + " " + (e.marque || "") + " " + (e.serie || "")).toLowerCase().includes(q)))
@@ -482,7 +618,7 @@ VUES.equipements = () => {
     const ec = e.etat === "Bon état" ? "g" : e.etat === "À réviser" ? "o" : "r";
     return `<tr><td><b>${esc(e.nom)}</b><div class="muted"><span>${esc(e.type)}</span>${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}</div></td><td>${esc(e.service)}</td>
     <td><span class="pill ${ec}">${esc(e.etat)}</span></td><td class="n">${fmtN(num(e.quantite) || 1)}</td>
-    <td class="n">${fmtN(b.actes)}</td><td>${e.maintenance ? fmtD(e.maintenance) : "—"}</td>
+    <td class="n">${fmtN(b.actes)}</td><td>${e.maintenance ? fmtD(e.maintenance) + (e.etat !== "Hors service" ? " " + pilleMaint(joursAvant(e.maintenance)) : "") : "—"}</td>
     <td class="acts noprint"><button class="sm" data-act="utilEquip" data-id="${e.id}">+ Actes</button><button class="sm" data-act="histEquip" data-id="${e.id}">Historique</button><button class="sm" data-act="editEquip" data-id="${e.id}">Modifier</button></td></tr>`; }).join("")}
   </tbody></table></div>` : `<div class="card empty">${sv || q ? T("Aucun équipement ne correspond à ce filtre.") : T("Aucun équipement enregistré.")}</div>`}`;
 };
@@ -618,7 +754,7 @@ function formSortie(s, preset) {
   <label><span>Article *</span><select name="articleId" id="selArtS" required><option value="">— choisir —</option>${D.articles.filter(a => stockArticle(a.id) > 0 || a.id === s.articleId).sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === s.articleId ? " selected" : ""}>${esc(a.nom)} — ${fmtN(stockArticle(a.id))} ${esc(a.unite)} ${esc(T("en stock"))}</option>`).join("")}</select></label>
   <label><span>Lot * (le plus proche de la péremption est proposé en premier)</span><select name="lotId" id="selLot" required></select></label>
   <div class="f2"><label><span>Quantité *</span><input name="qte" type="number" min="0" step="any" required value="${esc(s.qte ?? "")}"></label>
-  <label><span>Motif</span><select name="motif" id="selMotif">${Object.entries(MOTIFS).map(([k, v]) => `<option value="${k}"${k === s.motif ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+  <label><span>Motif</span><select name="motif" id="selMotif">${MOTIFS_SAISIE.map(([k, v]) => `<option value="${k}"${k === s.motif ? " selected" : ""}>${v}</option>`).join("")}</select></label>
   <label><span>Date</span><input name="date" type="date" value="${esc(s.date)}"></label>
   <label><span>Service demandeur</span><select name="service"><option value="">—</option>${opts(SERVICES, s.service)}</select></label>
   <label><span>Patient / bénéficiaire</span><input name="beneficiaire" value="${esc(s.beneficiaire)}"></label></div>
@@ -807,7 +943,7 @@ dlgForm.addEventListener("input", e => {
 });
 dlgForm.addEventListener("change", e => {
   if (e.target.name !== "formule") return;
-  const f = (ABO.formules || [])[+e.target.value] || {};
+  const f = formulesActuelles()[+e.target.value] || {};
   for (const u of dlgForm.querySelectorAll(".ussd")) u.textContent = codeUssd(u.dataset.t, u.dataset.c, f);
   for (const a of dlgForm.querySelectorAll("a.payer")) a.href = lienTel(codeUssd(a.dataset.t, a.dataset.c, f));
 });
@@ -929,10 +1065,21 @@ function docxReq(m) {
 /* --- PDF : écrit ici, polices Helvetica standard --- */
 const LARG_N = "278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500".split(",").map(Number), LARG_G = "278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556".split(",").map(Number);
 const WINANSI = { "€": 128, "‚": 130, "ƒ": 131, "„": 132, "…": 133, "†": 134, "‡": 135, "ˆ": 136, "‰": 137, "Š": 138, "‹": 139, "Œ": 140, "Ž": 142, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "˜": 152, "™": 153, "š": 154, "›": 155, "œ": 156, "ž": 158, "Ÿ": 159 };
+/* Lettres du lingala, du bambara et du wolof absentes des polices de base du PDF */
+const LETTRES_PDF = { "ɛ": "e", "Ɛ": "E", "ɔ": "o", "Ɔ": "O", "ɲ": "ny", "Ɲ": "Ny", "ŋ": "ng", "Ŋ": "Ng" };
+/* Le PDF fabriqué ici ne sait écrire que l'alphabet latin : en hindi et en chinois, il est fait en français
+   (l'impression et le fichier Word gardent la langue choisie). */
+const LANGUES_NON_LATINES = new Set(["hi", "zh"]);
+function pourPdf(f) {
+  if (!LANGUES_NON_LATINES.has(LANGUE)) return f();
+  const l = LANGUE; LANGUE = "fr";
+  try { return f(); } finally { LANGUE = l; toast(T("Le PDF est en français. Pour garder votre langue, utilisez Word ou Imprimer.")); }
+}
 function ansi(s) {
   let o = "";
   for (const ch of String(s ?? "")) {
     let c = ch.codePointAt(0);
+    const tr = LETTRES_PDF[ch]; if (tr) { o += tr; continue; }
     if (c === 0x202f || c === 0xa0 || c === 9) c = 32; else if (c === 0x2212) c = 45; else if (WINANSI[ch]) c = WINANSI[ch]; else if (c > 255 || c < 32 || (c >= 127 && c < 160)) c = 63;
     o += String.fromCharCode(c);
   }
@@ -1137,10 +1284,10 @@ function rapModele() {
     return Object.assign(base, {
       titre: T("RAPPORT DE CONSOMMATION"), colArt: 1, vide: "Aucune sortie pendant cette période.", L,
       infos: [[T("Période"), p.lib], [T("Service"), e.sv ? T(e.sv) : T("Tous les services")]],
-      entetes: [T("Service"), T("Article"), T("Unité"), T("Quantité consommée"), T("Périmés, pertes, retours"), T("Nombre de sorties")],
+      entetes: [T("Service"), T("Article"), T("Unité"), T("Quantité consommée"), T("Périmés, pertes, retours, écarts"), T("Nombre de sorties")],
       align: ["left", "left", "left", "right", "right", "right"], W: [0.16, 0.30, 0.12, 0.14, 0.16, 0.12],
       lignes: L.map(x => [T(x.sv), x.a.nom, u(x.a), fmtN(x.c), x.p ? fmtN(x.p) : "—", String(x.n)]),
-      notes: [T("Consommation = délivré au patient + usage interne. Les périmés, pertes et retours au fournisseur sont comptés à part.")],
+      notes: [T("Consommation = délivré au patient + usage interne. Les périmés, pertes, retours au fournisseur et écarts d'inventaire sont comptés à part.")],
       fichier: `rapport_consommation_${p.d}_${p.f}`,
     });
   }
@@ -1160,10 +1307,10 @@ function rapModele() {
     return Object.assign(base, {
       titre: T("BILAN DES ENTRÉES ET DES SORTIES"), colArt: 0, vide: "Aucun mouvement pendant cette période.", L,
       infos: [[T("Période"), p.lib], [T("Articles"), String(L.length)]],
-      entetes: [T("Article"), T("Unité"), T("Stock au début"), T("Entrées"), T("Consommé"), T("Périmés, pertes, retours"), T("Stock à la fin")],
+      entetes: [T("Article"), T("Unité"), T("Stock au début"), T("Entrées"), T("Consommé"), T("Périmés, pertes, retours, écarts"), T("Stock à la fin")],
       align: ["left", "left", "right", "right", "right", "right", "right"], W: [0.28, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
       lignes: L.map(x => [x.a.nom, u(x.a), fmtN(x.deb), fmtN(x.ent), fmtN(x.c), x.au ? fmtN(x.au) : "—", fmtN(x.fin)]),
-      notes: [T("Stock à la fin = stock au début + entrées − consommé − périmés, pertes et retours.")],
+      notes: [T("Stock à la fin = stock au début + entrées − consommé − périmés, pertes, retours et écarts d'inventaire (un surplus trouvé à l'inventaire est compté en moins).")],
       fichier: `bilan_entrees_sorties_${p.d}_${p.f}`,
     });
   }
@@ -1399,7 +1546,7 @@ document.addEventListener("click", ev => {
     exemple: () => { exemple(); sauver(); rendre(); toast("Données d'exemple chargées. Vous pourrez tout effacer dans Réglages."); },
     nouvelArticle: () => formArticle(), editArticle: () => formArticle(article(id)), ficheArticle: () => ficheArticle(article(id)),
     nouvelleEntree: () => formEntree(), editEntree: () => formEntree(lot(id)), entreeArt: () => formEntree(null, id),
-    nouvelleSortie: () => formSortie(), editSortie: () => formSortie(D.sorties.find(s => s.id === id)), sortieArt: () => formSortie(null, { articleId: id }),
+    nouvelleSortie: () => formSortie(), editSortie: () => { const so = D.sorties.find(s => s.id === id); if (so && so.motif === "inventaire") { dlgForm.dataset.id = so.id; confirmer(T("Cette ligne est un écart d'inventaire du {d}. La supprimer remet le stock du lot comme avant l'inventaire. Supprimer ?", { d: fmtD(so.date) }), () => { D.sorties = D.sorties.filter(s => s.id !== so.id); toast("Écart d'inventaire supprimé."); }); return; } formSortie(so); }, sortieArt: () => formSortie(null, { articleId: id }),
     sortieLot: () => { const l = lot(id); formSortie(null, { articleId: l.articleId, lotId: l.id }); },
     detruire: () => { const l = lot(id); formSortie(null, { articleId: l.articleId, lotId: l.id, motif: "perime", qte: resteLot(l) }); },
     nouvelEquip: () => formEquip(), editEquip: () => formEquip(equip(id)), histEquip: () => histEquip(equip(id)),
@@ -1421,6 +1568,17 @@ document.addEventListener("click", ev => {
     filtrePer: () => { filtres.perC = id; rendre(); },
     listeLabo: () => { const n = ajouterListeLabo(); sauver(); if (n) { filtres.artSv = "Laboratoire"; aller("articles"); } toast(n ? T("{n} articles du laboratoire ajoutés. Enregistrez une entrée pour chacun quand il est reçu (n° de lot et date d'expiration).", { n }) : "Tous les articles de la liste sont déjà présents."); },
     csv: () => exporter(id),
+    aller: () => aller(id),
+    resumeWa: () => ouvrirResume(),
+    copierResume: () => { const t = $("#resumeTxt")?.value || ""; navigator.clipboard?.writeText(t).then(() => toast("Résumé copié. Collez-le dans WhatsApp."), () => toast("Sélectionnez le texte et copiez-le.")) ?? toast("Sélectionnez le texte et copiez-le."); },
+    envoyerResume: () => { const t = $("#resumeTxt")?.value || texteResume(); window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, "_blank", "noopener"); },
+    invDebut: () => { D.invEnCours = { date: aujourdhui(), comptes: {} }; sauver(); rendre(); toast("Inventaire commencé. Écrivez la quantité trouvée pour chaque lot."); },
+    invAbandon: () => confirmer(T("Abandonner l'inventaire en cours ? Les quantités déjà écrites seront effacées. Le stock ne change pas."), () => { delete D.invEnCours; toast("Inventaire abandonné."); }),
+    invValider: () => validerInventaire(),
+    invFiche: () => imprimerModele(modeleInventaire()),
+    invImprimer: () => imprimerModele(modeleInventaire((D.inventaires || []).find(h => h.id === id))),
+    invPdf: () => { let m; const pdf = pourPdf(() => { m = modeleInventaire((D.inventaires || []).find(h => h.id === id)); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Compte rendu téléchargé en PDF."); },
+    invWord: () => { const m = modeleInventaire((D.inventaires || []).find(h => h.id === id)); telecharger(m.fichier + ".docx", docxReq(m), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Compte rendu téléchargé en Word (modifiable)."); },
     abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(), aboAuto: () => payerAuto(),
     aboCopier: () => { const ok = () => toast(T("Numéro copié : {n}", { n: id })); navigator.clipboard?.writeText(id).then(ok, () => toast(id)) ?? toast(id); },
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
@@ -1429,7 +1587,7 @@ document.addEventListener("click", ev => {
     reqLigne: () => { $("#reqLibres").insertAdjacentHTML("beforeend", ligneLibre()); const l = [...dlgForm.querySelectorAll(".reqLibre .lN")].pop(); if (l) l.focus(); },
     reqSupprLigne: () => b.closest(".reqLibre").remove(),
     reqWord: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".docx", docxReq(reqModele(r)), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Réquisition téléchargée en Word (modifiable)."); },
-    reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pdfReq(reqModele(r)), "application/pdf"); toast("Réquisition téléchargée en PDF."); },
+    reqPdf: () => { const r = requisition(id); telecharger(nomFichierReq(r) + ".pdf", pourPdf(() => pdfReq(reqModele(r))), "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Réquisition téléchargée en PDF."); },
     reqImprimer: () => imprimerReq(requisition(id)),
     ouvrirGuide: () => ouvrirGuide(),
     guideLangue: () => { filtres.guideL = id; if (dlg.open && !ouvert) { const z = dlgForm.querySelector(".guide"); z.outerHTML = htmlGuide(true); traduire(dlgForm.querySelector(".guide")); } else rendre(); },
@@ -1442,12 +1600,12 @@ document.addEventListener("click", ev => {
     rapVoirSv: () => { filtres.rapSv = id; rendre(); },
     rapExcel: () => { const m = rapModele(); telecharger(m.fichier + ".csv", rapCsv(m), "text/csv;charset=utf-8"); toast("Rapport téléchargé pour Excel."); },
     rapWord: () => { const m = rapModele(); telecharger(m.fichier + ".docx", docxReq(Object.assign(m, { titreDoc: m.titre })), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Rapport téléchargé en Word (modifiable)."); },
-    rapPdf: () => { const m = rapModele(); telecharger(m.fichier + ".pdf", pdfReq(Object.assign(m, { titreDoc: m.titre })), "application/pdf"); toast("Rapport téléchargé en PDF."); },
+    rapPdf: () => { let m; const pdf = pourPdf(() => { m = rapModele(); return pdfReq(Object.assign(m, { titreDoc: m.titre })); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Rapport téléchargé en PDF."); },
     rapImprimer: () => imprimerModele(rapModele()),
     rapCreerReq: () => creerReqProposee(),
     reqEnregImprimer: () => { imprimerApres = true; dlgForm.requestSubmit(); imprimerApres = false; },
     langue: () => changerLangue(id),
-    sauvegarder: () => { telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
+    sauvegarder: () => { D.reglages.derniereSauvegarde = aujourdhui(); sauver(); telecharger(`sauvegarde-stock-clinique_${aujourdhui()}.json`, JSON.stringify(D, null, 1), "application/json"); toast("Sauvegarde téléchargée."); },
     restaurer: () => $("#fichierImport").click(),
     installer: () => installer(),
     deconnexion: () => verrouiller(),
@@ -1671,7 +1829,7 @@ async function demarrerNuage() {
 /* Abonnement : essai gratuit, codes d'activation signés par le        */
 /* fournisseur (vérifiés ici, même sans internet), renouvellement.      */
 /* ------------------------------------------------------------------ */
-const ABO = Object.assign({ essaiJours: 30, rappelJours: 14, graceJours: 7, devise: "RWF", formules: [], mtn: {}, airtel: {}, carte: {} }, window.STOCK_ABONNEMENT || {});
+const ABO = Object.assign({ essaiJours: 30, rappelJours: 14, graceJours: 7, devise: "USD", formules: [], mtn: {}, airtel: {}, carte: {} }, window.STOCK_ABONNEMENT || {});
 const CLE_JOUR = "stockCliniqueRDC.jourVu";
 let LIC = null, licVerifiee = null;
 function ajouterJours(s, n) { const d = dateLocale(s); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
@@ -1740,8 +1898,28 @@ const numLocal = n => { const d = String(n || "").replace(/\D/g, ""); return /^(
 const codeUssd = (u, code, f) => u ? u.replace("{code}", code || "").replace(/\*?\{montant\}/, f && f.prix ? m => m.replace("{montant}", f.prix) : "") : "";
 const lienTel = code => "tel:" + code.replace(/#/g, "%23");
 const prixFormule = f => f.prix ? `${fmtN(f.prix)} ${ABO.devise}` : T("prix à demander au fournisseur");
+/* Tarif de lancement : 1 mois au prix réduit pendant les N premiers mois après l'essai gratuit de cette clinique */
+function finLancement() {
+  const L = ABO.lancement; if (!L || !L.prix || !L.mois) return "";
+  const d = dateLocale(ajouterJours(D.reglages.essaiDebut || aujourdhui(), ABO.essaiJours));
+  d.setMonth(d.getMonth() + L.mois); d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+const enLancement = () => { const f = finLancement(); return !!f && jourFiable() <= f; };
+/* Formules affichées aujourd'hui (le prix de 1 mois change à la fin du tarif de lancement) */
+function formulesActuelles() {
+  const F = (ABO.formules || []).map(f => ({ ...f }));
+  if (enLancement() && F[0]) { F[0].prixStandard = F[0].prix; F[0].prix = ABO.lancement.prix; F[0].lancement = true; }
+  return F;
+}
+function detailFormule(f) {
+  const parMois = f.prix && f.jours > 40 ? Math.round(f.prix / Math.round(f.jours / 30.5) * 100) / 100 : 0;
+  if (f.lancement) return T("Tarif de lancement jusqu'au {d}, puis {p} {u} par mois", { d: fmtD(finLancement()), p: fmtN(f.prixStandard), u: ABO.devise });
+  if (f.remise && f.sansRemise) return T("au lieu de {a} {u} : {r} % de réduction, soit {m} {u} par mois", { a: fmtN(f.sansRemise), u: ABO.devise, r: f.remise, m: fmtN(parMois) });
+  return f.prix && f.jours <= 40 ? T("Paiement chaque mois") : "";
+}
 function ouvrirAbonnement(motif) {
-  const a = etatAbo(), cl = D.reglages.clinique || CLINIQUE_DEFAUT, F = ABO.formules || [];
+  const a = etatAbo(), cl = D.reglages.clinique || CLINIQUE_DEFAUT, F = formulesActuelles();
   const mtn = ABO.mtn || {}, air = ABO.airtel || {}, carte = ABO.carte || {};
   /* Bloc d'un moyen Mobile Money : numéro, bouton « Payer » qui ouvre le composeur du téléphone
      avec le code déjà écrit (tel:), et bouton « Copier le numéro » */
@@ -1764,7 +1942,7 @@ function ouvrirAbonnement(motif) {
   ${nomNormal(cl) === nomNormal(CLINIQUE_DEFAUT) ? `<div class="info">${esc(T("Écrivez d'abord le vrai nom de votre clinique dans Réglages : le code d'activation est lié à ce nom."))}</div>` : ""}
   ${a.autreNom ? `<div class="info">${esc(T("Le code enregistré est pour « {n} », pas pour le nom de cette clinique. Vérifiez le nom dans Réglages.", { n: a.autreNom }))}</div>` : ""}
   <h4>${T("1. Choisissez la formule")}</h4>
-  <div class="formules">${F.map((f, i) => `<label class="formule"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}</b><small>${esc(prixFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
+  <div class="formules">${F.map((f, i) => `<label class="formule${f.remise ? " promo" : ""}"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}${f.remise ? ` <em class="remise">−${f.remise} %</em>` : ""}${f.lancement ? ` <em class="remise">${T("Lancement")}</em>` : ""}</b><strong>${esc(prixFormule(f))}</strong><small>${esc(detailFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
   <h4>${T("2. Payez")}</h4>
   ${urlServeur() ? `<div class="moyen auto"><b>⚡ ${T("Paiement automatique (MTN MoMo)")}</b>
     <label style="margin:6px 0"><span>${T("Votre numéro MTN Mobile Money")}</span><input id="aboTel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" value="${esc(D.reglages.telMomo || "")}"></label>
@@ -1772,7 +1950,7 @@ function ouvrirAbonnement(motif) {
     <div class="info" id="aboAutoEtat" role="status" aria-live="polite" ${D.reglages.paiementEnCours ? "" : "hidden"}>${D.reglages.paiementEnCours ? esc(T("Un paiement est en cours de vérification…")) : ""}</div>
     <p class="muted" style="margin:6px 0 0">${T("Une demande de paiement arrive sur ce téléphone : tapez votre code secret MoMo pour confirmer. L'abonnement s'active tout seul, sans code à recopier.")}</p></div>
     ${moyens.length ? `<p style="margin:12px 0 6px"><b>${T("Ou payez vous-même, puis envoyez la preuve (étape 3) :")}</b></p>` : ""}` : ""}
-  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (MTN MoMo, Airtel Money, carte). Contactez-le.")}</p>`}
+  ${moyens.length ? `<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (M-Pesa, Orange Money, Airtel Money, carte). Contactez-le.")}</p>`}
   <h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
   ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
@@ -1852,7 +2030,7 @@ function reprendrePaiement() {
   suivrePaiement(p.ref);
 }
 function whatsappAbo() {
-  const F = ABO.formules || [], i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
+  const F = formulesActuelles(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
   const tr = ($("#aboTrans")?.value || "").trim();
   const msg = `Bonjour, je souhaite activer / renouveler l'abonnement Stock Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
   window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -1860,10 +2038,11 @@ function whatsappAbo() {
 function blocAbo() {
   const a = etatAbo();
   const t = a.type === "abonne" ? T("Abonné ({f}) jusqu'au {d}.", { f: a.formule || "", d: fmtD(a.fin) }) : T("Essai gratuit jusqu'au {d}.", { d: fmtD(a.fin) });
-  return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>
+  const prix = formulesActuelles().filter(f => f.prix).map(f => `<li><b>${esc(T(f.nom))}</b> : ${esc(prixFormule(f))}${f.remise ? ` (−${f.remise} %)` : ""} — ${esc(detailFormule(f))}</li>`).join("");
+  return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto"]);
+const ACTIONS_LECTURE = new Set(["annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "rapAller", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }

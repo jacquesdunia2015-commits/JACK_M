@@ -42,13 +42,14 @@ ol li{margin:4px 0}
   <h2>2. Créer un code d'activation (après avoir reçu le paiement)</h2>
   <div class="f2">
     <label><span>Nom de la clinique (exactement comme dans l'application) *</span><input id="clinique" list="listeClients" placeholder="ex. CENTRE MÉDICAL LA PAIX / GOMA"><datalist id="listeClients"></datalist></label>
-    <label><span>Téléphone / WhatsApp du client</span><input id="telClient" placeholder="250788123456"></label>
-    <label><span>Formule</span><select id="formule"><option value="31">1 mois</option><option value="92">3 mois</option><option value="183">6 mois</option><option value="366" selected>12 mois</option><option value="0">Autre date de fin…</option></select></label>
+    <label><span>Téléphone / WhatsApp du client</span><input id="telClient" placeholder="243812345678"></label>
+    <label><span>Formule</span><select id="formule"><option value="31" selected>1 mois</option><option value="183">6 mois (−20 %)</option><option value="366">12 mois (−30 %)</option><option value="0">Autre date de fin…</option></select></label>
     <label><span>Fin de l'abonnement *</span><input id="fin" type="date"></label>
     <label><span>Moyen de paiement</span><select id="moyen"><option>MTN Mobile Money</option><option>Airtel Money</option><option>Carte Visa / Mastercard</option><option>Virement</option><option>Espèces</option><option>Gratuit / offert</option></select></label>
-    <label><span>Montant reçu</span><input id="montant" inputmode="decimal" placeholder="ex. 15 USD"></label>
+    <label><span>Montant reçu</span><input id="montant" inputmode="decimal" placeholder="ex. 10 USD"></label>
     <label><span>N° de transaction</span><input id="transaction"></label>
   </div>
+  <p class="muted">Prix : 1 mois = <b>5 $</b> pendant les 6 premiers mois après l'essai gratuit de la clinique (tarif de lancement), puis <b>10 $</b>. 6 mois = <b>48 $</b> (60 $ − 20 %). 12 mois = <b>84 $</b> (120 $ − 30 %). Vérifiez que le montant reçu correspond à la formule.</p>
   <p class="muted" id="infoFin"></p>
   <div class="bar"><button class="pri" id="btnCreer">Créer le code</button></div>
   <p id="erreur" class="err" hidden></p>

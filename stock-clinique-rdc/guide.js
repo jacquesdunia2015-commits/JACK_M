@@ -56,7 +56,8 @@ fr: {
       "« Exporter (Excel) » donne un fichier pour faire un rapport." ] },
     { t: "12. L'abonnement", e: [
       "Au début, l'application est gratuite pendant une période d'essai. Le haut de l'écran montre combien de jours il reste.",
-      "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par MTN Mobile Money, Airtel Money ou carte Visa / Mastercard.",
+      "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par M-Pesa, Orange Money ou Airtel Money.",
+      "Prix : 30 jours gratuits, puis 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois. 6 mois : 48 $ au lieu de 60 $ (−20 %). 12 mois : 84 $ au lieu de 120 $ (−30 %).",
       "Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.",
       "Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.",
       "Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées." ] },
@@ -126,7 +127,8 @@ en: {
       "« Export (Excel) » gives a file to make a report." ] },
     { t: "12. The subscription", e: [
       "At first, the app is free for a trial period. The top of the screen shows how many days are left.",
-      "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by MTN Mobile Money, Airtel Money or Visa / Mastercard card.",
+      "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by M-Pesa, Orange Money or Airtel Money.",
+      "Prices: 30 days free, then 5 $ a month for the first 6 months, then 10 $ a month. 6 months: 48 $ instead of 60 $ (−20 %). 12 months: 84 $ instead of 120 $ (−30 %).",
       "Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.",
       "Paste this code in « Activation code » and tap « Activate ». The code works even without internet.",
       "Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased." ] },
@@ -266,7 +268,8 @@ sw: {
       "« Hamisha (Excel) » inakupa faili ya kutengeneza ripoti." ] },
     { t: "12. Usajili", e: [
       "Mwanzoni, programu ni bure kwa kipindi cha majaribio. Juu ya skrini inaonyesha siku zilizobaki.",
-      "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa MTN Mobile Money, Airtel Money au kadi ya Visa / Mastercard.",
+      "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa M-Pesa, Orange Money au Airtel Money.",
+      "Bei: siku 30 bure, kisha 5 $ kwa mwezi kwa miezi 6 ya kwanza, kisha 10 $ kwa mwezi. Miezi 6: 48 $ badala ya 60 $ (−20 %). Miezi 12: 84 $ badala ya 120 $ (−30 %).",
       "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.",
       "Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.",
       "Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe." ] },
