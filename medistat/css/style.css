@@ -702,12 +702,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
   color: var(--texte-2); text-decoration: none;
   border-radius: var(--rayon-sm);
 }
-.marque-apsa:hover { background: var(--surface-2); color: var(--texte); }
-.marque-apsa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.marque-apsa__logo { flex: 0 0 auto; border-radius: 50%; background: #fff; }
-.marque-apsa__texte { display: flex; flex-direction: column; min-width: 0; }
-.marque-apsa__texte strong { font-size: .84rem; letter-spacing: .4px; color: var(--texte); }
-.marque-apsa__texte span { font-size: .66rem; line-height: 1.3; color: var(--texte-3); }
+.marque-apsa__logo { width: 100%; max-width: 190px; height: auto; border-radius: 10px; background: #fff; padding: 4px 6px; box-sizing: border-box; }
 
 /* Sur l'écran de connexion, la barre latérale est masquée : le logo y est
    repris sous le formulaire pour rester présent dès la première seconde. */
@@ -715,5 +710,4 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   margin-top: 22px; text-align: center;
 }
-.apsa-pied img { border-radius: 50%; background: #fff; }
-.apsa-pied span { font-size: .72rem; color: var(--texte-3); }
+.apsa-pied img { height: auto; border-radius: 10px; background: #fff; padding: 5px 9px; box-sizing: border-box; }

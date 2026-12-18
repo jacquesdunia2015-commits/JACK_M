@@ -447,9 +447,8 @@ async function reinitialiserBaseLocale(utilisateurs, etablissements) {
 // latérale n'existe pas encore : première configuration et connexion.
 function piedAPSA() {
   return h("div.apsa-pied", [
-    h("img", { src: "assets/apsa.svg", width: 44, height: 44,
+    h("img", { src: "assets/apsa.svg", width: 210, height: 88,
       alt: "APSA — Actions pour la Promotion de la Santé en Afrique" }),
-    h("span", { texte: "Une initiative APSA — Actions pour la Promotion de la Santé en Afrique" }),
   ]);
 }
 
