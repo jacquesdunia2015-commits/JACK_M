@@ -68,12 +68,16 @@ Ce guide explique pas à pas comment utiliser Stock Clinique RDC. Lisez une part
 3. Quand vous partez, touchez le cadenas 🔒 en haut. L'application se ferme.
 4. Si personne ne l'utilise pendant 30 minutes, elle se ferme seule.
 
-### 5. Mettre l'application sur le téléphone
+### 5. Ouvrir, partager et installer l'application
 
-1. Téléphone Android ou ordinateur : touchez « 📲 Installer » en haut, puis acceptez.
-2. iPhone : ouvrez l'application dans Safari. Touchez le bouton Partager, puis « Sur l'écran d'accueil ».
-3. Une icône apparaît sur l'écran. Touchez-la pour ouvrir l'application.
-4. Ensuite, l'application marche même sans internet.
+1. Sur un ordinateur, le plus simple : ouvrez le fichier StockClinique-RDC.html par un double-clic. Il s'ouvre dans votre navigateur (Chrome, Edge, Firefox ou Safari) et marche sans internet.
+2. Pour donner l'application à quelqu'un : envoyez ce fichier par WhatsApp ou par mail. La personne l'enregistre sur son ordinateur, puis l'ouvre par un double-clic.
+3. Sur un téléphone, ouvrez plutôt le lien de l'application reçu par WhatsApp ou par mail, puis installez-la comme ci-dessous.
+4. Chaque appareil garde ses propres données. Pour les passer sur un autre appareil, utilisez la sauvegarde (voir plus bas).
+5. Téléphone Android ou ordinateur : touchez « 📲 Installer » en haut, puis acceptez.
+6. iPhone : ouvrez l'application dans Safari. Touchez le bouton Partager, puis « Sur l'écran d'accueil ».
+7. Une icône apparaît sur l'écran. Touchez-la pour ouvrir l'application.
+8. Ensuite, l'application marche même sans internet.
 
 ### 6. Changer la langue
 
@@ -238,12 +242,16 @@ This guide explains, step by step, how to use Stock Clinique RDC. Read one part 
 3. When you leave, tap the padlock 🔒 at the top. The app closes.
 4. If nobody uses it for 30 minutes, it closes by itself.
 
-### 5. Put the app on your phone
+### 5. Open, share and install the app
 
-1. Android phone or computer: tap “📲 Install” at the top, then accept.
-2. iPhone: open the app in Safari. Tap the Share button, then “Add to Home Screen”.
-3. An icon appears on the screen. Tap it to open the app.
-4. After that, the app works even without internet.
+1. On a computer, the easiest way: double-click the file StockClinique-RDC.html. It opens in your browser (Chrome, Edge, Firefox or Safari) and works without internet.
+2. To give the app to someone: send this file by WhatsApp or by email. The person saves it on their computer, then double-clicks it.
+3. On a phone, open the app's link received by WhatsApp or email instead, then install it as shown below.
+4. Each device keeps its own data. To move it to another device, use the backup (see below).
+5. Android phone or computer: tap “📲 Install” at the top, then accept.
+6. iPhone: open the app in Safari. Tap the Share button, then “Add to Home Screen”.
+7. An icon appears on the screen. Tap it to open the app.
+8. After that, the app works even without internet.
 
 ### 6. Change the language
 
@@ -408,12 +416,16 @@ Siku 30 za majaribio bure. Baadaye, usajili wa mwezi 1 ni 5 $ kwa miezi 6 ya kwa
 3. Unapoondoka, gusa kufuli 🔒 juu. Programu inafungwa.
 4. Mtu asipoitumia kwa dakika 30, inajifunga yenyewe.
 
-### 5. Weka programu kwenye simu
+### 5. Kufungua, kushiriki na kusakinisha programu
 
-1. Simu ya Android au kompyuta: gusa « 📲 Sakinisha » juu, kisha kubali.
-2. iPhone: fungua programu kwenye Safari. Gusa kitufe cha Kushiriki, kisha « Ongeza kwenye Skrini ya Mwanzo ».
-3. Alama inaonekana kwenye skrini. Igusa ili kufungua programu.
-4. Baada ya hapo, programu inafanya kazi hata bila intaneti.
+1. Kwenye kompyuta, njia rahisi: bofya mara mbili faili StockClinique-RDC.html. Inafunguka kwenye kivinjari chako (Chrome, Edge, Firefox au Safari) na inafanya kazi bila intaneti.
+2. Kumpa mtu programu: tuma faili hii kwa WhatsApp au kwa barua pepe. Mtu huyo anaihifadhi kwenye kompyuta yake, kisha anaibofya mara mbili.
+3. Kwenye simu, fungua badala yake kiungo cha programu ulichopokea kwa WhatsApp au barua pepe, kisha isakinishe kama hapa chini.
+4. Kila kifaa kinahifadhi data zake. Kuzihamisha kwenye kifaa kingine, tumia nakala ya akiba (tazama hapa chini).
+5. Simu ya Android au kompyuta: gusa « 📲 Sakinisha » juu, kisha kubali.
+6. iPhone: fungua programu kwenye Safari. Gusa kitufe cha Kushiriki, kisha « Ongeza kwenye Skrini ya Mwanzo ».
+7. Alama inaonekana kwenye skrini. Igusa ili kufungua programu.
+8. Baada ya hapo, programu inafanya kazi hata bila intaneti.
 
 ### 6. Badilisha lugha
 
@@ -578,12 +590,16 @@ Mikolo 30 ya komeka ofele. Sima, abonnement ya sanza 1 ezali 5 $ mpo na sanza 6 
 3. Soki ozali kokende, fina cadenas 🔒 na likolo. Application ekokangama.
 4. Soki moto moko te asaleli yango na miniti 30, ekokangama yango moko.
 
-### 5. Tia application na telefone
+### 5. Kofungola, kokabola mpe ko-installer application
 
-1. Telefone Android to ordinateur: fina « 📲 Tia » na likolo, sima ndima.
-2. iPhone: fungola application na Safari. Fina bouton Partager, sima « Sur l'écran d'accueil ».
-3. Elilingi moko ekobima na écran. Fina yango mpo na kofungola application.
-4. Sima na wana, application ekosala ata soki internet ezali te.
+1. Na ordinateur, nzela ya pete: kanga mbala mibale (double-clic) na fichier StockClinique-RDC.html. Ekofungwama na navigateur na yo (Chrome, Edge, Firefox to Safari) mpe ekosala ata internet ezali te.
+2. Mpo na kopesa moto application: tinda fichier oyo na WhatsApp to na mail. Moto yango abomba yango na ordinateur na ye, sima afungola yango na double-clic.
+3. Na telefone, fungola nde lien ya application oyo ozwi na WhatsApp to na mail, sima tia yango ndenge ezali awa na nse.
+4. Esaleli moko na moko ebombaka ba données na yango. Mpo na kotinda yango na esaleli mosusu, salela sauvegarde (tala na nse).
+5. Telefone Android to ordinateur: fina « 📲 Tia » na likolo, sima ndima.
+6. iPhone: fungola application na Safari. Fina bouton Partager, sima « Sur l'écran d'accueil ».
+7. Elilingi moko ekobima na écran. Fina yango mpo na kofungola application.
+8. Sima na wana, application ekosala ata soki internet ezali te.
 
 ### 6. Kobongola lokota
 
@@ -748,12 +764,16 @@ Matuku 30 a diteta dia patupu. Pashishe, abonnement wa ngondo 1 udi 5 $ mu ngond
 3. Panudi nuya, lengayi pa tshilukalu 🔒 tshidi muulu. Application udi ukangibua.
 4. Biampa muntu kayi muenze nende mudimu minite 30, udi ukangibua nkayende.
 
-### 5. Kubika application mu telefone
+### 5. Kubulula, kupesha ne kubika application
 
-1. Telefone Android anyi ordinateur: lengayi pa « 📲 Installer » muulu, pashishe itabayi.
-2. iPhone: bululayi application mu Safari. Lengayi pa bouton Partager, pashishe « Sur l'écran d'accueil ».
-3. Tshimfuanyi tshidi tshimueneka pa écran. Lengayi patshi bua kubulula application.
-4. Panyima, application udi wenza mudimu nansha kakuyi internet.
+1. Mu ordinateur, njila mupepele: lengayi misangu ibidi (double-clic) pa fichier StockClinique-RDC.html. Udi ubuluka mu navigateur webe (Chrome, Edge, Firefox anyi Safari) ne wenza mudimu kakuyi internet.
+2. Bua kupesha muntu application: tumayi fichier eu ku WhatsApp anyi ku mail. Muntu au udi ulama mu ordinateur wende, pashishe ubulula ne double-clic.
+3. Mu telefone, bululayi lien wa application uudi muangate ku WhatsApp anyi ku mail, pashishe bikayi application bu mudibi apa muinshi.
+4. Tshiamu tshionso tshidi tshilama ma données atshi. Bua kuatuma mu tshiamu tshikuabu, enzayi mudimu ne sauvegarde (tangilayi muinshi).
+5. Telefone Android anyi ordinateur: lengayi pa « 📲 Installer » muulu, pashishe itabayi.
+6. iPhone: bululayi application mu Safari. Lengayi pa bouton Partager, pashishe « Sur l'écran d'accueil ».
+7. Tshimfuanyi tshidi tshimueneka pa écran. Lengayi patshi bua kubulula application.
+8. Panyima, application udi wenza mudimu nansha kakuyi internet.
 
 ### 6. Kushintulula muakulu
 
@@ -918,12 +938,16 @@ Bilumbu 30 ya kumeka ya pamba. Na nima, abonnement ya ngonda 1 kele 5 $ na ngond
 3. Kana nge ke kwenda, simba cadenas 🔒 na zulu. Application ke kangama.
 4. Kana muntu ve ke sadila yo na minute 30, yo ke kangama yo mosi.
 
-### 5. Kutula application na telefone
+### 5. Kuzibula, kukabula mpi kutula application
 
-1. Telefone Android to ordinateur: simba « 📲 Tula » na zulu, na nima ndima.
-2. iPhone: zibula application na Safari. Simba bouton Partager, na nima « Sur l'écran d'accueil ».
-3. Kifwanisu mosi ke monika na écran. Simba yo sambu na kuzibula application.
-4. Na nima, application ke sala ata internet kele ve.
+1. Na ordinateur, nzila ya pete: simba mbala zole (double-clic) na fichier StockClinique-RDC.html. Yo ke zibuka na navigateur na nge (Chrome, Edge, Firefox to Safari) mpi yo ke sala ata internet kele ve.
+2. Sambu na kupesa muntu application: tinda fichier yai na WhatsApp to na mail. Muntu yina ke bumba yo na ordinateur na yandi, na nima ke zibula yo na double-clic.
+3. Na telefone, zibula nde lien ya application yina nge me baka na WhatsApp to na mail, na nima tula yo bonso yo kele awa na nsi.
+4. Konso kima ke bumbaka ba données na yo. Sambu na kunata yo na kima ya nkaka, sadila sauvegarde (tala na nsi).
+5. Telefone Android to ordinateur: simba « 📲 Tula » na zulu, na nima ndima.
+6. iPhone: zibula application na Safari. Simba bouton Partager, na nima « Sur l'écran d'accueil ».
+7. Kifwanisu mosi ke monika na écran. Simba yo sambu na kuzibula application.
+8. Na nima, application ke sala ata internet kele ve.
 
 ### 6. Kusoba ndinga
 
@@ -1088,12 +1112,16 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 3. Cuando se vaya, toque el candado 🔒 arriba. La aplicación se cierra.
 4. Si nadie la usa durante 30 minutos, se cierra sola.
 
-### 5. Poner la aplicación en el teléfono
+### 5. Abrir, compartir e instalar la aplicación
 
-1. Teléfono Android u ordenador: toque « 📲 Instalar » arriba y acepte.
-2. iPhone: abra la aplicación en Safari. Toque el botón Compartir y luego « Añadir a pantalla de inicio ».
-3. Aparece un icono en la pantalla. Tóquelo para abrir la aplicación.
-4. Después, la aplicación funciona incluso sin internet.
+1. En un ordenador, lo más fácil: haga doble clic en el archivo StockClinique-RDC.html. Se abre en su navegador (Chrome, Edge, Firefox o Safari) y funciona sin internet.
+2. Para dar la aplicación a alguien: envíe este archivo por WhatsApp o por correo. La persona lo guarda en su ordenador y lo abre con doble clic.
+3. En un teléfono, abra mejor el enlace de la aplicación recibido por WhatsApp o por correo y luego instálela como se indica abajo.
+4. Cada aparato guarda sus propios datos. Para pasarlos a otro aparato, use la copia de seguridad (ver más abajo).
+5. Teléfono Android u ordenador: toque « 📲 Instalar » arriba y acepte.
+6. iPhone: abra la aplicación en Safari. Toque el botón Compartir y luego « Añadir a pantalla de inicio ».
+7. Aparece un icono en la pantalla. Tóquelo para abrir la aplicación.
+8. Después, la aplicación funciona incluso sin internet.
 
 ### 6. Cambiar el idioma
 
@@ -1258,12 +1286,16 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 3. जाते समय ऊपर ताला 🔒 दबाएँ। ऐप बंद हो जाता है।
 4. अगर 30 मिनट तक कोई उपयोग न करे, तो यह अपने आप बंद हो जाता है।
 
-### 5. ऐप को फ़ोन में रखें
+### 5. ऐप खोलें, भेजें और इंस्टॉल करें
 
-1. Android फ़ोन या कंप्यूटर: ऊपर “📲 इंस्टॉल करें” दबाएँ, फिर स्वीकार करें।
-2. iPhone: ऐप को Safari में खोलें। शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें”।
-3. स्क्रीन पर एक आइकन आता है। ऐप खोलने के लिए उसे दबाएँ।
-4. इसके बाद ऐप बिना इंटरनेट के भी चलता है।
+1. कंप्यूटर पर सबसे आसान तरीका: फ़ाइल StockClinique-RDC.html पर दो बार क्लिक करें। यह आपके ब्राउज़र (Chrome, Edge, Firefox या Safari) में खुलती है और बिना इंटरनेट के चलती है।
+2. किसी को ऐप देने के लिए: यह फ़ाइल WhatsApp या ईमेल से भेजें। वह व्यक्ति इसे अपने कंप्यूटर में सहेजता है, फिर दो बार क्लिक करके खोलता है।
+3. फ़ोन पर, WhatsApp या ईमेल से मिला ऐप का लिंक खोलें, फिर नीचे बताए अनुसार उसे इंस्टॉल करें।
+4. हर उपकरण अपना डेटा खुद रखता है। उसे दूसरे उपकरण पर ले जाने के लिए बैकअप का उपयोग करें (नीचे देखें)।
+5. Android फ़ोन या कंप्यूटर: ऊपर “📲 इंस्टॉल करें” दबाएँ, फिर स्वीकार करें।
+6. iPhone: ऐप को Safari में खोलें। शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें”।
+7. स्क्रीन पर एक आइकन आता है। ऐप खोलने के लिए उसे दबाएँ।
+8. इसके बाद ऐप बिना इंटरनेट के भी चलता है।
 
 ### 6. भाषा बदलें
 
@@ -1428,12 +1460,16 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 3. 离开时，点上方的锁 🔒。应用会关闭。
 4. 30 分钟没人使用，它会自动关闭。
 
-### 5. 把应用装到手机上
+### 5. 打开、分享和安装应用
 
-1. 安卓手机或电脑：点上方的“📲 安装”，然后确认。
-2. iPhone：在 Safari 中打开应用。点“分享”按钮，再点“添加到主屏幕”。
-3. 屏幕上会出现一个图标。点它就能打开应用。
-4. 之后，没有网络也能使用。
+1. 在电脑上，最简单的方法：双击文件 StockClinique-RDC.html。它会在浏览器（Chrome、Edge、Firefox 或 Safari）中打开，没有网络也能使用。
+2. 把应用给别人：通过 WhatsApp 或电子邮件发送这个文件。对方把它保存到电脑上，然后双击打开。
+3. 在手机上，请打开通过 WhatsApp 或电子邮件收到的应用链接，然后按下面的方法安装。
+4. 每台设备保存自己的数据。要把数据转到另一台设备，请使用备份（见下文）。
+5. 安卓手机或电脑：点上方的“📲 安装”，然后确认。
+6. iPhone：在 Safari 中打开应用。点“分享”按钮，再点“添加到主屏幕”。
+7. 屏幕上会出现一个图标。点它就能打开应用。
+8. 之后，没有网络也能使用。
 
 ### 6. 更改语言
 
@@ -1598,12 +1634,16 @@ Tile 30 lajɛli fu. O kɔ, kalo 1 abonnement ye 5 $ ye kalo 6 fɔlɔw kɔnɔ (da
 3. Ni i bɛ taa, kadenas 🔒 digi sanfɛ. Application bɛ datugu.
 4. Ni mɔgɔ si m'a baara miniti 30 kɔnɔ, a bɛ datugu a yɛrɛ ma.
 
-### 5. Application bila telefɔni kan
+### 5. Application dayɛlɛli, a ci mɔgɔ ma ani a bilali
 
-1. Telefɔni Android walima ordinatɛri: « 📲 A sigi » digi sanfɛ, o kɔ a sɔn.
-2. iPhone: application da wuli Safari kɔnɔ. Partager butɔn digi, o kɔ « Sur l'écran d'accueil ».
-3. Ja dɔ bɛ bɔ ekaran kan. A digi ka application da wuli.
-4. O kɔ, application bɛ baara kɛ hali internet tɛ yen.
+1. Ordinatɛri kan, sira nɔgɔman: fichier StockClinique-RDC.html digi siɲɛ fila (double-clic). A bɛ dayɛlɛ i ka navigateur kɔnɔ (Chrome, Edge, Firefox walima Safari) ani a bɛ baara kɛ hali internet tɛ yen.
+2. Ka application di mɔgɔ ma: nin fichier ci WhatsApp walima mail fɛ. O mɔgɔ b'a mara a ka ordinatɛri kan, o kɔ k'a dayɛlɛ ni double-clic ye.
+3. Telefɔni kan, application lien min sɔrɔla WhatsApp walima mail fɛ, o dayɛlɛ, o kɔ k'a bila i n'a fɔ a bɛ cogo min na duguma.
+4. Minɛn kelen kelen bɛɛ b'a yɛrɛ ka données mara. Ka u ta ka taa minɛn wɛrɛ kan, sauvegarde kɛ (a filɛ duguma).
+5. Telefɔni Android walima ordinatɛri: « 📲 A sigi » digi sanfɛ, o kɔ a sɔn.
+6. iPhone: application da wuli Safari kɔnɔ. Partager butɔn digi, o kɔ « Sur l'écran d'accueil ».
+7. Ja dɔ bɛ bɔ ekaran kan. A digi ka application da wuli.
+8. O kɔ, application bɛ baara kɛ hali internet tɛ yen.
 
 ### 6. Kan yɛlɛma
 
@@ -1768,12 +1808,16 @@ Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo Stock Clinique RDC. 
 3. Bu ngay dem, bësal cadenas 🔒 bi ci kaw. Application bi dafay tëju.
 4. Su kenn jëfandikoowul ko ci 30 simili, dafay tëju ci boppam.
 
-### 5. Teg application bi ci telefon bi
+### 5. Ubbi, yónnee te teg application bi
 
-1. Telefon Android walla ordinatëer: bësal « 📲 Istale » ci kaw, ba noppi nangu.
-2. iPhone: ubbil application bi ci Safari. Bësal bouton Partager, ba noppi « Sur l'écran d'accueil ».
-3. Benn icône dina feeñ ci écran bi. Bës ko ngir ubbi application bi.
-4. Ginnaaw loolu, application bi dafay dox doonte amul internet.
+1. Ci ordinatëer, yoon wi gën a yomb: bësal ñaari yoon (double-clic) ci fichier StockClinique-RDC.html. Dafay ubbiku ci sa navigateur (Chrome, Edge, Firefox walla Safari) te dafay dox doonte amul internet.
+2. Ngir jox kenn application bi: yónneel fichier bii ci WhatsApp walla ci mail. Nit ki dina ko denc ci ordinatëeram, ba noppi ubbi ko ak double-clic.
+3. Ci telefon, ubbil lien bu application bi nga jot ci WhatsApp walla ci mail, ba noppi teg ko ni mu nekke ci suuf.
+4. Bépp jumtukaay dafay denc ay données yu ko moom. Ngir yóbbu leen ci beneen jumtukaay, jëfandikoo sauvegarde (xoolal ci suuf).
+5. Telefon Android walla ordinatëer: bësal « 📲 Istale » ci kaw, ba noppi nangu.
+6. iPhone: ubbil application bi ci Safari. Bësal bouton Partager, ba noppi « Sur l'écran d'accueil ».
+7. Benn icône dina feeñ ci écran bi. Bës ko ngir ubbi application bi.
+8. Ginnaaw loolu, application bi dafay dox doonte amul internet.
 
 ### 6. Soppi làkk bi
 

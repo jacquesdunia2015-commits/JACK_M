@@ -48,8 +48,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Mettre l'application sur le téléphone",
+    "t": "5. Ouvrir, partager et installer l'application",
     "e": [
+     "Sur un ordinateur, le plus simple : ouvrez le fichier StockClinique-RDC.html par un double-clic. Il s'ouvre dans votre navigateur (Chrome, Edge, Firefox ou Safari) et marche sans internet.",
+     "Pour donner l'application à quelqu'un : envoyez ce fichier par WhatsApp ou par mail. La personne l'enregistre sur son ordinateur, puis l'ouvre par un double-clic.",
+     "Sur un téléphone, ouvrez plutôt le lien de l'application reçu par WhatsApp ou par mail, puis installez-la comme ci-dessous.",
+     "Chaque appareil garde ses propres données. Pour les passer sur un autre appareil, utilisez la sauvegarde (voir plus bas).",
      "Téléphone Android ou ordinateur : touchez « 📲 Installer » en haut, puis acceptez.",
      "iPhone : ouvrez l'application dans Safari. Touchez le bouton Partager, puis « Sur l'écran d'accueil ».",
      "Une icône apparaît sur l'écran. Touchez-la pour ouvrir l'application.",
@@ -239,8 +243,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Put the app on your phone",
+    "t": "5. Open, share and install the app",
     "e": [
+     "On a computer, the easiest way: double-click the file StockClinique-RDC.html. It opens in your browser (Chrome, Edge, Firefox or Safari) and works without internet.",
+     "To give the app to someone: send this file by WhatsApp or by email. The person saves it on their computer, then double-clicks it.",
+     "On a phone, open the app's link received by WhatsApp or email instead, then install it as shown below.",
+     "Each device keeps its own data. To move it to another device, use the backup (see below).",
      "Android phone or computer: tap “📲 Install” at the top, then accept.",
      "iPhone: open the app in Safari. Tap the Share button, then “Add to Home Screen”.",
      "An icon appears on the screen. Tap it to open the app.",
@@ -430,8 +438,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Weka programu kwenye simu",
+    "t": "5. Kufungua, kushiriki na kusakinisha programu",
     "e": [
+     "Kwenye kompyuta, njia rahisi: bofya mara mbili faili StockClinique-RDC.html. Inafunguka kwenye kivinjari chako (Chrome, Edge, Firefox au Safari) na inafanya kazi bila intaneti.",
+     "Kumpa mtu programu: tuma faili hii kwa WhatsApp au kwa barua pepe. Mtu huyo anaihifadhi kwenye kompyuta yake, kisha anaibofya mara mbili.",
+     "Kwenye simu, fungua badala yake kiungo cha programu ulichopokea kwa WhatsApp au barua pepe, kisha isakinishe kama hapa chini.",
+     "Kila kifaa kinahifadhi data zake. Kuzihamisha kwenye kifaa kingine, tumia nakala ya akiba (tazama hapa chini).",
      "Simu ya Android au kompyuta: gusa « 📲 Sakinisha » juu, kisha kubali.",
      "iPhone: fungua programu kwenye Safari. Gusa kitufe cha Kushiriki, kisha « Ongeza kwenye Skrini ya Mwanzo ».",
      "Alama inaonekana kwenye skrini. Igusa ili kufungua programu.",
@@ -621,8 +633,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Tia application na telefone",
+    "t": "5. Kofungola, kokabola mpe ko-installer application",
     "e": [
+     "Na ordinateur, nzela ya pete: kanga mbala mibale (double-clic) na fichier StockClinique-RDC.html. Ekofungwama na navigateur na yo (Chrome, Edge, Firefox to Safari) mpe ekosala ata internet ezali te.",
+     "Mpo na kopesa moto application: tinda fichier oyo na WhatsApp to na mail. Moto yango abomba yango na ordinateur na ye, sima afungola yango na double-clic.",
+     "Na telefone, fungola nde lien ya application oyo ozwi na WhatsApp to na mail, sima tia yango ndenge ezali awa na nse.",
+     "Esaleli moko na moko ebombaka ba données na yango. Mpo na kotinda yango na esaleli mosusu, salela sauvegarde (tala na nse).",
      "Telefone Android to ordinateur: fina « 📲 Tia » na likolo, sima ndima.",
      "iPhone: fungola application na Safari. Fina bouton Partager, sima « Sur l'écran d'accueil ».",
      "Elilingi moko ekobima na écran. Fina yango mpo na kofungola application.",
@@ -812,8 +828,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Kubika application mu telefone",
+    "t": "5. Kubulula, kupesha ne kubika application",
     "e": [
+     "Mu ordinateur, njila mupepele: lengayi misangu ibidi (double-clic) pa fichier StockClinique-RDC.html. Udi ubuluka mu navigateur webe (Chrome, Edge, Firefox anyi Safari) ne wenza mudimu kakuyi internet.",
+     "Bua kupesha muntu application: tumayi fichier eu ku WhatsApp anyi ku mail. Muntu au udi ulama mu ordinateur wende, pashishe ubulula ne double-clic.",
+     "Mu telefone, bululayi lien wa application uudi muangate ku WhatsApp anyi ku mail, pashishe bikayi application bu mudibi apa muinshi.",
+     "Tshiamu tshionso tshidi tshilama ma données atshi. Bua kuatuma mu tshiamu tshikuabu, enzayi mudimu ne sauvegarde (tangilayi muinshi).",
      "Telefone Android anyi ordinateur: lengayi pa « 📲 Installer » muulu, pashishe itabayi.",
      "iPhone: bululayi application mu Safari. Lengayi pa bouton Partager, pashishe « Sur l'écran d'accueil ».",
      "Tshimfuanyi tshidi tshimueneka pa écran. Lengayi patshi bua kubulula application.",
@@ -1003,8 +1023,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Kutula application na telefone",
+    "t": "5. Kuzibula, kukabula mpi kutula application",
     "e": [
+     "Na ordinateur, nzila ya pete: simba mbala zole (double-clic) na fichier StockClinique-RDC.html. Yo ke zibuka na navigateur na nge (Chrome, Edge, Firefox to Safari) mpi yo ke sala ata internet kele ve.",
+     "Sambu na kupesa muntu application: tinda fichier yai na WhatsApp to na mail. Muntu yina ke bumba yo na ordinateur na yandi, na nima ke zibula yo na double-clic.",
+     "Na telefone, zibula nde lien ya application yina nge me baka na WhatsApp to na mail, na nima tula yo bonso yo kele awa na nsi.",
+     "Konso kima ke bumbaka ba données na yo. Sambu na kunata yo na kima ya nkaka, sadila sauvegarde (tala na nsi).",
      "Telefone Android to ordinateur: simba « 📲 Tula » na zulu, na nima ndima.",
      "iPhone: zibula application na Safari. Simba bouton Partager, na nima « Sur l'écran d'accueil ».",
      "Kifwanisu mosi ke monika na écran. Simba yo sambu na kuzibula application.",
@@ -1194,8 +1218,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Poner la aplicación en el teléfono",
+    "t": "5. Abrir, compartir e instalar la aplicación",
     "e": [
+     "En un ordenador, lo más fácil: haga doble clic en el archivo StockClinique-RDC.html. Se abre en su navegador (Chrome, Edge, Firefox o Safari) y funciona sin internet.",
+     "Para dar la aplicación a alguien: envíe este archivo por WhatsApp o por correo. La persona lo guarda en su ordenador y lo abre con doble clic.",
+     "En un teléfono, abra mejor el enlace de la aplicación recibido por WhatsApp o por correo y luego instálela como se indica abajo.",
+     "Cada aparato guarda sus propios datos. Para pasarlos a otro aparato, use la copia de seguridad (ver más abajo).",
      "Teléfono Android u ordenador: toque « 📲 Instalar » arriba y acepte.",
      "iPhone: abra la aplicación en Safari. Toque el botón Compartir y luego « Añadir a pantalla de inicio ».",
      "Aparece un icono en la pantalla. Tóquelo para abrir la aplicación.",
@@ -1385,8 +1413,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. ऐप को फ़ोन में रखें",
+    "t": "5. ऐप खोलें, भेजें और इंस्टॉल करें",
     "e": [
+     "कंप्यूटर पर सबसे आसान तरीका: फ़ाइल StockClinique-RDC.html पर दो बार क्लिक करें। यह आपके ब्राउज़र (Chrome, Edge, Firefox या Safari) में खुलती है और बिना इंटरनेट के चलती है।",
+     "किसी को ऐप देने के लिए: यह फ़ाइल WhatsApp या ईमेल से भेजें। वह व्यक्ति इसे अपने कंप्यूटर में सहेजता है, फिर दो बार क्लिक करके खोलता है।",
+     "फ़ोन पर, WhatsApp या ईमेल से मिला ऐप का लिंक खोलें, फिर नीचे बताए अनुसार उसे इंस्टॉल करें।",
+     "हर उपकरण अपना डेटा खुद रखता है। उसे दूसरे उपकरण पर ले जाने के लिए बैकअप का उपयोग करें (नीचे देखें)।",
      "Android फ़ोन या कंप्यूटर: ऊपर “📲 इंस्टॉल करें” दबाएँ, फिर स्वीकार करें।",
      "iPhone: ऐप को Safari में खोलें। शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें”।",
      "स्क्रीन पर एक आइकन आता है। ऐप खोलने के लिए उसे दबाएँ।",
@@ -1576,8 +1608,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. 把应用装到手机上",
+    "t": "5. 打开、分享和安装应用",
     "e": [
+     "在电脑上，最简单的方法：双击文件 StockClinique-RDC.html。它会在浏览器（Chrome、Edge、Firefox 或 Safari）中打开，没有网络也能使用。",
+     "把应用给别人：通过 WhatsApp 或电子邮件发送这个文件。对方把它保存到电脑上，然后双击打开。",
+     "在手机上，请打开通过 WhatsApp 或电子邮件收到的应用链接，然后按下面的方法安装。",
+     "每台设备保存自己的数据。要把数据转到另一台设备，请使用备份（见下文）。",
      "安卓手机或电脑：点上方的“📲 安装”，然后确认。",
      "iPhone：在 Safari 中打开应用。点“分享”按钮，再点“添加到主屏幕”。",
      "屏幕上会出现一个图标。点它就能打开应用。",
@@ -1767,8 +1803,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Application bila telefɔni kan",
+    "t": "5. Application dayɛlɛli, a ci mɔgɔ ma ani a bilali",
     "e": [
+     "Ordinatɛri kan, sira nɔgɔman: fichier StockClinique-RDC.html digi siɲɛ fila (double-clic). A bɛ dayɛlɛ i ka navigateur kɔnɔ (Chrome, Edge, Firefox walima Safari) ani a bɛ baara kɛ hali internet tɛ yen.",
+     "Ka application di mɔgɔ ma: nin fichier ci WhatsApp walima mail fɛ. O mɔgɔ b'a mara a ka ordinatɛri kan, o kɔ k'a dayɛlɛ ni double-clic ye.",
+     "Telefɔni kan, application lien min sɔrɔla WhatsApp walima mail fɛ, o dayɛlɛ, o kɔ k'a bila i n'a fɔ a bɛ cogo min na duguma.",
+     "Minɛn kelen kelen bɛɛ b'a yɛrɛ ka données mara. Ka u ta ka taa minɛn wɛrɛ kan, sauvegarde kɛ (a filɛ duguma).",
      "Telefɔni Android walima ordinatɛri: « 📲 A sigi » digi sanfɛ, o kɔ a sɔn.",
      "iPhone: application da wuli Safari kɔnɔ. Partager butɔn digi, o kɔ « Sur l'écran d'accueil ».",
      "Ja dɔ bɛ bɔ ekaran kan. A digi ka application da wuli.",
@@ -1958,8 +1998,12 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "5. Teg application bi ci telefon bi",
+    "t": "5. Ubbi, yónnee te teg application bi",
     "e": [
+     "Ci ordinatëer, yoon wi gën a yomb: bësal ñaari yoon (double-clic) ci fichier StockClinique-RDC.html. Dafay ubbiku ci sa navigateur (Chrome, Edge, Firefox walla Safari) te dafay dox doonte amul internet.",
+     "Ngir jox kenn application bi: yónneel fichier bii ci WhatsApp walla ci mail. Nit ki dina ko denc ci ordinatëeram, ba noppi ubbi ko ak double-clic.",
+     "Ci telefon, ubbil lien bu application bi nga jot ci WhatsApp walla ci mail, ba noppi teg ko ni mu nekke ci suuf.",
+     "Bépp jumtukaay dafay denc ay données yu ko moom. Ngir yóbbu leen ci beneen jumtukaay, jëfandikoo sauvegarde (xoolal ci suuf).",
      "Telefon Android walla ordinatëer: bësal « 📲 Istale » ci kaw, ba noppi nangu.",
      "iPhone: ubbil application bi ci Safari. Bësal bouton Partager, ba noppi « Sur l'écran d'accueil ».",
      "Benn icône dina feeñ ci écran bi. Bës ko ngir ubbi application bi.",

@@ -282,7 +282,7 @@ function nav() {
   document.documentElement.lang = LANGUE;
 }
 function aller(o) {
-  onglet = o; if (location.hash !== "#" + o) history.replaceState(null, "", "#" + o);
+  onglet = o; if (location.hash !== "#" + o) { try { history.replaceState(null, "", "#" + o); } catch (e) { /* fichier ouvert d'un double-clic : certains navigateurs refusent, sans gêner l'application */ } }
   rendre(); $("#vue").focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */

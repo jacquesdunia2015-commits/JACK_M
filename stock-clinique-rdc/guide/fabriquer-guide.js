@@ -8,7 +8,9 @@ for (const f of ["langues.js", "langues-ln.js", "guide.js", "langues-plus.js", "
 const G = window.STOCK_GUIDE, ABO = window.STOCK_ABONNEMENT, D = window.STOCK_TRADUCTIONS;
 const LANGUES = [["fr", "Français"], ["en", "English"], ["sw", "Kiswahili"], ["ln", "Lingála"], ["lua", "Tshiluba"], ["kg", "Kikongo"], ["es", "Español"], ["hi", "हिन्दी"], ["zh", "中文"], ["bm", "Bamanankan"], ["wo", "Wolof"]];
 const POLICE = { hi: "'Noto Sans Devanagari','Liberation Sans',sans-serif", zh: "'Noto Sans CJK SC','Liberation Sans',sans-serif" };
-const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+// Les émojis des boutons sont retirés des guides PDF et Word : ils y pèsent lourd (images en couleur).
+const sansEmoji = s => String(s).replace(/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]\uFE0F?|\uFE0F|\u200D) ?/gu, "");
+const esc = s => sansEmoji(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const NOM = "Stock Clinique RDC";
 const tr = (fr, l) => l === "fr" ? fr : (D[fr] && D[fr][l]) || fr;
 // Libellés du tableau des prix (relecture par des locuteurs natifs conseillée)
