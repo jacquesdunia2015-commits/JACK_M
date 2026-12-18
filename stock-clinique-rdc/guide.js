@@ -1,6 +1,6 @@
-/* Guide simple de Stock Clinique RDC, en 11 langues : pas à pas, phrases courtes, pour tous les utilisateurs.
+/* Guide simple de Stock Clinique RDC, en 29 langues : pas à pas, phrases courtes, pour tous les utilisateurs.
    Même contenu pour l'onglet « Guide » de l'application et pour les fichiers GUIDE-UTILISATION (Word, PDF).
-   Les mots entre « » (ou “ ”) sont les boutons de l'application, dans la langue choisie. Relecture par des locuteurs natifs conseillée. */
+   Les mots entre « » (ou “ ”) sont les boutons de l'application, dans la langue choisie. Relecture par des locuteurs natifs conseillée (les langues ajoutées depuis le kinyarwanda sont traduites par IA). */
 window.STOCK_GUIDE = {
  "fr": {
   "titre": "Guide simple",
@@ -64,7 +64,7 @@ window.STOCK_GUIDE = {
     "t": "6. Changer la langue",
     "e": [
      "En haut de l'écran, touchez la liste des langues.",
-     "Choisissez votre langue parmi les 11 : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Choisissez votre langue parmi les 29 : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Tout l'écran change de langue."
     ]
    },
@@ -259,7 +259,7 @@ window.STOCK_GUIDE = {
     "t": "6. Change the language",
     "e": [
      "At the top of the screen, tap the list of languages.",
-     "Choose your language from the 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Choose your language from the 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "The whole screen changes language."
     ]
    },
@@ -454,7 +454,7 @@ window.STOCK_GUIDE = {
     "t": "6. Badilisha lugha",
     "e": [
      "Juu ya skrini, gusa orodha ya lugha.",
-     "Chagua lugha yako kati ya 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Chagua lugha yako kati ya 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Skrini yote inabadilika lugha."
     ]
    },
@@ -649,7 +649,7 @@ window.STOCK_GUIDE = {
     "t": "6. Kobongola lokota",
     "e": [
      "Na likolo ya écran, fina liste ya minoko.",
-     "Pona lokota na yo na kati ya 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Pona lokota na yo na kati ya 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Écran mobimba ekobongola lokota."
     ]
    },
@@ -844,7 +844,7 @@ window.STOCK_GUIDE = {
     "t": "6. Kushintulula muakulu",
     "e": [
      "Muulu mua écran, lengayi pa liste wa miakulu.",
-     "Sungulayi muakulu wenu munkatshi mua 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Sungulayi muakulu wenu munkatshi mua 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Écran mujima udi ushintulula muakulu."
     ]
    },
@@ -1039,7 +1039,7 @@ window.STOCK_GUIDE = {
     "t": "6. Kusoba ndinga",
     "e": [
      "Na zulu ya écran, simba liste ya bandinga.",
-     "Sola ndinga na nge na kati ya 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Sola ndinga na nge na kati ya 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Écran yonso ke soba ndinga."
     ]
    },
@@ -1234,7 +1234,7 @@ window.STOCK_GUIDE = {
     "t": "6. Cambiar el idioma",
     "e": [
      "Arriba en la pantalla, toque la lista de idiomas.",
-     "Elija su idioma entre los 11: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Elija su idioma entre los 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Toda la pantalla cambia de idioma."
     ]
    },
@@ -1429,7 +1429,7 @@ window.STOCK_GUIDE = {
     "t": "6. भाषा बदलें",
     "e": [
      "स्क्रीन के ऊपर भाषाओं की सूची दबाएँ।",
-     "11 में से अपनी भाषा चुनें: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof।",
+     "29 में से अपनी भाषा चुनें: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو।",
      "पूरी स्क्रीन की भाषा बदल जाती है।"
     ]
    },
@@ -1624,7 +1624,7 @@ window.STOCK_GUIDE = {
     "t": "6. 更改语言",
     "e": [
      "在屏幕上方，点语言列表。",
-     "从 11 种语言中选择：Français、English、Kiswahili、Lingála、Tshiluba、Kikongo、Español、हिन्दी、中文、Bamanankan、Wolof。",
+     "从 29 种语言中选择：Français、English、Kiswahili、Lingála、Tshiluba、Kikongo、Español、हिन्दी、中文、Bamanankan、Wolof、Kinyarwanda、العربية、Português、Deutsch、Italiano、Hausa、Yorùbá、Igbo、Pulaar、Twi、Kreyòl ayisyen、日本語、한국어、Bahasa Indonesia、Tiếng Việt、ไทย、বাংলা、اردو。",
      "整个屏幕都会换成这种语言。"
     ]
    },
@@ -1819,7 +1819,7 @@ window.STOCK_GUIDE = {
     "t": "6. Kan yɛlɛma",
     "e": [
      "Ekaran sanfɛ, kanw lisi digi.",
-     "I ka kan sugandi 11 cɛma: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "I ka kan sugandi 29 cɛma: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Ekaran bɛɛ bɛ yɛlɛma ka taa o kan na."
     ]
    },
@@ -2014,7 +2014,7 @@ window.STOCK_GUIDE = {
     "t": "6. Soppi làkk bi",
     "e": [
      "Ci kaw écran bi, bësal listu làkk yi.",
-     "Tànnal sa làkk ci 11 yi: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof.",
+     "Tànnal sa làkk ci 29 yi: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
      "Écran bi yépp dafay soppi làkk."
     ]
    },
@@ -2143,6 +2143,3516 @@ window.STOCK_GUIDE = {
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
      "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
      "Soxla nga ndimbal? Bindal ci WhatsApp ci +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "rw": {
+  "titre": "Imfashanyigisho yoroshye",
+  "intro": "Iyi mfashanyigisho isobanura intambwe ku yindi uko wakoresha Stock Clinique RDC. Soma igice kimwe icyarimwe kandi ukore intambwe ukurikije uko zikurikirana. Amagambo ari hagati ya « » yanditse kuri buto zo gukanda. (Ubusemuzi bwakozwe na AI, buzasubirwamo n'abavuga Ikinyarwanda.)",
+  "sections": [
+   {
+    "t": "1. Amagambo yo kumenya",
+    "e": [
+     "Gukanda: gukoza urutoki kuri ekarani. Kuri mudasobwa: gukanda ukoresheje imbeba.",
+     "Igicuruzwa: ikintu cyo mu ivuriro. Urugero: umuti, reagent cyangwa uturindantoki.",
+     "Ububiko: ingano y'igicuruzwa isigaye mu ivuriro.",
+     "Icyinjiye: igicuruzwa kigeze mu ivuriro.",
+     "Igisohotse: igicuruzwa kivuye mu bubiko (cyahawe umurwayi, cyakoreshejwe, cyatakaye cyangwa cyarangije igihe).",
+     "Lot: udusanduku dufite nimero imwe n'itariki imwe yo kurangira.",
+     "Itariki yo kurangira: nyuma y'iyo tariki, igicuruzwa ntikigomba gukoreshwa.",
+     "Ibisabwa: urupapuro rwo gusaba ibicuruzwa."
+    ]
+   },
+   {
+    "t": "2. Buri munsi: ibikorwa 4 byoroshye",
+    "e": [
+     "Mu gitondo, fungura « Incamake » urebe ibiri mu ibara ritukura.",
+     "Igicuruzwa cyaje? Andika icyinjiye ako kanya.",
+     "Igicuruzwa cyasohotse? Andika igisohotse ako kanya.",
+     "Rimwe mu cyumweru, kora kopi y'amakuru (igice cya 14)."
+    ]
+   },
+   {
+    "t": "3. Bwa mbere: fungura konti yawe",
+    "e": [
+     "Fungura porogaramu.",
+     "Andika izina ukoresha. Urugero: farumasi.",
+     "Andika ijambo ry'ibanga, hanyuma wongere uryandike ubwa kabiri.",
+     "Kanda « Fungura konti ».",
+     "Andika ijambo ry'ibanga ku rupapuro, kandi ubike urwo rupapuro ahantu hizewe."
+    ]
+   },
+   {
+    "t": "4. Indi minsi: kwinjira muri porogaramu",
+    "e": [
+     "Andika izina ukoresha n'ijambo ry'ibanga.",
+     "Kanda « Injira ».",
+     "Iyo ugiye, kanda ingufuri 🔒 iri hejuru. Porogaramu irafunga.",
+     "Niba nta muntu uyikoresheje mu minota 30, irifunga ubwayo."
+    ]
+   },
+   {
+    "t": "5. Gufungura, gusangiza no gushyiraho porogaramu",
+    "e": [
+     "Kuri mudasobwa, inzira yoroshye: fungura dosiye StockClinique-RDC.html ukanze kabiri. Ifungukira muri mushakisha yawe (Chrome, Edge, Firefox cyangwa Safari) kandi ikora nta interineti.",
+     "Guha undi muntu porogaramu: ohereza iyo dosiye kuri WhatsApp cyangwa kuri imeyili. Uwo muntu ayibika kuri mudasobwa ye, hanyuma akayifungura akanze kabiri.",
+     "Kuri telefoni, fungura ahubwo umurongo (lien) wa porogaramu wakiriye kuri WhatsApp cyangwa kuri imeyili, hanyuma uyishyireho nk'uko bisobanuwe hepfo.",
+     "Buri gikoresho kibika amakuru yacyo. Kugira ngo uyimurire ku kindi gikoresho, koresha kopi y'amakuru (reba hepfo).",
+     "Telefoni ya Android cyangwa mudasobwa: kanda « 📲 Shyiramo » hejuru, hanyuma wemere.",
+     "iPhone: fungura porogaramu muri Safari. Kanda buto yo Gusangiza, hanyuma « Sur l'écran d'accueil ».",
+     "Akamenyetso kagaragara kuri ekarani. Kakande kugira ngo ufungure porogaramu.",
+     "Nyuma yaho, porogaramu ikora n'iyo nta interineti."
+    ]
+   },
+   {
+    "t": "6. Guhindura ururimi",
+    "e": [
+     "Hejuru kuri ekarani, kanda urutonde rw'indimi.",
+     "Hitamo ururimi rwawe mu ndimi 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Ekarani yose ihindura ururimi."
+    ]
+   },
+   {
+    "t": "7. Kongeramo ibicuruzwa byawe",
+    "e": [
+     "Kanda « Ibicuruzwa n'ububiko », hanyuma « + Igicuruzwa ».",
+     "Andika izina ry'igicuruzwa n'igipimo (agasanduku, icupa, ikinini…).",
+     "Andika urugero rwo kuburira: ingano ntoya igomba gusigara. Iyo iri munsi yayo, porogaramu irakuburira.",
+     "Kanda « Bika ».",
+     "Kugira ngo ushyiremo icyarimwe urutonde rwose rwa laboratwari: « Igenamiterere n'ububiko bwa kopi », hanyuma « Ongeramo urutonde rwa laboratwari »."
+    ]
+   },
+   {
+    "t": "8. Igicuruzwa cyaje: kwandika icyinjiye",
+    "e": [
+     "Kanda « Ibyinjiye », hanyuma « + Icyinjiye gishya ».",
+     "Hitamo igicuruzwa.",
+     "Andika nimero ya lot, itariki cyakoreweho n'itariki yo kurangira. Byanditse ku gasanduku.",
+     "Andika ingano wakiriye.",
+     "Kanda « Bika ». Ububiko bwiyongera ubwabwo."
+    ]
+   },
+   {
+    "t": "9. Igicuruzwa cyasohotse: kwandika igisohotse",
+    "e": [
+     "Kanda « Ibisohotse », hanyuma « − Igisohotse gishya ».",
+     "Hitamo igicuruzwa. Porogaramu ibanza gufata lot irangira mbere.",
+     "Andika ingano.",
+     "Hitamo impamvu: cyahawe umurwayi, cyakoreshejwe imbere, cyarangije igihe, cyatakaye…",
+     "Kanda « Bika ». Ububiko bugabanuka ubwabwo."
+    ]
+   },
+   {
+    "t": "10. Amabara y'amatariki",
+    "e": [
+     "Icyatsi: hasigaye amezi arenga 3 ngo kirangire. Byose bimeze neza.",
+     "Icunga: amezi 3 cyangwa munsi yayo. Banza ukoreshe iyi lot.",
+     "Umutuku: ukwezi 1 cyangwa munsi yako. Yikoreshe vuba.",
+     "Umukara: cyarangije igihe. Ntukigire uwo ugiha. Andika igisohotse gifite impamvu « Byarengeje igihe ».",
+     "Kanda « Itariki zo kurangira » kugira ngo ubone lot zose ukurikije amabara."
+    ]
+   },
+   {
+    "t": "11. Ibikoresho na serivisi",
+    "e": [
+     "Kanda « Ibikoresho », hanyuma « + Igikoresho gishya ».",
+     "Hitamo serivisi. Andika izina ry'igikoresho, uko kimeze n'itariki y'isuzuma rikurikira.",
+     "Kugira ngo wandike akazi kakozwe n'igikoresho, kanda « + Serivisi zakozwe ».",
+     "Serivisi yawe ntiri ku rutonde? Hitamo « Ibindi » wandike izina ryayo, urugero Ubuvuzi bw'amaso. Izaguma ku rutonde.",
+     "Ushobora no kongeramo serivisi zawe muri « Igenamiterere n'ububiko bwa kopi », mu gice « Serivisi z'ivuriro »."
+    ]
+   },
+   {
+    "t": "12. Gusaba ibicuruzwa: ibisabwa",
+    "e": [
+     "Kanda « Ibisabwa », hanyuma « + Ibisabwa bishya ».",
+     "Andika itariki, serivisi, izina ryawe n'umuntu usaba.",
+     "Hitamo ibicuruzwa ukeneye wandike ingano.",
+     "Igicuruzwa ntikiri ku rutonde? Kanda « + Ongeramo ikindi gicuruzwa » wandike izina ryacyo.",
+     "Kanda « Bika ». Ibisabwa bihabwa nimero.",
+     "Kanda « 📄 Word », « 📕 PDF » cyangwa « 🖨 Capa », hanyuma urupapuro rusinywe."
+    ]
+   },
+   {
+    "t": "13. Kubara ububiko: ibarura",
+    "e": [
+     "Rimwe mu kwezi, bara ibiri ku tubati.",
+     "Kanda « Ibarura », hanyuma « Tangira ibarura ».",
+     "Kugira ngo ubarire ku rupapuro, kanda « Capa urupapuro rwo kubara ».",
+     "Andika ingano wasanze kuri buri lot. Umutuku: hari ibibura. Icunga: hari ibirenga.",
+     "Ku iherezo, kanda « Emeza ibarura ». Ububiko burakosorwa."
+    ]
+   },
+   {
+    "t": "14. Kubika amakuru yawe: kopi",
+    "e": [
+     "Amakuru yawe ari muri telefoni cyangwa mudasobwa. Igikoresho nibura, nayo arazimira.",
+     "Rimwe mu cyumweru, kanda « Igenamiterere n'ububiko bwa kopi », hanyuma « Kuramo kopi ».",
+     "Ohereza iyo dosiye kuri WhatsApp cyangwa kuri imeyili, cyangwa uyibike kuri flash.",
+     "Kugira ngo usubizeho amakuru, kanda « Garura kopi… » uhitemo dosiye."
+    ]
+   },
+   {
+    "t": "15. Kureba raporo",
+    "e": [
+     "Kanda « Raporo ». Byose bibarwa ubwabyo hakurikijwe ibyinjiye n'ibisohotse.",
+     "Hitamo raporo: ibyakoreshejwe, ibyakiriwe, cyangwa ibyinjiye n'ibisohotse.",
+     "Hitamo igihe: icyumweru, ukwezi, igihembwe cyangwa umwaka.",
+     "Kugira ngo ukureho, kanda « Excel », « 📄 Word » cyangwa « 📕 PDF ». Kugira ngo ucape, kanda « 🖨 Capa »."
+    ]
+   },
+   {
+    "t": "16. Nyuma y'amezi 3: porogaramu igusabira ibyo gutumiza",
+    "e": [
+     "Nyuma y'amezi 3 y'ibyinjiye n'ibisohotse, porogaramu iba izi ikigereranyo cy'ibyo ukoresha.",
+     "Kuri « Incamake », ikarita « Ibyo gutumiza porogaramu isaba » yerekana ibigomba gutumizwa.",
+     "Kanda « Reba icyifuzo » kugira ngo ugenzure ingano.",
+     "Kanda « 📝 Kora ibisabwa ». Urupapuro ruba rwuzuye. Hindura ingano niba bikenewe, hanyuma ukande « Bika »."
+    ]
+   },
+   {
+    "t": "17. Ubutumwa bwa WhatsApp bw'umuyobozi",
+    "e": [
+     "Kuri « Incamake », kanda « Incamake ya WhatsApp ».",
+     "Ubutumwa buvuga ibicuruzwa byarangije igihe, ububiko buke n'ibikoresho byapfuye.",
+     "Kanda « Fungura WhatsApp » wohereze ubutumwa."
+    ]
+   },
+   {
+    "t": "18. Kwishyura ifatabuguzi",
+    "e": [
+     "Iminsi 30 ya mbere ni ubuntu. Hejuru kuri ekarani hagaragara iminsi isigaye.",
+     "Nyuma yaho, ni 5 $ ku kwezi mu gihe cy'amezi 6, hanyuma 10 $ ku kwezi.",
+     "Kwishyura amezi menshi bihendutse: amezi 3 ni 27 $, amezi 6 ni 48 $, amezi 12 ni 84 $, imyaka 2 ni 156 $, imyaka 4 ni 288 $, imyaka 5 ni 300 $.",
+     "Kanda « Kwiyandikisha » uhitemo igihe.",
+     "Ishyura ukoresheje Airtel Money kuri +243 999 870 833.",
+     "Ohereza kuri WhatsApp nimero y'igikorwa (transaction) wakiriye muri SMS. Uhabwa kode.",
+     "Andika iyo kode muri « Kode yo gufungura », hanyuma ukande « Fungura ». Kode ikora nta interineti.",
+     "Ifatabuguzi niryarangira, amakuru yawe aguma. Ushobora buri gihe kuyareba no kuyabika."
+    ]
+   },
+   {
+    "t": "19. Iyo hari ikibazo",
+    "e": [
+     "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
+     "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
+     "Ukeneye ubufasha? Andika kuri WhatsApp kuri +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "ar": {
+  "titre": "دليل مبسّط",
+  "intro": "يشرح هذا الدليل خطوة بخطوة كيفية استخدام Stock Clinique RDC. اقرأ جزءًا واحدًا في كل مرة ونفّذ الخطوات بالترتيب. الكلمات الموجودة بين « » مكتوبة على الأزرار التي تلمسها. (ترجمة بالذكاء الاصطناعي، يجب أن يراجعها متحدثون أصليون.)",
+  "sections": [
+   {
+    "t": "1. كلمات يجب معرفتها",
+    "e": [
+     "المس: اضغط بإصبعك على الشاشة. على الكمبيوتر: انقر بالفأرة.",
+     "الصنف: منتج من منتجات العيادة. مثلًا دواء أو كاشف أو قفازات.",
+     "المخزون: كمية الصنف المتبقية في العيادة.",
+     "الإدخال: منتج يصل إلى العيادة.",
+     "الإخراج: منتج يخرج من المخزون (يُعطى لمريض، يُستخدم، يضيع أو تنتهي صلاحيته).",
+     "الدفعة: علب تحمل نفس الرقم ونفس تاريخ الانتهاء.",
+     "تاريخ انتهاء الصلاحية: بعد هذا التاريخ لا يجوز استخدام المنتج.",
+     "الطلبية: ورقة لطلب المنتجات."
+    ]
+   },
+   {
+    "t": "2. كل يوم: 4 خطوات بسيطة",
+    "e": [
+     "في الصباح، افتح « لوحة المتابعة » وانظر إلى ما هو باللون الأحمر.",
+     "وصل منتج؟ سجّل إدخالًا فورًا.",
+     "خرج منتج؟ سجّل إخراجًا فورًا.",
+     "مرة في الأسبوع، اعمل نسخة احتياطية (الجزء 14)."
+    ]
+   },
+   {
+    "t": "3. أول مرة: إنشاء حسابك",
+    "e": [
+     "افتح التطبيق.",
+     "اكتب اسم مستخدم. مثال: pharmacie.",
+     "اكتب كلمة مرور، ثم اكتبها مرة ثانية.",
+     "المس « إنشاء الحساب ».",
+     "اكتب كلمة المرور على ورقة واحفظ هذه الورقة في مكان آمن."
+    ]
+   },
+   {
+    "t": "4. في الأيام الأخرى: الدخول إلى التطبيق",
+    "e": [
+     "اكتب اسم المستخدم وكلمة المرور.",
+     "المس « تسجيل الدخول ».",
+     "عندما تغادر، المس القفل 🔒 في الأعلى. يُغلق التطبيق.",
+     "إذا لم يستخدمه أحد لمدة 30 دقيقة، يُغلق وحده."
+    ]
+   },
+   {
+    "t": "5. فتح التطبيق ومشاركته وتثبيته",
+    "e": [
+     "على الكمبيوتر، الأسهل: افتح الملف StockClinique-RDC.html بنقرة مزدوجة. يُفتح في متصفحك (Chrome أو Edge أو Firefox أو Safari) ويعمل بدون إنترنت.",
+     "لإعطاء التطبيق لشخص آخر: أرسل هذا الملف عبر WhatsApp أو بالبريد الإلكتروني. يحفظه الشخص على الكمبيوتر، ثم يفتحه بنقرة مزدوجة.",
+     "على الهاتف، افتح بدلًا من ذلك رابط التطبيق الذي وصلك عبر WhatsApp أو بالبريد الإلكتروني، ثم ثبّته كما هو موضح أدناه.",
+     "كل جهاز يحتفظ ببياناته الخاصة. لنقلها إلى جهاز آخر، استخدم النسخة الاحتياطية (انظر أدناه).",
+     "هاتف Android أو كمبيوتر: المس « 📲 تثبيت » في الأعلى، ثم وافق.",
+     "iPhone: افتح التطبيق في Safari. المس زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».",
+     "تظهر أيقونة على الشاشة. المسها لفتح التطبيق.",
+     "بعد ذلك، يعمل التطبيق حتى بدون إنترنت."
+    ]
+   },
+   {
+    "t": "6. تغيير اللغة",
+    "e": [
+     "في أعلى الشاشة، المس قائمة اللغات.",
+     "اختر لغتك من بين 29 لغة: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "تتغير لغة الشاشة كلها."
+    ]
+   },
+   {
+    "t": "7. إضافة منتجاتك",
+    "e": [
+     "المس « الأصناف والمخزون »، ثم « + صنف ».",
+     "اكتب اسم المنتج والوحدة (علبة، قارورة، قرص…).",
+     "اكتب حد التنبيه: أصغر كمية يجب الاحتفاظ بها. إذا نزل المخزون تحتها، ينبّهك التطبيق.",
+     "المس « حفظ ».",
+     "لإضافة قائمة المختبر كلها دفعة واحدة: « الإعدادات والنسخ الاحتياطي »، ثم « إضافة قائمة المختبر »."
+    ]
+   },
+   {
+    "t": "8. وصل منتج: تسجيل إدخال",
+    "e": [
+     "المس « الإدخالات »، ثم « + إدخال جديد ».",
+     "اختر المنتج.",
+     "اكتب رقم الدفعة وتاريخ التصنيع وتاريخ انتهاء الصلاحية. هي مكتوبة على العلبة.",
+     "اكتب الكمية المستلمة.",
+     "المس « حفظ ». يزيد المخزون تلقائيًا."
+    ]
+   },
+   {
+    "t": "9. خرج منتج: تسجيل إخراج",
+    "e": [
+     "المس « الإخراجات »، ثم « − إخراج جديد ».",
+     "اختر المنتج. يأخذ التطبيق أولًا الدفعة التي تنتهي صلاحيتها أقرب.",
+     "اكتب الكمية.",
+     "اختر السبب: صُرف للمريض، استخدام داخلي، منتهي الصلاحية، فقدان…",
+     "المس « حفظ ». ينقص المخزون تلقائيًا."
+    ]
+   },
+   {
+    "t": "10. ألوان التواريخ",
+    "e": [
+     "أخضر: أكثر من 3 أشهر قبل انتهاء الصلاحية. كل شيء على ما يرام.",
+     "برتقالي: 3 أشهر أو أقل. استخدم هذه الدفعة أولًا.",
+     "أحمر: شهر واحد أو أقل. استخدمها بسرعة.",
+     "أسود: منتهي الصلاحية. لا تعطه لأحد. سجّل إخراجًا بالسبب « منتهي الصلاحية ».",
+     "المس « انتهاء الصلاحية » لرؤية كل الدفعات حسب اللون."
+    ]
+   },
+   {
+    "t": "11. الأجهزة والأقسام",
+    "e": [
+     "المس « المعدات »، ثم « + معدّات جديدة ».",
+     "اختر القسم. اكتب اسم الجهاز وحالته وتاريخ الصيانة القادمة.",
+     "لتسجيل العمل المنجز بالجهاز، المس « + أعمال منجزة ».",
+     "قسمك ليس في القائمة؟ اختر « آخر » واكتب اسمه، مثلًا طب العيون. سيبقى في القائمة.",
+     "يمكنك أيضًا إضافة أقسامك في « الإعدادات والنسخ الاحتياطي »، جزء « أقسام العيادة »."
+    ]
+   },
+   {
+    "t": "12. طلب المنتجات: الطلبية",
+    "e": [
+     "المس « الطلبيات »، ثم « + طلبية جديدة ».",
+     "اكتب التاريخ والقسم واسمك والشخص الذي تطلب منه.",
+     "ضع علامة على المنتجات التي تحتاجها واكتب الكمية.",
+     "منتج ليس في القائمة؟ المس « + إضافة صنف آخر » واكتب اسمه.",
+     "المس « حفظ ». تحصل الطلبية على رقم.",
+     "المس «📄 Word» أو «📕 PDF» أو « 🖨 طباعة »، ثم اطلب توقيع الورقة."
+    ]
+   },
+   {
+    "t": "13. عدّ المخزون: الجرد",
+    "e": [
+     "مرة في الشهر، عُدّ ما هو موجود على الرفوف.",
+     "المس « الجرد »، ثم « بدء جرد ».",
+     "للعدّ على الورق، المس « طباعة ورقة العدّ ».",
+     "اكتب الكمية الموجودة لكل دفعة. أحمر: هناك نقص. برتقالي: هناك زيادة.",
+     "في النهاية، المس « اعتماد الجرد ». يتم تصحيح المخزون."
+    ]
+   },
+   {
+    "t": "14. حفظ بياناتك: النسخة الاحتياطية",
+    "e": [
+     "بياناتك موجودة في الهاتف أو الكمبيوتر. إذا ضاع الجهاز، تضيع البيانات أيضًا.",
+     "مرة في الأسبوع، المس « الإعدادات والنسخ الاحتياطي »، ثم « تنزيل نسخة احتياطية ».",
+     "أرسل هذا الملف على WhatsApp أو بالبريد الإلكتروني، أو احفظه على مفتاح USB.",
+     "لإرجاع البيانات، المس « استعادة نسخة احتياطية… » واختر الملف."
+    ]
+   },
+   {
+    "t": "15. عرض التقارير",
+    "e": [
+     "المس « التقارير ». كل شيء يُحسب تلقائيًا من إدخالاتك وإخراجاتك.",
+     "اختر التقرير: الاستهلاك، أو الإدخالات المستلمة، أو الإدخالات والإخراجات.",
+     "اختر الفترة: أسبوع، شهر، ربع سنة أو سنة.",
+     "للتنزيل، المس «Excel» أو «📄 Word» أو «📕 PDF». للطباعة، المس « 🖨 طباعة »."
+    ]
+   },
+   {
+    "t": "16. بعد 3 أشهر: التطبيق يقترح طلباتك",
+    "e": [
+     "بعد 3 أشهر من الإدخالات والإخراجات، يعرف التطبيق متوسط استهلاكك.",
+     "في « لوحة المتابعة »، تعرض البطاقة « طلبات يقترحها التطبيق » ما يجب طلبه.",
+     "المس « عرض الاقتراح » للتحقق من الكميات.",
+     "المس « 📝 إنشاء الطلبية ». الورقة معبّأة مسبقًا. غيّر الكميات إذا لزم الأمر، ثم المس « حفظ »."
+    ]
+   },
+   {
+    "t": "17. رسالة WhatsApp للمسؤول",
+    "e": [
+     "في « لوحة المتابعة »، المس « ملخص WhatsApp ».",
+     "تذكر الرسالة المنتجات المنتهية الصلاحية، والمخزون المنخفض، والأجهزة المعطّلة.",
+     "المس « فتح WhatsApp » وأرسل الرسالة."
+    ]
+   },
+   {
+    "t": "18. دفع الاشتراك",
+    "e": [
+     "أول 30 يومًا مجانية. يعرض أعلى الشاشة الأيام المتبقية.",
+     "بعد ذلك، السعر 5 $ في الشهر لمدة 6 أشهر، ثم 10 $ في الشهر.",
+     "دفع عدة أشهر معًا أرخص: 3 أشهر 27 $، 6 أشهر 48 $، 12 شهرًا 84 $، سنتان 156 $، 4 سنوات 288 $، 5 سنوات 300 $.",
+     "المس « اشترك » واختر المدة.",
+     "ادفع عبر Airtel Money إلى الرقم +243 999 870 833.",
+     "أرسل على WhatsApp رقم العملية الذي وصلك في رسالة SMS. ستحصل على رمز.",
+     "اكتب هذا الرمز في « رمز التفعيل »، ثم المس « تفعيل ». يعمل الرمز بدون إنترنت.",
+     "إذا انتهى الاشتراك، تبقى بياناتك. يمكنك دائمًا رؤيتها وحفظها."
+    ]
+   },
+   {
+    "t": "19. عند حدوث مشكلة",
+    "e": [
+     "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
+     "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
+     "تحتاج مساعدة؟ اكتب على WhatsApp إلى الرقم +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "pt": {
+  "titre": "Guia simples",
+  "intro": "Este guia explica passo a passo como usar o Stock Clinique RDC. Leia uma parte de cada vez e faça os passos na ordem. As palavras entre “ ” estão escritas nos botões que você deve tocar. (Tradução feita por IA, a ser revisada por falantes nativos.)",
+  "sections": [
+   {
+    "t": "1. As palavras que você precisa saber",
+    "e": [
+     "Tocar: apertar a tela com o dedo. No computador: clicar com o mouse.",
+     "Item: um produto da clínica. Por exemplo, um medicamento, um reagente ou luvas.",
+     "Estoque: a quantidade de um item que ainda está na clínica.",
+     "Entrada: um produto que chega à clínica.",
+     "Saída: um produto que sai do estoque (dado a um doente, usado, perdido ou vencido).",
+     "Lote: caixas que têm o mesmo número e a mesma data de validade.",
+     "Data de validade: depois desta data, o produto não deve mais ser usado.",
+     "Requisição: uma folha para pedir produtos."
+    ]
+   },
+   {
+    "t": "2. Todos os dias: 4 gestos simples",
+    "e": [
+     "De manhã, abra « Painel » e veja o que está em vermelho.",
+     "Chegou um produto? Faça uma entrada na hora.",
+     "Saiu um produto? Faça uma saída na hora.",
+     "Uma vez por semana, faça uma cópia de segurança (parte 14)."
+    ]
+   },
+   {
+    "t": "3. Na primeira vez: criar sua conta",
+    "e": [
+     "Abra o aplicativo.",
+     "Escreva um nome de usuário. Exemplo: farmacia.",
+     "Escreva uma senha e depois escreva-a uma segunda vez.",
+     "Toque em « Criar a conta ».",
+     "Anote a senha num papel e guarde esse papel num lugar seguro."
+    ]
+   },
+   {
+    "t": "4. Nos outros dias: entrar no aplicativo",
+    "e": [
+     "Escreva seu nome de usuário e sua senha.",
+     "Toque em « Entrar ».",
+     "Quando você sair, toque no cadeado 🔒 no topo. O aplicativo se fecha.",
+     "Se ninguém usar o aplicativo durante 30 minutos, ele se fecha sozinho."
+    ]
+   },
+   {
+    "t": "5. Abrir, compartilhar e instalar o aplicativo",
+    "e": [
+     "No computador, o mais simples: abra o arquivo StockClinique-RDC.html com um clique duplo. Ele abre no seu navegador (Chrome, Edge, Firefox ou Safari) e funciona sem internet.",
+     "Para dar o aplicativo a alguém: envie esse arquivo pelo WhatsApp ou por e-mail. A pessoa salva o arquivo no computador e depois o abre com um clique duplo.",
+     "No telefone, abra de preferência o link do aplicativo recebido pelo WhatsApp ou por e-mail e depois instale-o como explicado abaixo.",
+     "Cada aparelho guarda seus próprios dados. Para passá-los para outro aparelho, use a cópia de segurança (veja mais abaixo).",
+     "Telefone Android ou computador: toque em « 📲 Instalar » no topo e depois aceite.",
+     "iPhone: abra o aplicativo no Safari. Toque no botão Compartilhar e depois em “Adicionar à Tela de Início”.",
+     "Um ícone aparece na tela. Toque nele para abrir o aplicativo.",
+     "Depois disso, o aplicativo funciona mesmo sem internet."
+    ]
+   },
+   {
+    "t": "6. Mudar o idioma",
+    "e": [
+     "No topo da tela, toque na lista de idiomas.",
+     "Escolha seu idioma entre os 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Toda a tela muda de idioma."
+    ]
+   },
+   {
+    "t": "7. Adicionar seus produtos",
+    "e": [
+     "Toque em « Itens & estoque » e depois em « + Item ».",
+     "Escreva o nome do produto e a unidade (caixa, frasco, comprimido…).",
+     "Escreva o mínimo de alerta: a menor quantidade que deve ficar no estoque. Abaixo dela, o aplicativo avisa você.",
+     "Toque em « Salvar ».",
+     "Para colocar de uma vez toda a lista do laboratório: « Configurações & cópia de segurança » e depois « Adicionar a lista do laboratório »."
+    ]
+   },
+   {
+    "t": "8. Chegou um produto: fazer uma entrada",
+    "e": [
+     "Toque em « Entradas » e depois em « + Nova entrada ».",
+     "Escolha o produto.",
+     "Escreva o número do lote, a data de fabricação e a data de validade. Eles estão escritos na caixa.",
+     "Escreva a quantidade recebida.",
+     "Toque em « Salvar ». O estoque sobe sozinho."
+    ]
+   },
+   {
+    "t": "9. Saiu um produto: fazer uma saída",
+    "e": [
+     "Toque em « Saídas » e depois em « − Nova saída ».",
+     "Escolha o produto. O aplicativo pega primeiro o lote que vence mais cedo.",
+     "Escreva a quantidade.",
+     "Escolha o motivo: entregue ao doente, uso interno, vencido, perda…",
+     "Toque em « Salvar ». O estoque desce sozinho."
+    ]
+   },
+   {
+    "t": "10. As cores das datas",
+    "e": [
+     "Verde: mais de 3 meses antes do fim. Está tudo bem.",
+     "Laranja: 3 meses ou menos. Use este lote primeiro.",
+     "Vermelho: 1 mês ou menos. Use-o depressa.",
+     "Preto: vencido. Não o entregue a ninguém. Faça uma saída com o motivo « Vencido ».",
+     "Toque em « Validades » para ver todos os lotes por cor."
+    ]
+   },
+   {
+    "t": "11. Os aparelhos e os serviços",
+    "e": [
+     "Toque em « Equipamentos » e depois em « + Novo equipamento ».",
+     "Escolha o serviço. Escreva o nome do aparelho, o estado dele e a data da próxima manutenção.",
+     "Para anotar o trabalho feito com o aparelho, toque em « + Procedimentos realizados ».",
+     "Seu serviço não está na lista? Escolha « Outro » e escreva o nome dele, por exemplo Oftalmologia. Ele ficará na lista.",
+     "Você também pode adicionar seus serviços em « Configurações & cópia de segurança », parte « Serviços da clínica »."
+    ]
+   },
+   {
+    "t": "12. Pedir produtos: a requisição",
+    "e": [
+     "Toque em « Requisições » e depois em « + Nova requisição ».",
+     "Escreva a data, o serviço, seu nome e a pessoa a quem você está pedindo.",
+     "Marque os produtos de que você precisa e escreva a quantidade.",
+     "Um produto não está na lista? Toque em « + Adicionar outro item » e escreva o nome dele.",
+     "Toque em « Salvar ». A requisição recebe um número.",
+     "Toque em “📄 Word”, “📕 PDF” ou « 🖨 Imprimir » e depois peça para assinarem a folha."
+    ]
+   },
+   {
+    "t": "13. Contar o estoque: o inventário",
+    "e": [
+     "Uma vez por mês, conte o que está nas prateleiras.",
+     "Toque em « Inventário » e depois em « Começar um inventário ».",
+     "Para contar no papel, toque em « Imprimir a ficha de contagem ».",
+     "Escreva a quantidade encontrada para cada lote. Vermelho: está faltando. Laranja: tem a mais.",
+     "No fim, toque em « Validar o inventário ». O estoque é corrigido."
+    ]
+   },
+   {
+    "t": "14. Guardar seus dados: a cópia de segurança",
+    "e": [
+     "Seus dados estão no telefone ou no computador. Se o aparelho for perdido, os dados também se perdem.",
+     "Uma vez por semana, toque em « Configurações & cópia de segurança » e depois em « Baixar uma cópia de segurança ».",
+     "Envie esse arquivo pelo WhatsApp ou por e-mail, ou guarde-o num pen drive USB.",
+     "Para recuperar os dados, toque em « Restaurar uma cópia de segurança… » e escolha o arquivo."
+    ]
+   },
+   {
+    "t": "15. Ver os relatórios",
+    "e": [
+     "Toque em « Relatórios ». Tudo é calculado sozinho com suas entradas e suas saídas.",
+     "Escolha o relatório: consumo, entradas recebidas, ou entradas e saídas.",
+     "Escolha o período: semana, mês, trimestre ou ano.",
+     "Para baixar, toque em “Excel”, “📄 Word” ou “📕 PDF”. Para imprimir, toque em « 🖨 Imprimir »."
+    ]
+   },
+   {
+    "t": "16. Depois de 3 meses: o aplicativo sugere seus pedidos",
+    "e": [
+     "Depois de 3 meses de entradas e saídas, o aplicativo conhece seu consumo médio.",
+     "No « Painel », o cartão « Pedidos sugeridos pelo aplicativo » mostra o que é preciso pedir.",
+     "Toque em « Ver a sugestão » para verificar as quantidades.",
+     "Toque em « 📝 Criar a requisição ». A folha já vem preenchida. Mude as quantidades se for preciso e depois toque em « Salvar »."
+    ]
+   },
+   {
+    "t": "17. A mensagem de WhatsApp para o responsável",
+    "e": [
+     "No « Painel », toque em « Resumo WhatsApp ».",
+     "A mensagem mostra os produtos vencidos, os estoques baixos e os aparelhos com defeito.",
+     "Toque em « Abrir o WhatsApp » e envie a mensagem."
+    ]
+   },
+   {
+    "t": "18. Pagar a assinatura",
+    "e": [
+     "Os primeiros 30 dias são grátis. O topo da tela mostra os dias que faltam.",
+     "Depois, custa 5 $ por mês durante 6 meses, e depois 10 $ por mês.",
+     "Pagar vários meses de uma vez sai mais barato: 3 meses 27 $, 6 meses 48 $, 12 meses 84 $, 2 anos 156 $, 4 anos 288 $, 5 anos 300 $.",
+     "Toque em « Assinar » e escolha a duração.",
+     "Pague por Airtel Money para o +243 999 870 833.",
+     "Envie pelo WhatsApp o número da transação recebido por SMS. Você recebe um código.",
+     "Escreva esse código em « Código de ativação » e depois toque em « Ativar ». O código funciona sem internet.",
+     "Se a assinatura terminar, seus dados continuam lá. Você ainda pode vê-los e fazer cópia de segurança."
+    ]
+   },
+   {
+    "t": "19. Em caso de problema",
+    "e": [
+     "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
+     "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
+     "Precisa de ajuda? Escreva pelo WhatsApp para o +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "de": {
+  "titre": "Einfache Anleitung",
+  "intro": "Diese Anleitung erklärt Schritt für Schritt, wie Sie Stock Clinique RDC benutzen. Lesen Sie immer nur einen Teil und machen Sie die Schritte der Reihe nach. Die Wörter in „ “ stehen auf den Tasten, die Sie antippen. (KI-Übersetzung, muss noch von Muttersprachlern geprüft werden.)",
+  "sections": [
+   {
+    "t": "1. Wichtige Wörter",
+    "e": [
+     "Antippen: mit dem Finger auf den Bildschirm drücken. Am Computer: mit der Maus klicken.",
+     "Artikel: ein Produkt der Klinik. Zum Beispiel ein Medikament, ein Reagenz oder Handschuhe.",
+     "Bestand: die Menge eines Artikels, die noch in der Klinik ist.",
+     "Eingang: ein Produkt, das in die Klinik kommt.",
+     "Ausgang: ein Produkt, das den Bestand verlässt (an einen Kranken gegeben, verbraucht, verloren oder abgelaufen).",
+     "Charge: Schachteln mit derselben Nummer und demselben Verfallsdatum.",
+     "Verfallsdatum: Nach diesem Datum darf man das Produkt nicht mehr benutzen.",
+     "Anforderung: ein Blatt, um Produkte zu bestellen."
+    ]
+   },
+   {
+    "t": "2. Jeden Tag: 4 einfache Handgriffe",
+    "e": [
+     "Öffnen Sie morgens „Übersicht“ und schauen Sie, was rot ist.",
+     "Kommt ein Produkt an? Machen Sie sofort einen Eingang.",
+     "Geht ein Produkt hinaus? Machen Sie sofort einen Ausgang.",
+     "Machen Sie einmal pro Woche eine Sicherung (Teil 14)."
+    ]
+   },
+   {
+    "t": "3. Beim ersten Mal: Ihr Konto anlegen",
+    "e": [
+     "Öffnen Sie die App.",
+     "Schreiben Sie einen Benutzernamen. Beispiel: apotheke.",
+     "Schreiben Sie ein Passwort und dann noch einmal dasselbe Passwort.",
+     "Tippen Sie auf „Konto anlegen“.",
+     "Schreiben Sie das Passwort auf ein Papier und bewahren Sie das Papier an einem sicheren Ort auf."
+    ]
+   },
+   {
+    "t": "4. An den anderen Tagen: in die App gehen",
+    "e": [
+     "Schreiben Sie Ihren Benutzernamen und Ihr Passwort.",
+     "Tippen Sie auf „Anmelden“.",
+     "Wenn Sie gehen, tippen Sie oben auf das Schloss 🔒. Die App wird geschlossen.",
+     "Wenn niemand sie 30 Minuten lang benutzt, schließt sie sich von selbst."
+    ]
+   },
+   {
+    "t": "5. Die App öffnen, teilen und installieren",
+    "e": [
+     "Am Computer ist es am einfachsten: Öffnen Sie die Datei StockClinique-RDC.html mit einem Doppelklick. Sie öffnet sich in Ihrem Browser (Chrome, Edge, Firefox oder Safari) und funktioniert ohne Internet.",
+     "Um die App jemandem zu geben: Senden Sie diese Datei per WhatsApp oder per E-Mail. Die Person speichert sie auf ihrem Computer und öffnet sie dann mit einem Doppelklick.",
+     "Auf einem Handy öffnen Sie besser den Link zur App, den Sie per WhatsApp oder E-Mail bekommen haben, und installieren sie dann wie unten beschrieben.",
+     "Jedes Gerät hat seine eigenen Daten. Um sie auf ein anderes Gerät zu bringen, nutzen Sie die Sicherung (siehe unten).",
+     "Android-Handy oder Computer: Tippen Sie oben auf „📲 Installieren“ und bestätigen Sie dann.",
+     "iPhone: Öffnen Sie die App in Safari. Tippen Sie auf die Taste Teilen und dann auf „Zum Home-Bildschirm“.",
+     "Ein Symbol erscheint auf dem Bildschirm. Tippen Sie darauf, um die App zu öffnen.",
+     "Danach funktioniert die App auch ohne Internet."
+    ]
+   },
+   {
+    "t": "6. Die Sprache ändern",
+    "e": [
+     "Tippen Sie oben auf dem Bildschirm auf die Liste der Sprachen.",
+     "Wählen Sie Ihre Sprache aus den 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Der ganze Bildschirm wechselt die Sprache."
+    ]
+   },
+   {
+    "t": "7. Ihre Produkte hinzufügen",
+    "e": [
+     "Tippen Sie auf „Artikel & Bestand“ und dann auf „+ Artikel“.",
+     "Schreiben Sie den Namen des Produkts und die Einheit (Schachtel, Flasche, Tablette…).",
+     "Schreiben Sie den Mindestbestand: die kleinste Menge, die bleiben soll. Darunter warnt Sie die App.",
+     "Tippen Sie auf „Speichern“.",
+     "Um die ganze Laborliste auf einmal einzutragen: „Einstellungen & Sicherung“, dann „Laborliste hinzufügen“."
+    ]
+   },
+   {
+    "t": "8. Ein Produkt kommt an: einen Eingang machen",
+    "e": [
+     "Tippen Sie auf „Eingänge“ und dann auf „+ Neuer Eingang“.",
+     "Wählen Sie das Produkt.",
+     "Schreiben Sie die Chargennummer, das Herstellungsdatum und das Verfallsdatum. Sie stehen auf der Schachtel.",
+     "Schreiben Sie die erhaltene Menge.",
+     "Tippen Sie auf „Speichern“. Der Bestand steigt von selbst."
+    ]
+   },
+   {
+    "t": "9. Ein Produkt geht hinaus: einen Ausgang machen",
+    "e": [
+     "Tippen Sie auf „Ausgänge“ und dann auf „− Neuer Ausgang“.",
+     "Wählen Sie das Produkt. Die App nimmt zuerst die Charge, die am frühesten abläuft.",
+     "Schreiben Sie die Menge.",
+     "Wählen Sie den Grund: an den Kranken gegeben, interner Gebrauch, abgelaufen, Verlust…",
+     "Tippen Sie auf „Speichern“. Der Bestand sinkt von selbst."
+    ]
+   },
+   {
+    "t": "10. Die Farben der Daten",
+    "e": [
+     "Grün: mehr als 3 Monate bis zum Ablauf. Alles in Ordnung.",
+     "Orange: 3 Monate oder weniger. Benutzen Sie diese Charge zuerst.",
+     "Rot: 1 Monat oder weniger. Benutzen Sie sie schnell.",
+     "Schwarz: abgelaufen. Geben Sie es nicht ab. Machen Sie einen Ausgang mit dem Grund „Abgelaufen“.",
+     "Tippen Sie auf „Verfallsdaten“, um alle Chargen nach Farbe zu sehen."
+    ]
+   },
+   {
+    "t": "11. Die Geräte und die Abteilungen",
+    "e": [
+     "Tippen Sie auf „Geräte“ und dann auf „+ Neues Gerät“.",
+     "Wählen Sie die Abteilung. Schreiben Sie den Namen des Geräts, seinen Zustand und das Datum der nächsten Wartung.",
+     "Um die mit dem Gerät gemachte Arbeit einzutragen, tippen Sie auf „+ Erbrachte Leistungen“.",
+     "Ihre Abteilung ist nicht in der Liste? Wählen Sie „Andere“ und schreiben Sie ihren Namen, zum Beispiel Augenheilkunde. Sie bleibt dann in der Liste.",
+     "Sie können Ihre Abteilungen auch unter „Einstellungen & Sicherung“ im Teil „Abteilungen der Klinik“ hinzufügen."
+    ]
+   },
+   {
+    "t": "12. Produkte anfordern: die Anforderung",
+    "e": [
+     "Tippen Sie auf „Anforderungen“ und dann auf „+ Neue Anforderung“.",
+     "Schreiben Sie das Datum, die Abteilung, Ihren Namen und die Person, bei der Sie anfordern.",
+     "Haken Sie die Produkte an, die Sie brauchen, und schreiben Sie die Menge.",
+     "Ein Produkt ist nicht in der Liste? Tippen Sie auf „+ Weiteren Artikel hinzufügen“ und schreiben Sie seinen Namen.",
+     "Tippen Sie auf „Speichern“. Die Anforderung bekommt eine Nummer.",
+     "Tippen Sie auf „📄 Word“, „📕 PDF“ oder „🖨 Drucken“ und lassen Sie das Blatt dann unterschreiben."
+    ]
+   },
+   {
+    "t": "13. Den Bestand zählen: die Inventur",
+    "e": [
+     "Zählen Sie einmal im Monat, was in den Regalen liegt.",
+     "Tippen Sie auf „Inventur“ und dann auf „Inventur beginnen“.",
+     "Um auf Papier zu zählen, tippen Sie auf „Zählliste drucken“.",
+     "Schreiben Sie für jede Charge die gefundene Menge. Rot: Es fehlt etwas. Orange: Es ist zu viel da.",
+     "Tippen Sie am Ende auf „Inventur bestätigen“. Der Bestand wird korrigiert."
+    ]
+   },
+   {
+    "t": "14. Ihre Daten behalten: die Sicherung",
+    "e": [
+     "Ihre Daten sind im Handy oder im Computer. Wenn das Gerät verloren geht, sind auch die Daten verloren.",
+     "Tippen Sie einmal pro Woche auf „Einstellungen & Sicherung“ und dann auf „Sicherung herunterladen“.",
+     "Senden Sie diese Datei per WhatsApp oder E-Mail, oder speichern Sie sie auf einem USB-Stick.",
+     "Um die Daten zurückzuholen, tippen Sie auf „Sicherung wiederherstellen…“ und wählen Sie die Datei."
+    ]
+   },
+   {
+    "t": "15. Die Berichte ansehen",
+    "e": [
+     "Tippen Sie auf „Berichte“. Alles wird automatisch aus Ihren Eingängen und Ausgängen berechnet.",
+     "Wählen Sie den Bericht: Verbrauch, erhaltene Eingänge oder Eingänge und Ausgänge.",
+     "Wählen Sie den Zeitraum: Woche, Monat, Quartal oder Jahr.",
+     "Zum Herunterladen tippen Sie auf „Excel“, „📄 Word“ oder „📕 PDF“. Zum Drucken tippen Sie auf „🖨 Drucken“."
+    ]
+   },
+   {
+    "t": "16. Nach 3 Monaten: Die App schlägt Ihre Bestellungen vor",
+    "e": [
+     "Nach 3 Monaten mit Eingängen und Ausgängen kennt die App Ihren durchschnittlichen Verbrauch.",
+     "Unter „Übersicht“ zeigt die Karte „Von der App vorgeschlagene Bestellungen“, was bestellt werden muss.",
+     "Tippen Sie auf „Vorschlag ansehen“, um die Mengen zu prüfen.",
+     "Tippen Sie auf „📝 Anforderung erstellen“. Das Blatt ist schon ausgefüllt. Ändern Sie die Mengen, wenn nötig, und tippen Sie dann auf „Speichern“."
+    ]
+   },
+   {
+    "t": "17. Die WhatsApp-Nachricht für die verantwortliche Person",
+    "e": [
+     "Tippen Sie unter „Übersicht“ auf „WhatsApp-Zusammenfassung“.",
+     "Die Nachricht nennt die abgelaufenen Produkte, die niedrigen Bestände und die defekten Geräte.",
+     "Tippen Sie auf „WhatsApp öffnen“ und senden Sie die Nachricht."
+    ]
+   },
+   {
+    "t": "18. Das Abonnement bezahlen",
+    "e": [
+     "Die ersten 30 Tage sind kostenlos. Oben auf dem Bildschirm sehen Sie, wie viele Tage noch übrig sind.",
+     "Danach kostet es 5 $ pro Monat für 6 Monate, dann 10 $ pro Monat.",
+     "Mehrere Monate auf einmal zu bezahlen ist günstiger: 3 Monate 27 $, 6 Monate 48 $, 12 Monate 84 $, 2 Jahre 156 $, 4 Jahre 288 $, 5 Jahre 300 $.",
+     "Tippen Sie auf „Abonnieren“ und wählen Sie die Dauer.",
+     "Bezahlen Sie mit Airtel Money an +243 999 870 833.",
+     "Senden Sie per WhatsApp die Transaktionsnummer aus der SMS. Sie bekommen einen Code.",
+     "Schreiben Sie diesen Code in „Aktivierungscode“ und tippen Sie dann auf „Aktivieren“. Der Code funktioniert ohne Internet.",
+     "Wenn das Abonnement endet, bleiben Ihre Daten erhalten. Sie können sie weiterhin ansehen und sichern."
+    ]
+   },
+   {
+    "t": "19. Bei Problemen",
+    "e": [
+     "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
+     "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
+     "Brauchen Sie Hilfe? Schreiben Sie per WhatsApp an +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "it": {
+  "titre": "Guida semplice",
+  "intro": "Questa guida spiega passo dopo passo come usare Stock Clinique RDC. Leggete una parte alla volta e fate i passaggi nell'ordine. Le parole tra « » sono scritte sui pulsanti da toccare. (Traduzione fatta dall'IA, da rivedere da persone di madrelingua.)",
+  "sections": [
+   {
+    "t": "1. Le parole da conoscere",
+    "e": [
+     "Toccare: premere con il dito sullo schermo. Su un computer: cliccare con il mouse.",
+     "Articolo: un prodotto della clinica. Per esempio un farmaco, un reagente o dei guanti.",
+     "Scorta: la quantità di un articolo che resta nella clinica.",
+     "Entrata: un prodotto che arriva nella clinica.",
+     "Uscita: un prodotto che lascia il magazzino (dato a un malato, usato, perso o scaduto).",
+     "Lotto: scatole che hanno lo stesso numero e la stessa data di fine.",
+     "Data di scadenza: dopo questa data, il prodotto non si deve più usare.",
+     "Richiesta: un foglio per chiedere dei prodotti."
+    ]
+   },
+   {
+    "t": "2. Ogni giorno: 4 gesti semplici",
+    "e": [
+     "La mattina, aprite « Pannello principale » e guardate cosa è in rosso.",
+     "Arriva un prodotto? Fate subito un'entrata.",
+     "Esce un prodotto? Fate subito un'uscita.",
+     "Una volta alla settimana, fate un backup (parte 14)."
+    ]
+   },
+   {
+    "t": "3. La prima volta: creare il vostro account",
+    "e": [
+     "Aprite l'applicazione.",
+     "Scrivete un nome utente. Esempio: farmacia.",
+     "Scrivete una password, poi scrivetela una seconda volta.",
+     "Toccate « Crea l'account ».",
+     "Scrivete la password su un foglio e tenete il foglio in un posto sicuro."
+    ]
+   },
+   {
+    "t": "4. Gli altri giorni: entrare nell'applicazione",
+    "e": [
+     "Scrivete il vostro nome utente e la vostra password.",
+     "Toccate « Accedi ».",
+     "Quando andate via, toccate il lucchetto 🔒 in alto. L'applicazione si chiude.",
+     "Se nessuno la usa per 30 minuti, si chiude da sola."
+    ]
+   },
+   {
+    "t": "5. Aprire, condividere e installare l'applicazione",
+    "e": [
+     "Su un computer, la cosa più semplice: aprite il file StockClinique-RDC.html con un doppio clic. Si apre nel vostro browser (Chrome, Edge, Firefox o Safari) e funziona senza internet.",
+     "Per dare l'applicazione a qualcuno: inviate questo file tramite WhatsApp o per e-mail. La persona lo salva sul suo computer, poi lo apre con un doppio clic.",
+     "Su un telefono, aprite invece il link dell'applicazione ricevuto tramite WhatsApp o per e-mail, poi installatela come qui sotto.",
+     "Ogni dispositivo conserva i propri dati. Per passarli su un altro dispositivo, usate il backup (vedi più avanti).",
+     "Telefono Android o computer: toccate « 📲 Installa » in alto, poi accettate.",
+     "iPhone: aprite l'applicazione in Safari. Toccate il pulsante Condividi, poi « Aggiungi a schermata Home ».",
+     "Sullo schermo compare un'icona. Toccatela per aprire l'applicazione.",
+     "Dopo, l'applicazione funziona anche senza internet."
+    ]
+   },
+   {
+    "t": "6. Cambiare la lingua",
+    "e": [
+     "In alto sullo schermo, toccate l'elenco delle lingue.",
+     "Scegliete la vostra lingua tra le 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Tutto lo schermo cambia lingua."
+    ]
+   },
+   {
+    "t": "7. Aggiungere i vostri prodotti",
+    "e": [
+     "Toccate « Articoli e scorte », poi « + Articolo ».",
+     "Scrivete il nome del prodotto e l'unità (scatola, flacone, compressa…).",
+     "Scrivete la soglia di allarme: la quantità più piccola da tenere. Sotto questa quantità, l'applicazione vi avvisa.",
+     "Toccate « Salva ».",
+     "Per inserire in una volta tutto l'elenco del laboratorio: « Impostazioni e backup », poi « Aggiungi l'elenco del laboratorio »."
+    ]
+   },
+   {
+    "t": "8. Arriva un prodotto: fare un'entrata",
+    "e": [
+     "Toccate « Entrate », poi « + Nuova entrata ».",
+     "Scegliete il prodotto.",
+     "Scrivete il numero di lotto, la data di produzione e la data di scadenza. Sono scritti sulla scatola.",
+     "Scrivete la quantità ricevuta.",
+     "Toccate « Salva ». La scorta sale da sola."
+    ]
+   },
+   {
+    "t": "9. Esce un prodotto: fare un'uscita",
+    "e": [
+     "Toccate « Uscite », poi « − Nuova uscita ».",
+     "Scegliete il prodotto. L'applicazione prende prima il lotto che scade per primo.",
+     "Scrivete la quantità.",
+     "Scegliete il motivo: dato al malato, uso interno, scaduto, perdita…",
+     "Toccate « Salva ». La scorta scende da sola."
+    ]
+   },
+   {
+    "t": "10. I colori delle date",
+    "e": [
+     "Verde: più di 3 mesi prima della fine. Va tutto bene.",
+     "Arancione: 3 mesi o meno. Usate questo lotto per primo.",
+     "Rosso: 1 mese o meno. Usatelo presto.",
+     "Nero: scaduto. Non datelo. Fate un'uscita con il motivo « Scaduto ».",
+     "Toccate « Scadenze » per vedere tutti i lotti per colore."
+    ]
+   },
+   {
+    "t": "11. Gli apparecchi e i reparti",
+    "e": [
+     "Toccate « Attrezzature », poi « + Nuova attrezzatura ».",
+     "Scegliete il reparto. Scrivete il nome dell'apparecchio, il suo stato e la data della prossima manutenzione.",
+     "Per annotare il lavoro fatto con l'apparecchio, toccate « + Prestazioni eseguite ».",
+     "Il vostro reparto non è nell'elenco? Scegliete « Altro » e scrivete il suo nome, per esempio Oculistica. Resterà nell'elenco.",
+     "Potete anche aggiungere i vostri reparti in « Impostazioni e backup », parte « Reparti della clinica »."
+    ]
+   },
+   {
+    "t": "12. Chiedere dei prodotti: la richiesta",
+    "e": [
+     "Toccate « Richieste », poi « + Nuova richiesta ».",
+     "Scrivete la data, il reparto, il vostro nome e la persona a cui fate la richiesta.",
+     "Spuntate i prodotti di cui avete bisogno e scrivete la quantità.",
+     "Un prodotto non è nell'elenco? Toccate « + Aggiungi un altro articolo » e scrivete il suo nome.",
+     "Toccate « Salva ». La richiesta riceve un numero.",
+     "Toccate « 📄 Word », « 📕 PDF » o « 🖨 Stampa », poi fate firmare il foglio."
+    ]
+   },
+   {
+    "t": "13. Contare le scorte: l'inventario",
+    "e": [
+     "Una volta al mese, contate ciò che c'è sugli scaffali.",
+     "Toccate « Inventario », poi « Inizia un inventario ».",
+     "Per contare su carta, toccate « Stampa la scheda di conteggio ».",
+     "Scrivete la quantità trovata per ogni lotto. Rosso: ne manca. Arancione: ce n'è troppo.",
+     "Alla fine, toccate « Conferma l'inventario ». La scorta viene corretta."
+    ]
+   },
+   {
+    "t": "14. Conservare i vostri dati: il backup",
+    "e": [
+     "I vostri dati sono nel telefono o nel computer. Se il dispositivo viene perso, si perdono anche i dati.",
+     "Una volta alla settimana, toccate « Impostazioni e backup », poi « Scarica un backup ».",
+     "Inviate questo file su WhatsApp o per e-mail, oppure tenetelo su una chiavetta USB.",
+     "Per rimettere i dati, toccate « Ripristina un backup… » e scegliete il file."
+    ]
+   },
+   {
+    "t": "15. Vedere i rapporti",
+    "e": [
+     "Toccate « Rapporti ». Tutto viene calcolato da solo con le vostre entrate e le vostre uscite.",
+     "Scegliete il rapporto: consumo, entrate ricevute, oppure entrate e uscite.",
+     "Scegliete il periodo: settimana, mese, trimestre o anno.",
+     "Per scaricare, toccate « Excel », « 📄 Word » o « 📕 PDF ». Per stampare, toccate « 🖨 Stampa »."
+    ]
+   },
+   {
+    "t": "16. Dopo 3 mesi: l'applicazione propone i vostri ordini",
+    "e": [
+     "Dopo 3 mesi di entrate e uscite, l'applicazione conosce il vostro consumo medio.",
+     "Su « Pannello principale », la scheda « Ordini proposti dall'applicazione » mostra cosa bisogna ordinare.",
+     "Toccate « Vedi la proposta » per controllare le quantità.",
+     "Toccate « 📝 Crea la richiesta ». Il foglio è già compilato. Cambiate le quantità se serve, poi toccate « Salva »."
+    ]
+   },
+   {
+    "t": "17. Il messaggio WhatsApp per il responsabile",
+    "e": [
+     "Su « Pannello principale », toccate « Riepilogo WhatsApp ».",
+     "Il messaggio indica i prodotti scaduti, le scorte basse e gli apparecchi guasti.",
+     "Toccate « Apri WhatsApp » e inviate il messaggio."
+    ]
+   },
+   {
+    "t": "18. Pagare l'abbonamento",
+    "e": [
+     "I primi 30 giorni sono gratuiti. In alto sullo schermo si vedono i giorni che restano.",
+     "Dopo, costa 5 $ al mese per 6 mesi, poi 10 $ al mese.",
+     "Pagare più mesi insieme costa meno: 3 mesi 27 $, 6 mesi 48 $, 12 mesi 84 $, 2 anni 156 $, 4 anni 288 $, 5 anni 300 $.",
+     "Toccate « Abbonati » e scegliete la durata.",
+     "Pagate con Airtel Money al +243 999 870 833.",
+     "Inviate su WhatsApp il numero di transazione ricevuto via SMS. Riceverete un codice.",
+     "Scrivete questo codice in « Codice di attivazione », poi toccate « Attiva ». Il codice funziona senza internet.",
+     "Se l'abbonamento finisce, i vostri dati restano. Potete sempre vederli e farne il backup."
+    ]
+   },
+   {
+    "t": "19. In caso di problemi",
+    "e": [
+     "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
+     "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
+     "Avete bisogno di aiuto? Scrivete su WhatsApp al +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "ha": {
+  "titre": "Jagora mai sauƙi",
+  "intro": "Wannan jagora yana bayyana mataki-mataki yadda ake amfani da Stock Clinique RDC. Ku karanta sashe ɗaya a lokaci guda kuma ku bi matakan a jere. Kalmomin da ke cikin “ ” an rubuta su a kan maɓallan da ake taɓawa. (Fassarar AI ce, sai masu magana da harshen sun duba ta.)",
+  "sections": [
+   {
+    "t": "1. Kalmomin da ya kamata ku sani",
+    "e": [
+     "Taɓa: danna allo da yatsa. A kwamfuta: danna da linzamin kwamfuta (mouse).",
+     "Kaya: abu na asibiti. Misali magani, sinadarin gwaji ko safar hannu.",
+     "Ajiya: yawan kayan da ya rage a asibiti.",
+     "Shigowa: kayan da ya iso asibiti.",
+     "Fita: kayan da ya bar ajiya (an ba mara lafiya, an yi amfani da shi, ya ɓace ko ya ƙare).",
+     "Rukuni: kwalaye masu lamba ɗaya da ranar ƙarewa ɗaya.",
+     "Ranar ƙarewa: bayan wannan rana, kada a sake amfani da kayan.",
+     "Takardar buƙata: takarda don neman kayayyaki."
+    ]
+   },
+   {
+    "t": "2. Kowace rana: abubuwa 4 masu sauƙi",
+    "e": [
+     "Da safe, buɗe “Babban shafi” ku duba abin da ke ja.",
+     "Kaya ya iso? Rubuta shigowa nan take.",
+     "Kaya zai fita? Rubuta fita nan take.",
+     "Sau ɗaya a mako, yi kwafin ajiya (sashe na 14)."
+    ]
+   },
+   {
+    "t": "3. A karon farko: ƙirƙiri asusunku",
+    "e": [
+     "Buɗe manhajar.",
+     "Rubuta sunan mai amfani. Misali: kanti.",
+     "Rubuta kalmar sirri, sannan ku sake rubuta ta karo na biyu.",
+     "Taɓa “Ƙirƙiri asusu”.",
+     "Rubuta kalmar sirri a takarda ku ajiye takardar a wuri mai aminci."
+    ]
+   },
+   {
+    "t": "4. Sauran kwanaki: shiga manhajar",
+    "e": [
+     "Rubuta sunan mai amfani da kalmar sirrinku.",
+     "Taɓa “Shiga”.",
+     "Idan za ku tafi, taɓa makulli 🔒 a sama. Manhajar za ta rufe.",
+     "Idan babu wanda ya yi amfani da ita na minti 30, za ta rufe da kanta."
+    ]
+   },
+   {
+    "t": "5. Buɗe, raba da shigar da manhajar",
+    "e": [
+     "A kwamfuta, hanya mafi sauƙi: buɗe fayil ɗin StockClinique-RDC.html ta danna shi sau biyu. Zai buɗe a burauzarku (Chrome, Edge, Firefox ko Safari) kuma yana aiki ba tare da intanet ba.",
+     "Don ba wani manhajar: aika wannan fayil ta WhatsApp ko imel. Mutumin zai ajiye shi a kwamfuta, sannan ya buɗe shi ta danna sau biyu.",
+     "A waya kuwa, ku buɗe hanyar haɗin manhajar da kuka karɓa ta WhatsApp ko imel, sannan ku shigar da ita kamar yadda ke ƙasa.",
+     "Kowace na'ura tana riƙe da bayananta. Don mayar da su zuwa wata na'ura, yi amfani da kwafin ajiya (duba ƙasa).",
+     "Wayar Android ko kwamfuta: taɓa “📲 Shigar” a sama, sannan ku amince.",
+     "iPhone: buɗe manhajar a Safari. Taɓa maɓallin Share (raba), sannan “Add to Home Screen”.",
+     "Alama za ta bayyana a allo. Taɓa ta don buɗe manhajar.",
+     "Bayan haka, manhajar tana aiki ko da babu intanet."
+    ]
+   },
+   {
+    "t": "6. Canza harshe",
+    "e": [
+     "A saman allo, taɓa jerin harsuna.",
+     "Zaɓi harshenku daga cikin harsuna 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Duk allon zai canza harshe."
+    ]
+   },
+   {
+    "t": "7. Ƙara kayayyakinku",
+    "e": [
+     "Taɓa “Kayayyaki & ajiya”, sannan “+ Kaya”.",
+     "Rubuta sunan kaya da ma'auni (kwali, kwalba, ƙwaya…).",
+     "Rubuta iyakar faɗakarwa: mafi ƙarancin adadin da za a ajiye. Idan ya yi ƙasa da haka, manhajar za ta sanar da ku.",
+     "Taɓa “Ajiye”.",
+     "Don saka duk jerin ɗakin gwaje-gwaje lokaci ɗaya: “Saituna & kwafin ajiya”, sannan “Ƙara jerin ɗakin gwaje-gwaje”."
+    ]
+   },
+   {
+    "t": "8. Kaya ya iso: rubuta shigowa",
+    "e": [
+     "Taɓa “Shigowar kaya”, sannan “+ Sabuwar shigowa”.",
+     "Zaɓi kayan.",
+     "Rubuta lambar rukuni, ranar ƙerawa da ranar ƙarewa. An rubuta su a kan kwali.",
+     "Rubuta adadin da aka karɓa.",
+     "Taɓa “Ajiye”. Ajiya za ta ƙaru da kanta."
+    ]
+   },
+   {
+    "t": "9. Kaya zai fita: rubuta fita",
+    "e": [
+     "Taɓa “Fitar kaya”, sannan “− Sabuwar fita”.",
+     "Zaɓi kayan. Manhajar tana fara ɗaukar rukunin da zai fi saurin ƙarewa.",
+     "Rubuta adadi.",
+     "Zaɓi dalili: an ba mara lafiya, amfanin cikin gida, ya ƙare, ya ɓace…",
+     "Taɓa “Ajiye”. Ajiya za ta ragu da kanta."
+    ]
+   },
+   {
+    "t": "10. Launukan ranaku",
+    "e": [
+     "Kore: fiye da watanni 3 kafin ƙarewa. Komai lafiya.",
+     "Ruwan lemu: watanni 3 ko ƙasa da haka. Yi amfani da wannan rukuni da farko.",
+     "Ja: wata 1 ko ƙasa da haka. Yi amfani da shi da sauri.",
+     "Baƙi: ya ƙare. Kada ku ba da shi. Rubuta fita da dalilin “Ya ƙare”.",
+     "Taɓa “Ƙarewar wa'adi” don ganin duk rukunoni ta launi."
+    ]
+   },
+   {
+    "t": "11. Na'urori da sassa",
+    "e": [
+     "Taɓa “Kayan aiki”, sannan “+ Sabon kayan aiki”.",
+     "Zaɓi sashe. Rubuta sunan na'urar, matsayinta da ranar kulawa ta gaba.",
+     "Don rubuta aikin da aka yi da na'urar, taɓa “+ Ayyukan da aka yi”.",
+     "Sashenku ba ya cikin jerin? Zaɓi “Wani” ku rubuta sunansa, misali Sashen ido. Zai zauna a cikin jerin.",
+     "Kuna iya kuma ƙara sassanku a “Saituna & kwafin ajiya”, ɓangaren “Sassan asibiti”."
+    ]
+   },
+   {
+    "t": "12. Neman kayayyaki: takardar buƙata",
+    "e": [
+     "Taɓa “Takardun buƙata”, sannan “+ Sabuwar takardar buƙata”.",
+     "Rubuta kwanan wata, sashe, sunanku da mutumin da kuke nema daga gare shi.",
+     "Yi alama a kan kayayyakin da kuke buƙata ku rubuta adadi.",
+     "Kaya ba ya cikin jerin? Taɓa “+ Ƙara wani kaya” ku rubuta sunansa.",
+     "Taɓa “Ajiye”. Takardar buƙata za ta sami lamba.",
+     "Taɓa “📄 Word”, “📕 PDF” ko “🖨 Buga”, sannan a sa hannu a kan takardar."
+    ]
+   },
+   {
+    "t": "13. Ƙirga ajiya: ƙidayar kaya",
+    "e": [
+     "Sau ɗaya a wata, ƙirga abin da ke kan shiryayye.",
+     "Taɓa “Ƙidayar kaya”, sannan “Fara ƙidayar kaya”.",
+     "Don ƙirga a takarda, taɓa “Buga takardar ƙidaya”.",
+     "Rubuta adadin da aka samu na kowane rukuni. Ja: akwai abin da ya ɓace. Ruwan lemu: akwai ƙari.",
+     "A ƙarshe, taɓa “Tabbatar da ƙidayar kaya”. Za a gyara ajiya."
+    ]
+   },
+   {
+    "t": "14. Kiyaye bayananku: kwafin ajiya",
+    "e": [
+     "Bayananku suna cikin waya ko kwamfuta. Idan na'urar ta ɓace, bayanan ma sun ɓace.",
+     "Sau ɗaya a mako, taɓa “Saituna & kwafin ajiya”, sannan “Sauke kwafin ajiya”.",
+     "Aika wannan fayil ta WhatsApp ko imel, ko ku ajiye shi a filasha USB.",
+     "Don maido da bayanan, taɓa “Maido da kwafin ajiya…” ku zaɓi fayil ɗin."
+    ]
+   },
+   {
+    "t": "15. Duba rahotanni",
+    "e": [
+     "Taɓa “Rahotanni”. Ana lissafa komai da kansa daga shigowa da fitar kayanku.",
+     "Zaɓi rahoto: amfani, kayayyakin da aka karɓa, ko shigowa da fita.",
+     "Zaɓi lokaci: mako, wata, kwata ko shekara.",
+     "Don saukewa, taɓa “Excel”, “📄 Word” ko “📕 PDF”. Don bugawa, taɓa “🖨 Buga”."
+    ]
+   },
+   {
+    "t": "16. Bayan watanni 3: manhajar tana ba da shawarar odarku",
+    "e": [
+     "Bayan watanni 3 na shigowa da fitar kaya, manhajar ta san matsakaicin amfaninku.",
+     "A “Babban shafi”, katin “Odar da manhajar ta ba da shawara” yana nuna abin da za a yi oda.",
+     "Taɓa “Duba shawarar” don duba adadin.",
+     "Taɓa “📝 Ƙirƙiri takardar buƙata”. An riga an cika takardar. Canza adadin idan ya cancanta, sannan taɓa “Ajiye”."
+    ]
+   },
+   {
+    "t": "17. Saƙon WhatsApp ga shugaba",
+    "e": [
+     "A “Babban shafi”, taɓa “Taƙaitawa ta WhatsApp”.",
+     "Saƙon yana lissafa kayayyakin da suka ƙare, ajiyar da ta yi ƙasa da na'urorin da suka lalace.",
+     "Taɓa “Buɗe WhatsApp” ku aika saƙon."
+    ]
+   },
+   {
+    "t": "18. Biyan kuɗin amfani",
+    "e": [
+     "Kwanaki 30 na farko kyauta ne. Saman allo yana nuna kwanakin da suka rage.",
+     "Bayan haka, 5 $ ne a wata na tsawon watanni 6, sannan 10 $ a wata.",
+     "Biyan watanni da yawa yana da rahusa: watanni 3: 27 $, watanni 6: 48 $, watanni 12: 84 $, shekaru 2: 156 $, shekaru 4: 288 $, shekaru 5: 300 $.",
+     "Taɓa “Biya kuɗin amfani” ku zaɓi tsawon lokaci.",
+     "Biya ta Airtel Money zuwa +243 999 870 833.",
+     "Aika ta WhatsApp lambar ciniki da kuka karɓa ta SMS. Za ku karɓi lamba.",
+     "Rubuta wannan lambar a “Lambar kunnawa”, sannan taɓa “Kunna”. Lambar tana aiki ba tare da intanet ba.",
+     "Idan kuɗin amfani ya ƙare, bayananku suna nan. Kuna iya ci gaba da ganinsu da yin kwafin ajiya."
+    ]
+   },
+   {
+    "t": "19. Idan akwai matsala",
+    "e": [
+     "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
+     "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
+     "Kuna buƙatar taimako? Rubuta a WhatsApp zuwa +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "yo": {
+  "titre": "Ìtọ́sọ́nà tó rọrùn",
+  "intro": "Ìtọ́sọ́nà yìí ń ṣàlàyé ní ìgbésẹ̀-ìgbésẹ̀ bí a ṣe ń lo Stock Clinique RDC. Ẹ ka apá kan lẹ́ẹ̀kan, kí ẹ sì ṣe àwọn ìgbésẹ̀ náà ní ṣísẹ̀-n-tẹ̀lé. Àwọn ọ̀rọ̀ tó wà láàrin “ ” ni a kọ sórí bọ́tìnnì tí ẹ ó fọwọ́ kàn. (Ìtumọ̀ yìí jẹ́ ti AI, àwọn tí èdè Yorùbá jẹ́ èdè abínibí wọn ní láti ṣàyẹ̀wò rẹ̀.)",
+  "sections": [
+   {
+    "t": "1. Àwọn ọ̀rọ̀ tí ẹ gbọ́dọ̀ mọ̀",
+    "e": [
+     "Fọwọ́ kàn: tẹ ojú fóònù pẹ̀lú ìka yín. Lórí kọ̀ǹpútà: tẹ̀ ẹ́ pẹ̀lú mouse.",
+     "Ọjà: ohun kan tí ilé-ìwòsàn ní. Àpẹẹrẹ: oògùn, kẹ́míkà àyẹ̀wò tàbí ìbọ̀wọ́.",
+     "Ìpamọ́: iye ọjà kan tó ṣì kù nínú ilé-ìwòsàn.",
+     "Ọjà tó wọlé: ọjà tó dé sínú ilé-ìwòsàn.",
+     "Ọjà tó jáde: ọjà tó kúrò nínú ìpamọ́ (a fún aláìsàn, a lò ó, ó sọnù tàbí ó ti parí).",
+     "Ìpín: àwọn páálí tó ní nọ́ńbà kan náà àti ọjọ́ ìparí kan náà.",
+     "Ọjọ́ ìparí: lẹ́yìn ọjọ́ yìí, a kò gbọ́dọ̀ lo ọjà náà mọ́.",
+     "Ìbéèrè ọjà: ìwé tí a fi ń béèrè ọjà."
+    ]
+   },
+   {
+    "t": "2. Ojoojúmọ́: ìṣe rírọrùn mẹ́rin",
+    "e": [
+     "Ní òwúrọ̀, ẹ ṣí “Pátákó ìṣàkóso” kí ẹ sì wo ohun tó wà ní pupa.",
+     "Ọjà kan dé? Ẹ kọ ọ́ sílẹ̀ bí ọjà tó wọlé lẹ́sẹ̀kẹsẹ̀.",
+     "Ọjà kan jáde? Ẹ kọ ọ́ sílẹ̀ bí ọjà tó jáde lẹ́sẹ̀kẹsẹ̀.",
+     "Lẹ́ẹ̀kan lọ́sẹ̀, ẹ ṣe ẹ̀dà ìpamọ́ (apá 14)."
+    ]
+   },
+   {
+    "t": "3. Ìgbà àkọ́kọ́: ṣẹ̀dá àkáǹtì yín",
+    "e": [
+     "Ẹ ṣí áàpù náà.",
+     "Ẹ kọ orúkọ olùmúlò. Àpẹẹrẹ: pharmacie.",
+     "Ẹ kọ ọ̀rọ̀ aṣínà, lẹ́yìn náà ẹ tún un kọ lẹ́ẹ̀kejì.",
+     "Ẹ fọwọ́ kan “Ṣẹ̀dá àkáǹtì”.",
+     "Ẹ kọ ọ̀rọ̀ aṣínà sórí ìwé kan, kí ẹ sì pa ìwé náà mọ́ sí ibi tí kò léwu."
+    ]
+   },
+   {
+    "t": "4. Àwọn ọjọ́ míràn: wọlé sínú áàpù",
+    "e": [
+     "Ẹ kọ orúkọ olùmúlò àti ọ̀rọ̀ aṣínà yín.",
+     "Ẹ fọwọ́ kan “Wọlé”.",
+     "Tí ẹ bá ń lọ, ẹ fọwọ́ kan àgádágodo 🔒 lókè. Áàpù yóò tì.",
+     "Tí ẹnikẹ́ni kò bá lò ó fún ìṣẹ́jú 30, yóò tì fúnra rẹ̀."
+    ]
+   },
+   {
+    "t": "5. Ṣíṣí, pínpín àti fífi áàpù sórí ẹ̀rọ",
+    "e": [
+     "Lórí kọ̀ǹpútà, ọ̀nà tó rọrùn jù: ẹ ṣí fáìlì StockClinique-RDC.html nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì. Yóò ṣí nínú aṣàwákiri yín (Chrome, Edge, Firefox tàbí Safari), yóò sì ṣiṣẹ́ láìsí ayélujára.",
+     "Láti fún ẹnìkan ní áàpù: ẹ fi fáìlì yìí ránṣẹ́ lórí WhatsApp tàbí e-mail. Ẹni náà yóò fi pamọ́ sórí kọ̀ǹpútà rẹ̀, lẹ́yìn náà yóò ṣí i nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì.",
+     "Lórí fóònù, ẹ kúkú ṣí ìjápọ̀ áàpù tí ẹ gbà lórí WhatsApp tàbí e-mail, lẹ́yìn náà ẹ fi sórí ẹ̀rọ bí ó ṣe wà nísàlẹ̀.",
+     "Ẹ̀rọ kọ̀ọ̀kan ló ń pa dátà tirẹ̀ mọ́. Láti gbé e sórí ẹ̀rọ míràn, ẹ lo ẹ̀dà ìpamọ́ (ẹ wo nísàlẹ̀).",
+     "Fóònù Android tàbí kọ̀ǹpútà: ẹ fọwọ́ kan “📲 Fi sórí ẹ̀rọ” lókè, lẹ́yìn náà ẹ gbà á.",
+     "iPhone: ẹ ṣí áàpù nínú Safari. Ẹ fọwọ́ kan bọ́tìnnì Share, lẹ́yìn náà “Add to Home Screen”.",
+     "Àmì kan yóò hàn lójú fóònù. Ẹ fọwọ́ kàn án láti ṣí áàpù.",
+     "Lẹ́yìn náà, áàpù yóò ṣiṣẹ́ kódà láìsí ayélujára."
+    ]
+   },
+   {
+    "t": "6. Yí èdè padà",
+    "e": [
+     "Lókè ojú-ìwé, ẹ fọwọ́ kan àkójọ àwọn èdè.",
+     "Ẹ yan èdè yín nínú àwọn 29 yìí: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Gbogbo ojú-ìwé yóò yí sí èdè náà."
+    ]
+   },
+   {
+    "t": "7. Fi àwọn ọjà yín kún un",
+    "e": [
+     "Ẹ fọwọ́ kan “Ọjà àti ìpamọ́”, lẹ́yìn náà “+ Ọjà”.",
+     "Ẹ kọ orúkọ ọjà àti ẹyọ ìwọ̀n rẹ̀ (páálí, ìgò, kóró…).",
+     "Ẹ kọ ìwọ̀n ìkìlọ̀: iye tó kéré jù tí ẹ gbọ́dọ̀ ní. Tí ó bá lọ sísàlẹ̀ rẹ̀, áàpù yóò kìlọ̀ fún yín.",
+     "Ẹ fọwọ́ kan “Fipamọ́”.",
+     "Láti fi gbogbo àkójọ yàrá àyẹ̀wò kún un lẹ́ẹ̀kan náà: “Ètò àti ẹ̀dà ìpamọ́”, lẹ́yìn náà “Fi àkójọ yàrá àyẹ̀wò kún un”."
+    ]
+   },
+   {
+    "t": "8. Ọjà kan dé: kọ ọjà tó wọlé",
+    "e": [
+     "Ẹ fọwọ́ kan “Ọjà tó wọlé”, lẹ́yìn náà “+ Ọjà tuntun tó wọlé”.",
+     "Ẹ yan ọjà náà.",
+     "Ẹ kọ nọ́ńbà ìpín, ọjọ́ ìṣẹ̀dá àti ọjọ́ ìparí. Wọ́n wà lára páálí.",
+     "Ẹ kọ iye tí ẹ gbà.",
+     "Ẹ fọwọ́ kan “Fipamọ́”. Ìpamọ́ yóò pọ̀ sí i fúnra rẹ̀."
+    ]
+   },
+   {
+    "t": "9. Ọjà kan jáde: kọ ọjà tó jáde",
+    "e": [
+     "Ẹ fọwọ́ kan “Ọjà tó jáde”, lẹ́yìn náà “− Ọjà tuntun tó jáde”.",
+     "Ẹ yan ọjà náà. Áàpù yóò kọ́kọ́ mú ìpín tí yóò parí ṣáájú.",
+     "Ẹ kọ iye náà.",
+     "Ẹ yan ìdí: a fún aláìsàn, ìlò inú ilé, ó ti parí, ó sọnù…",
+     "Ẹ fọwọ́ kan “Fipamọ́”. Ìpamọ́ yóò dín kù fúnra rẹ̀."
+    ]
+   },
+   {
+    "t": "10. Àwọ̀ àwọn ọjọ́ ìparí",
+    "e": [
+     "Ewé: ó ku ju oṣù 3 lọ kí ó tó parí. Gbogbo nǹkan dára.",
+     "Ọsàn: oṣù 3 tàbí kéré sí i. Ẹ kọ́kọ́ lo ìpín yìí.",
+     "Pupa: oṣù 1 tàbí kéré sí i. Ẹ lò ó kíákíá.",
+     "Dúdú: ó ti parí. Ẹ má ṣe fún ẹnikẹ́ni. Ẹ kọ ọ́ bí ọjà tó jáde pẹ̀lú ìdí “Ti parí”.",
+     "Ẹ fọwọ́ kan “Ọjọ́ ìparí” láti rí gbogbo ìpín ní àwọ̀ wọn."
+    ]
+   },
+   {
+    "t": "11. Àwọn ẹ̀rọ àti àwọn ẹ̀ka",
+    "e": [
+     "Ẹ fọwọ́ kan “Àwọn ohun èlò”, lẹ́yìn náà “+ Ohun èlò tuntun”.",
+     "Ẹ yan ẹ̀ka. Ẹ kọ orúkọ ẹ̀rọ, ipò rẹ̀ àti ọjọ́ àtúnṣe tó kàn.",
+     "Láti kọ iṣẹ́ tí a ṣe pẹ̀lú ẹ̀rọ náà, ẹ fọwọ́ kan “+ Iṣẹ́ tí a ṣe”.",
+     "Ẹ̀ka yín kò sí nínú àkójọ? Ẹ yan “Òmíràn” kí ẹ sì kọ orúkọ rẹ̀, àpẹẹrẹ Ìtọ́jú ojú. Yóò wà nínú àkójọ.",
+     "Ẹ tún lè fi àwọn ẹ̀ka yín kún un nínú “Ètò àti ẹ̀dà ìpamọ́”, apá “Àwọn ẹ̀ka ilé-ìwòsàn”."
+    ]
+   },
+   {
+    "t": "12. Béèrè ọjà: ìbéèrè ọjà",
+    "e": [
+     "Ẹ fọwọ́ kan “Ìbéèrè ọjà”, lẹ́yìn náà “+ Ìbéèrè ọjà tuntun”.",
+     "Ẹ kọ ọjọ́, ẹ̀ka, orúkọ yín àti ẹni tí ẹ ń béèrè lọ́wọ́ rẹ̀.",
+     "Ẹ sàmì sí àwọn ọjà tí ẹ nílò kí ẹ sì kọ iye wọn.",
+     "Ọjà kan kò sí nínú àkójọ? Ẹ fọwọ́ kan “+ Fi ọjà míràn kún un” kí ẹ sì kọ orúkọ rẹ̀.",
+     "Ẹ fọwọ́ kan “Fipamọ́”. Ìbéèrè ọjà yóò gba nọ́ńbà kan.",
+     "Ẹ fọwọ́ kan “📄 Word”, “📕 PDF” tàbí “🖨 Tẹ̀ jáde”, lẹ́yìn náà ẹ jẹ́ kí wọ́n buwọ́ lu ìwé náà."
+    ]
+   },
+   {
+    "t": "13. Kíka ìpamọ́: kíka ọjà",
+    "e": [
+     "Lẹ́ẹ̀kan lóṣù, ẹ ka ohun tó wà lórí pẹpẹ.",
+     "Ẹ fọwọ́ kan “Kíka ọjà”, lẹ́yìn náà “Bẹ̀rẹ̀ kíka ọjà”.",
+     "Láti kà á sórí ìwé, ẹ fọwọ́ kan “Tẹ ìwé kíka ọjà jáde”.",
+     "Ẹ kọ iye tí ẹ rí fún ìpín kọ̀ọ̀kan. Pupa: ó dín. Ọsàn: ó pọ̀ jù.",
+     "Ní ìparí, ẹ fọwọ́ kan “Fọwọ́ sí kíka ọjà”. A ó ṣàtúnṣe ìpamọ́."
+    ]
+   },
+   {
+    "t": "14. Pa dátà yín mọ́: ẹ̀dà ìpamọ́",
+    "e": [
+     "Dátà yín wà nínú fóònù tàbí kọ̀ǹpútà. Tí ẹ̀rọ náà bá sọnù, dátà náà yóò sọnù pẹ̀lú.",
+     "Lẹ́ẹ̀kan lọ́sẹ̀, ẹ fọwọ́ kan “Ètò àti ẹ̀dà ìpamọ́”, lẹ́yìn náà “Ṣe ìgbàsílẹ̀ ẹ̀dà ìpamọ́”.",
+     "Ẹ fi fáìlì yìí ránṣẹ́ sórí WhatsApp tàbí e-mail, tàbí kí ẹ pa á mọ́ sórí USB.",
+     "Láti dá dátà padà, ẹ fọwọ́ kan “Dá ẹ̀dà ìpamọ́ padà…” kí ẹ sì yan fáìlì náà."
+    ]
+   },
+   {
+    "t": "15. Wo àwọn ìjábọ̀",
+    "e": [
+     "Ẹ fọwọ́ kan “Ìjábọ̀”. A ń ṣírò gbogbo rẹ̀ fúnra rẹ̀ láti inú ọjà tó wọlé àti ọjà tó jáde.",
+     "Ẹ yan ìjábọ̀: ìlò ọjà, ọjà tí a gbà, tàbí ọjà tó wọlé àti tó jáde.",
+     "Ẹ yan àsìkò: ọ̀sẹ̀, oṣù, oṣù mẹ́ta tàbí ọdún.",
+     "Láti ṣe ìgbàsílẹ̀, ẹ fọwọ́ kan “Excel”, “📄 Word” tàbí “📕 PDF”. Láti tẹ̀ ẹ́ jáde, ẹ fọwọ́ kan “🖨 Tẹ̀ jáde”."
+    ]
+   },
+   {
+    "t": "16. Lẹ́yìn oṣù 3: áàpù yóò dábàá ọjà láti rà",
+    "e": [
+     "Lẹ́yìn oṣù 3 ti ọjà tó wọlé àti tó jáde, áàpù yóò mọ àròpín ìlò ọjà yín.",
+     "Lórí “Pátákó ìṣàkóso”, káàdì “Ọjà láti rà tí áàpù dábàá” ń fi ohun tí ẹ gbọ́dọ̀ rà hàn.",
+     "Ẹ fọwọ́ kan “Wo àbá náà” láti ṣàyẹ̀wò iye náà.",
+     "Ẹ fọwọ́ kan “📝 Ṣẹ̀dá ìbéèrè ọjà”. A ti kọ ìwé náà sílẹ̀ tẹ́lẹ̀. Ẹ yí iye padà tí ó bá yẹ, lẹ́yìn náà ẹ fọwọ́ kan “Fipamọ́”."
+    ]
+   },
+   {
+    "t": "17. Ọ̀rọ̀ WhatsApp fún ọ̀gá",
+    "e": [
+     "Lórí “Pátákó ìṣàkóso”, ẹ fọwọ́ kan “Àkópọ̀ WhatsApp”.",
+     "Ọ̀rọ̀ náà ń sọ àwọn ọjà tó ti parí, ìpamọ́ tó ti kéré àti àwọn ẹ̀rọ tó ti bàjẹ́.",
+     "Ẹ fọwọ́ kan “Ṣí WhatsApp” kí ẹ sì fi ọ̀rọ̀ náà ránṣẹ́."
+    ]
+   },
+   {
+    "t": "18. San owó àsansílẹ̀",
+    "e": [
+     "Ọjọ́ 30 àkọ́kọ́ jẹ́ ọ̀fẹ́. Òkè ojú-ìwé ń fi iye ọjọ́ tó kù hàn.",
+     "Lẹ́yìn náà, ó jẹ́ 5 $ lóṣù fún oṣù 6, lẹ́yìn náà 10 $ lóṣù.",
+     "Sísan fún oṣù púpọ̀ dín owó kù: oṣù 3 27 $, oṣù 6 48 $, oṣù 12 84 $, ọdún 2 156 $, ọdún 4 288 $, ọdún 5 300 $.",
+     "Ẹ fọwọ́ kan “Ṣe àsansílẹ̀” kí ẹ sì yan àkókò.",
+     "Ẹ sanwó pẹ̀lú Airtel Money sí +243 999 870 833.",
+     "Ẹ fi nọ́ńbà ìsanwó tí ẹ gbà nínú SMS ránṣẹ́ lórí WhatsApp. Ẹ ó gba kóòdù kan.",
+     "Ẹ kọ kóòdù yìí sínú “Kóòdù ìmúṣiṣẹ́”, lẹ́yìn náà ẹ fọwọ́ kan “Mú ṣiṣẹ́”. Kóòdù náà ń ṣiṣẹ́ láìsí ayélujára.",
+     "Tí àsansílẹ̀ bá parí, dátà yín ṣì wà. Ẹ ṣì lè máa wò ó kí ẹ sì ṣe ẹ̀dà ìpamọ́ rẹ̀."
+    ]
+   },
+   {
+    "t": "19. Tí ìṣòro bá wà",
+    "e": [
+     "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
+     "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
+     "Ẹ nílò ìrànlọ́wọ́? Ẹ kọ̀wé sí WhatsApp ní +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "ig": {
+  "titre": "Ntuziaka dị mfe",
+  "intro": "Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji Stock Clinique RDC. Gụọ otu akụkụ n'otu oge ma mee nzọụkwụ ndị ahụ n'usoro. Okwu dị n'ime “ ” bụ ihe e dere na bọtịnụ ị ga-apị. (Ọ bụ AI sụgharịrị ya, ndị na-asụ asụsụ a ga-elele ya.)",
+  "sections": [
+   {
+    "t": "1. Okwu ị ga-amata",
+    "e": [
+     "Pịa: jiri mkpịsị aka gị metụ ihu ekwentị. Na kọmputa: jiri mouse pịa.",
+     "Ngwaahịa: ihe dị n'ụlọ ọgwụ. Dịka ọgwụ, reagent ma ọ bụ uwe aka.",
+     "Stock: ọnụọgụ ngwaahịa fọdụrụ n'ụlọ ọgwụ.",
+     "Ihe batara: ngwaahịa na-abata n'ụlọ ọgwụ.",
+     "Ihe pụrụ: ngwaahịa na-apụ na stock (e nyere onye ọrịa, e jiri ya, ọ furu efu ma ọ bụ gafere oge).",
+     "Batch: igbe ndị nwere otu nọmba na otu ụbọchị ngwụcha.",
+     "Ụbọchị ngwụcha: mgbe ụbọchị a gachara, a gaghị eji ngwaahịa ahụ ọzọ.",
+     "Arịrịọ ngwaahịa: akwụkwọ e ji arịọ ngwaahịa."
+    ]
+   },
+   {
+    "t": "2. Kwa ụbọchị: omume 4 dị mfe",
+    "e": [
+     "N'ụtụtụ, mepee “Ihu nlele” ma lee ihe dị na uhie.",
+     "Ngwaahịa bịarutere? Dee ya dị ka ihe batara ozugbo.",
+     "Ngwaahịa na-apụ? Dee ya dị ka ihe pụrụ ozugbo.",
+     "Otu ugboro n'izu, mee nchekwa (akụkụ 14)."
+    ]
+   },
+   {
+    "t": "3. Nke mbụ: mepụta akaụntụ gị",
+    "e": [
+     "Mepee app ahụ.",
+     "Dee aha njirimara. Ihe atụ: famasi.",
+     "Dee okwuntughe, wee dee ya ugboro abụọ.",
+     "Pịa “Mepụta akaụntụ”.",
+     "Dee okwuntughe ahụ n'akwụkwọ ma debe akwụkwọ ahụ n'ebe dị nchekwa."
+    ]
+   },
+   {
+    "t": "4. Ụbọchị ndị ọzọ: banye n'app ahụ",
+    "e": [
+     "Dee aha njirimara gị na okwuntughe gị.",
+     "Pịa “Banye”.",
+     "Mgbe ị na-apụ, pịa mkpọchi 🔒 dị n'elu. App ahụ na-emechi.",
+     "Ọ bụrụ na onye ọ bụla ejighị ya nkeji 30, ọ na-emechi n'onwe ya."
+    ]
+   },
+   {
+    "t": "5. Mepee, kesaa ma wụnye app ahụ",
+    "e": [
+     "Na kọmputa, ụzọ kacha mfe: pịa faịlụ StockClinique-RDC.html ugboro abụọ. Ọ na-emeghe na browser gị (Chrome, Edge, Firefox ma ọ bụ Safari) ma na-arụ ọrụ na-enweghị ịntanetị.",
+     "Iji nye mmadụ app ahụ: ziga faịlụ a site na WhatsApp ma ọ bụ email. Onye ahụ na-echekwa ya na kọmputa ya, wee pịa ya ugboro abụọ.",
+     "Na ekwentị, kama nke ahụ, mepee link app ahụ ị natara na WhatsApp ma ọ bụ email, wee wụnye ya dị ka e gosiri n'okpuru.",
+     "Ngwa ọ bụla na-edebe data nke ya. Iji bufee ya na ngwa ọzọ, jiri nchekwa (lee n'okpuru).",
+     "Ekwentị Android ma ọ bụ kọmputa: pịa “📲 Wụnye” n'elu, wee kwado.",
+     "iPhone: mepee app ahụ na Safari. Pịa bọtịnụ Kesaa, wee pịa “Tinye na ihu ekwentị”.",
+     "Akara ngosi na-apụta na ihu ekwentị. Pịa ya iji mepee app ahụ.",
+     "Mgbe nke ahụ gasịrị, app ahụ na-arụ ọrụ ọ bụrụgodị na enweghị ịntanetị."
+    ]
+   },
+   {
+    "t": "6. Gbanwee asụsụ",
+    "e": [
+     "N'elu ihu ekwentị, pịa ndepụta asụsụ.",
+     "Họrọ asụsụ gị n'ime asụsụ 29: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Ihu ekwentị niile na-agbanwe asụsụ."
+    ]
+   },
+   {
+    "t": "7. Tinye ngwaahịa gị",
+    "e": [
+     "Pịa “Ngwaahịa na stock”, wee pịa “+ Ngwaahịa”.",
+     "Dee aha ngwaahịa ahụ na unit ya (igbe, kalama, mkpụrụ ọgwụ…).",
+     "Dee ọnụọgụ kacha nta: ọnụọgụ kacha nta a ga-edebe. Ọ bụrụ na ọ dị ala karịa nke a, app ahụ na-adọ gị aka na ntị.",
+     "Pịa “Chekwaa”.",
+     "Iji tinye ndepụta ụlọ nyocha niile n'otu oge: “Ntọala na nchekwa”, wee pịa “Tinye ndepụta ụlọ nyocha”."
+    ]
+   },
+   {
+    "t": "8. Ngwaahịa bịarutere: dee ihe batara",
+    "e": [
+     "Pịa “Ihe batara”, wee pịa “+ Ihe batara ọhụrụ”.",
+     "Họrọ ngwaahịa ahụ.",
+     "Dee nọmba batch, ụbọchị e mepụtara ya na ụbọchị ngwụcha. E dere ha na igbe ahụ.",
+     "Dee ọnụọgụ e natara.",
+     "Pịa “Chekwaa”. Stock na-arị elu n'onwe ya."
+    ]
+   },
+   {
+    "t": "9. Ngwaahịa na-apụ: dee ihe pụrụ",
+    "e": [
+     "Pịa “Ihe pụrụ”, wee pịa “− Ihe pụrụ ọhụrụ”.",
+     "Họrọ ngwaahịa ahụ. App ahụ na-ebu ụzọ were batch ga-agwụ ngwa ngwa.",
+     "Dee ọnụọgụ.",
+     "Họrọ ihe kpatara ya: e nyere onye ọrịa, ojiji n'ime ụlọ ọgwụ, agafeela oge, ọ furu efu…",
+     "Pịa “Chekwaa”. Stock na-agbada n'onwe ya."
+    ]
+   },
+   {
+    "t": "10. Agba ụbọchị",
+    "e": [
+     "Akwụkwọ ndụ: karịa ọnwa 3 tupu ngwụcha. Ihe niile dị mma.",
+     "Oroma: ọnwa 3 ma ọ bụ obere. Buru ụzọ jiri batch a.",
+     "Uhie: ọnwa 1 ma ọ bụ obere. Jiri ya ngwa ngwa.",
+     "Ojii: agafeela oge. Enyela ya onye ọ bụla. Dee ihe pụrụ ya na ihe kpatara “Agafeela oge”.",
+     "Pịa “Ụbọchị ngwụcha” iji hụ batch niile site n'agba."
+    ]
+   },
+   {
+    "t": "11. Ngwa na ngalaba",
+    "e": [
+     "Pịa “Akụrụngwa”, wee pịa “+ Akụrụngwa ọhụrụ”.",
+     "Họrọ ngalaba. Dee aha ngwa ahụ, ọnọdụ ya na ụbọchị nrụzi na-abịa.",
+     "Iji dee ọrụ e ji ngwa ahụ rụọ, pịa “+ Ọrụ e mere”.",
+     "Ngalaba gị adịghị na ndepụta? Họrọ “Ọzọ” ma dee aha ya, dịka Ophthalmology. Ọ ga-anọ na ndepụta ahụ.",
+     "Ị nwekwara ike itinye ngalaba gị na “Ntọala na nchekwa”, akụkụ “Ngalaba ụlọ ọgwụ”."
+    ]
+   },
+   {
+    "t": "12. Rịọ ngwaahịa: arịrịọ ngwaahịa",
+    "e": [
+     "Pịa “Arịrịọ ngwaahịa”, wee pịa “+ Arịrịọ ọhụrụ”.",
+     "Dee ụbọchị, ngalaba, aha gị na onye ị na-arịọ.",
+     "Kaa ngwaahịa ndị ị chọrọ ma dee ọnụọgụ.",
+     "Ngwaahịa adịghị na ndepụta? Pịa “+ Tinye ngwaahịa ọzọ” ma dee aha ya.",
+     "Pịa “Chekwaa”. Arịrịọ ahụ na-enweta nọmba.",
+     "Pịa “📄 Word”, “📕 PDF” ma ọ bụ “🖨 Bipụta”, wee mee ka e binye aka n'akwụkwọ ahụ."
+    ]
+   },
+   {
+    "t": "13. Gụọ stock: ngụkọ stock",
+    "e": [
+     "Otu ugboro n'ọnwa, gụọ ihe dị na shelf.",
+     "Pịa “Ngụkọ stock”, wee pịa “Malite ngụkọ stock”.",
+     "Iji gụọ n'akwụkwọ, pịa “Bipụta akwụkwọ ngụkọ”.",
+     "Dee ọnụọgụ ị hụrụ maka batch ọ bụla. Uhie: ụfọdụ na-efu. Oroma: ọ karịrị.",
+     "N'ikpeazụ, pịa “Kwado ngụkọ stock”. A na-edozi stock."
+    ]
+   },
+   {
+    "t": "14. Chekwaa data gị: nchekwa",
+    "e": [
+     "Data gị dị n'ekwentị ma ọ bụ na kọmputa. Ọ bụrụ na ngwa ahụ efuo, data ahụ ga-efukwa.",
+     "Otu ugboro n'izu, pịa “Ntọala na nchekwa”, wee pịa “Budata nchekwa”.",
+     "Ziga faịlụ a na WhatsApp ma ọ bụ site na e-mail, ma ọ bụ debe ya na USB.",
+     "Iji weghachi data ahụ, pịa “Weghachi nchekwa…” ma họrọ faịlụ ahụ."
+    ]
+   },
+   {
+    "t": "15. Lee akụkọ",
+    "e": [
+     "Pịa “Akụkọ”. A na-agbakọ ihe niile n'onwe ya site na ihe batara na ihe pụrụ gị.",
+     "Họrọ akụkọ: ojiji, ihe e natara, ma ọ bụ ihe batara na ihe pụrụ.",
+     "Họrọ oge: izu, ọnwa, ọnwa atọ ma ọ bụ afọ.",
+     "Iji budata, pịa “Excel”, “📄 Word” ma ọ bụ “📕 PDF”. Iji bipụta, pịa “🖨 Bipụta”."
+    ]
+   },
+   {
+    "t": "16. Mgbe ọnwa 3 gachara: app ahụ na-atụ aro ihe ị ga-azụta",
+    "e": [
+     "Mgbe ọnwa 3 nke ihe batara na ihe pụrụ gachara, app ahụ maara nkezi ojiji gị.",
+     "Na “Ihu nlele”, kaadị “Ihe app tụrụ aro ka a zụta” na-egosi ihe a ga-azụta.",
+     "Pịa “Lee atụmatụ ahụ” iji lelee ọnụọgụ ndị ahụ.",
+     "Pịa “📝 Mepụta arịrịọ”. E jupụtalarị akwụkwọ ahụ. Gbanwee ọnụọgụ ma ọ dị mkpa, wee pịa “Chekwaa”."
+    ]
+   },
+   {
+    "t": "17. Ozi WhatsApp maka onye isi",
+    "e": [
+     "Na “Ihu nlele”, pịa “Nchịkọta WhatsApp”.",
+     "Ozi ahụ na-egosi ngwaahịa gafere oge, stock dị ala na ngwa mebiri emebi.",
+     "Pịa “Mepee WhatsApp” ma ziga ozi ahụ."
+    ]
+   },
+   {
+    "t": "18. Kwụọ ụgwọ ndebanye aha",
+    "e": [
+     "Ụbọchị 30 mbụ bụ n'efu. N'elu ihu ekwentị na-egosi ụbọchị fọdụrụ.",
+     "Mgbe ahụ, ọ bụ 5 $ kwa ọnwa ruo ọnwa 6, wee bụrụ 10 $ kwa ọnwa.",
+     "Ịkwụ ụgwọ ọtụtụ ọnwa na-adị ọnụ ala: ọnwa 3 27 $, ọnwa 6 48 $, ọnwa 12 84 $, afọ 2 156 $, afọ 4 288 $, afọ 5 300 $.",
+     "Pịa “Debanye aha” ma họrọ ogologo oge.",
+     "Jiri Airtel Money kwụọ ụgwọ na +243 999 870 833.",
+     "Ziga na WhatsApp nọmba azụmahịa ị natara n'SMS. Ị ga-enweta koodu.",
+     "Dee koodu a na “Koodu mmeghe”, wee pịa “Mepee”. Koodu ahụ na-arụ ọrụ na-enweghị ịntanetị.",
+     "Ọ bụrụ na ndebanye aha agwụ, data gị na-anọ. Ị ka nwere ike ịhụ ya ma chekwaa ya."
+    ]
+   },
+   {
+    "t": "19. Ọ bụrụ na nsogbu dị",
+    "e": [
+     "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
+     "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
+     "Ị chọrọ enyemaka? Dee na WhatsApp na +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "ff": {
+  "titre": "Gaydal ganndal",
+  "intro": "Ngal gaydal ina firta, daawal e daawal, no huutoretee Stock Clinique RDC. Jaŋngu taƴre wootere e sahaa, waɗaa peeje ɗee e dewgal mum. Konngi ɗi ngoni hakkunde « » ko ɗi winndaa e butoŋaaji ɗi ñoƴƴetee. (Ɗum ko firo AI, ina haani ƴeewteede e ɓe Pulaar ko ɗemngal maɓɓe.)",
+  "sections": [
+   {
+    "t": "1. Konngi ɗi haani anndeede",
+    "e": [
+     "Ñoƴƴude : ɗiɓɓude yaynirde nde e hondu maa. E ordinateer : dobude e sooris.",
+     "Huunde : porodwi kilinik. Mis. lekki, reyaktif walla gaŋ (gants).",
+     "Stok : keewal huunde ngal heddii e kilinik.",
+     "Naatgol : huunde arnde e kilinik.",
+     "Yaltugol : huunde yaltunde e stok (okkaande ñawɗo, huutoraande, majjunde walla ɓennunde).",
+     "Lot : boyetaaji jogiiɗi limoore wootere e ñalnde gasgol wootere.",
+     "Ñalnde ɓennugol : caggal ndee ñalnde, huunde nde huutorteake kadi.",
+     "Ɗaɓɓitol : kaayit ngam ɗaɓɓude kuuje."
+    ]
+   },
+   {
+    "t": "2. Ñalnde kala : golle 4 newɗe",
+    "e": [
+     "Subaka, uddit « Tabalo gollirde », ƴeew ko woni boɗeejo.",
+     "Huunde ari ? Waɗ naatgol ɗoon e ɗoon.",
+     "Huunde yalti ? Waɗ yaltugol ɗoon e ɗoon.",
+     "Laawol gootol e yontere, waɗ danndugol (taƴre 14)."
+    ]
+   },
+   {
+    "t": "3. Laawol adanngol : tafu konte maa",
+    "e": [
+     "Uddit jaaɓnirgal ngal.",
+     "Winndu innde kuutoro. Misal : farmasi.",
+     "Winndu finnde, refti winndaa nde laawol ɗiɗmol.",
+     "Ñoƴƴu « Tafu konte ».",
+     "Winndu finnde nde e kaayit, ndanndaa ngol kaayit e nokku hisnaaɗo."
+    ]
+   },
+   {
+    "t": "4. Ñalɗi goɗɗi : naatde e jaaɓnirgal ngal",
+    "e": [
+     "Winndu innde kuutoro maa e finnde maa.",
+     "Ñoƴƴu « Seŋo ».",
+     "So a yahii, ñoƴƴu pittirgal 🔒 dow ngal. Jaaɓnirgal ngal ina uddoo.",
+     "So hay gooto huutoraani ngal e nder hojomaaji 30, ngal ina uddoo hoore mum."
+    ]
+   },
+   {
+    "t": "5. Uddit, lollin e aaf jaaɓnirgal ngal",
+    "e": [
+     "E ordinateer, ko ɓuri newde : uddit fiilde StockClinique-RDC.html e dobagol ɗiɗi. Ina uddoo e wanngorde maa (Chrome, Edge, Firefox walla Safari) ina gollira tawi alaa enternet.",
+     "Ngam okkude goɗɗo jaaɓnirgal ngal : neldu fiilde nde e WhatsApp walla e iimeel. Neɗɗo oo danndoo nde e ordinateer mum, refti o uddita nde e dobagol ɗiɗi.",
+     "E telefon, ko ɓuri moƴƴude ko udditde jokkol jaaɓnirgal ngal ngol heɓ-ɗaa e WhatsApp walla e iimeel, refti aafaa ngal wano les ɗoo.",
+     "Kala kaɓirgol ina danndoo keɓe mum. Ngam dirtinde ɗe e kaɓirgol goɗngol, huutoro danndugol (ƴeew les).",
+     "Telefon Android walla ordinateer : ñoƴƴu « 📲 Aaf » dow ngal, refti jaɓaa.",
+     "iPhone : uddit jaaɓnirgal ngal e Safari. Ñoƴƴu butoŋ Lollin, refti « E yaynirde fuɗɗoode ».",
+     "Maandel ina feeñoo e yaynirde nde. Ñoƴƴu ngel ngam udditde jaaɓnirgal ngal.",
+     "Caggal ɗuum, jaaɓnirgal ngal ina gollira hay tawi alaa enternet."
+    ]
+   },
+   {
+    "t": "6. Waylu ɗemngal",
+    "e": [
+     "Dow yaynirde nde, ñoƴƴu doggol ɗemɗe ɗee.",
+     "Suɓo ɗemngal maa hakkunde ɗemɗe 29 : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Yaynirde nde fof ina wayla ɗemngal."
+    ]
+   },
+   {
+    "t": "7. Ɓeydu kuuje maa",
+    "e": [
+     "Ñoƴƴu « Kuuje & stok », refti « + Huunde ».",
+     "Winndu innde huunde nde e inite mum (boyet, flakon, konpirime…).",
+     "Winndu keerol jeertinol : keewal ɓuri famɗude ngal haani heddaade. So ustii ɗum, jaaɓnirgal ngal ina jeertina ma.",
+     "Ñoƴƴu « Danndu ».",
+     "Ngam naatnude doggol laboratuwaar fof e laawol gootol : « Teelte & danndugol », refti « Ɓeydu doggol laboratuwaar »."
+    ]
+   },
+   {
+    "t": "8. Huunde ari : waɗ naatgol",
+    "e": [
+     "Ñoƴƴu « Ko naati », refti « + Naatgol kesol ».",
+     "Suɓo huunde nde.",
+     "Winndu limoore lot, ñalnde peewnugol e ñalnde ɓennugol. Ɗi ngoni winndaaɗi e boyet ngel.",
+     "Winndu keewal heɓaangal.",
+     "Ñoƴƴu « Danndu ». Stok ina ɓeydoo hoore mum."
+    ]
+   },
+   {
+    "t": "9. Huunde yalti : waɗ yaltugol",
+    "e": [
+     "Ñoƴƴu « Ko yalti », refti « − Yaltugol kesol ».",
+     "Suɓo huunde nde. Jaaɓnirgal ngal ina adda lot ɓennoyoowo adan.",
+     "Winndu keewal ngal.",
+     "Suɓo sabaabu : okkaa ñawɗo, huutoragol nder, ɓenni, majji…",
+     "Ñoƴƴu « Danndu ». Stok ina ustoo hoore mum."
+    ]
+   },
+   {
+    "t": "10. Nooneeji ñalɗi ɗii",
+    "e": [
+     "Haakeejo : ɓuri lebbi 3 ado gasgol. Fof ina moƴƴi.",
+     "Oraas : lebbi 3 walla ko ustii. Huutoro oo lot adan.",
+     "Boɗeejo : lewru 1 walla ko ustii. Huutoro mo ɗoon e ɗoon.",
+     "Ɓaleejo : ɓenni. Wota a okku mo. Waɗ yaltugol e sabaabu « Ɓenni ».",
+     "Ñoƴƴu « Ñalɗi ɓennugol » ngam yiyde loti fof e noone mum."
+    ]
+   },
+   {
+    "t": "11. Masiŋaaji e sarwiisaaji",
+    "e": [
+     "Ñoƴƴu « Kaɓirɗe », refti « + Kaɓirgol kesol ».",
+     "Suɓo sarwiis. Winndu innde masiŋ ngal, ngonka mum e ñalnde moƴƴingol garowol.",
+     "Ngam winndude golle gollaaɗe e masiŋ ngal, ñoƴƴu « + Golle gollaaɗe ».",
+     "Sarwiis maa alaa e doggol ngol ? Suɓo « Goɗɗum » winndaa innde mum, mis. Oftalmolosi. Ina heddoo e doggol ngol.",
+     "A waawii kadi ɓeydude sarwiisaaji maa e « Teelte & danndugol », taƴre « Sarwiisaaji kilinik »."
+    ]
+   },
+   {
+    "t": "12. Ɗaɓɓit kuuje : ɗaɓɓitol",
+    "e": [
+     "Ñoƴƴu « Ɗaɓɓitte », refti « + Ɗaɓɓitol kesol ».",
+     "Winndu ñalnde, sarwiis, innde maa e neɗɗo mo ɗaɓɓotoɗaa.",
+     "Maandin kuuje ɗe kaajaa, winndaa keewal ngal.",
+     "Huunde alaa e doggol ngol ? Ñoƴƴu « + Ɓeydu huunde goɗnde » winndaa innde mum.",
+     "Ñoƴƴu « Danndu ». Ɗaɓɓitol ngol ina heɓa limoore.",
+     "Ñoƴƴu « 📄 Word », « 📕 PDF » walla « 🖨 Muulin », refti siifnu kaayit ngol."
+    ]
+   },
+   {
+    "t": "13. Limo stok : limgol",
+    "e": [
+     "Laawol gootol e lewru, limo ko woni e etaseer.",
+     "Ñoƴƴu « Limgol stok », refti « Fuɗɗo limgol stok ».",
+     "Ngam limde e kaayit, ñoƴƴu « Muulin kaayit limgol ».",
+     "Winndu keewal tawaangal e kala lot. Boɗeejo : goɗɗum ina ɗaƴi. Oraas : goɗɗum ina ɓurti.",
+     "E gasgol, ñoƴƴu « Teeŋtin limgol ». Stok ina moƴƴinee."
+    ]
+   },
+   {
+    "t": "14. Danndu keɓe maa : danndugol",
+    "e": [
+     "Keɓe maa ina ngoni e telefon walla e ordinateer. So kaɓirgol ngol majjii, keɓe ɗee kadi majjat.",
+     "Laawol gootol e yontere, ñoƴƴu « Teelte & danndugol », refti « Aawto danndugol ».",
+     "Neldu ndee fiilde e WhatsApp walla e iimeel, walla danndu nde e kele USB.",
+     "Ngam ruttinde keɓe ɗee, ñoƴƴu « Ruttin danndugol… » suɓaa fiilde nde."
+    ]
+   },
+   {
+    "t": "15. Ƴeew ciimte",
+    "e": [
+     "Ñoƴƴu « Ciimte ». Fof ina limoo hoore mum e ko naati e ko yalti.",
+     "Suɓo ciimtol : ko huutoraa, ko heɓaa, walla ko naati e ko yalti.",
+     "Suɓo mudda : yontere, lewru, lebbi tati walla hitaande.",
+     "Ngam aawtude, ñoƴƴu « Excel », « 📄 Word » walla « 📕 PDF ». Ngam muulnude, ñoƴƴu « 🖨 Muulin »."
+    ]
+   },
+   {
+    "t": "16. Caggal lebbi 3 : jaaɓnirgal ngal ina baajoo ɗaɓɓitte maa",
+    "e": [
+     "Caggal lebbi 3 naatgol e yaltugol, jaaɓnirgal ngal ina anndi huutoragol maa hakkundeewal.",
+     "E « Tabalo gollirde », karte « Ɗaɓɓitte baajaaɗe e jaaɓnirgal ngal » ina hollita ko haani ɗaɓɓeede.",
+     "Ñoƴƴu « Ƴeew baajal ngal » ngam ƴeewde keewal ngal.",
+     "Ñoƴƴu « 📝 Tafu ɗaɓɓitol ». Kaayit ngol ina hebbii gila. Waylu keewal ngal so ina haani, refti ñoƴƴu « Danndu »."
+    ]
+   },
+   {
+    "t": "17. Ɓataake WhatsApp ngam hooreejo",
+    "e": [
+     "E « Tabalo gollirde », ñoƴƴu « Kuuɓal WhatsApp ».",
+     "Ɓataake oo ina hollita kuuje ɓenniɗe, stok famɗuɗo e masiŋaaji bonɗi.",
+     "Ñoƴƴu « Uddit WhatsApp » neldaa ɓataake oo."
+    ]
+   },
+   {
+    "t": "18. Yoɓ abonmaa",
+    "e": [
+     "Ñalɗi 30 adani ɗii ko meere. Dow yaynirde nde ina hollita ñalɗi heddiiɗi.",
+     "Caggal ɗuum, ko 5 $ e lewru e nder lebbi 6, refti 10 $ e lewru.",
+     "Yoɓude lebbi keewɗi ina ɓuri hoyde : lebbi 3 27 $, lebbi 6 48 $, lebbi 12 84 $, duuɓi 2 156 $, duuɓi 4 288 $, duuɓi 5 300 $.",
+     "Ñoƴƴu « Winndito » suɓaa mudda.",
+     "Yoɓ e Airtel Money e +243 999 870 833.",
+     "Neldu e WhatsApp limoore transaksiyoŋ nde heɓ-ɗaa e SMS. Maa a heɓ kod.",
+     "Winndu ndee kod e « Kod hurminirgol », refti ñoƴƴu « Hurmin ». Ndee kod ina gollira tawi alaa enternet.",
+     "So abonmaa gasii, keɓe maa ina heddoo. A waawan sahaa kala yiyde ɗe e danndude ɗe."
+    ]
+   },
+   {
+    "t": "19. So caɗeele ngoodii",
+    "e": [
+     "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
+     "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
+     "Aɗa sokli ballal ? Winndu e WhatsApp e +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "tw": {
+  "titre": "Akwankyerɛ a ɛyɛ mmerɛ",
+  "intro": "Akwankyerɛ yi kyerɛ wo nkakrankakra sɛdeɛ wobɛfa Stock Clinique RDC adi dwuma. Kenkan ɔfa baako bere biara na yɛ anammɔn no sɛdeɛ ɛdi so. Nsɛm a ɛwɔ “ ” mu no na wɔakyerɛw wɔ button a wobɛmia no so. (AI na ɛkyerɛɛ aseɛ, ɛsɛ sɛ Twifoɔ hwɛ mu.)",
+  "sections": [
+   {
+    "t": "1. Nsɛmfua a ɛsɛ sɛ wohunu",
+    "e": [
+     "Mia: fa wo nsateaa mia screen no so. Wɔ kɔmputa so: fa mouse no klik.",
+     "Adeɛ: ayaresabea no adeɛ bi. Sɛ aduro, reagent anaa nsa mu kotoku (gloves).",
+     "Stock: adeɛ bi dodoɔ a aka wɔ ayaresabea no mu.",
+     "Adeɛ a ɛbaeɛ: adeɛ a ɛba ayaresabea no mu.",
+     "Adeɛ a ɛfiri adi: adeɛ a ɛfiri stock no mu (wɔde ama ɔyarefoɔ, wɔde ayɛ adwuma, ayera anaa ne bere atwam).",
+     "Batch: nnaka a wɔn nɔma yɛ pɛ na wɔn awieeɛ da nso yɛ pɛ.",
+     "Da a ne bere bɛtwam: sɛ saa da yi twam a, ɛnsɛ sɛ wode adeɛ no di dwuma bio.",
+     "Abisadeɛ: krataa a wode bisa nneɛma."
+    ]
+   },
+   {
+    "t": "2. Da biara: nneɛma 4 a ɛyɛ mmerɛ",
+    "e": [
+     "Anɔpa, bue “Nhwɛsoɔ pon” na hwɛ nea ɛyɛ kɔkɔɔ.",
+     "Adeɛ bi aba? Kyerɛw no sɛ adeɛ a ɛbaeɛ ntɛm ara.",
+     "Adeɛ bi rekɔ? Kyerɛw no sɛ adeɛ a ɛfiri adi ntɛm ara.",
+     "Nnawɔtwe biara mu baako, yɛ backup (ɔfa 14)."
+    ]
+   },
+   {
+    "t": "3. Bere a ɛdi kan: yɛ wo akawnt",
+    "e": [
+     "Bue app no.",
+     "Kyerɛw username. Sɛ: pharmacy.",
+     "Kyerɛw password, na kyerɛw no bio mprenu so.",
+     "Mia “Yɛ akawnt no”.",
+     "Kyerɛw password no wɔ krataa so na sie krataa no baabi a ahobammɔ wɔ."
+    ]
+   },
+   {
+    "t": "4. Nna afoforɔ: kɔ app no mu",
+    "e": [
+     "Kyerɛw wo username ne wo password.",
+     "Mia “Kɔ mu”.",
+     "Sɛ worekɔ a, mia kyiire 🔒 a ɛwɔ soro no. App no to mu.",
+     "Sɛ obiara mfa nni dwuma simma 30 a, ɛno ara to mu."
+    ]
+   },
+   {
+    "t": "5. Bue, kyɛ na install app no",
+    "e": [
+     "Wɔ kɔmputa so, ɔkwan a ɛyɛ mmerɛ: fa klik mmienu bue fael StockClinique-RDC.html. Ɛbue wɔ wo browser (Chrome, Edge, Firefox anaa Safari) mu na ɛyɛ adwuma a intanɛt nni hɔ.",
+     "Sɛ wopɛ sɛ wode app no ma obi a: fa fael yi soma no wɔ WhatsApp anaa e-mail so. Onipa no sie no wɔ ne kɔmputa so, na ɔfa klik mmienu bue.",
+     "Wɔ fon so, bue app no link a wonyaeɛ wɔ WhatsApp anaa e-mail so, na install no sɛdeɛ ɛwɔ aseɛ ha.",
+     "Afidie biara kora ne nsɛm. Sɛ wopɛ sɛ wode kɔ afidie foforɔ so a, fa backup di dwuma (hwɛ aseɛ ha).",
+     "Android fon anaa kɔmputa: mia “📲 Install” wɔ soro, na gye tom.",
+     "iPhone: bue app no wɔ Safari mu. Mia Share button no, na afei “Add to Home Screen”.",
+     "Icon bi bɛda adi wɔ screen no so. Mia so na ɛbue app no.",
+     "Ɛno akyi, app no yɛ adwuma a intanɛt nni hɔ mpo."
+    ]
+   },
+   {
+    "t": "6. Sesa kasa",
+    "e": [
+     "Wɔ screen no soro, mia kasa ahodoɔ din no.",
+     "Paw wo kasa firi kasa 29 yi mu: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Screen no nyinaa sesa kɔ saa kasa no mu."
+    ]
+   },
+   {
+    "t": "7. Fa wo nneɛma ka ho",
+    "e": [
+     "Mia “Nneɛma ne stock”, na afei “+ Adeɛ”.",
+     "Kyerɛw adeɛ no din ne ne unit (adaka, toa, tablet…).",
+     "Kyerɛw kɔkɔbɔ dodoɔ: dodoɔ a ɛsua koraa a ɛsɛ sɛ ɛwɔ hɔ. Sɛ ɛtɔ ase sene saa a, app no bɔ wo kɔkɔ.",
+     "Mia “Sie”.",
+     "Sɛ wopɛ sɛ wode Lab nneɛma din nyinaa hyɛ mu prɛko a: “Nhyehyɛeɛ ne backup”, na afei “Fa Lab nneɛma din hyɛ mu”."
+    ]
+   },
+   {
+    "t": "8. Adeɛ bi aba: kyerɛw adeɛ a ɛbaeɛ",
+    "e": [
+     "Mia “Nneɛma a ɛbaeɛ”, na afei “+ Adeɛ foforɔ a ɛbaeɛ”.",
+     "Paw adeɛ no.",
+     "Kyerɛw batch nɔma, da a wɔyɛɛ no ne da a ne bere bɛtwam. Wɔakyerɛw wɔ adaka no so.",
+     "Kyerɛw dodoɔ a wonyaeɛ.",
+     "Mia “Sie”. Stock no foro ne ho."
+    ]
+   },
+   {
+    "t": "9. Adeɛ bi rekɔ: kyerɛw adeɛ a ɛfiri adi",
+    "e": [
+     "Mia “Nneɛma a ɛfiri adi”, na afei “− Adeɛ foforɔ a ɛfiri adi”.",
+     "Paw adeɛ no. App no di kan fa batch a ne bere bɛtwam ntɛm koraa no.",
+     "Kyerɛw dodoɔ no.",
+     "Paw nea enti: wɔde ama ɔyarefoɔ, wɔde yɛɛ adwuma wɔ mu ha, ne bere atwam, ayera…",
+     "Mia “Sie”. Stock no te ne ho."
+    ]
+   },
+   {
+    "t": "10. Nna no kɔla",
+    "e": [
+     "Ahabammono: ɛboro abosome 3 ansa na ne bere atwam. Biribiara yɛ.",
+     "Akutu kɔla: abosome 3 anaa ɛnnu saa. Fa batch yi di dwuma kan.",
+     "Kɔkɔɔ: bosome 1 anaa ɛnnu saa. Fa di dwuma ntɛm.",
+     "Tuntum: ne bere atwam. Mfa mma obiara. Kyerɛw no sɛ adeɛ a ɛfiri adi na paw nea enti “Ne bere atwam”.",
+     "Mia “Bere a ɛtwam” na hwɛ batch nyinaa wɔ wɔn kɔla mu."
+    ]
+   },
+   {
+    "t": "11. Mfidie ne dwumadibea",
+    "e": [
+     "Mia “Nnwinnadeɛ”, na afei “+ Nnwinnadeɛ foforɔ”.",
+     "Paw dwumadibea no. Kyerɛw afidie no din, ne tebea ne da a wɔbɛsiesie no bio.",
+     "Sɛ wopɛ sɛ wokyerɛw adwuma a wode afidie no ayɛ a, mia “+ Adwuma a wɔayɛ”.",
+     "Wo dwumadibea nni din no mu? Paw “Foforɔ” na kyerɛw ne din, sɛ Aniwa ayaresa. Ɛbɛtena din no mu.",
+     "Wobɛtumi nso de wo dwumadibea aka ho wɔ “Nhyehyɛeɛ ne backup”, ɔfa “Ayaresabea no dwumadibea” mu."
+    ]
+   },
+   {
+    "t": "12. Bisa nneɛma: abisadeɛ",
+    "e": [
+     "Mia “Abisadeɛ”, na afei “+ Abisadeɛ foforɔ”.",
+     "Kyerɛw da no, dwumadibea no, wo din ne onipa a woremisa no.",
+     "Hyɛ nneɛma a ɛhia wo no agyiraeɛ na kyerɛw dodoɔ no.",
+     "Adeɛ bi nni din no mu? Mia “+ Fa adeɛ foforɔ ka ho” na kyerɛw ne din.",
+     "Mia “Sie”. Abisadeɛ no nya nɔma.",
+     "Mia “📄 Word”, “📕 PDF” anaa “🖨 Tintim”, na ma wɔnhyɛ krataa no nsa ase."
+    ]
+   },
+   {
+    "t": "13. Kan stock no: stock kan",
+    "e": [
+     "Bosome biara mu baako, kan nea ɛwɔ adaka so.",
+     "Mia “Stock kan”, na afei “Hyɛ stock kan aseɛ”.",
+     "Sɛ wopɛ sɛ wokan wɔ krataa so a, mia “Tintim stock kan krataa no”.",
+     "Kyerɛw dodoɔ a wohunuu wɔ batch biara mu. Kɔkɔɔ: ebi nni hɔ. Akutu kɔla: ɛboro so.",
+     "Awieeɛ no, mia “Si stock kan no so dua”. Wɔsiesie stock no."
+    ]
+   },
+   {
+    "t": "14. Kora wo nsɛm: backup",
+    "e": [
+     "Wo nsɛm wɔ fon anaa kɔmputa no mu. Sɛ afidie no yera a, nsɛm no nso yera.",
+     "Nnawɔtwe biara mu baako, mia “Nhyehyɛeɛ ne backup”, na afei “Twe backup”.",
+     "Fa saa fael yi soma wɔ WhatsApp anaa e-mail so, anaa sie no wɔ USB so.",
+     "Sɛ wopɛ sɛ wode nsɛm no san ba a, mia “San fa backup bra…” na paw fael no."
+    ]
+   },
+   {
+    "t": "15. Hwɛ amaneɛbɔ",
+    "e": [
+     "Mia “Amaneɛbɔ”. Ɛno ara bu biribiara firi nneɛma a ɛbaeɛ ne nneɛma a ɛfiri adi mu.",
+     "Paw amaneɛbɔ no: nea wɔde adi dwuma, nneɛma a wɔnyaeɛ, anaa nea ɛbaeɛ ne nea ɛfiri adi.",
+     "Paw bere no: nnawɔtwe, bosome, abosome mmiɛnsa anaa afe.",
+     "Sɛ wopɛ sɛ wotwe a, mia “Excel”, “📄 Word” anaa “📕 PDF”. Sɛ wopɛ sɛ wotintim a, mia “🖨 Tintim”."
+    ]
+   },
+   {
+    "t": "16. Abosome 3 akyi: app no kyerɛ wo order",
+    "e": [
+     "Sɛ nneɛma ba na ɛfiri adi abosome 3 a, app no hunu nea wode di dwuma bosome biara ntoaso.",
+     "Wɔ “Nhwɛsoɔ pon” so, kaad “Order a app no kyerɛ” kyerɛ nea ɛsɛ sɛ wo order.",
+     "Mia “Hwɛ nea app no kyerɛ” na hwɛ dodoɔ no mu.",
+     "Mia “📝 Yɛ abisadeɛ no”. Wɔahyɛ krataa no ma dedaw. Sesa dodoɔ no sɛ ɛhia a, na mia “Sie”."
+    ]
+   },
+   {
+    "t": "17. WhatsApp nkra ma ɔpanin",
+    "e": [
+     "Wɔ “Nhwɛsoɔ pon” so, mia “WhatsApp nsɛm tiawa”.",
+     "Nkra no kyerɛ nneɛma a ne bere atwam, stock a asua ne mfidie a asɛe.",
+     "Mia “Bue WhatsApp” na soma nkra no."
+    ]
+   },
+   {
+    "t": "18. Tua subscription",
+    "e": [
+     "Nna 30 a ɛdi kan no yɛ kwa. Screen no soro kyerɛ nna a aka.",
+     "Ɛno akyi, ɛyɛ 5 $ bosome biara abosome 6, afei 10 $ bosome biara.",
+     "Sɛ wotua abosome pii prɛko a, ɛyɛ mmerɛ: abosome 3 27 $, abosome 6 48 $, abosome 12 84 $, mfeɛ 2 156 $, mfeɛ 4 288 $, mfeɛ 5 300 $.",
+     "Mia “Tua subscription” na paw bere tenten no.",
+     "Fa Airtel Money tua kɔ +243 999 870 833 so.",
+     "Fa transaction nɔma a wonyaeɛ wɔ SMS mu no soma wɔ WhatsApp so. Wobɛnya code bi.",
+     "Kyerɛw saa code no wɔ “Activation code” mu, na mia “Hyɛ aseɛ (Activate)”. Code no yɛ adwuma a intanɛt nni hɔ.",
+     "Sɛ subscription no ba awieeɛ a, wo nsɛm tena hɔ. Wobɛtumi ahwɛ na woayɛ backup bere biara."
+    ]
+   },
+   {
+    "t": "19. Sɛ ɔhaw bi ba a",
+    "e": [
+     "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
+     "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
+     "Ɛhia wo mmoa? Kyerɛw kɔ +243 999 870 833 so wɔ WhatsApp."
+    ]
+   }
+  ]
+ },
+ "ht": {
+  "titre": "Gid senp",
+  "intro": "Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati alafwa epi fè etap yo nan lòd. Mo ki ant « » yo ekri sou bouton pou touche yo. (Tradiksyon fèt ak IA, moun ki pale lang lan dwe revize l.)",
+  "sections": [
+   {
+    "t": "1. Mo pou konnen",
+    "e": [
+     "Touche: peze ak dwèt ou sou ekran an. Sou yon òdinatè: klike ak sourit la.",
+     "Atik: yon pwodui klinik la. Pa egzanp yon medikaman, yon reyaktif oswa gan.",
+     "Stòk: kantite yon atik ki rete nan klinik la.",
+     "Antre: yon pwodui ki rive nan klinik la.",
+     "Sòti: yon pwodui ki kite stòk la (bay yon moun malad, itilize, pèdi oswa ekspire).",
+     "Lo: bwat ki gen menm nimewo ak menm dat fen.",
+     "Dat ekspirasyon: apre dat sa a, ou pa dwe sèvi ak pwodui a ankò.",
+     "Rekizisyon: yon fèy pou mande pwodui."
+    ]
+   },
+   {
+    "t": "2. Chak jou: 4 jès senp",
+    "e": [
+     "Lematen, louvri « Tablo bò » epi gade sa ki an wouj.",
+     "Yon pwodui rive? Fè yon antre touswit.",
+     "Yon pwodui sòti? Fè yon sòti touswit.",
+     "Yon fwa pa semèn, fè yon sovgad (pati 14)."
+    ]
+   },
+   {
+    "t": "3. Premye fwa a: kreye kont ou",
+    "e": [
+     "Louvri aplikasyon an.",
+     "Ekri yon non itilizatè. Egzanp: famasi.",
+     "Ekri yon modpas, epi ekri l yon dezyèm fwa.",
+     "Touche « Kreye kont lan ».",
+     "Ekri modpas la sou yon papye epi kenbe papye sa a nan yon kote ki an sekirite."
+    ]
+   },
+   {
+    "t": "4. Lòt jou yo: antre nan aplikasyon an",
+    "e": [
+     "Ekri non itilizatè ou ak modpas ou.",
+     "Touche « Konekte ».",
+     "Lè w ap pati, touche kadna 🔒 ki anlè a. Aplikasyon an fèmen.",
+     "Si pèsonn pa sèvi ak li pandan 30 minit, li fèmen pou kont li."
+    ]
+   },
+   {
+    "t": "5. Louvri, pataje epi enstale aplikasyon an",
+    "e": [
+     "Sou yon òdinatè, sa ki pi senp: louvri fichye StockClinique-RDC.html la ak de klik. Li louvri nan navigatè ou (Chrome, Edge, Firefox oswa Safari) epi li mache san entènèt.",
+     "Pou bay yon moun aplikasyon an: voye fichye sa a pa WhatsApp oswa pa imèl. Moun nan anrejistre l sou òdinatè li, epi li louvri l ak de klik.",
+     "Sou yon telefòn, pito louvri lyen aplikasyon an ou resevwa pa WhatsApp oswa pa imèl, epi enstale l jan sa ekri anba a.",
+     "Chak aparèy kenbe pwòp done pa l. Pou pase yo sou yon lòt aparèy, sèvi ak sovgad la (gade pi ba).",
+     "Telefòn Android oswa òdinatè: touche « 📲 Enstale » anlè a, epi aksepte.",
+     "iPhone: louvri aplikasyon an nan Safari. Touche bouton Pataje a, epi « Sur l'écran d'accueil » (Add to Home Screen).",
+     "Yon ikòn parèt sou ekran an. Touche l pou louvri aplikasyon an.",
+     "Apre sa, aplikasyon an mache menm san entènèt."
+    ]
+   },
+   {
+    "t": "6. Chanje lang",
+    "e": [
+     "Anlè ekran an, touche lis lang yo.",
+     "Chwazi lang ou nan 29 lang sa yo: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Tout ekran an chanje lang."
+    ]
+   },
+   {
+    "t": "7. Ajoute pwodui ou yo",
+    "e": [
+     "Touche « Atik & stòk », epi « + Atik ».",
+     "Ekri non pwodui a ak inite a (bwat, flakon, konprime…).",
+     "Ekri nivo alèt la: pi piti kantite pou kenbe. Lè li desann pi ba, aplikasyon an avèti ou.",
+     "Touche « Anrejistre ».",
+     "Pou mete tout lis laboratwa a yon sèl kou: « Reglaj & sovgad », epi « Ajoute lis laboratwa a »."
+    ]
+   },
+   {
+    "t": "8. Yon pwodui rive: fè yon antre",
+    "e": [
+     "Touche « Antre », epi « + Nouvo antre ».",
+     "Chwazi pwodui a.",
+     "Ekri nimewo lo a, dat fabrikasyon an ak dat ekspirasyon an. Yo ekri sou bwat la.",
+     "Ekri kantite ou resevwa a.",
+     "Touche « Anrejistre ». Stòk la monte pou kont li."
+    ]
+   },
+   {
+    "t": "9. Yon pwodui sòti: fè yon sòti",
+    "e": [
+     "Touche « Sòti », epi « − Nouvo sòti ».",
+     "Chwazi pwodui a. Aplikasyon an pran anvan lo ki ap fini pi bonè a.",
+     "Ekri kantite a.",
+     "Chwazi rezon an: bay moun malad la, itilizasyon entèn, ekspire, pèt…",
+     "Touche « Anrejistre ». Stòk la desann pou kont li."
+    ]
+   },
+   {
+    "t": "10. Koulè dat yo",
+    "e": [
+     "Vèt: plis pase 3 mwa anvan dat fen an. Tout bagay anfòm.",
+     "Zoranj: 3 mwa oswa mwens. Sèvi ak lo sa a an premye.",
+     "Wouj: 1 mwa oswa mwens. Sèvi ak li vit.",
+     "Nwa: ekspire. Pa bay li. Fè yon sòti ak rezon « Ekspire ».",
+     "Touche « Dat ekspirasyon » pou wè tout lo yo pa koulè."
+    ]
+   },
+   {
+    "t": "11. Aparèy yo ak sèvis yo",
+    "e": [
+     "Touche « Ekipman », epi « + Nouvo ekipman ».",
+     "Chwazi sèvis la. Ekri non aparèy la, eta li ak dat pwochen antretyen an.",
+     "Pou note travay ki fèt ak aparèy la, touche « + Zak ki fèt ».",
+     "Sèvis ou a pa nan lis la? Chwazi « Lòt » epi ekri non li, pa egzanp Oftalmoloji. L ap rete nan lis la.",
+     "Ou ka ajoute sèvis ou yo tou nan « Reglaj & sovgad », pati « Sèvis klinik la »."
+    ]
+   },
+   {
+    "t": "12. Mande pwodui: rekizisyon an",
+    "e": [
+     "Touche « Rekizisyon », epi « + Nouvo rekizisyon ».",
+     "Ekri dat la, sèvis la, non ou ak moun ou mande a.",
+     "Make pwodui ou bezwen yo epi ekri kantite a.",
+     "Yon pwodui pa nan lis la? Touche « + Ajoute yon lòt atik » epi ekri non li.",
+     "Touche « Anrejistre ». Rekizisyon an resevwa yon nimewo.",
+     "Touche « 📄 Word », « 📕 PDF » oswa « 🖨 Enprime », epi fè siyen fèy la."
+    ]
+   },
+   {
+    "t": "13. Konte stòk la: envantè a",
+    "e": [
+     "Yon fwa pa mwa, konte sa ki sou etajè yo.",
+     "Touche « Envantè », epi « Kòmanse yon envantè ».",
+     "Pou konte sou papye, touche « Enprime fich kontaj la ».",
+     "Ekri kantite ou jwenn pou chak lo. Wouj: gen ki manke. Zoranj: gen twòp.",
+     "Lè ou fini, touche « Valide envantè a ». Stòk la korije."
+    ]
+   },
+   {
+    "t": "14. Kenbe done ou yo: sovgad la",
+    "e": [
+     "Done ou yo nan telefòn nan oswa nan òdinatè a. Si aparèy la pèdi, yo pèdi tou.",
+     "Yon fwa pa semèn, touche « Reglaj & sovgad », epi « Telechaje yon sovgad ».",
+     "Voye fichye sa a sou WhatsApp oswa pa imèl, oswa kenbe l sou yon kle USB.",
+     "Pou remete done yo, touche « Retabli yon sovgad… » epi chwazi fichye a."
+    ]
+   },
+   {
+    "t": "15. Gade rapò yo",
+    "e": [
+     "Touche « Rapò ». Tout kalkile pou kont yo ak antre ak sòti ou yo.",
+     "Chwazi rapò a: konsomasyon, antre resevwa, oswa antre ak sòti.",
+     "Chwazi peryòd la: semèn, mwa, trimès oswa ane.",
+     "Pou telechaje, touche « Excel », « 📄 Word » oswa « 📕 PDF ». Pou enprime, touche « 🖨 Enprime »."
+    ]
+   },
+   {
+    "t": "16. Apre 3 mwa: aplikasyon an pwopoze kòmand ou yo",
+    "e": [
+     "Apre 3 mwa antre ak sòti, aplikasyon an konnen konsomasyon mwayèn ou.",
+     "Sou « Tablo bò », kat « Kòmand aplikasyon an pwopoze » la montre sa pou kòmande.",
+     "Touche « Gade pwopozisyon an » pou verifye kantite yo.",
+     "Touche « 📝 Kreye rekizisyon an ». Fèy la deja ranpli. Chanje kantite yo si sa nesesè, epi touche « Anrejistre »."
+    ]
+   },
+   {
+    "t": "17. Mesaj WhatsApp pou responsab la",
+    "e": [
+     "Sou « Tablo bò », touche « Rezime WhatsApp ».",
+     "Mesaj la bay pwodui ki ekspire yo, stòk ki ba yo ak aparèy ki an pàn yo.",
+     "Touche « Louvri WhatsApp » epi voye mesaj la."
+    ]
+   },
+   {
+    "t": "18. Peye abònman an",
+    "e": [
+     "30 premye jou yo gratis. Anlè ekran an montre jou ki rete yo.",
+     "Apre sa, se 5 $ pa mwa pandan 6 mwa, epi 10 $ pa mwa.",
+     "Peye plizyè mwa koute mwens chè: 3 mwa 27 $, 6 mwa 48 $, 12 mwa 84 $, 2 an 156 $, 4 an 288 $, 5 an 300 $.",
+     "Touche « Abòne » epi chwazi dire a.",
+     "Peye pa Airtel Money nan +243 999 870 833.",
+     "Voye sou WhatsApp nimewo tranzaksyon ou resevwa pa SMS la. Ou resevwa yon kòd.",
+     "Ekri kòd sa a nan « Kòd aktivasyon », epi touche « Aktive ». Kòd la mache san entènèt.",
+     "Si abònman an fini, done ou yo rete. Ou ka toujou gade yo epi fè sovgad yo."
+    ]
+   },
+   {
+    "t": "19. Si gen pwoblèm",
+    "e": [
+     "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
+     "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
+     "Ou bezwen èd? Ekri sou WhatsApp nan +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "titre": "かんたんガイド",
+  "intro": "このガイドでは、Stock Clinique RDC の使い方を一歩ずつ説明します。一度に1つの部分を読み、順番に手順を行ってください。「」の中の言葉は、タッチするボタンに書かれています。（AIによる翻訳です。ネイティブスピーカーの確認が必要です。）",
+  "sections": [
+   {
+    "t": "1. 知っておきたい言葉",
+    "e": [
+     "タッチ：指で画面を押すことです。パソコンでは、マウスでクリックします。",
+     "品目：クリニックの製品です。たとえば医薬品、試薬、手袋などです。",
+     "在庫：クリニックに残っている品目の数量です。",
+     "入庫：クリニックに届く製品です。",
+     "出庫：在庫から出ていく製品です（患者に渡した、使った、なくした、期限が切れた）。",
+     "ロット：同じ番号と同じ期限の箱のまとまりです。",
+     "使用期限：この日を過ぎたら、その製品を使ってはいけません。",
+     "物品請求書：製品をたのむための用紙です。"
+    ]
+   },
+   {
+    "t": "2. 毎日：4つのかんたんな作業",
+    "e": [
+     "朝、「ダッシュボード」を開き、赤いものを確認します。",
+     "製品が届いたら？すぐに入庫を記録します。",
+     "製品が出ていくときは？すぐに出庫を記録します。",
+     "週に1回、バックアップをします（第14部）。"
+    ]
+   },
+   {
+    "t": "3. はじめて：アカウントを作る",
+    "e": [
+     "アプリを開きます。",
+     "ユーザー名を入力します。例：pharmacie。",
+     "パスワードを入力し、もう一度同じパスワードを入力します。",
+     "「アカウントを作成」をタッチします。",
+     "パスワードを紙に書き、その紙を安全な場所に保管します。"
+    ]
+   },
+   {
+    "t": "4. 2回目から：アプリに入る",
+    "e": [
+     "ユーザー名とパスワードを入力します。",
+     "「ログイン」をタッチします。",
+     "離れるときは、上の錠前 🔒 をタッチします。アプリが閉じます。",
+     "30分間だれも使わないと、アプリは自動で閉じます。"
+    ]
+   },
+   {
+    "t": "5. アプリを開く・共有する・インストールする",
+    "e": [
+     "パソコンでいちばんかんたんな方法：StockClinique-RDC.html のファイルをダブルクリックして開きます。ブラウザー（Chrome、Edge、Firefox、Safari）で開き、インターネットなしで使えます。",
+     "アプリをほかの人に渡すには：このファイルを WhatsApp かメールで送ります。受け取った人は、ファイルをパソコンに保存し、ダブルクリックで開きます。",
+     "電話では、WhatsApp やメールで受け取ったアプリのリンクを開き、下のようにインストールしてください。",
+     "データは端末ごとに保存されます。別の端末に移すには、バックアップを使います（下を見てください）。",
+     "Android の電話またはパソコン：上の「📲 インストール」をタッチし、許可します。",
+     "iPhone：Safari でアプリを開きます。共有ボタンをタッチし、「ホーム画面に追加」をタッチします。",
+     "画面にアイコンが出ます。アイコンをタッチするとアプリが開きます。",
+     "そのあとは、インターネットがなくてもアプリを使えます。"
+    ]
+   },
+   {
+    "t": "6. 言語を変える",
+    "e": [
+     "画面の上で、言語のリストをタッチします。",
+     "29の言語から選びます：Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو",
+     "画面全体の言語が変わります。"
+    ]
+   },
+   {
+    "t": "7. 製品を追加する",
+    "e": [
+     "「品目と在庫」をタッチし、次に「+ 品目」をタッチします。",
+     "製品の名前と単位（箱、瓶、錠…）を入力します。",
+     "警告の基準を入力します：残しておく最も少ない数量です。これより少なくなると、アプリが知らせます。",
+     "「保存」をタッチします。",
+     "検査室のリストを一度に全部入れるには：「設定とバックアップ」、次に「検査室リストを追加」をタッチします。"
+    ]
+   },
+   {
+    "t": "8. 製品が届いた：入庫を記録する",
+    "e": [
+     "「入庫」をタッチし、次に「+ 新しい入庫」をタッチします。",
+     "製品を選びます。",
+     "ロット番号、製造日、使用期限を入力します。箱に書いてあります。",
+     "受け取った数量を入力します。",
+     "「保存」をタッチします。在庫が自動で増えます。"
+    ]
+   },
+   {
+    "t": "9. 製品が出ていく：出庫を記録する",
+    "e": [
+     "「出庫」をタッチし、次に「− 新しい出庫」をタッチします。",
+     "製品を選びます。アプリは、いちばん早く期限が来るロットを先に選びます。",
+     "数量を入力します。",
+     "理由を選びます：患者に渡した、院内使用、期限切れ、紛失…",
+     "「保存」をタッチします。在庫が自動で減ります。"
+    ]
+   },
+   {
+    "t": "10. 期限の色",
+    "e": [
+     "緑：期限まで3か月より長い。問題ありません。",
+     "オレンジ：3か月以内。このロットを先に使います。",
+     "赤：1か月以内。早く使います。",
+     "黒：期限切れ。患者に渡さないでください。理由「期限切れ」で出庫を記録します。",
+     "「使用期限」をタッチすると、すべてのロットを色ごとに見られます。"
+    ]
+   },
+   {
+    "t": "11. 装置と部門",
+    "e": [
+     "「機器」をタッチし、次に「+ 新しい機器」をタッチします。",
+     "部門を選びます。装置の名前、状態、次の保守点検の日を入力します。",
+     "その装置で行った作業を記録するには、「+ 実施した処置・検査」をタッチします。",
+     "あなたの部門がリストにありませんか？「その他」を選び、名前を入力します。例：眼科。その部門はリストに残ります。",
+     "「設定とバックアップ」の「クリニックの部門」の部分でも、部門を追加できます。"
+    ]
+   },
+   {
+    "t": "12. 製品をたのむ：物品請求書",
+    "e": [
+     "「物品請求」をタッチし、次に「+ 新しい物品請求」をタッチします。",
+     "日付、部門、あなたの名前、たのむ相手を入力します。",
+     "必要な製品にチェックを入れ、数量を入力します。",
+     "製品がリストにありませんか？「+ ほかの品目を追加」をタッチし、名前を入力します。",
+     "「保存」をタッチします。物品請求書に番号がつきます。",
+     "「📄 Word」、「📕 PDF」または「🖨 印刷」をタッチし、用紙に署名をもらいます。"
+    ]
+   },
+   {
+    "t": "13. 在庫を数える：棚卸し",
+    "e": [
+     "月に1回、棚にあるものを数えます。",
+     "「棚卸し」をタッチし、次に「棚卸しを始める」をタッチします。",
+     "紙で数えるには、「数え表を印刷」をタッチします。",
+     "ロットごとに、見つかった数量を入力します。赤：足りません。オレンジ：多すぎます。",
+     "最後に「棚卸しを確定」をタッチします。在庫が直されます。"
+    ]
+   },
+   {
+    "t": "14. データを守る：バックアップ",
+    "e": [
+     "データは電話やパソコンの中にあります。端末をなくすと、データもなくなります。",
+     "週に1回、「設定とバックアップ」をタッチし、次に「バックアップをダウンロード」をタッチします。",
+     "このファイルを WhatsApp かメールで送るか、USB メモリーに保存します。",
+     "データを戻すには、「バックアップを復元…」をタッチし、ファイルを選びます。"
+    ]
+   },
+   {
+    "t": "15. 報告書を見る",
+    "e": [
+     "「報告書」をタッチします。入庫と出庫から、すべて自動で計算されます。",
+     "報告書を選びます：消費量、受け取った入庫、または入庫と出庫。",
+     "期間を選びます：週、月、四半期、年。",
+     "ダウンロードするには、「Excel」、「📄 Word」または「📕 PDF」をタッチします。印刷するには「🖨 印刷」をタッチします。"
+    ]
+   },
+   {
+    "t": "16. 3か月後：アプリが注文をすすめます",
+    "e": [
+     "入庫と出庫を3か月記録すると、アプリは平均の消費量がわかります。",
+     "「ダッシュボード」の「アプリがすすめる注文」のカードに、注文すべきものが出ます。",
+     "「おすすめを見る」をタッチして、数量を確認します。",
+     "「📝 物品請求を作成」をタッチします。用紙はすでに記入されています。必要なら数量を変え、「保存」をタッチします。"
+    ]
+   },
+   {
+    "t": "17. 責任者への WhatsApp メッセージ",
+    "e": [
+     "「ダッシュボード」で「WhatsApp 用のまとめ」をタッチします。",
+     "メッセージには、期限切れの製品、在庫が少ない製品、故障中の装置が書かれています。",
+     "「WhatsApp を開く」をタッチし、メッセージを送ります。"
+    ]
+   },
+   {
+    "t": "18. サブスクリプションの支払い",
+    "e": [
+     "最初の30日間は無料です。画面の上に、残りの日数が出ます。",
+     "その後は、6か月間は1か月5 $、それ以降は1か月10 $です。",
+     "何か月分かまとめて払うと安くなります：3か月 27 $、6か月 48 $、12か月 84 $、2年 156 $、4年 288 $、5年 300 $。",
+     "「申し込む」をタッチし、期間を選びます。",
+     "Airtel Money で +243 999 870 833 に支払います。",
+     "SMS で受け取った取引番号を WhatsApp で送ります。コードが届きます。",
+     "このコードを「有効化コード」に入力し、「有効にする」をタッチします。コードはインターネットなしで使えます。",
+     "サブスクリプションが終わっても、データは残ります。いつでも見たり、バックアップしたりできます。"
+    ]
+   },
+   {
+    "t": "19. 困ったときは",
+    "e": [
+     "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
+     "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
+     "お困りですか？ WhatsApp で +243 999 870 833 に連絡してください。"
+    ]
+   }
+  ]
+ },
+ "ko": {
+  "titre": "쉬운 안내서",
+  "intro": "이 안내서는 Stock Clinique RDC 사용법을 한 단계씩 설명합니다. 한 번에 한 부분씩 읽고, 순서대로 따라 하세요. “ ” 안의 말은 누르는 버튼에 적혀 있는 글자입니다. (AI 번역입니다. 원어민의 검토가 필요합니다.)",
+  "sections": [
+   {
+    "t": "1. 알아야 할 말",
+    "e": [
+     "누르기: 손가락으로 화면을 누르는 것입니다. 컴퓨터에서는 마우스로 클릭합니다.",
+     "품목: 병원의 물품 하나입니다. 예: 의약품, 시약, 장갑.",
+     "재고: 병원에 남아 있는 품목의 양입니다.",
+     "입고: 병원에 들어오는 물품입니다.",
+     "출고: 재고에서 나가는 물품입니다 (환자에게 지급, 사용, 분실, 유효기간 지남).",
+     "로트: 번호와 유효기간이 같은 상자들입니다.",
+     "유효기간: 이 날짜가 지나면 그 물품을 더 이상 쓰면 안 됩니다.",
+     "청구서: 물품을 요청하는 서류입니다."
+    ]
+   },
+   {
+    "t": "2. 매일 하는 4가지",
+    "e": [
+     "아침에 “대시보드” 화면을 열고 빨간색으로 표시된 것을 확인하세요.",
+     "물품이 들어왔나요? 바로 입고를 기록하세요.",
+     "물품이 나갔나요? 바로 출고를 기록하세요.",
+     "일주일에 한 번 백업을 하세요 (14부분)."
+    ]
+   },
+   {
+    "t": "3. 처음 한 번: 계정 만들기",
+    "e": [
+     "앱을 여세요.",
+     "사용자 이름을 적으세요. 예: pharmacie.",
+     "비밀번호를 적고, 한 번 더 적으세요.",
+     "“계정 만들기” 버튼을 누르세요.",
+     "비밀번호를 종이에 적어서 안전한 곳에 보관하세요."
+    ]
+   },
+   {
+    "t": "4. 다른 날: 앱에 들어가기",
+    "e": [
+     "사용자 이름과 비밀번호를 적으세요.",
+     "“로그인” 버튼을 누르세요.",
+     "자리를 떠날 때는 위쪽의 자물쇠 🔒를 누르세요. 앱이 닫힙니다.",
+     "30분 동안 아무도 쓰지 않으면 앱이 저절로 닫힙니다."
+    ]
+   },
+   {
+    "t": "5. 앱 열기, 나누기, 설치하기",
+    "e": [
+     "컴퓨터에서 가장 쉬운 방법: StockClinique-RDC.html 파일을 두 번 클릭하세요. 브라우저(Chrome, Edge, Firefox, Safari)에서 열리고 인터넷 없이 작동합니다.",
+     "다른 사람에게 앱을 주려면: 이 파일을 WhatsApp이나 이메일로 보내세요. 받은 사람은 파일을 컴퓨터에 저장하고 두 번 클릭해서 엽니다.",
+     "휴대폰에서는 WhatsApp이나 이메일로 받은 앱 링크를 연 다음, 아래처럼 설치하세요.",
+     "기기마다 데이터가 따로 저장됩니다. 다른 기기로 옮기려면 백업을 사용하세요 (아래 참고).",
+     "Android 휴대폰 또는 컴퓨터: 위쪽의 “📲 설치” 버튼을 누르고 허용하세요.",
+     "iPhone: Safari에서 앱을 여세요. 공유 버튼을 누른 다음 “홈 화면에 추가”를 누르세요.",
+     "화면에 아이콘이 생깁니다. 아이콘을 누르면 앱이 열립니다.",
+     "그다음부터는 인터넷이 없어도 앱이 작동합니다."
+    ]
+   },
+   {
+    "t": "6. 언어 바꾸기",
+    "e": [
+     "화면 위쪽의 언어 목록을 누르세요.",
+     "29개 언어 중에서 내 언어를 고르세요: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "화면 전체가 그 언어로 바뀝니다."
+    ]
+   },
+   {
+    "t": "7. 물품 추가하기",
+    "e": [
+     "“품목 및 재고” 메뉴를 누른 다음 “+ 품목” 버튼을 누르세요.",
+     "물품 이름과 단위(상자, 병, 정…)를 적으세요.",
+     "알림 기준을 적으세요: 꼭 남겨 두어야 할 가장 적은 양입니다. 이보다 적어지면 앱이 알려 줍니다.",
+     "“저장” 버튼을 누르세요.",
+     "검사실 물품 목록 전체를 한 번에 넣으려면: “설정 및 백업” 메뉴에서 “검사실 목록 추가” 버튼을 누르세요."
+    ]
+   },
+   {
+    "t": "8. 물품이 들어올 때: 입고 기록",
+    "e": [
+     "“입고” 메뉴를 누른 다음 “+ 새 입고” 버튼을 누르세요.",
+     "물품을 고르세요.",
+     "로트 번호, 제조일, 유효기간을 적으세요. 상자에 적혀 있습니다.",
+     "받은 수량을 적으세요.",
+     "“저장” 버튼을 누르세요. 재고가 저절로 늘어납니다."
+    ]
+   },
+   {
+    "t": "9. 물품이 나갈 때: 출고 기록",
+    "e": [
+     "“출고” 메뉴를 누른 다음 “− 새 출고” 버튼을 누르세요.",
+     "물품을 고르세요. 앱은 유효기간이 가장 빨리 끝나는 로트를 먼저 고릅니다.",
+     "수량을 적으세요.",
+     "사유를 고르세요: 환자에게 지급, 내부 사용, 유효기간 지남, 분실…",
+     "“저장” 버튼을 누르세요. 재고가 저절로 줄어듭니다."
+    ]
+   },
+   {
+    "t": "10. 유효기간 색깔",
+    "e": [
+     "초록: 유효기간까지 3개월 넘게 남았습니다. 괜찮습니다.",
+     "주황: 3개월 이하 남았습니다. 이 로트를 먼저 쓰세요.",
+     "빨강: 1개월 이하 남았습니다. 빨리 쓰세요.",
+     "검정: 유효기간이 지났습니다. 환자에게 주지 마세요. 사유를 “만료”(으)로 하여 출고를 기록하세요.",
+     "“유효기간” 메뉴를 누르면 모든 로트를 색깔별로 볼 수 있습니다."
+    ]
+   },
+   {
+    "t": "11. 기기와 부서",
+    "e": [
+     "“장비” 메뉴를 누른 다음 “+ 새 장비” 버튼을 누르세요.",
+     "부서를 고르세요. 기기 이름, 상태, 다음 점검 날짜를 적으세요.",
+     "그 기기로 한 일을 기록하려면 “+ 검사·시술 기록” 버튼을 누르세요.",
+     "내 부서가 목록에 없나요? “기타”을(를) 고르고 부서 이름을 적으세요. 예: 안과. 이 부서는 목록에 계속 남습니다.",
+     "“설정 및 백업” 메뉴의 “병원 부서” 부분에서도 부서를 추가할 수 있습니다."
+    ]
+   },
+   {
+    "t": "12. 물품 요청하기: 청구서",
+    "e": [
+     "“청구서” 메뉴를 누른 다음 “+ 새 청구서” 버튼을 누르세요.",
+     "날짜, 부서, 내 이름, 요청을 받는 사람을 적으세요.",
+     "필요한 물품에 체크하고 수량을 적으세요.",
+     "물품이 목록에 없나요? “+ 다른 품목 추가” 버튼을 누르고 이름을 적으세요.",
+     "“저장” 버튼을 누르세요. 청구서에 번호가 붙습니다.",
+     "“📄 Word”, “📕 PDF” 또는 “🖨 인쇄” 버튼을 누른 다음, 서류에 서명을 받으세요."
+    ]
+   },
+   {
+    "t": "13. 재고 세기: 재고 조사",
+    "e": [
+     "한 달에 한 번, 선반에 있는 것을 세세요.",
+     "“재고 조사” 메뉴를 누른 다음 “재고 조사 시작” 버튼을 누르세요.",
+     "종이에 세려면 “재고 조사표 인쇄” 버튼을 누르세요.",
+     "로트마다 찾은 수량을 적으세요. 빨강: 부족합니다. 주황: 남습니다.",
+     "마지막에 “재고 조사 확정” 버튼을 누르세요. 재고가 바로잡힙니다."
+    ]
+   },
+   {
+    "t": "14. 데이터 지키기: 백업",
+    "e": [
+     "데이터는 휴대폰이나 컴퓨터 안에 있습니다. 기기를 잃어버리면 데이터도 사라집니다.",
+     "일주일에 한 번 “설정 및 백업” 메뉴를 누른 다음 “백업 내려받기” 버튼을 누르세요.",
+     "이 파일을 WhatsApp이나 이메일로 보내거나, USB 메모리에 보관하세요.",
+     "데이터를 되돌리려면 “백업 복원…” 버튼을 누르고 파일을 고르세요."
+    ]
+   },
+   {
+    "t": "15. 보고서 보기",
+    "e": [
+     "“보고서” 메뉴를 누르세요. 모든 것이 입고와 출고 기록으로 자동 계산됩니다.",
+     "보고서를 고르세요: 사용량, 받은 입고, 또는 입고와 출고.",
+     "기간을 고르세요: 주, 월, 분기, 연.",
+     "내려받으려면 “Excel”, “📄 Word” 또는 “📕 PDF”를 누르세요. 인쇄하려면 “🖨 인쇄” 버튼을 누르세요."
+    ]
+   },
+   {
+    "t": "16. 3개월 후: 앱이 주문을 추천합니다",
+    "e": [
+     "입고와 출고를 3개월 동안 기록하면, 앱이 월평균 사용량을 알게 됩니다.",
+     "“대시보드” 화면의 “앱이 추천하는 주문” 카드가 주문해야 할 것을 보여 줍니다.",
+     "“추천 보기” 버튼을 눌러 수량을 확인하세요.",
+     "“📝 청구서 만들기” 버튼을 누르세요. 서류가 이미 채워져 있습니다. 필요하면 수량을 바꾼 다음 “저장” 버튼을 누르세요."
+    ]
+   },
+   {
+    "t": "17. 책임자에게 보내는 WhatsApp 메시지",
+    "e": [
+     "“대시보드” 화면에서 “WhatsApp 요약” 버튼을 누르세요.",
+     "메시지에는 유효기간이 지난 물품, 부족한 재고, 고장 난 기기가 나옵니다.",
+     "“WhatsApp 열기” 버튼을 누르고 메시지를 보내세요."
+    ]
+   },
+   {
+    "t": "18. 구독료 내기",
+    "e": [
+     "처음 30일은 무료입니다. 화면 위쪽에 남은 날짜가 나옵니다.",
+     "그다음 6개월 동안은 월 5 $, 그 후에는 월 10 $입니다.",
+     "여러 달을 한 번에 내면 더 쌉니다: 3개월 27 $, 6개월 48 $, 12개월 84 $, 2년 156 $, 4년 288 $, 5년 300 $.",
+     "“구독하기” 버튼을 누르고 기간을 고르세요.",
+     "Airtel Money로 +243 999 870 833 번호에 결제하세요.",
+     "SMS로 받은 거래 번호를 WhatsApp으로 보내세요. 코드를 받게 됩니다.",
+     "이 코드를 “활성화 코드” 칸에 적고 “활성화” 버튼을 누르세요. 코드는 인터넷 없이도 작동합니다.",
+     "구독이 끝나도 데이터는 남아 있습니다. 언제든지 보고 백업할 수 있습니다."
+    ]
+   },
+   {
+    "t": "19. 문제가 생겼을 때",
+    "e": [
+     "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
+     "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
+     "도움이 필요하세요? WhatsApp으로 +243 999 870 833에 메시지를 보내세요."
+    ]
+   }
+  ]
+ },
+ "id": {
+  "titre": "Panduan sederhana",
+  "intro": "Panduan ini menjelaskan langkah demi langkah cara memakai Stock Clinique RDC. Baca satu bagian setiap kali dan lakukan langkah-langkahnya secara berurutan. Kata-kata di dalam “ ” tertulis pada tombol yang perlu disentuh. (Terjemahan AI, perlu diperiksa oleh penutur asli.)",
+  "sections": [
+   {
+    "t": "1. Kata-kata yang perlu diketahui",
+    "e": [
+     "Sentuh: tekan layar dengan jari. Di komputer: klik dengan mouse.",
+     "Barang: produk klinik. Misalnya obat, reagen, atau sarung tangan.",
+     "Stok: jumlah suatu barang yang masih ada di klinik.",
+     "Stok masuk: produk yang datang ke klinik.",
+     "Stok keluar: produk yang keluar dari stok (diberikan ke pasien, dipakai, hilang, atau kedaluwarsa).",
+     "Batch: kotak-kotak dengan nomor yang sama dan tanggal akhir yang sama.",
+     "Tanggal kedaluwarsa: setelah tanggal ini, produk tidak boleh dipakai lagi.",
+     "Permintaan barang: lembar untuk meminta produk."
+    ]
+   },
+   {
+    "t": "2. Setiap hari: 4 kebiasaan sederhana",
+    "e": [
+     "Pagi hari, buka “Dasbor” dan lihat yang berwarna merah.",
+     "Ada produk datang? Segera catat stok masuk.",
+     "Ada produk keluar? Segera catat stok keluar.",
+     "Seminggu sekali, buat cadangan (bagian 14)."
+    ]
+   },
+   {
+    "t": "3. Pertama kali: buat akun Anda",
+    "e": [
+     "Buka aplikasi.",
+     "Tulis nama pengguna. Contoh: farmasi.",
+     "Tulis kata sandi, lalu tulis sekali lagi.",
+     "Sentuh “Buat akun”.",
+     "Catat kata sandi di kertas dan simpan kertas itu di tempat yang aman."
+    ]
+   },
+   {
+    "t": "4. Hari-hari berikutnya: masuk ke aplikasi",
+    "e": [
+     "Tulis nama pengguna dan kata sandi Anda.",
+     "Sentuh “Masuk”.",
+     "Saat Anda pergi, sentuh gembok 🔒 di bagian atas. Aplikasi tertutup.",
+     "Jika tidak ada yang memakainya selama 30 menit, aplikasi tertutup sendiri."
+    ]
+   },
+   {
+    "t": "5. Membuka, membagikan, dan memasang aplikasi",
+    "e": [
+     "Di komputer, cara paling mudah: buka file StockClinique-RDC.html dengan klik dua kali. File terbuka di browser Anda (Chrome, Edge, Firefox, atau Safari) dan berjalan tanpa internet.",
+     "Untuk memberikan aplikasi kepada orang lain: kirim file ini lewat WhatsApp atau e-mail. Orang itu menyimpannya di komputernya, lalu membukanya dengan klik dua kali.",
+     "Di ponsel, lebih baik buka tautan aplikasi yang diterima lewat WhatsApp atau e-mail, lalu pasang seperti di bawah ini.",
+     "Setiap perangkat menyimpan datanya sendiri. Untuk memindahkannya ke perangkat lain, gunakan cadangan (lihat di bawah).",
+     "Ponsel Android atau komputer: sentuh “📲 Pasang” di bagian atas, lalu setujui.",
+     "iPhone: buka aplikasi di Safari. Sentuh tombol Bagikan, lalu “Tambahkan ke Layar Utama”.",
+     "Sebuah ikon muncul di layar. Sentuh ikon itu untuk membuka aplikasi.",
+     "Setelah itu, aplikasi berjalan bahkan tanpa internet."
+    ]
+   },
+   {
+    "t": "6. Mengganti bahasa",
+    "e": [
+     "Di bagian atas layar, sentuh daftar bahasa.",
+     "Pilih bahasa Anda dari 29 bahasa: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو.",
+     "Seluruh layar berganti bahasa."
+    ]
+   },
+   {
+    "t": "7. Menambahkan produk Anda",
+    "e": [
+     "Sentuh “Barang & stok”, lalu “+ Barang”.",
+     "Tulis nama produk dan satuannya (kotak, botol, tablet…).",
+     "Tulis batas peringatan: jumlah paling sedikit yang harus disimpan. Jika di bawahnya, aplikasi memberi tahu Anda.",
+     "Sentuh “Simpan”.",
+     "Untuk memasukkan seluruh daftar laboratorium sekaligus: “Pengaturan & cadangan”, lalu “Tambahkan daftar laboratorium”."
+    ]
+   },
+   {
+    "t": "8. Produk datang: catat stok masuk",
+    "e": [
+     "Sentuh “Stok masuk”, lalu “+ Stok masuk baru”.",
+     "Pilih produknya.",
+     "Tulis nomor batch, tanggal produksi, dan tanggal kedaluwarsa. Semuanya tertulis di kotak.",
+     "Tulis jumlah yang diterima.",
+     "Sentuh “Simpan”. Stok bertambah sendiri."
+    ]
+   },
+   {
+    "t": "9. Produk keluar: catat stok keluar",
+    "e": [
+     "Sentuh “Stok keluar”, lalu “− Stok keluar baru”.",
+     "Pilih produknya. Aplikasi mengambil lebih dulu batch yang paling cepat kedaluwarsa.",
+     "Tulis jumlahnya.",
+     "Pilih alasannya: diberikan ke pasien, pemakaian internal, kedaluwarsa, hilang…",
+     "Sentuh “Simpan”. Stok berkurang sendiri."
+    ]
+   },
+   {
+    "t": "10. Warna tanggal",
+    "e": [
+     "Hijau: lebih dari 3 bulan sebelum kedaluwarsa. Semua baik.",
+     "Oranye: 3 bulan atau kurang. Pakai batch ini lebih dulu.",
+     "Merah: 1 bulan atau kurang. Segera pakai.",
+     "Hitam: kedaluwarsa. Jangan diberikan. Catat stok keluar dengan alasan “Kedaluwarsa”.",
+     "Sentuh “Kedaluwarsa” untuk melihat semua batch menurut warna."
+    ]
+   },
+   {
+    "t": "11. Alat dan unit layanan",
+    "e": [
+     "Sentuh “Peralatan”, lalu “+ Peralatan baru”.",
+     "Pilih unitnya. Tulis nama alat, kondisinya, dan tanggal perawatan berikutnya.",
+     "Untuk mencatat pekerjaan yang dilakukan dengan alat itu, sentuh “+ Tindakan yang dilakukan”.",
+     "Unit Anda tidak ada di daftar? Pilih “Lainnya” dan tulis namanya, misalnya Mata. Unit itu akan tetap ada di daftar.",
+     "Anda juga bisa menambahkan unit di “Pengaturan & cadangan”, bagian “Unit layanan klinik”."
+    ]
+   },
+   {
+    "t": "12. Meminta produk: permintaan barang",
+    "e": [
+     "Sentuh “Permintaan barang”, lalu “+ Permintaan baru”.",
+     "Tulis tanggal, unit, nama Anda, dan orang yang Anda mintai.",
+     "Centang produk yang Anda butuhkan dan tulis jumlahnya.",
+     "Produk tidak ada di daftar? Sentuh “+ Tambah barang lain” dan tulis namanya.",
+     "Sentuh “Simpan”. Permintaan mendapat nomor.",
+     "Sentuh “📄 Word”, “📕 PDF”, atau “🖨 Cetak”, lalu mintakan tanda tangan pada lembarnya."
+    ]
+   },
+   {
+    "t": "13. Menghitung stok: stok opname",
+    "e": [
+     "Sebulan sekali, hitung barang yang ada di rak.",
+     "Sentuh “Stok opname”, lalu “Mulai stok opname”.",
+     "Untuk menghitung di kertas, sentuh “Cetak lembar hitung”.",
+     "Tulis jumlah yang ditemukan untuk setiap batch. Merah: ada yang kurang. Oranye: ada yang lebih.",
+     "Di akhir, sentuh “Sahkan stok opname”. Stok dikoreksi."
+    ]
+   },
+   {
+    "t": "14. Menjaga data Anda: cadangan",
+    "e": [
+     "Data Anda ada di ponsel atau komputer. Jika perangkat hilang, data juga hilang.",
+     "Seminggu sekali, sentuh “Pengaturan & cadangan”, lalu “Unduh cadangan”.",
+     "Kirim file ini lewat WhatsApp atau e-mail, atau simpan di flashdisk USB.",
+     "Untuk mengembalikan data, sentuh “Pulihkan cadangan…” dan pilih filenya."
+    ]
+   },
+   {
+    "t": "15. Melihat laporan",
+    "e": [
+     "Sentuh “Laporan”. Semuanya dihitung sendiri dari stok masuk dan stok keluar Anda.",
+     "Pilih laporannya: pemakaian, barang diterima, atau masuk dan keluar.",
+     "Pilih periodenya: minggu, bulan, triwulan, atau tahun.",
+     "Untuk mengunduh, sentuh “Excel”, “📄 Word”, atau “📕 PDF”. Untuk mencetak, sentuh “🖨 Cetak”."
+    ]
+   },
+   {
+    "t": "16. Setelah 3 bulan: aplikasi mengusulkan pesanan Anda",
+    "e": [
+     "Setelah 3 bulan stok masuk dan stok keluar, aplikasi tahu rata-rata pemakaian Anda.",
+     "Di “Dasbor”, kartu “Pesanan yang diusulkan aplikasi” menunjukkan apa yang perlu dipesan.",
+     "Sentuh “Lihat usulan” untuk memeriksa jumlahnya.",
+     "Sentuh “📝 Buat permintaan”. Lembarnya sudah terisi. Ubah jumlahnya jika perlu, lalu sentuh “Simpan”."
+    ]
+   },
+   {
+    "t": "17. Pesan WhatsApp untuk penanggung jawab",
+    "e": [
+     "Di “Dasbor”, sentuh “Ringkasan WhatsApp”.",
+     "Pesan itu berisi produk kedaluwarsa, stok rendah, dan alat yang rusak.",
+     "Sentuh “Buka WhatsApp” dan kirim pesannya."
+    ]
+   },
+   {
+    "t": "18. Membayar langganan",
+    "e": [
+     "30 hari pertama gratis. Bagian atas layar menunjukkan sisa hari.",
+     "Setelah itu, 5 $ per bulan selama 6 bulan, lalu 10 $ per bulan.",
+     "Membayar beberapa bulan sekaligus lebih murah: 3 bulan 27 $, 6 bulan 48 $, 12 bulan 84 $, 2 tahun 156 $, 4 tahun 288 $, 5 tahun 300 $.",
+     "Sentuh “Berlangganan” dan pilih lamanya.",
+     "Bayar lewat Airtel Money ke +243 999 870 833.",
+     "Kirim lewat WhatsApp nomor transaksi yang Anda terima lewat SMS. Anda akan menerima kode.",
+     "Tulis kode ini di “Kode aktivasi”, lalu sentuh “Aktifkan”. Kode ini berjalan tanpa internet.",
+     "Jika langganan berakhir, data Anda tetap ada. Anda tetap bisa melihat dan mencadangkannya."
+    ]
+   },
+   {
+    "t": "19. Jika ada masalah",
+    "e": [
+     "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
+     "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
+     "Butuh bantuan? Tulis pesan WhatsApp ke +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "vi": {
+  "titre": "Hướng dẫn đơn giản",
+  "intro": "Hướng dẫn này giải thích từng bước cách dùng Stock Clinique RDC. Mỗi lần đọc một phần và làm các bước theo thứ tự. Các chữ trong “ ” là chữ ghi trên nút bạn cần chạm. (Bản dịch bằng AI, cần người bản ngữ kiểm tra lại.)",
+  "sections": [
+   {
+    "t": "1. Những từ cần biết",
+    "e": [
+     "Chạm: dùng ngón tay ấn lên màn hình. Trên máy tính: bấm chuột.",
+     "Mặt hàng: một sản phẩm của phòng khám. Ví dụ một loại thuốc, một hóa chất xét nghiệm hoặc găng tay.",
+     "Tồn kho: số lượng còn lại của một mặt hàng trong phòng khám.",
+     "Nhập kho: sản phẩm được đưa vào phòng khám.",
+     "Xuất kho: sản phẩm ra khỏi kho (cấp cho bệnh nhân, đã dùng, bị mất hoặc hết hạn).",
+     "Lô: các hộp có cùng số lô và cùng hạn dùng.",
+     "Hạn dùng: sau ngày này, không được dùng sản phẩm nữa.",
+     "Phiếu lĩnh: tờ phiếu để xin sản phẩm."
+    ]
+   },
+   {
+    "t": "2. Mỗi ngày: 4 việc đơn giản",
+    "e": [
+     "Buổi sáng, mở “Tổng quan” và xem những gì có màu đỏ.",
+     "Có hàng đến? Ghi phiếu nhập ngay.",
+     "Có hàng ra? Ghi phiếu xuất ngay.",
+     "Mỗi tuần một lần, hãy sao lưu (phần 14)."
+    ]
+   },
+   {
+    "t": "3. Lần đầu tiên: tạo tài khoản",
+    "e": [
+     "Mở ứng dụng.",
+     "Gõ tên đăng nhập. Ví dụ: nhathuoc.",
+     "Gõ mật khẩu, rồi gõ lại lần thứ hai.",
+     "Chạm “Tạo tài khoản”.",
+     "Ghi mật khẩu ra giấy và cất tờ giấy ở nơi an toàn."
+    ]
+   },
+   {
+    "t": "4. Những ngày sau: vào ứng dụng",
+    "e": [
+     "Gõ tên đăng nhập và mật khẩu.",
+     "Chạm “Đăng nhập”.",
+     "Khi đi, chạm vào ổ khóa 🔒 ở trên cùng. Ứng dụng sẽ đóng lại.",
+     "Nếu không ai dùng trong 30 phút, ứng dụng tự đóng."
+    ]
+   },
+   {
+    "t": "5. Mở, chia sẻ và cài đặt ứng dụng",
+    "e": [
+     "Trên máy tính, cách dễ nhất: bấm đúp vào file StockClinique-RDC.html. File mở trong trình duyệt (Chrome, Edge, Firefox hoặc Safari) và chạy không cần internet.",
+     "Để đưa ứng dụng cho người khác: gửi file này qua WhatsApp hoặc e-mail. Người đó lưu file vào máy tính, rồi bấm đúp để mở.",
+     "Trên điện thoại, hãy mở đường link của ứng dụng nhận qua WhatsApp hoặc e-mail, rồi cài đặt như bên dưới.",
+     "Mỗi thiết bị giữ dữ liệu riêng. Để chuyển sang thiết bị khác, hãy dùng bản sao lưu (xem bên dưới).",
+     "Điện thoại Android hoặc máy tính: chạm “📲 Cài đặt” ở trên cùng, rồi đồng ý.",
+     "iPhone: mở ứng dụng trong Safari. Chạm nút Chia sẻ, rồi “Thêm vào MH chính”.",
+     "Một biểu tượng hiện trên màn hình. Chạm vào để mở ứng dụng.",
+     "Sau đó, ứng dụng chạy được cả khi không có internet."
+    ]
+   },
+   {
+    "t": "6. Đổi ngôn ngữ",
+    "e": [
+     "Ở trên cùng màn hình, chạm vào danh sách ngôn ngữ.",
+     "Chọn ngôn ngữ của bạn trong 29 ngôn ngữ: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو",
+     "Toàn bộ màn hình đổi sang ngôn ngữ đó."
+    ]
+   },
+   {
+    "t": "7. Thêm sản phẩm của bạn",
+    "e": [
+     "Chạm “Mặt hàng & tồn kho”, rồi “+ Mặt hàng”.",
+     "Gõ tên sản phẩm và đơn vị (hộp, lọ, viên…).",
+     "Gõ mức cảnh báo: số lượng ít nhất cần giữ. Dưới mức này, ứng dụng sẽ báo cho bạn.",
+     "Chạm “Lưu”.",
+     "Để thêm cả danh mục xét nghiệm một lần: “Cài đặt & sao lưu”, rồi “Thêm danh mục xét nghiệm”."
+    ]
+   },
+   {
+    "t": "8. Có hàng đến: ghi phiếu nhập",
+    "e": [
+     "Chạm “Nhập kho”, rồi “+ Phiếu nhập mới”.",
+     "Chọn sản phẩm.",
+     "Gõ số lô, ngày sản xuất và hạn dùng. Các thông tin này ghi trên hộp.",
+     "Gõ số lượng nhận được.",
+     "Chạm “Lưu”. Tồn kho tự tăng lên."
+    ]
+   },
+   {
+    "t": "9. Có hàng ra: ghi phiếu xuất",
+    "e": [
+     "Chạm “Xuất kho”, rồi “− Phiếu xuất mới”.",
+     "Chọn sản phẩm. Ứng dụng lấy trước lô hết hạn sớm nhất.",
+     "Gõ số lượng.",
+     "Chọn lý do: cấp cho bệnh nhân, dùng nội bộ, hết hạn, mất…",
+     "Chạm “Lưu”. Tồn kho tự giảm xuống."
+    ]
+   },
+   {
+    "t": "10. Màu của hạn dùng",
+    "e": [
+     "Xanh lá: còn hơn 3 tháng. Mọi thứ đều ổn.",
+     "Cam: còn 3 tháng hoặc ít hơn. Dùng lô này trước.",
+     "Đỏ: còn 1 tháng hoặc ít hơn. Dùng nhanh.",
+     "Đen: đã hết hạn. Không được cấp. Ghi phiếu xuất với lý do “Hết hạn”.",
+     "Chạm “Hạn dùng” để xem tất cả các lô theo màu."
+    ]
+   },
+   {
+    "t": "11. Thiết bị và các khoa",
+    "e": [
+     "Chạm “Thiết bị”, rồi “+ Thiết bị mới”.",
+     "Chọn khoa. Gõ tên máy, tình trạng và ngày bảo dưỡng lần tới.",
+     "Để ghi công việc đã làm với máy, chạm “+ Lượt đã thực hiện”.",
+     "Khoa của bạn không có trong danh sách? Chọn “Khác” và gõ tên khoa, ví dụ Nhãn khoa. Tên này sẽ được giữ trong danh sách.",
+     "Bạn cũng có thể thêm các khoa trong “Cài đặt & sao lưu”, phần “Các khoa của phòng khám”."
+    ]
+   },
+   {
+    "t": "12. Xin sản phẩm: phiếu lĩnh",
+    "e": [
+     "Chạm “Phiếu lĩnh”, rồi “+ Phiếu lĩnh mới”.",
+     "Gõ ngày, khoa, tên của bạn và người mà bạn xin hàng.",
+     "Đánh dấu các sản phẩm bạn cần và gõ số lượng.",
+     "Sản phẩm không có trong danh sách? Chạm “+ Thêm mặt hàng khác” và gõ tên sản phẩm.",
+     "Chạm “Lưu”. Phiếu lĩnh được đánh số.",
+     "Chạm “📄 Word”, “📕 PDF” hoặc “🖨 In”, rồi cho ký vào phiếu."
+    ]
+   },
+   {
+    "t": "13. Đếm hàng: kiểm kê",
+    "e": [
+     "Mỗi tháng một lần, đếm hàng có trên kệ.",
+     "Chạm “Kiểm kê”, rồi “Bắt đầu kiểm kê”.",
+     "Để đếm trên giấy, chạm “In phiếu đếm”.",
+     "Gõ số lượng tìm thấy cho từng lô. Đỏ: bị thiếu. Cam: bị thừa.",
+     "Cuối cùng, chạm “Duyệt kiểm kê”. Tồn kho được điều chỉnh."
+    ]
+   },
+   {
+    "t": "14. Giữ dữ liệu: sao lưu",
+    "e": [
+     "Dữ liệu của bạn nằm trong điện thoại hoặc máy tính. Nếu mất thiết bị, dữ liệu cũng mất theo.",
+     "Mỗi tuần một lần, chạm “Cài đặt & sao lưu”, rồi “Tải bản sao lưu”.",
+     "Gửi file này qua WhatsApp hoặc e-mail, hoặc lưu vào USB.",
+     "Để lấy lại dữ liệu, chạm “Khôi phục bản sao lưu…” và chọn file."
+    ]
+   },
+   {
+    "t": "15. Xem báo cáo",
+    "e": [
+     "Chạm “Báo cáo”. Mọi thứ được tự động tính từ phiếu nhập và phiếu xuất của bạn.",
+     "Chọn báo cáo: tiêu thụ, hàng đã nhận, hoặc nhập và xuất.",
+     "Chọn kỳ: tuần, tháng, quý hoặc năm.",
+     "Để tải xuống, chạm “Excel”, “📄 Word” hoặc “📕 PDF”. Để in, chạm “🖨 In”."
+    ]
+   },
+   {
+    "t": "16. Sau 3 tháng: ứng dụng đề xuất đơn hàng",
+    "e": [
+     "Sau 3 tháng ghi nhập và xuất, ứng dụng biết mức tiêu thụ trung bình của bạn.",
+     "Trên “Tổng quan”, thẻ “Đơn hàng do ứng dụng đề xuất” cho biết cần đặt gì.",
+     "Chạm “Xem đề xuất” để kiểm tra số lượng.",
+     "Chạm “📝 Tạo phiếu lĩnh”. Phiếu đã được điền sẵn. Sửa số lượng nếu cần, rồi chạm “Lưu”."
+    ]
+   },
+   {
+    "t": "17. Tin nhắn WhatsApp gửi người phụ trách",
+    "e": [
+     "Trên “Tổng quan”, chạm “Tóm tắt WhatsApp”.",
+     "Tin nhắn liệt kê hàng hết hạn, hàng tồn kho thấp và máy bị hỏng.",
+     "Chạm “Mở WhatsApp” và gửi tin nhắn."
+    ]
+   },
+   {
+    "t": "18. Trả tiền thuê bao",
+    "e": [
+     "30 ngày đầu miễn phí. Phía trên màn hình hiện số ngày còn lại.",
+     "Sau đó, giá là 5 $ mỗi tháng trong 6 tháng, rồi 10 $ mỗi tháng.",
+     "Trả nhiều tháng một lần thì rẻ hơn: 3 tháng 27 $, 6 tháng 48 $, 12 tháng 84 $, 2 năm 156 $, 4 năm 288 $, 5 năm 300 $.",
+     "Chạm “Đăng ký thuê bao” và chọn thời hạn.",
+     "Thanh toán bằng Airtel Money đến số +243 999 870 833.",
+     "Gửi qua WhatsApp mã giao dịch nhận được bằng SMS. Bạn sẽ nhận được một mã.",
+     "Gõ mã này vào “Mã kích hoạt”, rồi chạm “Kích hoạt”. Mã dùng được không cần internet.",
+     "Nếu thuê bao hết hạn, dữ liệu của bạn vẫn còn. Bạn vẫn có thể xem và sao lưu."
+    ]
+   },
+   {
+    "t": "19. Khi gặp sự cố",
+    "e": [
+     "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
+     "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
+     "Cần giúp đỡ? Nhắn WhatsApp đến số +243 999 870 833."
+    ]
+   }
+  ]
+ },
+ "th": {
+  "titre": "คู่มือฉบับง่าย",
+  "intro": "คู่มือนี้อธิบายทีละขั้นตอนว่าจะใช้ Stock Clinique RDC อย่างไร กรุณาอ่านทีละส่วน และทำตามขั้นตอนตามลำดับ คำที่อยู่ใน “ ” คือคำที่เขียนบนปุ่มที่ต้องแตะ (คำแปลโดย AI ควรให้ผู้ที่ใช้ภาษาไทยเป็นภาษาแม่ตรวจทาน)",
+  "sections": [
+   {
+    "t": "1. คำที่ควรรู้",
+    "e": [
+     "แตะ: ใช้นิ้วกดบนหน้าจอ ในคอมพิวเตอร์: คลิกด้วยเมาส์",
+     "รายการ: ของในคลินิก เช่น ยา น้ำยาตรวจ หรือถุงมือ",
+     "สต็อก: จำนวนของรายการหนึ่งที่ยังเหลืออยู่ในคลินิก",
+     "รับเข้า: ของที่เข้ามาในคลินิก",
+     "จ่ายออก: ของที่ออกจากสต็อก (จ่ายให้ผู้ป่วย ใช้ไป สูญหาย หรือหมดอายุ)",
+     "ล็อต: กล่องที่มีเลขเดียวกันและวันหมดอายุเดียวกัน",
+     "วันหมดอายุ: หลังจากวันนี้ ห้ามใช้ผลิตภัณฑ์นั้นอีก",
+     "ใบเบิก: แบบฟอร์มสำหรับขอเบิกของ"
+    ]
+   },
+   {
+    "t": "2. ทุกวัน: 4 ขั้นตอนง่าย ๆ",
+    "e": [
+     "ตอนเช้า เปิด “หน้าหลัก” และดูสิ่งที่เป็นสีแดง",
+     "มีของเข้ามาใช่ไหม? บันทึกการรับเข้าทันที",
+     "มีของออกไปใช่ไหม? บันทึกการจ่ายออกทันที",
+     "สัปดาห์ละครั้ง ให้สำรองข้อมูล (ส่วนที่ 14)"
+    ]
+   },
+   {
+    "t": "3. ครั้งแรก: สร้างบัญชีของคุณ",
+    "e": [
+     "เปิดแอป",
+     "เขียนชื่อผู้ใช้ เช่น pharmacie",
+     "เขียนรหัสผ่าน แล้วเขียนอีกครั้ง",
+     "แตะ “สร้างบัญชี”",
+     "จดรหัสผ่านลงกระดาษ และเก็บกระดาษนี้ไว้ในที่ปลอดภัย"
+    ]
+   },
+   {
+    "t": "4. วันอื่น ๆ: เข้าสู่แอป",
+    "e": [
+     "เขียนชื่อผู้ใช้และรหัสผ่านของคุณ",
+     "แตะ “เข้าสู่ระบบ”",
+     "เมื่อจะไป ให้แตะรูปแม่กุญแจ 🔒 ที่ด้านบน แอปจะปิด",
+     "ถ้าไม่มีใครใช้นาน 30 นาที แอปจะปิดเอง"
+    ]
+   },
+   {
+    "t": "5. เปิด แบ่งปัน และติดตั้งแอป",
+    "e": [
+     "ในคอมพิวเตอร์ วิธีที่ง่ายที่สุด: ดับเบิลคลิกเปิดไฟล์ StockClinique-RDC.html ไฟล์จะเปิดในเบราว์เซอร์ของคุณ (Chrome, Edge, Firefox หรือ Safari) และใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต",
+     "ถ้าจะให้แอปกับคนอื่น: ส่งไฟล์นี้ทาง WhatsApp หรืออีเมล ผู้รับบันทึกไฟล์ลงคอมพิวเตอร์ แล้วดับเบิลคลิกเปิด",
+     "ในโทรศัพท์ ให้เปิดลิงก์ของแอปที่ได้รับทาง WhatsApp หรืออีเมลแทน แล้วติดตั้งตามวิธีด้านล่าง",
+     "แต่ละเครื่องเก็บข้อมูลของตัวเอง ถ้าจะย้ายข้อมูลไปเครื่องอื่น ให้ใช้การสำรองข้อมูล (ดูด้านล่าง)",
+     "โทรศัพท์ Android หรือคอมพิวเตอร์: แตะ “📲 ติดตั้ง” ที่ด้านบน แล้วกดยอมรับ",
+     "iPhone: เปิดแอปใน Safari แตะปุ่มแชร์ แล้วแตะ “เพิ่มไปยังหน้าจอโฮม”",
+     "ไอคอนจะขึ้นบนหน้าจอ แตะไอคอนเพื่อเปิดแอป",
+     "หลังจากนั้น แอปใช้ได้แม้ไม่มีอินเทอร์เน็ต"
+    ]
+   },
+   {
+    "t": "6. เปลี่ยนภาษา",
+    "e": [
+     "ที่ด้านบนของหน้าจอ แตะรายการภาษา",
+     "เลือกภาษาของคุณจาก 29 ภาษา: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو",
+     "ทั้งหน้าจอจะเปลี่ยนเป็นภาษาที่เลือก"
+    ]
+   },
+   {
+    "t": "7. เพิ่มผลิตภัณฑ์ของคุณ",
+    "e": [
+     "แตะ “รายการและสต็อก” แล้วแตะ “+ รายการ”",
+     "เขียนชื่อผลิตภัณฑ์และหน่วย (กล่อง ขวด เม็ด…)",
+     "เขียนระดับเตือน: จำนวนน้อยที่สุดที่ต้องมีไว้ ถ้าต่ำกว่านี้ แอปจะเตือนคุณ",
+     "แตะ “บันทึก”",
+     "ถ้าจะใส่รายการทั้งหมดของแล็บในครั้งเดียว: “ตั้งค่าและสำรองข้อมูล” แล้วแตะ “เพิ่มรายการของแล็บ”"
+    ]
+   },
+   {
+    "t": "8. มีของเข้ามา: บันทึกการรับเข้า",
+    "e": [
+     "แตะ “รับเข้า” แล้วแตะ “+ รับเข้าใหม่”",
+     "เลือกผลิตภัณฑ์",
+     "เขียนเลขล็อต วันที่ผลิต และวันหมดอายุ ข้อมูลเหล่านี้เขียนอยู่บนกล่อง",
+     "เขียนจำนวนที่ได้รับ",
+     "แตะ “บันทึก” สต็อกจะเพิ่มขึ้นเอง"
+    ]
+   },
+   {
+    "t": "9. มีของออกไป: บันทึกการจ่ายออก",
+    "e": [
+     "แตะ “จ่ายออก” แล้วแตะ “− จ่ายออกใหม่”",
+     "เลือกผลิตภัณฑ์ แอปจะเลือกล็อตที่หมดอายุเร็วที่สุดก่อน",
+     "เขียนจำนวน",
+     "เลือกเหตุผล: จ่ายให้ผู้ป่วย ใช้ภายใน หมดอายุ สูญหาย…",
+     "แตะ “บันทึก” สต็อกจะลดลงเอง"
+    ]
+   },
+   {
+    "t": "10. สีของวันหมดอายุ",
+    "e": [
+     "เขียว: เหลือมากกว่า 3 เดือนก่อนหมดอายุ ทุกอย่างปกติดี",
+     "ส้ม: เหลือ 3 เดือนหรือน้อยกว่า ใช้ล็อตนี้ก่อน",
+     "แดง: เหลือ 1 เดือนหรือน้อยกว่า รีบใช้",
+     "ดำ: หมดอายุแล้ว ห้ามจ่ายให้ผู้ป่วย บันทึกการจ่ายออกโดยเลือกเหตุผล “หมดอายุ”",
+     "แตะ “วันหมดอายุ” เพื่อดูทุกล็อตตามสี"
+    ]
+   },
+   {
+    "t": "11. เครื่องมือและแผนก",
+    "e": [
+     "แตะ “อุปกรณ์” แล้วแตะ “+ อุปกรณ์ใหม่”",
+     "เลือกแผนก เขียนชื่อเครื่อง สภาพของเครื่อง และวันซ่อมบำรุงครั้งถัดไป",
+     "ถ้าจะบันทึกงานที่ทำด้วยเครื่องนี้ ให้แตะ “+ หัตถการที่ทำ”",
+     "แผนกของคุณไม่มีในรายการใช่ไหม? เลือก “อื่น ๆ” แล้วเขียนชื่อแผนก เช่น จักษุ แผนกนี้จะอยู่ในรายการต่อไป",
+     "คุณยังเพิ่มแผนกของคุณได้ใน “ตั้งค่าและสำรองข้อมูล” ส่วน “แผนกของคลินิก”"
+    ]
+   },
+   {
+    "t": "12. ขอเบิกของ: ใบเบิก",
+    "e": [
+     "แตะ “ใบเบิก” แล้วแตะ “+ ใบเบิกใหม่”",
+     "เขียนวันที่ แผนก ชื่อของคุณ และผู้ที่คุณขอเบิก",
+     "ติ๊กผลิตภัณฑ์ที่ต้องการและเขียนจำนวน",
+     "ผลิตภัณฑ์ไม่มีในรายการใช่ไหม? แตะ “+ เพิ่มรายการอื่น” แล้วเขียนชื่อ",
+     "แตะ “บันทึก” ใบเบิกจะได้เลขที่",
+     "แตะ “📄 Word” “📕 PDF” หรือ “🖨 พิมพ์” แล้วให้ลงลายมือชื่อในใบเบิก"
+    ]
+   },
+   {
+    "t": "13. นับสต็อก: การตรวจนับ",
+    "e": [
+     "เดือนละครั้ง ให้นับของที่อยู่บนชั้น",
+     "แตะ “ตรวจนับสต็อก” แล้วแตะ “เริ่มตรวจนับสต็อก”",
+     "ถ้าจะนับบนกระดาษ ให้แตะ “พิมพ์ใบนับสต็อก”",
+     "เขียนจำนวนที่นับได้ของแต่ละล็อต แดง: ของขาด ส้ม: ของเกิน",
+     "เมื่อเสร็จ แตะ “ยืนยันการตรวจนับสต็อก” สต็อกจะถูกแก้ไข"
+    ]
+   },
+   {
+    "t": "14. เก็บรักษาข้อมูล: การสำรองข้อมูล",
+    "e": [
+     "ข้อมูลของคุณอยู่ในโทรศัพท์หรือคอมพิวเตอร์ ถ้าเครื่องหาย ข้อมูลก็หายด้วย",
+     "สัปดาห์ละครั้ง แตะ “ตั้งค่าและสำรองข้อมูล” แล้วแตะ “ดาวน์โหลดข้อมูลสำรอง”",
+     "ส่งไฟล์นี้ทาง WhatsApp หรืออีเมล หรือเก็บไว้ในแฟลชไดรฟ์ USB",
+     "ถ้าจะนำข้อมูลกลับมา ให้แตะ “กู้คืนข้อมูลสำรอง…” แล้วเลือกไฟล์"
+    ]
+   },
+   {
+    "t": "15. ดูรายงาน",
+    "e": [
+     "แตะ “รายงาน” ทุกอย่างคำนวณเองจากการรับเข้าและจ่ายออกของคุณ",
+     "เลือกรายงาน: การใช้ ของที่ได้รับ หรือรับเข้าและจ่ายออก",
+     "เลือกช่วงเวลา: สัปดาห์ เดือน ไตรมาส หรือปี",
+     "ถ้าจะดาวน์โหลด ให้แตะ “Excel” “📄 Word” หรือ “📕 PDF” ถ้าจะพิมพ์ ให้แตะ “🖨 พิมพ์”"
+    ]
+   },
+   {
+    "t": "16. หลัง 3 เดือน: แอปแนะนำการสั่งซื้อให้คุณ",
+    "e": [
+     "หลังบันทึกรับเข้าและจ่ายออกครบ 3 เดือน แอปจะรู้การใช้เฉลี่ยของคุณ",
+     "ใน “หน้าหลัก” การ์ด “การสั่งซื้อที่แอปแนะนำ” จะแสดงสิ่งที่ต้องสั่ง",
+     "แตะ “ดูคำแนะนำ” เพื่อตรวจจำนวน",
+     "แตะ “📝 สร้างใบเบิก” ใบเบิกจะถูกกรอกไว้แล้ว เปลี่ยนจำนวนได้ถ้าจำเป็น แล้วแตะ “บันทึก”"
+    ]
+   },
+   {
+    "t": "17. ข้อความ WhatsApp ถึงหัวหน้า",
+    "e": [
+     "ใน “หน้าหลัก” แตะ “สรุปสำหรับ WhatsApp”",
+     "ข้อความจะบอกผลิตภัณฑ์ที่หมดอายุ สต็อกที่ต่ำ และเครื่องมือที่เสีย",
+     "แตะ “เปิด WhatsApp” แล้วส่งข้อความ"
+    ]
+   },
+   {
+    "t": "18. ชำระค่าสมัครใช้งาน",
+    "e": [
+     "30 วันแรกใช้ฟรี ด้านบนของหน้าจอจะแสดงจำนวนวันที่เหลือ",
+     "หลังจากนั้น ราคา 5 $ ต่อเดือน เป็นเวลา 6 เดือน แล้วเป็น 10 $ ต่อเดือน",
+     "จ่ายหลายเดือนครั้งเดียวจะถูกกว่า: 3 เดือน 27 $, 6 เดือน 48 $, 12 เดือน 84 $, 2 ปี 156 $, 4 ปี 288 $, 5 ปี 300 $",
+     "แตะ “สมัครใช้งาน” แล้วเลือกระยะเวลา",
+     "จ่ายด้วย Airtel Money ไปที่หมายเลข +243 999 870 833",
+     "ส่งเลขที่รายการที่ได้รับทาง SMS ผ่าน WhatsApp แล้วคุณจะได้รับรหัส",
+     "เขียนรหัสนี้ใน “รหัสเปิดใช้งาน” แล้วแตะ “เปิดใช้งาน” รหัสใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต",
+     "ถ้าการสมัครใช้งานสิ้นสุด ข้อมูลของคุณยังอยู่ คุณยังดูและสำรองข้อมูลได้เสมอ"
+    ]
+   },
+   {
+    "t": "19. เมื่อมีปัญหา",
+    "e": [
+     "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
+     "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
+     "ต้องการความช่วยเหลือ? ส่งข้อความทาง WhatsApp ไปที่ +243 999 870 833"
+    ]
+   }
+  ]
+ },
+ "bn": {
+  "titre": "সহজ গাইড",
+  "intro": "এই গাইডে ধাপে ধাপে বোঝানো হয়েছে কীভাবে Stock Clinique RDC ব্যবহার করবেন। একবারে একটি অংশ পড়ুন এবং ধাপগুলো ক্রম অনুযায়ী করুন। “ ” চিহ্নের ভেতরের শব্দগুলো চাপার বোতামে লেখা থাকে। (AI দিয়ে অনুবাদ করা, মাতৃভাষীদের দিয়ে যাচাই করাতে হবে।)",
+  "sections": [
+   {
+    "t": "1. যে শব্দগুলো জানা দরকার",
+    "e": [
+     "চাপা: আঙুল দিয়ে স্ক্রিনে চাপ দেওয়া। কম্পিউটারে: মাউস দিয়ে ক্লিক করা।",
+     "আইটেম: ক্লিনিকের একটি পণ্য। যেমন একটি ওষুধ, একটি রিএজেন্ট বা গ্লাভস।",
+     "স্টক: ক্লিনিকে একটি আইটেমের যতটুকু বাকি আছে।",
+     "স্টক ইন: ক্লিনিকে আসা একটি পণ্য।",
+     "স্টক আউট: স্টক থেকে বেরিয়ে যাওয়া একটি পণ্য (রোগীকে দেওয়া, ব্যবহার করা, হারানো বা মেয়াদোত্তীর্ণ)।",
+     "ব্যাচ: যে বাক্সগুলোর নম্বর একই এবং মেয়াদ শেষের তারিখও একই।",
+     "মেয়াদ শেষের তারিখ: এই তারিখের পর পণ্যটি আর ব্যবহার করা যাবে না।",
+     "চাহিদাপত্র: পণ্য চাওয়ার একটি কাগজ।"
+    ]
+   },
+   {
+    "t": "2. প্রতিদিন: 4টি সহজ কাজ",
+    "e": [
+     "সকালে “ড্যাশবোর্ড” খুলুন এবং লাল রঙে কী আছে দেখুন।",
+     "কোনো পণ্য এসেছে? সাথে সাথে একটি স্টক ইন করুন।",
+     "কোনো পণ্য বেরিয়েছে? সাথে সাথে একটি স্টক আউট করুন।",
+     "সপ্তাহে একবার একটি ব্যাকআপ নিন (অংশ 14)।"
+    ]
+   },
+   {
+    "t": "3. প্রথমবার: আপনার অ্যাকাউন্ট তৈরি করুন",
+    "e": [
+     "অ্যাপটি খুলুন।",
+     "একটি ব্যবহারকারীর নাম লিখুন। উদাহরণ: pharmacy।",
+     "একটি পাসওয়ার্ড লিখুন, তারপর আরেকবার লিখুন।",
+     "“অ্যাকাউন্ট তৈরি করুন” চাপুন।",
+     "পাসওয়ার্ডটি একটি কাগজে লিখে কাগজটি নিরাপদ জায়গায় রাখুন।"
+    ]
+   },
+   {
+    "t": "4. অন্য দিনগুলোতে: অ্যাপে ঢোকা",
+    "e": [
+     "আপনার ব্যবহারকারীর নাম ও পাসওয়ার্ড লিখুন।",
+     "“সাইন ইন” চাপুন।",
+     "চলে যাওয়ার সময় ওপরের তালা 🔒 চাপুন। অ্যাপটি বন্ধ হয়ে যায়।",
+     "30 মিনিট কেউ ব্যবহার না করলে এটি নিজে নিজে বন্ধ হয়ে যায়।"
+    ]
+   },
+   {
+    "t": "5. অ্যাপ খোলা, শেয়ার করা ও ইনস্টল করা",
+    "e": [
+     "কম্পিউটারে সবচেয়ে সহজ: StockClinique-RDC.html ফাইলটি ডাবল-ক্লিক করে খুলুন। এটি আপনার ব্রাউজারে (Chrome, Edge, Firefox বা Safari) খোলে এবং ইন্টারনেট ছাড়াই চলে।",
+     "কাউকে অ্যাপটি দিতে: এই ফাইলটি WhatsApp বা ই-মেইলে পাঠান। তিনি ফাইলটি নিজের কম্পিউটারে সংরক্ষণ করে ডাবল-ক্লিক করে খুলবেন।",
+     "ফোনে বরং WhatsApp বা ই-মেইলে পাওয়া অ্যাপের লিংকটি খুলুন, তারপর নিচের মতো ইনস্টল করুন।",
+     "প্রতিটি ডিভাইস নিজের ডেটা রাখে। অন্য ডিভাইসে নিতে ব্যাকআপ ব্যবহার করুন (নিচে দেখুন)।",
+     "Android ফোন বা কম্পিউটার: ওপরে “📲 ইনস্টল” চাপুন, তারপর সম্মতি দিন।",
+     "iPhone: অ্যাপটি Safari-তে খুলুন। শেয়ার বোতাম চাপুন, তারপর “হোম স্ক্রিনে যোগ করুন”।",
+     "স্ক্রিনে একটি আইকন দেখা যাবে। অ্যাপ খুলতে সেটি চাপুন।",
+     "এরপর অ্যাপটি ইন্টারনেট ছাড়াও চলে।"
+    ]
+   },
+   {
+    "t": "6. ভাষা বদলানো",
+    "e": [
+     "স্ক্রিনের ওপরে ভাষার তালিকা চাপুন।",
+     "29টি ভাষার মধ্য থেকে আপনার ভাষা বেছে নিন: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو।",
+     "পুরো স্ক্রিনের ভাষা বদলে যায়।"
+    ]
+   },
+   {
+    "t": "7. আপনার পণ্য যোগ করা",
+    "e": [
+     "“আইটেম ও স্টক” চাপুন, তারপর “+ আইটেম”।",
+     "পণ্যের নাম ও একক (বাক্স, বোতল, ট্যাবলেট…) লিখুন।",
+     "সতর্কতার সীমা লিখুন: সবচেয়ে কম যতটুকু রাখতে হবে। এর নিচে নামলে অ্যাপ আপনাকে জানায়।",
+     "“সংরক্ষণ করুন” চাপুন।",
+     "ল্যাবরেটরির পুরো তালিকা একবারে যোগ করতে: “সেটিংস ও ব্যাকআপ”, তারপর “ল্যাবরেটরির তালিকা যোগ করুন”।"
+    ]
+   },
+   {
+    "t": "8. পণ্য এসেছে: স্টক ইন করুন",
+    "e": [
+     "“স্টক ইন” চাপুন, তারপর “+ নতুন স্টক ইন”।",
+     "পণ্যটি বেছে নিন।",
+     "ব্যাচ নম্বর, তৈরির তারিখ ও মেয়াদ শেষের তারিখ লিখুন। এগুলো বাক্সের গায়ে লেখা থাকে।",
+     "প্রাপ্ত পরিমাণ লিখুন।",
+     "“সংরক্ষণ করুন” চাপুন। স্টক নিজে নিজে বেড়ে যায়।"
+    ]
+   },
+   {
+    "t": "9. পণ্য বেরিয়েছে: স্টক আউট করুন",
+    "e": [
+     "“স্টক আউট” চাপুন, তারপর “− নতুন স্টক আউট”।",
+     "পণ্যটি বেছে নিন। অ্যাপ আগে সেই ব্যাচটি নেয় যার মেয়াদ সবার আগে শেষ হবে।",
+     "পরিমাণ লিখুন।",
+     "কারণ বেছে নিন: রোগীকে দেওয়া, ভেতরের ব্যবহার, মেয়াদোত্তীর্ণ, হারানো…",
+     "“সংরক্ষণ করুন” চাপুন। স্টক নিজে নিজে কমে যায়।"
+    ]
+   },
+   {
+    "t": "10. তারিখের রং",
+    "e": [
+     "সবুজ: মেয়াদ শেষ হতে 3 মাসের বেশি বাকি। সব ঠিক আছে।",
+     "কমলা: 3 মাস বা কম। এই ব্যাচটি আগে ব্যবহার করুন।",
+     "লাল: 1 মাস বা কম। তাড়াতাড়ি ব্যবহার করুন।",
+     "কালো: মেয়াদোত্তীর্ণ। এটি দেবেন না। “মেয়াদোত্তীর্ণ” কারণ দিয়ে একটি স্টক আউট করুন।",
+     "রং অনুযায়ী সব ব্যাচ দেখতে “মেয়াদ” চাপুন।"
+    ]
+   },
+   {
+    "t": "11. যন্ত্র ও বিভাগ",
+    "e": [
+     "“যন্ত্রপাতি” চাপুন, তারপর “+ নতুন যন্ত্রপাতি”।",
+     "বিভাগ বেছে নিন। যন্ত্রের নাম, এর অবস্থা এবং পরবর্তী রক্ষণাবেক্ষণের তারিখ লিখুন।",
+     "যন্ত্রটি দিয়ে করা কাজ লিখতে “+ সম্পন্ন কাজ” চাপুন।",
+     "আপনার বিভাগ তালিকায় নেই? “অন্যান্য” বেছে নিন এবং এর নাম লিখুন, যেমন চক্ষু বিভাগ। এটি তালিকায় থেকে যাবে।",
+     "“সেটিংস ও ব্যাকআপ”-এর “ক্লিনিকের বিভাগ” অংশেও আপনার বিভাগগুলো যোগ করতে পারেন।"
+    ]
+   },
+   {
+    "t": "12. পণ্য চাওয়া: চাহিদাপত্র",
+    "e": [
+     "“চাহিদাপত্র” চাপুন, তারপর “+ নতুন চাহিদাপত্র”।",
+     "তারিখ, বিভাগ, আপনার নাম এবং যাঁর কাছে চাইছেন তাঁর নাম লিখুন।",
+     "যে পণ্যগুলো দরকার সেগুলোতে টিক দিন এবং পরিমাণ লিখুন।",
+     "কোনো পণ্য তালিকায় নেই? “+ আরেকটি আইটেম যোগ করুন” চাপুন এবং এর নাম লিখুন।",
+     "“সংরক্ষণ করুন” চাপুন। চাহিদাপত্রটি একটি নম্বর পায়।",
+     "“📄 Word”, “📕 PDF” বা “🖨 প্রিন্ট” চাপুন, তারপর কাগজে স্বাক্ষর করিয়ে নিন।"
+    ]
+   },
+   {
+    "t": "13. স্টক গোনা: স্টক গণনা",
+    "e": [
+     "মাসে একবার তাকে যা আছে তা গুনুন।",
+     "“স্টক গণনা” চাপুন, তারপর “স্টক গণনা শুরু করুন”।",
+     "কাগজে গুনতে “গণনার শিট প্রিন্ট করুন” চাপুন।",
+     "প্রতিটি ব্যাচের পাওয়া পরিমাণ লিখুন। লাল: কম আছে। কমলা: বেশি আছে।",
+     "শেষে “স্টক গণনা নিশ্চিত করুন” চাপুন। স্টক ঠিক করা হয়।"
+    ]
+   },
+   {
+    "t": "14. আপনার ডেটা রক্ষা করা: ব্যাকআপ",
+    "e": [
+     "আপনার ডেটা ফোনে বা কম্পিউটারে থাকে। ডিভাইসটি হারালে ডেটাও হারিয়ে যায়।",
+     "সপ্তাহে একবার “সেটিংস ও ব্যাকআপ” চাপুন, তারপর “ব্যাকআপ ডাউনলোড করুন”।",
+     "এই ফাইলটি WhatsApp বা ই-মেইলে পাঠান, অথবা একটি USB স্টিকে রাখুন।",
+     "ডেটা ফিরিয়ে আনতে “ব্যাকআপ পুনরুদ্ধার করুন…” চাপুন এবং ফাইলটি বেছে নিন।"
+    ]
+   },
+   {
+    "t": "15. রিপোর্ট দেখা",
+    "e": [
+     "“রিপোর্ট” চাপুন। আপনার স্টক ইন ও স্টক আউট থেকে সব নিজে নিজে হিসাব হয়।",
+     "রিপোর্ট বেছে নিন: ব্যবহার, প্রাপ্ত স্টক ইন, অথবা স্টক ইন ও আউট।",
+     "সময়কাল বেছে নিন: সপ্তাহ, মাস, ত্রৈমাসিক বা বছর।",
+     "ডাউনলোড করতে “Excel”, “📄 Word” বা “📕 PDF” চাপুন। প্রিন্ট করতে “🖨 প্রিন্ট” চাপুন।"
+    ]
+   },
+   {
+    "t": "16. 3 মাস পর: অ্যাপ আপনার অর্ডার প্রস্তাব করে",
+    "e": [
+     "3 মাস স্টক ইন ও স্টক আউটের পর অ্যাপ আপনার গড় ব্যবহার জেনে যায়।",
+     "“ড্যাশবোর্ড”-এ “অ্যাপের প্রস্তাবিত অর্ডার” কার্ডটি দেখায় কী অর্ডার করতে হবে।",
+     "পরিমাণ যাচাই করতে “প্রস্তাব দেখুন” চাপুন।",
+     "“📝 চাহিদাপত্র তৈরি করুন” চাপুন। কাগজটি আগে থেকেই পূরণ করা থাকে। দরকার হলে পরিমাণ বদলান, তারপর “সংরক্ষণ করুন” চাপুন।"
+    ]
+   },
+   {
+    "t": "17. দায়িত্বপ্রাপ্ত ব্যক্তির জন্য WhatsApp বার্তা",
+    "e": [
+     "“ড্যাশবোর্ড”-এ “WhatsApp সারসংক্ষেপ” চাপুন।",
+     "বার্তাটিতে মেয়াদোত্তীর্ণ পণ্য, কম স্টক এবং নষ্ট যন্ত্রের কথা থাকে।",
+     "“WhatsApp খুলুন” চাপুন এবং বার্তাটি পাঠান।"
+    ]
+   },
+   {
+    "t": "18. সাবস্ক্রিপশনের টাকা দেওয়া",
+    "e": [
+     "প্রথম 30 দিন বিনামূল্যে। স্ক্রিনের ওপরে কত দিন বাকি তা দেখায়।",
+     "এরপর 6 মাস প্রতি মাসে 5 $, তারপর প্রতি মাসে 10 $।",
+     "কয়েক মাসের টাকা একসাথে দিলে খরচ কম: 3 মাস 27 $, 6 মাস 48 $, 12 মাস 84 $, 2 বছর 156 $, 4 বছর 288 $, 5 বছর 300 $।",
+     "“সাবস্ক্রাইব করুন” চাপুন এবং সময়কাল বেছে নিন।",
+     "Airtel Money দিয়ে +243 999 870 833 নম্বরে টাকা পাঠান।",
+     "SMS-এ পাওয়া লেনদেন নম্বরটি WhatsApp-এ পাঠান। আপনি একটি কোড পাবেন।",
+     "এই কোডটি “অ্যাক্টিভেশন কোড”-এ লিখুন, তারপর “চালু করুন” চাপুন। কোডটি ইন্টারনেট ছাড়াই কাজ করে।",
+     "সাবস্ক্রিপশন শেষ হলেও আপনার ডেটা থেকে যায়। আপনি সবসময় সেগুলো দেখতে ও ব্যাকআপ নিতে পারবেন।"
+    ]
+   },
+   {
+    "t": "19. সমস্যা হলে",
+    "e": [
+     "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
+     "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
+     "সাহায্য দরকার? WhatsApp-এ +243 999 870 833 নম্বরে লিখুন।"
+    ]
+   }
+  ]
+ },
+ "ur": {
+  "titre": "آسان گائیڈ",
+  "intro": "یہ گائیڈ قدم بہ قدم بتاتی ہے کہ Stock Clinique RDC کیسے استعمال کریں۔ ایک وقت میں ایک حصہ پڑھیں اور قدم ترتیب سے کریں۔ «» کے اندر لکھے الفاظ ان بٹنوں پر لکھے ہوتے ہیں جنہیں دبانا ہے۔ (AI ترجمہ، اہلِ زبان کو اس کا جائزہ لینا ہے۔)",
+  "sections": [
+   {
+    "t": "1. جاننے کے لیے الفاظ",
+    "e": [
+     "دبانا: انگلی سے اسکرین کو چھونا۔ کمپیوٹر پر: ماؤس سے کلک کرنا۔",
+     "چیز: کلینک کی کوئی پروڈکٹ۔ مثلاً دوا، ری ایجنٹ یا دستانے۔",
+     "اسٹاک: کسی چیز کی وہ مقدار جو کلینک میں باقی ہے۔",
+     "آمد: کوئی پروڈکٹ جو کلینک میں آتی ہے۔",
+     "اخراج: کوئی پروڈکٹ جو اسٹاک سے نکلتی ہے (مریض کو دی گئی، استعمال ہوئی، گم ہوئی یا میعاد ختم ہوئی)۔",
+     "بیچ: وہ ڈبے جن کا نمبر اور میعاد ختم ہونے کی تاریخ ایک ہی ہو۔",
+     "میعاد ختم ہونے کی تاریخ: اس تاریخ کے بعد پروڈکٹ استعمال نہیں کرنی چاہیے۔",
+     "طلب نامہ: پروڈکٹس مانگنے کا ایک کاغذ۔"
+    ]
+   },
+   {
+    "t": "2. ہر روز: 4 آسان کام",
+    "e": [
+     "صبح « ڈیش بورڈ » کھولیں اور دیکھیں کیا سرخ ہے۔",
+     "کوئی پروڈکٹ آئی ہے؟ فوراً آمد درج کریں۔",
+     "کوئی پروڈکٹ نکلی ہے؟ فوراً اخراج درج کریں۔",
+     "ہفتے میں ایک بار بیک اپ بنائیں (حصہ 14)۔"
+    ]
+   },
+   {
+    "t": "3. پہلی بار: اپنا اکاؤنٹ بنائیں",
+    "e": [
+     "ایپ کھولیں۔",
+     "یوزر نیم لکھیں۔ مثال: pharmacie۔",
+     "پاس ورڈ لکھیں، پھر دوسری بار لکھیں۔",
+     "« اکاؤنٹ بنائیں » دبائیں۔",
+     "پاس ورڈ کاغذ پر لکھ لیں اور یہ کاغذ کسی محفوظ جگہ رکھیں۔"
+    ]
+   },
+   {
+    "t": "4. باقی دنوں میں: ایپ میں داخل ہوں",
+    "e": [
+     "اپنا یوزر نیم اور پاس ورڈ لکھیں۔",
+     "« لاگ اِن کریں » دبائیں۔",
+     "جاتے وقت اوپر تالا 🔒 دبائیں۔ ایپ بند ہو جاتی ہے۔",
+     "اگر 30 منٹ تک کوئی استعمال نہ کرے تو یہ خود بند ہو جاتی ہے۔"
+    ]
+   },
+   {
+    "t": "5. ایپ کھولیں، شیئر کریں اور انسٹال کریں",
+    "e": [
+     "کمپیوٹر پر سب سے آسان: فائل StockClinique-RDC.html پر ڈبل کلک کر کے کھولیں۔ یہ آپ کے براؤزر (Chrome، Edge، Firefox یا Safari) میں کھلتی ہے اور انٹرنیٹ کے بغیر چلتی ہے۔",
+     "کسی کو ایپ دینے کے لیے: یہ فائل WhatsApp یا ای میل سے بھیجیں۔ وہ شخص اسے اپنے کمپیوٹر پر محفوظ کرے، پھر ڈبل کلک سے کھولے۔",
+     "فون پر، WhatsApp یا ای میل سے ملا ہوا ایپ کا لنک کھولیں، پھر نیچے بتائے گئے طریقے سے انسٹال کریں۔",
+     "ہر ڈیوائس اپنا ڈیٹا الگ رکھتی ہے۔ ڈیٹا کو دوسری ڈیوائس پر لے جانے کے لیے بیک اپ استعمال کریں (نیچے دیکھیں)۔",
+     "Android فون یا کمپیوٹر: اوپر « 📲 انسٹال کریں » دبائیں، پھر قبول کریں۔",
+     "iPhone: ایپ Safari میں کھولیں۔ شیئر بٹن دبائیں، پھر «ہوم اسکرین پر شامل کریں»۔",
+     "اسکرین پر ایک آئیکن نظر آئے گا۔ ایپ کھولنے کے لیے اسے دبائیں۔",
+     "اس کے بعد ایپ انٹرنیٹ کے بغیر بھی چلتی ہے۔"
+    ]
+   },
+   {
+    "t": "6. زبان تبدیل کریں",
+    "e": [
+     "اسکرین کے اوپر زبانوں کی فہرست دبائیں۔",
+     "29 زبانوں میں سے اپنی زبان منتخب کریں: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof, Kinyarwanda, العربية, Português, Deutsch, Italiano, Hausa, Yorùbá, Igbo, Pulaar, Twi, Kreyòl ayisyen, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو",
+     "پوری اسکرین کی زبان بدل جاتی ہے۔"
+    ]
+   },
+   {
+    "t": "7. اپنی پروڈکٹس شامل کریں",
+    "e": [
+     "« اشیاء اور اسٹاک » دبائیں، پھر « + چیز »۔",
+     "پروڈکٹ کا نام اور یونٹ لکھیں (ڈبہ، بوتل، گولی…)۔",
+     "الرٹ کی حد لکھیں: وہ سب سے کم مقدار جو رکھنی ہے۔ اس سے نیچے جانے پر ایپ آپ کو خبردار کرتی ہے۔",
+     "« محفوظ کریں » دبائیں۔",
+     "لیبارٹری کی پوری فہرست ایک ساتھ ڈالنے کے لیے: « ترتیبات اور بیک اپ »، پھر « لیبارٹری کی فہرست شامل کریں »۔"
+    ]
+   },
+   {
+    "t": "8. پروڈکٹ آئی ہے: آمد درج کریں",
+    "e": [
+     "« آمد » دبائیں، پھر « + نئی آمد »۔",
+     "پروڈکٹ منتخب کریں۔",
+     "بیچ نمبر، تیاری کی تاریخ اور میعاد ختم ہونے کی تاریخ لکھیں۔ یہ ڈبے پر لکھی ہوتی ہیں۔",
+     "وصول شدہ مقدار لکھیں۔",
+     "« محفوظ کریں » دبائیں۔ اسٹاک خود بخود بڑھ جاتا ہے۔"
+    ]
+   },
+   {
+    "t": "9. پروڈکٹ نکلی ہے: اخراج درج کریں",
+    "e": [
+     "« اخراج » دبائیں، پھر « − نیا اخراج »۔",
+     "پروڈکٹ منتخب کریں۔ ایپ پہلے وہ بیچ لیتی ہے جس کی میعاد سب سے پہلے ختم ہوتی ہے۔",
+     "مقدار لکھیں۔",
+     "وجہ منتخب کریں: مریض کو دی گئی، اندرونی استعمال، میعاد ختم، گم…",
+     "« محفوظ کریں » دبائیں۔ اسٹاک خود بخود کم ہو جاتا ہے۔"
+    ]
+   },
+   {
+    "t": "10. تاریخوں کے رنگ",
+    "e": [
+     "سبز: میعاد ختم ہونے میں 3 ماہ سے زیادہ۔ سب ٹھیک ہے۔",
+     "نارنجی: 3 ماہ یا کم۔ یہ بیچ پہلے استعمال کریں۔",
+     "سرخ: 1 ماہ یا کم۔ اسے جلدی استعمال کریں۔",
+     "سیاہ: میعاد ختم۔ اسے نہ دیں۔ وجہ « میعاد ختم » کے ساتھ اخراج درج کریں۔",
+     "رنگ کے لحاظ سے تمام بیچ دیکھنے کے لیے « میعاد ختم » دبائیں۔"
+    ]
+   },
+   {
+    "t": "11. مشینیں اور شعبے",
+    "e": [
+     "« آلات » دبائیں، پھر « + نیا آلہ »۔",
+     "شعبہ منتخب کریں۔ مشین کا نام، اس کی حالت اور اگلی دیکھ بھال کی تاریخ لکھیں۔",
+     "مشین سے کیا گیا کام درج کرنے کے لیے « + کیے گئے عمل » دبائیں۔",
+     "آپ کا شعبہ فہرست میں نہیں؟ « دیگر » منتخب کریں اور اس کا نام لکھیں، مثلاً امراضِ چشم۔ یہ فہرست میں رہے گا۔",
+     "آپ اپنے شعبے « ترتیبات اور بیک اپ » میں، حصہ « کلینک کے شعبے » میں بھی شامل کر سکتے ہیں۔"
+    ]
+   },
+   {
+    "t": "12. پروڈکٹس مانگیں: طلب نامہ",
+    "e": [
+     "« طلب نامے » دبائیں، پھر « + نیا طلب نامہ »۔",
+     "تاریخ، شعبہ، اپنا نام اور جس سے مانگ رہے ہیں اس کا نام لکھیں۔",
+     "جن پروڈکٹس کی ضرورت ہے ان پر نشان لگائیں اور مقدار لکھیں۔",
+     "کوئی پروڈکٹ فہرست میں نہیں؟ « + کوئی اور چیز شامل کریں » دبائیں اور اس کا نام لکھیں۔",
+     "« محفوظ کریں » دبائیں۔ طلب نامے کو ایک نمبر مل جاتا ہے۔",
+     "«📄 Word»، «📕 PDF» یا « 🖨 پرنٹ کریں » دبائیں، پھر کاغذ پر دستخط کروائیں۔"
+    ]
+   },
+   {
+    "t": "13. اسٹاک گنیں: انوینٹری",
+    "e": [
+     "مہینے میں ایک بار شیلفوں پر موجود چیزیں گنیں۔",
+     "« اسٹاک گنتی » دبائیں، پھر « گنتی شروع کریں »۔",
+     "کاغذ پر گننے کے لیے « گنتی شیٹ پرنٹ کریں » دبائیں۔",
+     "ہر بیچ کی ملی ہوئی مقدار لکھیں۔ سرخ: کم ہے۔ نارنجی: زیادہ ہے۔",
+     "آخر میں « گنتی منظور کریں » دبائیں۔ اسٹاک درست ہو جاتا ہے۔"
+    ]
+   },
+   {
+    "t": "14. اپنا ڈیٹا محفوظ رکھیں: بیک اپ",
+    "e": [
+     "آپ کا ڈیٹا فون یا کمپیوٹر میں ہے۔ اگر ڈیوائس گم ہو جائے تو ڈیٹا بھی گم ہو جاتا ہے۔",
+     "ہفتے میں ایک بار « ترتیبات اور بیک اپ » دبائیں، پھر « بیک اپ ڈاؤن لوڈ کریں »۔",
+     "یہ فائل WhatsApp یا ای میل پر بھیجیں، یا USB میں رکھیں۔",
+     "ڈیٹا واپس لانے کے لیے « بیک اپ بحال کریں… » دبائیں اور فائل منتخب کریں۔"
+    ]
+   },
+   {
+    "t": "15. رپورٹس دیکھیں",
+    "e": [
+     "« رپورٹس » دبائیں۔ سب کچھ آپ کی آمد اور اخراج سے خود بخود حساب ہوتا ہے۔",
+     "رپورٹ منتخب کریں: کھپت، وصول شدہ آمد، یا آمد اور اخراج۔",
+     "مدت منتخب کریں: ہفتہ، مہینہ، سہ ماہی یا سال۔",
+     "ڈاؤن لوڈ کرنے کے لیے «Excel»، «📄 Word» یا «📕 PDF» دبائیں۔ پرنٹ کرنے کے لیے « 🖨 پرنٹ کریں » دبائیں۔"
+    ]
+   },
+   {
+    "t": "16. 3 ماہ بعد: ایپ آپ کے آرڈرز تجویز کرتی ہے",
+    "e": [
+     "3 ماہ کی آمد اور اخراج کے بعد ایپ آپ کی اوسط کھپت جان لیتی ہے۔",
+     "« ڈیش بورڈ » پر « ایپ کی تجویز کردہ آرڈرز » کارڈ دکھاتا ہے کہ کیا منگوانا ہے۔",
+     "مقداریں چیک کرنے کے لیے « تجویز دیکھیں » دبائیں۔",
+     "« 📝 طلب نامہ بنائیں » دبائیں۔ کاغذ پہلے سے بھرا ہوا ہے۔ ضرورت ہو تو مقداریں بدلیں، پھر « محفوظ کریں » دبائیں۔"
+    ]
+   },
+   {
+    "t": "17. انچارج کے لیے WhatsApp پیغام",
+    "e": [
+     "« ڈیش بورڈ » پر « WhatsApp خلاصہ » دبائیں۔",
+     "پیغام میں میعاد ختم پروڈکٹس، کم اسٹاک اور خراب مشینیں ہوتی ہیں۔",
+     "« WhatsApp کھولیں » دبائیں اور پیغام بھیجیں۔"
+    ]
+   },
+   {
+    "t": "18. سبسکرپشن کی ادائیگی",
+    "e": [
+     "پہلے 30 دن مفت ہیں۔ اسکرین کے اوپر باقی دن نظر آتے ہیں۔",
+     "اس کے بعد 6 ماہ تک 5 $ ماہانہ، پھر 10 $ ماہانہ۔",
+     "کئی مہینوں کی ایک ساتھ ادائیگی سستی ہے: 3 ماہ 27 $، 6 ماہ 48 $، 12 ماہ 84 $، 2 سال 156 $، 4 سال 288 $، 5 سال 300 $۔",
+     "« سبسکرائب کریں » دبائیں اور مدت منتخب کریں۔",
+     "Airtel Money سے +243 999 870 833 پر ادائیگی کریں۔",
+     "SMS سے ملا ہوا ٹرانزیکشن نمبر WhatsApp پر بھیجیں۔ آپ کو ایک کوڈ ملے گا۔",
+     "یہ کوڈ « ایکٹیویشن کوڈ » میں لکھیں، پھر « فعال کریں » دبائیں۔ کوڈ انٹرنیٹ کے بغیر چلتا ہے۔",
+     "اگر سبسکرپشن ختم ہو جائے تو آپ کا ڈیٹا باقی رہتا ہے۔ آپ اسے ہمیشہ دیکھ اور بیک اپ کر سکتے ہیں۔"
+    ]
+   },
+   {
+    "t": "19. مسئلہ ہو تو",
+    "e": [
+     "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
+     "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",
+     "مدد چاہیے؟ WhatsApp پر +243 999 870 833 پر لکھیں۔"
     ]
    }
   ]

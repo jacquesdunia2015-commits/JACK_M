@@ -167,7 +167,7 @@ dialog.large{width:min(920px,96vw)}
 .formule.promo{border-color:color-mix(in srgb,var(--rdc-jaune) 70%,var(--line))}
 .moyen a.payer{display:inline-flex;margin:6px 8px 4px 0;font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}.moyen .sm{vertical-align:middle}
 .moyen.auto{border:2px solid #ffcc00;background:#fffbe6;margin-bottom:6px}.moyen.auto #btnAuto{font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}
-.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+.moyen[hidden]{display:none}.choixPays{display:block;margin:0 0 8px;max-width:320px}.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
 a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
 .rapTypes button{font-weight:600}.rapNav{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.rapNav b{min-width:9em;text-align:center}
@@ -184,6 +184,12 @@ table.rap td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .guide .sommaire{margin:10px 0}.guide .sommaire ol{margin:6px 0 0;padding-inline-start:22px;columns:2 260px}.guide .sommaire li{margin:3px 0;break-inside:avoid}
 button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri);text-decoration:underline;cursor:pointer;font:inherit;text-align:start}
 .guide .guideDl{margin:10px 0;border-left:5px solid var(--pri)}.guide .etape{scroll-margin-top:120px}
+.choixLangue{width:auto;min-width:220px;max-width:100%;font-size:16px;min-height:40px}
+[dir="rtl"] .guide .guideDl,[dir="rtl"] .pubUtilite{border-left:0;border-right:5px solid var(--pri)}
+.guideEntete{text-align:center;background:#fff;color:#13325b;border:1px solid var(--line);border-top:6px solid #f7d618;border-radius:12px;padding:12px 10px 10px;margin:0 0 12px}
+.guideEntete img{display:block;width:240px;max-width:80%;height:auto;margin:0 auto 6px}
+.guideContacts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.88em;color:#13325b}.guideContacts a{color:#0057b8}
+.guideApp{margin-top:8px;padding-top:8px;border-top:1px solid #dde6f2}.guideApp b{display:block;font-size:1.45em;color:#0057b8}.guideApp span{font-weight:600;color:#13325b}
 .guide h3{color:var(--pri)}.guide li{margin:5px 0}.guide .etape{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
 @media print{body.imprReq>*:not(#impression){display:none!important}body.imprReq #impression{display:block}#nomClinique{padding:0}}
 @media print{header.top,.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}main{padding:0}.card,.tw{border-color:#999}}
@@ -217,6 +223,7 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <script src="langues-ln.js"></script>
 <script src="guide.js"></script>
 <script src="langues-plus.js"></script>
+<script src="langues-monde.js"></script>
 <script src="abonnement.js"></script>
 <script src="app.js"></script>
 </body>

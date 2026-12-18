@@ -8,8 +8,12 @@ b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 s = open('index.html', encoding='utf-8').read()
 s = s.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace('<link rel="apple-touch-icon" href="icone-192.png">\n', '')
 s = s.replace('<link rel="icon" href="icone.svg" type="image/svg+xml">', '<link rel="icon" href="data:image/svg+xml;base64,' + b64('icone.svg') + '" type="image/svg+xml">')
-guide = {f'{l}.{x}': b64(f'guide/GUIDE-UTILISATION-{l}.{x}') for l in ['fr', 'en', 'sw', 'ln', 'lua', 'kg', 'es', 'hi', 'zh', 'bm', 'wo'] for x in ['pdf', 'docx']}
-for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'abonnement.js', 'app.js']:
+LANGUES_GUIDE = ['fr', 'en', 'sw', 'ln', 'lua', 'kg', 'es', 'hi', 'zh', 'bm', 'wo', 'rw', 'ar', 'pt', 'de', 'it', 'ha', 'yo', 'ig', 'ff', 'tw', 'ht', 'ja', 'ko', 'id', 'vi', 'th', 'bn', 'ur']
+# Word (petit) pour toutes les langues ; PDF seulement pour les langues de la région (sinon le fichier unique
+# dépasse 12 Mo). Les autres PDF s'ouvrent depuis le site quand il y a internet.
+PDF_INTEGRES = ['fr', 'en', 'sw', 'ln', 'lua', 'kg', 'rw']
+guide = {f'{l}.{x}': b64(f'guide/GUIDE-UTILISATION-{l}.{x}') for l in LANGUES_GUIDE for x in ['pdf', 'docx'] if x == 'docx' or l in PDF_INTEGRES}
+for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'langues-monde.js', 'abonnement.js', 'app.js']:
     a = f'<script src="{f}"></script>'
     assert a in s, a
     js = open(f, encoding='utf-8').read().replace('</script', '<\\/script')

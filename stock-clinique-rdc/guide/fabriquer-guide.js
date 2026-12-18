@@ -4,14 +4,23 @@
 // (polices nécessaires : Liberation Sans, Noto Sans Devanagari, Noto Sans CJK SC). Les .html sont ensuite supprimés.
 const fs = require("fs"), path = require("path");
 global.window = {};
-for (const f of ["langues.js", "langues-ln.js", "guide.js", "langues-plus.js", "abonnement.js"]) require(path.join(__dirname, "..", f));
+for (const f of ["langues.js", "langues-ln.js", "guide.js", "langues-plus.js", "langues-monde.js", "abonnement.js"]) require(path.join(__dirname, "..", f));
 const G = window.STOCK_GUIDE, ABO = window.STOCK_ABONNEMENT, D = window.STOCK_TRADUCTIONS;
-const LANGUES = [["fr", "Français"], ["en", "English"], ["sw", "Kiswahili"], ["ln", "Lingála"], ["lua", "Tshiluba"], ["kg", "Kikongo"], ["es", "Español"], ["hi", "हिन्दी"], ["zh", "中文"], ["bm", "Bamanankan"], ["wo", "Wolof"]];
-const POLICE = { hi: "'Noto Sans Devanagari','Liberation Sans',sans-serif", zh: "'Noto Sans CJK SC','Liberation Sans',sans-serif" };
+const LANGUES = [["fr", "Français"], ["en", "English"], ["sw", "Kiswahili"], ["ln", "Lingála"], ["lua", "Tshiluba"], ["kg", "Kikongo"], ["es", "Español"], ["hi", "हिन्दी"], ["zh", "中文"], ["bm", "Bamanankan"], ["wo", "Wolof"], ["rw", "Kinyarwanda"],
+  ["ar", "العربية"], ["pt", "Português"], ["de", "Deutsch"], ["it", "Italiano"], ["ha", "Hausa"], ["yo", "Yorùbá"], ["ig", "Igbo"], ["ff", "Pulaar"], ["tw", "Twi"], ["ht", "Kreyòl ayisyen"],
+  ["ja", "日本語"], ["ko", "한국어"], ["id", "Bahasa Indonesia"], ["vi", "Tiếng Việt"], ["th", "ไทย"], ["bn", "বাংলা"], ["ur", "اردو"]];
+const RTL = new Set(["ar", "ur"]);
+const POLICE = { hi: "'Noto Sans Devanagari','Liberation Sans',sans-serif", zh: "'Noto Sans CJK SC','Liberation Sans',sans-serif",
+  ja: "'Noto Sans CJK JP','Liberation Sans',sans-serif", ko: "'Noto Sans CJK KR','Liberation Sans',sans-serif", th: "'Noto Sans Thai','Liberation Sans',sans-serif",
+  bn: "'Noto Sans Bengali','Liberation Sans',sans-serif", ar: "'Noto Naskh Arabic','Liberation Sans',sans-serif", ur: "'Noto Nastaliq Urdu','Noto Naskh Arabic','Liberation Sans',sans-serif" };
 // Les émojis des boutons sont retirés des guides PDF et Word : ils y pèsent lourd (images en couleur).
 const sansEmoji = s => String(s).replace(/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]\uFE0F?|\uFE0F|\u200D) ?/gu, "");
 const esc = s => sansEmoji(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const NOM = "Stock Clinique RDC";
+const NOM = "Stock Clinique";
+// En-tête de chaque guide : logo officiel APSA, puis coordonnées de l'association (abonnement.js), puis nom de l'application
+const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "logo-apsa-complet.png")).toString("base64");
+const SITES = [ABO.site, ABO.siteProchain].filter(Boolean).map(u => u.replace(/^https:\/\//, ""));
+const contacts = l => [ABO.telephone && `${tr("Téléphone et WhatsApp", l)} : ${ABO.telephone}`, SITES.length && `${tr("Site web", l)} : ${SITES.join(" · ")}`, ABO.email && `${tr("E-mail", l)} : ${ABO.email}`].filter(Boolean);
 const tr = (fr, l) => l === "fr" ? fr : (D[fr] && D[fr][l]) || fr;
 // Libellés du tableau des prix (relecture par des locuteurs natifs conseillée)
 const L = {
@@ -26,33 +35,39 @@ const L = {
   zh: ["订阅价格", "套餐", "价格", "优惠", "每月", "免费试用 30 天。之后，1 个月订阅在前 6 个月为 5 $（推广价），之后所有医疗机构均为每月 10 $。", "原价", "应用由 APSA 开发 — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC"],
   bm: ["Abonnement sɔngɔ", "Formule", "Sɔngɔ", "Dɔgɔyali", "Kalo o kalo", "Tile 30 lajɛli fu. O kɔ, kalo 1 abonnement ye 5 $ ye kalo 6 fɔlɔw kɔnɔ (daminɛ sɔngɔ), o kɔ 10 $ kalo o kalo dɔgɔtɔrɔso bɛɛ ye.", "nɔ na", "Application dilanna APSA fɛ — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC"],
   wo: ["Njëgu abonnement", "Formule", "Njëg", "Wàññi", "Ci weer", "30 fan ngir jéem ci neen. Ba noppi, abonnement 1 weer mooy 5 $ ci 6 weer yu jëkk yi (njëgu tàmbali), ba noppi 10 $ ci weer ngir bépp bérébu fajukaay.", "ci barabu", "Application bi APSA moo ko def — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC"],
+  rw: ["Ibiciro by'ifatabuguzi", "Ifatabuguzi", "Igiciro", "Igabanywa", "Ku kwezi", "Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu mezi 6 ya mbere (igiciro cyo gutangiza), hanyuma 10 $ ku kwezi ku bigo nderabuzima byose.", "aho kuba", "Porogaramu yakozwe na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC (ubusemuzi bwa AI, buzasubirwamo)"],
 };
+// Libellés des langues ajoutées (traduction par IA, à faire relire)
+for (const [k] of LANGUES) if (!L[k]) L[k] = JSON.parse(fs.readFileSync(path.join(__dirname, "libelles", k + ".json"), "utf8"));
 const nb = n => String(n).replace(".", ",");
 const parMois = f => Math.round(f.prix / Math.round(f.jours / 30.5) * 100) / 100;
 const argent = n => (n % 1 ? n.toFixed(2) : String(n));
 function tableau(l, md) {
   const [t, cF, cP, cR, cM, intro, auLieu] = L[l];
-  const rows = ABO.formules.map(f => [tr(f.nom, l), `${f.prix} $` + (f.sansRemise ? ` (${auLieu} ${f.sansRemise} $)` : ""), f.remise ? `−${f.remise} %` : "—", `${l === "en" || l === "zh" || l === "hi" ? argent(parMois(f)) : nb(argent(parMois(f)))} $`]);
+  const rows = ABO.formules.map(f => [tr(f.nom, l), `${f.prix} $` + (f.sansRemise ? ` (${auLieu} ${f.sansRemise} $)` : ""), f.remise ? `−${f.remise} %` : "—", `${["en", "zh", "hi", "ja", "ko", "th", "bn", "ur", "ha", "yo", "ig", "tw"].includes(l) ? argent(parMois(f)) : nb(argent(parMois(f)))} $`]);
   if (md) return `\n### ${t}\n\n${intro}\n\n| ${cF} | ${cP} | ${cR} | ${cM} |\n|---|---|---|---|\n${rows.map(r => `| ${r.join(" | ")} |`).join("\n")}\n`;
   return `<h2>${esc(t)}</h2><p>${esc(intro)}</p><table><tr><th>${esc(cF)}</th><th>${esc(cP)}</th><th>${esc(cR)}</th><th>${esc(cM)}</th></tr>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`;
 }
-let md = `# ${NOM}\n\n${LANGUES.map(([k, n]) => `- [${n}](#${k})`).join("\n")}\n`;
+let md = `![APSA](../logo-apsa-complet.png)\n\n# ${NOM} — Guide d'utilisation\n\n${LANGUES.map(([k, n]) => `- [${n}](#${k})`).join("\n")}\n`;
 for (const [k, n] of LANGUES) {
   const g = G[k]; if (!g) throw new Error("guide absent : " + k);
-  const html = `<!DOCTYPE html><html lang="${k}"><head><meta charset="utf-8"><title>${esc(NOM)} — ${esc(g.titre)}</title><style>
+  const html = `<!DOCTYPE html><html lang="${k}"${RTL.has(k) ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><title>${esc(NOM)} — ${esc(g.titre)}</title><style>
 body{font-family:${POLICE[k] || "'Liberation Sans',Arial,sans-serif"};font-size:12pt;line-height:1.5}
 h1.cl{color:#0057b8;text-align:center;font-size:20pt;border-bottom:3pt solid #f7d618;padding-bottom:6pt;margin-bottom:2pt}
 .bande{height:4pt;background:#ce1021;margin:0 0 10pt}
 h1{font-size:16pt;color:#0057b8}h2{font-size:12.5pt;color:#003d82;margin:14pt 0 4pt}li{margin:4pt 0}
+body[dir=rtl],html[dir=rtl] body{direction:rtl}html[dir=rtl] th,html[dir=rtl] td{text-align:right}
 table{border-collapse:collapse;width:100%;margin:6pt 0 4pt}th,td{border:1px solid #9bb7d9;padding:4pt 6pt;text-align:left}th{background:#e8f2ff}
-.credit{text-align:center;color:#444;font-size:9.5pt}</style></head><body>
-<h1 class="cl">${esc(NOM)}</h1><div class="bande"></div>
+.credit{text-align:center;color:#444;font-size:9.5pt}.logo{text-align:center;margin:0 0 2pt}.contacts{text-align:center;color:#13325b;font-size:10pt;margin:0 0 8pt}.sous{font-size:13pt;color:#13325b}</style></head><body>
+<p class="logo"><img src="${LOGO}" width="250" height="96" alt="APSA"></p>
+<p class="contacts">${contacts(k).map(esc).join("<br>")}</p>
+<h1 class="cl">${esc(NOM)}<br><span class="sous">${esc(tr("Guide d'utilisation", k))}</span></h1><div class="bande"></div>
 <h1>${esc(g.titre)} (${esc(n)})</h1><p class="credit">${esc(L[k][7])}</p><p>${esc(g.intro)}</p>
 ${tableau(k)}
 ${g.sections.map(s => `<h2>${esc(s.t)}</h2><ol>${s.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol>`).join("")}
 </body></html>`;
   fs.writeFileSync(path.join(__dirname, `GUIDE-UTILISATION-${k}.html`), html);
-  md += `\n---\n\n<a id="${k}"></a>\n## ${g.titre} (${n})\n\n${L[k][7]}\n\n${g.intro}\n${tableau(k, true)}` + g.sections.map(s => `\n### ${s.t}\n\n${s.e.map((e, j) => `${j + 1}. ${e}`).join("\n")}\n`).join("");
+  md += `\n---\n\n<a id="${k}"></a>\n## ${g.titre} (${n})\n\n${contacts(k).join(" · ")}\n\n${L[k][7]}\n\n${g.intro}\n${tableau(k, true)}` + g.sections.map(s => `\n### ${s.t}\n\n${s.e.map((e, j) => `${j + 1}. ${e}`).join("\n")}\n`).join("");
 }
 fs.writeFileSync(path.join(__dirname, "GUIDE-UTILISATION.md"), md);
 console.log("ok", LANGUES.length);
