@@ -19,13 +19,21 @@ window.STOCK_ABONNEMENT = {
   graceJours: 7,            // jours d'utilisation encore permis après la fin
 
   devise: "USD",            // en RDC, les cliniques paient en dollars
-  /* Prix standard pour toutes les formations sanitaires (en dollars).
+  /* Prix standard pour toutes les formations sanitaires (en dollars), base 10 $ par mois.
+     3 mois : 10 % de réduction (30 $ → 27 $, soit 9 $ par mois).
      6 mois : 20 % de réduction (60 $ → 48 $, soit 8 $ par mois).
-     12 mois : 30 % de réduction (120 $ → 84 $, soit 7 $ par mois). */
+     12 mois : 30 % de réduction (120 $ → 84 $, soit 7 $ par mois).
+     2 ans : 35 % de réduction (240 $ → 156 $, soit 6,50 $ par mois).
+     4 ans : 40 % de réduction (480 $ → 288 $, soit 6 $ par mois).
+     5 ans : 50 % de réduction (600 $ → 300 $, soit 5 $ par mois). */
   formules: [
-    { nom: "1 mois",  jours: 31,  prix: 10 },
-    { nom: "6 mois",  jours: 183, prix: 48, sansRemise: 60,  remise: 20 },
-    { nom: "12 mois", jours: 366, prix: 84, sansRemise: 120, remise: 30 },
+    { nom: "1 mois",  jours: 31,   prix: 10 },
+    { nom: "3 mois",  jours: 92,   prix: 27,  sansRemise: 30,  remise: 10 },
+    { nom: "6 mois",  jours: 183,  prix: 48,  sansRemise: 60,  remise: 20 },
+    { nom: "12 mois", jours: 366,  prix: 84,  sansRemise: 120, remise: 30 },
+    { nom: "2 ans",   jours: 731,  prix: 156, sansRemise: 240, remise: 35 },
+    { nom: "4 ans",   jours: 1461, prix: 288, sansRemise: 480, remise: 40 },
+    { nom: "5 ans",   jours: 1826, prix: 300, sansRemise: 600, remise: 50 },
   ],
   /* Tarif de lancement : après l'essai gratuit, l'abonnement d'un mois coûte 5 $
      pendant les 6 premiers mois de chaque clinique, puis 10 $. */

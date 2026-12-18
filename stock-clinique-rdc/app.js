@@ -149,6 +149,8 @@ function changerLangue(l) {
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : 0; };
 const fmtN = n => enLocale(l => (Math.round(n * 100) / 100).toLocaleString(l, { maximumFractionDigits: 2 }));
+/* Montant en argent : 6,50 plutôt que 6,5 */
+const fmtArgent = n => enLocale(l => (Math.round(n * 100) / 100).toLocaleString(l, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }));
 function aujourdhui() {
   const t = new Date();
   return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
@@ -351,8 +353,8 @@ VUES.accueil = () => {
     <button data-act="nouvelleReq">📝 Réquisition</button>
     <button data-act="rapAller" data-id="conso">📊 Rapports</button>
     <button data-act="rapAller" data-id="prop">📝 Réquisition proposée</button>
-    <button data-act="aller" data-id="inventaire">📋 Inventaire</button>
-    <button data-act="resumeWa">💬 Résumé WhatsApp</button>
+    <button data-act="aller" data-id="inventaire">📋 ${T("Inventaire")}</button>
+    <button data-act="resumeWa">💬 ${T("Résumé WhatsApp")}</button>
   </div>
   <h3>À surveiller en priorité</h3>
   ${urg.length ? tableLots(urg, false) : `<div class="card empty">${T("Aucun lot n'expire dans les {n} prochains jours.", { n: D.reglages.joursOrange })}</div>`}
@@ -1915,7 +1917,7 @@ function formulesActuelles() {
 function detailFormule(f) {
   const parMois = f.prix && f.jours > 40 ? Math.round(f.prix / Math.round(f.jours / 30.5) * 100) / 100 : 0;
   if (f.lancement) return T("Tarif de lancement jusqu'au {d}, puis {p} {u} par mois", { d: fmtD(finLancement()), p: fmtN(f.prixStandard), u: ABO.devise });
-  if (f.remise && f.sansRemise) return T("au lieu de {a} {u} : {r} % de réduction, soit {m} {u} par mois", { a: fmtN(f.sansRemise), u: ABO.devise, r: f.remise, m: fmtN(parMois) });
+  if (f.remise && f.sansRemise) return T("au lieu de {a} {u} : {r} % de réduction, soit {m} {u} par mois", { a: fmtN(f.sansRemise), u: ABO.devise, r: f.remise, m: fmtArgent(parMois) });
   return f.prix && f.jours <= 40 ? T("Paiement chaque mois") : "";
 }
 function ouvrirAbonnement(motif) {

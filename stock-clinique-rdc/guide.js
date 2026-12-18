@@ -16,7 +16,7 @@ fr: {
       "iPhone : ouvrez l'adresse dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».",
       "Après l'installation, l'application marche même sans internet." ] },
     { t: "3. Choisir la langue", e: [
-      "En haut de l'écran, choisissez la langue : Français, Lingála, Kiswahili ou English." ] },
+      "En haut de l'écran, choisissez la langue : Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Toute l'application change de langue." ] },
     { t: "4. Ajouter les articles", e: [
       "Un article est un produit que la clinique garde : médicament, réactif, consommable, etc.",
       "Pour mettre toute la liste du laboratoire d'un coup : « Réglages & sauvegarde », puis « Ajouter la liste du laboratoire ».",
@@ -57,7 +57,7 @@ fr: {
     { t: "12. L'abonnement", e: [
       "Au début, l'application est gratuite pendant une période d'essai. Le haut de l'écran montre combien de jours il reste.",
       "Pour payer : touchez « S'abonner » (ou « Renouveler l'abonnement »), choisissez la formule, puis payez par M-Pesa, Orange Money ou Airtel Money.",
-      "Prix : 30 jours gratuits, puis 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois. 6 mois : 48 $ au lieu de 60 $ (−20 %). 12 mois : 84 $ au lieu de 120 $ (−30 %).",
+      "Prix : 30 jours gratuits, puis 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois. Avec réduction : 3 mois 27 $ (−10 %), 6 mois 48 $ (−20 %), 12 mois 84 $ (−30 %), 2 ans 156 $ (−35 %), 4 ans 288 $ (−40 %), 5 ans 300 $ (−50 %).",
       "Envoyez au fournisseur le numéro de transaction reçu par SMS (bouton WhatsApp). Il vous envoie un code d'activation.",
       "Collez ce code dans « Code d'activation » et touchez « Activer ». Le code marche même sans internet.",
       "Avant la fin, l'application vous prévient. Si l'abonnement se termine, vous avez encore quelques jours ; ensuite, on peut seulement regarder, imprimer et sauvegarder, jusqu'au renouvellement. Les données ne sont jamais effacées." ] },
@@ -71,6 +71,16 @@ fr: {
       "Choisissez « Toute la clinique (commande au dépôt) » pour commander au dépôt : le stock encore utilisable est déduit. Ou choisissez un service pour sa demande à la pharmacie.",
       "Touchez « 📝 Créer la réquisition » : le formulaire s'ouvre déjà rempli. Vérifiez et changez les quantités si besoin, puis « Enregistrer » ou « 🖨 Imprimer ».",
       "Chaque rapport se télécharge en « Excel », « 📄 Word » ou « 📕 PDF », ou s'imprime avec « 🖨 Imprimer »." ] },
+    { t: "14. L'inventaire (compter le stock)", e: [
+      "Une fois par mois (ou par trimestre), comptez ce qui est vraiment sur les étagères. Allez dans « Inventaire », puis « 📋 Commencer un inventaire ».",
+      "Pour compter sur papier : « 🖨 Imprimer la fiche de comptage ». Sinon, comptez directement avec le téléphone.",
+      "Pour chaque lot, écrivez la quantité trouvée. L'application montre tout de suite l'écart : « manquant » (rouge) ou « en trop » (orange). Le travail est gardé même si vous fermez l'application.",
+      "À la fin, touchez « ✓ Valider l'inventaire ». Le stock est corrigé et les écarts sont enregistrés dans « Sorties » avec le motif « Écart d'inventaire ».",
+      "Le compte rendu se trouve dans « Inventaires terminés » : imprimez-le ou téléchargez-le en PDF ou en Word." ] },
+    { t: "15. Résumé WhatsApp, maintenance et rappels", e: [
+      "Sur le « Tableau de bord », « 💬 Résumé WhatsApp » prépare un message avec les produits périmés, ceux qui expirent bientôt, les stocks bas et les appareils en panne. Corrigez-le si besoin, puis « Ouvrir WhatsApp » pour l'envoyer au responsable.",
+      "Écrivez la date de la prochaine maintenance de chaque appareil : le tableau de bord montre les maintenances en retard ou dans les 30 prochains jours.",
+      "Si aucune sauvegarde n'a été téléchargée depuis plus de 7 jours, un rappel apparaît sur le tableau de bord. Gardez la sauvegarde ailleurs (WhatsApp, clé USB, e-mail)." ] },
   ],
 },
 en: {
@@ -87,7 +97,7 @@ en: {
       "iPhone: open the address in Safari, tap the Share button, then « Add to Home Screen ».",
       "Once installed, the app works even without internet." ] },
     { t: "3. Choose the language", e: [
-      "At the top of the screen, choose the language: Français, Lingála, Kiswahili or English." ] },
+      "At the top of the screen, choose the language: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. The whole app changes language." ] },
     { t: "4. Add the items", e: [
       "An item is a product the clinic keeps: medicine, reagent, consumable, etc.",
       "To add the whole laboratory list at once: « Settings & backup », then « Add the laboratory list ».",
@@ -128,7 +138,7 @@ en: {
     { t: "12. The subscription", e: [
       "At first, the app is free for a trial period. The top of the screen shows how many days are left.",
       "To pay: tap « Subscribe » (or « Renew the subscription »), choose the plan, then pay by M-Pesa, Orange Money or Airtel Money.",
-      "Prices: 30 days free, then 5 $ a month for the first 6 months, then 10 $ a month. 6 months: 48 $ instead of 60 $ (−20 %). 12 months: 84 $ instead of 120 $ (−30 %).",
+      "Prices: 30 days free, then 5 $ a month for the first 6 months, then 10 $ a month. With a discount: 3 months 27 $ (−10 %), 6 months 48 $ (−20 %), 12 months 84 $ (−30 %), 2 years 156 $ (−35 %), 4 years 288 $ (−40 %), 5 years 300 $ (−50 %).",
       "Send the provider the transaction number received by SMS (WhatsApp button). They send you an activation code.",
       "Paste this code in « Activation code » and tap « Activate ». The code works even without internet.",
       "Before the end, the app warns you. If the subscription ends, you still have a few days; after that, you can only view, print and back up, until renewal. The data is never erased." ] },
@@ -142,6 +152,16 @@ en: {
       "Choose « Whole clinic (order from the depot) » to order from the depot: the stock still usable is subtracted. Or choose a department for its request to the pharmacy.",
       "Touch « 📝 Create the requisition »: the form opens already filled in. Check and change the quantities if needed, then « Save » or « 🖨 Print ».",
       "Each report can be downloaded in « Excel », « 📄 Word » or « 📕 PDF », or printed with « 🖨 Print »." ] },
+    { t: "14. Stock count (inventory)", e: [
+      "Once a month (or every quarter), count what is really on the shelves. Go to « Inventory », then « 📋 Start an inventory ».",
+      "To count on paper: « 🖨 Print the counting sheet ». Otherwise, count directly with the phone.",
+      "For each batch, type the quantity found. The app shows the difference at once: « missing » (red) or « extra » (orange). Your work is kept even if you close the app.",
+      "At the end, tap « ✓ Validate the inventory ». The stock is corrected and the differences are recorded in « Stock out » with the reason « Inventory difference ».",
+      "The report is in « Finished inventories »: print it or download it as PDF or Word." ] },
+    { t: "15. WhatsApp summary, maintenance and reminders", e: [
+      "On the « Dashboard », « 💬 WhatsApp summary » prepares a message with expired products, products expiring soon, low stock and broken devices. Correct it if needed, then « Open WhatsApp » to send it to the person in charge.",
+      "Enter the next maintenance date of each device: the dashboard shows maintenance that is late or due within 30 days.",
+      "If no backup has been downloaded for more than 7 days, a reminder appears on the dashboard. Keep the backup somewhere else (WhatsApp, USB stick, e-mail)." ] },
   ],
 },
 rw: {
@@ -228,7 +248,7 @@ sw: {
       "iPhone: fungua anwani kwenye Safari, gusa kitufe cha Kushiriki (Share), kisha « Add to Home Screen ».",
       "Baada ya kusakinisha, programu inafanya kazi hata bila intaneti." ] },
     { t: "3. Kuchagua lugha", e: [
-      "Juu ya skrini, chagua lugha: Français, Lingála, Kiswahili au English." ] },
+      "Juu ya skrini, chagua lugha: Français, English, Kiswahili, Lingála, Tshiluba, Kikongo, Español, हिन्दी, 中文, Bamanankan, Wolof. Programu yote inabadilika lugha." ] },
     { t: "4. Kuongeza bidhaa", e: [
       "Bidhaa ni kitu ambacho kliniki inahifadhi: dawa, kitendanishi, bidhaa ya matumizi, n.k.",
       "Kuongeza orodha yote ya maabara mara moja: « Mipangilio na nakala », kisha « Ongeza orodha ya maabara ».",
@@ -269,7 +289,7 @@ sw: {
     { t: "12. Usajili", e: [
       "Mwanzoni, programu ni bure kwa kipindi cha majaribio. Juu ya skrini inaonyesha siku zilizobaki.",
       "Kulipa: gusa « Jisajili » (au « Fanya upya usajili »), chagua mpango, kisha lipa kwa M-Pesa, Orange Money au Airtel Money.",
-      "Bei: siku 30 bure, kisha 5 $ kwa mwezi kwa miezi 6 ya kwanza, kisha 10 $ kwa mwezi. Miezi 6: 48 $ badala ya 60 $ (−20 %). Miezi 12: 84 $ badala ya 120 $ (−30 %).",
+      "Bei: siku 30 bure, kisha 5 $ kwa mwezi kwa miezi 6 ya kwanza, kisha 10 $ kwa mwezi. Kwa punguzo: miezi 3 27 $ (−10 %), miezi 6 48 $ (−20 %), miezi 12 84 $ (−30 %), miaka 2 156 $ (−35 %), miaka 4 288 $ (−40 %), miaka 5 300 $ (−50 %).",
       "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS (kitufe cha WhatsApp). Atakutumia msimbo wa kuwezesha.",
       "Bandika msimbo huo kwenye « Msimbo wa kuwezesha » na ugusa « Wezesha ». Msimbo unafanya kazi hata bila intaneti.",
       "Kabla ya mwisho, programu inakuonya. Usajili ukiisha, bado una siku chache; baada ya hapo, unaweza kuangalia, kuchapisha na kuhifadhi nakala tu, hadi usajili ufanywe upya. Data hazifutwi kamwe." ] },
@@ -283,6 +303,16 @@ sw: {
       "Chagua « Kliniki nzima (agizo kutoka bohari) » kuagiza kutoka bohari: akiba kinachoweza kutumika bado kinatolewa. Au chagua kitengo kwa ombi lake kwa famasia.",
       "Gusa « 📝 Tengeneza ombi »: fomu inafunguka ikiwa imejazwa. Kagua na ubadilishe kiasi ikiwa inahitajika, kisha « Hifadhi » au « 🖨 Chapisha ».",
       "Kila ripoti inaweza kupakuliwa kwa « Excel », « 📄 Word » au « 📕 PDF », au kuchapishwa kwa « 🖨 Chapisha »." ] },
+    { t: "14. Kuhesabu akiba (orodha ya mali)", e: [
+      "Mara moja kwa mwezi (au kila robo mwaka), hesabu kilicho kweli kwenye rafu. Nenda kwenye « Hesabu ya akiba », kisha « 📋 Anza kuhesabu akiba ».",
+      "Kuhesabu kwenye karatasi: « 🖨 Chapisha fomu ya kuhesabu ». Vinginevyo, hesabu moja kwa moja kwa simu.",
+      "Kwa kila kundi (lot), andika kiasi kilichopatikana. Programu inaonyesha tofauti mara moja: « kinachokosekana » (nyekundu) au « kilichozidi » (machungwa). Kazi yako inahifadhiwa hata ukifunga programu.",
+      "Mwishoni, gusa « ✓ Thibitisha hesabu ya akiba ». Akiba kinarekebishwa na tofauti zinarekodiwa kwenye « Zilizotoka » kwa sababu « Tofauti ya hesabu ya akiba ».",
+      "Ripoti iko kwenye « Hesabu zilizokamilika »: ichapishe au uipakue kwa PDF au Word." ] },
+    { t: "15. Muhtasari wa WhatsApp, matengenezo na vikumbusho", e: [
+      "Kwenye « Dashibodi », « 💬 Muhtasari wa WhatsApp » huandaa ujumbe wenye bidhaa zilizoisha muda, zinazokaribia kuisha, akiba kidogo na vifaa vilivyoharibika. Urekebishe ikiwa inahitajika, kisha « Fungua WhatsApp » kumtumia msimamizi.",
+      "Andika tarehe ya matengenezo yanayofuata ya kila kifaa: dashibodi inaonyesha matengenezo yaliyochelewa au ndani ya siku 30.",
+      "Ikiwa hakuna nakala iliyopakuliwa kwa zaidi ya siku 7, kikumbusho kinaonekana kwenye dashibodi. Weka nakala mahali pengine (WhatsApp, flash, barua pepe)." ] },
   ],
 },
 };

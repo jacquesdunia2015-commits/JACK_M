@@ -9,7 +9,7 @@ s = open('index.html', encoding='utf-8').read()
 s = s.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace('<link rel="apple-touch-icon" href="icone-192.png">\n', '')
 s = s.replace('<link rel="icon" href="icone.svg" type="image/svg+xml">', '<link rel="icon" href="data:image/svg+xml;base64,' + b64('icone.svg') + '" type="image/svg+xml">')
 guide = {'pdf': b64('guide/GUIDE-UTILISATION.pdf'), 'docx': b64('guide/GUIDE-UTILISATION.docx')}
-for f in ['langues.js', 'langues-ln.js', 'guide.js', 'abonnement.js', 'app.js']:
+for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'abonnement.js', 'app.js']:
     a = f'<script src="{f}"></script>'
     assert a in s, a
     js = open(f, encoding='utf-8').read().replace('</script', '<\\/script')

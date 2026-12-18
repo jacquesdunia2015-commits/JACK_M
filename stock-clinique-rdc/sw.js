@@ -1,8 +1,8 @@
 // Service worker de Stock Clinique : rend l'application installable et
 // utilisable HORS LIGNE. Les données restent dans le navigateur (localStorage),
 // jamais dans ce cache.
-const CACHE = "stock-clinique-rdc-v1";
-const FICHIERS = ["./", "./index.html", "./langues.js", "./langues-ln.js", "./guide.js", "./abonnement.js", "./app.js", "./guide/GUIDE-UTILISATION.pdf", "./guide/GUIDE-UTILISATION.docx", "./manifest.webmanifest", "./icone.svg", "./icone-192.png", "./icone-512.png", "./logo.png", "./logo-embleme.png"];
+const CACHE = "stock-clinique-rdc-v2";
+const FICHIERS = ["./", "./index.html", "./langues.js", "./langues-ln.js", "./guide.js", "./langues-plus.js", "./abonnement.js", "./app.js", "./guide/GUIDE-UTILISATION.pdf", "./guide/GUIDE-UTILISATION.docx", "./manifest.webmanifest", "./icone.svg", "./icone-192.png", "./icone-512.png", "./logo.png", "./logo-embleme.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FICHIERS.map(f => c.add(f)))).then(() => self.skipWaiting()));
