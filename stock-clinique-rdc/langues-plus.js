@@ -784,6 +784,334 @@ const ACCUEIL = {
 }
 };
 for (const k in ACCUEIL) { D[k] = D[k] || {}; for (const l in ACCUEIL[k]) D[k][l] = ACCUEIL[k][l]; }
+/* Logo de l'établissement (traductions faites par l'IA, à faire relire) */
+const LOGO_ETAB = {
+"Logo de l'établissement": {
+"en": "Facility logo",
+"sw": "Nembo ya kituo",
+"ln": "Logo ya ebongiseli",
+"lua": "Logo wa tshitupa tshia bujanyi",
+"kg": "Logo ya kisika ya lusansu",
+"es": "Logo del establecimiento",
+"hi": "संस्थान का लोगो",
+"zh": "机构标志",
+"bm": "Dɔgɔtɔrɔso taamasiyɛn",
+"wo": "Logo bu bérébu fajukaay bi"
+},
+"Le logo de votre clinique, hôpital ou centre de santé s'affiche en haut de l'application et sur les réquisitions, PDF et Word. Sans logo, c'est le nom de l'établissement qui s'affiche.": {
+"en": "The logo of your clinic, hospital or health centre appears at the top of the app and on requisitions, PDF and Word files. Without a logo, the facility's name is shown.",
+"sw": "Nembo ya kliniki, hospitali au kituo chako cha afya inaonekana juu ya programu na kwenye maombi, PDF na Word. Bila nembo, jina la kituo ndilo linaonekana.",
+"ln": "Logo ya clinique, lopitalo to centre de santé na yo emonanaka na likolo ya application mpe na ba réquisition, PDF mpe Word. Soki logo ezali te, nkombo ya ebongiseli nde emonanaka.",
+"lua": "Logo wa clinique, lupitalu anyi centre de santé webe udi umueneka kuulu kua application ne pa ma-réquisition, PDF ne Word. Padi kayi logo, dîna dia tshitupa ke didi dimueneka.",
+"kg": "Logo ya clinique, lupitalu to centre de santé na nge ke monana na zulu ya application mpi na ba réquisition, PDF mpi Word. Kana logo kele ve, zina ya kisika ke monana.",
+"es": "El logo de su clínica, hospital o centro de salud aparece arriba en la aplicación y en las requisiciones, PDF y Word. Sin logo, se muestra el nombre del establecimiento.",
+"hi": "आपके क्लिनिक, अस्पताल या स्वास्थ्य केंद्र का लोगो ऐप के ऊपर और माँग-पत्रों, PDF और Word पर दिखता है। लोगो न हो तो संस्थान का नाम दिखता है।",
+"zh": "您的诊所、医院或卫生中心的标志会显示在应用顶部以及领用申请、PDF 和 Word 文件上。没有标志时，显示机构名称。",
+"bm": "I ka dɔgɔtɔrɔso walima kɛnɛyaso taamasiyɛn bɛ ye porogaramu sanfɛ ani réquisition, PDF ani Word kan. Ni taamasiyɛn tɛ, dɔgɔtɔrɔso tɔgɔ de bɛ ye.",
+"wo": "Logo bu sa clinique, sa opitaal walla sa centre de santé dafay feeñ ci kaw application bi ak ci réquisition yi, PDF ak Word. Bu logo amul, tur bérébu fajukaay bi lay feeñ."
+},
+"📷 Choisir le logo": {
+"en": "📷 Choose the logo",
+"sw": "📷 Chagua nembo",
+"ln": "📷 Pona logo",
+"lua": "📷 Sungula logo",
+"kg": "📷 Sola logo",
+"es": "📷 Elegir el logo",
+"hi": "📷 लोगो चुनें",
+"zh": "📷 选择标志",
+"bm": "📷 Taamasiyɛn sugandi",
+"wo": "📷 Tànn logo bi"
+},
+"Retirer le logo": {
+"en": "Remove the logo",
+"sw": "Ondoa nembo",
+"ln": "Longola logo",
+"lua": "Umbusha logo",
+"kg": "Katula logo",
+"es": "Quitar el logo",
+"hi": "लोगो हटाएँ",
+"zh": "移除标志",
+"bm": "Taamasiyɛn bɔ",
+"wo": "Dindi logo bi"
+},
+"<b>Pas de logo ?</b> APSA vous en fait un gratuitement.": {
+"en": "<b>No logo?</b> APSA will make one for you for free.",
+"sw": "<b>Hakuna nembo?</b> APSA itakutengenezea moja bure.",
+"ln": "<b>Logo ezali te?</b> APSA ekosalela yo moko ofele.",
+"lua": "<b>Kuena ne logo?</b> APSA neikuenzele umue patupu.",
+"kg": "<b>Logo kele ve?</b> APSA ta salila nge mosi ya ofele.",
+"es": "<b>¿No tiene logo?</b> APSA le hace uno gratis.",
+"hi": "<b>लोगो नहीं है?</b> APSA आपके लिए मुफ़्त में बना देगा।",
+"zh": "<b>没有标志？</b> APSA 可以免费为您制作一个。",
+"bm": "<b>Taamasiyɛn tɛ i bolo wa?</b> APSA bɛ kelen dilan i ye fu.",
+"wo": "<b>Amuloo logo?</b> APSA dina la defal benn ci neen."
+},
+"💬 Demander un logo gratuit": {
+"en": "💬 Ask for a free logo",
+"sw": "💬 Omba nembo ya bure",
+"ln": "💬 Senga logo ya ofele",
+"lua": "💬 Lomba logo wa patupu",
+"kg": "💬 Lomba logo ya ofele",
+"es": "💬 Pedir un logo gratis",
+"hi": "💬 मुफ़्त लोगो माँगें",
+"zh": "💬 申请免费标志",
+"bm": "💬 Taamasiyɛn fu ɲini",
+"wo": "💬 Laaj logo bu neen"
+},
+"Retirer le logo de l'établissement ? Le nom de l'établissement s'affichera à sa place.": {
+"en": "Remove the facility logo? The facility's name will be shown instead.",
+"sw": "Ondoa nembo ya kituo? Jina la kituo litaonekana mahali pake.",
+"ln": "Longola logo ya ebongiseli? Nkombo ya ebongiseli ekomonana na esika na yango.",
+"lua": "Umbusha logo wa tshitupa? Dîna dia tshitupa nedimueneke pa muaba wende.",
+"kg": "Katula logo ya kisika? Zina ya kisika ta monana na kisika na yo.",
+"es": "¿Quitar el logo del establecimiento? Se mostrará el nombre del establecimiento en su lugar.",
+"hi": "संस्थान का लोगो हटाएँ? उसकी जगह संस्थान का नाम दिखेगा।",
+"zh": "移除机构标志？将改为显示机构名称。",
+"bm": "Dɔgɔtɔrɔso taamasiyɛn bɔ wa? Dɔgɔtɔrɔso tɔgɔ bɛna ye a nɔ na.",
+"wo": "Dindi logo bu bérébu fajukaay bi? Tur bérébu fajukaay bi dina feeñ ci béreb bi."
+},
+"Logo enregistré : il s'affiche en haut et sur les documents.": {
+"en": "Logo saved: it appears at the top and on documents.",
+"sw": "Nembo imehifadhiwa: inaonekana juu na kwenye nyaraka.",
+"ln": "Logo ebombami: emonanaka na likolo mpe na mikanda.",
+"lua": "Logo mulama: udi umueneka kuulu ne mu mikanda.",
+"kg": "Logo me bumbama: yo ke monana na zulu mpi na mikanda.",
+"es": "Logo guardado: aparece arriba y en los documentos.",
+"hi": "लोगो सहेजा गया: यह ऊपर और दस्तावेज़ों पर दिखता है।",
+"zh": "标志已保存：显示在顶部和文件上。",
+"bm": "Taamasiyɛn maralen don: a bɛ ye sanfɛ ani sɛbɛnw kan.",
+"wo": "Logo bi denc na: dafay feeñ ci kaw ak ci kayit yi."
+},
+"Logo retiré.": {
+"en": "Logo removed.",
+"sw": "Nembo imeondolewa.",
+"ln": "Logo elongolami.",
+"lua": "Logo mumbusha.",
+"kg": "Logo me katuka.",
+"es": "Logo quitado.",
+"hi": "लोगो हटाया गया।",
+"zh": "标志已移除。",
+"bm": "Taamasiyɛn bɔra.",
+"wo": "Logo bi dindi nañ ko."
+},
+"Choisissez une image (PNG ou JPEG).": {
+"en": "Choose an image (PNG or JPEG).",
+"sw": "Chagua picha (PNG au JPEG).",
+"ln": "Pona elilingi (PNG to JPEG).",
+"lua": "Sungula tshimfuanyi (PNG anyi JPEG).",
+"kg": "Sola kifwanisu (PNG to JPEG).",
+"es": "Elija una imagen (PNG o JPEG).",
+"hi": "एक चित्र चुनें (PNG या JPEG)।",
+"zh": "请选择一张图片（PNG 或 JPEG）。",
+"bm": "Ja dɔ sugandi (PNG walima JPEG).",
+"wo": "Tànnal nataal (PNG walla JPEG)."
+},
+"Image trop lourde (plus de 15 Mo).": {
+"en": "Image too large (over 15 MB).",
+"sw": "Picha ni kubwa mno (zaidi ya MB 15).",
+"ln": "Elilingi eleki monene (koleka 15 Mo).",
+"lua": "Tshimfuanyi tshinene bikole (kupita 15 Mo).",
+"kg": "Kifwanisu kele ya nene mingi (kuluta 15 Mo).",
+"es": "Imagen demasiado grande (más de 15 MB).",
+"hi": "चित्र बहुत बड़ा है (15 MB से अधिक)।",
+"zh": "图片太大（超过 15 MB）。",
+"bm": "Ja ka girin kojugu (ka tɛmɛ 15 Mo kan).",
+"wo": "Nataal bi dafa diis lool (ëpp 15 Mo)."
+},
+"Cette image n'a pas pu être lue. Essayez une autre image (PNG ou JPEG).": {
+"en": "This image could not be read. Try another image (PNG or JPEG).",
+"sw": "Picha hii haikuweza kusomwa. Jaribu picha nyingine (PNG au JPEG).",
+"ln": "Elilingi oyo ekoki kotangama te. Meka elilingi mosusu (PNG to JPEG).",
+"lua": "Tshimfuanyi etshi katshiena tshibala. Teta tshikuabo (PNG anyi JPEG).",
+"kg": "Kifwanisu yai me lenda ve kutangama. Meka kifwanisu ya nkaka (PNG to JPEG).",
+"es": "No se pudo leer esta imagen. Pruebe otra imagen (PNG o JPEG).",
+"hi": "यह चित्र पढ़ा नहीं जा सका। कोई दूसरा चित्र आज़माएँ (PNG या JPEG)।",
+"zh": "无法读取此图片。请换一张图片（PNG 或 JPEG）。",
+"bm": "Nin ja ma se ka kalan. Ja wɛrɛ kɔrɔbɔ (PNG walima JPEG).",
+"wo": "Nataal bii mënul a jàngu. Jéemal beneen nataal (PNG walla JPEG)."
+}
+};
+for (const k in LOGO_ETAB) { D[k] = D[k] || {}; for (const l in LOGO_ETAB[k]) D[k][l] = LOGO_ETAB[k][l]; }
+/* Publicité de l'écran d'ouverture (traductions faites par l'IA, à faire relire) */
+const PUB = {
+"La gestion simple du stock de votre clinique, même sans internet.": {
+"en": "Simple stock management for your clinic, even without internet.",
+"sw": "Usimamizi rahisi wa akiba ya kliniki yako, hata bila intaneti.",
+"ln": "Bokambi ya pete ya stock ya clinique na yo, ata soki internet ezali te.",
+"lua": "Bulombodi bupepele bua stock wa clinique webe, nansha kakuyi internet.",
+"kg": "Kutwadisa stock ya clinique na nge na mpasi ve, ata kana internet kele ve.",
+"es": "La gestión sencilla del stock de su clínica, incluso sin internet.",
+"hi": "आपके क्लिनिक के स्टॉक का आसान प्रबंधन, बिना इंटरनेट के भी।",
+"zh": "简单管理您诊所的库存，没有网络也能用。",
+"bm": "I ka dɔgɔtɔrɔso stock ɲɛnabɔli nɔgɔman, hali ni ɛntɛrinɛti tɛ.",
+"wo": "Saytu stock bu sa clinique ci yoon wu yomb, donte sax internet amul."
+},
+"Ce que fait Stock Clinique": {
+"en": "What Stock Clinique does",
+"sw": "Stock Clinique inafanya nini",
+"ln": "Oyo Stock Clinique esalaka",
+"lua": "Bidi Stock Clinique wenza",
+"kg": "Yina Stock Clinique ke sala",
+"es": "Lo que hace Stock Clinique",
+"hi": "Stock Clinique क्या करता है",
+"zh": "Stock Clinique 能做什么",
+"bm": "Stock Clinique bɛ min kɛ",
+"wo": "Li Stock Clinique di def"
+},
+"📦 Stock, entrées et sorties de chaque médicament, réactif et consommable": {
+"en": "📦 Stock, receipts and issues of every medicine, reagent and consumable",
+"sw": "📦 Akiba, kuingia na kutoka kwa kila dawa, kemikali na kifaa cha matumizi",
+"ln": "📦 Stock, biloko ekoti mpe ebimi ya nkisi nyonso, réactif mpe consommable",
+"lua": "📦 Stock, bintu bibuela ne bipatuka bia buanga buonso, réactif ne consommable",
+"kg": "📦 Stock, bima ke kota mpi ke basika ya nkisi yonso, réactif mpi consommable",
+"es": "📦 Stock, entradas y salidas de cada medicamento, reactivo y consumible",
+"hi": "📦 हर दवा, अभिकर्मक और उपभोग्य सामग्री का स्टॉक, आवक और जावक",
+"zh": "📦 每种药品、试剂和耗材的库存、入库和出库",
+"bm": "📦 Fura, réactif ani consommable bɛɛ stock, donni ani bɔli",
+"wo": "📦 Stock, li dugg ak li génn ci garab gu nekk, réactif ak consommable"
+},
+"⏰ Alertes avant la péremption et quand le stock est bas": {
+"en": "⏰ Alerts before expiry and when stock is low",
+"sw": "⏰ Arifa kabla ya kuisha muda na akiba ikiwa chini",
+"ln": "⏰ Bakebisi liboso ya péremption mpe soki stock ekiti",
+"lua": "⏰ Kudimuija kumpala kua péremption ne padi stock mukepele",
+"kg": "⏰ Kebisa na ntwala ya péremption mpi kana stock me kulumuka",
+"es": "⏰ Alertas antes del vencimiento y cuando el stock es bajo",
+"hi": "⏰ समाप्ति से पहले और स्टॉक कम होने पर चेतावनी",
+"zh": "⏰ 过期前和库存不足时提醒",
+"bm": "⏰ Lasɔmini sani waati ka tɛmɛ ani ni stock dɔgɔyara",
+"wo": "⏰ Artu balaa jamono jeex ak bu stock bi wàññikoo"
+},
+"🤖 Commandes et réquisitions proposées automatiquement": {
+"en": "🤖 Orders and requisitions suggested automatically",
+"sw": "🤖 Maagizo na maombi yanapendekezwa yenyewe",
+"ln": "🤖 Ba commande mpe ba réquisition epesami yango moko",
+"lua": "🤖 Malomba ne ma-réquisition aleja nkayawu",
+"kg": "🤖 Ba commande mpi ba réquisition ke pesama yo mosi",
+"es": "🤖 Pedidos y requisiciones propuestos automáticamente",
+"hi": "🤖 ऑर्डर और माँग-पत्र अपने आप सुझाए जाते हैं",
+"zh": "🤖 自动建议订货和领用申请",
+"bm": "🤖 Komandiw ani réquisitionw bɛ fɔ a yɛrɛ ma",
+"wo": "🤖 Commande ak réquisition yu ñu lay won ci seen bopp"
+},
+"🩺 Équipements et maintenance par service": {
+"en": "🩺 Equipment and maintenance by department",
+"sw": "🩺 Vifaa na matengenezo kwa kila idara",
+"ln": "🩺 Bisaleli mpe bobongisi na service moko moko",
+"lua": "🩺 Bintu bia mudimu ne dilongolola ku service ku service",
+"kg": "🩺 Bisalu mpi kuyidika na service mosi mosi",
+"es": "🩺 Equipos y mantenimiento por servicio",
+"hi": "🩺 विभाग के अनुसार उपकरण और रखरखाव",
+"zh": "🩺 按科室管理设备和维护",
+"bm": "🩺 Minɛnw ani u ladilanni service kelen kelen",
+"wo": "🩺 Jumtukaay yi ak seen defar ci service bu nekk"
+},
+"📊 Rapports PDF, Word et Excel en un clic": {
+"en": "📊 PDF, Word and Excel reports in one click",
+"sw": "📊 Ripoti za PDF, Word na Excel kwa mbofyo mmoja",
+"ln": "📊 Ba rapport PDF, Word mpe Excel na clic moko",
+"lua": "📊 Ma-rapport PDF, Word ne Excel ku clic umue",
+"kg": "📊 Ba rapport PDF, Word mpi Excel na clic mosi",
+"es": "📊 Informes PDF, Word y Excel en un clic",
+"hi": "📊 एक क्लिक में PDF, Word और Excel रिपोर्ट",
+"zh": "📊 一键生成 PDF、Word 和 Excel 报告",
+"bm": "📊 Rapɔri PDF, Word ani Excel digi kelen na",
+"wo": "📊 Rapport PDF, Word ak Excel ci benn clic"
+},
+"📶 Marche sans internet, sur téléphone et ordinateur, en 11 langues": {
+"en": "📶 Works without internet, on phone and computer, in 11 languages",
+"sw": "📶 Inafanya kazi bila intaneti, kwenye simu na kompyuta, kwa lugha 11",
+"ln": "📶 Esalaka ata internet ezali te, na téléphone mpe na ordinateur, na minoko 11",
+"lua": "📶 Wenza mudimu kakuyi internet, pa téléphone ne pa ordinateur, mu miakulu 11",
+"kg": "📶 Ke sala ata internet kele ve, na téléphone mpi na ordinateur, na bandinga 11",
+"es": "📶 Funciona sin internet, en teléfono y computadora, en 11 idiomas",
+"hi": "📶 बिना इंटरनेट, फ़ोन और कंप्यूटर पर, 11 भाषाओं में चलता है",
+"zh": "📶 无需网络，可在手机和电脑上使用，支持 11 种语言",
+"bm": "📶 A bɛ baara kɛ hali ni ɛntɛrinɛti tɛ, telefɔni ani ɔridinatɛri kan, kan 11 na",
+"wo": "📶 Dafay dox te internet amul, ci téléphone ak ordinateur, ci 11 làkk"
+},
+"Nom de votre clinique, hôpital ou centre de santé": {
+"en": "Name of your clinic, hospital or health centre",
+"sw": "Jina la kliniki, hospitali au kituo chako cha afya",
+"ln": "Nkombo ya clinique, lopitalo to centre de santé na yo",
+"lua": "Dîna dia clinique, lupitalu anyi centre de santé webe",
+"kg": "Zina ya clinique, lupitalu to centre de santé na nge",
+"es": "Nombre de su clínica, hospital o centro de salud",
+"hi": "आपके क्लिनिक, अस्पताल या स्वास्थ्य केंद्र का नाम",
+"zh": "您的诊所、医院或卫生中心名称",
+"bm": "I ka dɔgɔtɔrɔso walima kɛnɛyaso tɔgɔ",
+"wo": "Turu sa clinique, sa opitaal walla sa centre de santé"
+}
+};
+for (const k in PUB) { D[k] = D[k] || {}; for (const l in PUB[k]) D[k][l] = PUB[k][l]; }
+/* Guide d'utilisation (nom choisi par APSA ; traductions faites par l'IA, à faire relire) */
+const GUIDE_UTIL = {
+"📘 Guide d'utilisation": {
+"en": "📘 User guide",
+"sw": "📘 Mwongozo wa matumizi",
+"ln": "📘 Ndenge ya kosalela",
+"lua": "📘 Mukanda wa dilonga",
+"kg": "📘 Nzila ya kusadila",
+"es": "📘 Guía de uso",
+"hi": "📘 उपयोग गाइड",
+"zh": "📘 使用指南",
+"bm": "📘 Baarakɛcogo ɲɛfɔli",
+"wo": "📘 Guide jëfandikoo"
+},
+"📘 Lire le guide d'utilisation": {
+"en": "📘 Read the user guide",
+"sw": "📘 Soma mwongozo wa matumizi",
+"ln": "📘 Tanga ndenge ya kosalela",
+"lua": "📘 Bala mukanda wa dilonga",
+"kg": "📘 Tanga nzila ya kusadila",
+"es": "📘 Leer la guía de uso",
+"hi": "📘 उपयोग गाइड पढ़ें",
+"zh": "📘 阅读使用指南",
+"bm": "📘 Baarakɛcogo ɲɛfɔli kalan",
+"wo": "📘 Jàng guide jëfandikoo bi"
+},
+"Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran.": {
+"en": "The user guide explains every screen step by step. You can open it again at any time with the 📘 button at the top of the screen.",
+"sw": "Mwongozo wa matumizi unaeleza kila skrini hatua kwa hatua. Unaweza kuufungua tena wakati wowote kwa kitufe cha 📘 juu ya skrini.",
+"ln": "Ndenge ya kosalela elimboli écran nyonso etape na etape. Okoki kofungola yango lisusu ntango nyonso na bouton 📘 na likolo ya écran.",
+"lua": "Mukanda wa dilonga udi umvuija écran yonso tshitupa ne tshitupa. Udi mua kuwubulula kabidi tshikondo tshionso ne bouton 📘 kuulu kua écran.",
+"kg": "Nzila ya kusadila ke tendula écran yonso dyambu na dyambu. Nge lenda kangula yo diaka ntangu yonso na bouton 📘 na zulu ya écran.",
+"es": "La guía de uso explica cada pantalla paso a paso. Puede volver a abrirla en cualquier momento con el botón 📘 en la parte superior de la pantalla.",
+"hi": "उपयोग गाइड हर स्क्रीन को कदम-दर-कदम समझाती है। आप इसे कभी भी स्क्रीन के ऊपर 📘 बटन से फिर से खोल सकते हैं।",
+"zh": "使用指南会一步一步讲解每个界面。您可以随时点击屏幕上方的 📘 按钮再次打开。",
+"bm": "Baarakɛcogo ɲɛfɔli bɛ ɛkaran bɛɛ ɲɛfɔ kelen kelen. I bɛ se k'a da wuli tugun waati bɛɛ ni 📘 butɔn ye ɛkaran sanfɛ.",
+"wo": "Guide jëfandikoo bi dafay leeral écran bu nekk ndànk ndànk. Mën nga koo ubbi ci saa su la neexee ak bouton 📘 bi ci kaw écran bi."
+}
+};
+for (const k in GUIDE_UTIL) { D[k] = D[k] || {}; for (const l in GUIDE_UTIL[k]) D[k][l] = GUIDE_UTIL[k][l]; }
+/* Utilité de l'application (traductions faites par l'IA, à faire relire) */
+const UTILITE = {
+"À quoi sert Stock Clinique ?": {
+"en": "What is Stock Clinique for?",
+"sw": "Stock Clinique inasaidia nini?",
+"ln": "Stock Clinique esalisaka na nini?",
+"lua": "Stock Clinique udi wambuluisha bua tshinyi?",
+"kg": "Stock Clinique ke sadisa na inki?",
+"es": "¿Para qué sirve Stock Clinique?",
+"hi": "Stock Clinique किस काम आता है?",
+"zh": "Stock Clinique 有什么用？",
+"bm": "Stock Clinique nafa ye mun ye?",
+"wo": "Lan la Stock Clinique di jariñ?"
+},
+"Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander.": {
+"en": "It helps your clinic, hospital or health centre never run out of medicines or reagents for patients, avoid losses from expired products, and know at any time what comes in, what goes out and what to order.",
+"sw": "Inasaidia kliniki, hospitali au kituo chako cha afya kutokosa kamwe dawa wala kemikali kwa wagonjwa, kuepuka hasara za bidhaa zilizoisha muda, na kujua wakati wowote kinachoingia, kinachotoka na kinachopaswa kuagizwa.",
+"ln": "Esalisaka clinique, lopitalo to centre de santé na yo ezanga te ata mokolo moko nkisi to réactif mpo na babeli, eboya kobungisa biloko oyo ebebi, mpe eyeba ntango nyonso oyo ekoti, oyo ebimi mpe oyo esengeli kosomba.",
+"lua": "Udi wambuluisha clinique, lupitalu anyi centre de santé webe bua kabukapanga buanga anyi réactif bua basama, bua kuepuka dijimija dia bintu bia péremption, ne bua kumanya tshikondo tshionso bidi bibuela, bidi bipatuka ne bidi bikengela kulomba.",
+"kg": "Yo ke sadisa clinique, lupitalu to centre de santé na nge sambu na kukonda ve nkisi to réactif sambu na bambevo, sambu na kuyambula kubungisa bima ya me bebaka, mpi sambu na kuzaba ntangu yonso yina ke kota, yina ke basika mpi yina fwete sumba.",
+"es": "Ayuda a su clínica, hospital o centro de salud a no quedarse nunca sin medicamentos ni reactivos para los pacientes, a evitar pérdidas por productos vencidos y a saber en todo momento qué entra, qué sale y qué hay que pedir.",
+"hi": "यह आपके क्लिनिक, अस्पताल या स्वास्थ्य केंद्र को मरीज़ों के लिए दवाओं और अभिकर्मकों की कभी कमी न होने देने, समाप्त उत्पादों से होने वाले नुकसान से बचने, और हर समय यह जानने में मदद करता है कि क्या आया, क्या गया और क्या मँगाना है।",
+"zh": "它帮助您的诊所、医院或卫生中心始终有足够的药品和试剂救治病人，避免过期造成的损失，并随时了解进了什么、出了什么、需要订购什么。",
+"bm": "A bɛ i ka dɔgɔtɔrɔso walima kɛnɛyaso dɛmɛ walisa fura ni réactif kana dɛsɛ banabagatɔw ye abada, ka tiɲɛni bali minɛn waati tɛmɛnenw fɛ, ani ka a dɔn waati bɛɛ min donna, min bɔra ani min ka kan ka san.",
+"wo": "Dafay dimbali sa clinique, sa opitaal walla sa centre de santé ngir garab walla réactif bañ a jeex mukk ngir jarbaatkat yi, ngir moytu ñàkk yi jóge ci li jeex jamono, te ngir xam ci saa su nekk li dugg, li génn ak li war a jënd."
+}
+};
+for (const k in UTILITE) { D[k] = D[k] || {}; for (const l in UTILITE[k]) D[k][l] = UTILITE[k][l]; }
 const GUIDES = {}; // les guides simples des 11 langues sont dans guide.js
 const GS = window.STOCK_GUIDE = window.STOCK_GUIDE || {};
 for (const l in GUIDES) GS[l] = GUIDES[l];
