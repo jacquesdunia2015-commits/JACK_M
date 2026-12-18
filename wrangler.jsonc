@@ -4,7 +4,7 @@
   "name": "apsasante",
   "main": "paiement/worker.js",
   "compatibility_date": "2025-12-01",
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa/api/*"] },
-  "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }]
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa/api/*", "/app/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }, { "name": "PARTAGE", "class_name": "Partage" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }, { "tag": "v2", "new_sqlite_classes": ["Partage"] }]
 }

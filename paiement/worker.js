@@ -13,6 +13,8 @@
  * Aucun numéro de carte ni code secret ne passe ici. Un moyen de paiement n'apparaît sur le site
  * que si ses clés sont enregistrées. Les clés sont des « secrets » Cloudflare, jamais dans ce fichier. */
 import { DurableObject } from "cloudflare:workers";
+import { routePartage } from "../partage/partage.js";
+export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (Stock Clinique)
 
 const DEVISE = "USD";
 /* Mêmes formules, dans le même ordre, que sur le site. Les prix d'ici font foi. */
@@ -175,6 +177,7 @@ async function refus(env, caisse, req) {                                        
 }
 export default {
   async fetch(req, env) {
+    const partage = await routePartage(req, env); if (partage) return partage;
     const url = new URL(req.url), m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
     if (!m) return env.ASSETS.fetch(req);
     const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
