@@ -70,7 +70,7 @@ const VUES = {};
 function aller(h) { if (location.hash === h) rendre(); else location.hash = h; }
 function menu() {
   const m = moi(); let liens;
-  if (!m) liens = [["#/", "Accueil"], ["#/cours", "Cours"], ["#/tarifs", "Tarifs"], ["#/connexion", "Se connecter"], ["#/guide", "Guide"]];
+  if (!m) liens = [["#/", "Accueil"], ["#/cours", "Cours"], ["#/tarifs", "Tarifs"], ["#/connexion", "Se connecter"], ["#/admin", "Admin APSA"], ["#/guide", "Guide"]];
   else if (m.role === "eleve") liens = [["#/eleve", "Mon espace"], ["#/cours", "Cours"], ["#/examens", "Examens blancs"], ["#/resultats", "Résultats"], ["#/directs", "En direct"], ["#/abonnement", "Abonnement"], ["#/guide", "Guide"], ["#/sortir", "Quitter"]];
   else if (m.role === "parent") liens = [["#/parent", "Mes enfants"], ["#/cours", "Cours"], ["#/tarifs", "Tarifs"], ["#/guide", "Guide"], ["#/sortir", "Quitter"]];
   else if (m.role === "enseignant") liens = [["#/prof", "Mon espace"], ["#/prof/cours", "Nouveau cours"], ["#/cours", "Catalogue"], ["#/guide", "Guide"], ["#/sortir", "Quitter"]];
@@ -104,7 +104,7 @@ VUES[""] = () => {
   </div>
   <div class="carte"><b>Déjà inscrit ?</b> <a class="btn second" href="#/connexion">Se connecter</a>
   <a class="btn second" href="#/cours">Voir les cours sans compte</a> <a class="btn second" href="#/tarifs">Tarifs</a> <a class="btn second" href="#/guide">Guide d'utilisation</a></div>
-  <p class="petit">Administrateur APSA : <a href="#/admin">accès réservé</a>.</p>`);
+  <div class="carte"><b>Administrateur APSA</b> <a class="btn bleu" href="#/admin">Espace administrateur</a> <span class="petit">Première fois : tu crées ici le compte administrateur.</span></div>`);
 };
 
 /* ---------- Inscription et connexion ---------- */
@@ -500,20 +500,47 @@ VUES["tarifs"] = () => {
 VUES["admin"] = function (onglet, pi, pf, pm) {
   const m = moi();
   if (!m || m.role !== "admin") {
-    const premier = !D.adminPin;
-    V(`<h1>Administrateur APSA</h1><div class="carte">${premier ? "<p>Première ouverture : choisis le code secret administrateur de ce téléphone.</p>" : ""}
-    <label>Code secret administrateur (6 chiffres)</label><input id="pin" type="password" inputmode="numeric" maxlength="6"><button class="btn" id="ok">${premier ? "Créer" : "Entrer"}</button></div>`);
+    const admins = D.comptes.filter(c => c.role === "admin" && c.ident);
+    if (!admins.length) {
+      V(`<h1>Créer le compte administrateur APSA</h1><div class="carte verte"><p>Aucun administrateur n'existe encore sur ce téléphone. Crée le compte principal : c'est toi qui choisis l'identifiant et le mot de passe. Ils ne sont envoyés nulle part.</p>
+      <label>Ton nom</label><input id="an" autocomplete="name">
+      <label>Identifiant (ex. : jacques.apsa ou ton numéro)</label><input id="ai" autocomplete="username" autocapitalize="none">
+      <label>Mot de passe (au moins 8 caractères)</label><input id="ap" type="password" autocomplete="new-password">
+      <label>Répète le mot de passe</label><input id="ap2" type="password" autocomplete="new-password">
+      <button class="btn" id="ok">Créer le compte administrateur</button></div>`);
+      $("#ok").onclick = async () => {
+        const nom = $("#an").value.trim(), ident = $("#ai").value.trim().toLowerCase(), mdp = $("#ap").value;
+        if (!nom || ident.length < 3) return toast("Écris ton nom et un identifiant d'au moins 3 caractères.");
+        if (mdp.length < 8) return toast("Le mot de passe doit avoir au moins 8 caractères.");
+        if (mdp !== $("#ap2").value) return toast("Les deux mots de passe ne sont pas pareils.");
+        D.comptes = D.comptes.filter(c => !(c.role === "admin" && !c.ident));
+        const c = { id: uid("c"), role: "admin", nom, ident, pin: await sha("boyekoli-admin|" + ident + "|" + mdp), principal: true, cree: Date.now() };
+        D.comptes.push(c); D.session = c.id; delete D.adminPin; sauver(); toast("Compte administrateur créé."); aller("#/admin");
+      };
+      return;
+    }
+    V(`<h1>Administrateur APSA</h1><div class="carte"><label>Identifiant</label><input id="ai" autocomplete="username" autocapitalize="none">
+      <label>Mot de passe</label><input id="ap" type="password" autocomplete="current-password">
+      <button class="btn" id="ok">Entrer</button>
+      <p class="petit">Mot de passe oublié : un autre administrateur de ce téléphone peut te donner un mot de passe provisoire (Administration > Administrateurs).</p></div>`);
     $("#ok").onclick = async () => {
-      const pin = $("#pin").value.trim(); if (!/^\d{6}$/.test(pin)) return toast("6 chiffres.");
-      const h = await sha("boyekoli-admin|" + pin);
-      if (premier) D.adminPin = h; else if (D.adminPin !== h) return toast("Code incorrect.");
-      let a = D.comptes.find(c => c.role === "admin"); if (!a) { a = { id: uid("c"), role: "admin", nom: "Administrateur APSA", cree: Date.now() }; D.comptes.push(a); }
-      D.session = a.id; sauver(); if (location.hash === "#/admin") rendre(); else aller("#/admin");
+      const ident = $("#ai").value.trim().toLowerCase(); const c = admins.find(x => x.ident === ident);
+      if (!c || c.pin !== await sha("boyekoli-admin|" + ident + "|" + $("#ap").value)) return toast("Identifiant ou mot de passe incorrect.");
+      D.session = c.id; sauver(); aller("#/admin");
+    };
+    return;
+  }
+  if (m.aChanger) {
+    V(`<h1>Choisis ton mot de passe</h1><div class="carte"><p>Ton mot de passe actuel est provisoire. Choisis le tien.</p>
+      <label>Nouveau mot de passe (au moins 8 caractères)</label><input id="np" type="password" autocomplete="new-password"><label>Répète-le</label><input id="np2" type="password" autocomplete="new-password"><button class="btn" id="ok">Enregistrer</button></div>`);
+    $("#ok").onclick = async () => {
+      const mdp = $("#np").value; if (mdp.length < 8) return toast("Au moins 8 caractères."); if (mdp !== $("#np2").value) return toast("Les deux mots de passe ne sont pas pareils.");
+      m.pin = await sha("boyekoli-admin|" + m.ident + "|" + mdp); delete m.aChanger; sauver(); toast("Mot de passe enregistré."); rendre();
     };
     return;
   }
   onglet = onglet || "bord";
-  const ongl = [["bord", "Tableau de bord"], ["profs", "Enseignants"], ["coursa", "Cours"], ["paiements", "Paiements"], ["codes", "Codes d'activation"], ["tarifsa", "Tarifs"], ["donnees", "Sauvegarde"]];
+  const ongl = [["bord", "Tableau de bord"], ["profs", "Enseignants"], ["coursa", "Cours"], ["paiements", "Paiements"], ["codes", "Codes d'activation"], ["tarifsa", "Tarifs"], ["admins", "Administrateurs"], ["donnees", "Sauvegarde"]];
   const tete = `<h1>Administration APSA</h1><p>${ongl.map(([k, t]) => `<a class="btn petit ${k === onglet ? "" : "second"}" href="#/admin/${k}">${t}</a>`).join("")}</p>`;
   const profs = D.comptes.filter(c => c.role === "enseignant");
   if (onglet === "bord") {
@@ -591,6 +618,25 @@ VUES["admin"] = function (onglet, pi, pf, pm) {
       D.reglages.remiseFamille = +$("#rf").value; D.reglages.essaiJours = +$("#ej").value; D.reglages.tauxDollar = +$("#tx").value || C.tauxDollar; sauver(); toast("Tarifs enregistrés.");
     };
     $("#rz").onclick = () => { D.reglages = {}; sauver(); rendre(); };
+  } else if (onglet === "admins") {
+    const ads = D.comptes.filter(c => c.role === "admin" && c.ident);
+    V(tete + `<div class="carte"><h3>Administrateurs de ce téléphone</h3>${ads.map(a => `<div>${esc(a.nom)} · <b>${esc(a.ident)}</b> ${a.principal ? '<span class="badge ok">principal</span>' : ""} ${a.aChanger ? '<span class="badge attente">mot de passe provisoire</span>' : ""}
+      ${a.id !== m.id ? `<button class="btn petit second" data-raz="${a.id}">Mot de passe provisoire</button>${a.principal ? "" : ` <button class="btn petit rouge" data-sup="${a.id}">Retirer</button>`}` : '<span class="petit">(toi)</span>'}</div>`).join("")}</div>
+    <div class="carte verte"><h3>Ajouter un administrateur</h3><label>Nom</label><input id="nn"><label>Identifiant</label><input id="ni" autocapitalize="none">
+    <label>Mot de passe provisoire (au moins 8 caractères), à lui donner de vive voix</label><input id="np" type="password" autocomplete="new-password">
+    <button class="btn" id="add">Ajouter</button><p class="petit">À sa première connexion, il choisira son propre mot de passe. Étape 1 : un administrateur ajouté ici entre seulement sur ce téléphone ; les comptes partagés arrivent à l'étape 2.</p><div id="raz"></div></div>`);
+    $("#add").onclick = async () => {
+      const nom = $("#nn").value.trim(), ident = $("#ni").value.trim().toLowerCase(), mdp = $("#np").value;
+      if (!nom || ident.length < 3 || mdp.length < 8) return toast("Nom, identifiant (3 caractères) et mot de passe provisoire (8 caractères).");
+      if (ads.some(a => a.ident === ident)) return toast("Cet identifiant existe déjà.");
+      D.comptes.push({ id: uid("c"), role: "admin", nom, ident, pin: await sha("boyekoli-admin|" + ident + "|" + mdp), aChanger: true, cree: Date.now() }); sauver(); toast("Administrateur ajouté."); rendre();
+    };
+    document.querySelectorAll("[data-sup]").forEach(b => b.onclick = () => { D.comptes = D.comptes.filter(c => c.id !== b.dataset.sup); sauver(); rendre(); });
+    document.querySelectorAll("[data-raz]").forEach(b => b.onclick = () => {
+      const a = compte(b.dataset.raz);
+      $("#raz").innerHTML = `<label>Nouveau mot de passe provisoire pour ${esc(a.ident)}</label><input id="rp" type="password" autocomplete="new-password"><button class="btn petit" id="rok">Enregistrer</button>`;
+      $("#rok").onclick = async () => { const mdp = $("#rp").value; if (mdp.length < 8) return toast("Au moins 8 caractères."); a.pin = await sha("boyekoli-admin|" + a.ident + "|" + mdp); a.aChanger = true; sauver(); toast("Mot de passe provisoire enregistré."); rendre(); };
+    });
   } else if (onglet === "donnees") {
     V(tete + `<div class="carte"><h3>Sauvegarde</h3><p class="petit">Enregistre toutes les données de ce téléphone (comptes, résultats, cours, demandes) dans un fichier. Les fichiers PDF, audio et vidéo des enseignants ne sont pas inclus.</p>
     <button class="btn" id="ex">Télécharger la sauvegarde</button><label>Restaurer une sauvegarde</label><input type="file" id="im" accept=".json"></div>`);
@@ -607,6 +653,7 @@ VUES["guide"] = () => {
   <div class="carte"><h3>Élève</h3><ol><li>Crée ton compte (ou demande à ton parent de t'inscrire), choisis ta classe et ton option.</li><li>Ouvre « Mon programme de la semaine » et lis la leçon.</li><li>Fais les 10 questions, appuie sur « Valider », regarde la correction.</li><li>Passe un examen blanc chronométré, puis imprime ta fiche de résultat.</li></ol></div>
   <div class="carte"><h3>Parent</h3><ol><li>Crée ton compte avec ton numéro de téléphone.</li><li>Inscris chaque enfant : il reçoit un code de connexion E-….</li><li>Paie l'abonnement par Airtel Money, envoie la preuve à APSA par WhatsApp et colle le code d'activation reçu.</li><li>Suis les notes de chaque enfant et partage son rapport de la semaine.</li></ol></div>
   <div class="carte"><h3>Enseignant</h3><ol><li>Crée ton compte avec tes matières, classes, diplômes et tarifs.</li><li>APSA vérifie ton profil (identité, diplômes, leçon de démonstration).</li><li>Publie tes cours (PDF, Word, audio, vidéo) et tes exercices : APSA les valide avant publication.</li><li>Programme tes cours en direct avec un lien Google Meet, Jitsi ou Zoom.</li></ol></div>
+  <div class="carte"><h3>Administrateur APSA</h3><ol><li>Sur l'accueil, appuie sur « Espace administrateur ».</li><li>La première fois, crée le compte administrateur : ton nom, un identifiant et un mot de passe que tu choisis.</li><li>Ensuite, entre avec cet identifiant et ce mot de passe. Dans « Administrateurs », tu peux ajouter d'autres administrateurs avec un mot de passe provisoire.</li></ol></div>
   <div class="carte"><h3>Installer Boyekoli sur le téléphone</h3><p>Dans Chrome, ouvre le menu ⋮ puis « Ajouter à l'écran d'accueil ». Les leçons déjà ouvertes restent disponibles sans internet.</p></div>
   <div class="carte"><h3>Bon à savoir</h3><ul><li>Les 12 leçons actuelles sont <b>provisoires</b> : écrites par APSA, elles attendent la validation d'enseignants de carrière.</li><li>Étape 1 : les comptes et résultats restent sur le téléphone utilisé. Le partage entre téléphones arrive à l'étape 2.</li></ul>
   <p><a class="btn second" href="guide/Guide-utilisation-Boyekoli.pdf" download>Guide en PDF</a> <a class="btn second" href="guide/Guide-utilisation-Boyekoli.docx" download>Guide en Word</a> <button class="btn second" onclick="window.print()">Imprimer</button></p></div>`);
