@@ -1,0 +1,22 @@
+{
+  "id": "./locasuivi",
+  "name": "LocaSuivi — Suivi des loyers (APSA)",
+  "short_name": "LocaSuivi",
+  "description": "Suivi des loyers pour bailleurs et agences : logements, locataires, baux, paiements, reçus, retards et rappels WhatsApp ou SMS. Fonctionne hors ligne. Une application APSA.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b6b45",
+  "theme_color": "#0b6b45",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Enregistrer un paiement", "url": "./index.html#/paiements", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,300 @@
+Haiwezekani kuhifadhi: kumbukumbu ya kivinjari imejaa. Fanya nakala ya akiba.
+Amechelewa: {m}
+Sehemu
+Amelipa yote
+Hii si msimbo wa kuwezesha LocaSuivi. Unaanza na LS1. Hakikisha umenakiliwa wote.
+Kivinjari hiki hakiwezi kukagua msimbo. Fungua LocaSuivi kupitia anwani yake ya https.
+Msimbo huu si halali (sahihi si sahihi). Omba msimbo mpya kwa APSA.
+Msimbo huu si halali.
+Jiandikishe
+Majaribio ya bure: zimebaki siku {n}, hadi {d}.
+Majaribio kamili ya bure: zimebaki siku {n}, hadi {d}.
+Unafuatilia nyumba {n}, zaidi ya mpango wako ({l}). LocaSuivi iko katika hali ya kusoma tu: unaweza kuangalia, kuchapisha na kuhifadhi. Jiandikishe ili kuendelea. Hakuna kinachofutwa.
+Usajili uliisha tarehe {d}. Uhuishe ili kuendelea.
+Usajili wako unaisha tarehe {d}. Kumbuka kuuhuisha.
+Funga
+LocaSuivi iko katika hali ya kusoma tu. Jiandikishe ili kuongeza au kubadilisha.
+Ufuatiliaji wa kodi za nyumba
+Sakinisha
+Programu ya APSA, Actions pour la Promotion de la Santé en Afrique
+Karibu kwenye LocaSuivi
+LocaSuivi inakusaidia kufuatilia kodi zako: nani amelipa, nani amechelewa, unatarajia kiasi gani mwezi huu. Inahifadhi risiti kwa kila malipo na kuandaa vikumbusho vya WhatsApp au SMS kwa wapangaji wako.
+Majaribio ya bure ya siku 30, bila kikomo. Data yako inabaki kwenye kifaa hiki: kumbuka kufanya nakala za akiba.
+Sarafu ya kawaida ya kodi
+Dola ya Marekani ($)
+Faranga ya Kongo (FC)
+Anza
+Jaribu kwa mfano
+Dashibodi
+Inatarajiwa mwezi huu ({m})
+Imepokelewa mwezi huu
+Madeni hadi leo
+Nyumba zenye wapangaji
+{o} kati ya {n}
+Andika malipo
+Mkataba mpya
+Ongeza nyumba
+Waliochelewa
+Mpangaji
+Nyumba
+Deni lililobaki
+Kuchelewa
+siku {n}
+Kumbusha
+Hakuna aliyechelewa.
+Mikataba inayokaribia kuisha
+imeisha
+baada ya siku {n}
+Hakuna mkataba unaoisha katika siku 60 zijazo.
+Anza kwa kuongeza nyumba zako, kisha wapangaji na mikataba yao.
+Nyumba
+nyumba {n}
+Anwani
+Kodi
+Inakaliwa na
+Wazi
+Pangisha
+Bado hakuna nyumba.
+Mpango wako unaruhusu nyumba {n}. Chagua mpango mkubwa zaidi ili kuongeza.
+Badilisha nyumba
+Aina
+Sarafu
+Maelezo
+Futa
+Andika jina na kodi.
+Imehifadhiwa.
+Wapangaji
+Ongeza mpangaji
+Tafuta jina au namba ya simu
+Jina
+Simu
+Hali
+Orodha nyeusi
+Hakuna mpangaji.
+Badilisha mpangaji
+Lugha ya vikumbusho
+Weka kwenye orodha yangu nyeusi (usimpangishe tena mtu huyu)
+Andika jina.
+Tahadhari: namba hii ni ya « {n} », aliye kwenye orodha yako nyeusi. Kuendelea?
+Mikataba
+Amelipa hadi
+Uliisha tarehe {d}
+Hakuna mkataba.
+Ongeza nyumba kwanza.
+Badilisha mkataba
+Nyumba *
+Mpangaji *
+Mpangaji mpya…
+Dhamana imepokelewa
+Kodi iliyolipwa mapema inaandikwa kama malipo: LocaSuivi inaigawa yenyewe kwa miezi inayofuata.
+Maelezo na masharti
+Chagua nyumba na mpangaji, tarehe ya kuanza na kodi.
+Mwisho wa mkataba uko kabla ya mwanzo.
+« {n} » yuko kwenye orodha yako nyeusi. Kuendelea?
+Malipo ya mapema bado hayajagawiwa: {m}
+tarehe {j} ya kila mwezi
+Ijayo: {m} tarehe {d}
+Mkataba
+bila tarehe ya mwisho
+Dhamana
+haijapokelewa
+Mkumbushe mpangaji
+Badilisha
+Maliza mkataba
+Chapisha
+Mwezi kwa mwezi
+Tarehe ya kulipa: {d}
+Amelipa
+Amelipa mapema
+Imebaki {m}
+Hajalipa
+Ijayo
+Mkataba bado haujaanza.
+Malipo yaliyopokelewa
+Tarehe
+Kiasi
+Njia
+Risiti
+Hakuna malipo yaliyoandikwa.
+Mdhamini
+Unda mkataba kwanza.
+Badilisha malipo
+Mkataba (mpangaji · nyumba) *
+Njia ya malipo
+Chagua mkataba, kiasi na tarehe.
+Malipo yameandikwa. Hii hapa risiti.
+Deni hadi leo: {m}
+Amelipa yote. Kodi ijayo: {m} tarehe {d}
+Malipo
+Mwezi
+Excel (CSV)
+Jumla ya mwezi
+malipo {n}
+Hakuna malipo mwezi huu.
+Risiti {num} — {b}\nImepokelewa kutoka kwa {l}: {m} ({moyen}) tarehe {d}.\nNyumba: {x}.\nMiezi: {mois}.\nDeni lililobaki: {r}.\nAsante.
+sehemu
+Risiti ya kodi
+Imepokelewa kutoka kwa
+kiasi cha
+Miezi iliyolipwa
+Tarehe ya malipo
+Deni hadi leo
+Sahihi ya mwenye nyumba
+Imechapishwa tarehe {d}
+Risiti imetengenezwa na LocaSuivi, programu ya APSA
+Chapisha au PDF
+Tuma kwa WhatsApp
+Mkumbushe {n}
+Lugha ya ujumbe
+Ujumbe (unaweza kuubadilisha)
+Mpangaji huyu hana namba ya simu: iongeze kwenye taarifa zake.
+Ujumbe unatoka kwenye simu yako, kwa WhatsApp au SMS. LocaSuivi haitumi chochote yenyewe.
+{n} · {l}: {m} hajalipa ({mois})
+{n} · {l}: kodi {m}
+tayari amelipa {m}
+Mwisho wa mkataba: {n} · {l}
+Kalenda ya siku 60 zijazo
+Wiki hii: kodi {n} zinatarajiwa.
+Hakuna kilichopangwa.
+Ripoti
+Gharama (matengenezo, kodi ya serikali…)
+Ripoti ya mwaka {a}
+Inatarajiwa
+Imepokelewa
+Gharama
+Jumla
+Madeni kwa kila mpangaji
+Hakuna deni.
+Gharama
+Andika sababu na kiasi.
+Mipangilio
+Mwenye nyumba
+Msimbo wa kuwezesha umeunganishwa na jina hili: usilibadilishe.
+Sarafu ya kawaida
+Mwonekano
+Kama kifaa
+Mwangaza
+Giza
+Hifadhi
+Usajili
+Majaribio kamili ya bure hadi {d}.
+Mpango {f} hadi {d} (nyumba {n}).
+Mpango wa bure {f}: nyumba {n} zaidi.
+Unafuatilia nyumba {n}.
+Jiandikishe au weka msimbo
+Namba ya siri (PIN)
+Omba namba ya siri LocaSuivi inapofunguliwa kwenye kifaa hiki.
+Badilisha namba ya siri
+Chagua namba ya siri
+Ondoa namba ya siri
+Nakala ya akiba
+Data yako iko kwenye kifaa hiki tu. Fanya nakala kila wiki na uweke faili mahali pengine (WhatsApp kwako mwenyewe, USB, Google Drive). Faili hii pia inakusaidia kuhamia simu au kompyuta nyingine.
+Pakua nakala ya akiba
+Rejesha
+Nakala ya mwisho: {d}
+Sakinisha kwenye kifaa kingine
+Kuhusu
+LocaSuivi ni programu ya shirika la APSA, Actions pour la Promotion de la Santé en Afrique.
+Kumbukumbu ya vitendo
+Futa kila kitu kwenye kifaa hiki
+Msimbo wako wa kuwezesha umeunganishwa na « {n} ». Ukibadilisha jina, hautafanya kazi tena. Kuendelea?
+Kubadilisha data ya kifaa hiki kwa nakala ya tarehe {d}?
+Nakala imerejeshwa.
+Faili hii si nakala ya LocaSuivi.
+Ukisahau namba ya siri, itabidi ufute kila kitu na urejeshe nakala.
+Namba ya siri lazima iwe na tarakimu 4 hadi 8.
+Namba mbili hazifanani.
+Namba ya siri imehifadhiwa.
+Fungua
+Namba si sahihi.
+hadi nyumba {n}
+Mwezi 1
+Miezi {n}
+badala ya {p} $
+Nakili
+Usajili wa LocaSuivi
+majaribio ya bure hadi {d}
+amejiandikisha hadi {d}
+mpango wa bure (nyumba {n})
+Msimbo uliohifadhiwa ni wa « {n} ». Jina kwenye Mipangilio lazima liwe sawa kabisa.
+Bure milele hadi nyumba {n}. Zaidi ya hapo, chagua mpango:
+Chagua mpango
+Lipa
+Wasiliana na APSA ili kulipa.
+Lipa kwa kadi
+Sababu ya malipo: LocaSuivi {n}
+Tuma uthibitisho kwa APSA
+Tuma kwa APSA kwa WhatsApp
+APSA inakagua malipo na kukujibu kwa msimbo wa kuwezesha.
+Weka msimbo wa kuwezesha
+Msimbo wa kuwezesha (unaanza na LS1.)
+Wezesha
+Bandika msimbo wa kuwezesha uliopokea kutoka APSA.
+Msimbo huu ni wa « {n} ». Jina kwenye Mipangilio lazima liwe sawa kabisa.
+Msimbo huu uliisha tarehe {d}.
+Usajili umewezeshwa hadi {d}. Asante!
+fungua LocaSuivi kwenye Chrome, gusa « Sakinisha » juu, au menyu ⋮ kisha « Sakinisha programu ».
+fungua LocaSuivi kwenye Safari, gusa Shiriki ⬆ kisha « Ongeza kwenye Skrini ya Nyumbani ».
+kwenye Chrome au Edge, bofya ikoni ya kusakinisha kwenye upau wa anwani, au menyu ⋮ kisha « Sakinisha LocaSuivi ».
+Baada ya kusakinisha, LocaSuivi inafunguka kama programu na inafanya kazi bila intaneti.
+Tafsiri ya mashine, inahitaji kusomwa na mzungumzaji wa lugha hii.
+Kuondoa namba ya siri?
+Nyumba hii ina mikataba: ifute kwanza.
+Kufuta nyumba hii?
+Mpangaji huyu ana mikataba: ifute kwanza.
+Kufuta mpangaji huyu?
+Kufuta mkataba huu na malipo yake {n}? Ili kuhifadhi historia, tumia « Maliza mkataba ».
+Kufuta mkataba huu?
+Kufuta malipo haya?
+Nyumba inakuwa wazi tena. Historia ya malipo inahifadhiwa.
+Imenakiliwa.
+Kufuta kila kitu kwenye kifaa hiki? Fanya nakala kwanza.
+Kweli kufuta kila kitu?
+LocaSuivi imesakinishwa.
+Sakinisha LocaSuivi
+Jina lako au jina la wakala wako *
+Simu yako (WhatsApp)
+Jina la nyumba *
+Anwani (barabara, namba, mtaa, wilaya, mji)
+Kodi ya kila mwezi *
+Jina kamili *
+Simu (WhatsApp)
+Kitambulisho (aina na namba)
+Kazi / mwajiri
+Mdhamini (jina)
+Simu ya mdhamini
+Mwanzo wa mkataba *
+Mwisho wa mkataba
+Siku ya kulipa katika mwezi
+Dhamana (kiasi)
+Kiasi kilichopokelewa *
+Tarehe *
+Namba ya muamala (Mobile Money, benki)
+Maelezo
+Sababu *
+Kiasi *
+Anwani (kwenye risiti)
+Siku ya kawaida ya kulipa
+Namba mpya (tarakimu 4 hadi 8)
+Rudia namba
+Namba ya muamala (SMS iliyopokelewa baada ya kulipa)
+Tarehe mpangaji alihama
+Kalenda
+Mwongozo
+Ghorofa
+Nyumba
+Studio
+Chumba
+Duka
+Ofisi
+Ghala
+Kiwanja
+Nyingine
+Pesa taslimu
+Benki
+Zote
+Madeni
+Kodi zijazo
+Mwisho wa mikataba
+Ugunduzi
+Wakala

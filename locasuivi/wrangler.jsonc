@@ -1,0 +1,8 @@
+{
+  // LocaSuivi sur Cloudflare Workers : application statique (dossier app), sans serveur ni base de données.
+  // Dans Cloudflare : Workers et Pages > Créer > Importer un dépôt > JACK_M,
+  // branche claude/locasuivi, répertoire racine : locasuivi.
+  "name": "locasuivi",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app", "not_found_handling": "single-page-application" }
+}
