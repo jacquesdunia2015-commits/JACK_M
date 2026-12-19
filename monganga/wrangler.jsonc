@@ -1,0 +1,8 @@
+{
+  // Monganga sur Cloudflare Workers : application statique (dossier app), sans serveur.
+  // Dans Cloudflare : Workers > Créer > Importer un dépôt GitHub > JACK_M,
+  // branche claude/monganga, dossier racine : monganga.
+  "name": "monganga",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app", "not_found_handling": "single-page-application" }
+}
