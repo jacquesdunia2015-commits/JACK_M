@@ -335,7 +335,7 @@ VUES["abonnement"] = (cid) => {
   <li>Envoie la preuve à APSA par WhatsApp. APSA te répond avec un <b>code d'activation</b>.</li></ol>
   <label>Opérateur</label><select id="op">${mm.map(x => `<option>${esc(x.titre)}</option>`).join("")}</select>
   <label>Référence de la transaction</label><input id="ref" placeholder="Ex. : CI261219.1530.A12345">
-  <button class="btn" id="env">Envoyer la preuve à APSA par WhatsApp</button>
+  <button class="btn" id="env">Envoyer la preuve à APSA par WhatsApp</button><div id="wa"></div>
   <p class="petit">Identifiant à donner à APSA : <b>${esc(identifiant(e))}</b></p></div>
   <div class="carte"><h3>J'ai reçu mon code d'activation</h3><textarea id="code" placeholder="Colle ici le code reçu d'APSA (il commence par BOY1.)"></textarea><button class="btn bleu" id="act">Activer</button></div>
   <p class="petit">Le paiement automatique (sans code) arrivera quand APSA aura son compte marchand.</p>`);
@@ -349,7 +349,9 @@ VUES["abonnement"] = (cid) => {
     const { f, mois, p } = maj(); const ref = $("#ref").value.trim(); if (!ref) return toast("Écris la référence de la transaction.");
     D.demandes.push({ id: uid("p"), compteId: e.id, ident: identifiant(e), nom: e.nom, formule: f.id, mois, montant: p, operateur: $("#op").value, reference: ref, date: Date.now(), statut: "envoyee" }); sauver();
     const txt = `Bonjour APSA, voici ma preuve de paiement Boyekoli.\nÉlève : ${e.nom}\nIdentifiant : ${identifiant(e)}\nFormule : ${f.nom}${(f.id === "essentiel" || f.id === "plus") ? " (" + mois + " mois)" : ""}\nMontant : ${fc(p)}\nOpérateur : ${$("#op").value}\nRéférence : ${ref}`;
-    window.open("https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    const url = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(txt);
+    $("#wa").innerHTML = `<a class="btn orange" href="${url}" target="_blank" rel="noopener">Ouvrir WhatsApp et envoyer</a>`;
+    try { window.open(url, "_blank", "noopener"); } catch (e) {}
   };
   $("#act").onclick = async () => { const r = await activerCode($("#code").value.trim(), e); toast(r.msg); if (r.ok) rendre(); };
 };
@@ -399,7 +401,9 @@ VUES["parent"] = () => {
   document.querySelectorAll("[data-rap]").forEach(b => b.onclick = () => {
     const e = compte(b.dataset.rap); const sem = Date.now() - 7 * 864e5; const rs = D.resultats.filter(r => r.compteId === e.id && r.date > sem);
     const txt = `Boyekoli : rapport de la semaine pour ${e.nom}\n${rs.length} exercice(s) cette semaine.\n` + rs.map(r => `- ${r.titre} : ${r.score}/${r.total} (${dateJ(r.date)})`).join("\n");
-    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    const url = "https://wa.me/?text=" + encodeURIComponent(txt);
+    b.insertAdjacentHTML("afterend", ` <a class="btn petit orange" href="${url}" target="_blank" rel="noopener">Ouvrir WhatsApp</a>`);
+    try { window.open(url, "_blank", "noopener"); } catch (e) {}
   });
 };
 
@@ -566,7 +570,7 @@ VUES["admin"] = function (onglet, pi, pf, pm) {
     V(tete + `<div class="carte"><h3>Sauvegarde</h3><p class="petit">Enregistre toutes les données de ce téléphone (comptes, résultats, cours, demandes) dans un fichier. Les fichiers PDF, audio et vidéo des enseignants ne sont pas inclus.</p>
     <button class="btn" id="ex">Télécharger la sauvegarde</button><label>Restaurer une sauvegarde</label><input type="file" id="im" accept=".json"></div>`);
     $("#ex").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: "application/json" })); a.download = "boyekoli-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); };
-    $("#im").onchange = async () => { try { const j = JSON.parse(await $("#im").files[0].text()); if (!confirm("Remplacer les données de ce téléphone par cette sauvegarde ?")) return; D = Object.assign(vide(), j); sauver(); toast("Sauvegarde restaurée."); rendre(); } catch (e) { toast("Fichier non valide."); } };
+    $("#im").onchange = async () => { try { const j = JSON.parse(await $("#im").files[0].text()); let okr = true; try { okr = confirm("Remplacer les données de ce téléphone par cette sauvegarde ?"); } catch (e) {} if (okr === false) return; D = Object.assign(vide(), j); sauver(); toast("Sauvegarde restaurée."); rendre(); } catch (e) { toast("Fichier non valide."); } };
   }
 };
 
