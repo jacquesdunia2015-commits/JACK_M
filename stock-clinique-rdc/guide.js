@@ -234,7 +234,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. En cas de problème",
+    "t": "23. Patients, laboratoire et comptabilité",
+    "e": [
+     "Dans « Patients », touchez « + Nouveau patient » et écrivez le nom, le sexe, la date de naissance et les allergies. Le numéro de dossier est donné tout seul.",
+     "Ouvrez un dossier pour ajouter une « Visite » (motif, diagnostic, traitement) ou un « Examen ». L'heure exacte est notée.",
+     "Les dossiers sont chiffrés. Seuls les administrateurs et le personnel soignant peuvent les ouvrir, avec leur mot de passe. Touchez « Fermer les dossiers » quand vous laissez le téléphone.",
+     "Dans « Laboratoire », touchez « Nouvelle demande d'examen », puis écrivez le résultat quand il est prêt. Choisissez le réactif utilisé : il sort du stock tout seul. Le résultat s'imprime ou se télécharge en PDF.",
+     "Dans « Comptabilité », les ventes, les paiements des assurances et les achats de stock sont comptés tout seuls. Ajoutez les autres recettes et dépenses (salaires, loyer, électricité…).",
+     "Pour donner l'accès aux dossiers à une personne, un administrateur la met en personnel soignant dans « Réglages & sauvegarde » et lui donne un nouveau mot de passe."
+    ]
+   },
+   {
+    "t": "24. En cas de problème",
     "e": [
      "Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.",
      "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.",
@@ -475,7 +486,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. If there is a problem",
+    "t": "23. Patients, laboratory and accounting",
+    "e": [
+     "In “Patients”, tap “+ New patient” and write the name, sex, date of birth and allergies. The record number is given automatically.",
+     "Open a record to add a “Visit” (reason, diagnosis, treatment) or a “Test”. The exact time is recorded.",
+     "Records are encrypted. Only administrators and nursing staff can open them, with their password. Tap “Close the records” when you leave the phone.",
+     "In “Laboratory”, tap “New test request”, then write the result when it is ready. Choose the reagent used: it leaves the stock by itself. The result can be printed or downloaded as PDF.",
+     "In “Accounting”, sales, insurer payments and stock purchases are counted automatically. Add the other income and expenses (salaries, rent, electricity…).",
+     "To give someone access to the records, an administrator makes them nursing staff in “Settings & backup” and gives them a new password."
+    ]
+   },
+   {
+    "t": "24. If there is a problem",
     "e": [
      "Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.",
      "This guide is also in the “Guide” tab. You can download it as PDF or Word.",
@@ -716,7 +738,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Ukipata tatizo",
+    "t": "23. Wagonjwa, maabara na uhasibu",
+    "e": [
+     "Kwenye « Wagonjwa », gusa « + Mgonjwa mpya » na uandike jina, jinsia, tarehe ya kuzaliwa na mzio. Nambari ya faili hutolewa yenyewe.",
+     "Fungua faili ili kuongeza « Ziara » (sababu, utambuzi, matibabu) au « Kipimo ». Saa kamili huandikwa.",
+     "Faili zimesimbwa. Ni wasimamizi na wahudumu wa afya tu wanaoweza kuzifungua kwa nenosiri lao. Gusa « Funga faili » unapoacha simu.",
+     "Kwenye « Maabara », gusa « Ombi jipya la kipimo », kisha andika matokeo yakiwa tayari. Chagua kitendanishi kilichotumika: kinatoka kwenye akiba chenyewe. Matokeo yanaweza kuchapishwa au kupakuliwa kama PDF.",
+     "Kwenye « Uhasibu », mauzo, malipo ya bima na ununuzi wa akiba huhesabiwa yenyewe. Ongeza mapato na matumizi mengine (mishahara, kodi ya nyumba, umeme…).",
+     "Kumpa mtu ruhusa ya faili, msimamizi humweka kuwa mhudumu wa afya kwenye « Mipangilio na nakala » na kumpa nenosiri jipya."
+    ]
+   },
+   {
+    "t": "24. Ukipata tatizo",
     "e": [
      "Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.",
      "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.",
@@ -957,7 +990,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Soki likambo moko ezali",
+    "t": "23. Bakɔnɔ, laboratoire mpe comptabilité",
+    "e": [
+     "Na « Bakɔnɔ », finá « + Mokɔnɔ ya sika » mpe komá nkombo, mobali to mwasi, mokolo ya mbotama mpe ba allergie. Nimero ya dossier epesamaka yango moko.",
+     "Fungolá dossier mpo na kobakisa « Bokei » (ntina, diagnostic, bosaleli nkisi) to « Botali ». Ngonga ya solo ekomamaka.",
+     "Ba dossier ezali na sekele. Kaka ba administrateur mpe basali ya bokolongono bakoki kofungola yango na mot de passe na bango. Finá « Kanga ba dossier » ntango ozali kotika telefone.",
+     "Na « Laboratoire », finá « Bosengi ya sika ya botali », sima komá eloko emonani ntango ekomi prêt. Pɔnɔ́ réactif osaleli: ebimaka na stock yango moko. Eloko emonani ekoki kobimisama to kokitisama na PDF.",
+     "Na « Comptabilité », biloko etɛkami, bafutu ya baasirans mpe bosombi ya stock etángamaka yango moko. Bakisá mbongo mosusu ekoti mpe ebimi (lifuta, lokasió, kurá…).",
+     "Mpo na kopesa moto nzela ya ba dossier, administrateur atyaka ye mosali ya bokolongono na « Mibongiseli & sauvegarde » mpe apesaka ye mot de passe ya sika."
+    ]
+   },
+   {
+    "t": "24. Soki likambo moko ezali",
     "e": [
      "Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.",
      "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.",
@@ -1198,7 +1242,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Biampa kudi lutatu",
+    "t": "23. Babedi, laboratoire ne comptabilité",
+    "e": [
+     "Mu « Babedi », lenga « + Mubedi mupia » ne funda dîna, mulume anyi mukaji, dituku dia kuledibua ne ba allergie. Nomba wa dossier udi upeshibua nkayende.",
+     "Bulula dossier bua kubueja « Dikumbula » (bualu, diagnostic, buondapi) anyi « Dikebulula ». Ora mulelela udi ufundibua.",
+     "Bidimu bidi ne musoko. Anu ba-administrateur ne bena mudimu wa bukolele ke badi mua kubibulula ne mot de passe wabu. Lenga « Ibidila bidimu » paudi ushiya telefone.",
+     "Mu « Laboratoire », lenga « Dilomba dipia dia dikebulula », pashishe funda bidi bimueneke padibi bilongolola. Sungula réactif uwakenza nende mudimu: udi upatuka mu stock nkayende. Bidi bimueneke bidi mua kupatulabua anyi kupululabua mu PDF.",
+     "Mu « Comptabilité », bintu bipana, difuta dia baasirans ne disumba dia stock bidi bibala nkayabi. Bueja makuta makuabu abuela ne apatuka (difuta, lokasió, kuranta…).",
+     "Bua kupesha muntu njila wa bidimu, administrateur udi umuteka muena mudimu wa bukolele mu « Réglages & sauvegarde » ne umupa mot de passe mupia."
+    ]
+   },
+   {
+    "t": "24. Biampa kudi lutatu",
     "e": [
      "Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.",
      "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.",
@@ -1439,7 +1494,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Kana mpasi mosi kele",
+    "t": "23. Bambefo, laboratoire ti comptabilité",
+    "e": [
+     "Na « Bambefo », simba « + Mubefo ya mpa » mpi sonika zina, bakala to nkento, kilumbu ya kubutuka ti ba allergie. Nimero ya dossier ke pesamaka yo mosi.",
+     "Zibula dossier sambu na kuyika « Kutala » (kikuma, diagnostic, bisalu ya kubuka) to « Kutala nitu ». Ngunga ya kieleka ke sonikamaka.",
+     "Ba dossier kele ti kinsweki. Kaka ba administrateur ti bisadi ya lusansu lenda zibula yo ti mot de passe na bo. Simba « Kanga ba dossier » kana nge ke bikisa telefone.",
+     "Na « Laboratoire », simba « Kulomba ya mpa ya kutala », na nima sonika mbutukulu kana yo me kubama. Sola réactif ya nge sadilaka: yo ke basika na stock yo mosi. Mbutukulu lenda basisama to kulumuka na PDF.",
+     "Na « Comptabilité », bima ya bo me teka, bafutu ya baasirans ti kusumba ya stock ke tangamaka yo mosi. Yika mbongo ya nkaka me kota ti me basika (lufutu, lokasió, kuranta…).",
+     "Sambu na kupesa muntu nzila ya ba dossier, administrateur ke tula yandi musadi ya lusansu na « Kuyidika & sauvegarde » mpi ke pesa yandi mot de passe ya mpa."
+    ]
+   },
+   {
+    "t": "24. Kana mpasi mosi kele",
     "e": [
      "Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.",
      "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.",
@@ -1680,7 +1746,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Si hay un problema",
+    "t": "23. Pacientes, laboratorio y contabilidad",
+    "e": [
+     "En « Pacientes », toque « + Nuevo paciente » y escriba el nombre, el sexo, la fecha de nacimiento y las alergias. El número de historial se asigna solo.",
+     "Abra un historial para añadir una « Visita » (motivo, diagnóstico, tratamiento) o un « Examen ». Se anota la hora exacta.",
+     "Los historiales están cifrados. Solo los administradores y el personal sanitario pueden abrirlos, con su contraseña. Toque « Cerrar los historiales » cuando deje el teléfono.",
+     "En « Laboratorio », toque « Nueva solicitud de análisis » y escriba el resultado cuando esté listo. Elija el reactivo usado: sale del stock solo. El resultado se imprime o se descarga en PDF.",
+     "En « Contabilidad », las ventas, los pagos de los seguros y las compras de stock se cuentan solos. Añada los demás ingresos y gastos (salarios, alquiler, electricidad…).",
+     "Para dar acceso a los historiales, un administrador pasa a la persona a personal sanitario en « Ajustes y copia de seguridad » y le da una nueva contraseña."
+    ]
+   },
+   {
+    "t": "24. Si hay un problema",
     "e": [
      "Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.",
      "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.",
@@ -1921,7 +1998,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. कोई समस्या हो तो",
+    "t": "23. मरीज़, लैब और लेखा",
+    "e": [
+     "“मरीज़” में “+ नया मरीज़” छुएँ और नाम, लिंग, जन्म तिथि और एलर्जी लिखें। फ़ाइल संख्या अपने आप मिलती है।",
+     "फ़ाइल खोलकर “विज़िट” (कारण, निदान, उपचार) या “जाँच” जोड़ें। सटीक समय दर्ज होता है।",
+     "फ़ाइलें एन्क्रिप्ट हैं। केवल प्रशासक और नर्सिंग स्टाफ़ अपने पासवर्ड से इन्हें खोल सकते हैं। फ़ोन छोड़ते समय “फ़ाइलें बंद करें” छुएँ।",
+     "“लैब” में “नई जाँच का अनुरोध” छुएँ, फिर परिणाम तैयार होने पर लिखें। इस्तेमाल किया रीएजेंट चुनें: वह अपने आप स्टॉक से निकल जाता है। परिणाम प्रिंट या PDF में डाउनलोड हो सकता है।",
+     "“लेखा” में बिक्री, बीमा भुगतान और स्टॉक की ख़रीद अपने आप गिनी जाती है। बाकी आय और ख़र्च (वेतन, किराया, बिजली…) जोड़ें।",
+     "किसी को फ़ाइलों तक पहुँच देने के लिए प्रशासक “सेटिंग्स और बैकअप” में उसे नर्सिंग स्टाफ़ बनाकर नया पासवर्ड देता है।"
+    ]
+   },
+   {
+    "t": "24. कोई समस्या हो तो",
     "e": [
      "पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।",
      "यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।",
@@ -2162,7 +2250,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. 遇到问题时",
+    "t": "23. 患者、化验和财务",
+    "e": [
+     "在“患者”中点击“+ 新患者”，填写姓名、性别、出生日期和过敏情况。档案号自动生成。",
+     "打开档案可添加“就诊”（原因、诊断、治疗）或“检查”，并记录准确时间。",
+     "档案已加密，只有管理员和医护人员能用自己的密码打开。离开手机时请点击“关闭档案”。",
+     "在“实验室”中点击“新的化验申请”，结果出来后填写。选择所用试剂，它会自动从库存中扣除。结果可以打印或下载为 PDF。",
+     "在“财务”中，销售、保险支付和库存采购会自动计入。请添加其他收入和支出（工资、房租、电费……）。",
+     "要给某人档案权限，管理员需在“设置与备份”中把他设为医护人员，并给他一个新密码。"
+    ]
+   },
+   {
+    "t": "24. 遇到问题时",
     "e": [
      "忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。",
      "本指南也在“指南”标签里。可以下载 PDF 或 Word 版。",
@@ -2403,7 +2502,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Ni gɛlɛya dɔ bɛ yen",
+    "t": "23. Banabagatɔw, laboratwari ani jatebɔ",
+    "e": [
+     "« Banabagatɔw » kɔnɔ, « + Banabagatɔ kura » digi ka tɔgɔ, cɛ walima muso, bangedon ani alerijiw sɛbɛn. Sɛbɛn nimɔrɔ bɛ di a yɛrɛ ma.",
+     "Sɛbɛn dayɛlɛ ka « Taali » (kun, bana dɔnni, furakɛli) walima « Sɛgɛsɛgɛli » fara a kan. Waati tigitigi bɛ sɛbɛn.",
+     "Sɛbɛnw datugulen don ni gundo ye. Kuntigiw ni furakɛlaw dɔrɔn de bɛ se k'u dayɛlɛ ni u ka gundosira ye. « Sɛbɛnw datugu » digi ni i bɛ telefɔni to.",
+     "« Laboratoire » kɔnɔ, « Sɛgɛsɛgɛli delili kura » digi, o kɔfɛ jaabi sɛbɛn n'a labɛnna. Reyaktifu min baarala, o sugandi: a bɛ bɔ maracogo la a yɛrɛ ma. Jaabi bɛ se ka labɔ walima ka jigin PDF la.",
+     "« Jatebɔ » kɔnɔ, feereliw, asiransiw ka sarali ani maracogo sanni bɛ jate u yɛrɛ ma. Wari donnen ni bɔnen tɔw fara a kan (sarali, so sɔngɔ, kuran…).",
+     "Walasa ka sira di mɔgɔ dɔ ma sɛbɛnw na, kuntigi b'a kɛ furakɛla ye « Labɛnw & sauvegarde » kɔnɔ ka gundosira kura di a ma."
+    ]
+   },
+   {
+    "t": "24. Ni gɛlɛya dɔ bɛ yen",
     "e": [
      "I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.",
      "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.",
@@ -2644,7 +2754,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Su am jafe-jafe",
+    "t": "23. Jarag yi, laboratwaar ak kontabilite",
+    "e": [
+     "Ci « Jarag yi », bësal « + Jarag bu bees » te bind tur bi, góor walla jigéen, bésu juddu ak alerji yi. Nimeroo kayit bi dañu koy jox ci boppam.",
+     "Ubbil benn kayit ngir yokk « Seetsi » (li tax mu ñëw, xam jàngoro, faj) walla « Saytu ». Waxtu wi dëgg dañu koy bind.",
+     "Kayiti yi dañu leen tëj ak kod. Kilifa yi ak liggéeykat yu wér-gu-yaram rekk ñoo leen mën a ubbi ak seen baatu jàll. Bësal « Tëj kayiti yi » bu ngay bàyyi telefon bi.",
+     "Ci « Laboratoire », bësal « Ñaan saytu bu bees », ginnaaw ga bind ngérte bi bu pare. Tannal reyaktif bi nga jëfandikoo: dina génn ci stock bi ci boppam. Ngérte bi mën nañu ko móol walla yebal ci PDF.",
+     "Ci « Kontabilite », jaay yi, feyu asiraas yi ak jëndu stock dañuy waññiku ci seen bopp. Yokkal yeneen xaalis yu dugg ak yu génn (pey, luwaas, kuraŋ…).",
+     "Ngir jox kenn ndigal ci kayiti yi, benn kilifa dina ko def liggéeykat bu wér-gu-yaram ci « Réglage & sauvegarde » te jox ko baatu jàll bu bees."
+    ]
+   },
+   {
+    "t": "24. Su am jafe-jafe",
     "e": [
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
      "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
@@ -2885,7 +3006,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Iyo hari ikibazo",
+    "t": "23. Abarwayi, laboratwari n'ibaruramari",
+    "e": [
+     "Muri « Abarwayi », kanda « + Umurwayi mushya » wandike izina, igitsina, itariki y'amavuko na allergie. Nomero ya dosiye itangwa yonyine.",
+     "Fungura dosiye kugira ngo wongereho « Gusura » (impamvu, isuzuma ry'indwara, ubuvuzi) cyangwa « Ikizamini ». Isaha nyayo irandikwa.",
+     "Amadosiye afunze mu ibanga. Abayobozi n'abakozi bavura ni bo bonyine bashobora kuyafungura bakoresheje ijambobanga ryabo. Kanda « Funga amadosiye » igihe usize telefoni.",
+     "Muri « Laboratwari », kanda « Gusaba ikizamini gishya », hanyuma wandike igisubizo kibonetse. Hitamo umuti w'ikizamini wakoreshejwe: uva mu bubiko wenyine. Igisubizo gishobora gusohorwa cyangwa kumanurwa muri PDF.",
+     "Muri « Ibaruramari », ibyagurishijwe, ubwishyu bw'ubwishingizi no kugura ibyo mu bubiko bibarwa byonyine. Ongeraho andi mafaranga yinjiye n'ayasohotse (imishahara, ubukode, amashanyarazi…).",
+     "Kugira ngo uhe umuntu uburenganzira ku madosiye, umuyobozi amushyira mu bakozi bavura muri « Igenamiterere n'ububiko bwa kopi » akamuha ijambobanga rishya."
+    ]
+   },
+   {
+    "t": "24. Iyo hari ikibazo",
     "e": [
      "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
      "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
@@ -3126,7 +3258,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. عند حدوث مشكلة",
+    "t": "23. المرضى والمختبر والمحاسبة",
+    "e": [
+     "في « المرضى »، المس « + مريض جديد » واكتب الاسم والجنس وتاريخ الميلاد والحساسية. يُعطى رقم الملف تلقائيًا.",
+     "افتح ملفًا لإضافة « زيارة » (السبب، التشخيص، العلاج) أو « فحص ». تُسجَّل الساعة الدقيقة.",
+     "الملفات مشفّرة. لا يفتحها إلا المسؤولون والطاقم التمريضي بكلمة مرورهم. المس « إغلاق الملفات » عندما تترك الهاتف.",
+     "في « المختبر »، المس « طلب تحليل جديد » ثم اكتب النتيجة عندما تكون جاهزة. اختر الكاشف المستعمل فيُسحب من المخزون تلقائيًا. يمكن طباعة النتيجة أو تنزيلها بصيغة PDF.",
+     "في « المحاسبة »، تُحسب المبيعات ومدفوعات التأمين ومشتريات المخزون تلقائيًا. أضف الإيرادات والمصروفات الأخرى (الرواتب، الإيجار، الكهرباء…).",
+     "لإعطاء شخص صلاحية الوصول إلى الملفات، يجعله المسؤول من الطاقم التمريضي في « الإعدادات والنسخ الاحتياطي » ويعطيه كلمة مرور جديدة."
+    ]
+   },
+   {
+    "t": "24. عند حدوث مشكلة",
     "e": [
      "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
      "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
@@ -3367,7 +3510,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Em caso de problema",
+    "t": "23. Doentes, laboratório e contabilidade",
+    "e": [
+     "Em « Doentes », toque em « + Novo doente » e escreva o nome, o sexo, a data de nascimento e as alergias. O número do processo é dado sozinho.",
+     "Abra um processo para adicionar uma « Consulta » (motivo, diagnóstico, tratamento) ou um « Exame ». A hora exata fica registada.",
+     "Os processos estão cifrados. Só os administradores e o pessoal de saúde os podem abrir, com a sua palavra-passe. Toque em « Fechar os processos » quando deixar o telefone.",
+     "Em « Laboratório », toque em « Novo pedido de análise » e escreva o resultado quando estiver pronto. Escolha o reagente usado: sai do stock sozinho. O resultado imprime-se ou transfere-se em PDF.",
+     "Em « Contabilidade », as vendas, os pagamentos dos seguros e as compras de stock são contados sozinhos. Acrescente as outras receitas e despesas (salários, renda, eletricidade…).",
+     "Para dar acesso aos processos, um administrador passa a pessoa a pessoal de saúde em « Configurações & cópia de segurança » e dá-lhe uma nova palavra-passe."
+    ]
+   },
+   {
+    "t": "24. Em caso de problema",
     "e": [
      "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
      "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
@@ -3608,7 +3762,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Bei Problemen",
+    "t": "23. Patienten, Labor und Buchhaltung",
+    "e": [
+     "Tippen Sie in „Patienten“ auf „+ Neuer Patient“ und tragen Sie Name, Geschlecht, Geburtsdatum und Allergien ein. Die Aktennummer wird automatisch vergeben.",
+     "Öffnen Sie eine Akte, um einen „Besuch“ (Grund, Diagnose, Behandlung) oder eine „Untersuchung“ hinzuzufügen. Die genaue Uhrzeit wird gespeichert.",
+     "Die Akten sind verschlüsselt. Nur Administratoren und Pflegepersonal können sie mit ihrem Passwort öffnen. Tippen Sie auf „Akten schließen“, wenn Sie das Telefon weglegen.",
+     "Tippen Sie in „Labor“ auf „Neue Laboranforderung“ und tragen Sie das Ergebnis ein, sobald es vorliegt. Wählen Sie das verwendete Reagenz: es wird automatisch aus dem Bestand genommen. Das Ergebnis lässt sich drucken oder als PDF laden.",
+     "In „Buchhaltung“ werden Verkäufe, Versicherungszahlungen und Lagereinkäufe automatisch gezählt. Tragen Sie die übrigen Einnahmen und Ausgaben ein (Gehälter, Miete, Strom…).",
+     "Um jemandem Zugang zu den Akten zu geben, macht ein Administrator die Person in „Einstellungen & Sicherung“ zum Pflegepersonal und gibt ihr ein neues Passwort."
+    ]
+   },
+   {
+    "t": "24. Bei Problemen",
     "e": [
      "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
      "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
@@ -3849,7 +4014,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. In caso di problemi",
+    "t": "23. Pazienti, laboratorio e contabilità",
+    "e": [
+     "In « Pazienti », toccate « + Nuovo paziente » e scrivete nome, sesso, data di nascita e allergie. Il numero di cartella è assegnato da solo.",
+     "Aprite una cartella per aggiungere una « Visita » (motivo, diagnosi, terapia) o un « Esame ». L'ora esatta viene registrata.",
+     "Le cartelle sono cifrate. Solo amministratori e personale sanitario possono aprirle, con la loro password. Toccate « Chiudi le cartelle » quando lasciate il telefono.",
+     "In « Laboratorio », toccate « Nuova richiesta di esame », poi scrivete il risultato quando è pronto. Scegliete il reagente usato: esce dalla scorta da solo. Il risultato si stampa o si scarica in PDF.",
+     "In « Contabilità », vendite, pagamenti delle assicurazioni e acquisti di scorte sono contati da soli. Aggiungete le altre entrate e uscite (stipendi, affitto, elettricità…).",
+     "Per dare accesso alle cartelle, un amministratore mette la persona nel personale sanitario in « Impostazioni e backup » e le dà una nuova password."
+    ]
+   },
+   {
+    "t": "24. In caso di problemi",
     "e": [
      "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
      "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
@@ -4090,7 +4266,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Idan akwai matsala",
+    "t": "23. Marasa lafiya, dakin gwaji da lissafin kuɗi",
+    "e": [
+     "A “Marasa lafiya”, taɓa “+ Sabon mara lafiya” ka rubuta suna, jinsi, ranar haihuwa da abin da ba ya jituwa da shi. Ana ba da lambar fayil kai tsaye.",
+     "Buɗe fayil don ƙara “Ziyara” (dalili, ganewar cuta, magani) ko “Gwaji”. Ana rubuta ainihin lokaci.",
+     "An ɓoye fayiloli. Shugabanni da ma'aikatan jinya ne kawai ke iya buɗe su da kalmar sirrinsu. Taɓa “Rufe fayiloli” idan za ka bar wayar.",
+     "A “Ɗakin gwaje-gwaje”, taɓa “Sabon buƙatar gwaji”, sannan ka rubuta sakamako idan ya shirya. Zaɓi sinadarin gwajin da aka yi amfani da shi: yana fita daga ajiya da kansa. Ana iya buga sakamako ko sauke shi a PDF.",
+     "A “Lissafin kuɗi”, sayarwa, biyan inshora da sayen kaya ana ƙirga su kai tsaye. Ƙara sauran kuɗin shiga da kashewa (albashi, haya, wuta…).",
+     "Don ba wani damar ganin fayiloli, shugaba yana mai da shi ma'aikacin jinya a “Saituna & kwafin ajiya” ya ba shi sabuwar kalmar sirri."
+    ]
+   },
+   {
+    "t": "24. Idan akwai matsala",
     "e": [
      "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
      "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
@@ -4331,7 +4518,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Tí ìṣòro bá wà",
+    "t": "23. Àwọn aláìsàn, yàrá ìwádìí àti ìṣirò owó",
+    "e": [
+     "Nínú “Àwọn aláìsàn”, tẹ “+ Aláìsàn tuntun” kí o sì kọ orúkọ, akọ tàbí abo, ọjọ́ ìbí àti àìfaramọ́. Nọ́mbà fáìlì ni a ń fún fúnra rẹ̀.",
+     "Ṣí fáìlì láti fi “Ìbẹ̀wò” (ìdí, ìdámọ̀ àìsàn, ìtọ́jú) tàbí “Àyẹ̀wò” kún un. A ń kọ wákàtí gangan sílẹ̀.",
+     "Àwọn fáìlì wà ní àṣírí. Àwọn alábòójútó àti òṣìṣẹ́ ìtọ́jú nìkan ló lè ṣí wọn pẹ̀lú ọ̀rọ̀ aṣínà wọn. Tẹ “Ti àwọn fáìlì” nígbà tí o bá fi fóònù sílẹ̀.",
+     "Nínú “Yàrá àyẹ̀wò”, tẹ “Ìbéèrè àyẹ̀wò tuntun”, lẹ́yìn náà kọ èsì nígbà tí ó bá ṣetán. Yan ohun àyẹ̀wò tí o lò: ó máa ń jáde nínú ìpamọ́ fúnra rẹ̀. A lè tẹ èsì jáde tàbí gbà á sílẹ̀ ní PDF.",
+     "Nínú “Ìṣirò owó”, títà, ìsanwó ìbánigbófò àti ríra ọjà ni a ń kà fúnra wọn. Fi owó mìíràn tí ó wọlé àti tí a ná kún un (owó oṣù, owó ilé, iná…).",
+     "Láti fún ẹnìkan ní àyè sí àwọn fáìlì, alábòójútó máa ń sọ ọ́ di òṣìṣẹ́ ìtọ́jú nínú “Ètò àti ẹ̀dà ìpamọ́”, á sì fún un ní ọ̀rọ̀ aṣínà tuntun."
+    ]
+   },
+   {
+    "t": "24. Tí ìṣòro bá wà",
     "e": [
      "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
      "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
@@ -4572,7 +4770,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Ọ bụrụ na nsogbu dị",
+    "t": "23. Ndị ọrịa, ụlọ nyocha na ndekọ ego",
+    "e": [
+     "Na “Ndị ọrịa”, pịa “+ Onye ọrịa ọhụrụ” ma dee aha, nwoke ma ọ bụ nwanyị, ụbọchị ọmụmụ na ihe na-emetụta ya. A na-enye nọmba faịlụ n'onwe ya.",
+     "Mepee faịlụ iji tinye “Nleta” (ihe kpatara ya, nchọpụta ọrịa, ọgwụgwọ) ma ọ bụ “Nnwale”. A na-edekọ oge kpọmkwem.",
+     "Ezoro faịlụ ezo. Ọ bụ naanị ndị nchịkwa na ndị ọrụ nlekọta nwere ike iji okwuntughe ha mepee ha. Pịa “Mechie faịlụ” mgbe ị na-ahapụ ekwentị.",
+     "Na “Ụlọ nyocha”, pịa “Arịrịọ nnwale ọhụrụ”, wee dee nsonaazụ mgbe ọ dị njikere. Họrọ ihe nnwale ị jiri: ọ na-esi n'ụlọ nchekwa pụọ n'onwe ya. Enwere ike ibipụta nsonaazụ ma ọ bụ budata ya na PDF.",
+     "Na “Ndekọ ego”, ire, ịkwụ ụgwọ mkpuchi na ịzụ ngwaahịa na-agụ onwe ha. Tinye ego ndị ọzọ batara na ndị e mefuru (ụgwọ ọnwa, ụgwọ ụlọ, ọkụ…).",
+     "Iji nye mmadụ ohere ịhụ faịlụ, onye nchịkwa na-eme ya onye ọrụ nlekọta na “Ntọala na nchekwa” ma nye ya okwuntughe ọhụrụ."
+    ]
+   },
+   {
+    "t": "24. Ọ bụrụ na nsogbu dị",
     "e": [
      "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
      "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
@@ -4813,7 +5022,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. So caɗeele ngoodii",
+    "t": "23. Ñawɓe, laboratoor e hiisa kaalis",
+    "e": [
+     "E « Ñawɓe », ñoƴƴu « + Ñawɗo kesɗo » winndaa innde, gorko walla debbo, ñalnde jibinannde e ko jaɓataa. Limoore kaayit ina hokkee e hoore mum.",
+     "Uddit kaayit ngam ɓeydude « Yillaare » (sabaabu, anndude ñawu, safrugol) walla « Ƴeewndo ». Waktu goonga ina winndee.",
+     "Kaayitaaji ina suuɗaa. Hooreeɓe e golliiɓe safrirdu tan waawi uddital ɗi e finnde mum en. Ñoƴƴu « Uddu kaayitaaji » so a accii tilifon.",
+     "E « Laboratuwaar », ñoƴƴu « Ɗaɓɓaangol ƴeewndo kesol », refti winndu jaabawol so moƴƴii. Suɓo reyaktif mo huutoraɗaa: ina yalta e ndesaa e hoore mum. Jaabawol ina waawi muultude walla aawtaade e PDF.",
+     "E « Hiisa kaalis », coggi, njoɓdi asiraas e soodugol ndesaa ina limtee e hoore mum. Ɓeydu naatgol e yaltinde kaalis goɗɗe (njoɓdi golliiɓe, suudu, ɗaɗol…).",
+     "Ngam hokkude goɗɗo yamiroore e kaayitaaji, hooreejo ina waɗa mo golloowo safrirdu e « Teelte & danndugol », hokka mo finnde kesse."
+    ]
+   },
+   {
+    "t": "24. So caɗeele ngoodii",
     "e": [
      "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
      "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
@@ -5054,7 +5274,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Sɛ ɔhaw bi ba a",
+    "t": "23. Ayarefo, lab ne akontaabu",
+    "e": [
+     "Wɔ “Ayarefo” mu, mia “+ Ayarefo foforo” na kyerɛw din, ɔbarima anaa ɔbaa, awoda ne nea ɛnyɛ no yiye. Wɔde fael nɔma ma ankasa.",
+     "Bue fael na fa “Nsrahwɛ” (nea enti ɔbae, yare a wɔahu, ayaresa) anaa “Nhwehwɛmu” ka ho. Wɔkyerɛw dɔnhwere pɔtee no.",
+     "Fael no ahintaw. Mpanyimfo ne ayaresafo nko ara na wobetumi de wɔn ahintasɛm abue. Mia “To fael no mu” bere a worebegyaw fon no.",
+     "Wɔ “Lab” mu, mia “Nhwehwɛmu abisade foforo”, na afei kyerɛw mmuae no bere a ayɛ krado. Yi nhwehwɛmu aduru a wode dii dwuma: efi akorae mu ankasa. Wobetumi atintim mmuae no anaa atwe no PDF so.",
+     "Wɔ “Akontaabu” mu, nea wɔatɔn, insurance ntuaeɛ ne akorae nneɛma tɔ wɔkan ankasa. Fa sika foforo a aba ne nea wɔasɛe ka ho (akatua, dan ka, anyinam ahoɔden…).",
+     "Sɛ wopɛ sɛ wo ma obi kwan wɔ fael no ho a, panyin yɛ no ayaresafo wɔ “Nhyehyɛeɛ ne backup” mu na ɔma no ahintasɛm foforo."
+    ]
+   },
+   {
+    "t": "24. Sɛ ɔhaw bi ba a",
     "e": [
      "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
      "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
@@ -5295,7 +5526,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Si gen pwoblèm",
+    "t": "23. Pasyan, laboratwa ak kontabilite",
+    "e": [
+     "Nan « Pasyan », touche « + Nouvo pasyan » epi ekri non, sèks, dat nesans ak alèji yo. Nimewo dosye a bay pou kont li.",
+     "Louvri yon dosye pou ajoute yon « Vizit » (rezon, dyagnostik, tretman) oswa yon « Egzamen ». Lè egzak la ekri.",
+     "Dosye yo chifre. Se sèlman administratè ak pèsonèl swen ki ka louvri yo, ak modpas yo. Touche « Fèmen dosye yo » lè w ap kite telefòn nan.",
+     "Nan « Laboratwa », touche « Nouvo demann egzamen », apre ekri rezilta a lè l pare. Chwazi reyaktif ou itilize a: li soti nan stòk la pou kont li. Ou ka enprime rezilta a oswa telechaje l an PDF.",
+     "Nan « Kontabilite », vant yo, peman asirans yo ak acha stòk yo konte pou kont yo. Ajoute lòt resèt ak depans yo (salè, lwaye, kouran…).",
+     "Pou bay yon moun aksè nan dosye yo, yon administratè mete l nan pèsonèl swen nan « Reglaj & sovgad » epi ba l yon nouvo modpas."
+    ]
+   },
+   {
+    "t": "24. Si gen pwoblèm",
     "e": [
      "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
      "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
@@ -5536,7 +5778,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. 困ったときは",
+    "t": "23. 患者、検査室、会計",
+    "e": [
+     "「患者」で「+ 新しい患者」をタップし、氏名、性別、生年月日、アレルギーを書きます。カルテ番号は自動で付きます。",
+     "カルテを開いて「受診」（受診理由、診断、治療）や「検査」を追加します。正確な時刻が記録されます。",
+     "カルテは暗号化されています。管理者と医療スタッフだけが自分のパスワードで開けます。電話を離れるときは「カルテを閉じる」をタップします。",
+     "「検査室」で「新しい検査依頼」をタップし、結果が出たら書きます。使った試薬を選ぶと自動で在庫から差し引かれます。結果は印刷やPDFのダウンロードができます。",
+     "「会計」では売上、保険の支払い、在庫の仕入れが自動で計上されます。その他の収入と支出（給与、家賃、電気…）を追加します。",
+     "カルテへのアクセス権を与えるには、管理者が「設定とバックアップ」でその人を医療スタッフにし、新しいパスワードを設定します。"
+    ]
+   },
+   {
+    "t": "24. 困ったときは",
     "e": [
      "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
      "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
@@ -5777,7 +6030,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. 문제가 생겼을 때",
+    "t": "23. 환자, 검사실, 회계",
+    "e": [
+     "“환자”에서 “+ 새 환자”을 눌러 이름, 성별, 생년월일, 알레르기를 쓰세요. 기록 번호는 자동으로 붙습니다.",
+     "기록을 열어 “방문”(이유, 진단, 치료)이나 “검사”를 추가하세요. 정확한 시간이 기록됩니다.",
+     "기록은 암호화되어 있습니다. 관리자와 의료진만 자신의 비밀번호로 열 수 있습니다. 휴대폰을 떠날 때는 “기록 닫기”를 누르세요.",
+     "“검사실”에서 “새 검사 의뢰”를 누르고 결과가 나오면 쓰세요. 사용한 시약을 고르면 자동으로 재고에서 빠집니다. 결과는 인쇄하거나 PDF로 내려받을 수 있습니다.",
+     "“회계”에서는 판매, 보험 지급, 재고 구매가 자동으로 계산됩니다. 그 밖의 수입과 지출(급여, 임대료, 전기…)을 추가하세요.",
+     "기록 접근 권한을 주려면 관리자가 “설정 및 백업”에서 그 사람을 의료진으로 지정하고 새 비밀번호를 줍니다."
+    ]
+   },
+   {
+    "t": "24. 문제가 생겼을 때",
     "e": [
      "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
      "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
@@ -6018,7 +6282,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Jika ada masalah",
+    "t": "23. Pasien, laboratorium dan akuntansi",
+    "e": [
+     "Di “Pasien”, ketuk “+ Pasien baru” lalu tulis nama, jenis kelamin, tanggal lahir dan alergi. Nomor rekam medis diberikan otomatis.",
+     "Buka rekam medis untuk menambah “Kunjungan” (alasan, diagnosis, pengobatan) atau “Pemeriksaan”. Jam yang tepat dicatat.",
+     "Rekam medis dienkripsi. Hanya administrator dan tenaga kesehatan yang bisa membukanya dengan kata sandi mereka. Ketuk “Tutup rekam medis” saat meninggalkan ponsel.",
+     "Di “Laboratorium”, ketuk “Permintaan pemeriksaan baru”, lalu tulis hasilnya saat siap. Pilih reagen yang dipakai: otomatis keluar dari stok. Hasilnya bisa dicetak atau diunduh sebagai PDF.",
+     "Di “Akuntansi”, penjualan, pembayaran asuransi dan pembelian stok dihitung otomatis. Tambahkan pemasukan dan pengeluaran lain (gaji, sewa, listrik…).",
+     "Untuk memberi seseorang akses ke rekam medis, administrator menjadikannya tenaga kesehatan di “Pengaturan & cadangan” dan memberinya kata sandi baru."
+    ]
+   },
+   {
+    "t": "24. Jika ada masalah",
     "e": [
      "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
      "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
@@ -6259,7 +6534,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. Khi gặp sự cố",
+    "t": "23. Bệnh nhân, xét nghiệm và kế toán",
+    "e": [
+     "Trong “Bệnh nhân”, chạm “+ Bệnh nhân mới” và ghi tên, giới tính, ngày sinh và dị ứng. Số hồ sơ được cấp tự động.",
+     "Mở hồ sơ để thêm “Lần khám” (lý do, chẩn đoán, điều trị) hoặc “Xét nghiệm”. Giờ chính xác được ghi lại.",
+     "Hồ sơ được mã hóa. Chỉ quản trị viên và nhân viên y tế mở được bằng mật khẩu của mình. Chạm “Đóng hồ sơ” khi rời điện thoại.",
+     "Trong “Xét nghiệm”, chạm “Yêu cầu xét nghiệm mới”, rồi ghi kết quả khi có. Chọn hóa chất đã dùng: tự trừ khỏi kho. Kết quả có thể in hoặc tải dạng PDF.",
+     "Trong “Kế toán”, bán hàng, thanh toán của bảo hiểm và mua hàng nhập kho được tính tự động. Thêm các khoản thu chi khác (lương, tiền thuê, điện…).",
+     "Để cấp quyền xem hồ sơ cho ai đó, quản trị viên chuyển người đó thành nhân viên y tế trong “Cài đặt & sao lưu” và đặt mật khẩu mới."
+    ]
+   },
+   {
+    "t": "24. Khi gặp sự cố",
     "e": [
      "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
      "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
@@ -6500,7 +6786,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. เมื่อมีปัญหา",
+    "t": "23. ผู้ป่วย ห้องปฏิบัติการ และบัญชี",
+    "e": [
+     "ใน “ผู้ป่วย” แตะ “+ ผู้ป่วยใหม่” แล้วเขียนชื่อ เพศ วันเกิด และการแพ้ เลขแฟ้มจะได้มาเอง",
+     "เปิดแฟ้มเพื่อเพิ่ม “การมาตรวจ” (เหตุผล การวินิจฉัย การรักษา) หรือ “การตรวจ” เวลาที่แน่นอนจะถูกบันทึก",
+     "แฟ้มถูกเข้ารหัส มีเพียงผู้ดูแลระบบและบุคลากรทางการแพทย์ที่เปิดได้ด้วยรหัสผ่านของตน แตะ “ปิดแฟ้ม” เมื่อวางโทรศัพท์ไว้",
+     "ใน “ห้องปฏิบัติการ (แล็บ)” แตะ “ส่งตรวจใหม่” แล้วเขียนผลเมื่อพร้อม เลือกน้ำยาที่ใช้ จะถูกตัดออกจากคลังเอง ผลพิมพ์หรือดาวน์โหลดเป็น PDF ได้",
+     "ใน “บัญชี” ยอดขาย การจ่ายของประกัน และการซื้อเข้าคลังนับให้เอง เพิ่มรายรับรายจ่ายอื่น (เงินเดือน ค่าเช่า ค่าไฟ…)",
+     "หากต้องการให้ใครเข้าถึงแฟ้ม ผู้ดูแลระบบตั้งให้เป็นบุคลากรทางการแพทย์ใน “ตั้งค่าและสำรองข้อมูล” และตั้งรหัสผ่านใหม่ให้"
+    ]
+   },
+   {
+    "t": "24. เมื่อมีปัญหา",
     "e": [
      "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
      "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
@@ -6741,7 +7038,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. সমস্যা হলে",
+    "t": "23. রোগী, ল্যাব ও হিসাব",
+    "e": [
+     "“রোগী”-এ “+ নতুন রোগী” ছুঁয়ে নাম, লিঙ্গ, জন্মতারিখ ও অ্যালার্জি লিখুন। নথি নম্বর নিজে থেকে দেওয়া হয়।",
+     "নথি খুলে “সাক্ষাৎ” (কারণ, রোগনির্ণয়, চিকিৎসা) বা “পরীক্ষা” যোগ করুন। সঠিক সময় লেখা থাকে।",
+     "নথি এনক্রিপ্ট করা। শুধু প্রশাসক ও স্বাস্থ্যকর্মীরা নিজেদের পাসওয়ার্ড দিয়ে খুলতে পারেন। ফোন রেখে যাওয়ার সময় “নথি বন্ধ করুন” ছুঁয়ে দিন।",
+     "“ল্যাবরেটরি”-এ “নতুন পরীক্ষার অনুরোধ” ছুঁয়ে দিন, ফলাফল তৈরি হলে লিখুন। ব্যবহৃত রিএজেন্ট বাছুন: তা নিজে থেকে মজুদ থেকে বাদ যায়। ফলাফল ছাপা বা PDF ডাউনলোড করা যায়।",
+     "“হিসাব”-এ বিক্রি, বীমার পরিশোধ ও মজুদ ক্রয় নিজে থেকে গোনা হয়। অন্যান্য আয় ও ব্যয় (বেতন, ভাড়া, বিদ্যুৎ…) যোগ করুন।",
+     "কাউকে নথি দেখার অনুমতি দিতে প্রশাসক “সেটিংস ও ব্যাকআপ”-এ তাকে স্বাস্থ্যকর্মী করে নতুন পাসওয়ার্ড দেন।"
+    ]
+   },
+   {
+    "t": "24. সমস্যা হলে",
     "e": [
      "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
      "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
@@ -6982,7 +7290,18 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "23. مسئلہ ہو تو",
+    "t": "23. مریض، لیبارٹری اور حساب کتاب",
+    "e": [
+     "« مریض » میں « + نیا مریض » چھوئیں اور نام، جنس، تاریخ پیدائش اور الرجی لکھیں۔ فائل نمبر خود ملتا ہے۔",
+     "فائل کھول کر « معائنہ » (وجہ، تشخیص، علاج) یا « ٹیسٹ » شامل کریں۔ درست وقت درج ہوتا ہے۔",
+     "فائلیں خفیہ کردہ ہیں۔ صرف منتظمین اور طبی عملہ اپنے پاس ورڈ سے انہیں کھول سکتے ہیں۔ فون چھوڑتے وقت « فائلیں بند کریں » چھوئیں۔",
+     "« لیبارٹری » میں « نئے ٹیسٹ کی درخواست » چھوئیں، پھر نتیجہ تیار ہونے پر لکھیں۔ استعمال شدہ ری ایجنٹ چنیں: وہ خود اسٹاک سے نکل جاتا ہے۔ نتیجہ پرنٹ یا PDF میں ڈاؤن لوڈ ہو سکتا ہے۔",
+     "« حساب کتاب » میں فروخت، بیموں کی ادائیگیاں اور اسٹاک کی خریداری خود گنی جاتی ہیں۔ باقی آمدنی اور اخراجات (تنخواہیں، کرایہ، بجلی…) شامل کریں۔",
+     "کسی کو فائلوں تک رسائی دینے کے لیے منتظم « ترتیبات اور بیک اپ » میں اسے طبی عملہ بنا کر نیا پاس ورڈ دیتا ہے۔"
+    ]
+   },
+   {
+    "t": "24. مسئلہ ہو تو",
     "e": [
      "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
      "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",
