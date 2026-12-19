@@ -1,0 +1,590 @@
+0|So ka wari bolodacogo
+1|Wari donta, so ka musakaw ani i ka porozɛw ka wari marali, u bɛ jate u yɛrɛ ma.
+2|Kan
+3|Wari suguya
+4|A marala nin minɛn in kan
+5|Abonɛmanw lajɛ
+6|Wari donta kalo kɔnɔ
+7|Musaka kalo kɔnɔ
+8|Min tora ka mara
+9|Kunnafoni kuntaa
+10|Bolodacogo
+11|Musaka gafe
+12|Wari marali
+13|Juruw
+14|Laadilikanw
+15|Abonɛmanw
+16|Jate minnu jiralen don, misaliw dɔrɔn don. U falen i ta ye, walima ka daminɛ ni bolodacogo lankolon ye.
+17|Daminɛ ni bolodacogo lankolon ye
+18|I bɛ se ka min mara kalo o kalo
+19|Wari marali laɲini
+20|Wari kɛnɛya
+21|Bi laadilikan
+22|Laadilikanw bɛɛ
+23|I ka kalo wari bɛ taa yɔrɔ min
+24|Sira kelen kelen bɛɛ ye i ka wari donta kɛmɛ sarada ye; laban ta, bilenman, o ye min tora ka mara.
+25|Jateden waati la
+26|Tile kɔnɔ
+27|Kalo kɔnɔ
+28|Kalo saba kɔnɔ
+29|San kɔnɔ
+30|I ka wari donta
+31|Sara, so minnu bɛ i ka luwe, jago walima wari wɛrɛ min bɛ don. A sugandi siɲɛ joli: porogaramu bɛ fɛn bɛɛ yɛlɛma kalo jate ye.
+32|Bɔyɔrɔ
+33|Suguya
+34|Somɔgɔ
+35|Jate
+36|Siɲɛ joli
+37|Wari donta bɛɛ lajɛlen
+38|Wari donta fara a kan
+39|Mɔgɔ fila bolodacogo: tilali tilennen
+40|Mɔgɔ kelen kelen bɛɛ bɛ so musaka sara ka kɛɲɛ n'a ka sɔrɔ ye. O de bɛ sɔsɔli bali kosɛbɛ ni sɔrɔw tɛ kelen ye.
+41|I ka musakaw
+42|Don o don musaka (dumuni, ji, taama), kalo o kalo (luwe, baarakɛlaw, yeelen), kalo saba o kalo saba (lakɔlisara) walima san o san (taama jan).
+43|Sugu
+44|Kunnafoni
+45|Musaka bɛɛ lajɛlen
+46|Musaka fara a kan
+47|Feere sɛbɛn
+48|Don
+49|Ɲɛfɔli
+50|Sugu, kredi, takisi…
+51|Fara gafe kan
+52|Kalo min jiralen don
+53|Min musakara nin kalo in na
+54|musakara
+55|labɛnna bolodacogo la
+56|tora
+57|Nin kalo in musaka lakika ni sugu kelen kelen ka kalo bolodacogo sanga ɲɔgɔn na.
+58|I ka wari marali san 1, 3 ani 5 kɔnɔ
+59|I ye min mara tiɲɛ na kalo fila fɔlɔw la, o sɛbɛn: porogaramu bɛ cɛmancɛ ta ka tɔ jate ka kɔn ɲɛ.
+60|Wari marali min bɛ yen
+61|Wari marali kalo 1nan
+62|Wari marali kalo 2nan
+63|Tɔnɔ san o san (%)
+64|Wari marali cayali san o san (%)
+65|N ka marali seko jatelen kɛ baara la
+66|Wari marali bonyali san 5 kɔnɔ
+67|San laban
+68|Min donna (ni daminɛ jate ye)
+69|Tɔnɔ
+70|Wari marali bɛɛ lajɛlen
+71|I ka wari marali tila i ka porozɛw cɛ
+72|Porozɛ kelen kelen bɛɛ di kɛmɛ sarada dɔ i ka kalo marali la ani jate min laɲini don: porogaramu bɛ min bɛ taa kelen kelen bɛɛ ma ani waati min bɛ a sɔrɔ jate.
+73|Porozɛ
+74|Niyɔrɔ (%)
+75|Jate laɲinina
+76|San 5 kɔfɛ
+77|Bɛ sɔrɔ
+78|Bɛɛ lajɛlen
+79|Porozɛ fara a kan
+80|Gɛlɛya wari = kalo 3 musaka
+81|Kopi marali
+82|I ka kunnafoniw kopi k'u mara yɔrɔ wɛrɛ, walima ka kopi marali nɔrɔ k'u segin.
+83|Kunnafoniw JSON cogo la
+84|N ka kunnafoniw kopi
+85|Segin ka bɔ sɛbɛn nɔrɔlen na
+86|Juruw ani julifɛnw
+87|Wari min bɛ i kan ani wari min bɛ mɔgɔw kan i ye, o sɛbɛn, hali denbaya kɔnɔ. Min sɛbɛnna, o tɛ ɲinɛ.
+88|Mɔgɔ walima tɔnba
+89|Banki, balimaden, kooperatifu…
+90|Sira
+91|Juru bɛ n kan
+92|Juru bɛ mɔgɔ kan n ye
+93|Sara don
+94|Fara a kan
+95|Mɔgɔ
+96|Saralen
+97|Juruw kuntaa
+98|Juru bɛ n kan
+99|juru bɛ mɔgɔw kan n ye
+100|tɔ
+101|Laadilikanw ka so wari ɲɛnabɔ ka ɲɛ
+102|Sariya nɔgɔmanw minnu lajɛlen don, kelen kelen. Kumakan kelen dayɛlɛ.
+103|I ka abonɛman
+104|So ka wari bolodacogo, kalo labɛn
+105|Wari donta ani musaka dan tɛ minnu na, tile, kalo, kalo saba walima san kɔnɔ
+106|Don o don musaka gafe
+107|Wari marali laadilikanw, porozɛw ani ɲɛfɔli san 1, 3 ani 5 kɔnɔ
+108|A bɛ baara kɛ k'a sɔrɔ ɛntɛrinɛti tɛ, telefɔni, tabaleti ani ɔridinatɛri kan
+109|I tɔgɔ sɛbɛn
+110|N ka abonɛman segin
+111|A dabila waati o waati Google Play walima App Store la (Paramɛtiriw, Abonɛmanw). Abonɛman bɛ kura kalo o kalo fo ni i y'a dabila lɛrɛ 24 ɲɛ waati laban ɲɛ.
+112|Porogaramu sigi
+113|Taamasyɛn i ka ekaran na, a bɛ dayɛlɛ ekaran bɛɛ la, a bɛ baara kɛ ɛntɛrinɛti kɔfɛ.
+114|A sigi ni maga kelen ye
+115|Porogaramu sigilen don
+116|Android (Chrome)
+117|“A sigi ni maga kelen ye” digi sanfɛ, walima menu ⋮ o kɔ “Porogaramu sigi”.
+118|A sinsin: taamasyɛn bɛ bɔ i ka ekaran na.
+119|iPhone ani iPad (Safari)
+120|Tila butɔn digi (kare ni bisɛ ye).
+121|“Fara ekaran na” sugandi, o kɔ “Fara a kan”.
+122|Ɔridinatɛri (Chrome, Edge)
+123|Sigili taamasyɛn digi adɛrɛsi bara kininyanfan fɛ, walima “A sigi ni maga kelen ye”.
+124|Baarakɛcogo gafe
+125|· Sumanikɛlan min kɛra: 50/30/20 sariya (makow, negew, marali). Kalo cɛmancɛ = tile 30,4. Ɲɛfɔliw ye jatebɔ dɔrɔn ye, tɔnɔ tɛ jamin.
+126|I ka kɔrɔbɔli fu banna
+127|I ka kunnafoniw bɛ ye hali bi. Walasa k'u yɛlɛma ka musakaw fara a kan, kalo abonɛman ta.
+128|O kɔfɛ
+129|A segin kɔ
+130|tile kɔnɔ
+131|dɔgɔkun kɔnɔ
+132|kalo kɔnɔ
+133|kalo saba kɔnɔ
+134|kalo wɔɔrɔ kɔnɔ
+135|san kɔnɔ
+136|Dumuni
+137|Minji
+138|Kumaɲɔgɔnya
+139|Yeelen
+140|Luwe / sigiyɔrɔ
+141|Baarakɛlaw
+142|Lakɔlisara
+143|Finiw
+144|Taama
+145|Kɛnɛya
+146|Taama jan
+147|Dɛmɛ denbaya ye
+148|Sara / magojirabaga
+149|Musaka wɛrɛw
+150|Ne
+151|Muso walima cɛ
+152|Somɔgɔ wɛrɛ
+153|Sara
+154|Luwe wari sɔrɔlen
+155|Jago
+156|Fɛn wɛrɛ
+157|So min bɛ luwe
+158|Butigi fitinin
+159|Wari marali tɔn
+160|Sugu ani tobili
+161|Minji
+162|Kredi ani ɛntɛrinɛti
+163|Faktiri
+164|So luwe
+165|Baarakɛla 2
+166|Den 3
+167|Denbaya finiw
+168|Takisi ani esansi
+169|Furakɛli ani fura
+170|Lafiɲɛ
+171|Bangebagaw
+172|Magojirabagaw
+173|Sugu
+174|Takisi
+175|Ji bidɔnw
+176|Buru ani nɔnɔ
+177|Kredi
+178|Farimasi
+179|Wari don
+180|Gɛlɛya wari
+181|Jago daminɛ
+182|Kalan
+183|Mobili
+184|So
+185|A marala i ka kɔnti la
+186|A marala nin minɛn in kan dɔrɔn
+187|Kɔnti tɛ sɔrɔ, a marala nin minɛn in kan
+188|Somɔgɔ
+189|A jɔsi
+190|Wari donta si tɛ yen fɔlɔ. I ka sara, luwe wari walima jago fara a kan.
+191|Musaka si tɛ yen fɔlɔ.
+192|Tila kɛmɛ sarada la
+193|Porozɛ si tɛ yen fɔlɔ.
+194|Wari donta jɔsira
+195|Musaka jɔsira
+196|Porozɛ jɔsira
+197|san {n}
+198|san {n}
+199|abada (niyɔrɔ tɛ)
+200|kalo {n}
+201|ka tɛmɛ san 50 kan
+202|I ye min don (finman)
+203|tɔnɔ (bilenman)
+204|Foyi ma sɛbɛn nin kalo in na.
+205|Musakara {m} la
+206|Kunnafoni tɛ yen.
+207|I ka musaka ka bon ni i ka wari donta ye
+208|A daminɛ ni i ka wari donta sɛbɛnni ye Bolodacogo yɔrɔ la.
+209|{x} bɛ dɛsɛ kalo o kalo. I ka musaka dɔgɔya sani i ka se ka wari mara.
+210|O ye {p} ye i ka wari donta la. Wari marali laadilikan {t} la: {m} kalo kɔnɔ, {y} san kɔnɔ.
+211|Walasa ka se {t} ma, i ka kan ka {x} bɔ kalo kɔnɔ.
+212|Hakili: {l}.
+213|I tɛmɛna laɲini kan ni {x} ye kalo kɔnɔ: o fana mara, a bɛ i ka porozɛw teliya.
+214|10% duguma, wari marali ka barika dɔgɔ: fɔlɔ ka se 10% ma ({x}), o kɔ ka yɛlɛ.
+215|Sigiyɔrɔ bɛ {p} ta wari donta la; ni a tɛmɛna 30% kan, a bɛ wari marali gɛlɛya.
+216|Fɔlɔ, gɛlɛya wari bila kalo 3 fo 6 musaka hakɛ la: {a} fo {b}.
+217|Ni {m} ye kalo kɔnɔ ka daminɛ {d} ma, i bɛna {a} ɲɔgɔn sɔrɔ san 1 kɔnɔ, {b} san 3 kɔnɔ ani {c} san 5 kɔnɔ.
+218|Ni {m} ye kalo kɔnɔ, i bɛna {a} ɲɔgɔn sɔrɔ san 1 kɔnɔ, {b} san 3 kɔnɔ ani {c} san 5 kɔnɔ.
+219|Wari marali min bɛ se ka kɛ
+220|Wari donta
+221|Musaka
+222|Wari marali laadilikan ({t})
+223|Cɛmancɛ min kɛra: {x} kalo kɔnɔ
+224|Jate si ma sɛbɛn: seko jatelen kɛra ({x} kalo kɔnɔ)
+225|San 5 kɔnɔ, i ka wari marali bɛ se ka se {x} ma
+226|san 1 kɔfɛ
+227|san 3 kɔfɛ
+228|san 5 kɔfɛ
+229|San {n}
+230|(a bɛɛ lajɛlen ka kan ka kɛ 100% ye)
+231|Misali jɔsira
+232|A kopilen don.
+233|Sɛbɛn sugandilen don: a kopi ni Ctrl+C ye.
+234|Kunnafoniw seginna.
+235|Sɛbɛn ma dɔn: kopi marali nɔrɔ min bɔra nin porogaramu in na.
+236|{p} wari donta la
+237|/ kalo
+238|Mɔgɔ kelen kelen bɛɛ bɛ a niyɔrɔ don wari kafolen na (laban sira); min tora, o ye mɔgɔ yɛrɛ wari ani marali ye.
+239|I ka wari donta sɛbɛn walasa ka i ka nɔti sɔrɔ.
+240|I ka wari donta 20% mara dɔɔnin dɔrɔn.
+241|Gɛlɛya wari dilan kalo 3 musaka hakɛ la ({x}).
+242|Sigiyɔrɔ musaka jigin wari donta 30% duguma.
+243|I ka juruw sara, ka daminɛ fitininw na.
+244|Nin kalo in na, i ka musaka lakika teliyalen don ka tɛmɛ labɛn kan.
+245|Bi musaka sɛbɛn Musaka gafe la.
+246|Wari kɛnɛya: {l}
+247|a ka kan ka labɛn
+248|Walasa ka nɔti sɔrɔ: {x}
+249|Taamasyɛnw bɛɛ ye binkɛnɛ ye. A to ten.
+250|Juru si ma sɛbɛn. I ni ce, walima kelen fara a kan sanfɛ.
+251|I ka juruw bɛ kalo kelen wari donta {p} bɔ. Fitininw sara fɔlɔ: juru o juru banna, o bɛ wari bila nata ye.
+252|Mɔgɔ minnu ka juru bɛ i bolo, olu hakili jigin sara donw na ni bonya ye, sɛbɛnni na (SMS, WhatsApp).
+253|Min bɛ se ka tunun i ma, o dɔrɔn juru don denbaya ma; ni o tɛ, “Dɛmɛ denbaya ye” sira labɛn i ka bolodacogo la.
+254|Juru jɔsira
+255|Bolodacogo jusigilan
+256|I yɛrɛ sara fɔlɔ: sara don, wari marali bila sani musaka wɛrɛ ka kɛ.
+257|I ka musakaw bɛɛ sɛbɛn tile 30 kɔnɔ. Musaka fitininw (kredi, takisi, minfɛnw) bɛ bolodacogo 15 fo 25% ta tuma caman na, mɔgɔ si t'a kɔlɔsi.
+258|50/30/20 sariya tugu: 50% makow ye, 30% negew ye, 20% marali ani juruw ye.
+259|Sani i ka fɛn san i ma min labɛn, lɛrɛ 48 makɔnɔ. Ni nege tɛmɛna, nege tun don, mako tun tɛ.
+260|Fɛn nafamaw (malo, tulu, safinɛ, farini) san caman na ni sɔngɔw jiginna.
+261|I ka bolodacogo kɛ kokura kalo o kalo daminɛ na, miniti 15 kɔnɔ.
+262|Wari marali k'a sɔrɔ dimi tɛ
+263|Fɔlɔ, gɛlɛya wari dilan kalo 3 fo 6 musaka hakɛ la: a bɛ i tanga bana, baara tunun walima dilanniw ma.
+264|Wari marali bila kɔnti wɛrɛ la min ka gɛlɛn ka sɔrɔ (marali kɔnti, telefɔni wari marali sɔgɔlen).
+265|Ni i ka sara cayara tuma o tuma, cayali tila kelen mara dɔɔnin dɔrɔn.
+266|Porozɛ kelen kelen bɛɛ tɔgɔ, jate ani don di: “Moto, $1,500, kalo 18 kɔnɔ”. Laɲini jɛlen bɛ jagɛlɛya di.
+267|Wari marali tɔnw (tɔntin, pari) bɛ dɛmɛ kɛ cogoya la: tɔnden lanaminɛnenw sugandi ka sariyaw sɛbɛn.
+268|Daminɛ fitinin na: 5% ka fisa ni foyi ye. 1% fara a kan kalo o kalo.
+269|Juruw ani kredi
+270|Kana juru ta ka musaka kɛ (seliw, telefɔni, finiw). Juru ta dɔrɔn fɛn min bɛ wari lase walima ka i tanga.
+271|Juru saraw bɛɛ lajɛlen man kan ka tɛmɛ i ka kalo wari donta 30% kan.
+272|Nɛnɛ kurulen fɛɛrɛ: dɔgɔyalen sara yɔrɔ bɛɛ, tɔ bɛɛ juru fitinin kan. Ni o banna, taa nata ma.
+273|Juru o juru sɛbɛn, hali denbaya kɔnɔ: jate, don, sara don. O bɛ faamuyabaliya bali.
+274|I janto telefɔni juru teliw la: u sɔngɔ ka gɛlɛn kosɛbɛ tuma caman na.
+275|Wari furuɲɔgɔnw cɛ
+276|Aw ka kuma wari ko la joona ani tuma caman: bolodacogo ɲɔgɔnye miniti 30 kalo o kalo, hɛrɛ waati la.
+277|Aw ka jɛya: kelen kelen bɛɛ bɛ tɔ kelen ka wari donta, juruw ani denbaya kunko dɔn.
+278|Wari bila yɔrɔ saba la: so ka wari kafolen, kelen kelen bɛɛ yɛrɛ wari, ani marali kafolen porozɛw ye.
+279|So musaka kafolenw tila ka kɛɲɛ ni wari donta ye: porogaramu b'a jate Bolodacogo yɔrɔ la.
+280|Kelen kelen bɛɛ ka wari dɔɔnin mara a yɛrɛ ye k'a musaka k'a sɔrɔ ɲɛfɔli tɛ. O bɛ sɔsɔli caman bali.
+281|Aw ka bɛn jate dɔ kan, musaka min tɛmɛna o kan, aw fila de b'o latigɛ.
+282|Porozɛ kafolenw labɛn (so, denw ka kalan): furuɲɔgɔnw tɛ sɔsɔ kosɛbɛ ni u bɛ taa laɲini kelen ma.
+283|I furuɲɔgɔn tanga: sɛbɛnw maralen don aw fila b'u dɔn, asiransi, ani so sɛbɛnw denbaya tɔgɔ la.
+284|Denw ani lakɔlisara
+285|Kalo saba lakɔlisara tilayɔrɔ saba la kelen bila kalo o kalo: lakɔli daminɛ tɛna i kabakoya tugun.
+286|Lakɔli daminɛ wari marali daminɛ (lakɔli finiw, minɛnw) kalo saba ɲɛ.
+287|Denw kalan daka saba la: ka musaka, ka mara, ka tila.
+288|Ji wari fitinin sabatilen di u ma: den bɛ a dege ka sugandi ani ka makɔnɔ.
+289|Denbaya ani dɛmɛɲɔgɔnya
+290|“Dɛmɛ denbaya ye” bolodacogo labɛn kalo o kalo. Ni a banna, ayi fɔ ni bonya ye: “nin kalo in na, n ka dɛmɛ wari banna”.
+291|Dɛmɛ min bɛ mɔgɔ jɔ a yɛrɛ ma (kalan, jago daminɛ wari fitinin), o fisaya ni dɛmɛ ye min bɛ segin kalo o kalo.
+292|Niyɔrɔ sabatilen labɛn magojirabagaw ye (misali la wari donta 2 fo 5%): an bɛ di ka ɲɛ ni a labɛnna.
+293|Saya walima furu ko la, i ka dɛmɛ jate latigɛ sani i ka layidu ta.
+294|Jago ani wari bilali
+295|Kana jago daminɛ ni gɛlɛya wari ye: marali min latigɛra o la, o kɛ baara la.
+296|Jago wari ni so wari faran ɲɔgɔn na. Sara sabatilen di i yɛrɛ ma ka bɔ jago la.
+297|Daminɛ fitinin na, mago lajɛ, o kɔ ka tɔnɔ segin ka don.
+298|Wari bɔyɔrɔ caman dilan: sara, luwe, jago fitinin. Ni kelen jɔra, tɔw bɛ to.
+299|Bori tɔnɔ teliw layiduw ɲɛ (“i ka wari caya siɲɛ fila kalo kelen kɔnɔ”): o ye nanbaraw ye tuma bɛɛ.
+300|So, mobili ani san belebelew
+301|Luwe man kan ka tɛmɛ so ka wari donta 30% kan.
+302|Mobili bɛ a sɔngɔ 10 fo 15% ta san o san (esansi, ladonni, asiransi): o labɛn sani i k'a san.
+303|Walasa ka so jɔ, taa ɲɛ fan fan ni wari ye i bolo (dugukolo, jusigilan, kogo, sanfɛla) ka tɛmɛ juru belebele kan.
+304|Sɔngɔ saba ɲɔgɔn sanga dɔɔnin dɔrɔn sani i ka fɛn belebele san, ka sɔngɔ ɲɛ.
+305|Abonɛman bɛ baara la
+306|A bɛ kura {d}.
+307|I ni ce i ka dɛmɛ ye.
+308|Kɔrɔbɔli fu: tile {n} tora
+309|Kɔrɔbɔli fu: tile 1 tora
+310|Fɛnw bɛɛ dayɛlɛlen don kɔrɔbɔli waati la.
+311|Kɔrɔbɔli banna
+312|I ka kunnafoniw bɛ ye hali bi; abonɛman bɛ a to i k'u yɛlɛma.
+313|Kɔrɔbɔli fu tile {n}, o kɔ {p}.
+314|Kɔrɔbɔli fu: tile {n} dɔrɔn tora.
+315|Kɔrɔbɔli fu: tile 1 dɔrɔn tora.
+316|Kɔrɔbɔli fu banna: i ka kunnafoniw bɛ kalan dɔrɔn.
+317|Fɛn ma sɔrɔ butigi la. I ka ɲɔgɔnsira lajɛ ka segin a kan.
+318|San ma dafa: {e}.
+319|a dabilara
+320|Sara ɲɛ bɛ dayɛlɛ ɲɛ kura la.
+321|Abonɛman bɛ ta porogaramu la min sigira ka bɔ Google Play walima App Store la.
+322|A lajɛra ni butigi ye.
+323|Segin bɛ kɛ porogaramu la min sigira Google Play walima App Store fɛ.
+324|a ka ɲi kosɛbɛ
+325|a ka ɲi
+326|a barika ka dɔgɔ
+327|A waati tɛmɛna: {x} segin {w} ma ({d}).
+328|A surunyara: {x} segin {w} ma ({d}).
+329|A waati tɛmɛna: {x} ta {w} fɛ ({d}).
+330|A surunyara: {x} ta {w} fɛ ({d}).
+331|Bi sɔngɔw
+332|Sɔngɔ surunyalenw, ɛntɛrinɛti tɛ
+333|A kurayara {d}
+334|Bolodacogo misali
+335|I ka wari donta tilacogo sugandi. Wari marali laɲini bɛ misali sugandilen tugu.
+336|I yɛrɛ ta
+337|Makow
+338|Negew
+339|Dili ani denbaya
+340|Don o don musaka
+341|Laɲini
+342|Lakika
+343|Kɔrɔbɔli fu dɔgɔkun {n}, o kɔ {p}.
+344|Wari falenni
+345|A falen
+346|Tɔntin
+347|Tɔntinw: pari, likelemba, ikimina
+348|I ka tɔntin labɛn: tɔndenw, sɔrɔcogo tugubaliw ani sara min bɛ kɛ sɔrɔ kelen kelen bɛɛ la. Nin yɔrɔ ni i ka bolodacogo tɛ kelen ye.
+349|Tɔn tɔgɔ
+350|Tɔnden kelen kelen bɛɛ sara
+351|Sɔrɔ 1nan don
+352|Tɔn sigi
+353|Tɔntin si tɛ yen fɔlɔ. Kelen sigi sanfɛ.
+354|Nin tɔn in jɔsi
+355|Tɔndenw ani sɔrɔcogo
+356|Tɔnden tɔgɔ
+357|Tɔnden fara a kan
+358|Sɔrɔcogo latigɛ ni kala ye
+359|Sɔrɔ
+360|Nin sɔrɔ in wari
+361|lajɛlen
+362|min tora ka sara
+363|Sɔrɔ tɛmɛnen
+364|Sɔrɔ nata
+365|Kinw tɔntin
+366|A sɔrɔla
+367|A yɛlɛ
+368|A jigin
+369|Tɔnden fila fara a kan dɔɔnin dɔrɔn.
+370|Sɔrɔ {n} {m} la
+371|Sɔrɔbaga: {w}
+372|Saralen: {n} {m} la
+373|Tɔn jɔsira
+374|Tɔnden jɔsira
+375|Sɔrɔcogo latigɛra ni kala ye
+376|Ka bɔ
+377|Ka taa
+378|Wari bila
+379|Wari bila bursi la
+380|Kunnafoni ka kalan, laadilikan tɛ i kelen ye: sɔngɔw bɛ yɛlɛ ani ka jigin, i bɛ se ka i ka wari bilalen dɔ tunun. Wari min tɛna mago i ye san 5 kɔnɔ, o dɔrɔn bila, gɛlɛya wari dilannen kɔ.
+381|Wari bilali kɔrɔbɔlan
+382|Daminɛ jate
+383|Kalo o kalo sara
+384|Waati (san)
+385|Laban sɔngɔ jatelen
+386|Min donna bɛɛ lajɛlen
+387|Tɔnɔ jatelenw
+388|Aksiyɔn sanni jatebɔlan
+389|Aksiyɔn kelen sɔngɔ
+390|Aksiyɔn hakɛ
+391|Kuruti sara (%)
+392|Aksiyɔn kelen tɔnɔ san o san
+393|Feere sɔngɔ laɲinina
+394|San sɔngɔ bɛɛ lajɛlen
+395|Tɔnɔ san o san
+396|Tɔnɔ hakɛ
+397|Tɔnɔ walima bɔnɛ feere la
+398|Diɲɛ bursiw
+399|I ka mara fɔlɔ. Sirilanw bɛ bursi kelen kelen bɛɛ ka sɛbɛnni sitiw dayɛlɛ: bi sɔngɔw, sosiyetew minnu sɛbɛnna, kurutiw minnu ye sira sɔrɔ.
+400|Sosiyete sugandicogo
+401|Wari bila i bɛ fɛn min faamu: sosiyete bɛ wari sɔrɔ cogo di?
+402|A lajɛ ni feere ani tɔnɔw cayara san caman kɔnɔ.
+403|Sosiyete min ka juru ka dɔgɔ ani a bɛ tɔnɔ sara tuma bɛɛ, o barika ka bon ka tɛmɛ.
+404|Kana fɛn bɛɛ bila sosiyete kelen na: a tila sosiyete caman ani baarayɔrɔ caman cɛ, walima indice fonds san.
+405|Kuruti min ye sira sɔrɔ i ka jamana marse kuntigiw fɛ, o dɔrɔn kɛ baara la.
+406|Miiri waati jan na (san 5 walima ka tɛmɛ) ka wari dɔɔnin bila kalo o kalo, hali ni sɔngɔw jiginna.
+407|Bori tɔnɔ jaminenw layiduw ɲɛ, ani kana juru ta abada ka aksiyɔn san.
+408|Jamanaw
+409|A bɛ yɛlɛ
+410|A bɛ jigin
+411|Binkɛnɛ: wari bɛ yɛlɛ. Bilenman: a bɛ jigin (tile kelen kɔnɔ).
+412|Aw ni se Kibo la
+413|I ka kan ani i ka jamana wari sugandi. I ka jatew bɛɛ bɛna kɛ nin wari in na. I bɛ se k'a yɛlɛma waati o waati ekaran sanfɛ.
+414|Jamana wari
+415|Daminɛ
+416|Laadilikan i ka jamana ye: {c}
+417|N ka kɔnti
+418|Kɔnti dilan ni tɔgɔ ani gundo kumaden ye: i mago bɛna u la ka Kibo dayɛlɛ. I ka kunnafoniw dogolen don nin minɛn in kan.
+419|N ka kɔnti dilan
+420|A bɛ a yɛrɛ datugu miniti 5 kɔfɛ ni i tɛ yen.
+421|A datugu
+422|Gundo kumaden yɛlɛma
+423|Nin kɔnti in jɔsi
+424|I ka navigatɛri tɛ dogoli dɛmɛ: Kibo dayɛlɛ https la walima porogaramu sigi.
+425|Tɔgɔ
+426|Sisan gundo kumaden
+427|Segin kode
+428|Gundo kumaden
+429|Gundo kumaden sinsin
+430|A jira
+431|I ɲinɛna i ka gundo kumaden kɔ wa?
+432|Kɔnti kura dilan
+433|Segin kɔ
+434|I ka segin kode sɛbɛn
+435|Ni i ɲinɛna i ka gundo kumaden kɔ, nin kode in dɔrɔn de bɛ se ka i ka kunnafoniw segin. A sɛbɛn k'a mara yɔrɔ lakananen na.
+436|A kopi
+437|N ye nin kode in sɛbɛn yɔrɔ lakananen na
+438|Taa a fɛ
+439|Don
+440|I ka bolodacogo tanga
+441|Gundo kumaden kura
+442|Don
+443|Kɔnti dilan
+444|Nin kɔnti in ani a kunnafoniw bɛɛ jɔsi nin minɛn in kan? I ka gundo kumaden sɛbɛn ka a sinsin.
+445|I ka makɔnɔ dɔɔnin…
+446|Tɔgɔ walima gundo kumaden ma ɲɛ.
+447|Tɔgɔ ka kan ka kɛ siginiden 3 fo 30 ye.
+448|Nin tɔgɔ in bɛ nin minɛn in kan kaban.
+449|Gundo kumaden ka kan ka kɛ siginiden 8 ye dɔɔnin dɔrɔn.
+450|Gundo kumaden fila tɛ kelen ye.
+451|Segin kode ma ɲɛ.
+452|A kopilen don
+453|Kɔnti dilanna. I ka kunnafoniw tangalen don.
+454|Gundo kumaden yɛlɛmana.
+455|I donna: {u}
+456|Jago sababuw i kɛrɛfɛ
+457|I ka jamana kunnafoni kuraw ani sɛbɛnni sɔrɔyɔrɔw, u bɛ kura tuma bɛɛ.
+458|Sababuw lajɛ n ka jamana na
+459|Kunnafoni sisanw
+460|Baarayɔrɔ ɲini
+461|Baarayɔrɔ ɲini (misali la sɛnɛ, tile yeelen, taama)
+462|Ɲini
+463|Sɛbɛnni sɔrɔyɔrɔw
+464|Sababu lajɛ tuma bɛɛ ni sɛbɛnni sɔrɔyɔrɔ ye sani i ka wari si ci. I janto tɔnɔ “jaminenw” la.
+465|jago sababuw
+466|baara tigɛlenw
+467|wari bilali
+468|jago daminɛ
+469|Wari bilali yiriwali
+470|Jago daminɛ
+471|Fanga baara tigɛlenw
+472|Jago wari sɔrɔli
+473|Kɔkan jago
+474|Mara hakɛ
+475|Wari bilali hakilinaw i ka mara ye
+476|Baarayɔrɔ minnu bɛ ɲɛ i ka mara la tuma caman. Daminɛ fitinin na, a kɔrɔbɔ, o kɔ k'a bonya. Nin tɛ laadilikan ye i kelen ye.
+477|Hakilinaw bɛɛ lajɛ
+478|Dɔɔnin lajɛ
+479|Nin baarayɔrɔ in kunnafoniw
+480|Wari fitinin
+481|Wari cɛmancɛ
+482|Wari caman
+483|Farati fitinin
+484|Farati cɛmancɛ
+485|Farati belebele
+486|Sɛnɛ ani sɛnɛfɛn labɛnni
+487|Jamana sɛnɛfɛnw labɛnni (farini, ji duman, tulu, kafe) bɛ tɔnɔ caman lase ka tɛmɛ u feereli kan u kɛcogo la.
+488|Bagan marali (shɛw, lewuruw, jɛgɛw)
+489|Mago bɛ u la kosɛbɛ duguw la. Daminɛ ni kulu fitinin ye walasa ka baara dege.
+490|Tile yeelen fanga
+491|Tile yeelen minɛnw feereli ani u sigili yɔrɔw la yeelen tɛ yen walima a sɔngɔ ka gɛlɛn yɔrɔ minnu na.
+492|Telefɔni wari ajan
+493|Komisiyɔn wari donni, bɔli ani cili kan. Wari fitinin, nka i ka kan ka wari ɲɛnabɔ i bolo.
+494|Taama ani fɛnw lasecogo
+495|Moto takisi, paki ani dumuni lase: mago bɛ caya ni duguw bonyali ye.
+496|Kin butigi
+497|Butigi, fɛn nafamaw, kredi: tɔnɔ fitininw nka feere tuma bɛɛ.
+498|So luwe
+499|A jɔ walima a san ka a luwe: wari donta sabatilen, nka wari caman ani waati jan.
+500|Kalan ani dege
+501|Su kalanw, kanw, ɔridinatɛri, denmisɛnw kɔlɔsili: denbayaw bɛ wari bila u denw na.
+502|Kɛnɛya ani farimasi
+503|Farimasi, laboratɔri, so kɔnɔ furakɛli: mago tɛ ban, nka sira ka kan ka sɔrɔ.
+504|Nimeriki baaraw
+505|Telefɔni dilanni, siti dilanni, ɛntɛrinɛti kan feere, sibɛri.
+506|Turisimu ani dumuni
+507|Jiginyɔrɔ, dumunikɛyɔrɔ, ɲɛminɛ: a bɛ wari sɔrɔ lajɛlikɛlaw fɛ, nka a bɛ waatiw de kan.
+508|Indice fonds (ETF)
+509|Marse bɛɛ san siɲɛ kelen, sɔngɔ fitinin na: waati jan marali jusigilan.
+510|Tresɔri bɔnw ani obligasiyɔnw
+511|Juru di fanga ma tɔnɔ sabatilen na: wari bilali min ka lakana kosɛbɛ i ka wari la.
+512|Marali kooperatifu (SACCO)
+513|Aw ka wari mara ɲɔgɔn fɛ, ka juru ta tɔnɔ fitinin na, ka tɔnɔ niyɔrɔ sɔrɔ.
+514|Daminɛ jate jatelenw i ka jamana kama, k'u lajɛ yɔrɔ la.
+515|Taabolow
+516|Wajibiyaw
+517|Sɔngɔ ani waati
+518|Sɔngɔw ani sariyaw bɛ yɛlɛma: i ka jamana ka guichet unique lajɛ tuma bɛɛ sani i ka foyi sara.
+519|Ka bɔ ≈ {v}
+520|Taabolo cogoyaw · {c}
+521|Baara ani sariya cogoya sugandi: mɔgɔ kelen jago walima sosiyete.
+522|A lajɛ ni tɔgɔ ma ta fɔlɔ, k'a mara.
+523|Jago sɛbɛn jago sɛbɛnyɔrɔ la, tuma caman ɛntɛrinɛti kan walima guichet unique la.
+524|Nimɔrɔ sɔrɔ ka i tɔgɔ sɛbɛn takisi kama (TVA ni a ka kan).
+525|Jago siraw ɲini: dumuni, kɛnɛya, taama, a ɲɔgɔnnaw.
+526|Banki walima telefɔni wari kɔnti dayɛlɛ jago tɔgɔ la.
+527|Baarakɛlaw sɛbɛn sosiyali lakana la ka jate nɔgɔmanw kɛ.
+528|Taamasyɛn sɛbɛn ɲuman (pasipɔri dunan ye).
+529|Jago adɛrɛsi (luwe sɛbɛn walima sɛbɛn).
+530|Wari dɔgɔmanba: tuma caman a tɛ wajibi mɔgɔ kelen jago la, a bɛ ɲini tuma dɔw la sosiyete la.
+531|Dunan ye: sigili sɛbɛn walima wari bilabaga visa, ani tuma dɔw la wari bilali hakɛ dɔgɔmanba.
+532|Tɔgɔsɛbɛn
+533|Fu
+534|Sosiyete (ɛntɛrinɛti kan)
+535|Federali sosiyete (ɛntɛrinɛti kan)
+536|LLC (a bɛ Eta de kan)
+537|Jago fitininba
+538|Sosiyete (SAS, SARL)
+539|Mɔgɔ kelen jago
+540|Wari dɔgɔmanba (GmbH)
+541|Notɛri sara
+542|Jago fitinin (Udyam)
+543|Waati
+544|≈ tile 1
+545|Tile {a} fo {b}
+546|Sɔngɔ bɛ sariya cogoya de kan: guichet unique lajɛ duguma.
+547|Kibo sigi nin minɛn in kan
+548|Safari la: Tila digi, o kɔ “Fara ekaran na”.
+549|Sɔngɔw bɛ mɛn miniti 15 ɲɔgɔn
+550|Aw ni se {u} Kibo porogaramu la!
+551|I ka kɔnti labɛnnen don. I ka bolodacogo tugu, wari mara i ka porozɛw ye, ka i ka jamana sababuw dɔn.
+552|I ni ce ka segin, {u}!
+553|Siginiden 8 dɔɔnin dɔrɔn
+554|nimɔrɔ kelen
+555|taamasyɛn kelen (* # @ ! …)
+556|Gundo kumaden ka kan ka nimɔrɔ kelen kɔnɔ dɔɔnin dɔrɔn.
+557|Gundo kumaden ka kan ka taamasyɛn kelen kɔnɔ dɔɔnin dɔrɔn, misali la * # @ walima !.
+558|Rapɔri
+559|Rapɔriw
+560|Waati dɔ jatebɔ k'a bɔ Word walima PDF la, walima k'a sɛbɛn papiye kan.
+561|Waati
+562|Dɔgɔkun o dɔgɔkun
+563|Kalo o kalo
+564|Kalo saba o kalo saba
+565|Kalo wɔɔrɔ o kalo wɔɔrɔ
+566|San o san
+567|Don min bɛ waati kɔnɔ
+568|A sɛbɛn papiye kan
+569|A bɔ PDF la
+570|A bɔ Word la
+571|Bolodacogo rapɔri
+572|Ka bɔ {a} ka se {b} ma
+573|A dilanna {d}
+574|Kunnafoni kuntaa
+575|Wari donta labɛnnen
+576|Musaka labɛnnen
+577|Wari marali labɛnnen
+578|Musaka lakika (gafe)
+579|Danfara (labɛn − lakika)
+580|Musaka sugu kelen kelen
+581|Labɛnnen
+582|Danfara
+583|Gafe musakaw ɲɛfɔli
+584|Juru minnu ma sara
+585|Wari marali porozɛw
+586|Waati in kama
+587|Jate labɛnnenw bɛ bɔ kalo bolodacogo la, k'u bɛn waati ma. Musaka lakikaw bɛ bɔ Musaka gafe la.
+588|Fisiye labɛnnen don.
+589|Papiye kan sɛbɛnni tɛ se ka kɛ yan: a bɔ PDF la.

@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← ऐप पर वापस जाएँ</a> · <a href="Guide-Budget-du-foyer-hi.pdf">यह गाइड PDF में डाउनलोड करें</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><b>हिन्दी</b><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="गाइड की भाषा"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><b>हिन्दी</b><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>घर का बजट — उपयोग गाइड</h1>
 <p>घर का बजट आपको बताता है कि आपका पैसा कहाँ जाता है, हर महीने आप कितना बचा सकते हैं, और 1, 3 या 5 साल में आपके सपनों के लिए कितना होगा: अपना काम शुरू करना, पढ़ाई का खर्च, गाड़ी या घर खरीदना।</p>
 <div class="box"><b>3 कदम में:</b> 1. अपनी आय लिखें। 2. अपने खर्च लिखें। 3. सारांश देखें: बाकी सब ऐप खुद गिनता है।</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. शुरुआत</h2>
 <p>पहली बार खोलने पर ऐप एक परिवार का <b>उदाहरण</b> दिखाता है, ताकि आप देख सकें कि सब कैसे काम करता है।</p>
-<ul><li>शून्य से शुरू करने के लिए: <b>खाली बजट से शुरू करें</b> दबाएँ।</li><li>ऊपर अपनी <b>भाषा</b> चुनें: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk। ऐप पहले आपके फ़ोन की भाषा लेता है।</li><li>अपनी <b>मुद्रा</b> चुनें: ऐप आपके देश की मुद्रा (रुपया…) सुझाता है; सूची से दूसरी भी चुन सकते हैं।</li></ul>
+<ul><li>शून्य से शुरू करने के लिए: <b>खाली बजट से शुरू करें</b> दबाएँ।</li><li>ऊपर अपनी <b>भाषा</b> चुनें: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar। ऐप पहले आपके फ़ोन की भाषा लेता है।</li><li>अपनी <b>मुद्रा</b> चुनें: ऐप आपके देश की मुद्रा (रुपया…) सुझाता है; सूची से दूसरी भी चुन सकते हैं।</li></ul>
 <p>ऊपर की काली पट्टी हमेशा तीन आँकड़े दिखाती है: <b>महीने की आय</b>, <b>महीने का खर्च</b> और <b>बचत के लिए बचा पैसा</b>।</p>
 
 <h2 id="bilan">3. सारांश</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide"><b>निवेश</b> टैब अपने आप गिनता है कि हर महीने का निवेश कितना बढ़ सकता है, शेयर ख़रीदने की लागत (शुल्क, लाभांश, बेचने पर लाभ) और दुनिया के शेयर बाज़ारों की आधिकारिक साइटें देता है, पहले आपका क्षेत्र (NSE, BSE, न्यूयॉर्क…)। यह सीखने की जानकारी है, निजी सलाह नहीं।</p>
 
 <h2 id="abonnement">9. सदस्यता</h2>
-<ul><li>आपको सभी सुविधाओं के साथ <b>14 हफ़्ते का मुफ़्त ट्रायल</b> (लगभग 3 महीने) मिलता है।</li><li>उसके बाद, मासिक सदस्यता से आप अपना डेटा बदलते रह सकते हैं। सदस्यता के बिना भी आपका डेटा <b>दिखता रहता है</b>, कुछ नहीं खोता।</li><li>सदस्यता लेने के लिए: <b>सदस्यता</b> टैब, फिर <b>सदस्यता लें</b>। भुगतान Google Play या App Store से होता है।</li><li>नया फ़ोन? <b>मेरी सदस्यता वापस लाएँ</b> दबाएँ।</li><li>रद्द करने के लिए: Google Play या App Store, <b>सदस्यताएँ</b> मेन्यू।</li></ul>
+<ul><li>आपको सभी सुविधाओं के साथ <b>30 दिन का मुफ़्त ट्रायल</b> (एक महीना) मिलता है, कार्ड नहीं चाहिए।</li><li>उसके बाद, मासिक सदस्यता से आप अपना डेटा बदलते रह सकते हैं। सदस्यता के बिना भी आपका डेटा <b>दिखता रहता है</b>, कुछ नहीं खोता।</li></ul>
+<h3 id="sabonner">क़दम-दर-क़दम सदस्यता लें</h3>
+<ol><li>Kibo को <b>Google Play</b> (Android) या <b>App Store</b> (iPhone) से इंस्टॉल करें: सदस्यता उसी ऐप में ली जाती है।</li><li><b>सदस्यता</b> टैब खोलें। वहाँ बचे हुए ट्रायल दिन और महीने की क़ीमत दिखती है।</li><li><b>सदस्यता लें</b> दबाएँ।</li><li>Google Play या App Store की विंडो खुलेगी: क़ीमत देखें, भुगतान का तरीका चुनें, फिर पुष्टि करें (फ़िंगरप्रिंट, पिन या पासवर्ड)।</li><li>Kibo में लौटने पर टैब में <b>सदस्यता सक्रिय</b> दिखेगा। हो गया।</li></ol>
+<h3>भुगतान के तरीके</h3>
+<p>भुगतान Google Play या App Store लेता है: बैंक कार्ड, PayPal, मोबाइल ऑपरेटर बिलिंग या गिफ़्ट कार्ड, आपके देश के अनुसार। कोई तरीका न दिखे तो Google Play खाते या iPhone की सेटिंग में जोड़ें।</p>
+<h3>ध्यान रखें</h3>
+<ul><li>सदस्यता हर महीने नवीनीकृत होती है। रोकने के लिए महीना ख़त्म होने से कम से कम 24 घंटे पहले Google Play या App Store के <b>सदस्यताएँ</b> मेनू में रद्द करें।</li><li>नया फ़ोन? उसी Google या Apple खाते से Kibo इंस्टॉल करें और <b>मेरी सदस्यता वापस लाएँ</b> दबाएँ।</li><li>ब्राउज़र में या APK फ़ाइल से, <b>सदस्यता लें</b> बटन बताता है कि भुगतान कैसे करें।</li><li>भुगतान न हो तो इंटरनेट और भुगतान का तरीका जाँचें, फिर से <b>सदस्यता लें</b> दबाएँ।</li></ul>
 
 <h2 id="questions">10. अक्सर पूछे जाने वाले सवाल</h2>
 <h3>मेरा डेटा कहाँ रहता है?</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>हर 100 कमाने पर 20 अलग रखें। अगर यह मुश्किल है, तो 5 या 10% से शुरू करें और धीरे-धीरे बढ़ाएँ।</p>
 <h3>क्या अनुमान पक्के हैं?</h3>
 <p>नहीं। ये अनुमान मानते हैं कि आप हर महीने उतनी ही रकम बचाते हैं।</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

@@ -548,3 +548,43 @@
 547|Installer Kibo sur cet appareil
 548|Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».
 549|Cours différés d'environ 15 minutes
+550|Bienvenue {u} dans l'application Kibo !
+551|Votre compte est prêt. Suivez votre budget, épargnez pour vos projets et découvrez les opportunités de votre pays.
+552|Bon retour, {u} !
+553|8 caractères minimum
+554|un chiffre
+555|un signe (* # @ ! …)
+556|Le mot de passe doit contenir au moins un chiffre.
+557|Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.
+558|Rapport
+559|Rapports
+560|Faites le bilan d'une période et exportez-le en Word ou en PDF, ou imprimez-le.
+561|Période
+562|Hebdomadaire
+563|Mensuel
+564|Trimestriel
+565|Semestriel
+566|Annuel
+567|Date dans la période
+568|Imprimer
+569|Exporter en PDF
+570|Exporter en Word
+571|Rapport du budget
+572|Du {a} au {b}
+573|Établi le {d}
+574|Résumé
+575|Revenus prévus
+576|Dépenses prévues
+577|Épargne prévue
+578|Dépenses réelles (journal)
+579|Écart (prévu − réel)
+580|Dépenses par catégorie
+581|Prévu
+582|Écart
+583|Détail des dépenses du journal
+584|Dettes en cours
+585|Projets d'épargne
+586|Pour la période
+587|Montants prévus calculés à partir du budget mensuel, ramenés à la période. Les dépenses réelles viennent du journal.
+588|Fichier prêt.
+589|L'impression n'est pas disponible ici : exportez en PDF.

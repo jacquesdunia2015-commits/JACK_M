@@ -1,0 +1,590 @@
+0|Budget bu kër
+1|Xaalis buy dugg, depaas yu kër ak denc ngir sa yéene yi, ñuy ko waññ ci boppam.
+2|Làkk
+3|Xaalis
+4|Denc nañu ko ci jumtukaay bii
+5|Xool abonmaa bi
+6|Xaalis buy dugg ci weer
+7|Depaas ci weer
+8|Li des ngir denc
+9|Gëstu bu gàtt
+10|Budget
+11|Téereb depaas
+12|Denc
+13|Bor
+14|Digal
+15|Abonmaa
+16|Limi xaalis yi ñu wone ay misaal lañu. Wecciku leen ak say yos, walla tàmbalee ak budget bu amul dara.
+17|Tàmbalee ak budget bu amul dara
+18|Li nga mën a denc weer wu nekk
+19|Jubluwaay bu denc
+20|Wér-gu-yaramu xaalis
+21|Digalu tey
+22|Digal yépp
+23|Fu sa xaalisu weer di dem
+24|Rëdd bu nekk ci pursaŋ ci sa xaalis buy dugg; bu mujj bi, ci melo xonq, mooy li des ngir denc.
+25|Mbooleem ci diir
+26|Ci bés
+27|Ci weer
+28|Ci ñetti weer
+29|Ci at
+30|Sa xaalis buy dugg
+31|Peey, kër yi ngay luwe, njaay walla beneen xaalis buy dugg. Tànnal ñaata yoon: app bi day soppi lépp ci limu weer.
+32|Fu mu jóge
+33|Xeet
+34|Waa kër
+35|Lim
+36|Ñaata yoon
+37|Mbooleem xaalis buy dugg
+38|Yokk xaalis buy dugg
+39|Budget bu ñaari nit: séddale bu jub
+40|Ku nekk day fay depaasu kër ci li muy jënd. Moo gën a moytu xuloo bu xaalis yi wuute.
+41|Say depaas
+42|Depaas bés bu nekk (lekk, ndox, transpoor), weer wu nekk (luwe, surga, kuuraŋ), ñetti weer (xaalisu lekkool) walla at mu nekk (tukki).
+43|Wàll
+44|Leeral
+45|Mbooleem depaas
+46|Yokk depaas
+47|Bind lu ñu jënd
+48|Bés
+49|Leeral
+50|Marse, kredi, taksi…
+51|Yokk ci téere bi
+52|Weer wi ñu wone
+53|Li ñu jënd weer wii
+54|jënd nañu
+55|ñu waajal ci budget
+56|des na
+57|Depaasu dëgg yu weer wii ci wàll wu nekk, ñu méngale ko ak budgetu weer.
+58|Sa denc ci 1, 3 ak 5 at
+59|Bindal li nga denc ci dëgg ci ñaari weer yu jëkk: app bi day jël diggu ñaar yi te waxtaan li des.
+60|Denc bu fi nekk
+61|Denc ci weer 1
+62|Denc ci weer 2
+63|Ñeel bu at mu nekk (%)
+64|Yokkuteg denc at mu nekk (%)
+65|Jëfandikoo sama kàttanu denc bu ñu waññ
+66|Yokkuteg denc ci 5 at
+67|Mujjug at
+68|Li ñu def (ak limu tàmbali)
+69|Ñeel
+70|Mbooleem denc
+71|Séddale sa denc ci say yéene
+72|Joxal yéene bu nekk pursaŋ ci sa dencu weer ak lim bu ñuy jublu: app bi day waññ li dem ci bu nekk ak diir bi muy jël.
+73|Yéene
+74|Wàll (%)
+75|Lim bu ñuy jublu
+76|Ginnaaw 5 at
+77|Dina jot ci
+78|Mbooleem
+79|Yokk yéene
+80|Xaalisu musiba = depaasu 3 weer
+81|Sauvegarde
+82|Duppil sa done yi ngir denc leen feneen, walla taf sauvegarde ngir delloo leen.
+83|Done ci formaa JSON
+84|Duppil sama done yi
+85|Delloo ci mbind mi ñu taf
+86|Bor ak lebal
+87|Bindal xaalis bi nga ameel ñeneen ak bi ñu la ameel, ba ci biir njaboot. Li ñu bind du fàtte.
+88|Nit walla mbootaay
+89|Bank, mbokk, koperatiif…
+90|Fan la jëm
+91|Dama ameel bor
+92|Ñu ameel ma
+93|Bésu fey
+94|Yokk
+95|Nit
+96|Fey nañu
+97|Gëstu bor yi
+98|Dama ameel bor
+99|ñu ameel ma
+100|li des
+101|Digal ngir saytu bu baax xaalisu kër
+102|Ndigal yu yomb yu ñu seet, benn-benn. Ubbil benn wàll.
+103|Sa abonmaa
+104|Budget bu kër, pexe bu weer
+105|Xaalis buy dugg ak depaas yu amul dayo, ci bés, weer, ñetti weer walla at
+106|Téereb depaas bés bu nekk
+107|Denc bu ñu digal, yéene ak waxtaan ci 1, 3 ak 5 at
+108|Day dox te amul internet, ci telefon, tablet ak ordinatëer
+109|Bindu
+110|Delloo sama abonmaa
+111|Dindi ko saa su nekk ci Google Play walla App Store (Paramet, Abonmaa). Abonmaa bi day yees weer wu nekk ba ñu dindi ko lu yàgg 24 waxtu balaa diir bi jeex.
+112|Samp app bi
+113|Ab misaal ci sa ekraan, day ubbiku ci ekraan bépp, day dox te amul internet.
+114|Samp ci benn laal
+115|Samp nañu app bi
+116|Android (Chrome)
+117|Laalal “Samp ci benn laal” ci kaw, walla menu ⋮ te “Samp app bi”.
+118|Dëggal: misaal bi dina feeñ ci sa ekraan.
+119|iPhone ak iPad (Safari)
+120|Laalal butoŋu Séddoo (kaare bu am fett).
+121|Tànnal “Yokk ci ekraanu kër”, te “Yokk”.
+122|Ordinatëer (Chrome, Edge)
+123|Bësal misaalu samp bi ci ndeyjooru barab adrees bi, walla “Samp ci benn laal”.
+124|Gindikaay
+125|· Natt bi ñu jëfandikoo: ndigalu 50/30/20 (soxla, bëgg, denc). Weer wu diggu = 30,4 fan. Waxtaan yi ay xayma lañu, amul ñeel bu wóor.
+126|Sa jéem bu amul pay jeex na
+127|Sa done yi ñu ngi feeñ. Ngir soppi leen te yokk depaas, jëlal abonmaa bu weer.
+128|Ci kanam
+129|Dindi
+130|ci bés
+131|ci ayubés
+132|ci weer
+133|ci ñetti weer
+134|ci juróom-benni weer
+135|ci at
+136|Lekk
+137|Ndox mu ñuy naan
+138|Jokkoo
+139|Kuuraŋ
+140|Luwe / dëkkuwaay
+141|Surga
+142|Xaalisu lekkool
+143|Yére
+144|Transpoor
+145|Wér-gu-yaram
+146|Tukki
+147|Ndimbal ci njaboot
+148|Sarax / ñi soxla
+149|Yeneen depaas
+150|Man
+151|Jëkkër walla jabar
+152|Beneen waa kër
+153|Peey
+154|Xaalisu luwe bu ñu jot
+155|Njaay
+156|Leneen
+157|Kër gu ñu luwe
+158|Butig bu ndaw
+159|Mbootaayu denc
+160|Marse ak togg
+161|Ndox mu ñuy naan
+162|Kredi ak internet
+163|Faktiir
+164|Luweg kër
+165|2 surga
+166|3 xale
+167|Yéreg njaboot
+168|Taksi ak esãs
+169|Faj ak garab
+170|Nopalu
+171|Waajur
+172|Ñi soxla
+173|Marse
+174|Taksi
+175|Bidoŋi ndox
+176|Mburu ak meew
+177|Kredi
+178|Farmasi
+179|Rechaas
+180|Xaalisu musiba
+181|Tàmbali njaay
+182|Jàng
+183|Oto
+184|Kër
+185|Denc nañu ko ci sa kont
+186|Denc nañu ko ci jumtukaay bii rekk
+187|Kont bi jotul, denc nañu ko ci jumtukaay bii
+188|Waa kër
+189|Far
+190|Amagul xaalis buy dugg. Yokkal sa peey, sa luwe walla sa njaay.
+191|Amagul depaas.
+192|Séddale ci pursaŋ
+193|Amagul yéene.
+194|Far nañu xaalis buy dugg
+195|Far nañu depaas
+196|Far nañu yéene
+197|{n} at
+198|{n} at
+199|dootul am (wàll zero)
+200|{n} weer
+201|lu ëpp 50 at
+202|Li nga def (ñuul)
+203|ñeel (xonq)
+204|Dara bindaguñu weer wii.
+205|Jënd nañu ci {m}
+206|Amul done.
+207|Sa depaas ëpp na sa xaalis buy dugg
+208|Tàmbalee bind sa xaalis buy dugg ci xët Budget bi.
+209|{x} day ñàkk weer wu nekk. Wàññil depaas balaa ngay mën a denc.
+210|Loolu mooy {p} ci sa xaalis buy dugg. Denc bu ñu digal ci {t}: {m} ci weer, {y} ci at.
+211|Ngir jot {t}, war ngaa génne {x} ci weer.
+212|Xalaat: {l}.
+213|Ëpp nga jubluwaay bi ak {x} ci weer: dencal it lii, day gaawal say yéene.
+214|Ci suufu 10%, denc bi néew na: jëkk jotal 10% ({x}), te yokk.
+215|Dëkkuwaay day jël {p} ci xaalis buy dugg; lu ëpp 30% day diis ci denc.
+216|Jëkkal def xaalisu musiba bu tollu ci depaasu 3 ba 6 weer: {a} ba {b}.
+217|Ak {m} ci weer tàmbalee {d}, dinga am lu mel ni {a} ci 1 at, {b} ci 3 at ak {c} ci 5 at.
+218|Ak {m} ci weer, dinga am lu mel ni {a} ci 1 at, {b} ci 3 at ak {c} ci 5 at.
+219|Denc bu mën a am
+220|Xaalis buy dugg
+221|Depaas
+222|Denc bu ñu digal ({t})
+223|Diggu ñu jëfandikoo: {x} ci weer
+224|Bindaguñu lim: kàttan gu ñu waññ lañu jëfandikoo ({x} ci weer)
+225|Ci 5 at, sa denc mën na jot {x}
+226|ginnaaw 1 at
+227|ginnaaw 3 at
+228|ginnaaw 5 at
+229|At {n}
+230|(war na jot 100% ci mbooleem)
+231|Far nañu misaal bi
+232|Duppi nañu ko.
+233|Tànn nañu mbind mi: duppil ko ak Ctrl+C.
+234|Delloo nañu done yi.
+235|Xàmmiwuñu mbind mi: tafal sauvegarde bu ñu duppi ci app bii.
+236|{p} ci xaalis buy dugg
+237|/ weer
+238|Ku nekk day def wàllam ci mbalanu mbooloo mi (rëdd bu mujj); li des ngir xaalisu boppam ak denc.
+239|Bindal sa xaalis buy dugg ngir am sa not.
+240|Dencal lu tollu ci 20% ci sa xaalis buy dugg.
+241|Defal xaalisu musiba bu tollu ci depaasu 3 weer ({x}).
+242|Wàññil dëkkuwaay ba mu suufe 30% ci xaalis buy dugg.
+243|Feyal say bor, tàmbalee ci bi gën a tuuti.
+244|Weer wii, sa depaasu dëgg jiitu na ci gaaw gi ñu waajal.
+245|Bindal depaasu tey ci Téereb depaas.
+246|Wér-gu-yaramu xaalis: {l}
+247|war na ñu defar ko
+248|Ngir am not: {x}
+249|Màndarga yépp wert lañu. Nangu ko ni.
+250|Amul bor bu ñu bind. Baax na, walla yokkal benn ci kaw.
+251|Say bor tollu nañu ci {p} ci xaalisu weer. Jëkkal fey bi gën a tuuti: bor bu nekk bu jeex day génne xaalis ngir bi ci topp.
+252|Fàttalikul ak teggin ñi la ameel bor bési fey, ci mbind (SMS, WhatsApp).
+253|Lebalal sa njaboot li nga nangoo ñàkk rekk; lu ko moy, waajalal rëdd “Ndimbal ci njaboot” ci sa budget.
+254|Far nañu bor bi
+255|Cosaanu budget
+256|Jëkkal fey sa bopp: bésu peey, teggil denc balaa beneen depaas.
+257|Bindal sa depaas yépp diirub 30 fan. Depaas yu ndaw (kredi, taksi, naan) faral nañu jot 15 ba 25% ci budget te kenn yégu ko.
+258|Toppal ndigalu 50/30/20: 50% ngir soxla, 30% ngir bëgg, 20% ngir denc ak bor.
+259|Balaa ngay jënd lu nga waajalul, xaaral 48 waxtu. Su bëgg bi weesoo, bëgg la woon, du soxla.
+260|Jëndal lekk yu am solo (ceeb, diw, saabu, farin) bu bari bu njëg yi wàññikoo.
+261|Defaatal sa budget ci tàmbalig weer wu nekk, ci 15 simili.
+262|Denc te metitul
+263|Jëkkal def xaalisu musiba bu tollu ci depaasu 3 ba 6 weer: day la aar ci feebar, ñàkk liggéey walla defar.
+264|Dencal sa xaalis ci kont bu wuute te jafe a jot (kontu denc, dencu xaalis ci telefon bu ñu tëj).
+265|Saa su ñu yokkee sa peey, dencal lu tollu ci genn-wàllu yokkute gi.
+266|Joxal yéene bu nekk tur, lim ak bés: “Moto, $1,500, ci 18 weer”. Jubluwaay bu leer day jox fit.
+267|Mbootaayi denc (tontin, natt) dañuy dimbali ci dox bu jub: tànnal nit ñu wóor te bind ndigal yi.
+268|Tàmbalee ci lu tuuti: 5% moo gën dara. Yokkal 1% weer wu nekk.
+269|Bor ak kredi
+270|Bul leb ngir jënd lu jeex (xew, telefon, yére). Lebal rekk ngir lu indi xaalis walla lu la aar.
+271|Mbooleem feyu bor yi warul ëpp 30% ci sa xaalis buy dugg ci weer.
+272|Pexeb bal bu sedd: feyal li gën a tuuti fépp, te lépp lu des ci bor bi gën a tuuti. Bu jeexee, dem ci bi ci topp.
+273|Bindal lebal lu nekk, ba ci biir njaboot: lim, bés, bésu fey. Day moytu ay ñàkka dégoo.
+274|Moytul lebal yu gaaw yu telefon: seeni njëg yu kawe lañu lu bari.
+275|Xaalis ci jëkkër ak jabar
+276|Waxtaanleen ci xaalis bu gaaw te faral: ndajem budget bu 30 simili weer wu nekk, ci jamono bu dal.
+277|Leerleen: ku nekk xam na xaalisu moroom am buy dugg, ay borom ak li mu war ci njabootam.
+278|Jëfandikool ñetti mbalan: mbalanu kër bu bokk, xaalisu boppu ku nekk, ak denc bu bokk ngir yéene.
+279|Séddaleleen depaas yu bokk ci li ku nekk di jot: app bi day ko waññ ci xët Budget bi.
+280|Ku nekk na denc tuuti xaalis ngir jënd te du ko leeral. Day moytu xuloo yu bari.
+281|Dëggoo leen ci lim bu depaas bu ko ëpp ñaar ñi ñooy war a jàpp ndogal.
+282|Waajaleleen yéene yu bokk (kër, njàngum xale yi): jëkkër ak jabar duñu xuloo lu bari bu ñuy dem ci benn jubluwaay.
+283|Aaral sa jëkkër walla sa jabar: kayit yu ñu denc te ñaar ñi xam, asiraans, ak kayitu kër ci turu njaboot.
+284|Xale yi ak xaalisu lekkool
+285|Teggil ñetteelu xaalisu lekkool bu ñetti weer weer wu nekk: ubbiku lekkool du la bett.
+286|Tàmbalee denc ngir ubbiku lekkool (yére, jumtukaay) ñetti weer balaa mu agsi.
+287|Jàngal xale yi ñetti mbalan: jënd, denc, séddoo.
+288|Joxal leen xaalisu poos bu tuuti te sax: xale bi day jàng tànn ak xaar.
+289|Njaboot ak dimbalante
+290|Waajalal budget bu “ndimbal ci njaboot” weer wu nekk. Bu jeexee, wax déedéet ak teggin: “weer wii, sama budgetu ndimbal jeex na”.
+291|Taamul ndimbal buy tax nit ñi taxaw ci seen bopp (tàggat, tuuti dayob njaay) ndimbal buy dellusi weer wu nekk.
+292|Waajalal wàll wu sax ngir ñi soxla (misaal 2 ba 5% ci xaalis buy dugg): dañuy gën a jox bu ñu ko waajalee.
+293|Ngir dee walla céet, jàppal limu sa ndimbal balaa ngay dige.
+294|Njaay ak dugal xaalis
+295|Bul tàmbali njaay ak xaalisu musiba: jëfandikool denc bu ñu ko teggal.
+296|Tàqaleel xaalisu njaay ak bu kër. Feyal sa bopp peey bu sax ci njaay mi.
+297|Tàmbalee ci lu tuuti, seetal ndax am na ñu koy bëgg, te dugaatal ñeel bi.
+298|Defal ay yoonu xaalis yu bari: peey, luwe, njaay bu tuuti. Su benn taxawee, yeneen yi dañuy téye.
+299|Dawal digey ñeel yu gaaw (“ñaarale sa xaalis ci benn weer”): lu ëpp ci ñoom ay naxe lañu.
+300|Kër, oto ak njëndum yu mag
+301|Luwe warul ëpp 30% ci xaalisu kër buy dugg.
+302|Oto day lekk 10 ba 15% ci njëgam at mu nekk (esãs, defar, asiraans): waajalal ko balaa ngay jënd.
+303|Ngir tabax, demal tegtal-tegtal ak xaalis ci loxo (suuf, fondamaa, miir, kaw) te bul jël bor bu réy.
+304|Méngaleel lu tollu ci ñetti njëg balaa ngay jënd lu réy, te waxaale.
+305|Abonmaa bi dox na
+306|Dina yees ci {d}.
+307|Jërëjëf ci sa ndimbal.
+308|Jéem bu amul pay: {n} fan ñoo des
+309|Jéem bu amul pay: 1 fan moo des
+310|Mbir yépp ubbi nañu ci diirub jéem bi.
+311|Jéem bi jeex na
+312|Sa done yi ñu ngi feeñ; abonmaa bi day la may nga soppi leen.
+313|Jéem bu amul pay bu {n} fan, te {p}.
+314|Jéem bu amul pay: {n} fan rekk ñoo des.
+315|Jéem bu amul pay: 1 fan rekk moo des.
+316|Jéem bu amul pay jeex na: sa done yi ngir jàng rekk lañu.
+317|Gisuñu lu ñu jaay ci bitig bi. Seetal sa connexion te jéemaat.
+318|Njënd mi matul: {e}.
+319|dindi nañu ko
+320|Xëtu fey bi day ubbiku ci beneen onglet.
+321|Abonmaa bi ñu ngi koy jël ci app bi ñu samp ci Google Play walla App Store.
+322|Seet nañu ko ak bitig bi.
+323|Delloo bi ñu ngi koy def ci app bi ñu samp ci Google Play walla App Store.
+324|baax lool
+325|baax
+326|néew
+327|Weesu na: delloo {x} {w} ({d}).
+328|Lu gaaw: delloo {x} {w} ({d}).
+329|Weesu na: jël {x} ci {w} ({d}).
+330|Lu gaaw: jël {x} ci {w} ({d}).
+331|Njëgi tey
+332|Njëg yu jege, amul internet
+333|Yees nañu ko {d}
+334|Royukaayu budget
+335|Tànnal naka ngay séddale sa xaalis buy dugg. Jubluwaayu denc bi day topp royukaay bi nga tànn.
+336|Sa bopp
+337|Soxla
+338|Bëgg
+339|Joxe ak njaboot
+340|Depaas bés bu nekk
+341|Jubluwaay
+342|Dëgg
+343|Jéem bu amul pay bu {n} ayubés, te {p}.
+344|Soppikaayu xaalis
+345|Weccee
+346|Tontin
+347|Tontin yi: natt, likelemba, ikimina
+348|Organiseel sa tontin: waa mbootaay mi, toppante gi ak li ñuy def ci jot bu nekk. Wàll wii wuute na ak sa budget.
+349|Turu mbootaay mi
+350|Li ku nekk di def
+351|Bésu jot bu jëkk
+352|Sos mbootaay mi
+353|Amagul tontin. Sosal benn ci kaw.
+354|Far mbootaay mii
+355|Waa mbootaay mi ak toppante gi
+356|Turu nit ki
+357|Yokk nit ki
+358|Tegal toppante gi ci tegal-tegal
+359|Jot
+360|Xaalisu jot bii
+361|dajale nañu
+362|des na ñu fey
+363|Jot bi weesu
+364|Jot bi ci topp
+365|Tontinu gox
+366|Jot na
+367|Yéeg
+368|Wàcc
+369|Yokkal lu tollu ci ñaari nit.
+370|Jot {n} ci {m}
+371|Ki koy jot: {w}
+372|Fey nañu: {n} ci {m}
+373|Far nañu mbootaay mi
+374|Far nañu nit ki
+375|Tegal nañu toppante gi ci tegal-tegal
+376|Jóge
+377|Jëm
+378|Dugal xaalis
+379|Dugal xaalis ci bours
+380|Xibaar ngir jàng, du digal bu jagleel sa bopp: njëg yi dañuy yéeg ak wàcc, te mën nga ñàkk wàll ci xaalis bi nga dugal. Dugalal rekk xaalis bu nga soxlaatul diirub 5 at, ginnaaw ba nga defee xaalisu musiba.
+381|Seetlu dugal xaalis
+382|Limu tàmbali
+383|Li ngay def weer wu nekk
+384|Diir (at)
+385|Njëg gu ñu xayma ci mujj
+386|Mbooleem li ñu dugal
+387|Ñeel yu ñu xayma
+388|Waññikaayu jënd aksioŋ
+389|Njëgu benn aksioŋ
+390|Limu aksioŋ yi
+391|Njëgu kurtiye (%)
+392|Ñeelu aksioŋ bu nekk ci at
+393|Njëg gu ñuy jublu ngir jaay
+394|Mbooleem njëgu njënd mi
+395|Ñeel ci at
+396|Dayob ñeel
+397|Ñeel walla ñàkk ci jaay
+398|Bours yu àddina
+399|Sa gox jëkk. Lëkkalekaay yi dañuy ubbi siitu bours bu nekk: njëgi tey, kompaañi yi ñu bind, kurtiye yu am ndigal.
+400|Naka ngay tànne kompaañi
+401|Dugalal xaalis ci lu nga xam: naka la kompaañi bi di amee xaalis?
+402|Seetal ndax njaay ak ñeel yi yokku nañu ay at.
+403|Kompaañi bu am bor bu tuuti te di fey ñeel saa su nekk moo gën a dëgër.
+404|Bul def lépp ci benn kompaañi: séddaleel ko ci ay kompaañi ak ay wàll, walla jëndal fonds indice.
+405|Jëfandikool rekk kurtiye bu kilifay marse yu sa réew jox ndigal.
+406|Xalaatal lu yàgg (5 at walla lu ëpp) te dugal tuuti weer wu nekk, ba ci bu njëg yi wàccee.
+407|Dawal digey ñeel yu wóor, te bul leb mukk ngir jënd aksioŋ.
+408|Réew yi
+409|Yéeg
+410|Wàcc
+411|Wert: xaalis bi dafay yéeg. Xonq: dafay wàcc (ci benn bés).
+412|Dalal ak jàmm ci Kibo
+413|Tànnal sa làkk ak xaalisu sa réew. Say lim yépp dinañu nekk ci xaalis bii. Mën nga ko soppi saa su nekk ci kaw ekraan bi.
+414|Xaalisu réew
+415|Tàmbali
+416|Li ñu digal ngir sa réew: {c}
+417|Sama kont
+418|Sosal kont ak tur ak baatu jàll: dinga ko soxla ngir ubbi Kibo. Sa done yi dañu leen kaaŋ ci jumtukaay bii.
+419|Sos sama kont
+420|Day tëju boppam ginnaaw 5 simili bu nga fi nekkul.
+421|Tëj
+422|Soppi baatu jàll
+423|Far kont bii
+424|Sa navigatëer manul kaaŋ: ubbil Kibo ci https walla samp app bi.
+425|Tur
+426|Baatu jàll bi fi nekk
+427|Kodu delloo
+428|Baatu jàll
+429|Dëggal baatu jàll bi
+430|Wone
+431|Fàtte nga sa baatu jàll?
+432|Sos kont bu bees
+433|Dellu
+434|Bindal sa kodu delloo
+435|Su fàttee sa baatu jàll, kod bii rekk mooy yoon wi ngir delloo sa done yi. Bindal ko te denc ko fu wóor.
+436|Duppi
+437|Bind naa kod bii fu wóor
+438|Kontine
+439|Dugg
+440|Aaral sa budget
+441|Baatu jàll bu bees
+442|Dugg
+443|Sos kont
+444|Far kont bii ak ay doneem yépp ci jumtukaay bii? Bindal sa baatu jàll ngir dëggal.
+445|Xaaral tuuti…
+446|Tur walla baatu jàll bi baaxul.
+447|Tur bi war na am 3 ba 30 araf.
+448|Tur bii am na fi ci jumtukaay bii.
+449|Baatu jàll bi war na am lu tollu ci 8 araf.
+450|Ñaari baatu jàll yi méngoowuñu.
+451|Kodu delloo bi baaxul.
+452|Duppi nañu ko
+453|Sos nañu kont bi. Sa done yi aaru nañu.
+454|Soppi nañu baatu jàll bi.
+455|Dugg nga: {u}
+456|Ay yoonu njaay ci sa wet
+457|Xibaar yu mujj ak ay gëstu yu kilifa yi ci sa réew, ñuy yees saa su nekk.
+458|Xool yoon yi ci sama réew
+459|Xibaar yu ñuy jàll
+460|Seet wàll
+461|Seet wàll (misaal mbay, jant, transpoor)
+462|Seet
+463|Gëstu yu kilifa yi
+464|Saa su nekk seetal yoon wi ak gëstu bu kilifa balaa ngay yónnee benn xaalis. Moytul ñeel yu ñu wax ne “wóor nañu”.
+465|yoonu njaay
+466|appel d'offres
+467|dugal xaalis
+468|tàmbali njaay
+469|Yokkuteg dugal xaalis
+470|Tàmbali njaay
+471|Appel d'offres yu nguur
+472|Xaalis ngir njaay
+473|Njaay ak bitim réew
+474|Tolluwaayu gox
+475|Xalaati dugal xaalis ngir sa gox
+476|Wàll yi faral di baax ci sa gox. Tàmbalee ci lu tuuti, seetal, te yokk. Du digal bu jagleel sa bopp.
+477|Xool xalaat yépp
+478|Xool lu gën a tuuti
+479|Xibaar ci wàll wii
+480|Dayo bu tuuti
+481|Dayo bu diggu
+482|Dayo bu réy
+483|Wàkkirlu bu tuuti
+484|Wàkkirlu bu diggu
+485|Wàkkirlu bu réy
+486|Mbay ak defar meññeef
+487|Defar meññeefu réew (farin, jus, diw, kafe) day gën a indi xaalis jaay ko ni mu mel.
+488|Samm (ganaar, mbaam-xuux, jën)
+489|Soxla bu réy ci dëkk yu mag yi. Tàmbalee ci tuuti ngir jàng liggéey bi.
+490|Kàttanu jant
+491|Jaay ak samp jumtukaayu jant fu kuuraŋ amul walla mu seer.
+492|Ajaŋ xaalis ci telefon
+493|Komisioŋ ci dugal, génne ak yónnee. Dayo bu tuuti, waaye war nga saytu xaalis ci loxo.
+494|Transpoor ak yónnee
+495|Moto taksi, yónnee paket ak lekk: soxla bi day yokku ak dëkk yi.
+496|Butig gox
+497|Butig, lekk yu am solo, kredi: ñeel yu tuuti waaye njaay bu sax.
+498|Kër gu ñuy luwe
+499|Tabax walla jënd ngir luwe: xaalis buy dugg bu sax, waaye dayo bu réy ak diir bu yàgg.
+500|Njàng ak tàggat
+501|Njàngum guddi, làkk, ordinatëer, gardëri: njaboot yi dañuy dugal xaalis ci seeni doom.
+502|Wér-gu-yaram ak farmasi
+503|Farmasi, laboratwaar, faj ci kër: soxla yu sax, waaye laaj nañu ndigal.
+504|Liggéeyi numerik
+505|Defar telefon, tabax siitu web, jaay ci internet, sibeer.
+506|Tukki ak lekk
+507|Dalukaay, restoraŋ, gindi: day jot xaalis ci gan yi, waaye dafa ñoŋ ci jamono yi.
+508|Fonds indice (ETF)
+509|Jëndal marse bépp benn yoon, ak njëg gu tuuti: cosaanu denc bu yàgg.
+510|Bons du Trésor ak obligations
+511|Lebal nguur gi ci ñeel bu sax: dugal xaalis bi gën a wóor ci sa xaalis.
+512|Koperatiifu denc (SACCO)
+513|Dencleen, lebleen ci ñeel bu tuuti te jot wàll ci ñeel yi.
+514|Lim yu ñu xayma ngir tàmbali ci sa réew, ngir seet ci gox bi.
+515|Tegtal yi
+516|Li ñuy laaj
+517|Njëg ak diir
+518|Njëg yi ak ndigal yi dañuy soppiku: saa su nekk seetal ak guichet unique bu sa réew balaa ngay fey dara.
+519|Jóge ≈ {v}
+520|Tegtal yu faral · {c}
+521|Tànnal liggéey bi ak xeetu yoon: njaay bu benn nit walla kompaañi.
+522|Seetal ndax tur bi kenn jëlu ko te denc ko.
+523|Bindal njaay mi ci registre du commerce, faral ci internet walla ci guichet unique.
+524|Jëlal limu impoo te bindu ngir impoo (TVA su ko laajee).
+525|Laajal ndigalu njaay: lekk, wér-gu-yaram, transpoor, ak yeneen.
+526|Ubbil kont bank walla xaalis ci telefon ci turu njaay mi.
+527|Bindal liggéeykat yi ci sécurité sociale te def kontabilite bu yomb.
+528|Kayitu identite bu baax (paaspoor ngir doxandeem).
+529|Adreesu njaay mi (kontaru luwe walla seede).
+530|Dayo bu gën a tuuti: faral amul ngir njaay bu benn nit, laaj nañu ko yenn saa ngir kompaañi.
+531|Ngir doxandeem: kayitu dëkk walla visa bu dugal xaalis, te yenn saa lim bu gën a tuuti ci dugal xaalis.
+532|Bindu
+533|Amul pay
+534|Kompaañi (ci internet)
+535|Kompaañi federaal (ci internet)
+536|LLC (dafa ñoŋ ci État bi)
+537|Micro-entreprise
+538|Kompaañi (SAS, SARL)
+539|Njaay bu benn nit
+540|Dayo bu gën a tuuti (GmbH)
+541|Njëgu noteer
+542|Njaay bu ndaw (Udyam)
+543|Diir
+544|≈ 1 bés
+545|{a} ba {b} fan
+546|Njëg gi dafa ñoŋ ci xeetu yoon: seetal guichet unique bi ci suuf.
+547|Samp Kibo ci jumtukaay bii
+548|Ci Safari: laalal Séddoo, te “Yokk ci ekraanu kër”.
+549|Njëg yi dañuy yàgg 15 simili
+550|Dalal ak jàmm {u} ci app Kibo!
+551|Sa kont pare na. Toppal sa budget, dencal ngir say yéene te gis yoon yi ci sa réew.
+552|Dalal ak jàmm ci dellusi, {u}!
+553|Lu tollu ci 8 araf
+554|benn lim
+555|benn màndarga (* # @ ! …)
+556|Baatu jàll bi war na am lu tollu ci benn lim.
+557|Baatu jàll bi war na am lu tollu ci benn màndarga, misaal * # @ walla !.
+558|Rapoor
+559|Rapoor yi
+560|Gëstuwaal diir te génne ko ci Word walla PDF, walla imprime ko.
+561|Diir
+562|Ayubés
+563|Weer
+564|Ñetti weer
+565|Juróom-benni weer
+566|At
+567|Bés ci biir diir bi
+568|Imprime
+569|Génne ci PDF
+570|Génne ci Word
+571|Rapooru budget
+572|Jóge {a} ba {b}
+573|Defar nañu ko {d}
+574|Gëstu bu gàtt
+575|Xaalis buy dugg bu ñu waajal
+576|Depaas yu ñu waajal
+577|Denc bu ñu waajal
+578|Depaasu dëgg (téere)
+579|Wuute (waajal − dëgg)
+580|Depaas ci wàll
+581|Waajal
+582|Wuute
+583|Leeralu depaasi téere bi
+584|Bor yu ñu fayagul
+585|Yéeni denc
+586|Ngir diir bi
+587|Lim yu ñu waajal dañuy jóge ci budgetu weer, ñu méngale ko ak diir bi. Depaasu dëgg yi dañuy jóge ci téere bi.
+588|Fichier bi pare na.
+589|Imprime amul fii: génne ci PDF.

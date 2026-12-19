@@ -548,3 +548,43 @@
 547|Tia Kibo na esaleli oyo
 548|Na Safari: finá Kokabola, sima « Kobakisa na écran ya ebandeli ».
 549|Ntalo eumelaka soki miniti 15
+550|Boyei malamu {u} na application Kibo!
+551|Compte na yo ezali prêt. Landa budget na yo, bomba mbongo mpo na mikano na yo mpe yeba makoki ya ekolo na yo.
+552|Bozongi malamu, {u}!
+553|Ata bilembo 8
+554|motango moko
+555|elembo moko (* # @ ! …)
+556|Mot de passe esengeli kozala na ata motango moko.
+557|Mot de passe esengeli kozala na ata elembo moko, lokola * # @ to !.
+558|Rapore
+559|Barapore
+560|Salá botaleli ya eleko mpe tindá yango na Word to PDF, to bimisá yango na papie.
+561|Eleko
+562|Mpɔ́so na mpɔ́so
+563|Sánzá na sánzá
+564|Sánzá misato
+565|Sánzá motoba
+566|Mbúla na mbúla
+567|Mokolo na kati ya eleko
+568|Bimisá na papie
+569|Tindá na PDF
+570|Tindá na Word
+571|Rapore ya bozwi na bobimisi
+572|Banda {a} kino {b}
+573|Esalemi na mokolo {d}
+574|Bokuse
+575|Mbongo ekokɔta (ebongisami)
+576|Mbongo ekobima (ebongisami)
+577|Bobombi ebongisami
+578|Mbongo ebimaki solo (kaye)
+579|Bokeseni (ebongisami − solo)
+580|Mbongo ekobima na lolenge
+581|Ebongisami
+582|Bokeseni
+583|Bolimboli ya mbongo ya kaye
+584|Banyongo oyo etikali
+585|Mabongisi ya bobombi
+586|Mpɔ̀ na eleko
+587|Mbongo ebongisami euti na bozwi na bobimisi ya sánzá, ekabolami na eleko. Mbongo ebimaki solo euti na kaye.
+588|Fisyé ezali prê.
+589|Kobimisa na papie ekoki te awa: tindá na PDF.

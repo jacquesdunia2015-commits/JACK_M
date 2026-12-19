@@ -37,15 +37,32 @@ GUIDES = {
     'sv': ('Svenska', 'guide-sv.html', 'Guide-Budget-du-foyer-sv.pdf', 'Användarguide på enkel svenska för appen Hushållsbudget.'),
     'nb': ('Norsk', 'guide-nb.html', 'Guide-Budget-du-foyer-nb.pdf', 'Brukerveiledning på enkel norsk for appen Husholdningsbudsjett.'),
     'da': ('Dansk', 'guide-da.html', 'Guide-Budget-du-foyer-da.pdf', 'Brugervejledning på enkelt dansk til appen Husholdningsbudget.'),
+    'pl': ('Polski', 'guide-pl.html', 'Guide-Budget-du-foyer-pl.pdf', 'Przewodnik prostym językiem po aplikacji Budżet domowy.'),
+    'tr': ('Türkçe', 'guide-tr.html', 'Guide-Budget-du-foyer-tr.pdf', 'Ev bütçesi uygulamasının sade Türkçe kullanım kılavuzu.'),
+    'el': ('Ελληνικά', 'guide-el.html', 'Guide-Budget-du-foyer-el.pdf', 'Οδηγός χρήσης σε απλά ελληνικά για την εφαρμογή Οικογενειακός προϋπολογισμός.'),
+    'ha': ('Hausa', 'guide-ha.html', 'Guide-Budget-du-foyer-ha.pdf', 'Jagorar amfani da manhajar kasafin kuɗin gida a Hausa mai sauƙi.'),
+    'yo': ('Yorùbá', 'guide-yo.html', 'Guide-Budget-du-foyer-yo.pdf', 'Ìtọ́sọ́nà lílo áàpù ètò ìnáwó ilé ní Yorùbá tó rọrùn.'),
+    'wo': ('Wolof', 'guide-wo.html', 'Guide-Budget-du-foyer-wo.pdf', 'Gindikaay jëfandikoo aplikasioŋu budget kër gi ci Wolof bu yomb.'),
+    'bm': ('Bamanankan', 'guide-bm.html', 'Guide-Budget-du-foyer-bm.pdf', 'Du bolodacogo porogaramu baarakɛcogo ladilikan Bamanankan nɔgɔman na.'),
+    'ff': ('Pulaar', 'guide-ff.html', 'Guide-Budget-du-foyer-ff.pdf', 'Gollirɗe huutoraade jaaɓnirgal ñiiɓirde galle e Pulaar weeɓngal.'),
 }
 # Langues de l'application (noms propres, comme dans le sélecteur).
 APP_LANGS = ['Français', 'English', 'Ikinyarwanda', 'Kiswahili', 'Lingála', 'Ikirundi', 'Español', 'Português',
-             'Italiano', 'Deutsch', 'Nederlands', 'Русский', '中文', 'हिन्दी', 'العربية', '日本語', '한국어', 'Svenska', 'Norsk', 'Dansk']
+             'Italiano', 'Deutsch', 'Nederlands', 'Русский', '中文', 'हिन्दी', 'العربية', '日本語', '한국어', 'Svenska', 'Norsk', 'Dansk',
+             'Polski', 'Türkçe', 'Ελληνικά', 'Hausa', 'Yorùbá', 'Wolof', 'Bamanankan', 'Pulaar']
 
 RTL = {'ar'}
+# nom de la liste des langues, pour les lecteurs d'écran
+NAVL = {'fr': 'Langue du guide', 'en': 'Guide language', 'es': 'Idioma de la guía', 'pt': 'Idioma do guia', 'it': 'Lingua della guida',
+        'de': 'Sprache der Anleitung', 'nl': 'Taal van de handleiding', 'ru': 'Язык руководства', 'zh': '指南语言', 'hi': 'गाइड की भाषा',
+        'ar': 'لغة الدليل', 'ja': 'ガイドの言語', 'ko': '설명서 언어', 'sv': 'Guidens språk', 'nb': 'Språk for veiledningen', 'da': 'Vejledningens sprog',
+        'pl': 'Język przewodnika', 'tr': 'Kılavuz dili', 'el': 'Γλώσσα οδηγού', 'sw': 'Lugha ya mwongozo', 'rw': 'Ururimi rw’igitabo',
+        'rn': 'Ururimi rw’igitabu', 'ln': 'Monoko ya buku', 'ha': 'Harshen jagora', 'yo': 'Èdè ìtọ́sọ́nà', 'wo': 'Làkku gindikaay bi',
+        'bm': 'Ladilikan kan', 'ff': 'Ɗemngal gollirɗe'}
 head = (here / '_head.html').read_text(encoding='utf-8')
 head = head.replace('.toc{', '.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}\n.toc{', 1)
 head = head.replace('@media print{.toc,.back{', '@media print{.toc,.back,.langs{', 1)
+head = head.replace('.langs{display:flex', 'nav.langs{display:flex', 1)
 for lang, (name, out, pdf, desc) in GUIDES.items():
     body = (here / f'{lang}.html').read_text(encoding='utf-8')
     for k in ('{pdf}', '{langs}'):
@@ -53,12 +70,13 @@ for lang, (name, out, pdf, desc) in GUIDES.items():
             raise SystemExit(f'guide/{lang}.html : {k} manquant')
     body = body.replace('{pdf}', pdf).replace('{langs}', ', '.join(APP_LANGS))
     title = re.search(r'<h1>(.*?)</h1>', body).group(1)
-    switch = '<p class="langs">' + ''.join(
+    switch = f'<nav class="langs" aria-label="{NAVL.get(lang, NAVL["en"])}">' + ''.join(
         f'<b>{n}</b>' if l == lang else f'<a href="{o}" hreflang="{l}" lang="{l}">{n}</a>'
-        for l, (n, o, _, _) in GUIDES.items()) + '</p>\n'
-    body = body.replace('</p>\n', '</p>\n' + switch, 1)  # après le lien « retour »
+        for l, (n, o, _, _) in GUIDES.items()) + '</nav>\n'
+    # après le lien « retour » : choix de la langue, puis le texte du guide (modifiable)
+    body = body.replace('</p>\n', '</p>\n' + switch + '<div id="guideDoc">\n', 1) + '</div>\n'
     h = head.replace('<html lang="fr">', f'<html lang="{lang}"' + (' dir="rtl"' if lang in RTL else '') + '>', 1)
     h = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)}</title>', h, count=1)
     h = re.sub(r'(<meta name="claude:search" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h, count=1)
-    (app / out).write_text(h + '<main>\n' + body + '</main>\n</body>\n</html>\n', encoding='utf-8')
+    (app / out).write_text(h + '<main>\n' + body + '</main>\n<script src="guide-outils.js"></script>\n</body>\n</html>\n', encoding='utf-8')
     print('app/' + out)

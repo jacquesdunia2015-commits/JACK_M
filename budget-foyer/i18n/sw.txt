@@ -548,3 +548,43 @@
 547|Sakinisha Kibo kwenye kifaa hiki
 548|Kwenye Safari: gusa Shiriki, kisha « Ongeza kwenye skrini ya mwanzo ».
 549|Bei zimechelewa takriban dakika 15
+550|Karibu {u} kwenye programu ya Kibo!
+551|Akaunti yako iko tayari. Fuatilia bajeti yako, weka akiba kwa miradi yako na ugundue fursa za nchi yako.
+552|Karibu tena, {u}!
+553|Angalau herufi 8
+554|tarakimu moja
+555|alama moja (* # @ ! …)
+556|Nenosiri lazima liwe na angalau tarakimu moja.
+557|Nenosiri lazima liwe na angalau alama moja, kwa mfano * # @ au !.
+558|Ripoti
+559|Ripoti
+560|Fanya tathmini ya kipindi na uihamishe kwa Word au PDF, au uichapishe.
+561|Kipindi
+562|Kila wiki
+563|Kila mwezi
+564|Kila robo mwaka
+565|Kila nusu mwaka
+566|Kila mwaka
+567|Tarehe ndani ya kipindi
+568|Chapisha
+569|Hamisha kwa PDF
+570|Hamisha kwa Word
+571|Ripoti ya bajeti
+572|Kuanzia {a} hadi {b}
+573|Imeandaliwa tarehe {d}
+574|Muhtasari
+575|Mapato yaliyopangwa
+576|Matumizi yaliyopangwa
+577|Akiba iliyopangwa
+578|Matumizi halisi (daftari)
+579|Tofauti (iliyopangwa − halisi)
+580|Matumizi kwa kundi
+581|Iliyopangwa
+582|Tofauti
+583|Maelezo ya matumizi ya daftari
+584|Madeni yaliyopo
+585|Miradi ya akiba
+586|Kwa kipindi
+587|Kiasi kilichopangwa kinatokana na bajeti ya mwezi, kikilinganishwa na kipindi. Matumizi halisi yanatoka kwenye daftari.
+588|Faili iko tayari.
+589|Uchapishaji haupatikani hapa: hamisha kwa PDF.

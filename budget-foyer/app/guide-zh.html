@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← 返回应用</a> · <a href="Guide-Budget-du-foyer-zh.pdf">下载本指南的 PDF</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><b>中文</b><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="指南语言"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><b>中文</b><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>家庭预算使用指南</h1>
 <p>家庭预算帮您了解钱花到了哪里、每月能存多少，以及 1 年、3 年或 5 年后能为自己的计划准备多少钱：开店创业、支付学费、买车或买房。</p>
 <div class="box"><b>三步上手：</b>1. 填写收入。2. 填写支出。3. 查看“总览”：其余的都由应用计算。</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. 开始使用</h2>
 <p>第一次打开时，应用会显示一个<b>示例</b>家庭，让您看看一切如何运作。</p>
-<ul><li>想从零开始：点击<b>从空白预算开始</b>。</li><li>在顶部选择<b>语言</b>：Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk。应用会先使用手机的语言。</li><li>选择<b>货币</b>：应用会推荐您所在国家的货币（人民币……），也可以在列表中选择其他货币。</li></ul>
+<ul><li>想从零开始：点击<b>从空白预算开始</b>。</li><li>在顶部选择<b>语言</b>：Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar。应用会先使用手机的语言。</li><li>选择<b>货币</b>：应用会推荐您所在国家的货币（人民币……），也可以在列表中选择其他货币。</li></ul>
 <p>顶部的黑色横条始终显示三个数字：<b>每月收入</b>、<b>每月支出</b>和<b>可存下的钱</b>。</p>
 
 <h2 id="bilan">3. 总览</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide"><b>投资</b>标签会自动计算每月定投可能增长到多少、买股票的成本（佣金、分红、卖出盈亏），并列出全球证券交易所的官网，您所在地区排在前面（上海、深圳、香港、纽约……）。这些是学习资料，不是个人投资建议。</p>
 
 <h2 id="abonnement">9. 订阅</h2>
-<ul><li>您有 <b>14 周免费试用</b>（约 3 个月），可使用全部功能。</li><li>之后，月度订阅让您继续修改数据。不订阅时，您的数据<b>仍然可见</b>，不会丢失。</li><li>订阅方法：<b>订阅</b>标签，然后点<b>订阅</b>。通过 Google Play 或 App Store 付款。</li><li>换了新手机？点击<b>恢复我的订阅</b>。</li><li>取消：在 Google Play 或 App Store 的<b>订阅</b>菜单中操作。</li></ul>
+<ul><li>您有 <b>30 天免费试用</b>（一个月），可使用全部功能，无需银行卡。</li><li>之后，月度订阅让您继续修改数据。不订阅时，您的数据<b>仍然可见</b>，不会丢失。</li></ul>
+<h3 id="sabonner">逐步订阅</h3>
+<ol><li>从 <b>Google Play</b>（安卓）或 <b>App Store</b>（iPhone）安装 Kibo：订阅在该应用内完成。</li><li>打开 <b>订阅</b> 标签，可看到剩余试用天数和每月价格。</li><li>点击 <b>订阅</b>。</li><li>Google Play 或 App Store 窗口打开：核对价格，选择付款方式，然后确认（指纹、密码）。</li><li>回到 Kibo，标签显示 <b>订阅有效</b>。完成。</li></ol>
+<h3>付款方式</h3>
+<p>由 Google Play 或 App Store 收款：银行卡、PayPal、手机话费或礼品卡，视国家而定。如果没有可用方式，请在 Google Play 账户或 iPhone 设置中添加。</p>
+<h3>须知</h3>
+<ul><li>订阅每月自动续订。如需停止，请在月底前至少 24 小时在 Google Play 或 App Store 的 <b>订阅</b> 菜单中取消。</li><li>换了新手机？用同一个 Google 或 Apple 账户安装 Kibo，然后点击 <b>恢复我的订阅</b>。</li><li>在浏览器中或使用 APK 文件时，<b>订阅</b> 按钮会告诉您如何付款。</li><li>如果付款失败，请检查网络和付款方式，然后再次点击 <b>订阅</b>。</li></ul>
 
 <h2 id="questions">10. 常见问题</h2>
 <h3>我的数据保存在哪里？</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>每赚 100 元，存下 20 元。如果太难，可以先从 5% 或 10% 开始，再慢慢提高。</p>
 <h3>预测有保证吗？</h3>
 <p>没有。预测是估算，前提是您每月存下相同的金额。</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

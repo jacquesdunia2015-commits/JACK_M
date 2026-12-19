@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Torna all'app</a> · <a href="Guide-Budget-du-foyer-it.pdf">Scarica questa guida in PDF</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><b>Italiano</b><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="Lingua della guida"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><b>Italiano</b><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Guida all'uso del Bilancio di casa</h1>
 <p>Bilancio di casa ti aiuta a sapere dove vanno i tuoi soldi, quanto puoi risparmiare ogni mese e quanto avrai tra 1, 3 o 5 anni per i tuoi progetti: avviare un'attività, pagare gli studi, comprare un veicolo o una casa.</p>
 <div class="box"><b>In 3 passi:</b> 1. inserisci le entrate. 2. inserisci le spese. 3. guarda il Riepilogo: l'app calcola tutto il resto.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Iniziare</h2>
 <p>Alla prima apertura l'app mostra <b>un esempio</b> di famiglia, per farti vedere come funziona tutto.</p>
-<ul><li>Per partire da zero: tocca <b>Inizia con un bilancio vuoto</b>.</li><li>Scegli la <b>lingua</b> in alto: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. L'app usa prima la lingua del telefono.</li><li>Scegli la <b>valuta</b>: l'app propone quella del tuo paese (euro, franco svizzero…); puoi sceglierne un'altra nell'elenco.</li></ul>
+<ul><li>Per partire da zero: tocca <b>Inizia con un bilancio vuoto</b>.</li><li>Scegli la <b>lingua</b> in alto: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. L'app usa prima la lingua del telefono.</li><li>Scegli la <b>valuta</b>: l'app propone quella del tuo paese (euro, franco svizzero…); puoi sceglierne un'altra nell'elenco.</li></ul>
 <p>La fascia nera in alto mostra sempre tre cifre: le <b>entrate al mese</b>, le <b>spese al mese</b> e quanto <b>resta da risparmiare</b>.</p>
 
 <h2 id="bilan">3. Il Riepilogo</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide">La scheda <b>Investire</b> calcola da sola quanto potrebbe crescere un investimento mensile, il costo di un acquisto di azioni (commissioni, dividendi, guadagno alla vendita) e indica i siti ufficiali delle borse del mondo, prima la tua regione (Euronext Milano, SIX, New York…). Sono informazioni per imparare, non consigli personali.</p>
 
 <h2 id="abonnement">9. L'abbonamento</h2>
-<ul><li>Hai <b>14 settimane di prova gratuita</b> (circa 3 mesi) con tutte le funzioni.</li><li>Dopo, l'abbonamento mensile ti permette di continuare a modificare i dati. Senza abbonamento, i dati <b>restano visibili</b>: non si perde nulla.</li><li>Per abbonarti: scheda <b>Abbonamento</b>, poi <b>Abbonati</b>. Il pagamento passa da Google Play o dall'App Store.</li><li>Telefono nuovo? Tocca <b>Ripristina il mio abbonamento</b>.</li><li>Per disdire: Google Play o App Store, menu <b>Abbonamenti</b>.</li></ul>
+<ul><li>Hai <b>30 giorni di prova gratuita</b> (un mese) con tutte le funzioni, senza carta.</li><li>Dopo, l'abbonamento mensile ti permette di continuare a modificare i dati. Senza abbonamento, i dati <b>restano visibili</b>: non si perde nulla.</li></ul>
+<h3 id="sabonner">Abbonarsi passo per passo</h3>
+<ol><li>Installa Kibo da <b>Google Play</b> (Android) o dall'<b>App Store</b> (iPhone): l'abbonamento si fa in quell'app.</li><li>Apri la scheda <b>Abbonamento</b>. Vedi i giorni di prova rimasti e il prezzo mensile.</li><li>Tocca <b>Abbonati</b>.</li><li>Si apre la finestra di Google Play o dell'App Store: controlla il prezzo, scegli il metodo di pagamento e conferma (impronta, codice o password).</li><li>Tornato in Kibo, la scheda mostra <b>Abbonamento attivo</b>. Fatto.</li></ol>
+<h3>Metodi di pagamento</h3>
+<p>Il pagamento lo incassa Google Play o l'App Store: carta, PayPal, credito dell'operatore mobile o carta regalo, secondo il paese. Se non compare nessun metodo, aggiungine uno nel tuo account Google Play o nelle impostazioni dell'iPhone.</p>
+<h3>Buono a sapersi</h3>
+<ul><li>L'abbonamento si rinnova ogni mese. Per fermarlo, disdici almeno 24 ore prima della fine del mese in Google Play o nell'App Store, menu <b>Abbonamenti</b>.</li><li>Telefono nuovo? Installa Kibo con lo stesso account Google o Apple e tocca <b>Ripristina il mio abbonamento</b>.</li><li>In un browser o con il file APK, il pulsante <b>Abbonati</b> ti indica come pagare.</li><li>Se il pagamento non va a buon fine, controlla la connessione e il metodo di pagamento, poi tocca di nuovo <b>Abbonati</b>.</li></ul>
 
 <h2 id="questions">10. Domande frequenti</h2>
 <h3>Dove sono salvati i miei dati?</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>Su 100 guadagnati, se ne mettono da parte 20. Se è troppo difficile, inizia con il 5 o il 10% e aumenta poco a poco.</p>
 <h3>Le proiezioni sono garantite?</h3>
 <p>No. Sono stime che suppongono che tu risparmi la stessa cifra ogni mese.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ h3{font-size:18px;margin:18px 0 4px}
 p,li{margin:.4em 0}
 ol,ul{padding-inline-start:1.3em}
 .box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+nav.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
 a{color:var(--brick)}
 b{font-weight:700}
@@ -30,7 +30,8 @@ b{font-weight:700}
 <body>
 <main>
 <p class="back"><a href="index.html">← Back to the app</a> · <a href="Guide-Budget-du-foyer-en.pdf">Download this guide as PDF</a></p>
-<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><b>English</b><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<nav class="langs" aria-label="Guide language"><a href="guide.html" hreflang="fr" lang="fr">Français</a><b>English</b><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><a href="guide-sv.html" hreflang="sv" lang="sv">Svenska</a><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a><a href="guide-pl.html" hreflang="pl" lang="pl">Polski</a><a href="guide-tr.html" hreflang="tr" lang="tr">Türkçe</a><a href="guide-el.html" hreflang="el" lang="el">Ελληνικά</a><a href="guide-ha.html" hreflang="ha" lang="ha">Hausa</a><a href="guide-yo.html" hreflang="yo" lang="yo">Yorùbá</a><a href="guide-wo.html" hreflang="wo" lang="wo">Wolof</a><a href="guide-bm.html" hreflang="bm" lang="bm">Bamanankan</a><a href="guide-ff.html" hreflang="ff" lang="ff">Pulaar</a></nav>
+<div id="guideDoc">
 <h1>Household budget user guide</h1>
 <p>Household budget helps you know where your money goes, how much you can save each month, and how much you will have in 1, 3 or 5 years for your projects: starting a business, paying for studies, buying a vehicle or a house.</p>
 <div class="box"><b>In 3 steps:</b> 1. enter your income. 2. enter your spending. 3. look at the Overview: the app calculates everything else.</div>
@@ -49,7 +50,7 @@ b{font-weight:700}
 
 <h2 id="commencer">2. Get started</h2>
 <p>When you first open it, the app shows <b>an example</b> family, so you can see how everything works.</p>
-<ul><li>To start from zero: tap <b>Start with an empty budget</b>.</li><li>Choose your <b>language</b> at the top: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. The app first uses your phone's language.</li><li>Choose your <b>currency</b>: dollar ($), Congolese franc (FC), euro (€), CFA franc, Rwandan or Burundian franc, Tanzanian, Kenyan or Ugandan shilling.</li></ul>
+<ul><li>To start from zero: tap <b>Start with an empty budget</b>.</li><li>Choose your <b>language</b> at the top: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk, Polski, Türkçe, Ελληνικά, Hausa, Yorùbá, Wolof, Bamanankan, Pulaar. The app first uses your phone's language.</li><li>Choose your <b>currency</b>: dollar ($), Congolese franc (FC), euro (€), CFA franc, Rwandan or Burundian franc, Tanzanian, Kenyan or Ugandan shilling.</li></ul>
 <p>The black band at the top always shows three figures: your <b>income per month</b>, your <b>spending per month</b> and what is <b>left to save</b>.</p>
 
 <h2 id="bilan">3. The Overview</h2>
@@ -97,7 +98,13 @@ b{font-weight:700}
 <p class="iv-guide">The <b>Invest</b> tab automatically calculates what a monthly investment could grow to, the cost of buying shares (fees, dividends, gain on sale), and lists the official websites of the world's stock exchanges, your region first (Rwanda Stock Exchange, BRVM, Euronext, New York…). This is information to learn, not personal advice.</p>
 
 <h2 id="abonnement">9. The subscription</h2>
-<ul><li>You get a <b>14-week free trial</b> (about 3 months) with all features.</li><li>After that, the monthly subscription lets you keep editing your data. Without a subscription, your data <b>stays visible</b>, nothing is lost.</li><li>To subscribe: <b>Subscription</b> tab, then <b>Subscribe</b>. Payment goes through Google Play or the App Store.</li><li>New phone? Tap <b>Restore my subscription</b>.</li><li>To cancel: Google Play or App Store, <b>Subscriptions</b> menu.</li></ul>
+<ul><li>You get a <b>30-day free trial</b> (one month) with all features, no card required.</li><li>After that, the monthly subscription lets you keep editing your data. Without a subscription, your data <b>stays visible</b>, nothing is lost.</li></ul>
+<h3 id="sabonner">Subscribing step by step</h3>
+<ol><li>Install Kibo from <b>Google Play</b> (Android) or the <b>App Store</b> (iPhone): you subscribe inside that app.</li><li>Open the <b>Subscription</b> tab. It shows the trial days left and the monthly price.</li><li>Tap <b>Subscribe</b>.</li><li>The Google Play or App Store window opens: check the price, choose a payment method, then confirm (fingerprint, PIN or password).</li><li>Back in Kibo, the tab shows <b>Subscription active</b>. You're done.</li></ol>
+<h3>Payment methods</h3>
+<p>Google Play or the App Store takes the payment: bank card, PayPal, mobile operator billing or gift card, depending on your country. If no method is offered, add one in your Google Play account or in your iPhone settings.</p>
+<h3>Good to know</h3>
+<ul><li>The subscription renews every month. To stop it, cancel at least 24 hours before the month ends, in Google Play or the App Store, <b>Subscriptions</b> menu.</li><li>New phone? Install Kibo with the same Google or Apple account, then tap <b>Restore my subscription</b>.</li><li>In a browser or with the APK file, the <b>Subscribe</b> button tells you how to pay.</li><li>If payment fails, check your internet connection and payment method, then tap <b>Subscribe</b> again.</li></ul>
 
 <h2 id="questions">10. Frequently asked questions</h2>
 <h3>Where is my data kept?</h3>
@@ -108,6 +115,8 @@ b{font-weight:700}
 <p>Out of $100 earned, $20 is put aside. If that is too hard, start with 5 or 10% and increase little by little.</p>
 <h3>Are the projections guaranteed?</h3>
 <p>No. They are estimates that assume you save the same amount every month.</p>
+</div>
 </main>
+<script src="guide-outils.js"></script>
 </body>
 </html>

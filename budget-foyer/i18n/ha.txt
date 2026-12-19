@@ -1,0 +1,590 @@
+0|Kasafin kuɗin gida
+1|Kuɗin shiga, kashe-kashen gida da tanadi don ayyukanku, ana lissafa su kai tsaye.
+2|Harshe
+3|Kuɗi
+4|An ajiye a wannan na'ura
+5|Duba biyan kuɗi
+6|Kuɗin shiga a wata
+7|Kashewa a wata
+8|Ragowar tanadi
+9|Taƙaitawa
+10|Kasafi
+11|Littafin kashewa
+12|Tanadi
+13|Basussuka
+14|Shawarwari
+15|Biyan kuɗi
+16|Adadin da aka nuna misali ne. Sauya su da naku, ko fara da kasafi mara komai.
+17|Fara da kasafi mara komai
+18|Abin da za ku iya tanada kowane wata
+19|Burin tanadi
+20|Lafiyar kuɗi
+21|Shawarar yau
+22|Duk shawarwari
+23|Inda kuɗin shigarku na wata ke tafiya
+24|Kowane layi a matsayin kashi na kuɗin shigarku; na ƙarshe, ja mai duhu, shi ne abin da ya rage don tanadi.
+25|Jimla bisa lokaci
+26|A rana
+27|A wata
+28|A watanni uku
+29|A shekara
+30|Kuɗin shigarku
+31|Albashi, gidajen haya, kasuwanci ko duk wani kuɗi da ke shigowa. Zaɓi sau nawa: manhajar tana mayar da komai zuwa adadin wata.
+32|Tushe
+33|Iri
+34|Mutum
+35|Adadi
+36|Sau nawa
+37|Jimlar kuɗin shiga
+38|Ƙara kuɗin shiga
+39|Kasafi na mutum biyu: rabo na adalci
+40|Kowane mutum yana biyan kuɗin gida gwargwadon abin da yake samu. Wannan hanya ce da ta fi hana jayayya idan kuɗin shiga ya bambanta.
+41|Kashe-kashenku
+42|Kashewa na yau da kullum (abinci, ruwa, sufuri), na wata (haya, ma'aikatan gida, wutar lantarki), na watanni uku (kuɗin makaranta) ko na shekara (tafiye-tafiye).
+43|Rukuni
+44|Cikakkun bayanai
+45|Jimlar kashewa
+46|Ƙara kashewa
+47|Rubuta sayayya
+48|Kwanan wata
+49|Bayani
+50|Kasuwa, katin waya, tasi…
+51|Ƙara cikin littafi
+52|Watan da aka nuna
+53|An kashe a wannan wata
+54|an kashe
+55|an tsara a kasafi
+56|ya rage
+57|Ainihin kashewar wannan wata idan aka kwatanta da kasafin kowane rukuni na wata.
+58|Tanadinku a shekara 1, 3 da 5
+59|Shigar da abin da kuka tanada da gaske a watanni biyu na farko: manhajar tana ɗaukar matsakaici tana hasashen sauran.
+60|Tanadin da ke akwai
+61|Tanadi a wata na 1
+62|Tanadi a wata na 2
+63|Riba ta shekara (%)
+64|Ƙarin tanadi kowace shekara (%)
+65|Yi amfani da ƙarfin tanadi da aka lissafa
+66|Ci gaban tanadi a shekara 5
+67|Ƙarshen shekara
+68|An zuba (tare da adadin farko)
+69|Riba
+70|Jimlar tanadi
+71|Raba tanadinku tsakanin ayyukanku
+72|Ba kowane aiki kashi na tanadinku na wata da adadin da ake nema: manhajar tana lissafa abin da ke zuwa ga kowanne da tsawon lokacin cimma shi.
+73|Aiki
+74|Rabo (%)
+75|Adadin da ake nema
+76|Bayan shekara 5
+77|Za a cimma cikin
+78|Jimla
+79|Ƙara aiki
+80|Asusun gaggawa = kashewar watanni 3
+81|Ajiyar bayanai
+82|Kwafi bayananku don ajiye su a wani wuri, ko liƙa ajiya don maido su.
+83|Bayanai a tsarin JSON
+84|Kwafi bayanaina
+85|Maido daga rubutun da aka liƙa
+86|Basussuka da rance
+87|Rubuta kuɗin da kuke bi da kuɗin da ake bin ku, ko a cikin iyali. Abin da aka rubuta ba a mantawa da shi.
+88|Mutum ko ƙungiya
+89|Banki, ɗan uwa, ƙungiyar haɗin gwiwa…
+90|Alkibla
+91|Ina bin bashi
+92|Ana bin ni
+93|Ranar biya
+94|Ƙara
+95|Mutum
+96|An biya
+97|Taƙaitaccen bashi
+98|Ina bin bashi
+99|ana bin ni
+100|saura
+101|Shawarwari don sarrafa kuɗin gida da kyau
+102|Ƙa'idodi masu sauƙi da aka gwada, ɗaya bayan ɗaya. Buɗe wani batu.
+103|Biyan kuɗinku
+104|Kasafin kuɗin gida, tsarin wata-wata
+105|Kuɗin shiga da kashewa marasa iyaka, a rana, wata, watanni uku ko shekara
+106|Littafin kashewa na yau da kullum
+107|Tanadin da aka ba da shawara, ayyuka da hasashe a shekara 1, 3 da 5
+108|Yana aiki ba tare da intanet ba, a waya, kwamfutar hannu da kwamfuta
+109|Yi rajista
+110|Maido biyan kuɗina
+111|Soke a kowane lokaci daga Google Play ko App Store (Saituna, Biyan kuɗi). Biyan kuɗin yana sabuntuwa kowane wata sai an soke aƙalla awa 24 kafin ƙarshen lokacin.
+112|Shigar da manhajar
+113|Alama a allon gida, tana buɗewa a cikakken allo, tana aiki ba tare da intanet ba.
+114|Shigar da taɓawa ɗaya
+115|An shigar da manhajar
+116|Android (Chrome)
+117|Taɓa “Shigar da taɓawa ɗaya” a sama, ko menu ⋮ sannan “Shigar da manhaja”.
+118|Tabbatar: alamar za ta bayyana a allon gidanku.
+119|iPhone da iPad (Safari)
+120|Taɓa maɓallin Raba (murabba'i mai kibiya).
+121|Zaɓi “Ƙara zuwa allon gida”, sannan “Ƙara”.
+122|Kwamfuta (Chrome, Edge)
+123|Danna alamar shigarwa a gefen dama na sandar adireshi, ko “Shigar da taɓawa ɗaya”.
+124|Jagorar amfani
+125|· Ma'aunin da aka yi amfani da shi: ƙa'idar 50/30/20 (bukatu, sha'awa, tanadi). Matsakaicin wata = kwana 30.4. Hasashe ƙiyasi ne, babu tabbacin riba.
+126|Gwajin kyautarku ya ƙare
+127|Bayananku suna nan a bayyane. Don ci gaba da gyara su da ƙara kashewa, ɗauki biyan kuɗin wata.
+128|Daga baya
+129|Soke aikin
+130|a rana
+131|a mako
+132|a wata
+133|a watanni uku
+134|a watanni shida
+135|a shekara
+136|Abinci
+137|Ruwan sha
+138|Sadarwa
+139|Wutar lantarki
+140|Haya / gidaje
+141|Ma'aikatan gida
+142|Kuɗin makaranta
+143|Tufafi
+144|Sufuri
+145|Lafiya
+146|Tafiye-tafiye
+147|Taimako ga iyali
+148|Sadaka / mabuƙata
+149|Sauran kashewa
+150|Ni
+151|Mata ko miji
+152|Wani memba
+153|Albashi
+154|Kuɗin haya da aka karɓa
+155|Kasuwanci
+156|Wani
+157|Gidan haya
+158|Ƙaramin shago
+159|Ƙungiyar tanadi
+160|Kasuwa da girki
+161|Ruwan sha
+162|Katin waya da intanet
+163|Lissafin kuɗi
+164|Hayar gida
+165|Ma'aikatan gida 2
+166|Yara 3
+167|Tufafin iyali
+168|Tasi da mai
+169|Magani da kulawa
+170|Hutu
+171|Iyaye
+172|Mabuƙata
+173|Kasuwa
+174|Tasi
+175|Gorunan ruwa
+176|Burodi da madara
+177|Katin waya
+178|Kantin magani
+179|Cajin kuɗi
+180|Asusun gaggawa
+181|Fara kasuwanci
+182|Karatu
+183|Mota
+184|Gida
+185|An ajiye a asusunku
+186|An ajiye a wannan na'ura kawai
+187|Ba a iya samun asusu ba, an ajiye a wannan na'ura
+188|Memban gida
+189|Goge
+190|Babu kuɗin shiga tukuna. Ƙara albashinku, kuɗin haya ko kasuwancinku.
+191|Babu kashewa tukuna.
+192|Rabo a matsayin kashi
+193|Babu aiki tukuna.
+194|An goge kuɗin shiga
+195|An goge kashewa
+196|An goge aiki
+197|Shekara {n}
+198|Shekara {n}
+199|ba zai taɓa ba (rabo sifili)
+200|Wata {n}
+201|fiye da shekara 50
+202|Abin da kuka zuba (mai duhu)
+203|riba (ja)
+204|Babu abin da aka rubuta a wannan wata.
+205|An kashe a {m}
+206|Babu bayanai.
+207|Kashewarku ta fi kuɗin shigarku
+208|Fara da shigar da kuɗin shigarku a shafin Kasafi.
+209|{x} na ɓacewa kowane wata. Rage kashewa kafin ku iya tanadi.
+210|Wannan shi ne {p} na kuɗin shigarku. Tanadin da aka ba da shawara a {t}: {m} a wata, {y} a shekara.
+211|Don kaiwa {t}, kuna buƙatar samar da {x} a wata.
+212|Ra'ayi: {l}.
+213|Kun wuce burin da {x} a wata: ku tanadi wannan ƙarin ma, yana hanzarta ayyukanku.
+214|Ƙasa da 10%, tanadi yana da rauni: fara kai 10% ({x}), sannan ku ƙara.
+215|Gidaje yana ɗaukar {p} na kuɗin shiga; sama da 30% yana nauyaya tanadi.
+216|Da farko ku ajiye asusun gaggawa na kashewar watanni 3 zuwa 6: {a} zuwa {b}.
+217|Da {m} a wata farawa daga {d}, za ku sami kusan {a} a shekara 1, {b} a shekara 3 da {c} a shekara 5.
+218|Da {m} a wata, za ku sami kusan {a} a shekara 1, {b} a shekara 3 da {c} a shekara 5.
+219|Tanadi mai yiwuwa
+220|Kuɗin shiga
+221|Kashewa
+222|Tanadin da aka ba da shawara ({t})
+223|Matsakaicin da aka yi amfani da shi: {x} a wata
+224|Ba a shigar da adadi ba: an yi amfani da ƙarfin da aka lissafa ({x} a wata)
+225|Cikin shekara 5, tanadinku zai iya kaiwa {x}
+226|bayan shekara 1
+227|bayan shekara 3
+228|bayan shekara 5
+229|Shekara {n}
+230|(dole jimla ta zama 100%)
+231|An share misalin
+232|An kwafa.
+233|An zaɓi rubutu: kwafa shi da Ctrl+C.
+234|An maido bayanai.
+235|Ba a gane rubutun ba: liƙa ajiyar da aka kwafa daga wannan manhaja.
+236|{p} na kuɗin shiga
+237|/ wata
+238|Kowane mutum yana sa rabonsa a cikin asusun bai ɗaya (layi na ƙarshe); abin da ya rage don kuɗin kansa da tanadi ne.
+239|Shigar da kuɗin shigarku don samun makinku.
+240|Ku tanadi aƙalla kashi 20% na kuɗin shigarku.
+241|Ku gina asusun gaggawa na kashewar watanni 3 ({x}).
+242|Ku rage gidaje ƙasa da kashi 30% na kuɗin shiga.
+243|Ku biya basussukanku, farawa da mafi ƙanƙanta.
+244|A wannan wata, ainihin kashewarku ta riga saurin da aka tsara.
+245|Rubuta kashewar yau a cikin Littafin kashewa.
+246|Lafiyar kuɗi: {l}
+247|yana buƙatar gyara
+248|Don samun maki: {x}
+249|Duk alamomi kore ne. Ku ci gaba haka.
+250|Babu bashin da aka rubuta. Madalla, ko ƙara ɗaya a sama.
+251|Basussukanku sun kai {p} na kuɗin shigar wata ɗaya. Ku biya mafi ƙanƙanta da farko: kowane bashi da aka gama yana 'yantar da kuɗi don na gaba.
+252|Ku tunatar da masu bin ku bashi ranakun biya cikin ladabi, a rubuce (SMS, WhatsApp).
+253|Ku ba iyali rance ne kawai abin da za ku yarda ku rasa; in ba haka ba, ku tsara layin “Taimako ga iyali” a kasafinku.
+254|An goge bashi
+255|Tushen kasafi
+256|Biya kanku da farko: ranar albashi, ajiye tanadi kafin kowane kashewa.
+257|Rubuta duk kashewarku na kwana 30. Ƙananan fitar kuɗi (katin waya, tasi, abin sha) sukan kai kashi 15 zuwa 25% na kasafi ba tare da kowa ya lura ba.
+258|Bi ƙa'idar 50/30/20: 50% don bukatu, 30% don sha'awa, 20% don tanadi da basussuka.
+259|Kafin sayayyar da ba a tsara ba, jira awa 48. Idan sha'awar ta wuce, sha'awa ce ba bukata ba.
+260|Sayi kayan masarufi (shinkafa, mai, sabulu, fulawa) da yawa lokacin da farashi ya yi ƙasa.
+261|Sake yin kasafinku a farkon kowane wata, cikin minti 15.
+262|Tanadi ba tare da wahala ba
+263|Da farko gina asusun gaggawa na kashewar watanni 3 zuwa 6: yana kare ku daga rashin lafiya, rasa aiki ko gyare-gyare.
+264|Ajiye tanadi a asusu daban mai wuyar samu (asusun tanadi, tanadin kuɗin waya da aka kulle).
+265|Duk lokacin da aka ƙara muku albashi, ku tanadi aƙalla rabin ƙarin.
+266|Ba kowane aiki suna, adadi da kwanan wata: “Babur, $1,500, cikin wata 18”. Buri bayyananne yana ƙarfafa gwiwa.
+267|Ƙungiyoyin tanadi (adashe, esusu) suna taimakawa da ladabi: zaɓi membobin da aka amince da su ku rubuta ƙa'idodi.
+268|Fara kaɗan: 5% ya fi babu komai. Ƙara 1% kowane wata.
+269|Basussuka da bashi
+270|Kada ku taɓa cin bashi don amfani (bukukuwa, waya, tufafi). Ku ci bashi kawai don abin da ke kawo kuɗi ko ke kare ku.
+271|Jimlar biyan bashi kada ta wuce kashi 30% na kuɗin shigarku na wata.
+272|Hanyar ƙwallon dusar ƙanƙara: biya mafi ƙaranci ko'ina, sauran duka kuma a kan bashi mafi ƙanƙanta. Da zarar an gama shi, koma na gaba.
+273|Rubuta kowane rance, ko a cikin iyali: adadi, kwanan wata, ranar biya. Yana hana rashin fahimta.
+274|Ku yi hattara da rancen waya na gaggawa: kuɗaɗensu sukan yi tsada sosai.
+275|Kuɗi a matsayin ma'aurata
+276|Ku yi magana game da kuɗi da wuri kuma akai-akai: taron kasafi na minti 30 kowane wata, a lokacin natsuwa.
+277|Ku kasance a bayyane: kowa ya san kuɗin shiga, basussuka da nauyin iyalin ɗayan.
+278|Yi amfani da asusu uku: asusun bai ɗaya na gida, kuɗin kai na kowa, da tanadin haɗin gwiwa don ayyuka.
+279|Raba kuɗaɗen bai ɗaya gwargwadon kuɗin shiga: manhajar tana lissafa shi a shafin Kasafi.
+280|Kowa ya riƙe ɗan kuɗin kansa don kashewa ba tare da bayani ba. Yana hana jayayya da yawa.
+281|Ku amince tare kan adadin da duk kashewar da ta wuce shi za ku yanke shawara tare.
+282|Ku tsara ayyuka na bai ɗaya (gida, karatun yara): ma'aurata ba sa jayayya sosai idan suna tafiya zuwa buri ɗaya.
+283|Ku kare matarku ko mijinku: takardu a tsare kuma sanannu ga ku duka, inshora, da takardun gida da sunan iyali.
+284|Yara da kuɗin makaranta
+285|Ajiye kashi ɗaya bisa uku na kuɗin makaranta na watanni uku kowane wata: sabon zangon karatu ba zai zama abin mamaki ba.
+286|Fara tanadi don sabuwar shekarar karatu (kayan makaranta, littattafai) watanni uku kafin lokaci.
+287|Koya wa yara akwatuna uku: kashewa, tanadi, rabawa.
+288|Ba da ƙaramin kuɗin aljihu tsayayye: yaro yana koyon zaɓi da jira.
+289|Iyali da haɗin kai
+290|Tsara kasafin “taimako ga iyali” na wata. Idan ya ƙare, ku ce a'a cikin ladabi: “wannan wata, kasafin taimakona ya ƙare”.
+291|Fifita taimakon da ke sa mutane su dogara da kansu (horo, ƙaramin jarin kasuwanci) fiye da taimakon da ke maimaituwa kowane wata.
+292|Tsara rabo tsayayye ga mabuƙata (misali kashi 2 zuwa 5% na kuɗin shiga): ana bayarwa da kyau idan an tsara.
+293|Don jana'iza ko aure, ku yanke adadin gudummawarku kafin ku ɗauki alkawari.
+294|Kasuwanci da zuba jari
+295|Kada ku fara kasuwanci da asusun gaggawa: yi amfani da tanadin da aka keɓe.
+296|Raba kuɗin kasuwanci da na gida. Biya kanku albashi tsayayye daga kasuwancin.
+297|Fara kaɗan, gwada buƙata, sannan sake zuba ribar.
+298|Gina hanyoyin samun kuɗi da yawa: albashi, haya, ƙaramin ciniki. Idan ɗaya ya tsaya, sauran suna riƙe.
+299|Ku guji alkawuran riba cikin gaggawa (“ninka kuɗinku cikin wata ɗaya”): kusan koyaushe zamba ne.
+300|Gida, mota da manyan sayayya
+301|Haya kada ta wuce kashi 30% na kuɗin shigar gida.
+302|Mota tana cin kashi 10 zuwa 15% na farashinta kowace shekara (mai, gyara, inshora): ku tsara hakan kafin saye.
+303|Don gini, ku ci gaba mataki-mataki da kuɗi a hannu (fili, harsashi, bango, rufi) maimakon babban bashi.
+304|Kwatanta aƙalla farashi uku kafin kowane babban saye, kuma ku yi ciniki.
+305|Biyan kuɗi yana aiki
+306|Zai sabunta a {d}.
+307|Mun gode da goyon bayanku.
+308|Gwajin kyauta: kwana {n} suka rage
+309|Gwajin kyauta: kwana 1 ya rage
+310|Duk fasaloli a buɗe suke lokacin gwaji.
+311|Gwaji ya ƙare
+312|Bayananku suna nan a bayyane; biyan kuɗi yana ba ku damar ci gaba da gyara su.
+313|Gwajin kyauta na kwana {n}, sannan {p}.
+314|Gwajin kyauta: kwana {n} kawai suka rage.
+315|Gwajin kyauta: kwana 1 kawai ya rage.
+316|Gwajin kyauta ya ƙare: bayananku don karantawa ne kawai.
+317|Ba a sami samfurin a kanti ba. Duba haɗinku ku sake gwadawa.
+318|Ba a kammala sayayya ba: {e}.
+319|an soke
+320|Shafin biya yana buɗewa a sabon shafi.
+321|Ana ɗaukar biyan kuɗi a manhajar da aka shigar daga Google Play ko App Store.
+322|An duba tare da kanti.
+323|Ana maidowa daga manhajar da aka shigar ta Google Play ko App Store.
+324|mai kyau ƙwarai
+325|mai kyau
+326|mai rauni
+327|Ya wuce lokaci: mayar da {x} ga {w} ({d}).
+328|Nan ba da daɗewa ba: mayar da {x} ga {w} ({d}).
+329|Ya wuce lokaci: karɓi {x} daga {w} ({d}).
+330|Nan ba da daɗewa ba: karɓi {x} daga {w} ({d}).
+331|Farashin yau
+332|Farashi na kusan, ba tare da intanet ba
+333|An sabunta {d}
+334|Tsarin kasafi
+335|Zaɓi yadda za a raba kuɗin shigarku. Burin tanadi yana bin tsarin da aka zaɓa.
+336|Na musamman
+337|Bukatu
+338|Sha'awa
+339|Bayarwa da iyali
+340|Kashewa na yau da kullum
+341|Buri
+342|Ainihi
+343|Gwajin kyauta na mako {n}, sannan {p}.
+344|Mai canza kuɗi
+345|Musanya
+346|Ƙungiyar tanadi
+347|Ƙungiyoyin tanadi: adashe, esusu, likelemba
+348|Shirya ƙungiyar tanadinku: membobi, tsarin juyi da gudummawar kowane juyi. Wannan ɓangaren ya bambanta da kasafinku.
+349|Sunan ƙungiya
+350|Gudummawar kowane memba
+351|Ranar juyi na 1
+352|Ƙirƙiri ƙungiyar
+353|Babu ƙungiyar tanadi tukuna. Ƙirƙiri ɗaya a sama.
+354|Goge wannan ƙungiya
+355|Membobi da tsarin juyi
+356|Sunan memba
+357|Ƙara memban
+358|Zana tsarin ba da gangan ba
+359|Juyi
+360|Kuɗin wannan juyi
+361|an tara
+362|saura a biya
+363|Juyin da ya gabata
+364|Juyi na gaba
+365|Ƙungiyar tanadi ta unguwa
+366|An karɓa
+367|Hau sama
+368|Sauka ƙasa
+369|Ƙara aƙalla membobi biyu.
+370|Juyi {n} cikin {m}
+371|Mai karɓa: {w}
+372|An biya: {n} cikin {m}
+373|An goge ƙungiya
+374|An goge memba
+375|An zana tsari ba da gangan ba
+376|Daga
+377|Zuwa
+378|Zuba jari
+379|Zuba jari a kasuwar hannayen jari
+380|Bayani don koyo, ba shawara ta kai ba: farashi yana hawa da sauka, kuma za ku iya rasa wani ɓangare na kuɗin da kuka zuba. Ku zuba kuɗin da ba za ku buƙata ba har shekara 5 kawai, bayan gina asusun gaggawa.
+381|Na'urar kwaikwayon zuba jari
+382|Adadin farko
+383|Gudummawar wata
+384|Tsawon lokaci (shekaru)
+385|Ƙimar da aka ƙiyasta a ƙarshe
+386|Jimlar da aka zuba
+387|Ribar da aka ƙiyasta
+388|Lissafin sayen hannun jari
+389|Farashin hannun jari ɗaya
+390|Adadin hannayen jari
+391|Kuɗin dillali (%)
+392|Riba ta kowane hannun jari a shekara
+393|Farashin sayarwa da ake nema
+394|Jimlar kuɗin sayayya
+395|Riba a shekara
+396|Yawan ribar hannun jari
+397|Riba ko asara a sayarwa
+398|Kasuwannin hannayen jari na duniya
+399|Yankinku da farko. Hanyoyin suna buɗe shafin hukuma na kowace kasuwa: farashin yau, kamfanonin da aka jera, dillalai masu lasisi.
+400|Yadda ake zaɓar kamfani
+401|Zuba jari a abin da kuka fahimta: ta yaya kamfanin yake samun kuɗi?
+402|Duba ko tallace-tallace da riba suna ƙaruwa tsawon shekaru da yawa.
+403|Kamfani mai ƙaramin bashi da ke biyan riba akai-akai yawanci ya fi ƙarfi.
+404|Kada ku sa komai a kamfani ɗaya: raba a kamfanoni da fannoni da yawa, ko sayi asusun ma'auni.
+405|Yi amfani da dillali mai lasisi daga hukumar kasuwannin ƙasarku kawai.
+406|Yi tunani na dogon lokaci (shekara 5 ko fiye) ku zuba kaɗan kowane wata, ko lokacin da farashi ya faɗi.
+407|Ku guji alkawuran riba tabbatacciya, kuma kada ku taɓa cin bashi don sayen hannayen jari.
+408|Ƙasashe
+409|Sama
+410|Ƙasa
+411|Kore: kuɗin yana hawa. Ja: yana sauka (cikin rana ɗaya).
+412|Barka da zuwa Kibo
+413|Zaɓi harshenku da kuɗin ƙasarku. Duk adadinku za su kasance a wannan kuɗi. Kuna iya canza shi a kowane lokaci a saman allo.
+414|Kuɗin ƙasa
+415|Fara
+416|An ba da shawara ga ƙasarku: {c}
+417|Asusuna
+418|Ƙirƙiri asusu da sunan mai amfani da kalmar sirri: za ku buƙace su don buɗe Kibo. An ɓoye bayananku a wannan na'ura.
+419|Ƙirƙiri asusuna
+420|Yana kullewa kai tsaye bayan minti 5 na rashin amfani.
+421|Kulle
+422|Canza kalmar sirri
+423|Goge wannan asusu
+424|Burauzarku ba ta goyon bayan ɓoyewa: buɗe Kibo ta https ko shigar da manhajar.
+425|Sunan mai amfani
+426|Kalmar sirri ta yanzu
+427|Lambar maidowa
+428|Kalmar sirri
+429|Tabbatar da kalmar sirri
+430|Nuna
+431|Kun manta kalmar sirri?
+432|Ƙirƙiri sabon asusu
+433|Koma baya
+434|Rubuta lambar maidowarku
+435|Idan kun manta kalmar sirri, wannan lamba ce kaɗai hanyar dawo da bayananku. Rubuta ta ku ajiye a wuri mai aminci.
+436|Kwafa
+437|Na rubuta wannan lamba a wuri mai aminci
+438|Ci gaba
+439|Shiga
+440|Kare kasafinku
+441|Sabuwar kalmar sirri
+442|Shiga
+443|Ƙirƙiri asusu
+444|Goge wannan asusu da duk bayanansa daga wannan na'ura? Rubuta kalmar sirrinku don tabbatarwa.
+445|Da fatan a jira…
+446|Sunan mai amfani ko kalmar sirri ba daidai ba ne.
+447|Sunan mai amfani dole ya kasance haruffa 3 zuwa 30.
+448|Wannan sunan mai amfani yana nan a wannan na'ura.
+449|Kalmar sirri dole ta kasance aƙalla haruffa 8.
+450|Kalmomin sirri biyu ba su yi daidai ba.
+451|Lambar maidowa ba daidai ba ce.
+452|An kwafa
+453|An ƙirƙiri asusu. Bayananku suna da kariya.
+454|An canza kalmar sirri.
+455|An shiga: {u}
+456|Damar kasuwanci kusa da ku
+457|Sabbin labarai da majiyoyin hukuma na ƙasarku, ana sabunta su koyaushe.
+458|Duba damammaki a ƙasata
+459|Labarai kai tsaye
+460|Nemi fanni
+461|Nemi fanni (misali noma, hasken rana, sufuri)
+462|Nema
+463|Majiyoyin hukuma
+464|Koyaushe ku tabbatar da dama tare da majiyar hukuma kafin ku tura kowane kuɗi. Ku yi hattara da riba “tabbatacciya”.
+465|damar kasuwanci
+466|kwangiloli
+467|zuba jari
+468|fara kasuwanci
+469|Haɓaka zuba jari
+470|Fara kasuwanci
+471|Kwangilolin gwamnati
+472|Tallafin kuɗin kasuwanci
+473|Kasuwancin waje
+474|Matakin yanki
+475|Ra'ayoyin zuba jari don yankinku
+476|Fannonin da sukan yi kyau a yankinku. Fara kaɗan, gwada, sannan ku faɗaɗa. Wannan ba shawara ta kai ba ce.
+477|Duba duk ra'ayoyi
+478|Duba kaɗan
+479|Labarai kan wannan fanni
+480|Ƙaramin jari
+481|Matsakaicin jari
+482|Babban jari
+483|Ƙaramin haɗari
+484|Matsakaicin haɗari
+485|Babban haɗari
+486|Noma da sarrafa amfanin gona
+487|Sarrafa amfanin gida (fulawa, lemo, mai, kofi) yana kawo riba fiye da sayar da shi ɗanye.
+488|Kiwo (kaji, aladu, kifi)
+489|Buƙata mai ƙarfi a birane. Fara da ƙaramin rukuni don koyon sana'ar.
+490|Hasken rana
+491|Sayarwa da shigar da kayan hasken rana inda wuta ba ta nan ko take da tsada.
+492|Wakilin kuɗin waya
+493|Kwamitoci kan ajiya, cirewa da turawa. Ƙaramin jari, amma dole ku sarrafa kuɗi a hannu.
+494|Sufuri da isar da kaya
+495|Babur na haya, isar da kunshi da abinci: buƙata tana ƙaruwa tare da birane.
+496|Shagon unguwa
+497|Shago, kayan masarufi, katin waya: ƙananan riba amma tallace-tallace na yau da kullum.
+498|Gidan haya
+499|Gina ko saya don haya: kuɗin shiga na yau da kullum, amma babban jari da lokaci mai tsawo.
+500|Ilimi da horo
+501|Darussan dare, harsuna, kwamfuta, renon yara: iyalai suna zuba jari a 'ya'yansu.
+502|Lafiya da kantin magani
+503|Kantin magani, ɗakin gwaji, kulawa a gida: buƙatu na dindindin, amma ana buƙatar lasisi.
+504|Ayyukan dijital
+505|Gyaran waya, gina shafukan yanar gizo, sayarwa ta intanet, gidan intanet.
+506|Yawon buɗe ido da abinci
+507|Masauki, gidan abinci, jagoranci: yana samun kuɗi daga baƙi, amma ya dogara da yanayi.
+508|Asusun ma'auni (ETF)
+509|Sayi kasuwa gaba ɗaya lokaci ɗaya, da ƙaramin kuɗi: tushen tanadi na dogon lokaci.
+510|Takardun baitul mali da lamuni
+511|Ba gwamnati rance a ƙayyadadden riba: zuba jari mafi aminci a kuɗinku.
+512|Ƙungiyar haɗin gwiwa ta tanadi (SACCO)
+513|Ku tanadi tare, ku ci bashi a ƙaramin riba ku karɓi rabon riba.
+514|Adadin farko da aka ƙiyasta don ƙasarku, a duba a gida.
+515|Matakai
+516|Sharuɗɗa
+517|Kuɗi da lokaci
+518|Kuɗaɗe da ƙa'idoji suna canzawa: koyaushe ku duba da ofishin hukuma na ƙasarku kafin ku biya komai.
+519|Daga ≈ {v}
+520|Matakai na yau da kullum · {c}
+521|Zaɓi aikin da tsarin shari'a: kasuwancin mutum ɗaya ko kamfani.
+522|Tabbatar sunan bai riga an ɗauka ba ku ajiye shi.
+523|Yi rajistar kasuwancin a rajistar kasuwanci, sau da yawa ta intanet ko a ofishin haɗin kai.
+524|Sami lambar haraji ku yi rajista don haraji (VAT idan ya cancanta).
+525|Nemi lasisin kasuwanci: abinci, lafiya, sufuri, da sauransu.
+526|Buɗe asusun banki ko na kuɗin waya da sunan kasuwancin.
+527|Yi wa ma'aikata rajista a tsaron jama'a ku riƙe lissafi mai sauƙi.
+528|Katin shaida mai inganci (fasfo ga baƙo).
+529|Adireshin kasuwancin (yarjejeniyar haya ko takardar shaida).
+530|Mafi ƙarancin jari: sau da yawa babu don kasuwancin mutum ɗaya, wani lokaci ana buƙata don kamfani.
+531|Ga baƙo: izinin zama ko bizar mai zuba jari, wani lokaci kuma mafi ƙarancin adadin zuba jari.
+532|Rajista
+533|Kyauta
+534|Kamfani (ta intanet)
+535|Kamfanin tarayya (ta intanet)
+536|LLC (ya dogara da jiha)
+537|Ƙaramin kasuwanci
+538|Kamfani (SAS, SARL)
+539|Kasuwancin mutum ɗaya
+540|Mafi ƙarancin jari (GmbH)
+541|Kuɗin notari
+542|Ƙaramin kasuwanci (Udyam)
+543|Lokaci
+544|≈ rana 1
+545|Kwana {a} zuwa {b}
+546|Kuɗi ya dogara da tsarin shari'a: duba ofishin hukuma a ƙasa.
+547|Shigar da Kibo a wannan na'ura
+548|A Safari: taɓa Raba, sannan “Ƙara zuwa allon gida”.
+549|Farashi ya jinkirta da kusan minti 15
+550|Barka da zuwa {u} a manhajar Kibo!
+551|Asusunku ya shirya. Bi kasafinku, ku tanadi don ayyukanku ku gano damammaki a ƙasarku.
+552|Barka da dawowa, {u}!
+553|Aƙalla haruffa 8
+554|lamba
+555|alama (* # @ ! …)
+556|Kalmar sirri dole ta ƙunshi aƙalla lamba ɗaya.
+557|Kalmar sirri dole ta ƙunshi aƙalla alama ɗaya, misali * # @ ko !.
+558|Rahoto
+559|Rahotanni
+560|Yi bitar wani lokaci ku fitar da shi zuwa Word ko PDF, ko ku buga shi.
+561|Lokaci
+562|Na mako-mako
+563|Na wata-wata
+564|Na watanni uku
+565|Na watanni shida
+566|Na shekara
+567|Kwanan wata cikin lokacin
+568|Buga
+569|Fitar zuwa PDF
+570|Fitar zuwa Word
+571|Rahoton kasafi
+572|Daga {a} zuwa {b}
+573|An shirya a {d}
+574|Taƙaitawa
+575|Kuɗin shiga da aka tsara
+576|Kashewar da aka tsara
+577|Tanadin da aka tsara
+578|Ainihin kashewa (littafi)
+579|Bambanci (tsari − ainihi)
+580|Kashewa bisa rukuni
+581|An tsara
+582|Bambanci
+583|Cikakken bayanin kashewar littafi
+584|Basussukan da ba a biya ba
+585|Ayyukan tanadi
+586|Na lokacin
+587|Adadin da aka tsara ya fito ne daga kasafin wata, an daidaita shi zuwa lokacin. Ainihin kashewa ya fito daga littafin kashewa.
+588|Fayil ya shirya.
+589|Ba za a iya bugawa a nan ba: fitar zuwa PDF.

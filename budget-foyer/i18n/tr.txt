@@ -1,0 +1,590 @@
+0|Hane bütçesi
+1|Gelirler, ev harcamaları ve projeleriniz için birikim, otomatik hesaplanır.
+2|Dil
+3|Para birimi
+4|Bu cihaza kaydedildi
+5|Aboneliği gör
+6|Aylık gelir
+7|Aylık harcama
+8|Biriktirilebilecek kalan
+9|Genel bakış
+10|Bütçe
+11|Defter
+12|Birikim
+13|Borçlar
+14|Tavsiyeler
+15|Abonelik
+16|Gösterilen tutarlar örnektir. Kendi tutarlarınızla değiştirin veya boş bir bütçeyle başlayın.
+17|Boş bir bütçeyle başla
+18|Her ay ne kadar biriktirebilirsiniz
+19|Birikim hedefi
+20|Finansal sağlık
+21|Günün tavsiyesi
+22|Tüm tavsiyeler
+23|Aylık geliriniz nereye gidiyor
+24|Her satır gelirinizin yüzdesi olarak; son satır, tuğla renginde, birikime kalan kısımdır.
+25|Döneme göre toplamlar
+26|Günlük
+27|Aylık
+28|Üç aylık
+29|Yıllık
+30|Gelirleriniz
+31|Maaş, kiraya verdiğiniz evler, işletme veya diğer gelirler. Sıklığı seçin: uygulama her şeyi aylık tutara çevirir.
+32|Kaynak
+33|Tür
+34|Üye
+35|Tutar
+36|Sıklık
+37|Toplam gelir
+38|Gelir ekle
+39|İki kişilik bütçe: adil paylaşım
+40|Herkes evin giderlerine kazancına göre katkıda bulunur. Gelirler farklı olduğunda en az tartışmaya yol açan yöntemdir.
+41|Harcamalarınız
+42|Günlük harcamalar (yemek, su, ulaşım), aylık (kira, ev çalışanları, elektrik), üç aylık (okul ücretleri) veya yıllık (seyahat).
+43|Kategori
+44|Ayrıntı
+45|Toplam harcama
+46|Harcama ekle
+47|Bir alışveriş kaydet
+48|Tarih
+49|Açıklama
+50|Pazar, kontör, taksi…
+51|Deftere ekle
+52|Gösterilen ay
+53|Bu ay harcanan
+54|harcandı
+55|bütçede planlanan
+56|kalan
+57|Bu ayın gerçek harcamaları, her kategorinin aylık bütçesiyle karşılaştırmalı.
+58|1, 3 ve 5 yıllık birikiminiz
+59|İlk iki ayda gerçekten ne kadar biriktirdiğinizi girin: uygulama ortalamayı alır ve gerisini öngörür.
+60|Mevcut birikim
+61|1. ay birikimi
+62|2. ay birikimi
+63|Yıllık getiri (%)
+64|Birikimde yıllık artış (%)
+65|Hesaplanan birikim kapasitemi kullan
+66|5 yılda birikimin gelişimi
+67|Yıl sonu
+68|Yatırılan (başlangıç tutarıyla)
+69|Faiz
+70|Toplam birikim
+71|Birikiminizi projeleriniz arasında paylaştırın
+72|Her projeye aylık birikiminizden bir yüzde ve hedef tutar verin: uygulama her birine ne gittiğini ve hedefe ne zaman ulaşılacağını hesaplar.
+73|Proje
+74|Pay (%)
+75|Hedef tutar
+76|5 yıl sonra
+77|Ulaşılma süresi
+78|Toplam
+79|Proje ekle
+80|Acil durum fonu = 3 aylık harcama
+81|Yedekleme
+82|Verilerinizi başka yerde saklamak için kopyalayın veya geri yüklemek için bir yedek yapıştırın.
+83|JSON biçiminde veriler
+84|Verilerimi kopyala
+85|Yapıştırılan metinden geri yükle
+86|Borçlar ve alacaklar
+87|Borçlu olduğunuz ve size borçlu olunan parayı, aile içinde bile olsa yazın. Yazılan unutulmaz.
+88|Kişi veya kurum
+89|Banka, kuzen, kooperatif…
+90|Yön
+91|Ben borçluyum
+92|Bana borçlu
+93|Vade
+94|Ekle
+95|Kişi
+96|Ödendi
+97|Borç özeti
+98|borcum
+99|alacağım
+100|bakiye
+101|Ev parasını iyi yönetmek için tavsiyeler
+102|Teker teker uygulanacak basit, kanıtlanmış kurallar. Bir konu açın.
+103|Aboneliğiniz
+104|Hane bütçesi, aylık plan
+105|Sınırsız gelir ve harcama, günlük, aylık, üç aylık veya yıllık
+106|Günlük harcama defteri
+107|Önerilen birikim, projeler ve 1, 3 ve 5 yıllık öngörüler
+108|İnternetsiz çalışır, telefonda, tablette ve bilgisayarda
+109|Abone ol
+110|Aboneliğimi geri yükle
+111|Google Play veya App Store'dan (Ayarlar, Abonelikler) istediğiniz zaman iptal edin. Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse her ay yenilenir.
+112|Uygulamayı yükle
+113|Ana ekranınızda bir simge, tam ekran açılır, internetsiz çalışır.
+114|Tek dokunuşla yükle
+115|Uygulama yüklendi
+116|Android (Chrome)
+117|Yukarıdaki “Tek dokunuşla yükle”ye veya ⋮ menüsüne, ardından “Uygulamayı yükle”ye dokunun.
+118|Onaylayın: simge ana ekranınızda görünür.
+119|iPhone ve iPad (Safari)
+120|Paylaş düğmesine (oklu kare) dokunun.
+121|“Ana Ekrana Ekle”yi, ardından “Ekle”yi seçin.
+122|Bilgisayar (Chrome, Edge)
+123|Adres çubuğunun sağındaki yükleme simgesine veya “Tek dokunuşla yükle”ye tıklayın.
+124|Kullanım kılavuzu
+125|· Kullanılan ölçüt: 50/30/20 kuralı (ihtiyaçlar, istekler, birikim). Ortalama ay = 30,4 gün. Öngörüler tahminidir, getiri garantisi yoktur.
+126|Ücretsiz deneme süreniz sona erdi
+127|Verileriniz görünür kalır. Düzenlemeye ve harcama eklemeye devam etmek için aylık aboneliği alın.
+128|Sonra
+129|Geri al
+130|günlük
+131|haftalık
+132|aylık
+133|üç aylık
+134|altı aylık
+135|yıllık
+136|Gıda
+137|İçme suyu
+138|İletişim
+139|Elektrik
+140|Kira / konut
+141|Ev çalışanları
+142|Okul ücretleri
+143|Giyim
+144|Ulaşım
+145|Sağlık
+146|Seyahat
+147|Aileye yardım
+148|Hayır / ihtiyaç sahipleri
+149|Diğer harcamalar
+150|Ben
+151|Eş
+152|Diğer üye
+153|Maaş
+154|Alınan kira
+155|İşletme
+156|Diğer
+157|Kiraya verilen ev
+158|Küçük dükkân
+159|Tasarruf kooperatifi
+160|Pazar ve mutfak
+161|İçme suyu
+162|Kontör ve internet
+163|Fatura
+164|Ev kirası
+165|2 ev çalışanı
+166|3 çocuk
+167|Aile kıyafetleri
+168|Taksi ve yakıt
+169|Bakım ve ilaç
+170|Tatil
+171|Anne baba
+172|İhtiyaç sahipleri
+173|Pazar
+174|Taksi
+175|Su bidonları
+176|Ekmek ve süt
+177|Kontör
+178|Eczane
+179|Yükleme
+180|Acil durum fonu
+181|İş kurmak
+182|Eğitim
+183|Araç
+184|Ev
+185|Hesabınıza kaydedildi
+186|Yalnızca bu cihaza kaydedildi
+187|Hesaba ulaşılamıyor, bu cihaza kaydedildi
+188|Hane üyesi
+189|Sil
+190|Henüz gelir yok. Maaşınızı, aldığınız kirayı veya işletmenizi ekleyin.
+191|Henüz harcama yok.
+192|Yüzde olarak pay
+193|Henüz proje yok.
+194|Gelir silindi
+195|Harcama silindi
+196|Proje silindi
+197|{n} yıl
+198|{n} yıl
+199|asla (pay sıfır)
+200|{n} ay
+201|50 yıldan fazla
+202|Sizin yatırdığınız (koyu)
+203|faiz (tuğla)
+204|Bu ay hiçbir şey kaydedilmedi.
+205|{m} ayında harcanan
+206|Veri yok.
+207|Harcamalarınız gelirinizden fazla
+208|Bütçe sekmesine gelirinizi girerek başlayın.
+209|Her ay {x} eksik. Birikim yapabilmek için harcamalarınızı azaltın.
+210|Bu, gelirinizin {p} kadarı. {t} için önerilen birikim: ayda {m}, yılda {y}.
+211|{t} hedefine ulaşmak için ayda {x} ayırmanız gerekir.
+212|Fikir: {l}.
+213|Hedefin ayda {x} üzerindesiniz: bu fazlayı da biriktirin, projelerinizi hızlandırır.
+214|%10'un altında birikim kırılgandır: önce %10'u ({x}) hedefleyin, sonra artırın.
+215|Konut gelirin {p} kadarını alıyor; %30'un üzerinde birikime yük olur.
+216|Önce 3 ila 6 aylık harcama tutarında bir acil durum fonu ayırın: {a} ile {b} arası.
+217|{d} tarihinden itibaren ayda {m} ile 1 yılda yaklaşık {a}, 3 yılda {b} ve 5 yılda {c} olur.
+218|Ayda {m} ile 1 yılda yaklaşık {a}, 3 yılda {b} ve 5 yılda {c} olur.
+219|Olası birikim
+220|Gelir
+221|Harcama
+222|Önerilen birikim ({t})
+223|Kullanılan ortalama: ayda {x}
+224|Tutar girilmedi: hesaplanan kapasite kullanıldı (ayda {x})
+225|5 yılda birikiminiz {x} olabilir
+226|1 yıl sonra
+227|3 yıl sonra
+228|5 yıl sonra
+229|{n}. yıl
+230|(toplam %100 olmalı)
+231|Örnek silindi
+232|Kopyalandı.
+233|Metin seçildi: Ctrl+C ile kopyalayın.
+234|Veriler geri yüklendi.
+235|Metin tanınmadı: bu uygulamadan kopyalanmış bir yedek yapıştırın.
+236|gelirin {p} kadarı
+237|/ ay
+238|Herkes payını ortak kasaya yatırır (son sütun); kalan, kişisel harçlık ve birikim içindir.
+239|Puanınızı görmek için gelirinizi girin.
+240|Gelirinizin en az %20'sini biriktirin.
+241|3 aylık harcama tutarında acil durum fonu oluşturun ({x}).
+242|Konut giderini gelirin %30'unun altına indirin.
+243|Borçlarınızı en küçüğünden başlayarak ödeyin.
+244|Bu ay gerçek harcamalarınız planlanan hızın önünde.
+245|Bugünkü harcamalarınızı Deftere kaydedin.
+246|Finansal sağlık: {l}
+247|düzeltilmeli
+248|Puan kazanmak için: {x}
+249|Tüm göstergeler yeşil. Böyle devam edin.
+250|Kayıtlı borç yok. Tebrikler, ya da yukarıdan bir tane ekleyin.
+251|Borçlarınız bir aylık gelirin {p} kadarı. Önce en küçüğünü ödeyin: kapanan her borç bir sonrakine para bırakır.
+252|Size borçlu olanlara vadeleri kibarca, yazılı olarak hatırlatın (SMS, WhatsApp).
+253|Aileye yalnızca kaybetmeyi kabul edeceğiniz kadar borç verin; aksi halde bütçenize bir “Aileye yardım” satırı ekleyin.
+254|Borç silindi
+255|Bütçenin temelleri
+256|Önce kendinize ödeyin: maaş günü, diğer harcamalardan önce birikimi ayırın.
+257|Tüm harcamalarınızı 30 gün boyunca yazın. Küçük çıkışlar (kontör, taksi, içecek) çoğu zaman fark edilmeden bütçenin %15–25'ini oluşturur.
+258|50/30/20 kuralını uygulayın: %50 ihtiyaçlar, %30 istekler, %20 birikim ve borçlar.
+259|Planlanmamış bir alışverişten önce 48 saat bekleyin. İstek geçtiyse, o bir ihtiyaç değil istekti.
+260|Temel ürünleri (pirinç, yağ, sabun, un) fiyatlar düşükken toptan alın.
+261|Her ayın başında bütçenizi 15 dakikada yeniden yapın.
+262|Zahmetsiz birikim
+263|Önce 3 ila 6 aylık harcama tutarında acil durum fonu oluşturun: hastalığa, iş kaybına veya tamirlere karşı korur.
+264|Birikimi ayrı ve erişimi zor bir hesapta tutun (tasarruf hesabı, kilitli mobil para birikimi).
+265|Her zamda artışın en az yarısını biriktirin.
+266|Her projeye bir ad, tutar ve tarih verin: “Motosiklet, 1.500 $, 18 ayda”. Net bir hedef motive eder.
+267|Birikim grupları (likelemba, chilimba) disipline yardım eder: güvenilir üyeler seçin ve kuralları yazın.
+268|Küçük başlayın: %5 hiç yoktan iyidir. Her ay %1 artırın.
+269|Borç ve kredi
+270|Tüketim için asla borç almayın (eğlence, telefon, kıyafet). Yalnızca para kazandıran veya sizi koruyan şeyler için borçlanın.
+271|Toplam geri ödemeler aylık gelirinizin %30'unu geçmemeli.
+272|Kartopu yöntemi: her yere asgariyi ödeyin, gerisini en küçük borca verin. O kapanınca bir sonrakine geçin.
+273|Aile içinde bile her borcu yazın: tutar, tarih, vade. Yanlış anlaşılmaları önler.
+274|Telefonla hızlı kredilere dikkat edin: ücretleri çoğu zaman çok yüksektir.
+275|Çift olarak para
+276|Parayı erken ve sık konuşun: her ay sakin bir anda 30 dakikalık bütçe toplantısı.
+277|Şeffaf olun: her biri diğerinin gelirini, borçlarını ve aile yükümlülüklerini bilir.
+278|Üç kasa kullanın: ev için ortak kasa, herkese kişisel harçlık ve projeler için ortak birikim.
+279|Ortak giderleri gelire göre paylaşın: uygulama bunu Bütçe sekmesinde hesaplar.
+280|Herkes açıklama yapmadan harcayabileceği biraz kişisel para tutar. Birçok tartışmayı önler.
+281|Üzerindeki her harcamaya birlikte karar vereceğiniz bir tutar belirleyin.
+282|Ortak projeler belirleyin (ev, çocukların eğitimi): aynı hedefe yürüyen çiftler daha az tartışır.
+283|Eşinizi koruyun: düzenli ve ikinizin de bildiği belgeler, sigorta ve hane adına ev tapusu.
+284|Çocuklar ve okul ücretleri
+285|Her ay üç aylık okul ücretinin üçte birini ayırın: yeni dönem artık sürpriz olmaz.
+286|Yeni okul yılı (forma, kırtasiye) için üç ay önceden biriktirmeye başlayın.
+287|Çocuklara üç kumbarayı öğretin: harca, biriktir, paylaş.
+288|Küçük ve sabit bir harçlık verin: çocuk seçmeyi ve beklemeyi öğrenir.
+289|Aile ve dayanışma
+290|Aylık bir “aileye yardım” bütçesi belirleyin. Bitince kibarca hayır deyin: “bu ay yardım bütçem doldu”.
+291|Her ay tekrarlanan yardım yerine bağımsızlaştıran yardımı (eğitim, küçük ticaret sermayesi) tercih edin.
+292|İhtiyaç sahipleri için sabit bir pay planlayın (örneğin gelirin %2–5'i): planlandığında daha iyi verilir.
+293|Cenaze veya düğün için, söz vermeden önce katkınızın tutarına karar verin.
+294|İş ve yatırım
+295|Acil durum fonuyla iş kurmayın: bunun için ayrılmış birikimi kullanın.
+296|İşletmenin kasasını evinkinden ayrı tutun. İşletmeden kendinize sabit maaş ödeyin.
+297|Küçük başlayın, talebi test edin, sonra kârları yeniden yatırın.
+298|Birden fazla gelir kaynağı oluşturun: maaş, kira, küçük ticaret. Biri durursa diğerleri ayakta tutar.
+299|Hızlı kazanç vaatlerinden kaçının (“paranızı bir ayda ikiye katlayın”): neredeyse her zaman dolandırıcılıktır.
+300|Ev, araç ve büyük alışverişler
+301|Kira, hane gelirinin %30'unu geçmemeli.
+302|Bir araç her yıl fiyatının %10–15'ine mal olur (yakıt, bakım, sigorta): almadan önce planlayın.
+303|İnşaat için büyük bir borç yerine nakit ödenen aşamalarla ilerleyin (arsa, temel, duvarlar, çatı).
+304|Her büyük alışverişten önce en az üç fiyat karşılaştırın ve pazarlık yapın.
+305|Abonelik etkin
+306|{d} tarihinde yenilenir.
+307|Desteğiniz için teşekkürler.
+308|Ücretsiz deneme: {n} gün kaldı
+309|Ücretsiz deneme: 1 gün kaldı
+310|Deneme süresince tüm özellikler açıktır.
+311|Deneme sona erdi
+312|Verileriniz görünür kalır; abonelik düzenlemeye devam etmenizi sağlar.
+313|{n} gün ücretsiz deneme, sonra {p}.
+314|Ücretsiz deneme: yalnızca {n} gün kaldı.
+315|Ücretsiz deneme: yalnızca 1 gün kaldı.
+316|Ücretsiz deneme sona erdi: verileriniz salt okunur.
+317|Ürün mağazada bulunamadı. Bağlantınızı kontrol edip tekrar deneyin.
+318|Satın alma tamamlanmadı: {e}.
+319|iptal edildi
+320|Ödeme sayfası yeni bir sekmede açılır.
+321|Abonelik, Google Play veya App Store'dan yüklenen uygulamada alınır.
+322|Mağaza ile doğrulandı.
+323|Geri yükleme, Google Play veya App Store'dan yüklenen uygulamadan yapılır.
+324|mükemmel
+325|iyi
+326|kırılgan
+327|Gecikmiş: {w} kişisine {x} ödeyin ({d}).
+328|Yakında: {w} kişisine {x} ödeyin ({d}).
+329|Gecikmiş: {w} kişisinden {x} tahsil edin ({d}).
+330|Yakında: {w} kişisinden {x} tahsil edin ({d}).
+331|Günün kurları
+332|Yaklaşık kurlar, çevrimdışı
+333|Güncelleme {d}
+334|Bütçe modeli
+335|Gelirinizi nasıl paylaştıracağınızı seçin. Birikim hedefi seçilen modeli izler.
+336|Özel
+337|İhtiyaçlar
+338|İstekler
+339|Bağış ve aile
+340|Günlük harcamalar
+341|Hedef
+342|Gerçek
+343|{n} hafta ücretsiz deneme, sonra {p}.
+344|Döviz çevirici
+345|Değiştir
+346|Birikim grubu
+347|Birikim grupları: likelemba, chilimba, ikimina
+348|Birikim grubunuzu düzenleyin: üyeler, sıra düzeni ve her turun katkıları. Bu bölüm bütçenizden ayrıdır.
+349|Grup adı
+350|Üye başına katkı
+351|1. tur tarihi
+352|Grubu oluştur
+353|Henüz birikim grubu yok. Yukarıdan oluşturun.
+354|Bu grubu sil
+355|Üyeler ve sıra düzeni
+356|Üyenin adı
+357|Üyeyi ekle
+358|Sırayı rastgele çek
+359|Tur
+360|Bu turun kasası
+361|toplandı
+362|ödenecek kalan
+363|Önceki tur
+364|Sonraki tur
+365|Mahalle birikim grubu
+366|Aldı
+367|Yukarı taşı
+368|Aşağı taşı
+369|En az iki üye ekleyin.
+370|Tur {n} / {m}
+371|Alan: {w}
+372|Ödenen: {n} / {m}
+373|Grup silindi
+374|Üye silindi
+375|Sıra rastgele çekildi
+376|Kaynak
+377|Hedef
+378|Yatırım
+379|Borsada yatırım
+380|Öğrenmek için bilgi, kişisel tavsiye değildir: fiyatlar iner ve çıkar, yatırdığınız paranın bir kısmını kaybedebilirsiniz. Acil durum fonunuzu oluşturduktan sonra, yalnızca 5 yıl boyunca ihtiyaç duymayacağınız parayı yatırın.
+381|Yatırım simülatörü
+382|Başlangıç tutarı
+383|Aylık katkı
+384|Süre (yıl)
+385|Tahmini son değer
+386|Toplam yatırılan
+387|Tahmini kazanç
+388|Hisse alım hesaplayıcısı
+389|Bir hissenin fiyatı
+390|Hisse sayısı
+391|Aracı kurum komisyonu (%)
+392|Hisse başına yıllık temettü
+393|Hedef satış fiyatı
+394|Alımın toplam maliyeti
+395|Yıllık temettü
+396|Temettü verimi
+397|Satışta kâr veya zarar
+398|Dünya borsaları
+399|Önce sizin bölgeniz. Bağlantılar her borsanın resmi sitesini açar: günün fiyatları, şirketler, lisanslı aracı kurumlar.
+400|Bir şirket nasıl seçilir
+401|Anladığınız şeye yatırım yapın: şirket parasını nasıl kazanıyor?
+402|Satışların ve kârların birkaç yıldır artıp artmadığını kontrol edin.
+403|Az borçlu ve düzenli temettü ödeyen bir şirket genellikle daha sağlamdır.
+404|Her şeyi tek şirkete koymayın: birkaç şirket ve sektöre dağıtın veya bir endeks fonu alın.
+405|Yalnızca ülkenizin piyasa otoritesinden lisanslı bir aracı kurum kullanın.
+406|Uzun vadeli düşünün (5 yıl veya daha fazla) ve fiyatlar düşse bile her ay biraz yatırın.
+407|Garantili kazanç vaatlerinden kaçının ve hisse almak için asla borçlanmayın.
+408|Ülkeler
+409|Yükseliş
+410|Düşüş
+411|Yeşil: para birimi yükseliyor. Kırmızı: düşüyor (bir günde).
+412|Kibo'ya hoş geldiniz
+413|Dilinizi ve yerel para biriminizi seçin. Tüm tutarlarınız bu para biriminde olacak. Ekranın üstünden istediğiniz zaman değiştirebilirsiniz.
+414|Yerel para birimi
+415|Başla
+416|Ülkeniz için önerilen: {c}
+417|Hesabım
+418|Kullanıcı adı ve şifreyle bir hesap oluşturun: Kibo'yu açmak için gerekecek. Verileriniz bu cihazda şifrelenir.
+419|Hesabımı oluştur
+420|5 dakika uzak kalınca otomatik kilitlenir.
+421|Kilitle
+422|Şifreyi değiştir
+423|Bu hesabı sil
+424|Tarayıcınız şifrelemeyi desteklemiyor: Kibo'yu https üzerinden açın veya uygulamayı yükleyin.
+425|Kullanıcı adı
+426|Mevcut şifre
+427|Kurtarma kodu
+428|Şifre
+429|Şifreyi onayla
+430|Göster
+431|Şifrenizi mi unuttunuz?
+432|Yeni hesap oluştur
+433|Geri
+434|Kurtarma kodunuzu not edin
+435|Şifrenizi unutursanız, verilerinizi geri almanın tek yolu bu koddur. Yazın ve güvenli bir yerde saklayın.
+436|Kopyala
+437|Bu kodu güvenli bir yere not ettim
+438|Devam
+439|Giriş
+440|Bütçenizi koruyun
+441|Yeni şifre
+442|Giriş yap
+443|Hesap oluştur
+444|Bu hesap ve tüm verileri bu cihazdan silinsin mi? Onaylamak için şifrenizi yazın.
+445|Lütfen bekleyin…
+446|Kullanıcı adı veya şifre hatalı.
+447|Kullanıcı adı 3 ila 30 karakter olmalı.
+448|Bu kullanıcı adı bu cihazda zaten var.
+449|Şifre en az 8 karakter olmalı.
+450|İki şifre aynı değil.
+451|Kurtarma kodu hatalı.
+452|Kopyalandı
+453|Hesap oluşturuldu. Verileriniz korunuyor.
+454|Şifre değiştirildi.
+455|Giriş yapıldı: {u}
+456|Yakınınızdaki iş fırsatları
+457|Ülkeniz için son haberler ve resmi kaynaklar, sürekli güncellenir.
+458|Ülkemdeki fırsatları gör
+459|Canlı haberler
+460|Bir sektör ara
+461|Bir sektör ara (ör. tarım, güneş enerjisi, ulaşım)
+462|Ara
+463|Resmi kaynaklar
+464|Herhangi bir para göndermeden önce fırsatı her zaman resmi bir kaynaktan doğrulayın. “Garantili” kazançlara dikkat edin.
+465|iş fırsatları
+466|ihaleler
+467|yatırım
+468|şirket kurma
+469|Yatırım teşviki
+470|Şirket kurmak
+471|Kamu ihaleleri
+472|İşletme finansmanı
+473|Dış ticaret
+474|Bölgesel düzey
+475|Bölgeniz için yatırım fikirleri
+476|Bölgenizde sıklıkla iyi giden sektörler. Küçük başlayın, deneyin, sonra büyüyün. Bu kişisel tavsiye değildir.
+477|Tüm fikirleri gör
+478|Daha az göster
+479|Bu sektörle ilgili haberler
+480|Küçük sermaye
+481|Orta sermaye
+482|Büyük sermaye
+483|Düşük risk
+484|Orta risk
+485|Yüksek risk
+486|Tarım ve işleme
+487|Yerel ürünleri işlemek (un, meyve suyu, yağ, kahve) ham satmaktan daha çok kazandırır.
+488|Hayvancılık (kümes, domuz, balık)
+489|Şehirlerde güçlü talep. İşi öğrenmek için küçük bir partiyle başlayın.
+490|Güneş enerjisi
+491|Elektriğin olmadığı veya pahalı olduğu yerlerde güneş kitleri satışı ve kurulumu.
+492|Mobil para acentesi
+493|Yatırma, çekme ve transferlerden komisyon. Küçük sermaye, ama nakit yönetmek gerekir.
+494|Ulaşım ve teslimat
+495|Moto taksi, paket ve yemek teslimatı: talep şehirlerle birlikte büyüyor.
+496|Mahalle dükkânı
+497|Bakkal, temel ürünler, kontör: küçük marjlar ama düzenli satış.
+498|Kiralık gayrimenkul
+499|Kiraya vermek için inşa etmek veya satın almak: düzenli gelir, ama büyük sermaye ve uzun vade.
+500|Eğitim ve kurslar
+501|Akşam kursları, diller, bilgisayar, kreş: aileler çocuklarına yatırım yapıyor.
+502|Sağlık ve eczane
+503|Eczane, laboratuvar, evde bakım: sürekli ihtiyaç, ama lisans gerekir.
+504|Dijital hizmetler
+505|Telefon tamiri, web sitesi yapımı, online satış, internet kafe.
+506|Turizm ve yeme içme
+507|Konaklama, restoran, rehberlik: ziyaretçilerden kazanır, ama mevsimlere bağlıdır.
+508|Endeks fonları (ETF)
+509|Tüm piyasayı tek seferde, düşük maliyetle alın: uzun vadeli birikimin temeli.
+510|Hazine bonoları ve tahviller
+511|Devlete sabit faizle borç verin: kendi para biriminizde en güvenli yatırım.
+512|Tasarruf kooperatifi (SACCO)
+513|Birlikte biriktirin, düşük faizle borç alın ve kârdan pay alın.
+514|Ülkeniz için tahmini başlangıç tutarları, yerel olarak doğrulanmalı.
+515|Adımlar
+516|Gerekenler
+517|Maliyet ve süre
+518|Maliyetler ve kurallar değişir: bir şey ödemeden önce her zaman ülkenizin resmi tek durak ofisiyle doğrulayın.
+519|≈ {v} tutarından
+520|Olağan adımlar · {c}
+521|Faaliyeti ve hukuki biçimi seçin: şahıs şirketi veya şirket.
+522|Adın boş olduğunu kontrol edin ve ayırtın.
+523|İşletmeyi ticaret siciline kaydedin, çoğu zaman online veya tek durak ofisinde.
+524|Vergi numarası alın ve vergiye kaydolun (gerekirse KDV).
+525|Ruhsat ve izinlere başvurun: gıda, sağlık, ulaşım vb.
+526|İşletme adına banka veya mobil para hesabı açın.
+527|Çalışanları sosyal güvenliğe kaydedin ve basit bir muhasebe tutun.
+528|Geçerli bir kimlik belgesi (yabancılar için pasaport).
+529|İşletme için bir adres (kira sözleşmesi veya belge).
+530|Asgari sermaye: şahıs şirketinde çoğu zaman yok, şirkette bazen zorunlu.
+531|Yabancılar için: oturma izni veya yatırımcı vizesi, bazen de asgari yatırım tutarı.
+532|Kayıt
+533|Ücretsiz
+534|Şirket (online)
+535|Federal şirket (online)
+536|LLC (eyalete göre)
+537|Mikro işletme
+538|Şirket (SAS, SARL)
+539|Şahıs şirketi
+540|Asgari sermaye (GmbH)
+541|Noter masrafları
+542|Küçük işletme (Udyam)
+543|Süre
+544|≈ 1 gün
+545|{a} ila {b} gün
+546|Maliyet hukuki biçime bağlıdır: aşağıdaki resmi tek durak ofisinden kontrol edin.
+547|Kibo'yu bu cihaza yükle
+548|Safari'de: Paylaş'a, ardından “Ana Ekrana Ekle”ye dokunun.
+549|Fiyatlar yaklaşık 15 dakika gecikmeli
+550|Kibo uygulamasına hoş geldin {u}!
+551|Hesabın hazır. Bütçeni takip et, projelerin için biriktir ve ülkendeki fırsatları keşfet.
+552|Tekrar hoş geldin, {u}!
+553|En az 8 karakter
+554|bir rakam
+555|bir sembol (* # @ ! …)
+556|Şifre en az bir rakam içermelidir.
+557|Şifre en az bir sembol içermelidir, örneğin * # @ veya !.
+558|Rapor
+559|Raporlar
+560|Bir dönemin dökümünü çıkarın ve Word ya da PDF olarak dışa aktarın veya yazdırın.
+561|Dönem
+562|Haftalık
+563|Aylık
+564|Üç aylık
+565|Altı aylık
+566|Yıllık
+567|Dönem içindeki tarih
+568|Yazdır
+569|PDF olarak dışa aktar
+570|Word olarak dışa aktar
+571|Bütçe raporu
+572|{a} – {b}
+573|Hazırlanma tarihi: {d}
+574|Özet
+575|Planlanan gelirler
+576|Planlanan giderler
+577|Planlanan birikim
+578|Gerçek giderler (defter)
+579|Fark (planlanan − gerçek)
+580|Kategoriye göre giderler
+581|Planlanan
+582|Fark
+583|Defter giderlerinin ayrıntısı
+584|Ödenmemiş borçlar
+585|Birikim projeleri
+586|Dönem için
+587|Planlanan tutarlar aylık bütçeden döneme göre hesaplanır. Gerçek giderler defterden gelir.
+588|Dosya hazır.
+589|Burada yazdırma kullanılamıyor: PDF olarak dışa aktarın.

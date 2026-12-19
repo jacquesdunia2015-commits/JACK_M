@@ -32,4 +32,4 @@ C'est une version de test : elle n'est pas signée pour le Play Store. L'iPhone 
 
 - Les données restent **sur leur appareil**. Rien n'est envoyé à un serveur.
 - S'ils créent un compte (onglet Abonnement → Mon compte), ils doivent **noter le code de secours**. Sans mot de passe ni code, les données chiffrées ne peuvent pas être récupérées.
-- L'essai gratuit dure 14 semaines. Le paiement n'est actif que dans les versions des stores.
+- L'essai gratuit dure 30 jours. Le paiement n'est actif que dans les versions des stores.
