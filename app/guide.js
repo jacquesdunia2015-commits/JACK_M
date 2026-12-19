@@ -225,7 +225,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. En cas de problème",
+    "t": "22. Rapport mensuel au ministère",
+    "e": [
+     "Dans « Rapports », touchez « 🏛 Rapport mensuel (ministère) ». Le mois qui vient de finir est choisi.",
+     "La première fois, touchez « Province, zone et aire de santé » et écrivez la province, la zone de santé, l'aire de santé et le code de l'établissement.",
+     "Le rapport a les mêmes colonnes que le formulaire du ministère : stock du début du mois, entrées, consommé, pertes, stock utilisable et jours de rupture.",
+     "Vérifiez les chiffres avec l'inventaire, puis touchez « 📕 PDF », « Excel » ou « 🖨 Imprimer ». Signez-le et remettez-le au bureau de la zone de santé avant le 5 du mois."
+    ]
+   },
+   {
+    "t": "23. En cas de problème",
     "e": [
      "Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.",
      "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.",
@@ -457,7 +466,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. If there is a problem",
+    "t": "22. Monthly report to the ministry",
+    "e": [
+     "In “Reports”, tap “🏛 Monthly report (ministry)”. The month that just ended is chosen.",
+     "The first time, tap “Province, health zone and area” and write the province, health zone, health area and facility code.",
+     "The report has the same columns as the ministry form: stock at start of month, receipts, consumed, losses, usable stock and stockout days.",
+     "Check the figures against the inventory, then tap “📕 PDF”, “Excel” or “🖨 Print”. Sign it and hand it to the health zone office before the 5th of the month."
+    ]
+   },
+   {
+    "t": "23. If there is a problem",
     "e": [
      "Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.",
      "This guide is also in the “Guide” tab. You can download it as PDF or Word.",
@@ -689,7 +707,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Ukipata tatizo",
+    "t": "22. Ripoti ya mwezi kwa wizara",
+    "e": [
+     "Kwenye « Ripoti », gusa « 🏛 Ripoti ya mwezi (wizara) ». Mwezi uliomalizika umechaguliwa.",
+     "Mara ya kwanza, gusa « Mkoa, kanda na eneo la afya » na uandike mkoa, kanda ya afya, eneo la afya na nambari ya kituo.",
+     "Ripoti ina safu zilezile za fomu ya wizara: akiba mwanzo wa mwezi, zilizoingia, zilizotumika, hasara, akiba inayotumika na siku za kukosa akiba.",
+     "Linganisha takwimu na hesabu ya stoo, kisha gusa « 📕 PDF », « Excel » au « 🖨 Chapisha ». Itie sahihi na uiwasilishe ofisi ya kanda ya afya kabla ya tarehe 5."
+    ]
+   },
+   {
+    "t": "23. Ukipata tatizo",
     "e": [
      "Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.",
      "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.",
@@ -921,7 +948,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Soki likambo moko ezali",
+    "t": "22. Lapolo ya sanza na ministère",
+    "e": [
+     "Na « Rapports », finá « 🏛 Lapolo ya sanza (ministère) ». Sanza oyo esili kaka eponami.",
+     "Mbala ya liboso, finá « Etúká, zone mpe aire ya bokolongono » mpe komá etúká, zone ya bokolongono, aire ya bokolongono mpe code ya lopitalo.",
+     "Lapolo ezali na ba colonne ndenge moko na formulaire ya ministère: stock na ebandeli ya sanza, biloko ekoti, esalelami, ebungi, stock ekoki kosalelama mpe mikolo ya kozanga.",
+     "Talá motango elongo na inventaire, sima finá « 📕 PDF », « Excel » to « 🖨 Imprimer ». Tyá sinyatire mpe pesá yango na biro ya zone ya bokolongono liboso ya mokolo ya 5."
+    ]
+   },
+   {
+    "t": "23. Soki likambo moko ezali",
     "e": [
      "Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.",
      "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.",
@@ -1153,7 +1189,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Biampa kudi lutatu",
+    "t": "22. Lapolo wa ngondo ku ministère",
+    "e": [
+     "Mu « Rapports », lenga « 🏛 Lapolo wa ngondo (ministère) ». Ngondo udi wamane kujika mmusungula.",
+     "Musangu wa kumpala, lenga « Provinse, zone ne aire wa bukolele » ne funda provinse, zone wa bukolele, aire wa bukolele ne code wa tshilongelu.",
+     "Lapolo udi ne ba colonne bia muomumue ne formulaire wa ministère: stock ku ntuadijilu wa ngondo, bintu bibuele, bidibu bakudia, bijimine, stock udi mua kuenza nende mudimu ne matuku a kupanga.",
+     "Tangila bungi ne inventaire, pashishe lenga « 📕 PDF », « Excel » anyi « 🖨 Imprimer ». Funda sinyatire ne umufila ku biro wa zone wa bukolele kumpala kua dituku dia 5."
+    ]
+   },
+   {
+    "t": "23. Biampa kudi lutatu",
     "e": [
      "Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.",
      "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.",
@@ -1385,7 +1430,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Kana mpasi mosi kele",
+    "t": "22. Lapolo ya ngonda na ministère",
+    "e": [
+     "Na « Ba rapport », simba « 🏛 Lapolo ya ngonda (ministère) ». Ngonda yina me mana kaka me solama.",
+     "Mbala ya ntete, simba « Provinsi, zone ti aire ya lusansu » mpi sonika provinsi, zone ya lusansu, aire ya lusansu ti code ya nzo ya lusansu.",
+     "Lapolo kele ti ba colonne ya mutindu mosi ti formulaire ya ministère: stock na luyantiku ya ngonda, bima me kota, ya bo me sadila, me vila, stock ya lenda sadila ti bilumbu ya kukonda.",
+     "Tala bantalu ti inventaire, na nima simba « 📕 PDF », « Excel » to « 🖨 Imprimer ». Tula sinyatire mpi pesa yo na biro ya zone ya lusansu ntete ya kilumbu ya 5."
+    ]
+   },
+   {
+    "t": "23. Kana mpasi mosi kele",
     "e": [
      "Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.",
      "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.",
@@ -1617,7 +1671,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Si hay un problema",
+    "t": "22. Informe mensual al ministerio",
+    "e": [
+     "En « Informes », toque « 🏛 Informe mensual (ministerio) ». Se elige el mes que acaba de terminar.",
+     "La primera vez, toque « Provincia, zona y área de salud » y escriba la provincia, la zona de salud, el área de salud y el código del establecimiento.",
+     "El informe tiene las mismas columnas que el formulario del ministerio: stock al inicio del mes, entradas, consumo, pérdidas, stock utilizable y días de ruptura.",
+     "Compruebe las cifras con el inventario y toque « 📕 PDF », « Excel » o « 🖨 Imprimir ». Fírmelo y entréguelo en la oficina de la zona de salud antes del día 5."
+    ]
+   },
+   {
+    "t": "23. Si hay un problema",
     "e": [
      "Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.",
      "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.",
@@ -1849,7 +1912,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. कोई समस्या हो तो",
+    "t": "22. मंत्रालय को मासिक रिपोर्ट",
+    "e": [
+     "“रिपोर्ट” में “🏛 मासिक रिपोर्ट (मंत्रालय)” छुएँ। अभी ख़त्म हुआ महीना चुना होता है।",
+     "पहली बार “प्रांत, स्वास्थ्य ज़ोन और क्षेत्र” छुएँ और प्रांत, स्वास्थ्य ज़ोन, स्वास्थ्य क्षेत्र और केंद्र का कोड लिखें।",
+     "रिपोर्ट में मंत्रालय के फ़ॉर्म जैसे ही कॉलम हैं: माह की शुरुआत का स्टॉक, प्राप्ति, खपत, हानि, उपयोग योग्य स्टॉक और स्टॉक ख़त्म रहने के दिन।",
+     "आँकड़ों को इन्वेंटरी से मिलाएँ, फिर “📕 PDF”, “Excel” या “🖨 प्रिंट करें” छुएँ। हस्ताक्षर करें और 5 तारीख से पहले स्वास्थ्य ज़ोन कार्यालय में जमा करें।"
+    ]
+   },
+   {
+    "t": "23. कोई समस्या हो तो",
     "e": [
      "पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।",
      "यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।",
@@ -2081,7 +2153,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. 遇到问题时",
+    "t": "22. 给卫生部的月报",
+    "e": [
+     "在“报表”中点击“🏛 月报（卫生部）”。会选中刚结束的月份。",
+     "第一次使用时，点击“省、卫生区和卫生分区”，填写省、卫生区、卫生分区和机构代码。",
+     "报告的栏目与卫生部表格相同：月初库存、入库、消耗、损失、可用库存和断货天数。",
+     "对照盘点核对数字，然后点击“📕 PDF”、“Excel”或“🖨 打印”。签字后在 5 日前交到卫生区办公室。"
+    ]
+   },
+   {
+    "t": "23. 遇到问题时",
     "e": [
      "忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。",
      "本指南也在“指南”标签里。可以下载 PDF 或 Word 版。",
@@ -2313,7 +2394,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Ni gɛlɛya dɔ bɛ yen",
+    "t": "22. Kalo kunnafoni minisiriso ye",
+    "e": [
+     "« Rapports » kɔnɔ, « 🏛 Kalo kunnafoni (minisiriso) » digi. Kalo min banna sisan, o sugandilen don.",
+     "Siɲɛ fɔlɔ, « Mara, kɛnɛya mara ani kɛnɛya yɔrɔ » digi ka mara, kɛnɛya mara, kɛnɛya yɔrɔ ani furakɛyɔrɔ kodi sɛbɛn.",
+     "Kunnafoni ni minisiriso fɔrɔmilɛri kolɔnw ye kelen ye: kalo daminɛ maracogo, donniw, minnu baarala, tununiw, maracogo min bɛ se ka baara ani dɛsɛ donw.",
+     "Jateminɛw lajɛ ni inventɛri ye, o kɔfɛ « 📕 PDF », « Excel » walima « 🖨 A bɔ papiye kan » digi. I bolonɔ bila a la ka a di kɛnɛya mara biro ma ka a sɔrɔ tile 5 ma se."
+    ]
+   },
+   {
+    "t": "23. Ni gɛlɛya dɔ bɛ yen",
     "e": [
      "I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.",
      "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.",
@@ -2545,7 +2635,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Su am jafe-jafe",
+    "t": "22. Rapor bu weer ci minister bi",
+    "e": [
+     "Ci « Rapport yi », bësal « 🏛 Rapor bu weer (minister) ». Weer wi jeex leegi lañu tann.",
+     "Ci yoon wu njëkk wi, bësal « Diiwaan, zone ak aire wér-gu-yaram » te bind diiwaan bi, zone wér-gu-yaram bi, aire wér-gu-yaram bi ak kodu bérab bi.",
+     "Rapor bi am na yenn kolon yu formileeru minister bi: stock ci tàmbalig weer wi, duggal, li ñu jëfandikoo, li réer, stock bi mën a jëfandikoo ak fan yi ñu ñàkk.",
+     "Seetal lim yi ak inventaire bi, ginnaaw ga bësal « 📕 PDF », « Excel » walla « 🖨 Imprimer ». Xaatim ko te jox ko biroo zone wér-gu-yaram bala bés bu 5."
+    ]
+   },
+   {
+    "t": "23. Su am jafe-jafe",
     "e": [
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
      "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
@@ -2777,7 +2876,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Iyo hari ikibazo",
+    "t": "22. Raporo y'ukwezi kuri minisiteri",
+    "e": [
+     "Muri « Raporo », kanda « 🏛 Raporo y'ukwezi (minisiteri) ». Ukwezi kurangiye ni ko gutoranywa.",
+     "Ubwa mbere, kanda « Intara, akarere n'agace k'ubuzima » wandike intara, akarere k'ubuzima, agace k'ubuzima na kode y'ivuriro.",
+     "Raporo ifite inkingi zimwe n'ifishi ya minisiteri: ububiko bwo mu ntangiriro y'ukwezi, ibyinjiye, ibyakoreshejwe, ibyatakaye, ububiko bushobora gukoreshwa n'iminsi yo kubura.",
+     "Genzura imibare ukoresheje ibarura, hanyuma ukande « 📕 PDF », « Excel » cyangwa « 🖨 Capa ». Yisinye uyishyikirize ibiro by'akarere k'ubuzima mbere y'itariki ya 5."
+    ]
+   },
+   {
+    "t": "23. Iyo hari ikibazo",
     "e": [
      "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
      "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
@@ -3009,7 +3117,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. عند حدوث مشكلة",
+    "t": "22. التقرير الشهري إلى الوزارة",
+    "e": [
+     "في « التقارير »، المس « 🏛 التقرير الشهري (الوزارة) ». يكون الشهر الذي انتهى للتوّ مختارًا.",
+     "في المرة الأولى، المس « المقاطعة والمنطقة والحيّ الصحي » واكتب المقاطعة والمنطقة الصحية والحيّ الصحي ورمز المرفق.",
+     "للتقرير الأعمدة نفسها التي في نموذج الوزارة: المخزون في بداية الشهر، والمدخلات، والمستهلك، والخسائر، والمخزون القابل للاستعمال، وأيام النفاد.",
+     "طابق الأرقام مع الجرد، ثم المس « 📕 PDF » أو « Excel » أو « 🖨 طباعة ». وقّعه وسلّمه إلى مكتب المنطقة الصحية قبل يوم 5."
+    ]
+   },
+   {
+    "t": "23. عند حدوث مشكلة",
     "e": [
      "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
      "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
@@ -3241,7 +3358,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Em caso de problema",
+    "t": "22. Relatório mensal ao ministério",
+    "e": [
+     "Em « Relatórios », toque em « 🏛 Relatório mensal (ministério) ». O mês que acabou de terminar é escolhido.",
+     "Na primeira vez, toque em « Província, zona e área de saúde » e escreva a província, a zona de saúde, a área de saúde e o código da unidade.",
+     "O relatório tem as mesmas colunas que o formulário do ministério: stock no início do mês, entradas, consumo, perdas, stock utilizável e dias de rutura.",
+     "Confira os números com o inventário e toque em « 📕 PDF », « Excel » ou « 🖨 Imprimir ». Assine-o e entregue-o no gabinete da zona de saúde antes do dia 5."
+    ]
+   },
+   {
+    "t": "23. Em caso de problema",
     "e": [
      "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
      "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
@@ -3473,7 +3599,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Bei Problemen",
+    "t": "22. Monatsbericht an das Ministerium",
+    "e": [
+     "Tippen Sie in „Berichte“ auf „🏛 Monatsbericht (Ministerium)“. Der gerade beendete Monat ist gewählt.",
+     "Beim ersten Mal „Provinz, Gesundheitszone und -bereich“ tippen und Provinz, Gesundheitszone, Gesundheitsbereich und Code der Einrichtung eintragen.",
+     "Der Bericht hat dieselben Spalten wie das Formular des Ministeriums: Bestand zu Monatsbeginn, Eingänge, Verbrauch, Verluste, verwendbarer Bestand und Tage ohne Bestand.",
+     "Zahlen mit der Inventur vergleichen, dann „📕 PDF“, „Excel“ oder „🖨 Drucken“ tippen. Unterschreiben und vor dem 5. beim Büro der Gesundheitszone abgeben."
+    ]
+   },
+   {
+    "t": "23. Bei Problemen",
     "e": [
      "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
      "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
@@ -3705,7 +3840,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. In caso di problemi",
+    "t": "22. Rapporto mensile al ministero",
+    "e": [
+     "In « Rapporti », toccate « 🏛 Rapporto mensile (ministero) ». È scelto il mese appena finito.",
+     "La prima volta, toccate « Provincia, zona e area sanitaria » e scrivete provincia, zona sanitaria, area sanitaria e codice della struttura.",
+     "Il rapporto ha le stesse colonne del modulo del ministero: scorta a inizio mese, entrate, consumo, perdite, scorta utilizzabile e giorni di rottura.",
+     "Controllate i numeri con l'inventario, poi toccate « 📕 PDF », « Excel » o « 🖨 Stampa ». Firmatelo e consegnatelo all'ufficio della zona sanitaria prima del 5."
+    ]
+   },
+   {
+    "t": "23. In caso di problemi",
     "e": [
      "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
      "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
@@ -3937,7 +4081,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Idan akwai matsala",
+    "t": "22. Rahoton wata ga ma'aikatar",
+    "e": [
+     "A “Rahotanni”, taɓa “🏛 Rahoton wata (ma'aikatar)”. An zaɓi watan da ya ƙare yanzu.",
+     "A karon farko, taɓa “Lardi, yanki da unguwar lafiya” ka rubuta lardi, yankin lafiya, unguwar lafiya da lambar cibiya.",
+     "Rahoton yana da ginshiƙai iri ɗaya da fom ɗin ma'aikatar: ajiyar farkon wata, shigarwa, abin da aka yi amfani, asara, ajiyar da ake iya amfani da ita da kwanakin rashin ajiya.",
+     "Kwatanta lambobin da ƙidaya, sannan taɓa “📕 PDF”, “Excel” ko “🖨 Buga”. Sa hannu ka kai shi ofishin yankin lafiya kafin ranar 5."
+    ]
+   },
+   {
+    "t": "23. Idan akwai matsala",
     "e": [
      "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
      "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
@@ -4169,7 +4322,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Tí ìṣòro bá wà",
+    "t": "22. Ìròyìn oṣù sí ilé-iṣẹ́ ìjọba",
+    "e": [
+     "Nínú “Ìjábọ̀”, tẹ “🏛 Ìròyìn oṣù (ilé-iṣẹ́ ìjọba)”. Oṣù tí ó ṣẹ̀ṣẹ̀ parí ni a yàn.",
+     "Ní ìgbà àkọ́kọ́, tẹ “Ẹkùn, agbègbè àti àdúgbò ìlera” kí o sì kọ ẹkùn, agbègbè ìlera, àdúgbò ìlera àti kóòdù ilé-iṣẹ́.",
+     "Ìròyìn náà ní àwọn òpó kan náà bí fọ́ọ̀mù ilé-iṣẹ́ ìjọba: ìpamọ́ ìbẹ̀rẹ̀ oṣù, ìwọlé, èyí tí a lò, àdánù, ìpamọ́ tí a lè lò àti ọjọ́ àìsí ìpamọ́.",
+     "Fi àwọn nọ́mbà wé àkọsílẹ̀ ọjà, lẹ́yìn náà tẹ “📕 PDF”, “Excel” tàbí “🖨 Tẹ̀ jáde”. Fọwọ́ sí i kí o sì fi lé ọ́fíìsì agbègbè ìlera lọ́wọ́ kí ọjọ́ 5 tó dé."
+    ]
+   },
+   {
+    "t": "23. Tí ìṣòro bá wà",
     "e": [
      "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
      "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
@@ -4401,7 +4563,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Ọ bụrụ na nsogbu dị",
+    "t": "22. Akụkọ ọnwa nye ministri",
+    "e": [
+     "Na “Akụkọ”, pịa “🏛 Akụkọ ọnwa (ministri)”. A họrọla ọnwa ka gwụrụ.",
+     "Na nke mbụ, pịa “Mpaghara, mpaghara ahụike na obodo ahụike” ma dee mpaghara, mpaghara ahụike, obodo ahụike na koodu ụlọ ọgwụ.",
+     "Akụkọ ahụ nwere otu kọlụm dị ka fọm ministri: ngwaahịa na mmalite ọnwa, ntinye, ihe e riri, ihe furu efu, ngwaahịa a ga-eji na ụbọchị enweghị ngwaahịa.",
+     "Tụlee ọnụọgụ ndị ahụ na ngụkọ, wee pịa “📕 PDF”, “Excel” ma ọ bụ “🖨 Bipụta”. Bịanye aka ma nye ya ụlọ ọrụ mpaghara ahụike tupu ụbọchị 5."
+    ]
+   },
+   {
+    "t": "23. Ọ bụrụ na nsogbu dị",
     "e": [
      "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
      "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
@@ -4633,7 +4804,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. So caɗeele ngoodii",
+    "t": "22. Ciimtol lewru to minister",
+    "e": [
+     "E « Ciimte », ñoƴƴu « 🏛 Ciimtol lewru (minister) ». Lewru timmuru jooni ndu suɓaama.",
+     "Laawol arano, ñoƴƴu « Diiwaan, zone e nokku cellal » winndaa diiwaan, zone cellal, nokku cellal e kod safrirdu.",
+     "Ciimtol ngol ina jogii kolonuuji gooto e fomile minister: ndesaa fuɗɗoode lewru, naatgol, ko huutoraa, ko majji, ndesaa huutoreteeɗo e ñalɗi ndesaa alaa.",
+     "Yerdin limooje ɗee e inventeer, refti ñoƴƴu « 📕 PDF », « Excel » walla « 🖨 Muulin ». Siifo ɗum, hokku biro zone cellal ado ñalnde 5."
+    ]
+   },
+   {
+    "t": "23. So caɗeele ngoodii",
     "e": [
      "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
      "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
@@ -4865,7 +5045,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Sɛ ɔhaw bi ba a",
+    "t": "22. Ɔsram amanneɛbɔ ma minisiteri",
+    "e": [
+     "Wɔ “Amaneɛbɔ” mu, mia “🏛 Ɔsram amanneɛbɔ (minisiteri)”. Wɔayi ɔsram a ewiee seesei no.",
+     "Mfiase no, mia “Mantam, apɔwmuden mantam ne beae” na kyerɛw mantam, apɔwmuden mantam, apɔwmuden beae ne ayaresabea kood.",
+     "Amanneɛbɔ no wɔ afasu koro a ɛwɔ minisiteri krataa so: ɔsram mfiase akorae, nea aba, nea wɔde adi dwuma, nea ayera, akorae a wobɛtumi de adi dwuma ne nna a akorae nni hɔ.",
+     "Fa akontaabu no toto akorae a wokan no ho, na afei mia “📕 PDF”, “Excel” anaa “🖨 Tintim”. Hyɛ wo nsa ase na fa ma apɔwmuden mantam adwumayɛbea ansa na da a ɛto so 5 aba."
+    ]
+   },
+   {
+    "t": "23. Sɛ ɔhaw bi ba a",
     "e": [
      "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
      "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
@@ -5097,7 +5286,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Si gen pwoblèm",
+    "t": "22. Rapò chak mwa bay ministè a",
+    "e": [
+     "Nan « Rapò », touche « 🏛 Rapò chak mwa (ministè) ». Mwa ki fèk fini an chwazi.",
+     "Premye fwa a, touche « Pwovens, zòn ak ayi sante » epi ekri pwovens lan, zòn sante a, ayi sante a ak kòd etablisman an.",
+     "Rapò a gen menm kolòn ak fòm ministè a: stòk kòmansman mwa, antre, konsome, pèt, stòk ki ka sèvi ak jou rupti.",
+     "Verifye chif yo ak envantè a, apre touche « 📕 PDF », « Excel » oswa « 🖨 Enprime ». Siyen l epi remèt li nan biwo zòn sante a anvan 5 mwa a."
+    ]
+   },
+   {
+    "t": "23. Si gen pwoblèm",
     "e": [
      "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
      "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
@@ -5329,7 +5527,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. 困ったときは",
+    "t": "22. 保健省への月次報告",
+    "e": [
+     "「報告書」で「🏛 月次報告（保健省）」をタップします。終わったばかりの月が選ばれています。",
+     "初回は「州、保健区、保健地区」をタップし、州、保健区、保健地区、施設コードを書きます。",
+     "報告書の列は保健省の様式と同じです：月初在庫、入庫、消費、損失、使用可能在庫、欠品日数。",
+     "棚卸と数字を照らし合わせ、「📕 PDF」、「Excel」または「🖨 印刷」をタップします。署名して5日までに保健区事務所へ提出します。"
+    ]
+   },
+   {
+    "t": "23. 困ったときは",
     "e": [
      "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
      "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
@@ -5561,7 +5768,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. 문제가 생겼을 때",
+    "t": "22. 보건부 월간 보고",
+    "e": [
+     "“보고서”에서 “🏛 월간 보고(보건부)”을 누르세요. 막 끝난 달이 선택됩니다.",
+     "처음에는 “주, 보건 구역과 지역”을 눌러 주, 보건 구역, 보건 지역, 시설 코드를 쓰세요.",
+     "보고서의 열은 보건부 양식과 같습니다: 월초 재고, 입고, 소비, 손실, 사용 가능 재고, 품절 일수.",
+     "숫자를 재고 조사와 맞춰 본 뒤 “📕 PDF”, “Excel” 또는 “🖨 인쇄”을 누르세요. 서명하여 5일 전에 보건 구역 사무소에 제출하세요."
+    ]
+   },
+   {
+    "t": "23. 문제가 생겼을 때",
     "e": [
      "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
      "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
@@ -5793,7 +6009,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Jika ada masalah",
+    "t": "22. Laporan bulanan ke kementerian",
+    "e": [
+     "Di “Laporan”, ketuk “🏛 Laporan bulanan (kementerian)”. Bulan yang baru selesai sudah dipilih.",
+     "Pertama kali, ketuk “Provinsi, zona dan area kesehatan” lalu tulis provinsi, zona kesehatan, area kesehatan dan kode fasilitas.",
+     "Laporan punya kolom yang sama dengan formulir kementerian: stok awal bulan, penerimaan, pemakaian, kehilangan, stok yang bisa dipakai dan hari kosong stok.",
+     "Cocokkan angkanya dengan inventaris, lalu ketuk “📕 PDF”, “Excel” atau “🖨 Cetak”. Tandatangani dan serahkan ke kantor zona kesehatan sebelum tanggal 5."
+    ]
+   },
+   {
+    "t": "23. Jika ada masalah",
     "e": [
      "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
      "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
@@ -6025,7 +6250,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. Khi gặp sự cố",
+    "t": "22. Báo cáo tháng gửi bộ y tế",
+    "e": [
+     "Trong “Báo cáo”, chạm “🏛 Báo cáo tháng (bộ y tế)”. Tháng vừa kết thúc được chọn sẵn.",
+     "Lần đầu, chạm “Tỉnh, khu và vùng y tế” và ghi tỉnh, khu y tế, vùng y tế và mã cơ sở.",
+     "Báo cáo có cùng các cột với mẫu của bộ: tồn đầu tháng, nhập, đã dùng, mất mát, tồn dùng được và số ngày hết hàng.",
+     "Đối chiếu số liệu với kiểm kê, rồi chạm “📕 PDF”, “Excel” hoặc “🖨 In”. Ký và nộp cho văn phòng khu y tế trước ngày 5."
+    ]
+   },
+   {
+    "t": "23. Khi gặp sự cố",
     "e": [
      "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
      "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
@@ -6257,7 +6491,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. เมื่อมีปัญหา",
+    "t": "22. รายงานประจำเดือนถึงกระทรวง",
+    "e": [
+     "ใน “รายงาน” แตะ “🏛 รายงานประจำเดือน (กระทรวง)” เดือนที่เพิ่งจบจะถูกเลือกไว้",
+     "ครั้งแรก แตะ “จังหวัด เขต และพื้นที่สุขภาพ” แล้วเขียนจังหวัด เขตสุขภาพ พื้นที่สุขภาพ และรหัสสถานพยาบาล",
+     "รายงานมีคอลัมน์เดียวกับแบบฟอร์มของกระทรวง: คงคลังต้นเดือน รับเข้า ที่ใช้ สูญหาย คงคลังที่ใช้ได้ และวันที่ขาดคลัง",
+     "ตรวจตัวเลขกับการตรวจนับ แล้วแตะ “📕 PDF” “Excel” หรือ “🖨 พิมพ์” ลงนามและส่งให้สำนักงานเขตสุขภาพก่อนวันที่ 5"
+    ]
+   },
+   {
+    "t": "23. เมื่อมีปัญหา",
     "e": [
      "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
      "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
@@ -6489,7 +6732,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. সমস্যা হলে",
+    "t": "22. মন্ত্রণালয়ে মাসিক প্রতিবেদন",
+    "e": [
+     "“রিপোর্ট”-এ “🏛 মাসিক প্রতিবেদন (মন্ত্রণালয়)” ছুঁয়ে দিন। সদ্য শেষ হওয়া মাসটি বাছাই করা থাকে।",
+     "প্রথমবার “প্রদেশ, স্বাস্থ্য অঞ্চল ও এলাকা” ছুঁয়ে প্রদেশ, স্বাস্থ্য অঞ্চল, স্বাস্থ্য এলাকা ও কেন্দ্রের কোড লিখুন।",
+     "প্রতিবেদনে মন্ত্রণালয়ের ফর্মের একই কলাম আছে: মাসের শুরুর মজুদ, প্রাপ্তি, ব্যবহৃত, ক্ষতি, ব্যবহারযোগ্য মজুদ ও মজুদশূন্য দিন।",
+     "মজুদ গণনার সঙ্গে সংখ্যা মিলিয়ে নিন, তারপর “📕 PDF”, “Excel” বা “🖨 প্রিন্ট” ছুঁয়ে দিন। সই করে ৫ তারিখের আগে স্বাস্থ্য অঞ্চলের দপ্তরে জমা দিন।"
+    ]
+   },
+   {
+    "t": "23. সমস্যা হলে",
     "e": [
      "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
      "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
@@ -6721,7 +6973,16 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "22. مسئلہ ہو تو",
+    "t": "22. وزارت کو ماہانہ رپورٹ",
+    "e": [
+     "« رپورٹس » میں « 🏛 ماہانہ رپورٹ (وزارت) » چھوئیں۔ ابھی ختم ہونے والا مہینہ چنا ہوتا ہے۔",
+     "پہلی بار « صوبہ، صحت زون اور علاقہ » چھوئیں اور صوبہ، صحت زون، صحت علاقہ اور مرکز کا کوڈ لکھیں۔",
+     "رپورٹ میں وزارت کے فارم جیسے ہی کالم ہیں: مہینے کے آغاز کا اسٹاک، وصولی، استعمال، نقصان، قابلِ استعمال اسٹاک اور اسٹاک ختم رہنے کے دن۔",
+     "اعداد کو انوینٹری سے ملائیں، پھر « 📕 PDF »، « Excel » یا « 🖨 پرنٹ کریں » چھوئیں۔ دستخط کر کے 5 تاریخ سے پہلے صحت زون کے دفتر میں جمع کرائیں۔"
+    ]
+   },
+   {
+    "t": "23. مسئلہ ہو تو",
     "e": [
      "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
      "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",

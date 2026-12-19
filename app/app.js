@@ -461,7 +461,7 @@ VUES.accueil = () => {
     <div class="card kpi ${eqAReviser ? "o" : ""}"><div class="v">${eqAReviser}</div><div class="l">équipements à réviser ou en panne</div></div>
     <div class="card kpi ${maint.some(x => x.j < 0) ? "r" : maint.length ? "o" : ""}"><div class="v">${maint.length}</div><div class="l">${T("maintenances en retard ou dans ≤ {n} jours", { n: JOURS_MAINT })}</div></div>
   </div>
-  ${carteProposition()}
+  ${carteRapportMensuel()}${carteProposition()}
   <div class="bar noprint" style="margin-top:16px">
     <button class="pri" data-act="nouvelleEntree">+ Entrée de stock</button>
     <button class="pri" data-act="nouvelleSortie">− Sortie de stock</button>
@@ -497,6 +497,25 @@ function propositionAuto() {
   if (mois < 3) return { pret: false, mois };
   const { L } = rapProp("", 1);
   return { pret: true, mois, n: L.filter(x => x.q > 0).length, per: `${M[0].lib} – ${M[2].lib}` };
+}
+function carteRapportMensuel() {
+  const j = +aujourdhui().slice(8, 10); if (j > 10 || !D.articles.length) return "";
+  return `<div class="card propAuto" style="margin-top:14px"><h3 style="margin-top:0">🏛 ${esc(T("Rapport mensuel au ministère"))}</h3>
+  <p style="margin-top:0">${esc(T("Le rapport du mois de {m} est prêt. Il est à remettre au BCZS au plus tard le 5.", { m: periode("m", -1).lib }))}</p>
+  <div class="bar noprint" style="margin:0"><button class="pri" data-act="rapAller" data-id="sigl">${esc(T("Voir le rapport"))}</button></div></div>`;
+}
+function formSiglInfos() {
+  const si = siglInfos();
+  ouvrir(`<h3>Province, zone et aire de santé</h3>
+  <p class="muted">Écrites en haut du rapport mensuel au ministère.</p>
+  <div class="f2"><label><span>Province</span><input name="province" value="${esc(si.province)}"></label>
+  <label><span>Zone de santé</span><input name="zone" value="${esc(si.zone)}"></label>
+  <label><span>Aire de santé</span><input name="aire" value="${esc(si.aire)}"></label>
+  <label><span>Code de la formation sanitaire</span><input name="code" value="${esc(si.code)}"></label></div>`, v => {
+    D.reglages.sigl = { province: (v.province || "").trim(), zone: (v.zone || "").trim(), aire: (v.aire || "").trim(), code: (v.code || "").trim() };
+    toast("Enregistré.");
+  });
+  pied(boutonsStd(""));
 }
 function carteProposition() {
   const p = propositionAuto();
@@ -1479,7 +1498,7 @@ function pdfReq(m) {
    Les périmés, pertes et retours sont comptés à part. */
 const CONSO = new Set(["vente", "interne"]);
 const PERIODES = [["s", "Semaine"], ["m", "Mois"], ["t", "Trimestre"], ["a", "Année"]];
-const TYPES_RAP = [["conso", "📉 Consommation"], ["entrees", "📥 Entrées reçues"], ["bilan", "⚖️ Entrées et sorties"], ["prop", "📝 Réquisition mensuelle proposée"]];
+const TYPES_RAP = [["conso", "📉 Consommation"], ["entrees", "📥 Entrées reçues"], ["bilan", "⚖️ Entrées et sorties"], ["prop", "📝 Réquisition mensuelle proposée"], ["sigl", "🏛 Rapport mensuel (ministère)"]];
 const isoJ = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 function nomMois(d) {
   if (LANGUE === "rw") return `${RW_MOIS[d.getMonth()]} ${d.getFullYear()}`;
@@ -1543,6 +1562,28 @@ function rapBilan(p) {
     return { a, deb, ent, c, au, fin: stockAvant(a.id, fin) };
   }).filter(x => x.deb || x.ent || x.c || x.au || x.fin).sort((x, y) => parNom(x.a.nom, y.a.nom));
 }
+/* Rapport synthèse mensuel de gestion des médicaments (SIGL FOSA, ministère de la Santé, RDC) :
+   C stock début du mois, D entrées, E consommé, F perdu / ajustement, G = C + D − E − F, H jours de rupture.
+   Le formulaire va au BCZS au plus tard le 5 du mois suivant ; la zone le saisit dans le DHIS2. */
+function joursRupture(aid, p) {
+  const fin = p.f < aujourdhui() ? p.f : aujourdhui(); if (fin < p.d) return 0;
+  const ev = new Map();
+  for (const l of D.lots) if (l.articleId === aid && dansPer(l.dateEntree, p)) ev.set(l.dateEntree, (ev.get(l.dateEntree) || 0) + num(l.qte));
+  for (const x of D.sorties) if (x.articleId === aid && dansPer(x.date, p)) ev.set(x.date, (ev.get(x.date) || 0) - num(x.qte));
+  let st = stockAvant(aid, p.d), n = 0;
+  for (let d = dateLocale(p.d); isoJ(d) <= fin; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) { st += ev.get(isoJ(d)) || 0; if (st <= 1e-9) n++; }
+  return n;
+}
+function rapSigl(p) {
+  return rapBilan(p).map(x => {
+    const so = D.sorties.filter(s => s.articleId === x.a.id && dansPer(s.date, p) && !CONSO.has(s.motif)), g = new Map();
+    for (const s of so) g.set(s.motif, (g.get(s.motif) || 0) + num(s.qte));
+    const h = joursRupture(x.a.id, p);
+    const obs = [...g].map(([m, q]) => `${T(MOTIFS[m] || m)} : ${fmtN(q)}`);
+    return { ...x, sdu: x.deb + x.ent - x.c - x.au, h, obs: obs.join(" ; ") };
+  });
+}
+const siglInfos = () => D.reglages.sigl || {};
 /* Réquisition proposée : consommation des 3 mois complets précédents.
    Pour toute la clinique (commande au dépôt), le stock utilisable est déduit. */
 function rapProp(sv, couv) {
@@ -1602,6 +1643,19 @@ function rapModele() {
       fichier: `bilan_entrees_sorties_${p.d}_${p.f}`,
     });
   }
+  if (e.t === "sigl") {
+    const L = rapSigl(p), si = siglInfos();
+    return Object.assign(base, {
+      clinique: enteteFacture().nom, titre: T("RAPPORT SYNTHÈSE MENSUEL DE GESTION DES MÉDICAMENTS"), colArt: 1, vide: "Aucun mouvement pendant cette période.", L,
+      infos: [[T("Formation sanitaire"), enteteFacture().nom], ...(si.province ? [[T("Province"), si.province]] : []), ...(si.zone ? [[T("Zone de santé"), si.zone]] : []), ...(si.aire ? [[T("Aire de santé"), si.aire]] : []), ...(si.code ? [[T("Code de la formation sanitaire"), si.code]] : []), [T("Mois"), p.lib]],
+      entetes: [T("N°"), T("Désignation"), T("Stock début du mois (C)"), T("Entrées du mois (D)"), T("Quantité consommée (E)"), T("Quantité perdue / ajustement (F)"), T("Stock disponible utilisable (G)"), T("Jours de rupture (H)"), T("Observations")],
+      align: ["center", "left", "right", "right", "right", "right", "right", "right", "left"], W: [0.05, 0.22, 0.09, 0.09, 0.09, 0.1, 0.1, 0.08, 0.18],
+      lignes: L.map((x, i) => [String(i + 1), `${x.a.nom}${x.a.unite ? " (" + T(x.a.unite) + ")" : ""}`, fmtN(x.deb), fmtN(x.ent), fmtN(x.c), fmtN(x.au), fmtN(x.sdu), String(x.h), x.obs]),
+      notes: [T("G = C + D − E − F. Vérifiez que G est égal au stock compté à l'inventaire."), T("Consommé = délivré au patient + usage interne. Perdu / ajustement = périmés, pertes, retours et écarts d'inventaire."), T("À remettre au Bureau central de la zone de santé (BCZS) au plus tard le 5 du mois suivant. La zone saisit ces données dans le DHIS2 (SIGL FOSA).")],
+      signatures: [T("Responsable de la pharmacie"), T("Titulaire ou médecin directeur")],
+      fichier: `rapport_mensuel_SIGL_${p.d.slice(0, 7)}`,
+    });
+  }
   const { M, L } = rapProp(e.psv, e.couv);
   const per = `${M[0].lib} – ${M[2].lib}`;
   return Object.assign(base, {
@@ -1640,8 +1694,10 @@ VUES.rapports = () => {
     <label class="inl"><span>À couvrir</span><select data-f="rapCouv" style="width:auto">${[1, 1.5, 2, 3].map(v => `<option value="${v}"${v === e.couv ? " selected" : ""}>${esc(T("{n} mois", { n: fmtN(v) }))}</option>`).join("")}</select></label>` : ""}
   <span class="grow"></span>
   ${e.t === "prop" && m.L.some(x => x.q) ? `<button class="pri" data-act="rapCreerReq">📝 Créer la réquisition</button>` : ""}
+  ${e.t === "sigl" ? `<button data-act="siglInfos">🏛 ${esc(T("Province, zone et aire de santé"))}</button>` : ""}
   ${m.L.length ? `<button data-act="rapExcel">Excel</button><button data-act="rapWord">📄 Word</button><button data-act="rapPdf">📕 PDF</button><button data-act="rapImprimer">🖨 Imprimer</button>` : ""}</div>
   ${e.t === "prop" ? `<div class="card info" style="margin-bottom:12px">${esc(T("Basée sur la consommation de {p}.", { p: m.per }))} ${esc(m.notes[0])}</div>` : ""}
+  ${e.t === "sigl" ? `<div class="card info" style="margin-bottom:12px">${esc(T("Mêmes colonnes que le formulaire du ministère (SIGL FOSA). L'application prépare le rapport ; c'est vous qui le vérifiez, le signez et le remettez à la zone de santé."))}</div>` : ""}
   ${resume}
   ${e.t === "conso" && !e.sv && m.L.length ? `<h3>${esc(T("Détail par service et par article"))}</h3>` : ""}
   ${m.L.length ? tableModele(m) : `<div class="card empty">${esc(T(m.vide))}</div>`}
@@ -1904,7 +1960,7 @@ document.addEventListener("click", ev => {
     guideLangue: () => { filtres.guideL = id; if (dlg.open && !ouvert) { const z = dlgForm.querySelector(".guide"); z.outerHTML = htmlGuide(true); traduire(dlgForm.querySelector(".guide")); } else rendre(); },
     guideAller: () => { const z = document.getElementById("guide-" + id); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); },
     guideDl: () => telechargerGuide(id),
-    rapAller: () => { filtres.rapT = id; aller("rapports"); },
+    rapAller: () => { filtres.rapT = id; if (id === "sigl") { filtres.rapK = "m"; filtres.rapO = -1; } aller("rapports"); },
     ajouterService: () => {
       const i = $("#nouveauService"), v = (i && i.value || "").trim().replace(/\s+/g, " ");
       if (!v) return toast("Écrivez le nom du service.");
@@ -1915,7 +1971,8 @@ document.addEventListener("click", ev => {
     retirerService: () => { D.reglages.services = (D.reglages.services || []).filter(x => x !== id); sauver(); rendre(); },
     propAuto: () => { Object.assign(filtres, { rapT: "prop", rapPSv: "", rapCouv: "1" }); aller("rapports"); },
     propAutoReq: () => { Object.assign(filtres, { rapT: "prop", rapPSv: "", rapCouv: "1" }); creerReqProposee(); },
-    rapType: () => { filtres.rapT = id; rendre(); },
+    rapType: () => { filtres.rapT = id; if (id === "sigl") { filtres.rapK = "m"; filtres.rapO = -1; } rendre(); },
+    siglInfos: () => formSiglInfos(),
     rapPer: () => { filtres.rapK = id; filtres.rapO = 0; rendre(); },
     rapNav: () => { filtres.rapO = id === "0" ? 0 : (+filtres.rapO || 0) + +id; rendre(); },
     rapVoirSv: () => { filtres.rapSv = id; rendre(); },
