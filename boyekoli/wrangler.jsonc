@@ -1,0 +1,8 @@
+{
+  // Boyekoli sur Cloudflare Workers (fichiers statiques).
+  // Dans Cloudflare : Workers > Créer > Importer un dépôt GitHub > JACK_M,
+  // branche claude/boyekoli, dossier racine : boyekoli
+  "name": "boyekoli",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app", "not_found_handling": "single-page-application" }
+}
