@@ -588,3 +588,36 @@
 587|Iye tí a ṣètò wá láti inú ètò ìnáwó oṣù, tí a mú bá àkókò náà mu. Ìnáwó gidi wá láti inú Ìwé ìnáwó.
 588|Fáìlì ti ṣetán.
 589|Ìtẹ̀jáde kò sí níbí: gbé e jáde sí PDF.
+590|Sanwó lórí ayélujára
+591|Owó alágbèéká tàbí káàdì báǹkì. Ìforúkọsílẹ̀ máa ṣí fúnra rẹ̀ ní kété tí wọ́n bá fìdí ìsanwó múlẹ̀.
+592|Orúkọ ẹni tó ni ìforúkọsílẹ̀
+593|Ètò
+594|Ọ̀nà ìsanwó
+595|Nọ́mbà owó alágbèéká
+596|Sanwó báyìí
+597|Mo ní kóòdù ìmúṣiṣẹ́
+598|Lẹ kóòdù tí APSA fi ránṣẹ́ sí ọ lẹ́yìn ìsanwó síbí.
+599|Kóòdù ìmúṣiṣẹ́
+600|Mú ṣiṣẹ́
+601|Ṣé o nílò ìrànlọ́wọ́ tàbí kóòdù? Kọ̀wé sí APSA lórí WhatsApp.
+602|Kọ̀wé lórí WhatsApp
+603|Áàpù ti APSA
+604|Ìforúkọsílẹ̀ ń ṣiṣẹ́ títí di {d}.
+605|Ẹni tó ni: {n}
+606|Èyí kì í ṣe kóòdù ìmúṣiṣẹ́ Kibo. Ṣàyẹ̀wò pé o da gbogbo rẹ̀ kọ.
+607|Kóòdù yìí kò wúlò. Béèrè kóòdù tuntun lọ́wọ́ APSA.
+608|Kóòdù yìí parí ní {d}.
+609|A ti mú ìforúkọsílẹ̀ ṣiṣẹ́ títí di {d}. Ẹ ṣé!
+610|Aṣàwákiri yìí kò lè ṣàyẹ̀wò kóòdù náà. Ṣí Kibo láti àdírẹ́sì https rẹ̀.
+611|Kọ orúkọ ẹni tó ni ìforúkọsílẹ̀.
+612|Kọ nọ́mbà owó alágbèéká.
+613|À ń fi ìbéèrè ránṣẹ́…
+614|Ojú-ìwé ìsanwó ń ṣí. Padà wá síbí lẹ́yìn tí o bá sanwó.
+615|Fìdí ìsanwó múlẹ̀ lórí fóònù rẹ pẹ̀lú nọ́mbà àṣírí owó alágbèéká rẹ. Kibo ń dúró de ìfìdímúlẹ̀…
+616|Ìsanwó kò lè bẹ̀rẹ̀: {e}
+617|Ìsanwó kò yọrí sí rere. O lè gbìyànjú lẹ́ẹ̀kan sí i.
+618|Ìsanwó lórí ayélujára kò tíì ṣí. Kọ̀wé sí APSA lórí WhatsApp láti gba kóòdù.
+619|Káàdì báǹkì
+620|Oṣù 1
+621|Ẹ n lẹ́ APSA, mo fẹ́ kóòdù ìmúṣiṣẹ́ fún Kibo.
+622|Ìsanwó ń dúró de ìfìdímúlẹ̀…

@@ -588,3 +588,36 @@
 587|Planlanan tutarlar aylık bütçeden döneme göre hesaplanır. Gerçek giderler defterden gelir.
 588|Dosya hazır.
 589|Burada yazdırma kullanılamıyor: PDF olarak dışa aktarın.
+590|Çevrimiçi öde
+591|Mobil para veya banka kartı. Ödeme onaylanır onaylanmaz abonelik kendiliğinden açılır.
+592|Hesap sahibinin adı
+593|Paket
+594|Ödeme yöntemi
+595|Mobil para numarası
+596|Şimdi öde
+597|Etkinleştirme kodum var
+598|Ödemeden sonra APSA'dan aldığınız kodu buraya yapıştırın.
+599|Etkinleştirme kodu
+600|Etkinleştir
+601|Yardım veya kod mu gerekiyor? APSA'ya WhatsApp'tan yazın.
+602|WhatsApp'tan yaz
+603|Bir APSA uygulaması
+604|Abonelik {d} tarihine kadar etkin.
+605|Sahibi: {n}
+606|Bu bir Kibo etkinleştirme kodu değil. Tamamının kopyalandığını kontrol edin.
+607|Bu kod geçerli değil. APSA'dan yeni bir kod isteyin.
+608|Bu kodun süresi {d} tarihinde doldu.
+609|Abonelik {d} tarihine kadar etkinleştirildi. Teşekkürler!
+610|Bu tarayıcı kodu doğrulayamıyor. Kibo'yu https adresinden açın.
+611|Hesap sahibinin adını girin.
+612|Mobil para numarasını girin.
+613|İstek gönderiliyor…
+614|Ödeme sayfası açılıyor. Ödedikten sonra buraya dönün.
+615|Ödemeyi telefonunuzda mobil para şifrenizle onaylayın. Kibo onayı bekliyor…
+616|Ödeme başlatılamadı: {e}
+617|Ödeme gerçekleşmedi. Yeniden deneyebilirsiniz.
+618|Çevrimiçi ödeme henüz açık değil. Kod almak için APSA'ya WhatsApp'tan yazın.
+619|Banka kartı
+620|1 ay
+621|Merhaba APSA, Kibo için bir etkinleştirme kodu istiyorum.
+622|Ödeme onay bekliyor…

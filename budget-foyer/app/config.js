@@ -17,5 +17,23 @@ window.KIBO = {
   appStore: '',
   // Fichier Android à installer directement (publié automatiquement par GitHub Actions).
   apk: 'https://github.com/jacquesdunia2015-commits/JACK_M/releases/latest/download/Kibo-test.apk',
-  prix: '2,99 $'
+  prix: '2,99 $',
+
+  // ---- APSA : éditeur de Kibo (coordonnées affichées dans l'application et les guides) ----
+  apsa: {
+    nom: 'APSA, Actions pour la Promotion de la Santé en Afrique',
+    whatsapp: '243999870833',          // assistance et demande de code (format international, chiffres seuls)
+    telephone: '+243 999 870 833',
+    email: 'contact@apsasante.com',
+    site: 'https://apsasante.jacquesdunia2015.workers.dev'
+  },
+  // Programme de paiement APSA (site apsasante, dossier paiement/). Adresse relative à l'application.
+  // Vide = pas de paiement en ligne : seuls les codes envoyés par APSA sont proposés.
+  api: '../api/',
+  // Formules, dans le MÊME ordre et aux MÊMES prix que la liste « kibo » de paiement/worker.js (les prix du serveur font foi).
+  formules: [
+    { nom: '1 mois', prix: 2.99 }
+  ],
+  // Clé publique APSA : vérifie les codes d'activation (préfixe KB1) signés par APSA. Ne pas changer.
+  clePublique: {"kty":"EC","crv":"P-256","x":"KPeUUVGvWf29-EGXF6vOyy_Kn0ax2msN4MEXhNxn0LY","y":"Dw0fymUOuEYRbrDoUK1ObOM-TvsJoqO382ZFoGfU1rw"}
 };

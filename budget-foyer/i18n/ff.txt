@@ -588,3 +588,36 @@
 587|Limorde feewnaaɗe ina iwa e ñiiɓirde lewru, toɓɓinaa e sahaa oo. Depaasaaji goonga ina iwa e Deftere depaasaaji.
 588|Fiise ina heɓii.
 589|Waɗde e kaayit waawaaka ɗoo: yaltin e PDF.
+590|Yoban e enternet
+591|Mobile money walla karte banke. Abonmaa oo udditoto hoore mum so yoɓre nde teeŋtinaama.
+592|Innde jeyɗo abonmaa oo
+593|Abonmaa
+594|Mbaydi yoɓre
+595|Limoore mobile money
+596|Yoɓ jooni
+597|Mbeɗa jogii kod uddital
+598|Ɓaccu ɗoo kod ngo APSA neldu-maa caggal yoɓde.
+599|Kod uddital
+600|Uddit
+601|Aɗa haaja ballal walla kod? Winndan APSA e WhatsApp.
+602|Winnd e WhatsApp
+603|Jaaɓnirgal APSA
+604|Abonmaa oo ina golla haa {d}.
+605|Jeyɗo: {n}
+606|Ɗum wonaa kod uddital Kibo. Ƴeewto si a natti ngo fof.
+607|Kod ngoo moƴƴaani. Ɗaɓɓito kod hesere e APSA.
+608|Kod ngoo gasii ñalnde {d}.
+609|Abonmaa oo udditaama haa {d}. A jaaraama!
+610|Ndaartirde ndee waawaa ƴeewde kod ngo. Uddit Kibo e ñiiɓirde mum https.
+611|Winndu innde jeyɗo abonmaa oo.
+612|Winndu limoore mobile money.
+613|Ɗaɓɓaande ndee ina neldee…
+614|Hello yoɓre ina uddittoo. Ruttu ɗoo so a yoɓii.
+615|Teeŋtin yoɓre ndee e tel maa e kod suuɗiiɗo mobile money maa. Kibo ina fadi teeŋtinal…
+616|Yoɓre ndee waawaa fuɗɗaade: {e}
+617|Yoɓre ndee joofaani. Aɗa waawi fuɗɗitde.
+618|Yoɓre e enternet udditaaka tawo. Winndan APSA e WhatsApp ngam heɓde kod.
+619|Karte banke
+620|Lewru 1
+621|On jaraama APSA, mi yiɗi kod uddital Kibo.
+622|Yoɓre ndee ina fadi teeŋtinal…

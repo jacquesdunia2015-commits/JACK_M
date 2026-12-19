@@ -588,3 +588,36 @@
 587|Mbongo ebongisami euti na bozwi na bobimisi ya sánzá, ekabolami na eleko. Mbongo ebimaki solo euti na kaye.
 588|Fisyé ezali prê.
 589|Kobimisa na papie ekoki te awa: tindá na PDF.
+590|Kofuta na Internet
+591|Mobile money to kalati ya banki. Abonema ekofungwama yango moko soki kofuta endimami.
+592|Nkombo ya nkolo ya abonema
+593|Lolenge ya abonema
+594|Lolenge ya kofuta
+595|Nimero ya mobile money
+596|Futa sikoyo
+597|Nazali na kode ya kofungola
+598|Tyá awa kode oyo APSA epesaki yo nsima ya kofuta.
+599|Kode ya kofungola
+600|Fungola
+601|Osengeli lisalisi to kode? Komelá APSA na WhatsApp.
+602|Komá na WhatsApp
+603|Aplikasyo ya APSA
+604|Abonema ezali kosala tii {d}.
+605|Nkolo: {n}
+606|Oyo ezali kode ya kofungola Kibo te. Talá soki okopi yango mobimba.
+607|Kode oyo ebongi te. Senga APSA kode ya sika.
+608|Kode oyo esilaki na {d}.
+609|Abonema efungwami tii {d}. Matondo!
+610|Navigatere oyo ekoki kotala kode te. Fungolá Kibo na adresi na yango ya https.
+611|Komá nkombo ya nkolo ya abonema.
+612|Komá nimero ya mobile money.
+613|Tozali kotinda bosenga…
+614|Lokasa ya kofuta ezali kofungwama. Zongá awa soki osili kofuta.
+615|Ndimá kofuta na telefone na yo na kode ya sekele ya mobile money. Kibo ezali kozela ndimisa…
+616|Kofuta ekoki kobanda te: {e}
+617|Kofuta elongi te. Okoki komeka lisusu.
+618|Kofuta na Internet efungwami naino te. Komelá APSA na WhatsApp mpo ozwa kode.
+619|Kalati ya banki
+620|Sanza 1
+621|Mbote APSA, nasengi kode ya kofungola Kibo.
+622|Kofuta ezali kozela ndimisa…

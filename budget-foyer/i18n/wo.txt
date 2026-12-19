@@ -588,3 +588,36 @@
 587|Lim yu ñu waajal dañuy jóge ci budgetu weer, ñu méngale ko ak diir bi. Depaasu dëgg yi dañuy jóge ci téere bi.
 588|Fichier bi pare na.
 589|Imprime amul fii: génne ci PDF.
+590|Fey ci internet
+591|Mobile money walla kàrtu bànk. Abonmaa bi dina ubbeeku boppam bu feyum bi wóoree.
+592|Turu ki moom abonmaa bi
+593|Xeetu abonmaa
+594|Anam fey
+595|Nimeróo mobile money
+596|Fey léegi
+597|Am naa kodu ubbi
+598|Taafal fii kod bi nga jot ci APSA ginnaaw bi nga feyee.
+599|Kodu ubbi
+600|Ubbi
+601|Soxla nga ndimbal walla kod? Bindal APSA ci WhatsApp.
+602|Bind ci WhatsApp
+603|Aplikasioŋu APSA
+604|Abonmaa bi mu ngi dox ba {d}.
+605|Ki ko moom: {n}
+606|Lii du kodu ubbi Kibo. Seetal ndax fotokopi nga ko lépp.
+607|Kod bii baaxul. Laajal APSA kod bu bees.
+608|Kod bii jeex na ci {d}.
+609|Abonmaa bi ubbeeku na ba {d}. Jërëjëf!
+610|Navigatëer bii manul a seet kod bi. Ubbil Kibo ci adreesam bu https.
+611|Bindal turu ki moom abonmaa bi.
+612|Bindal nimeróo mobile money bi.
+613|Ñu ngi yónnee laaj bi…
+614|Xëtu fey bi mu ngi ubbeeku. Délusil fii boo feyee ba noppi.
+615|Wóorlul fey bi ci sa telefon ak sa kodu sekere mobile money. Kibo mu ngi xaar ñu wóor ko…
+616|Fey bi manul a tàmbali: {e}
+617|Fey bi antuwul. Man nga cee jéemaat.
+618|Fey ci internet ubbeegul. Bindal APSA ci WhatsApp ngir jot kod.
+619|Kàrtu bànk
+620|1 weer
+621|Salaam aleekum APSA, bëgg naa kodu ubbi ngir Kibo.
+622|Fey bi mu ngi xaar ñu wóor ko…

@@ -53,7 +53,7 @@ Les étapes, pour chaque prestataire :
 3. Copiez le lien de paiement dans `app/config.js` (`paiements.mobileMoney`, `paiements.carte` ou `paiements.paypal`).
 4. Changez `VERSION` dans `app/sw.js`, puis publiez.
 
-**À savoir :** un paiement web ne débloque pas encore l'application tout seul. Pour cela, il faut un petit serveur qui reçoit la confirmation du prestataire (webhook) et active le compte : Firebase, Supabase ou RevenueCat. En attendant, vous pouvez activer les abonnés à la main. C'est la prochaine étape technique à prévoir.
+**Paiement qui débloque l'application (fait, décembre 2026) :** sur le site APSA (`/kibo/`), l'onglet Abonnement de Kibo paie par le programme de paiement APSA (FlexPay : mobile money RDC et cartes ; Stripe : cartes). Dès que le paiement est confirmé, le programme renvoie un code signé par APSA et Kibo s'active tout seul. APSA peut aussi créer un code à la main dans `/apsa/gestion.html` après un paiement reçu autrement. Voir [ABONNEMENT-APSA.md](ABONNEMENT-APSA.md).
 
 ## 2. L'adresse e-mail professionnelle
 

@@ -588,3 +588,36 @@
 587|Adadin da aka tsara ya fito ne daga kasafin wata, an daidaita shi zuwa lokacin. Ainihin kashewa ya fito daga littafin kashewa.
 588|Fayil ya shirya.
 589|Ba za a iya bugawa a nan ba: fitar zuwa PDF.
+590|Biya ta intanet
+591|Kuɗin waya ko katin banki. Rajistar za ta kunna da kanta da zarar an tabbatar da biyan.
+592|Sunan mai rajista
+593|Tsari
+594|Hanyar biya
+595|Lambar kuɗin waya
+596|Biya yanzu
+597|Ina da lambar kunnawa
+598|Liƙa nan lambar da APSA ta aiko maka bayan biya.
+599|Lambar kunnawa
+600|Kunna
+601|Kana bukatar taimako ko lamba? Rubuta wa APSA a WhatsApp.
+602|Rubuta a WhatsApp
+603|Manhaja ta APSA
+604|Rajista tana aiki har zuwa {d}.
+605|Mai rajista: {n}
+606|Wannan ba lambar kunna Kibo ba ce. Duba ko an kwafe ta duka.
+607|Wannan lambar ba ta da inganci. Nemi sabuwar lamba daga APSA.
+608|Wannan lambar ta ƙare a ranar {d}.
+609|An kunna rajista har zuwa {d}. Na gode!
+610|Wannan burauza ba za ta iya duba lambar ba. Buɗe Kibo daga adireshinta na https.
+611|Rubuta sunan mai rajista.
+612|Rubuta lambar kuɗin waya.
+613|Ana aika buƙata…
+614|Shafin biya yana buɗewa. Dawo nan bayan ka biya.
+615|Tabbatar da biyan a wayarka da lambar sirrin kuɗin waya. Kibo tana jiran tabbaci…
+616|Biyan bai iya farawa ba: {e}
+617|Biyan bai yi nasara ba. Za ka iya sake gwadawa.
+618|Biya ta intanet ba ta buɗe ba tukuna. Rubuta wa APSA a WhatsApp don samun lamba.
+619|Katin banki
+620|Wata 1
+621|Sannu APSA, ina son lambar kunna Kibo.
+622|Biya yana jiran tabbaci…

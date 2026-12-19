@@ -588,3 +588,36 @@
 587|Geplande bedragen worden berekend uit het maandbudget en omgerekend naar de periode. Werkelijke uitgaven komen uit het journaal.
 588|Bestand klaar.
 589|Afdrukken is hier niet beschikbaar: exporteer naar PDF.
+590|Online betalen
+591|Mobiel geld of bankkaart. Het abonnement gaat vanzelf aan zodra de betaling is bevestigd.
+592|Naam van de houder
+593|Abonnement
+594|Betaalmiddel
+595|Nummer voor mobiel geld
+596|Nu betalen
+597|Ik heb een activeringscode
+598|Plak hier de code die u na de betaling van APSA hebt ontvangen.
+599|Activeringscode
+600|Activeren
+601|Hulp of een code nodig? Schrijf APSA op WhatsApp.
+602|Schrijven op WhatsApp
+603|Een app van APSA
+604|Abonnement actief tot {d}.
+605|Houder: {n}
+606|Dit is geen Kibo-activeringscode. Controleer of hij volledig is gekopieerd.
+607|Deze code is niet geldig. Vraag APSA om een nieuwe code.
+608|Deze code is verlopen op {d}.
+609|Abonnement geactiveerd tot {d}. Bedankt!
+610|Deze browser kan de code niet controleren. Open Kibo via het https-adres.
+611|Vul de naam van de houder in.
+612|Vul het nummer voor mobiel geld in.
+613|Aanvraag wordt verzonden…
+614|De betaalpagina gaat open. Kom hier terug zodra u hebt betaald.
+615|Bevestig de betaling op uw telefoon met uw pincode voor mobiel geld. Kibo wacht op de bevestiging…
+616|De betaling kon niet starten: {e}
+617|De betaling is niet gelukt. U kunt het opnieuw proberen.
+618|Online betalen is nog niet open. Schrijf APSA op WhatsApp om een code te krijgen.
+619|Bankkaart
+620|1 maand
+621|Hallo APSA, ik wil graag een activeringscode voor Kibo.
+622|Betaling wacht op bevestiging…

@@ -329,10 +329,13 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 #rpPrintBox{display:none}
 @media print{body.rp-printing>*{display:none!important}body.rp-printing>#rpPrintBox{display:block!important;color:#000;background:#fff}#rpPrintBox .rp th{background:#eee}@page{margin:14mm}}
 .hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
+.apsa-top{background:#fff;border-bottom:1px solid #d6d2cb;text-align:center;padding:6px 10px}.apsa-top img{height:46px;width:auto;display:inline-block;vertical-align:middle}
+#cIn{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;min-height:5em}.paystep{margin-top:14px}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
 </head>
 <body>
+<div class="apsa-top"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="170" height="65"></div>
 <header class="band brandbar">
 <div class="wrap">
 <h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small class="kibo-w kibo-bf">Budget du foyer</small></h1>
@@ -663,6 +666,28 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <p class="note" id="aMsg" aria-live="polite"></p>
 <p class="note">Résiliable à tout moment depuis Google Play ou l'App Store (Réglages, Abonnements). L'abonnement se renouvelle chaque mois sauf résiliation au moins 24 h avant la fin de la période.</p>
 </div>
+<div class="plan paystep" id="payW">
+<h3 style="margin:0">Payer en ligne</h3>
+<p class="note">Mobile money ou carte bancaire. L'abonnement s'active tout seul dès que le paiement est confirmé.</p>
+<div id="payOn" hidden>
+<div class="fields">
+<label>Nom du titulaire <input id="pNom" maxlength="100" autocomplete="name"></label>
+<label>Formule <select id="pF"></select></label>
+<label>Moyen de paiement <select id="pM"></select></label>
+<label id="pTelL">Numéro mobile money <input id="pTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+</div>
+<div class="bar"><button id="pGo" type="button">Payer maintenant</button></div>
+</div>
+<p class="note" id="pMsg" aria-live="polite"></p>
+</div>
+<div class="plan paystep" id="codeW">
+<h3 style="margin:0">J'ai un code d'activation</h3>
+<p class="note">Collez ici le code reçu d'APSA après votre paiement.</p>
+<label class="wl">Code d'activation <textarea id="cIn" rows="3" spellcheck="false" autocapitalize="none" autocomplete="off"></textarea></label>
+<div class="bar"><button id="cGo" type="button">Activer</button></div>
+<p class="note" id="cMsg" aria-live="polite"></p>
+<p class="note" id="waW"><span>Besoin d'aide ou d'un code ? Écrivez à APSA sur WhatsApp.</span> <a id="waL" href="https://wa.me/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Écrire sur WhatsApp</a></p>
+</div>
 </div>
 <div class="panel">
 <h2>Installer l'application</h2>
@@ -677,7 +702,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 </div>
 </div>
 </section>
-<footer style="margin-top:28px"><a href="guide.html" id="guideLink" style="color:var(--ink);font-weight:700">Guide d'utilisation</a> · Repère utilisé : la règle 50/30/20 (besoins, envies, épargne). Mois moyen = 30,4 jours. Projections indicatives, sans garantie de rendement.</footer>
+<footer style="margin-top:28px"><p style="margin:0 0 6px"><span>Une application APSA</span> · Actions pour la Promotion de la Santé en Afrique</p><a href="guide.html" id="guideLink" style="color:var(--ink);font-weight:700">Guide d'utilisation</a> · Repère utilisé : la règle 50/30/20 (besoins, envies, épargne). Mois moyen = 30,4 jours. Projections indicatives, sans garantie de rendement.</footer>
 </div>
 </main>
 <dialog id="welcome"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Bienvenue sur Kibo</h2><p>Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.</p><label class="wl">Langue <select id="wLang"></select></label><label class="wl">Monnaie locale <select id="wCur"></select></label><p class="note" id="wDet"></p><div class="bar"><button id="wGo">Commencer</button></div></div></dialog>
@@ -1602,7 +1627,7 @@ const ABO={
   produit:'budget_foyer_mensuel',   // identifiant du produit d'abonnement dans Google Play Console et App Store Connect
   prixAffiche:(window.KIBO&&KIBO.prix)||'2,99 $',             // prix mensuel affiché tant que la boutique n'a pas donné le prix local
   essaiJours:30,                    // jours d'essai gratuit (30 jours)
-  lienWeb:(window.KIBO&&KIBO.paiements&&Object.values(KIBO.paiements).some(Boolean))?'../index.html#tarifs':'', // page de paiement du site (mobile money, carte, PayPal) si un lien est réglé dans config.js
+  // Paiement dans le navigateur : programme de paiement APSA (KIBO.api dans config.js), activation automatique par code signé
   validateur:''                     // URL de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; vide = vérification locale
 };
 const AK='budget-foyer-abo';
@@ -1610,17 +1635,18 @@ let A;try{A=JSON.parse(localStorage.getItem(AK))||{}}catch(e){A={}}
 if(!A.debut){A.debut=Date.now();try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}}
 const saveA=()=>{try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}};
 const jours=()=>Math.max(0,Math.ceil(ABO.essaiJours-(Date.now()-A.debut)/864e5));
-const actif=()=>!!(A.abonne&&(!A.expire||A.expire>Date.now()));
+const actif=()=>!!((A.abonne&&(!A.expire||A.expire>Date.now()))||(A.codeFin&&A.codeFin>Date.now()));
 const bloque=()=>!actif()&&jours()<=0;
 let prix=ABO.prixAffiche,store=null;
 const prixM=()=>prix+' '+T('/ mois');
 function rAbo(){
   const j=jours();
   $('aPrice').textContent=prixM();
-  if(actif()){$('aState').textContent=T('Abonnement actif');$('aState').className='state ok';$('aDetail').textContent=A.expire?T('Renouvellement le {d}.',{d:dfmt(new Date(A.expire))}):T('Merci pour votre soutien.');$('aBuy').hidden=true}
+  if(actif()){$('aState').textContent=T('Abonnement actif');$('aState').className='state ok';const parCode=A.codeFin&&A.codeFin>Date.now()&&!(A.abonne&&(!A.expire||A.expire>Date.now()));$('aDetail').textContent=parCode?T('Abonnement actif jusqu\'au {d}.',{d:dfmt(new Date(A.codeFin))})+(A.titulaire?' '+T('Titulaire : {n}',{n:A.titulaire}):''):A.expire?T('Renouvellement le {d}.',{d:dfmt(new Date(A.expire))}):T('Merci pour votre soutien.');$('aBuy').hidden=true}
   else if(j>0){$('aState').textContent=T(j>1?'Essai gratuit : {n} jours restants':'Essai gratuit : 1 jour restant',{n:j});$('aState').className='state';$('aDetail').textContent=T('Toutes les fonctions sont ouvertes pendant l\'essai.');$('aBuy').hidden=false}
   else{$('aState').textContent=T('Essai terminé');$('aState').className='state ko';$('aDetail').textContent=T('Vos données restent visibles ; l\'abonnement permet de continuer à les modifier.');$('aBuy').hidden=false}
   $('aTrial').textContent=ABO.essaiJours%7?T('{n} jours d\'essai gratuit, puis {p}.',{n:ABO.essaiJours,p:prixM()}):T('{n} semaines d\'essai gratuit, puis {p}.',{n:ABO.essaiJours/7,p:prixM()});
+  const wa=String((window.KIBO&&KIBO.apsa&&KIBO.apsa.whatsapp)||'').replace(/\D/g,'');$('waW').hidden=!wa;if(wa)$('waL').href='https://wa.me/'+wa+'?text='+encodeURIComponent(T('Bonjour APSA, je souhaite un code d\'activation pour Kibo.'));
   const b=!actif()&&j<=7;$('banner').hidden=!b;
   if(b)$('bannerT').textContent=j>0?T(j>1?'Essai gratuit : plus que {n} jours.':'Essai gratuit : plus qu\'1 jour.',{n:j}):T('Essai gratuit terminé : vos données sont en lecture seule.');
 }
@@ -1650,10 +1676,98 @@ function initStore(){
 $('aBuy').onclick=async()=>{
   $('aMsg').textContent='';
   if(store){const p=store.get(ABO.produit);const o=p&&p.getOffer();if(!o){$('aMsg').textContent=T('Produit introuvable dans la boutique. Vérifiez la connexion et réessayez.');return}const err=await o.order();if(err)$('aMsg').textContent=T('Achat non abouti : {e}.',{e:err.message||T('annulé')});return}
-  if(ABO.lienWeb){const a=document.createElement('a');a.href=ABO.lienWeb;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();$('aMsg').textContent=T('La page de paiement s\'ouvre dans un nouvel onglet.');return}
+  if(!window.Capacitor){$('payW').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const x=$('payOn').hidden?$('cIn'):$('pNom');try{x.focus({preventScroll:true})}catch(e){}},400);return}
   $('aMsg').textContent=T('L\'abonnement se prend dans l\'application installée depuis Google Play ou l\'App Store.');
 };
 $('aRestore').onclick=async()=>{if(store){await store.restorePurchases();$('aMsg').textContent=T('Vérification faite auprès de la boutique.');rAbo()}else $('aMsg').textContent=T('La restauration se fait depuis l\'application installée via Google Play ou l\'App Store.')};
+
+/* ---- paiement en ligne et codes d'activation APSA ----
+   Le paiement passe par le programme de paiement du site APSA (KIBO.api dans config.js).
+   Une fois le paiement confirmé, ce programme renvoie un code signé par APSA : Kibo le vérifie
+   avec la clé publique (KIBO.clePublique) et s'active tout seul, même sans internet ensuite.
+   Le même code peut être envoyé à la main par APSA (WhatsApp) et collé dans « J'ai un code d'activation ». */
+const KC=window.KIBO||{};
+const API=String(KC.api||'');
+const FORM=Array.isArray(KC.formules)&&KC.formules.length?KC.formules:[{nom:'1 mois',prix:2.99}];
+const MOBI=['airtel','mpesa','orange','afrimoney'];
+const MLAB={airtel:'Airtel Money',mpesa:'M-Pesa',orange:'Orange Money',afrimoney:'Afrimoney',visa:'Visa',mastercard:'Mastercard'};
+const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return Uint8Array.from(atob(t),c=>c.charCodeAt(0))};
+async function lireCode(code){
+  code=String(code||'').replace(/\s+/g,'');
+  const m=/^KB1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(code);
+  if(!m)throw T("Ce code n'est pas un code d'activation Kibo. Vérifiez qu'il est copié en entier.");
+  if(!(window.crypto&&crypto.subtle)||!KC.clePublique)throw T("Ce navigateur ne peut pas vérifier le code. Ouvrez Kibo depuis son adresse https.");
+  let p=null;
+  try{const k=await crypto.subtle.importKey('jwk',KC.clePublique,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64d(m[2]),new TextEncoder().encode(m[1])))p=JSON.parse(new TextDecoder().decode(b64d(m[1])))}catch(e){p=null}
+  if(!p||p.a!=='kibo'||!/^\d{4}-\d{2}-\d{2}$/.test(p.d||''))throw T("Ce code n'est pas valide. Demandez un nouveau code à APSA.");
+  return {code,p,fin:new Date(p.d+'T23:59:59').getTime()};
+}
+async function activer(code){
+  const r=await lireCode(code);
+  if(r.fin<Date.now())throw T('Ce code a expiré le {d}.',{d:dfmt(new Date(r.fin))});
+  if(!(A.codeFin>r.fin)){A.code=r.code;A.codeFin=r.fin;A.titulaire=String(r.p.c||'').slice(0,100)}
+  saveA();rAbo();return Math.max(A.codeFin,r.fin);
+}
+// Au démarrage : le code enregistré est revérifié (une date modifiée à la main n'est pas acceptée).
+if(A.code)lireCode(A.code).then(r=>{A.codeFin=r.fin;saveA();rAbo()}).catch(()=>{delete A.code;delete A.codeFin;saveA();rAbo()});
+else if(A.codeFin){delete A.codeFin;saveA()}
+const pMsg=t=>{$('pMsg').textContent=t||''};
+$('cGo').onclick=async()=>{
+  const v=$('cIn').value;$('cMsg').textContent='';
+  if(!v.trim()){$('cIn').focus();return}
+  try{const fin=await activer(v);$('cMsg').textContent=T('Abonnement activé jusqu\'au {d}. Merci !',{d:dfmt(new Date(fin))});$('cIn').value=''}
+  catch(e){$('cMsg').textContent=String(e&&e.message||e)}
+};
+function sansPaiement(){$('payOn').hidden=true;pMsg(T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."))}
+function remplirPaiement(moyens){
+  $('pF').innerHTML=FORM.map((f,i)=>{let px;try{px=Number(f.prix).toLocaleString(NUMLOC(),{style:'currency',currency:'USD'})}catch(e){px=f.prix+' $'}return `<option value="${i}">${esc(T(f.nom))} · ${esc(px)}</option>`}).join('');
+  $('pM').innerHTML=moyens.map(m=>`<option value="${esc(m)}">${esc(m==='stripe'?T('Carte bancaire'):(MLAB[m]||m))}</option>`).join('');
+  const tel=()=>{$('pTelL').hidden=!MOBI.includes($('pM').value)};$('pM').onchange=tel;tel();
+  if(!$('pNom').value&&A.titulaire)$('pNom').value=A.titulaire;
+  $('payOn').hidden=false;
+}
+let MOY=null,tSuivi=0;
+async function initPaiement(){
+  if(window.Capacitor){$('payW').hidden=true;return} // dans l'application des boutiques, l'abonnement passe par Google Play ou l'App Store
+  if(!API||!/^https?:$/.test(location.protocol)){sansPaiement();return}
+  try{const r=await fetch(API+'moyens',{cache:'no-store'});const j=await r.json();MOY=Array.isArray(j.moyens)?j.moyens.filter(m=>MOBI.includes(m)||m==='visa'||m==='mastercard'||m==='stripe'):[]}catch(e){MOY=[]}
+  if(!MOY.length){sansPaiement();return}
+  remplirPaiement(MOY);if(!A.attente)pMsg('');
+}
+async function suivre(){
+  clearTimeout(tSuivi);const a=A.attente;if(!a||!API)return;
+  if(Date.now()-a.t>36e5){delete A.attente;saveA();pMsg('');return}
+  try{
+    const r=await fetch(API+'statut/'+encodeURIComponent(a.ref),{cache:'no-store'});const j=await r.json().catch(()=>({}));
+    if(j.statut==='paye'&&j.code){delete A.attente;saveA();try{const fin=await activer(j.code);pMsg(T('Abonnement activé jusqu\'au {d}. Merci !',{d:dfmt(new Date(fin))}))}catch(e){pMsg(String(e&&e.message||e))}return}
+    if(j.statut==='echec'||r.status===404){delete A.attente;saveA();pMsg(T("Le paiement n'a pas abouti. Vous pouvez réessayer."));return}
+  }catch(e){}
+  tSuivi=setTimeout(suivre,document.hidden?15000:4000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A.attente)suivre()});
+$('pGo').onclick=async()=>{
+  const nom=$('pNom').value.trim(),m=$('pM').value,tel=$('pTel').value.trim(),f=+$('pF').value||0;
+  if(!nom){pMsg(T('Indiquez le nom du titulaire.'));$('pNom').focus();return}
+  const mobile=MOBI.includes(m);
+  if(mobile&&!tel){pMsg(T('Indiquez le numéro mobile money.'));$('pTel').focus();return}
+  // fenêtre ouverte tout de suite (sinon le navigateur la bloque) ; elle reçoit la page de paiement par carte
+  let w=null;if(!mobile){try{w=window.open('about:blank','_blank');if(w)w.opener=null}catch(e){w=null}}
+  $('pGo').disabled=true;pMsg(T('Envoi de la demande…'));
+  try{
+    const r=await fetch(API+'payer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'kibo',formule:f,moyen:m,structure:nom,nom,telephone:tel})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ref)throw new Error(j.erreur||('HTTP '+r.status));
+    A.attente={ref:j.ref,t:Date.now()};A.titulaire=nom;saveA();
+    if(j.url){if(w)w.location.href=j.url;else location.href=j.url;pMsg(T("La page de paiement s'ouvre. Revenez ici une fois le paiement fait."))}
+    else{if(w)w.close();pMsg(T('Confirmez le paiement sur votre téléphone avec votre code secret mobile money. Kibo attend la confirmation…'))}
+    suivre();
+  }catch(e){if(w)w.close();pMsg(T("Le paiement n'a pas pu démarrer : {e}",{e:String(e&&e.message||e)}))}
+  finally{$('pGo').disabled=false}
+};
+{const q=/[?&]paiement=([0-9a-f-]{36})/.exec(location.search);if(q&&(!A.attente||A.attente.ref!==q[1])){A.attente={ref:q[1],t:Date.now()};saveA()}}
+initPaiement().then(()=>{if(A.attente){pMsg(T('Paiement en attente de confirmation…'));suivre()}});
+
 document.addEventListener('deviceready',initStore,false);
 if(!initStore())setTimeout(initStore,1500);
 rAbo();setInterval(rAbo,36e5);

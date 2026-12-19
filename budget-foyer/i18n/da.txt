@@ -588,3 +588,36 @@
 587|Planlagte beløb er beregnet ud fra månedsbudgettet og omregnet til perioden. Faktiske udgifter kommer fra journalen.
 588|Filen er klar.
 589|Udskrivning er ikke tilgængelig her: eksporter til PDF.
+590|Betal online
+591|Mobilpenge eller betalingskort. Abonnementet slår selv til, så snart betalingen er bekræftet.
+592|Indehaverens navn
+593|Plan
+594|Betalingsmåde
+595|Nummer til mobilpenge
+596|Betal nu
+597|Jeg har en aktiveringskode
+598|Indsæt koden, du fik fra APSA efter betalingen.
+599|Aktiveringskode
+600|Aktivér
+601|Brug for hjælp eller en kode? Skriv til APSA på WhatsApp.
+602|Skriv på WhatsApp
+603|En app fra APSA
+604|Abonnementet er aktivt til {d}.
+605|Indehaver: {n}
+606|Dette er ikke en aktiveringskode til Kibo. Tjek, at hele koden er kopieret.
+607|Koden er ikke gyldig. Bed APSA om en ny kode.
+608|Koden udløb den {d}.
+609|Abonnementet er aktiveret til {d}. Tak!
+610|Denne browser kan ikke kontrollere koden. Åbn Kibo fra dens https-adresse.
+611|Skriv indehaverens navn.
+612|Skriv nummeret til mobilpenge.
+613|Sender anmodningen…
+614|Betalingssiden åbner. Kom tilbage hertil, når du har betalt.
+615|Bekræft betalingen på telefonen med din pinkode til mobilpenge. Kibo venter på bekræftelsen…
+616|Betalingen kunne ikke starte: {e}
+617|Betalingen gik ikke igennem. Du kan prøve igen.
+618|Onlinebetaling er ikke åben endnu. Skriv til APSA på WhatsApp for at få en kode.
+619|Betalingskort
+620|1 måned
+621|Hej APSA, jeg vil gerne have en aktiveringskode til Kibo.
+622|Betalingen venter på bekræftelse…

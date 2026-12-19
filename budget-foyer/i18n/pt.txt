@@ -588,3 +588,36 @@
 587|Os valores previstos são calculados a partir do orçamento mensal, ajustados ao período. As despesas reais vêm do diário.
 588|Ficheiro pronto.
 589|A impressão não está disponível aqui: exporte para PDF.
+590|Pagar online
+591|Dinheiro móvel ou cartão bancário. A assinatura ativa-se sozinha assim que o pagamento é confirmado.
+592|Nome do titular
+593|Plano
+594|Meio de pagamento
+595|Número de dinheiro móvel
+596|Pagar agora
+597|Tenho um código de ativação
+598|Cole aqui o código recebido da APSA depois do pagamento.
+599|Código de ativação
+600|Ativar
+601|Precisa de ajuda ou de um código? Escreva à APSA no WhatsApp.
+602|Escrever no WhatsApp
+603|Uma aplicação da APSA
+604|Assinatura ativa até {d}.
+605|Titular: {n}
+606|Este não é um código de ativação do Kibo. Verifique se foi copiado por inteiro.
+607|Este código não é válido. Peça um novo código à APSA.
+608|Este código expirou em {d}.
+609|Assinatura ativada até {d}. Obrigado!
+610|Este navegador não consegue verificar o código. Abra o Kibo a partir do seu endereço https.
+611|Indique o nome do titular.
+612|Indique o número de dinheiro móvel.
+613|A enviar o pedido…
+614|A página de pagamento está a abrir. Volte aqui depois de pagar.
+615|Confirme o pagamento no telefone com o seu PIN de dinheiro móvel. O Kibo aguarda a confirmação…
+616|Não foi possível iniciar o pagamento: {e}
+617|O pagamento não foi concluído. Pode tentar de novo.
+618|O pagamento online ainda não está aberto. Escreva à APSA no WhatsApp para receber um código.
+619|Cartão bancário
+620|1 mês
+621|Olá APSA, gostaria de um código de ativação para o Kibo.
+622|Pagamento a aguardar confirmação…

@@ -60,6 +60,15 @@ NAVL = {'fr': 'Langue du guide', 'en': 'Guide language', 'es': 'Idioma de la gu�
         'rn': 'Ururimi rw’igitabu', 'ln': 'Monoko ya buku', 'ha': 'Harshen jagora', 'yo': 'Èdè ìtọ́sọ́nà', 'wo': 'Làkku gindikaay bi',
         'bm': 'Ladilikan kan', 'ff': 'Ɗemngal gollirɗe'}
 head = (here / '_head.html').read_text(encoding='utf-8')
+# En-tête APSA (éditeur de Kibo) : logo, coordonnées sous le logo, nom de l'application. Même bloc dans les PDF et Word (outils/guides_apsa.py).
+APSA_CONTACTS = ['WhatsApp / ☎ +243 999 870 833 · contact@apsasante.com', 'apsasante.jacquesdunia2015.workers.dev',
+                 'Avenue Mulige n° 29, Kasika, Karisimbi, Goma (Nord-Kivu), RDC']
+def nom_app(lang):
+    for line in (here.parent / 'i18n' / f'{lang}.txt').read_text(encoding='utf-8').splitlines():
+        if line.startswith('0|'):
+            return line[2:]
+    return 'Budget du foyer'
+head = head.replace('</style>', '.apsa{background:#fff;color:#142a22;border:1px solid #d6d2cb;border-radius:10px;padding:12px 14px;margin:0 0 20px;text-align:center}.apsa img{height:64px;width:auto;display:inline-block}.apsa p{margin:4px 0;font-size:14px;line-height:1.45}.apsa .app{font-weight:800;font-size:19px;color:#0a3161;margin-top:8px}\n</style>', 1)
 head = head.replace('.toc{', '.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}\n.toc{', 1)
 head = head.replace('@media print{.toc,.back{', '@media print{.toc,.back,.langs{', 1)
 head = head.replace('.langs{display:flex', 'nav.langs{display:flex', 1)
@@ -75,6 +84,10 @@ for lang, (name, out, pdf, desc) in GUIDES.items():
         for l, (n, o, _, _) in GUIDES.items()) + '</nav>\n'
     # après le lien « retour » : choix de la langue, puis le texte du guide (modifiable)
     body = body.replace('</p>\n', '</p>\n' + switch + '<div id="guideDoc">\n', 1) + '</div>\n'
+    apsa = ('<div class="apsa"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77">'
+            + '<p>' + '<br>'.join(html.escape(x) for x in APSA_CONTACTS) + '</p>'
+            + f'<p class="app">Kibo · {html.escape(nom_app(lang))}</p></div>\n')
+    body = apsa + body
     h = head.replace('<html lang="fr">', f'<html lang="{lang}"' + (' dir="rtl"' if lang in RTL else '') + '>', 1)
     h = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)}</title>', h, count=1)
     h = re.sub(r'(<meta name="claude:search" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h, count=1)

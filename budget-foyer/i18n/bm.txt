@@ -588,3 +588,36 @@
 587|Jate labɛnnenw bɛ bɔ kalo bolodacogo la, k'u bɛn waati ma. Musaka lakikaw bɛ bɔ Musaka gafe la.
 588|Fisiye labɛnnen don.
 589|Papiye kan sɛbɛnni tɛ se ka kɛ yan: a bɔ PDF la.
+590|Sara ɛntɛrinɛti kan
+591|Mobile money walima banki karti. Abonman bɛ yɛlɛ a yɛrɛ ma sara dafalen kɔfɛ.
+592|Abonman tigi tɔgɔ
+593|Abonman suguya
+594|Sarali cogoya
+595|Mobile money nimɔrɔ
+596|Sara sisan
+597|Daɲɛgafe kode bɛ n fɛ
+598|APSA ye kode min ci i ma sara kɔfɛ, o bila yan.
+599|Daɲɛgafe kode
+600|A yɛlɛ
+601|Dɛmɛ walima kode wajibiyalen bɛ i la wa? Sɛbɛn APSA ma WhatsApp kan.
+602|Sɛbɛn WhatsApp kan
+603|APSA ka porogaramu
+604|Abonman bɛ baara la fo {d}.
+605|A tigi: {n}
+606|Nin tɛ Kibo daɲɛgafe kode ye. A lajɛ ni a bɛɛ kopiyalen don.
+607|Nin kode man ɲi. Kode kura ɲini APSA fɛ.
+608|Nin kode waati banna {d}.
+609|Abonman yɛlɛla fo {d}. I ni ce!
+610|Nin navigatɛri tɛ se ka kode lajɛ. Kibo yɛlɛ a ka https adɛrɛsi fɛ.
+611|Abonman tigi tɔgɔ sɛbɛn.
+612|Mobile money nimɔrɔ sɛbɛn.
+613|Ɲininkali bɛ ci la…
+614|Sarali ɲɛ bɛ yɛlɛ. Segin yan ni i sarala.
+615|Sarali dafa i ka telefɔni kan ni i ka mobile money gundo kode ye. Kibo bɛ dafali makɔnɔ…
+616|Sarali ma se ka daminɛ: {e}
+617|Sarali ma ɲɛ. I bɛ se k'a lajɛ tugun.
+618|Ɛntɛrinɛti sarali ma yɛlɛ fɔlɔ. Sɛbɛn APSA ma WhatsApp kan walasa ka kode sɔrɔ.
+619|Banki karti
+620|Kalo 1
+621|I ni ce APSA, n b'a fɛ ka Kibo daɲɛgafe kode sɔrɔ.
+622|Sarali bɛ dafali makɔnɔ…

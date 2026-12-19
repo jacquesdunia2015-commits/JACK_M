@@ -32,6 +32,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .stripe{height:5px;background:var(--world)}
+.apsa-top{background:#fff;border-bottom:1px solid #d6d2cb;text-align:center;padding:6px 10px}.apsa-top img{height:46px;width:auto;display:inline-block;vertical-align:middle}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:14px;height:66px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--ink)}
@@ -173,6 +174,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </style>
 </head>
 <body>
+<div class="apsa-top"><img src="app/logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="170" height="65"></div>
 <div class="stripe"></div>
 <header><div class="wrap">
 <a class="logo" href="#top"><span class="logo3d" aria-hidden="true"><img src="app/icons/icon.svg" alt=""></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span></a>
@@ -282,6 +284,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <div style="display:flex;gap:12px;align-items:center"><select id="lang2" data-ka="lang"></select><a href="app/" data-k="open"></a></div>
 </div></footer>
 
+<script>{const q=/[?&]paiement=([0-9a-f-]{36})/.exec(location.search);if(q)location.replace('app/?paiement='+q[1]+'#compte')}</script>
 <script src="app/config.js"></script>
 <script src="site-i18n.js"></script>
 <script src="site-i18n2.js"></script>
@@ -414,6 +417,7 @@ $('prix').textContent=K.prix||'2,99 $';
 if(K.apk)$('apk').href=K.apk;else $('apk').hidden=true;
 const PAY=Object.entries(K.paiements||{}).filter(([k,v])=>v);
 if(PAY.length){$('buy').hidden=true;$('buyN').hidden=true;$('pays').hidden=false;$('pays').innerHTML=PAY.map(([k,v])=>`<a class="btn ${k==='mobileMoney'?'gold':k==='carte'?'':'line'}" href="${esc(v)}" target="_blank" rel="noopener">${{mobileMoney:'MTN MoMo · Airtel Money · M-Pesa',carte:'Visa · Mastercard · Apple Pay',paypal:'PayPal'}[k]}</a>`).join('')}else $('buy').href='app/#compte';
+if(K.api)$('buyN').hidden=true; // paiement en ligne et codes APSA dans l'application (onglet Abonnement)
 if(K.email){$('cMail').hidden=false;$('cMailA').href='mailto:'+K.email;$('cMailA').textContent=K.email}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
 $('nav').onclick=e=>{if(e.target.tagName==='A')$('nav').classList.remove('open')};

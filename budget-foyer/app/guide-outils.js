@@ -57,7 +57,7 @@ const B=(txt,cls,fn,lab)=>{const b=document.createElement('button');b.type='butt
 const say=m=>{note.textContent=m};
 B('🖨 '+t[0],'main',()=>{if(doc.isContentEditable)stopEdit();try{window.print()}catch(e){}});
 const eb=B('✎ '+t[1],'',()=>doc.isContentEditable?stopEdit():startEdit());eb.setAttribute('aria-pressed','false');
-B('⬇ '+t[3],'',()=>save(docx(),fileName()));
+B('⬇ '+t[3],'',async()=>save(await docx(),fileName()));
 const rb=B('↺ '+t[4],'',()=>{put(KEY,null);doc.innerHTML=orig;rb.hidden=true;stopEdit();say(t[10])});
 B('A−','',()=>size(-1),t[5]);B('A+','',()=>size(1),t[6]);
 doc.before(bar,note);
@@ -82,14 +82,14 @@ async function save(blob,name){const dl=await Promise.race([DLQ,new Promise(r=>s
 // Word : vrai .docx (zip sans compression) construit à partir du texte affiché, modifications comprises
 const CRC=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}return u=>{let c=~0;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (~c)>>>0}})();
 function zip(files){const enc=new TextEncoder(),out=[],cd=[];let off=0;const le=(n,b)=>{const a=new Uint8Array(b);for(let i=0;i<b;i++)a[i]=(n>>>(8*i))&255;return a};
-  for(const [name,txt] of files){const nm=enc.encode(name),d=enc.encode(txt),crc=CRC(d);
+  for(const [name,txt] of files){const nm=enc.encode(name),d=typeof txt==='string'?enc.encode(txt):txt,crc=CRC(d);
     const h=[le(0x04034b50,4),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(d.length,4),le(d.length,4),le(nm.length,2),le(0,2),nm];
     cd.push([le(0x02014b50,4),le(20,2),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0x21,2),le(crc,4),le(d.length,4),le(d.length,4),le(nm.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(off,4),nm]);
     for(const p of [...h,d]){out.push(p);off+=p.length}}
   let cs=0;for(const r of cd)for(const p of r){out.push(p);cs+=p.length}
   out.push(le(0x06054b50,4),le(0,2),le(0,2),le(files.length,2),le(files.length,2),le(cs,4),le(off,4),le(0,2));
   return new Blob(out,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
-function docx(){const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+async function docx(){const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const R=rtl?'<w:rtl/>':'',bi=rtl?'<w:bidi/>':'';
   // morceaux de texte d'un élément, gras conservé
   const runs=(el,o)=>{const out=[];const walk=(n,b)=>{for(const c of n.childNodes){if(c.nodeType===3){const s=c.nodeValue.replace(/\s+/g,' ');if(s)out.push([s,b])}else if(c.nodeType===1){if(c.matches('ol,ul'))continue;walk(c,b||/^(B|STRONG|H\d)$/.test(c.tagName))}}};walk(el,!!o.b);
@@ -107,17 +107,25 @@ function docx(){const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').
     else if(el.classList.contains('box'))b+=P(el,{box:1,bf:120,af:160});
     else if(g==='P'||g==='LI')b+=P(el);
     else if(el.children.length)walk(el);else if(el.textContent.trim())b+=P(el)}};
+  // en-tête APSA : logo, coordonnées sous le logo, nom de l'application
+  let logo=null,hd='';const ap=document.querySelector('.apsa');
+  if(ap){try{const r=await fetch(ap.querySelector('img').getAttribute('src'));if(r.ok)logo=new Uint8Array(await r.arrayBuffer())}catch(e){logo=null}
+    const C=(txt,o={})=>`<w:p><w:pPr>${bi}<w:jc w:val="center"/><w:spacing w:before="0" w:after="${o.af||40}"/></w:pPr><w:r><w:rPr>${o.b?'<w:b/><w:bCs/>':''}<w:color w:val="${o.c||'142A22'}"/><w:sz w:val="${o.sz||18}"/><w:szCs w:val="${o.sz||18}"/>${R}</w:rPr><w:t xml:space="preserve">${x(txt)}</w:t></w:r></w:p>`;
+    if(logo){const W=1800000,H=Math.round(W*245/640);hd+=`<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="80"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${W}" cy="${H}"/><wp:docPr id="1" name="Logo APSA" descr="APSA, Actions pour la Promotion de la Santé en Afrique"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo-apsa.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
+    const ps=ap.querySelectorAll('p');if(ps[0])for(const l of ps[0].innerHTML.split(/<br\s*\/?>/i)){const d=document.createElement('div');d.innerHTML=l;if(d.textContent.trim())hd+=C(d.textContent.trim())}
+    if(ps[1])hd+=C(ps[1].textContent.trim(),{b:1,sz:30,c:'0A3161',af:240})}
+  b=hd;
   walk(doc);
   const lg=x(document.documentElement.lang||'fr');
-  const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>${bi}</w:sectPr></w:body></w:document>`;
+  const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>${bi}</w:sectPr></w:body></w:document>`;
   const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial" w:eastAsia="Microsoft YaHei"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="${lg}" w:bidi="${rtl?lg:'ar-SA'}"/></w:rPr></w:rPrDefault></w:docDefaults>`+
     `<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>`+
     `<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/></w:style>`+
     `<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="0"/></w:pPr></w:style>`+
     `<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>`;
-  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
     ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-    ['word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-    ['word/document.xml',docXml],['word/styles.xml',sty]])}
+    ['word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+(logo?'<Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo-apsa.png"/>':'')+'</Relationships>'],
+    ['word/document.xml',docXml],['word/styles.xml',sty],...(logo?[['word/media/logo-apsa.png',logo]]:[])])}
 window.kiboGuideDocx=docx;
 })();

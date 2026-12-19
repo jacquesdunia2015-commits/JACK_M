@@ -588,3 +588,36 @@
 587|Amafaranga ateganijwe aharurwa ahereye ku ngengo y'imari y'ukwezi, agahuzwa n'igihe. Ayakoreshejwe koko ava mu ikayi.
 588|Idosiye iriteguye.
 589|Gusohora ntibishoboka ng'aha: rungika muri PDF.
+590|Kuriha kuri interineti
+591|Mobile money canke ikarata ya banki. Ifatabuguzi riraca rikora iyo kuriha vyemejwe.
+592|Izina rya nyene ifatabuguzi
+593|Ifatabuguzi
+594|Uburyo bwo kuriha
+595|Inomero ya mobile money
+596|Riha ubu
+597|Mfise kode yo gufungura
+598|Shira ng'aha kode warungitsweko na APSA umaze kuriha.
+599|Kode yo gufungura
+600|Fungura
+601|Ukeneye imfashanyo canke kode? Andikira APSA kuri WhatsApp.
+602|Andika kuri WhatsApp
+603|Porogarama ya APSA
+604|Ifatabuguzi rirakora gushika ku wa {d}.
+605|Nyene ifatabuguzi: {n}
+606|Iyi si kode yo gufungura Kibo. Raba ko yakopowe yose.
+607|Iyi kode ntiyemewe. Saba APSA iyindi kode.
+608|Iyi kode yarangiye ku wa {d}.
+609|Ifatabuguzi ryafunguwe gushika ku wa {d}. Murakoze!
+610|Iyi mushakisha ntishobora gusuzuma kode. Fungura Kibo uciye kuri aderesi yayo ya https.
+611|Andika izina rya nyene ifatabuguzi.
+612|Andika inomero ya mobile money.
+613|Gusaba biriko birarungikwa…
+614|Urupapuro rwo kuriha ruriko rurafunguka. Garuka ng'aha umaze kuriha.
+615|Emeza kuriha kuri terefone yawe ukoresheje inomero y'ibanga ya mobile money. Kibo iriko irarindiriye kwemezwa…
+616|Kuriha ntibyashoboye gutangura: {e}
+617|Kuriha ntibyagenze neza. Urashobora gusubira kugerageza.
+618|Kuriha kuri interineti ntibiraratangura. Andikira APSA kuri WhatsApp kugira uronke kode.
+619|Ikarata ya banki
+620|Ukwezi 1
+621|Amahoro APSA, ndasaba kode yo gufungura Kibo.
+622|Kuriha biriko birarindiriye kwemezwa…

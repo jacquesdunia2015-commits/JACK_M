@@ -46,7 +46,7 @@ Ouvrez `app/index.html` et cherchez `const ABO=`. Vous pouvez modifier :
 | `produit` | identifiant du produit d'abonnement, **identique** dans Google Play Console et App Store Connect | `budget_foyer_mensuel` |
 | `prixAffiche` | prix affiché avant que la boutique donne le prix local | `2,99 $ / mois` |
 | `essaiJours` | durée de l'essai gratuit, en jours | `30` (30 jours) |
-| `lienWeb` | lien de paiement pour la version navigateur (par exemple un lien de paiement Stripe ou Flutterwave) ; vide = abonnement uniquement via les boutiques | vide |
+| (navigateur) | paiement en ligne APSA et codes d'activation : réglages `api`, `formules`, `clePublique` dans `app/config.js` (voir ABONNEMENT-APSA.md) | `../api/` |
 | `validateur` | adresse de vérification des reçus (RevenueCat, iaptic ou votre serveur) ; fortement conseillé en production | vide |
 
 Fonctionnement :

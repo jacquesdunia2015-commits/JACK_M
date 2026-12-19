@@ -588,3 +588,36 @@
 587|Kiasi kilichopangwa kinatokana na bajeti ya mwezi, kikilinganishwa na kipindi. Matumizi halisi yanatoka kwenye daftari.
 588|Faili iko tayari.
 589|Uchapishaji haupatikani hapa: hamisha kwa PDF.
+590|Lipa mtandaoni
+591|Pesa kwa simu au kadi ya benki. Usajili unawashwa wenyewe mara malipo yanapothibitishwa.
+592|Jina la mwenye usajili
+593|Kifurushi
+594|Njia ya malipo
+595|Namba ya pesa kwa simu
+596|Lipa sasa
+597|Nina msimbo wa kuwezesha
+598|Bandika hapa msimbo uliopokea kutoka APSA baada ya kulipa.
+599|Msimbo wa kuwezesha
+600|Wezesha
+601|Unahitaji msaada au msimbo? Mwandikie APSA kwenye WhatsApp.
+602|Andika kwenye WhatsApp
+603|Programu ya APSA
+604|Usajili uko hai hadi {d}.
+605|Mwenye usajili: {n}
+606|Huu si msimbo wa kuwezesha Kibo. Hakikisha umenakiliwa wote.
+607|Msimbo huu si halali. Omba msimbo mpya kwa APSA.
+608|Msimbo huu uliisha muda tarehe {d}.
+609|Usajili umewezeshwa hadi {d}. Asante!
+610|Kivinjari hiki hakiwezi kukagua msimbo. Fungua Kibo kupitia anwani yake ya https.
+611|Andika jina la mwenye usajili.
+612|Andika namba ya pesa kwa simu.
+613|Ombi linatumwa…
+614|Ukurasa wa malipo unafunguka. Rudi hapa ukimaliza kulipa.
+615|Thibitisha malipo kwenye simu yako kwa PIN ya pesa kwa simu. Kibo inasubiri uthibitisho…
+616|Malipo hayakuweza kuanza: {e}
+617|Malipo hayakufanikiwa. Unaweza kujaribu tena.
+618|Malipo ya mtandaoni bado hayajafunguliwa. Mwandikie APSA kwenye WhatsApp ili upate msimbo.
+619|Kadi ya benki
+620|Mwezi 1
+621|Habari APSA, naomba msimbo wa kuwezesha Kibo.
+622|Malipo yanasubiri uthibitisho…
