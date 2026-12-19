@@ -9,6 +9,7 @@
  *   GET  …/api/journal         liste des ventes en CSV, pour la comptabilité (mot de passe administrateur)
  *   POST …/api/demande         demande d'adhésion ou de documents envoyée par le site
  *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
+ *   POST …/api/code            code d'activation créé à la main après un paiement reçu hors du site (mot de passe administrateur)
  *
  * Aucun numéro de carte ni code secret ne passe ici. Un moyen de paiement n'apparaît sur le site
  * que si ses clés sont enregistrées. Les clés sont des « secrets » Cloudflare, jamais dans ce fichier. */
@@ -22,6 +23,11 @@ const APPS = {
   stock: {
     nom: "APSA Clinique", prefixe: "SC1", lancement: { formule: 0, prix: 5, fois: 6 },
     formules: [["1 mois", 31, 10], ["3 mois", 92, 27], ["6 mois", 183, 48], ["12 mois", 366, 84], ["2 ans", 731, 156], ["4 ans", 1461, 288], ["5 ans", 1826, 300]],
+  },
+  /* Kibo, budget du foyer (application installée depuis /kibo/app/). Même ordre que formules dans kibo/app/config.js. */
+  kibo: {
+    nom: "Kibo, budget du foyer", prefixe: "KB1",
+    formules: [["1 mois", 31, 2.99]],
   },
 };
 const MOBILE = ["airtel", "mpesa", "orange", "afrimoney"], CARTE = ["visa", "mastercard"];
@@ -113,13 +119,18 @@ export class Caisse extends DurableObject {
   }
   bloque(cle) { return this.un("SELECT count(*) n FROM essais WHERE cle=? AND t>?", cle, Date.now() - 600e3).n >= 10; }
   creer(v) {                                                                                      // fixe le prix et enregistre la commande
-    const a = APPS[v.app], [formule, jours, plein] = a.formules[v.idx], L = a.lancement;
+    const a = APPS[v.app], [formule, jours, plein] = a.formules[v.idx], L = a.lancement || { formule: -1, prix: plein, fois: 0 };
     const deja = this.un("SELECT count(*) n FROM ventes WHERE app=? AND cle=? AND idx=? AND statut='paye'", v.app, v.cle, L.formule).n;
     const montant = v.idx === L.formule && deja < L.fois ? L.prix : plein, ref = crypto.randomUUID();
     this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, montant, v.moyen);
     return this.lire(ref);
   }
   lire(ref) { return this.un("SELECT * FROM ventes WHERE ref=?", ref) || null; }
+  manuel(v) {                                                                                     // paiement reçu à la main (Mobile Money, espèces) : vente notée puis code
+    const [formule, jours] = APPS[v.app].formules[v.idx], ref = crypto.randomUUID();
+    this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen,prestataire,idExterne) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, v.montant, v.moyen, "manuel", v.reference);
+    return this.accorder(ref);
+  }
   parExterne(id) { return this.un("SELECT * FROM ventes WHERE idExterne=? AND idExterne<>''", id) || null; }
   relier(ref, x) { this.sql.exec("UPDATE ventes SET prestataire=?, idExterne=? WHERE ref=?", x.prestataire, x.idExterne, ref); }
   etat(ref, s) { this.sql.exec("UPDATE ventes SET statut=? WHERE ref=? AND statut<>'paye'", s, ref); }
@@ -137,7 +148,7 @@ export class Caisse extends DurableObject {
       v = this.lire(ref);
     }
     if (!v.code) {
-      const code = await signerCode(this.env, APPS[v.app].prefixe, { v: 1, c: v.structure, d: v.fin, f: v.formule, e: v.paye.slice(0, 10), i: ref.replace(/-/g, "").slice(0, 8) });
+      const code = await signerCode(this.env, APPS[v.app].prefixe, { v: 1, a: v.app, c: v.structure, d: v.fin, f: v.formule, e: v.paye.slice(0, 10), i: ref.replace(/-/g, "").slice(0, 8) });
       if (!this.lire(ref).code) this.sql.exec("UPDATE ventes SET code=? WHERE ref=?", code, ref);
       v = this.lire(ref);
     }
@@ -178,11 +189,23 @@ async function refus(env, caisse, req) {                                        
 export default {
   async fetch(req, env) {
     const partage = await routePartage(req, env); if (partage) return partage;
-    const url = new URL(req.url), m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
+    const url = new URL(req.url), m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
     if (!m) return env.ASSETS.fetch(req);
     const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
     try {
       if (quoi === "moyens" && req.method === "GET") return rep({ moyens: moyens(env), demandes: true });
+      if (quoi === "applications" && req.method === "GET") return rep({ applications: Object.entries(APPS).map(([id, a]) => ({ id, nom: a.nom, formules: a.formules.map(([nom, jours, prix]) => ({ nom, jours, prix })) })), signature: !!env.CLE_PRIVEE_JWK });
+      if (quoi === "code" && req.method === "POST") {                                              // l'administrateur crée un code après un paiement reçu hors du site
+        const non = await refus(env, caisse, req); if (non) return non;
+        if (!env.CLE_PRIVEE_JWK) return rep({ erreur: "La clé privée APSA (CLE_PRIVEE_JWK) n’est pas enregistrée dans Cloudflare." }, 503);
+        let b; try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+        const a = Object.hasOwn(APPS, b.app) ? APPS[b.app] : null, idx = b.formule, structure = propre(b.structure, 120);
+        if (!a || !Number.isInteger(idx) || !a.formules[idx]) return rep({ erreur: "Choisissez l’application et la formule." }, 400);
+        if (!structure) return rep({ erreur: "Indiquez le nom du client (structure ou titulaire)." }, 400);
+        const montant = Number(b.montant), mt = Number.isFinite(montant) && montant >= 0 ? Math.round(montant * 100) / 100 : a.formules[idx][2];
+        const v = await caisse.manuel({ app: b.app, idx, structure, cle: nomNormal(structure), nom: propre(b.nom, 100) || structure, telephone: propre(b.telephone, 30), montant: mt, moyen: propre(b.moyen, 30) || "manuel", reference: propre(b.reference, 80) });
+        return rep({ code: v.code, fin: v.fin, recu: v.recu, formule: v.formule, montant: v.montant, application: a.nom, structure: v.structure });
+      }
       if (quoi === "payer" && req.method === "POST") {
         if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
         const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
