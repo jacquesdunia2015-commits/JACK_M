@@ -201,7 +201,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. En cas de problème",
+    "t": "20. Caisse, factures et assurances",
+    "e": [
+     "Touchez l'onglet « Caisse », puis « 💰 Nouvelle vente ». Écrivez le nom du patient ou du client.",
+     "Ajoutez les produits : choisissez-les dans la liste ou touchez « 📷 Scanner un produit vendu ». L'application prend d'abord les lots qui expirent le plus tôt.",
+     "Si le patient a une assurance ou une mutuelle, choisissez-la. L'application calcule la part de l'assurance et la part du patient.",
+     "Choisissez le mode de paiement, écrivez le montant reçu, puis touchez « 💰 Encaisser et faire le reçu ». La monnaie à rendre s'affiche.",
+     "La facture porte le nom et le logo de l'établissement, son numéro, la date et l'heure exacte. Imprimez-la, téléchargez-la en PDF ou envoyez-la par « 💬 WhatsApp ».",
+     "Chaque sortie vendue ou donnée à un service a aussi sa facture : dans « Sorties », touchez « Facture » sur la ligne.",
+     "Pour changer l'en-tête des factures (nom, adresse, téléphone), allez dans « Réglages & sauvegarde », partie « En-tête des factures ».",
+     "Dans « 🛡 Assurances », ajoutez vos assurances et mutuelles. Le « Relevé » montre ce que chacune doit encore : envoyez-le, puis touchez « ✓ Marquer comme payé » quand elle a payé.",
+     "Chaque action garde sa date et son heure exacte (heure, minute, seconde), prises sur l'horloge du téléphone. Elles sont écrites sur tous les documents imprimés ou exportés."
+    ]
+   },
+   {
+    "t": "21. En cas de problème",
     "e": [
      "Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.",
      "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.",
@@ -409,7 +423,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. If there is a problem",
+    "t": "20. Cash desk, invoices and insurance",
+    "e": [
+     "Tap the “Cash desk” tab, then “💰 New sale”. Write the patient's or customer's name.",
+     "Add the products: pick them from the list or tap “📷 Scan a product sold”. The app uses the lots that expire soonest first.",
+     "If the patient has insurance or a health mutual, choose it. The app works out the insurer's share and the patient's share.",
+     "Choose the payment method, write the amount received, then tap “💰 Take payment and make the receipt”. The change to give back is shown.",
+     "The invoice shows the facility's name and logo, its number, the date and the exact time. Print it, download it as PDF or send it by “💬 WhatsApp”.",
+     "Every exit sold or given to a ward also has its invoice: in “Stock out”, tap “Invoice” on the row.",
+     "To change the invoice header (name, address, phone), go to “Settings & backup”, part “Invoice header”.",
+     "In “🛡 Insurers”, add your insurers and health mutuals. The “Statement” shows what each one still owes: send it, then tap “✓ Mark as paid” once it has paid.",
+     "Every action keeps its date and exact time (hour, minute, second), taken from the phone's clock. They are written on every printed or exported document."
+    ]
+   },
+   {
+    "t": "21. If there is a problem",
     "e": [
      "Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.",
      "This guide is also in the “Guide” tab. You can download it as PDF or Word.",
@@ -617,7 +645,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Ukipata tatizo",
+    "t": "20. Malipo, ankara na bima",
+    "e": [
+     "Gusa kichupo « Malipo », kisha « 💰 Mauzo mapya ». Andika jina la mgonjwa au mteja.",
+     "Ongeza bidhaa: zichague kwenye orodha au gusa « 📷 Changanua bidhaa iliyouzwa ». Programu hutumia kwanza bechi zinazoisha muda mapema.",
+     "Kama mgonjwa ana bima au mfuko wa afya, ichague. Programu huhesabu sehemu ya bima na sehemu ya mgonjwa.",
+     "Chagua njia ya malipo, andika kiasi kilichopokelewa, kisha gusa « 💰 Pokea malipo na tengeneza risiti ». Chenji ya kurudisha inaonekana.",
+     "Ankara ina jina na nembo ya kituo, nambari yake, tarehe na saa kamili. Ichapishe, ipakue kama PDF au ituma kwa « 💬 WhatsApp ».",
+     "Kila bidhaa iliyouzwa au kupewa idara ina ankara yake pia: kwenye « Zilizotoka », gusa « Ankara » kwenye mstari.",
+     "Kubadilisha kichwa cha ankara (jina, anwani, simu), nenda « Mipangilio na nakala », sehemu « Kichwa cha ankara ».",
+     "Kwenye « 🛡 Bima », ongeza bima na mifuko yako ya afya. « Taarifa » inaonyesha kila moja bado inadaiwa nini: itume, kisha gusa « ✓ Weka alama imelipwa » ikishalipa.",
+     "Kila kitendo huhifadhi tarehe na saa kamili (saa, dakika, sekunde), kwa saa ya simu. Huandikwa kwenye kila hati inayochapishwa au kutolewa."
+    ]
+   },
+   {
+    "t": "21. Ukipata tatizo",
     "e": [
      "Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.",
      "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.",
@@ -825,7 +867,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Soki likambo moko ezali",
+    "t": "20. Kesi, bafakitire mpe baasirans",
+    "e": [
+     "Finá « Caisse », sima « 💰 Koteka ya sika ». Komá nkombo ya mokɔnɔ to ya mosombi.",
+     "Bakisá biloko: pɔnɔ́ yango na liste to finá « 📷 Kotanga eloko oyo eteki ». Application ezwaka liboso ba lot oyo ekosila noki.",
+     "Soki mokɔnɔ azali na asirans to mutuelle, pɔnɔ́ yango. Application etángaka eteni ya asirans mpe eteni ya mokɔnɔ.",
+     "Pɔnɔ́ lolenge ya kofuta, komá mbongo ozwi, sima finá « 💰 Kozwa mbongo mpe kosala reçu ». Mbongo ya kozongisa emonanaka.",
+     "Fakitire ezali na nkombo mpe logo ya lopitalo, nimero na yango, mokolo mpe ngonga ya solo. Bimisá yango, kitisá na PDF to tindá na « 💬 WhatsApp ».",
+     "Eloko nyonso oyo etɛkɛmi to epesami na service ezali mpe na fakitire: na « Biloko bibimi », finá « Fakitire » na molɔngɔ.",
+     "Mpo na kobongola moto ya bafakitire (nkombo, adresi, telefone), kende na « Mibongiseli & sauvegarde », eteni « Moto ya bafakitire ».",
+     "Na « 🛡 Ba assurance », bakisá baasirans mpe bamutuelle na yo. « Relevé » emonisaka oyo moko na moko azali kaka na nyongo: tindá yango, sima finá « ✓ Tia elembo efutami » soki afuti.",
+     "Likambo nyonso ebombaka mokolo mpe ngonga ya solo (ngonga, miniti, sekondi), na montre ya telefone. Ekomamaka na mikanda nyonso oyo ebimisami to etindami."
+    ]
+   },
+   {
+    "t": "21. Soki likambo moko ezali",
     "e": [
      "Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.",
      "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.",
@@ -1033,7 +1089,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Biampa kudi lutatu",
+    "t": "20. Kesi, bafakture ne baasirans",
+    "e": [
+     "Lenga « Caisse », pashishe « 💰 Dipana dipiadipia ». Funda dîna dia mubedi anyi dia muntu udi usumba.",
+     "Bueja bintu: sungula mu liste anyi lenga « 📷 Bala tshintu tshipanyibue ». Application udi wangata kumpala ma lot adi ajika kumpala.",
+     "Bikala mubedi ne asirans anyi mutuelle, isungule. Application udi ubala tshitupa tshia asirans ne tshia mubedi.",
+     "Sungula mushindu wa kufuta, funda makuta wakangata, pashishe lenga « 💰 Angata makuta ne enza reçu ». Makuta a kupingaja adi amueneka.",
+     "Fakture udi ne dîna ne logo wa tshilongelu, nomba wende, dituku ne ora mulelela. Mupatule, mupulule mu PDF anyi mutume ku « 💬 WhatsApp ».",
+     "Tshintu tshionso tshipana anyi tshipesha service tshidi ne fakture wantshi: mu « Sorties », lenga « Fakture » ku mulongo.",
+     "Bua kushintulula mutu wa bafakture (dîna, adrese, telefone), ya mu « Réglages & sauvegarde », tshitupa « Mutu wa bafakture ».",
+     "Mu « 🛡 Ba assurance », bueja baasirans ne bamutuelle bebe. « Relevé » udi uleja tshidi muntu yonso ukadi ne dibanza: mutume, pashishe lenga « ✓ Teka tshimanyinu: mufutshibue » pakufutaye.",
+     "Tshienzedi tshionso tshidi tshilama dituku ne ora mulelela (ora, minite, sekonde), ku montre wa telefone. Bidi bifundibua mu mikanda yonso idibu bapatula."
+    ]
+   },
+   {
+    "t": "21. Biampa kudi lutatu",
     "e": [
      "Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.",
      "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.",
@@ -1241,7 +1311,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Kana mpasi mosi kele",
+    "t": "20. Kesi, bafaktire ti baasirans",
+    "e": [
+     "Simba « Caisse », na nima « 💰 Kuteka ya mpa ». Sonika zina ya mubefo to ya muntu ke sumba.",
+     "Yika bima: sola yo na liste to simba « 📷 Kutanga kima ya bo me teka ». Application ke bakaka ntete ba lot yina ta mana nswalu.",
+     "Kana mubefo kele ti asirans to mutuelle, sola yo. Application ke tanga ndambu ya asirans ti ndambu ya mubefo.",
+     "Sola mutindu ya kufuta, sonika mbongo nge baka, na nima simba « 💰 Baka mbongo mpi sala reçu ». Mbongo ya kuvutula ke monika.",
+     "Faktire kele ti zina ti logo ya nzo ya lusansu, nimero na yo, kilumbu ti ngunga ya kieleka. Basisa yo, kulumusa na PDF to tinda na « 💬 WhatsApp ».",
+     "Kima yonso ya bo me teka to me pesa na service kele mpi ti faktire: na « Bima me basika », simba « Faktire » na ndonga.",
+     "Sambu na kusoba ntu ya bafaktire (zina, adresi, telefone), kwenda na « Kuyidika & sauvegarde », ndambu « Ntu ya bafaktire ».",
+     "Na « 🛡 Ba assurance », yika baasirans ti bamutuelle na nge. « Relevé » ke monisa yina konso mosi ke na mfuka: tinda yo, na nima simba « ✓ Tula kidimbu: me futama » kana yandi me futa.",
+     "Konso kisalu ke bumbaka kilumbu ti ngunga ya kieleka (ngunga, miniti, segonde), na montre ya telefone. Yo ke sonikamaka na mikanda yonso ya bo ke basisa."
+    ]
+   },
+   {
+    "t": "21. Kana mpasi mosi kele",
     "e": [
      "Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.",
      "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.",
@@ -1449,7 +1533,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Si hay un problema",
+    "t": "20. Caja, facturas y seguros",
+    "e": [
+     "Toque la pestaña « Caja » y luego « 💰 Nueva venta ». Escriba el nombre del paciente o cliente.",
+     "Añada los productos: elíjalos en la lista o toque « 📷 Escanear un producto vendido ». La aplicación usa primero los lotes que caducan antes.",
+     "Si el paciente tiene seguro o mutua, elíjalo. La aplicación calcula la parte del seguro y la del paciente.",
+     "Elija el modo de pago, escriba el importe recibido y toque « 💰 Cobrar y hacer el recibo ». Se muestra el cambio que hay que devolver.",
+     "La factura lleva el nombre y el logotipo del establecimiento, su número, la fecha y la hora exacta. Imprímala, descárguela en PDF o envíela por « 💬 WhatsApp ».",
+     "Cada salida vendida o entregada a un servicio también tiene su factura: en « Salidas », toque « Factura » en la línea.",
+     "Para cambiar el encabezado de las facturas (nombre, dirección, teléfono), vaya a « Ajustes y copia de seguridad », parte « Encabezado de las facturas ».",
+     "En « 🛡 Seguros », añada sus seguros y mutuas. La « Extracto » muestra lo que cada uno aún debe: envíela y toque « ✓ Marcar como pagado » cuando haya pagado.",
+     "Cada acción guarda su fecha y su hora exacta (hora, minuto, segundo), tomadas del reloj del teléfono. Aparecen en todos los documentos impresos o exportados."
+    ]
+   },
+   {
+    "t": "21. Si hay un problema",
     "e": [
      "Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.",
      "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.",
@@ -1657,7 +1755,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. कोई समस्या हो तो",
+    "t": "20. कैश काउंटर, बिल और बीमा",
+    "e": [
+     "“कैश काउंटर” टैब छुएँ, फिर “💰 नई बिक्री”। मरीज़ या ग्राहक का नाम लिखें।",
+     "उत्पाद जोड़ें: सूची से चुनें या “📷 बेचा गया उत्पाद स्कैन करें” छुएँ। ऐप पहले वे लॉट लेता है जो सबसे जल्दी एक्सपायर होते हैं।",
+     "अगर मरीज़ के पास बीमा या स्वास्थ्य समिति है, तो उसे चुनें। ऐप बीमा का हिस्सा और मरीज़ का हिस्सा निकालता है।",
+     "भुगतान का तरीका चुनें, मिली राशि लिखें, फिर “💰 पैसे लें और रसीद बनाएँ” छुएँ। लौटाने वाली राशि दिखती है।",
+     "बिल पर संस्थान का नाम और लोगो, बिल संख्या, तारीख और सटीक समय होता है। उसे प्रिंट करें, PDF में डाउनलोड करें या “💬 व्हाट्सऐप” से भेजें।",
+     "बेची गई या किसी विभाग को दी गई हर निकासी का भी बिल होता है: “निकासी” में, पंक्ति पर “बिल” छुएँ।",
+     "बिल का शीर्षक (नाम, पता, फ़ोन) बदलने के लिए “सेटिंग्स और बैकअप” में जाएँ, भाग “बिल का शीर्षक”।",
+     "“🛡 बीमा” में अपने बीमा और समितियाँ जोड़ें। “विवरण” दिखाता है कि हर एक पर अभी कितना बाकी है: उसे भेजें, फिर भुगतान होने पर “✓ भुगतान हुआ चिह्नित करें” छुएँ।",
+     "हर काम अपनी तारीख और सटीक समय (घंटा, मिनट, सेकंड) फ़ोन की घड़ी से रखता है। ये हर छपे या निर्यात किए गए दस्तावेज़ पर लिखे होते हैं।"
+    ]
+   },
+   {
+    "t": "21. कोई समस्या हो तो",
     "e": [
      "पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।",
      "यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।",
@@ -1865,7 +1977,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. 遇到问题时",
+    "t": "20. 收银、发票和保险",
+    "e": [
+     "点击“收银台”标签，然后点击“💰 新销售”。写下患者或顾客的姓名。",
+     "添加产品：从列表中选择，或点击“📷 扫描售出的产品”。应用会先使用最早过期的批次。",
+     "如果患者有保险或互助医保，请选择。应用会算出保险承担部分和患者承担部分。",
+     "选择付款方式，写下收到的金额，然后点击“💰 收款并开收据”。会显示应找零的金额。",
+     "发票上有机构的名称和标志、发票号、日期和准确时间。可以打印、下载为 PDF，或通过“💬 WhatsApp”发送。",
+     "每笔售出或发给科室的出库也有发票：在“出库”中，点击该行的“发票”。",
+     "要修改发票抬头（名称、地址、电话），请到“设置与备份”的“发票抬头”部分。",
+     "在“🛡 保险”中添加您的保险和互助医保。“对账单”显示每家还欠多少：发送后，等对方付款再点击“✓ 标记为已付”。",
+     "每个操作都会按手机时钟保存日期和准确时间（时、分、秒），并印在所有打印或导出的文件上。"
+    ]
+   },
+   {
+    "t": "21. 遇到问题时",
     "e": [
      "忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。",
      "本指南也在“指南”标签里。可以下载 PDF 或 Word 版。",
@@ -2073,7 +2199,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Ni gɛlɛya dɔ bɛ yen",
+    "t": "20. Sarali, fakitiriw ani asiransiw",
+    "e": [
+     "« Kɛsu » digi, o kɔfɛ « 💰 Feereli kura ». Banabagatɔ walima sannikɛla tɔgɔ sɛbɛn.",
+     "Fɛnw fara a kan: u sugandi lisi kɔnɔ walima « 📷 Fɛn feerelen lajɛ » digi. Porogaramu bɛ lot minnu bɛ ban joona olu ta fɔlɔ.",
+     "Ni asiransi walima mutuyɛli bɛ banabagatɔ fɛ, o sugandi. Porogaramu bɛ asiransi niyɔrɔ ni banabagatɔ niyɔrɔ jate.",
+     "Sarali cogo sugandi, wari min sɔrɔla o sɛbɛn, o kɔfɛ « 💰 Wari minɛ ka sɛbɛn kɛ » digi. Wari min ka kan ka segin, o bɛ yira.",
+     "Fakitiri bɛ furakɛyɔrɔ tɔgɔ ni a logo, a nimɔrɔ, don ani waati tigitigi yira. A labɔ, a jigin PDF la walima a ci « 💬 WhatsApp » fɛ.",
+     "Fɛn o fɛn feerela walima dira sɛrwisi ma, fakitiri b'o fana bolo: « Bɔliw » kɔnɔ, « Fakitiri » digi sira kan.",
+     "Ka fakitiriw kunkolo yɛlɛma (tɔgɔ, adarasi, telefɔni), taga « Labɛnw & sauvegarde » kɔnɔ, yɔrɔ « Fakitiriw kunkolo ».",
+     "« 🛡 Asiransiw » kɔnɔ, i ka asiransiw ni mutuyɛliw fara a kan. « Lajɛlisɛbɛn » bɛ min yira kelen kelen bɛɛ ka juru tora: a ci, o kɔfɛ « ✓ Taamasiyɛn kɛ ko a sarala » digi n'a sarala.",
+     "Baara kelen kelen bɛɛ bɛ a don ni a waati tigitigi mara (lɛrɛ, miniti, segɔn), ka bɔ telefɔni lɛrɛ la. U bɛ sɛbɛn sɛbɛn bɛɛ kan minnu bɛ labɔ."
+    ]
+   },
+   {
+    "t": "21. Ni gɛlɛya dɔ bɛ yen",
     "e": [
      "I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.",
      "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.",
@@ -2281,7 +2421,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Su am jafe-jafe",
+    "t": "20. Kees, faktiir ak asiraas",
+    "e": [
+     "Bësal « Kees », ginnaaw ga « 💰 Jaay bu bees ». Bindal turu jarag bi walla kiliifa bi.",
+     "Yokkal njëgu yi: tannal leen ci lim bi walla bësal « 📷 Jàng marsandiis bu ñu jaay ». Aplikasioŋ bi dina jëkk jël lot yi gën a gaaw jeex.",
+     "Bu jarag bi am asiraas walla mutuel, tannal ko. Aplikasioŋ bi dina waññ wàllu asiraas ak wàllu jarag bi.",
+     "Tannal ni ngay fey, bindal xaalis bi nga jot, ginnaaw ga bësal « 💰 Jot xaalis bi te def reçu bi ». Weccit bi dina feeñ.",
+     "Faktiir bi am na turu ak logo bérab bi, nimero bi, bés bi ak waxtu wi dëgg. Móolal ko, yebal ko ci PDF walla yónneel ko ci « 💬 WhatsApp ».",
+     "Bépp génn bu ñu jaay walla jox ab serwiis am na faktiir: ci « Li génn », bësal « Faktiir » ci rëdd bi.",
+     "Ngir soppi bopp faktiir yi (tur, adrees, telefon), demal ci « Réglage & sauvegarde », wàll « Bopp faktiir yi ».",
+     "Ci « 🛡 Asiraans yi », yokkal sa asiraas ak sa mutuel yi. « Relevé » bi dina wone li ku nekk des: yónneel ko, ginnaaw ga bësal « ✓ Rëdd ne fey nañu » bu feyee.",
+     "Bépp jëf dina denc bés bi ak waxtu wi dëgg (waxtu, simili, saa), ci montaru telefon bi. Dañu leen di bind ci bépp këyit bu ñu móol walla yónne."
+    ]
+   },
+   {
+    "t": "21. Su am jafe-jafe",
     "e": [
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
      "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
@@ -2489,7 +2643,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Iyo hari ikibazo",
+    "t": "20. Kwishyuza, fagitire n'ubwishingizi",
+    "e": [
+     "Kanda « Isanduku », hanyuma « 💰 Igurisha rishya ». Andika izina ry'umurwayi cyangwa umukiriya.",
+     "Ongeraho ibicuruzwa: bihitemo ku rutonde cyangwa ukande « 📷 Sikana igicuruzwa cyagurishijwe ». Porogaramu ibanza gukoresha loti zirangira vuba.",
+     "Niba umurwayi afite ubwishingizi cyangwa mituweli, buhitemo. Porogaramu ibara umugabane w'ubwishingizi n'uw'umurwayi.",
+     "Hitamo uburyo bwo kwishyura, andika amafaranga yakiriwe, hanyuma ukande « 💰 Yakira amafaranga ukore inyemezabwishyu ». Amafaranga yo gusubiza agaragara.",
+     "Fagitire iriho izina n'ikirango by'ikigo, nimero yayo, itariki n'isaha nyayo. Yisohore, uyimanure muri PDF cyangwa uyohereze kuri « 💬 WhatsApp ».",
+     "Buri gisohoka cyagurishijwe cyangwa cyahawe serivisi gifite na cyo fagitire: muri « Ibisohotse », kanda « Fagitire » ku murongo.",
+     "Guhindura umutwe wa fagitire (izina, aderesi, telefoni), jya muri « Igenamiterere n'ububiko bwa kopi », igice « Umutwe wa fagitire ».",
+     "Muri « 🛡 Ubwishingizi », ongeraho ubwishingizi na mituweli byawe. « Raporo » yerekana ibyo buri kimwe kikigomba: yohereze, hanyuma ukande « ✓ Shyiraho ko byishyuwe » kimaze kwishyura.",
+     "Buri gikorwa kibika itariki n'isaha nyayo (isaha, umunota, isegonda), bivuye ku isaha ya telefoni. Byandikwa ku nyandiko zose zisohorwa cyangwa zoherezwa."
+    ]
+   },
+   {
+    "t": "21. Iyo hari ikibazo",
     "e": [
      "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
      "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
@@ -2697,7 +2865,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. عند حدوث مشكلة",
+    "t": "20. الصندوق والفواتير والتأمين",
+    "e": [
+     "المس تبويب « الصندوق »، ثم « 💰 بيع جديد ». اكتب اسم المريض أو العميل.",
+     "أضف المنتجات: اخترها من القائمة أو المس « 📷 مسح منتج مباع ». يأخذ التطبيق أولًا الدفعات الأقرب انتهاءً.",
+     "إذا كان لدى المريض تأمين أو تعاضدية، اخترها. يحسب التطبيق حصة التأمين وحصة المريض.",
+     "اختر طريقة الدفع، اكتب المبلغ المستلم، ثم المس « 💰 تحصيل المبلغ وإصدار الإيصال ». يظهر الباقي الواجب رده.",
+     "تحمل الفاتورة اسم المؤسسة وشعارها ورقمها والتاريخ والساعة الدقيقة. اطبعها أو نزّلها بصيغة PDF أو أرسلها عبر « 💬 واتساب ».",
+     "لكل صرف مبيع أو مُعطى لقسم فاتورته أيضًا: في « الإخراجات »، المس « فاتورة » على السطر.",
+     "لتغيير ترويسة الفواتير (الاسم، العنوان، الهاتف)، اذهب إلى « الإعدادات والنسخ الاحتياطي »، قسم « ترويسة الفواتير ».",
+     "في « 🛡 التأمينات »، أضف شركات التأمين والتعاضديات. يُظهر « كشف » ما يزال على كل منها: أرسله، ثم المس « ✓ تعليم كمدفوع » عندما تدفع.",
+     "يحتفظ كل إجراء بتاريخه وساعته الدقيقة (ساعة، دقيقة، ثانية) من ساعة الهاتف، وتُكتب على كل وثيقة تُطبع أو تُصدَّر."
+    ]
+   },
+   {
+    "t": "21. عند حدوث مشكلة",
     "e": [
      "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
      "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
@@ -2905,7 +3087,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Em caso de problema",
+    "t": "20. Caixa, faturas e seguros",
+    "e": [
+     "Toque no separador « Caixa » e depois em « 💰 Nova venda ». Escreva o nome do doente ou cliente.",
+     "Adicione os produtos: escolha-os na lista ou toque em « 📷 Ler um produto vendido ». A aplicação usa primeiro os lotes que expiram mais cedo.",
+     "Se o doente tiver seguro ou mútua, escolha-o. A aplicação calcula a parte do seguro e a do doente.",
+     "Escolha o modo de pagamento, escreva o montante recebido e toque em « 💰 Receber e fazer o recibo ». O troco a devolver aparece.",
+     "A fatura tem o nome e o logótipo do estabelecimento, o número, a data e a hora exata. Imprima-a, transfira-a em PDF ou envie-a por « 💬 WhatsApp ».",
+     "Cada saída vendida ou entregue a um serviço também tem fatura: em « Saídas », toque em « Fatura » na linha.",
+     "Para mudar o cabeçalho das faturas (nome, endereço, telefone), vá a « Configurações & cópia de segurança », parte « Cabeçalho das faturas ».",
+     "Em « 🛡 Seguros », adicione os seus seguros e mútuas. O « Extrato » mostra o que cada um ainda deve: envie-o e toque em « ✓ Marcar como pago » quando tiver pago.",
+     "Cada ação guarda a data e a hora exata (hora, minuto, segundo), tiradas do relógio do telefone. Aparecem em todos os documentos impressos ou exportados."
+    ]
+   },
+   {
+    "t": "21. Em caso de problema",
     "e": [
      "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
      "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
@@ -3113,7 +3309,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Bei Problemen",
+    "t": "20. Kasse, Rechnungen und Versicherungen",
+    "e": [
+     "Tippen Sie auf den Reiter „Kasse“, dann auf „💰 Neuer Verkauf“. Schreiben Sie den Namen des Patienten oder Kunden.",
+     "Fügen Sie die Produkte hinzu: aus der Liste wählen oder „📷 Verkauftes Produkt scannen“ tippen. Die App nimmt zuerst die Chargen, die am frühesten ablaufen.",
+     "Hat der Patient eine Versicherung oder Krankenkasse, wählen Sie sie. Die App berechnet den Anteil der Versicherung und den des Patienten.",
+     "Wählen Sie die Zahlungsart, schreiben Sie den erhaltenen Betrag und tippen Sie „💰 Kassieren und Beleg erstellen“. Das Wechselgeld wird angezeigt.",
+     "Die Rechnung trägt Name und Logo der Einrichtung, ihre Nummer, das Datum und die genaue Uhrzeit. Drucken, als PDF herunterladen oder per „💬 WhatsApp“ senden.",
+     "Jeder verkaufte oder an eine Station gegebene Ausgang hat auch eine Rechnung: in „Ausgänge“ auf der Zeile „Rechnung“ tippen.",
+     "Um den Rechnungskopf (Name, Adresse, Telefon) zu ändern, gehen Sie zu „Einstellungen & Sicherung“, Teil „Rechnungskopf“.",
+     "In „🛡 Versicherungen“ fügen Sie Ihre Versicherungen und Kassen hinzu. Die „Aufstellung“ zeigt, was jede noch schuldet: senden, dann „✓ Als bezahlt markieren“ tippen, sobald sie gezahlt hat.",
+     "Jede Aktion behält Datum und genaue Uhrzeit (Stunde, Minute, Sekunde) nach der Uhr des Telefons. Sie stehen auf jedem gedruckten oder exportierten Dokument."
+    ]
+   },
+   {
+    "t": "21. Bei Problemen",
     "e": [
      "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
      "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
@@ -3321,7 +3531,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. In caso di problemi",
+    "t": "20. Cassa, fatture e assicurazioni",
+    "e": [
+     "Toccate la scheda « Cassa », poi « 💰 Nuova vendita ». Scrivete il nome del paziente o cliente.",
+     "Aggiungete i prodotti: sceglieteli dall'elenco o toccate « 📷 Scansiona un prodotto venduto ». L'app usa prima i lotti che scadono prima.",
+     "Se il paziente ha un'assicurazione o una mutua, sceglietela. L'app calcola la quota dell'assicurazione e quella del paziente.",
+     "Scegliete il metodo di pagamento, scrivete l'importo ricevuto e toccate « 💰 Incassa e fai la ricevuta ». Appare il resto da dare.",
+     "La fattura riporta nome e logo della struttura, numero, data e ora esatta. Stampatela, scaricatela in PDF o inviatela con « 💬 WhatsApp ».",
+     "Ogni uscita venduta o data a un reparto ha la sua fattura: in « Uscite », toccate « Fattura » sulla riga.",
+     "Per cambiare l'intestazione delle fatture (nome, indirizzo, telefono), andate in « Impostazioni e backup », parte « Intestazione delle fatture ».",
+     "In « 🛡 Assicurazioni » aggiungete assicurazioni e mutue. Il « Estratto » mostra quanto ciascuna deve ancora: inviatelo, poi toccate « ✓ Segna come pagato » quando ha pagato.",
+     "Ogni azione conserva data e ora esatta (ora, minuto, secondo), prese dall'orologio del telefono. Sono scritte su tutti i documenti stampati o esportati."
+    ]
+   },
+   {
+    "t": "21. In caso di problemi",
     "e": [
      "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
      "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
@@ -3529,7 +3753,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Idan akwai matsala",
+    "t": "20. Wurin biya, takardun kuɗi da inshora",
+    "e": [
+     "Taɓa “Wurin biya”, sannan “💰 Sabon sayarwa”. Rubuta sunan mara lafiya ko abokin ciniki.",
+     "Ƙara kaya: zaɓe su a jerin ko ka taɓa “📷 Duba kayan da aka sayar”. Manhajar tana fara amfani da rukunin da zai ƙare da wuri.",
+     "Idan mara lafiya yana da inshora ko ƙungiyar lafiya, zaɓe ta. Manhajar tana lissafa kason inshora da na mara lafiya.",
+     "Zaɓi hanyar biya, rubuta kuɗin da aka karɓa, sannan ka taɓa “💰 Karɓi kuɗi ka yi rasit”. Canjin da za a mayar yana bayyana.",
+     "Takardar kuɗi tana ɗauke da suna da tambarin cibiyar, lambarta, kwanan wata da ainihin lokaci. Buga ta, sauke ta a PDF ko aika ta ta “💬 WhatsApp”.",
+     "Kowace fitarwa da aka sayar ko aka ba wani sashe tana da takardar kuɗi: a “Fitar kaya”, taɓa “Takardar kuɗi” a layin.",
+     "Don canza kan takardar kuɗi (suna, adireshi, waya), je “Saituna & kwafin ajiya”, sashen “Kan takardar kuɗi”.",
+     "A “🛡 Inshora”, ƙara inshorarku da ƙungiyoyin lafiya. “Bayani” yana nuna abin da kowace ke bi: aika shi, sannan ka taɓa “✓ Nuna an biya” idan ta biya.",
+     "Kowane aiki yana adana kwanan wata da ainihin lokaci (awa, minti, daƙiƙa) daga agogon waya. Ana rubuta su a kowace takarda da aka buga ko aka fitar."
+    ]
+   },
+   {
+    "t": "21. Idan akwai matsala",
     "e": [
      "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
      "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
@@ -3737,7 +3975,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Tí ìṣòro bá wà",
+    "t": "20. Ibi ìsanwó, ìwé owó àti ìbánigbófò",
+    "e": [
+     "Tẹ “Ibi ìsanwó”, lẹ́yìn náà “💰 Títà tuntun”. Kọ orúkọ aláìsàn tàbí oníbàárà.",
+     "Fi àwọn ọjà kún un: yàn wọ́n nínú àkójọ tàbí tẹ “📷 Ṣe àyẹ̀wò ọjà tí a tà”. Áàpù náà ń kọ́kọ́ lo àwọn ìdì tí yóò tètè parí.",
+     "Bí aláìsàn bá ní ìbánigbófò tàbí ẹgbẹ́ ìlera, yàn án. Áàpù náà ń ṣírò ìpín ìbánigbófò àti ìpín aláìsàn.",
+     "Yan ọ̀nà ìsanwó, kọ owó tí o gbà, lẹ́yìn náà tẹ “💰 Gba owó kí o ṣe ìwé-ẹ̀rí”. Owó ìyípadà yóò hàn.",
+     "Ìwé owó ní orúkọ àti àmì ilé-iṣẹ́ ìlera, nọ́mbà rẹ̀, ọjọ́ àti wákàtí gangan. Tẹ̀ ẹ́ jáde, gbà á sílẹ̀ ní PDF tàbí fi ránṣẹ́ pẹ̀lú “💬 WhatsApp”.",
+     "Gbogbo ìjáde tí a tà tàbí tí a fún ẹ̀ka kan ní ìwé owó pẹ̀lú: nínú “Ọjà tó jáde”, tẹ “Ìwé owó” lórí ìlà náà.",
+     "Láti yí orí ìwé owó padà (orúkọ, àdírẹ́sì, fóònù), lọ sí “Ètò àti ẹ̀dà ìpamọ́”, apá “Orí ìwé owó”.",
+     "Nínú “🛡 Ìbánigbófò”, fi àwọn ìbánigbófò àti ẹgbẹ́ rẹ kún un. “Àkọsílẹ̀” ń fi ohun tí ọ̀kọ̀ọ̀kan ṣì jẹ hàn: fi ránṣẹ́, lẹ́yìn náà tẹ “✓ Sàmì sí i pé a ti san” nígbà tí ó bá san.",
+     "Gbogbo iṣẹ́ ń pa ọjọ́ àti wákàtí gangan rẹ̀ mọ́ (wákàtí, ìṣẹ́jú, ìṣẹ́jú-àáyá) láti aago fóònù. A ń kọ wọ́n sórí gbogbo ìwé tí a tẹ̀ jáde tàbí tí a fi ránṣẹ́."
+    ]
+   },
+   {
+    "t": "21. Tí ìṣòro bá wà",
     "e": [
      "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
      "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
@@ -3945,7 +4197,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Ọ bụrụ na nsogbu dị",
+    "t": "20. Ebe ịkwụ ụgwọ, akwụkwọ ụgwọ na mkpuchi",
+    "e": [
+     "Pịa “Ebe ịkwụ ụgwọ”, mgbe ahụ “💰 Ire ọhụrụ”. Dee aha onye ọrịa ma ọ bụ onye ahịa.",
+     "Tinye ngwaahịa: họrọ ha na ndepụta ma ọ bụ pịa “📷 Nyochaa ngwaahịa e rere”. Ngwa ahụ na-ebu ụzọ jiri ụyọkọ ga-agwụ ngwa ngwa.",
+     "Ọ bụrụ na onye ọrịa nwere mkpuchi ma ọ bụ otu ahụike, họrọ ya. Ngwa ahụ na-agụ òkè mkpuchi na òkè onye ọrịa.",
+     "Họrọ ụzọ ịkwụ ụgwọ, dee ego a natara, mgbe ahụ pịa “💰 Nara ego ma mee akwụkwọ nnata”. Ego ịnyeghachi na-egosi.",
+     "Akwụkwọ ụgwọ nwere aha na akara ụlọ ọgwụ, nọmba ya, ụbọchị na oge kpọmkwem. Bipụta ya, budata ya na PDF ma ọ bụ ziga ya site na “💬 WhatsApp”.",
+     "Mwepụ ọ bụla e rere ma ọ bụ e nyere ngalaba nwekwara akwụkwọ ụgwọ: na “Ihe pụrụ”, pịa “Akwụkwọ ụgwọ” n'ahịrị ahụ.",
+     "Iji gbanwee isi akwụkwọ ụgwọ (aha, adreesị, ekwentị), gaa “Ntọala na nchekwa”, akụkụ “Isi akwụkwọ ụgwọ”.",
+     "Na “🛡 Mkpuchi”, tinye mkpuchi na otu ahụike gị. “Ndepụta” na-egosi ihe nke ọ bụla ka ji: ziga ya, mgbe ahụ pịa “✓ Kaa akara na a kwụọla” ma ọ kwụọ.",
+     "Ọrụ ọ bụla na-echekwa ụbọchị na oge kpọmkwem ya (awa, nkeji, sekọnd) site n'elekere ekwentị. A na-ede ha n'akwụkwọ ọ bụla e bipụtara ma ọ bụ zipụ."
+    ]
+   },
+   {
+    "t": "21. Ọ bụrụ na nsogbu dị",
     "e": [
      "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
      "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
@@ -4153,7 +4419,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. So caɗeele ngoodii",
+    "t": "20. Nokku njoɓdi, fakteeruuji e asiraas",
+    "e": [
+     "Ñoƴƴu « Nokku njoɓdi », refti « 💰 Coggu kesu ». Winndu innde ñawɗo walla coggoowo.",
+     "Ɓeydu kuuje: suɓo ɗe e doggol walla ñoƴƴu « 📷 Tasku kuuje coggaaɗe ». Jaaɓnirgal ngal ina adana huutoraade lot ɓurɗo yaawde timmude.",
+     "So ñawɗo ina jogii asiraas walla fedde cellal, suɓo nde. Jaaɓnirgal ngal ina limta geɓal asiraas e geɓal ñawɗo.",
+     "Suɓo laawol njoɓdi, winndu kaalis jaɓaaɗo, refti ñoƴƴu « 💰 Jaɓ kaalis, waɗ kaayit jaɓɓugol ». Kaalis artirteeɗo ina feeñaa.",
+     "Fakteer ina jogii innde e logo safrirdu, limoore mum, ñalnde e waktu goonga. Muultu nde, aawto nde e PDF walla neldu nde e « 💬 WhatsApp ».",
+     "Yaltinde kala coggaande walla hokkaande fedde ina jogii fakteer: e « Ko yalti », ñoƴƴu « Fakteer » e diidol ngol.",
+     "Ngam waylude hoore fakteer (innde, ñiiɓirde, tilifon), yah to « Teelte & danndugol », geɓal « Hoore fakteer ».",
+     "E « 🛡 Asiraas », ɓeydu asiraas maa e fedde maa. « Kuɓtodinngol » ina hollira ko goo kala heddii: neldu ɗum, refti ñoƴƴu « ✓ Maaku wonde yoɓaama » so yoɓii.",
+     "Golle kala ina mooftoo ñalnde e waktu goonga (waktu, hoɗorde, majaango) e montoor tilifon. Ina winndee e kaayit kala muultaaɗo walla neldaaɗo."
+    ]
+   },
+   {
+    "t": "21. So caɗeele ngoodii",
     "e": [
      "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
      "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
@@ -4361,7 +4641,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Sɛ ɔhaw bi ba a",
+    "t": "20. Sikatua beaeɛ, ka krataa ne insurance",
+    "e": [
+     "Mia “Sikatua beaeɛ”, na afei “💰 Adetɔn foforo”. Kyerɛw ɔyarefo anaa adetɔfo no din.",
+     "Fa nneɛma ka ho: yi wɔn fi nhyehyɛe no mu anaa mia “📷 Scan adeɛ a woatɔn”. App no di kan de nkuo a ne bere bɛba ntɛm di dwuma.",
+     "Sɛ ɔyarefo no wɔ insurance anaa apɔwmuden kuo a, yi. App no bu insurance kyɛfa ne ɔyarefo kyɛfa.",
+     "Yi ɔkwan a wobɛfa so atua, kyerɛw sika a wɔde maa wo, na afei mia “💰 Gye sika na yɛ krataa”. Nsesa a ɛsɛ sɛ wode san ma no da adi.",
+     "Ka krataa no so wɔ ayaresabea no din ne ne logo, ne nɔma, da ne dɔnhwere pɔtee. Tintim, twe no PDF so anaa fa “💬 WhatsApp” soma.",
+     "Adeɛ biara a wɔatɔn anaa wɔde ama dwumadibea wɔ ka krataa: wɔ “Nneɛma a ɛfiri adi” mu, mia “Ka krataa” wɔ nkyerɛwee no so.",
+     "Sɛ wopɛ sɛ wosesa ka krataa ti (din, address, fon) a, kɔ “Nhyehyɛeɛ ne backup”, ɔfa “Ka krataa ti”.",
+     "Wɔ “🛡 Insurance” mu, fa wo insurance ne kuo ka ho. “Nkyerɛwee” kyerɛ nea emu biara da so ka: soma, na afei mia “✓ Hyɛ no sɛ wɔatua” sɛ ɔtua a.",
+     "Adeyɛ biara kora ne da ne dɔnhwere pɔtee (dɔnhwere, simma, anibuo) firi fon no dɔnhwere so. Wɔkyerɛw wɔ krataa biara a wɔtintim anaa wɔde kɔ so."
+    ]
+   },
+   {
+    "t": "21. Sɛ ɔhaw bi ba a",
     "e": [
      "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
      "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
@@ -4569,7 +4863,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Si gen pwoblèm",
+    "t": "20. Kès, fakti ak asirans",
+    "e": [
+     "Touche onglè « Kès », apre « 💰 Nouvo vant ». Ekri non pasyan an oswa kliyan an.",
+     "Ajoute pwodui yo: chwazi yo nan lis la oswa touche « 📷 Eskane yon pwodwi ki vann ». Aplikasyon an pran lò ki ekspire pi vit yo an premye.",
+     "Si pasyan an gen asirans oswa mityèl, chwazi l. Aplikasyon an kalkile pati asirans lan ak pati pasyan an.",
+     "Chwazi mwayen peman an, ekri kantite lajan ou resevwa, apre touche « 💰 Touche lajan epi fè resi a ». Monnen pou remèt la parèt.",
+     "Fakti a gen non ak logo etablisman an, nimewo li, dat la ak lè egzak la. Enprime l, telechaje l an PDF oswa voye l pa « 💬 WhatsApp ».",
+     "Chak sòti ki vann oswa bay yon sèvis gen fakti pa l tou: nan « Sòti », touche « Fakti » sou liy lan.",
+     "Pou chanje antèt fakti yo (non, adrès, telefòn), ale nan « Reglaj & sovgad », pati « Antèt fakti yo ».",
+     "Nan « 🛡 Asirans », ajoute asirans ak mityèl ou yo. « Rapò » montre sa chak toujou dwe: voye l, apre touche « ✓ Make l peye » lè li fin peye.",
+     "Chak aksyon kenbe dat li ak lè egzak li (èdtan, minit, segonn), selon revèy telefòn nan. Yo ekri sou tout dokiman ki enprime oswa ekspòte."
+    ]
+   },
+   {
+    "t": "21. Si gen pwoblèm",
     "e": [
      "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
      "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
@@ -4777,7 +5085,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. 困ったときは",
+    "t": "20. レジ、請求書と保険",
+    "e": [
+     "「レジ」タブをタップし、次に「💰 新しい販売」をタップします。患者または顧客の名前を書きます。",
+     "製品を追加します：リストから選ぶか「📷 販売製品をスキャン」をタップします。期限の近いロットから使われます。",
+     "患者に保険や共済があれば選びます。保険の負担分と患者の負担分が計算されます。",
+     "支払方法を選び、受取金額を書いて「💰 会計して領収書を作成」をタップします。お釣りが表示されます。",
+     "請求書には施設名とロゴ、番号、日付と正確な時刻が載ります。印刷、PDFでダウンロード、または「💬 WhatsApp」で送信できます。",
+     "販売や部署への出庫にも請求書があります：「出庫」で行の「請求書」をタップします。",
+     "請求書のヘッダー（名前、住所、電話）を変えるには、「設定とバックアップ」の「請求書のヘッダー」へ。",
+     "「🛡 保険」で保険と共済を追加します。「明細書」には各保険の未払い額が表示されます。送信し、支払われたら「✓ 支払済みにする」をタップします。",
+     "すべての操作は電話の時計で日付と正確な時刻（時・分・秒）を記録し、印刷・書き出しするすべての文書に載ります。"
+    ]
+   },
+   {
+    "t": "21. 困ったときは",
     "e": [
      "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
      "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
@@ -4985,7 +5307,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. 문제가 생겼을 때",
+    "t": "20. 계산대, 청구서와 보험",
+    "e": [
+     "“계산대” 탭을 누른 다음 “💰 새 판매”을 누르세요. 환자 또는 고객 이름을 쓰세요.",
+     "제품을 추가하세요: 목록에서 고르거나 “📷 판매 제품 스캔”을 누르세요. 앱은 유효기간이 가장 빠른 로트부터 씁니다.",
+     "환자에게 보험이나 공제조합이 있으면 고르세요. 앱이 보험 부담분과 환자 부담분을 계산합니다.",
+     "결제 방법을 고르고 받은 금액을 쓴 뒤 “💰 결제하고 영수증 만들기”을 누르세요. 거스름돈이 표시됩니다.",
+     "청구서에는 기관 이름과 로고, 번호, 날짜와 정확한 시간이 들어갑니다. 인쇄하거나 PDF로 내려받거나 “💬 WhatsApp”로 보내세요.",
+     "판매하거나 부서에 준 출고마다 청구서가 있습니다: “출고”에서 줄의 “청구서”을 누르세요.",
+     "청구서 머리글(이름, 주소, 전화)을 바꾸려면 “설정 및 백업”의 “청구서 머리글”로 가세요.",
+     "“🛡 보험”에서 보험과 공제조합을 추가하세요. “명세서”는 각 보험이 아직 낼 금액을 보여 줍니다. 보낸 뒤 지급되면 “✓ 지급 완료로 표시”을 누르세요.",
+     "모든 작업은 휴대폰 시계로 날짜와 정확한 시간(시, 분, 초)을 저장하며, 인쇄하거나 내보내는 모든 문서에 적힙니다."
+    ]
+   },
+   {
+    "t": "21. 문제가 생겼을 때",
     "e": [
      "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
      "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
@@ -5193,7 +5529,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Jika ada masalah",
+    "t": "20. Kasir, faktur dan asuransi",
+    "e": [
+     "Ketuk tab “Kasir”, lalu “💰 Penjualan baru”. Tulis nama pasien atau pelanggan.",
+     "Tambahkan produk: pilih dari daftar atau ketuk “📷 Pindai produk yang dijual”. Aplikasi memakai lot yang paling cepat kedaluwarsa lebih dulu.",
+     "Jika pasien punya asuransi atau dana kesehatan, pilihlah. Aplikasi menghitung bagian asuransi dan bagian pasien.",
+     "Pilih cara bayar, tulis jumlah yang diterima, lalu ketuk “💰 Terima bayaran dan buat struk”. Kembalian akan tampil.",
+     "Faktur memuat nama dan logo fasilitas, nomornya, tanggal dan jam yang tepat. Cetak, unduh sebagai PDF, atau kirim lewat “💬 WhatsApp”.",
+     "Setiap barang keluar yang dijual atau diberikan ke unit juga punya faktur: di “Stok keluar”, ketuk “Faktur” pada barisnya.",
+     "Untuk mengubah kop faktur (nama, alamat, telepon), buka “Pengaturan & cadangan”, bagian “Kop faktur”.",
+     "Di “🛡 Asuransi”, tambahkan asuransi dan dana kesehatan Anda. “Rekap” menunjukkan sisa utang masing-masing: kirimkan, lalu ketuk “✓ Tandai lunas” setelah dibayar.",
+     "Setiap tindakan menyimpan tanggal dan jam tepatnya (jam, menit, detik) dari jam ponsel. Keduanya tertulis di semua dokumen yang dicetak atau diekspor."
+    ]
+   },
+   {
+    "t": "21. Jika ada masalah",
     "e": [
      "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
      "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
@@ -5401,7 +5751,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. Khi gặp sự cố",
+    "t": "20. Thu ngân, hóa đơn và bảo hiểm",
+    "e": [
+     "Chạm thẻ “Quầy thu ngân”, rồi “💰 Bán hàng mới”. Ghi tên bệnh nhân hoặc khách hàng.",
+     "Thêm sản phẩm: chọn trong danh sách hoặc chạm “📷 Quét sản phẩm đã bán”. Ứng dụng dùng trước các lô hết hạn sớm nhất.",
+     "Nếu bệnh nhân có bảo hiểm hoặc quỹ tương trợ, hãy chọn. Ứng dụng tính phần bảo hiểm và phần bệnh nhân.",
+     "Chọn hình thức thanh toán, ghi số tiền nhận, rồi chạm “💰 Thu tiền và lập biên lai”. Tiền thối lại sẽ hiện ra.",
+     "Hóa đơn có tên và logo cơ sở, số hóa đơn, ngày và giờ chính xác. In ra, tải PDF hoặc gửi qua “💬 WhatsApp”.",
+     "Mỗi lần xuất bán hoặc giao cho khoa cũng có hóa đơn: trong “Xuất kho”, chạm “Hóa đơn” trên dòng đó.",
+     "Để đổi đầu hóa đơn (tên, địa chỉ, điện thoại), vào “Cài đặt & sao lưu”, phần “Đầu hóa đơn”.",
+     "Trong “🛡 Bảo hiểm”, thêm các bảo hiểm và quỹ tương trợ. “Bảng kê” cho thấy mỗi bên còn nợ bao nhiêu: gửi đi, rồi chạm “✓ Đánh dấu đã trả” khi đã trả.",
+     "Mỗi thao tác lưu ngày và giờ chính xác (giờ, phút, giây) theo đồng hồ điện thoại, và được ghi trên mọi tài liệu in hoặc xuất ra."
+    ]
+   },
+   {
+    "t": "21. Khi gặp sự cố",
     "e": [
      "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
      "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
@@ -5609,7 +5973,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. เมื่อมีปัญหา",
+    "t": "20. แคชเชียร์ ใบแจ้งหนี้ และประกัน",
+    "e": [
+     "แตะแท็บ “แคชเชียร์” แล้วแตะ “💰 การขายใหม่” เขียนชื่อผู้ป่วยหรือลูกค้า",
+     "เพิ่มสินค้า: เลือกจากรายการหรือแตะ “📷 สแกนสินค้าที่ขาย” แอปจะใช้ล็อตที่หมดอายุเร็วที่สุดก่อน",
+     "ถ้าผู้ป่วยมีประกันหรือกองทุนสุขภาพ ให้เลือก แอปจะคำนวณส่วนของประกันและส่วนของผู้ป่วย",
+     "เลือกวิธีชำระเงิน เขียนจำนวนเงินที่รับ แล้วแตะ “💰 รับเงินและออกใบเสร็จ” เงินทอนจะแสดงขึ้น",
+     "ใบแจ้งหนี้มีชื่อและโลโก้ของสถานพยาบาล เลขที่ วันที่ และเวลาที่แน่นอน พิมพ์ ดาวน์โหลดเป็น PDF หรือส่งทาง “💬 WhatsApp”",
+     "ทุกการจ่ายออกที่ขายหรือให้หน่วยงานก็มีใบแจ้งหนี้: ใน “จ่ายออก” แตะ “ใบแจ้งหนี้” บนแถวนั้น",
+     "หากต้องการเปลี่ยนหัวใบแจ้งหนี้ (ชื่อ ที่อยู่ โทรศัพท์) ไปที่ “ตั้งค่าและสำรองข้อมูล” ส่วน “หัวใบแจ้งหนี้”",
+     "ใน “🛡 ประกัน” เพิ่มประกันและกองทุนของคุณ “ใบแจ้งยอด” แสดงยอดที่แต่ละแห่งยังค้าง: ส่งไป แล้วแตะ “✓ ทำเครื่องหมายว่าจ่ายแล้ว” เมื่อจ่ายแล้ว",
+     "ทุกการกระทำจะเก็บวันที่และเวลาที่แน่นอน (ชั่วโมง นาที วินาที) ตามนาฬิกาโทรศัพท์ และพิมพ์อยู่บนทุกเอกสารที่พิมพ์หรือส่งออก"
+    ]
+   },
+   {
+    "t": "21. เมื่อมีปัญหา",
     "e": [
      "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
      "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
@@ -5817,7 +6195,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. সমস্যা হলে",
+    "t": "20. ক্যাশ, চালান ও বীমা",
+    "e": [
+     "“ক্যাশ” ট্যাব ছুঁয়ে তারপর “💰 নতুন বিক্রি” ছুঁয়ে দিন। রোগী বা ক্রেতার নাম লিখুন।",
+     "পণ্য যোগ করুন: তালিকা থেকে বাছুন বা “📷 বিক্রি করা পণ্য স্ক্যান করুন” ছুঁয়ে দিন। অ্যাপ আগে সেই লট নেয় যার মেয়াদ আগে শেষ হয়।",
+     "রোগীর বীমা বা স্বাস্থ্য সমিতি থাকলে সেটি বাছুন। অ্যাপ বীমার অংশ ও রোগীর অংশ হিসাব করে।",
+     "পরিশোধের পদ্ধতি বাছুন, প্রাপ্ত টাকা লিখুন, তারপর “💰 টাকা নিন ও রসিদ দিন” ছুঁয়ে দিন। ফেরত দেওয়ার টাকা দেখা যায়।",
+     "চালানে প্রতিষ্ঠানের নাম ও লোগো, নম্বর, তারিখ ও সঠিক সময় থাকে। ছাপুন, PDF ডাউনলোড করুন বা “💬 WhatsApp” দিয়ে পাঠান।",
+     "বিক্রি বা বিভাগে দেওয়া প্রতিটি বের হওয়ারও চালান আছে: “স্টক আউট”-এ সারির “চালান” ছুঁয়ে দিন।",
+     "চালানের শিরোনাম (নাম, ঠিকানা, ফোন) বদলাতে “সেটিংস ও ব্যাকআপ”-এ যান, অংশ “চালানের শিরোনাম”।",
+     "“🛡 বীমা”-এ আপনার বীমা ও সমিতি যোগ করুন। “বিবরণী” দেখায় প্রত্যেকের এখনো কত বাকি: পাঠান, পরিশোধ হলে “✓ পরিশোধিত চিহ্ন দিন” ছুঁয়ে দিন।",
+     "প্রতিটি কাজ ফোনের ঘড়ি থেকে তারিখ ও সঠিক সময় (ঘণ্টা, মিনিট, সেকেন্ড) রাখে, এবং ছাপা বা রপ্তানি করা প্রতিটি নথিতে তা লেখা থাকে।"
+    ]
+   },
+   {
+    "t": "21. সমস্যা হলে",
     "e": [
      "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
      "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
@@ -6025,7 +6417,21 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "20. مسئلہ ہو تو",
+    "t": "20. کیش کاؤنٹر، بل اور بیمہ",
+    "e": [
+     "« کیش کاؤنٹر » ٹیب چھوئیں، پھر « 💰 نئی فروخت »۔ مریض یا گاہک کا نام لکھیں۔",
+     "مصنوعات شامل کریں: فہرست سے چنیں یا « 📷 فروخت شدہ پروڈکٹ اسکین کریں » چھوئیں۔ ایپ پہلے وہ لاٹ لیتی ہے جن کی میعاد جلد ختم ہوتی ہے۔",
+     "اگر مریض کے پاس بیمہ یا صحت کی باہمی تنظیم ہے تو اسے چنیں۔ ایپ بیمہ کا حصہ اور مریض کا حصہ نکالتی ہے۔",
+     "ادائیگی کا طریقہ چنیں، وصول شدہ رقم لکھیں، پھر « 💰 رقم وصول کریں اور رسید بنائیں » چھوئیں۔ واپس دینے کی رقم دکھائی دیتی ہے۔",
+     "بل پر ادارے کا نام اور لوگو، نمبر، تاریخ اور درست وقت ہوتا ہے۔ اسے پرنٹ کریں، PDF میں ڈاؤن لوڈ کریں یا « 💬 WhatsApp » سے بھیجیں۔",
+     "ہر بیچی گئی یا شعبے کو دی گئی نکاسی کا بھی بل ہوتا ہے: « اخراج » میں قطار پر « بل » چھوئیں۔",
+     "بل کا سرنامہ (نام، پتہ، فون) بدلنے کے لیے « ترتیبات اور بیک اپ » میں جائیں، حصہ « بل کا سرنامہ »۔",
+     "« 🛡 بیمے » میں اپنے بیمے اور تنظیمیں شامل کریں۔ « گوشوارہ » دکھاتا ہے کہ ہر ایک پر ابھی کتنا باقی ہے: بھیجیں، پھر ادائیگی ہونے پر « ✓ ادا شدہ نشان لگائیں » چھوئیں۔",
+     "ہر کام فون کی گھڑی سے اپنی تاریخ اور درست وقت (گھنٹہ، منٹ، سیکنڈ) رکھتا ہے، اور یہ ہر پرنٹ یا برآمد شدہ دستاویز پر لکھے ہوتے ہیں۔"
+    ]
+   },
+   {
+    "t": "21. مسئلہ ہو تو",
     "e": [
      "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
      "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",

@@ -48,6 +48,7 @@ const ONGLETS = [
   ["articles", "Articles & stock"],
   ["entrees", "Entrées"],
   ["sorties", "Sorties"],
+  ["caisse", "Caisse"],
   ["requisitions", "Réquisitions"],
   ["rapports", "Rapports"],
   ["peremptions", "Péremptions"],
@@ -64,7 +65,7 @@ function vide() {
   return {
     version: 1,
     reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true, devise: "USD" },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [],
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [], ventes: [], assureurs: [],
   };
 }
 /* Prix d'achat et de vente (demande du 19 décembre 2026) : la version RDC garde les prix.
@@ -192,6 +193,16 @@ function aujourdhui() {
   return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
 }
 function dateLocale(s) { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+/* Heure précise des actions (heure du téléphone) : chaque fiche garde « cree » et « modifie » */
+const maintenantISO = () => new Date().toISOString();
+const hms = iso => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toTimeString().slice(0, 8) : ""; };
+const jourLocal = iso => { const d = new Date(iso); return isNaN(d) ? "" : new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+/* « à 14:32:07 » si l'action a été faite le jour indiqué, sinon « enregistré le 18/12/2026 à 14:32:07 » */
+const quand = (x, date) => !x || !x.cree ? "" : jourLocal(x.cree) === date ? T("à {h}", { h: hms(x.cree) }) : T("enregistré le {d} à {h}", { d: fmtD(jourLocal(x.cree)), h: hms(x.cree) });
+const dateHeure = (date, x) => { const q = quand(x, date); return fmtD(date) + (q ? " " + q : ""); };
+const editeLe = () => T("Document édité le {d} à {h}", { d: fmtD(aujourdhui()), h: hms(maintenantISO()) });
+const fiche1 = x => x && x.cree ? `${fmtD(jourLocal(x.cree))} ${hms(x.cree)}` : "";
+const traceFiche = x => x && (x.cree || x.modifie) ? `<p class="muted traceFiche">${[x.cree ? esc(T("Enregistré le {d} à {h}", { d: fmtD(jourLocal(x.cree)), h: hms(x.cree) })) : "", x.modifie ? esc(T("Modifié le {d} à {h}", { d: fmtD(jourLocal(x.modifie)), h: hms(x.modifie) })) : ""].filter(Boolean).join(" · ")}</p>` : "";
 const fmtD = s => { const d = dateLocale(s); return d ? enLocale(l => d.toLocaleDateString(l)) : "—"; };
 function joursAvant(s) {
   const d = dateLocale(s); if (!d) return Infinity;
@@ -453,6 +464,7 @@ VUES.accueil = () => {
   <div class="bar noprint" style="margin-top:16px">
     <button class="pri" data-act="nouvelleEntree">+ Entrée de stock</button>
     <button class="pri" data-act="nouvelleSortie">− Sortie de stock</button>
+    <button class="pri" data-act="nouvelleVente">💰 Vente (caisse)</button>
     <button data-act="nouvelArticle">+ Article</button>
     <button data-act="nouvelEquip">+ Équipement</button>
     <button data-act="nouvelleReq">📝 Réquisition</button>
@@ -653,7 +665,7 @@ VUES.entrees = () => {
   <button class="pri" data-act="nouvelleEntree">+ Nouvelle entrée</button><button class="pri" data-act="scanEntree">📷 Scanner</button><button data-act="listeFourn">🏭 Fournisseurs</button><button data-act="csv" data-id="entrees">Exporter (Excel)</button></div>
   ${(() => { const t = liste.reduce((s, x) => s + (aPrix(x.l.prixAchat) ? x.l.prixAchat * num(x.l.qte) : 0), 0); return t ? `<p class="muted">${esc(T("Total des achats affichés : {m}", { m: fmtPrix(t) }))}</p>` : ""; })()}
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Quantité</th><th class="n">Prix d'achat</th><th>Fournisseur</th><th class="noprint"></th></tr></thead><tbody>
-  ${liste.map(({ l, a }) => { const s = statut(l.expiration); return `<tr><td>${fmtD(l.dateEntree)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l.numero)}</td><td>${l.fabrication ? fmtD(l.fabrication) : "—"}</td><td>${pastille(s)}<div class="muted">${fmtD(l.expiration)}</div></td>
+  ${liste.map(({ l, a }) => { const s = statut(l.expiration); return `<tr><td>${fmtD(l.dateEntree)}${quand(l, l.dateEntree) ? `<div class="muted">${esc(quand(l, l.dateEntree))}</div>` : ""}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l.numero)}</td><td>${l.fabrication ? fmtD(l.fabrication) : "—"}</td><td>${pastille(s)}<div class="muted">${fmtD(l.expiration)}</div></td>
   <td class="n">${fmtN(num(l.qte))} ${esc(a.unite)}<div class="muted">${T("reste {n}", { n: fmtN(resteLot(l)) })}</div></td><td class="n">${aPrix(l.prixAchat) ? `${fmtPrix(l.prixAchat)}<div class="muted">${esc(T("total {m}", { m: fmtPrix(l.prixAchat * num(l.qte)) }))}</div>` : "—"}</td><td>${esc(l.fournisseur || "—")}${(() => { const f = fournisseurParNom(l.fournisseur); return f && f.type ? `<div class="muted">${esc(T(f.type))}</div>` : ""; })()}${l.fabricant ? `<div class="muted">${esc(T("Fabricant : {f}", { f: l.fabricant }))}</div>` : ""}</td>
   <td class="acts noprint"><button class="sm" data-act="editEntree" data-id="${l.id}">Modifier</button></td></tr>`; }).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune entrée enregistrée.</div>`}`;
@@ -671,10 +683,10 @@ VUES.sorties = () => {
   <button class="pri" data-act="nouvelleSortie">− Nouvelle sortie</button><button class="pri" data-act="scanSortie">📷 Scanner</button><button data-act="csv" data-id="sorties">Exporter (Excel)</button></div>
   ${(() => { const t = liste.reduce((x, y) => x + (aPrix(y.s.prixVente) ? y.s.prixVente * num(y.s.qte) : 0), 0); return t ? `<p class="muted">${esc(T("Total des ventes affichées : {m}", { m: fmtPrix(t) }))}</p>` : ""; })()}
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th class="n">Quantité</th><th class="n">Prix de vente</th><th>Motif</th><th>Service / patient</th><th class="noprint"></th></tr></thead><tbody>
-  ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${l.fabrication ? T("fab. {d}", { d: fmtD(l.fabrication) }) + " · " : ""}${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
+  ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}${quand(s, s.date) ? `<div class="muted">${esc(quand(s, s.date))}</div>` : ""}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${l.fabrication ? T("fab. {d}", { d: fmtD(l.fabrication) }) + " · " : ""}${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
   <td class="n">${num(s.qte) < 0 ? `+${fmtN(-num(s.qte))} ${esc(a.unite)}<div class="muted">${T("surplus trouvé")}</div>` : `${fmtN(num(s.qte))} ${esc(a.unite)}`}</td><td class="n">${aPrix(s.prixVente) ? `${fmtPrix(s.prixVente)}<div class="muted">${esc(T("total {m}", { m: fmtPrix(s.prixVente * num(s.qte)) }))}</div>` : "—"}</td><td>${s.motif === "vente" ? `<span class="pill g">Patient</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
   <td>${esc(s.service || "")}${s.beneficiaire ? `<div class="muted">${esc(s.beneficiaire)}</div>` : ""}</td>
-  <td class="acts noprint"><button class="sm" data-act="editSortie" data-id="${s.id}">Modifier</button></td></tr>`).join("")}
+  <td class="acts noprint">${s.motif !== "inventaire" ? `<button class="sm" data-act="factureSortie" data-id="${s.id}">🧾 ${esc(T("Facture"))}</button>` : ""}<button class="sm" data-act="editSortie" data-id="${s.id}">Modifier</button></td></tr>`).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune sortie enregistrée.</div>`}`;
 };
 
@@ -724,7 +736,7 @@ VUES.inventaire = () => {
   return `<h2>Inventaire</h2><p class="sub">Comptage physique du stock et correction des écarts.</p>${corps}
   <h3>Inventaires terminés</h3>
   ${hist.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th class="n">${T("Lots comptés")}</th><th class="n">${T("Écarts")}</th><th class="noprint"></th></tr></thead><tbody>
-  ${hist.map(h => `<tr><td>${fmtD(h.date)}</td><td class="n">${h.lignes.length}</td><td class="n">${h.lignes.filter(l => Math.abs(num(l.compte) - num(l.theo)) > 1e-9).length}</td>
+  ${hist.map(h => `<tr><td>${fmtD(h.date)}${quand(h, h.date) ? `<div class="muted">${esc(quand(h, h.date))}</div>` : ""}</td><td class="n">${h.lignes.length}</td><td class="n">${h.lignes.filter(l => Math.abs(num(l.compte) - num(l.theo)) > 1e-9).length}</td>
   <td class="acts noprint"><button class="sm" data-act="invImprimer" data-id="${h.id}">🖨 ${T("Imprimer")}</button><button class="sm" data-act="invPdf" data-id="${h.id}">PDF</button><button class="sm" data-act="invWord" data-id="${h.id}">Word</button></td></tr>`).join("")}
   </tbody></table></div>` : `<div class="card empty">${T("Aucun inventaire terminé.")}</div>`}`;
 };
@@ -743,13 +755,13 @@ function modeleInventaire(h) {
   return {
     clinique: D.reglages.clinique || CLINIQUE_DEFAUT, titre: fiche ? T("FICHE DE COMPTAGE (INVENTAIRE)") : T("COMPTE RENDU D'INVENTAIRE"),
     numero: T("Inventaire du {d}", { d: fmtD(inv.date) }), titreDoc: T("Inventaire du {d}", { d: fmtD(inv.date) }),
-    infos: [[T("Date"), fmtD(inv.date)], [T("Lots"), String(L.length)]],
+    infos: [[T("Date"), dateHeure(inv.date, inv)], [T("Lots"), String(L.length)]],
     entetes: [T("N°"), T("Article"), T("N° de lot"), T("Expiration"), T("Stock enregistré"), T("Quantité comptée"), T("Écart")],
     align: ["center", "left", "left", "left", "right", "right", "right"], W: [0.06, 0.30, 0.15, 0.13, 0.12, 0.12, 0.12],
     lignes: L.map((x, i) => [String(i + 1), x.a.nom, x.l.numero || "—", fmtD(x.l.expiration), fmtN(x.theo), fiche ? "" : fmtN(x.compte), fiche ? "" : ecart(x)]),
     obsTitre: T("Observation"), obs: "", notes: fiche ? [T("Comptez chaque lot séparément et écrivez la quantité trouvée. Écart = quantité comptée − stock enregistré.")] : [T("Les écarts ont été enregistrés comme sorties « Écart d'inventaire » (un surplus est compté en moins).")],
     signatures: [T("Compté par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
-    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), fichier: `inventaire_${inv.date}`,
+    edite: editeLe(), fichier: `inventaire_${inv.date}`,
   };
 }
 function validerInventaire() {
@@ -759,9 +771,9 @@ function validerInventaire() {
   const ecarts = comptes.filter(x => Math.abs(num(x.c) - x.theo) > 1e-9), nonComptes = L.length - comptes.length;
   confirmer(T("Valider l'inventaire ? {c} lot(s) compté(s), {e} écart(s) à corriger.", { c: comptes.length, e: ecarts.length }) + (nonComptes ? " " + T("{n} lot(s) non compté(s) resteront comme ils sont.", { n: nonComptes }) : ""), () => {
     const date = aujourdhui(), id = uid();
-    for (const x of ecarts) D.sorties.push({ id: uid(), articleId: x.a.id, lotId: x.l.id, qte: Math.round((x.theo - num(x.c)) * 1000) / 1000, motif: "inventaire", date, service: "", beneficiaire: T("Inventaire du {d}", { d: fmtD(date) }), inventaireId: id });
+    for (const x of ecarts) D.sorties.push({ id: uid(), cree: maintenantISO(), articleId: x.a.id, lotId: x.l.id, qte: Math.round((x.theo - num(x.c)) * 1000) / 1000, motif: "inventaire", date, service: "", beneficiaire: T("Inventaire du {d}", { d: fmtD(date) }), inventaireId: id });
     D.inventaires = D.inventaires || [];
-    D.inventaires.push({ id, date, debut: inv.date, lignes: comptes.map(x => ({ lotId: x.l.id, articleId: x.a.id, nom: x.a.nom, numero: x.l.numero, expiration: x.l.expiration, theo: x.theo, compte: num(x.c) })) });
+    D.inventaires.push({ id, cree: maintenantISO(), date, debut: inv.date, lignes: comptes.map(x => ({ lotId: x.l.id, articleId: x.a.id, nom: x.a.nom, numero: x.l.numero, expiration: x.l.expiration, theo: x.theo, compte: num(x.c) })) });
     delete D.invEnCours;
     toast(ecarts.length ? T("Inventaire validé : {n} écart(s) corrigé(s) dans le stock.", { n: ecarts.length }) : "Inventaire validé : aucun écart, le stock est juste.");
   });
@@ -807,7 +819,13 @@ VUES.reglages = () => {
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
     <label><span>Monnaie des prix</span><input name="devise" value="${esc(r.devise || "USD")}" list="devises" maxlength="6" autocomplete="off" style="text-transform:uppercase"></label>
-  </div><datalist id="devises">${["USD", "CDF", "EUR", "RWF", "BIF", "UGX", "KES", "TZS", "XAF", "XOF", "NGN", "GHS", "ZAR", "AOA", "ZMW"].map(x => `<option>${x}</option>`).join("")}</datalist><button class="pri" type="submit">Enregistrer les réglages</button></form>
+  </div><fieldset class="blocFourn"><legend>${esc(T("En-tête des factures"))}</legend>
+    <p class="muted" style="margin-top:0">${esc(T("Écrit en haut de chaque facture, avec le logo. Laissez le nom vide pour reprendre le nom de l'établissement."))}</p>
+    <div class="f2"><label><span>${esc(T("Nom sur la facture"))}</span><input name="factNom" value="${esc((r.facture || {}).nom)}" placeholder="${esc(r.clinique || "")}"></label>
+    <label><span>${esc(T("Adresse"))}</span><input name="factAdresse" value="${esc((r.facture || {}).adresse)}"></label>
+    <label><span>${esc(T("Téléphone"))}</span><input name="factTel" type="tel" value="${esc((r.facture || {}).tel)}"></label>
+    <label><span>${esc(T("Adresse e-mail"))}</span><input name="factEmail" type="email" value="${esc((r.facture || {}).email)}"></label>
+    <label><span>${esc(T("Autre mention (RCCM, n° d'impôt…)"))}</span><input name="factMention" value="${esc((r.facture || {}).mention)}"></label></div></fieldset><datalist id="devises">${["USD", "CDF", "EUR", "RWF", "BIF", "UGX", "KES", "TZS", "XAF", "XOF", "NGN", "GHS", "ZAR", "AOA", "ZMW"].map(x => `<option>${x}</option>`).join("")}</datalist><button class="pri" type="submit">Enregistrer les réglages</button></form>
   <h3>${T("Logo de l'établissement")}</h3>
   <div class="card logoEtabCarte" style="max-width:720px">
     <p class="muted" style="margin-top:0">${T("Le logo de votre clinique, hôpital ou centre de santé s'affiche en haut de l'application et sur les réquisitions, PDF et Word. Sans logo, c'est le nom de l'établissement qui s'affiche.")}</p>
@@ -908,7 +926,7 @@ function formArticle(a, preset) {
     if (D.articles.some(x => x.id !== a.id && x.nom.toLowerCase() === v.nom.toLowerCase())) return "Un article porte déjà ce nom.";
     const autre = v.code && articleParCode(v.code); if (autre && autre.id !== a.id) return T("Ce code est déjà celui de l'article « {a} ».", { a: autre.nom });
     const o = { nom: v.nom, code: v.code, categorie: v.categorie, service: v.service, section: v.section, unite: v.unite || "unité(s)", seuil: num(v.seuil), notes: v.notes, prixAchat: lirePrix(v.prixAchat), prixVente: lirePrix(v.prixVente) };
-    if (n) { const nv = { id: uid(), ...o }; D.articles.push(nv); if (preset && preset.ensuite) apresOk = () => preset.ensuite(nv); } else { sansArgent(a); Object.assign(a, o); }
+    if (n) { const nv = { id: uid(), cree: maintenantISO(), ...o }; D.articles.push(nv); if (preset && preset.ensuite) apresOk = () => preset.ensuite(nv); } else { sansArgent(a); Object.assign(a, o, { modifie: maintenantISO() }); }
     toast(n ? "Article créé." : "Article modifié.");
   });
   pied(boutonsStd(n ? "" : "supprArticle"));
@@ -936,7 +954,7 @@ function formEntree(l, articleId, preset, depuisScan) {
   <details id="contactsFourn"><summary>Coordonnées du fournisseur (facultatif)</summary>${champsContact(fi, "f_")}</details></fieldset>
   <label><span>Remarque (bon de livraison…)</span><input name="note" value="${esc(l.note)}"></label>
   ${l.lu ? `<div class="info">${esc(T("Lot et date d'expiration lus sur la boîte : vérifiez-les."))}</div>` : ""}
-  <div class="info" id="lotExiste" hidden></div>
+  <div class="info" id="lotExiste" hidden></div>${n ? "" : traceFiche(l)}
   <datalist id="fourn">${nomsFournisseurs().map(f => `<option>${esc(f)}</option>`).join("")}</datalist>
   <datalist id="fabr">${[...new Set(D.lots.map(x => x.fabricant).filter(Boolean))].map(f => `<option>${esc(f)}</option>`).join("")}</datalist>
   <div class="info" id="apercuExp" hidden></div>`, v => {
@@ -952,7 +970,7 @@ function formEntree(l, articleId, preset, depuisScan) {
     const errC = verifierContact(v, "f_"); if (errC) return errC;
     const o = { articleId: v.articleId, numero: v.numero, fabrication: v.fabrication, expiration: v.expiration, qte: num(v.qte), dateEntree: v.dateEntree || aujourdhui(), fournisseur: v.fournisseur, fabricant: v.fabricant, note: v.note, prixAchat: lirePrix(v.prixAchat) };
     if (aPrix(o.prixAchat)) { const ar = article(v.articleId); if (ar) ar.prixAchat = o.prixAchat; }
-    if (n) D.lots.push({ id: uid(), ...o }); else { sansArgent(l); Object.assign(l, o); }
+    if (n) D.lots.push({ id: uid(), cree: maintenantISO(), ...o }); else { sansArgent(l); Object.assign(l, o, { modifie: maintenantISO() }); }
     if (v.fournisseur) enregistrerFournisseur(v.fournisseur, { type: v.type, tel: v.f_tel, whatsapp: v.f_whatsapp, site: v.f_site, email: v.f_email, adresse: v.f_adresse });
     toast(n ? "Entrée enregistrée." : "Entrée modifiée.");
     if (depuisScan) {
@@ -997,7 +1015,7 @@ function formSortie(s, preset, depuisScan) {
   <label><span>Date</span><input name="date" type="date" value="${esc(s.date)}"></label>
   <label><span>Service demandeur</span>${selService(s.service, true)}</label>
   <label><span>Patient / bénéficiaire</span><input name="beneficiaire" value="${esc(s.beneficiaire)}"></label></div>
-  <div class="info" id="totS"></div><div class="info" id="montantS" hidden></div>`, v => {
+  <div class="info" id="totS"></div><div class="info" id="montantS" hidden></div>${n ? "" : traceFiche(s)}`, v => {
     if (!v.articleId) return "Choisissez l'article.";
     if (!v.lotId) return "Choisissez le lot.";
     const q = num(v.qte); if (q <= 0) return "La quantité doit être supérieure à 0.";
@@ -1007,10 +1025,11 @@ function formSortie(s, preset, depuisScan) {
     const o = { articleId: v.articleId, lotId: v.lotId, qte: q, motif: v.motif, date: v.date || aujourdhui(), service: v.service, beneficiaire: v.beneficiaire, prixVente: lirePrix(v.prixVente) };
     /* Le dernier prix de vente devient le prix habituel ; les sorties passées gardent leur prix */
     if (MOTIFS_PRIX.has(v.motif) && aPrix(o.prixVente)) { const ar = article(v.articleId); if (ar) ar.prixVente = o.prixVente; }
-    if (n) D.sorties.push({ id: uid(), ...o }); else { sansArgent(s); Object.assign(s, o); }
+    if (n) D.sorties.push({ id: uid(), cree: maintenantISO(), ...o }); else { sansArgent(s); Object.assign(s, o, { modifie: maintenantISO() }); }
     const st = statut(l.expiration);
     toast(st.c === "x" ? "Sortie enregistrée — attention : ce lot est périmé !" : n ? "Sortie enregistrée." : "Sortie modifiée.");
-    if (depuisScan) apresOk = suite => { if (suite) ouvrirScan("sortie"); };
+    const nouvelle = n ? D.sorties[D.sorties.length - 1] : null;
+    apresOk = suite => { if (suite && depuisScan) return ouvrirScan("sortie"); if (nouvelle && MOTIFS_PRIX.has(nouvelle.motif)) ouvrirFacture(modeleFactureSortie(nouvelle)); };
   });
   pied(depuisScan ? `<button type="button" data-act="annuler">Annuler</button><button type="submit" data-suite="1">Enregistrer et scanner le suivant</button><button type="submit" class="pri">Enregistrer</button>` : boutonsStd(n ? "" : "supprSortie"));
   dlgForm.dataset.id = s.id || "";
@@ -1056,7 +1075,7 @@ function formEquip(e) {
   <label><span>Remarques</span><textarea name="notes" rows="2">${esc(e.notes)}</textarea></label>`, v => {
     if (!v.nom) return "Le nom est obligatoire.";
     const o = { nom: v.nom, type: v.type, service: v.service, etat: v.etat, marque: v.marque, serie: v.serie, quantite: Math.max(1, Math.round(num(v.quantite)) || 1), dateAchat: v.dateAchat, fournisseur: v.fournisseur, maintenance: v.maintenance, notes: v.notes, prixAchat: lirePrix(v.prixAchat), prixActe: lirePrix(v.prixActe) };
-    if (n) D.equipements.push({ id: uid(), ...o }); else { sansArgent(e); Object.assign(e, o); }
+    if (n) D.equipements.push({ id: uid(), cree: maintenantISO(), ...o }); else { sansArgent(e); Object.assign(e, o, { modifie: maintenantISO() }); }
     toast(n ? "Équipement enregistré." : "Équipement modifié.");
   });
   pied(boutonsStd(n ? "" : "supprEquip"));
@@ -1076,7 +1095,7 @@ function formUtil(u, eqId) {
   ${champPrix("prixActe", "Prix d'un acte ou examen ({u})", n && !aPrix(u.prixActe) ? (D.equipements.find(e => e.id === u.equipementId) || D.equipements[0] || {}).prixActe : u.prixActe)}</div>`, v => {
     if (num(v.actes) <= 0) return "Indiquez au moins 1 acte.";
     const o = { equipementId: v.equipementId, date: v.date || aujourdhui(), actes: num(v.actes), patient: v.patient, prixActe: lirePrix(v.prixActe) };
-    if (n) D.utilisations.push({ id: uid(), ...o }); else { sansArgent(u); Object.assign(u, o); }
+    if (n) D.utilisations.push({ id: uid(), cree: maintenantISO(), ...o }); else { sansArgent(u); Object.assign(u, o, { modifie: maintenantISO() }); }
     toast("Actes enregistrés.");
   });
   pied(boutonsStd(n ? "" : "supprUtil"));
@@ -1090,7 +1109,7 @@ function histEquip(e) {
   ouvrir(`<h3>${esc(e.nom)}</h3><p class="muted" style="margin-top:0"><span>${esc(e.type)}</span> · <span>${esc(e.service)}</span>${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}${e.maintenance ? " · " + esc(T("prochaine maintenance {d}", { d: fmtD(e.maintenance) })) : ""}</p>
   <div class="grid"><div class="card kpi p"><div class="v">${fmtN(b.actes)}</div><div class="l">actes réalisés</div></div><div class="card kpi"><div class="v">${fmtN(num(e.quantite) || 1)}</div><div class="l">quantité</div></div></div>
   <h3>Historique des actes</h3>
-  ${us.length ? `<div class="tw"><table><thead><tr><th>Date</th><th class="n">Actes</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td>${fmtD(u.date)}${u.patient ? `<div class="muted">${esc(u.patient)}</div>` : ""}</td><td class="n">${fmtN(num(u.actes))}${aPrix(u.prixActe) ? `<div class="muted">${esc(T("total {m}", { m: fmtPrix(u.prixActe * num(u.actes)) }))}</div>` : ""}</td><td class="acts"><button type="button" class="sm" data-act="editUtil" data-id="${u.id}">Modifier</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun acte enregistré.</p>`}`, () => true);
+  ${us.length ? `<div class="tw"><table><thead><tr><th>Date</th><th class="n">Actes</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td>${fmtD(u.date)}${quand(u, u.date) ? `<div class="muted">${esc(quand(u, u.date))}</div>` : ""}${u.patient ? `<div class="muted">${esc(u.patient)}</div>` : ""}</td><td class="n">${fmtN(num(u.actes))}${aPrix(u.prixActe) ? `<div class="muted">${esc(T("total {m}", { m: fmtPrix(u.prixActe * num(u.actes)) }))}</div>` : ""}</td><td class="acts"><button type="button" class="sm" data-act="factureActe" data-id="${u.id}">🧾 ${esc(T("Facture"))}</button><button type="button" class="sm" data-act="editUtil" data-id="${u.id}">Modifier</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun acte enregistré.</p>`}`, () => true);
   pied(`<button type="button" data-act="utilEquip" data-id="${e.id}">+ Actes</button><button type="submit" class="pri">Fermer</button>`);
 }
 
@@ -1123,7 +1142,7 @@ VUES.requisitions = () => {
   <p class="sub">Demandez des articles : choisissez-les dans la liste de l'application et/ou ajoutez-en d'autres. Ensuite, téléchargez la réquisition en Word (modifiable) ou en PDF, ou imprimez-la.</p>
   <div class="bar noprint"><button class="pri" data-act="nouvelleReq">+ Nouvelle réquisition</button></div>
   ${L.length ? `<div class="tw"><table class="stack"><thead><tr><th>N°</th><th>Date</th><th>Service</th><th>Demandeur</th><th class="n">Articles</th><th>Actions</th></tr></thead><tbody>
-  ${L.map(r => `<tr><td><b>${esc(r.numero)}</b></td><td>${fmtD(r.date)}</td><td>${esc(T(r.service || ""))}</td><td>${esc(r.demandeur || "—")}</td><td class="n">${r.lignes.length}</td>
+  ${L.map(r => `<tr><td><b>${esc(r.numero)}</b></td><td>${fmtD(r.date)}${quand(r, r.date) ? `<div class="muted">${esc(quand(r, r.date))}</div>` : ""}</td><td>${esc(T(r.service || ""))}</td><td>${esc(r.demandeur || "—")}</td><td class="n">${r.lignes.length}</td>
   <td class="acts"><button class="sm" data-act="reqWord" data-id="${r.id}">📄 Word</button><button class="sm" data-act="reqPdf" data-id="${r.id}">📕 PDF</button><button class="sm" data-act="reqImprimer" data-id="${r.id}">🖨 Imprimer</button><button class="sm" data-act="editReq" data-id="${r.id}">Modifier</button></td></tr>`).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune réquisition pour l'instant.</div>`}`;
 };
@@ -1170,7 +1189,7 @@ function formReq(r, preset) {
     if (!v.date) return "La date est obligatoire.";
     const o = { date: v.date, service: v.service, demandeur: v.demandeur, dest: v.dest, obs: v.obs, lignes };
     let rr = r;
-    if (n) { rr = { id: uid(), numero: numeroReq(v.date), ...o }; D.requisitions.push(rr); } else Object.assign(r, o);
+    if (n) { rr = { id: uid(), cree: maintenantISO(), numero: numeroReq(v.date), ...o }; D.requisitions.push(rr); } else Object.assign(r, o, { modifie: maintenantISO() });
     if (imp) setTimeout(() => imprimerReq(rr), 80);
     toast(n ? "Réquisition enregistrée. Téléchargez-la en Word ou en PDF, ou imprimez-la." : "Réquisition modifiée.");
     if (onglet !== "requisitions") setTimeout(() => aller("requisitions"), 0);
@@ -1235,18 +1254,19 @@ function reqModele(r) {
   return {
     clinique: D.reglages.clinique || CLINIQUE_DEFAUT,
     titre: T("RÉQUISITION D'ARTICLES"), numero: T("N° {n}", { n: r.numero }),
-    infos: [[T("Date"), fmtD(r.date)], [T("Service demandeur"), T(r.service || "")], [T("Demandeur"), r.demandeur || ""], [T("Adressée à"), r.dest || ""]],
+    infos: [[T("Date"), dateHeure(r.date, r)], [T("Service demandeur"), T(r.service || "")], [T("Demandeur"), r.demandeur || ""], [T("Adressée à"), r.dest || ""]],
     entetes: [T("N°"), T("Article"), T("Unité"), T("Stock actuel"), T("Quantité demandée"), T("Quantité accordée"), T("Observation")],
     lignes: r.lignes.map((l, i) => [String(i + 1), l.nom, l.unite || "", l.stock == null ? "—" : fmtN(l.stock), fmtN(num(l.qte)), "", l.obs || ""]),
     obsTitre: T("Observation"), obs: r.obs || "",
     signatures: [T("Demandé par"), T("Approuvé par"), T("Reçu par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
-    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), titreDoc: `${T("Réquisition")} ${r.numero}`,
+    edite: editeLe(), titreDoc: `${T("Réquisition")} ${r.numero}`,
   };
 }
 const ALIGN_REQ = ["center", "left", "left", "right", "right", "right", "left"];
 
 /* --- Impression --- */
 function htmlReq(m) {
+  if (!m.edite) m.edite = editeLe();
   const A = m.align || ALIGN_REQ, al = i => ` style="text-align:${A[i]}"`;
   return `<div class="docReq">${logoEtab() ? `<img class="dq-logo" src="${esc(logoEtab())}" alt="">` : ""}<div class="dq-cl">${esc(m.clinique)}</div><div class="dq-t">${esc(m.titre)}</div><div class="dq-n">${esc(m.numero)}</div>
   <div class="dq-i">${m.infos.map(([a, b]) => `<div><b>${esc(a)} :</b> ${esc(b)}</div>`).join("")}</div>
@@ -1290,6 +1310,7 @@ function zipper(fichiers) {
   return assembler([...parts, ...central, new Uint8Array(e.buffer)]);
 }
 function docxReq(m) {
+  if (!m.edite) m.edite = editeLe();
   const x = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const run = (t, o = {}) => String(t ?? "").split("\n").map(p => `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b ? "<w:b/>" : ""}${o.c ? `<w:color w:val="${o.c}"/>` : ""}<w:sz w:val="${o.sz || 20}"/></w:rPr><w:t xml:space="preserve">${x(p)}</w:t></w:r>`).join("<w:r><w:br/></w:r>");
   const para = (runs, o = {}) => `<w:p><w:pPr>${o.bord ? `<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="1450A3"/></w:pBdr>` : ""}<w:spacing w:before="${o.av || 0}" w:after="${o.ap ?? 80}"/>${o.jc ? `<w:jc w:val="${o.jc}"/>` : ""}</w:pPr>${runs}</w:p>`;
@@ -1366,6 +1387,7 @@ function couper(texte, g, t, max) {
 }
 const chainePdf = s => "(" + s.replace(/[\\()]/g, "\\$&").replace(/[\x80-\xff]/g, c => "\\" + c.charCodeAt(0).toString(8).padStart(3, "0")) + ")";
 function pdfReq(m) {
+  if (!m.edite) m.edite = editeLe();
   const PW = 595.28, PH = 841.89, MG = 40, LW = PW - 2 * MG, pages = [];
   let ops, y;
   const page = () => { ops = []; pages.push(ops); y = PH - MG; };
@@ -1540,7 +1562,7 @@ function rapModele() {
   const base = {
     clinique: D.reglages.clinique || CLINIQUE_DEFAUT, numero: p.lib, obsTitre: T("Observation"), obs: "", notes: [],
     signatures: [T("Établi par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
-    edite: T("Document édité le {d}", { d: fmtD(aujourdhui()) }), p,
+    edite: editeLe(), p,
   };
   if (e.t === "conso") {
     const L = rapConso(p, e.sv);
@@ -1622,7 +1644,7 @@ VUES.rapports = () => {
   ${m.L.length ? tableModele(m) : `<div class="card empty">${esc(T(m.vide))}</div>`}
   ${m.L.length && e.t !== "prop" ? m.notes.map(t => `<p class="muted">${esc(t)}</p>`).join("") : ""}`;
 };
-function rapCsv(m) { return csv([[m.titre], [m.numero], ...m.infos.map(([a, b]) => [a, b]), [], m.entetes, ...m.lignes, [], ...m.notes.map(t => [t])]); }
+function rapCsv(m) { return csv([[m.titre], [m.numero], ...m.infos.map(([a, b]) => [a, b]), [], m.entetes, ...m.lignes, [], ...m.notes.map(t => [t]), [m.edite || editeLe()]]); }
 /* Ouvre le formulaire de réquisition déjà rempli avec les quantités proposées */
 function creerReqProposee() {
   const e = etatRap(), { M, L } = rapProp(e.psv, e.couv), per = `${M[0].lib} – ${M[2].lib}`;
@@ -1654,11 +1676,16 @@ function exporter(quoi) {
     ...D.articles.map(a => { const p = pireStatut(a.id); return [a.nom, a.code, a.categorie, a.service, a.section, a.unite, stockArticle(a.id), num(a.seuil), p ? p.t : "", a.notes, aPrix(a.prixAchat) ? a.prixAchat : "", aPrix(a.prixVente) ? a.prixVente : "", devise()]; })];
   else if (quoi === "entrees") L = [["Date réception", "Article", "N° lot", "Date de fabrication", "Expiration", "Statut", "Quantité", "Reste", "Fournisseur", "Type de fournisseur", "Téléphone", "Numéro WhatsApp", "Adresse e-mail", "Site web", "Fabricant", "Remarque", "Prix d'achat unitaire", "Montant", "Monnaie"],
     ...D.lots.map(l => { const a = article(l.articleId) || {}, f = fournisseurParNom(l.fournisseur) || {}; return [l.dateEntree, a.nom, l.numero, l.fabrication, l.expiration, statut(l.expiration).t, num(l.qte), resteLot(l), l.fournisseur, f.type ? T(f.type) : "", f.tel, f.whatsapp, f.email, f.site, l.fabricant, l.note, aPrix(l.prixAchat) ? l.prixAchat : "", aPrix(l.prixAchat) ? Math.round(l.prixAchat * num(l.qte) * 100) / 100 : "", devise()]; })];
+  else if (quoi === "ventes") L = [["Date", "Heure", "N° de reçu", "Patient ou client", "Téléphone", "Articles", "Montant", "Montant reçu", "Mode de paiement", "Monnaie", "État", "Assurance ou mutuelle", "N° d'adhérent", "Part assurance", "Part patient", "Payé par l'assurance"],
+    ...(D.ventes || []).map(v => [v.date, v.heure, v.numero, v.patient, v.tel, v.lignes.map(l => `${l.nom} × ${l.qte}`).join(" ; "), v.total, aPrix(v.recu) ? v.recu : "", T(v.mode), devise(), v.annule ? T("Annulé") : "", v.assureurNom || "", v.adherent || "", v.assureurId ? v.partAssurance : "", partPatient(v), v.assurancePayee ? fmtD(v.assurancePayeeLe) : ""])];
   else if (quoi === "sorties") L = [["Date", "Article", "N° lot", "Fabrication lot", "Expiration lot", "Quantité", "Motif", "Service", "Patient / bénéficiaire", "Prix de vente unitaire", "Montant", "Monnaie"],
     ...D.sorties.map(s => { const a = article(s.articleId) || {}, l = lot(s.lotId) || {}; return [s.date, a.nom, l.numero, l.fabrication, l.expiration, num(s.qte), MOTIFS[s.motif] || s.motif, s.service, s.beneficiaire]; })];
   else if (quoi === "equipements") L = [["Nom", "Type", "Service", "État", "Marque/modèle", "N° série", "Quantité", "Date achat", "Actes", "Prochaine maintenance", "Prix d'achat unitaire", "Prix d'un acte", "Monnaie"],
     ...D.equipements.map(e => { const b = bilanEquip(e); return [e.nom, e.type, e.service, e.etat, e.marque, e.serie, num(e.quantite), e.dateAchat, b.actes, e.maintenance, aPrix(e.prixAchat) ? e.prixAchat : "", aPrix(e.prixActe) ? e.prixActe : "", devise()]; })];
   if (!L) return;
+  const src = { entrees: D.lots, sorties: D.sorties, articles: D.articles, equipements: D.equipements }[quoi];
+  if (src) L = L.map((ligne, i) => [...ligne, i === 0 ? "Enregistré le" : fiche1(src[i - 1])]);
+  L.push([], [editeLe()]);
   const traduits = new Set([...CATEGORIES, ...SERVICES, ...TYPES_EQ, ...ETATS, ...Object.values(MOTIFS)]);
   L = L.map((ligne, i) => ligne.map(c => i === 0 || (typeof c === "string" && traduits.has(c)) ? T(c) : c));
   telecharger(`stock-clinique_${quoi}_${d}.csv`, csv(L), "text/csv;charset=utf-8");
@@ -1820,7 +1847,7 @@ document.addEventListener("click", ev => {
     exemple: () => { exemple(); sauver(); rendre(); toast("Données d'exemple chargées. Vous pourrez tout effacer dans Réglages."); },
     nouvelArticle: () => formArticle(), editArticle: () => formArticle(article(id)), ficheArticle: () => ficheArticle(article(id)),
     nouvelleEntree: () => formEntree(), editEntree: () => formEntree(lot(id)), entreeArt: () => formEntree(null, id),
-    nouvelleSortie: () => formSortie(), editSortie: () => { const so = D.sorties.find(s => s.id === id); if (so && so.motif === "inventaire") { dlgForm.dataset.id = so.id; confirmer(T("Cette ligne est un écart d'inventaire du {d}. La supprimer remet le stock du lot comme avant l'inventaire. Supprimer ?", { d: fmtD(so.date) }), () => { D.sorties = D.sorties.filter(s => s.id !== so.id); toast("Écart d'inventaire supprimé."); }); return; } formSortie(so); }, sortieArt: () => formSortie(null, { articleId: id }),
+    nouvelleSortie: () => formSortie(), editSortie: () => { const so = D.sorties.find(s => s.id === id); const vt = so && so.venteId && (D.ventes || []).find(v => v.id === so.venteId); if (vt) { toast(T("Cette sortie vient du reçu {n}. Pour la corriger, annulez le reçu dans Caisse.", { n: vt.numero })); return ouvrirRecu(vt); } if (so && so.motif === "inventaire") { dlgForm.dataset.id = so.id; confirmer(T("Cette ligne est un écart d'inventaire du {d}. La supprimer remet le stock du lot comme avant l'inventaire. Supprimer ?", { d: fmtD(so.date) }), () => { D.sorties = D.sorties.filter(s => s.id !== so.id); toast("Écart d'inventaire supprimé."); }); return; } formSortie(so); }, sortieArt: () => formSortie(null, { articleId: id }),
     sortieLot: () => { const l = lot(id); formSortie(null, { articleId: l.articleId, lotId: l.id }); },
     detruire: () => { const l = lot(id); formSortie(null, { articleId: l.articleId, lotId: l.id, motif: "perime", qte: resteLot(l) }); },
     nouvelEquip: () => formEquip(), editEquip: () => formEquip(equip(id)), histEquip: () => histEquip(equip(id)),
@@ -1915,6 +1942,7 @@ document.addEventListener("click", ev => {
   if (actions[act]) { ev.preventDefault(); actions[act](); }
   else if (actionsPartage[act]) { ev.preventDefault(); actionsPartage[act](id); }
   else if (actionsScan[act]) { ev.preventDefault(); actionsScan[act](id); }
+  else if (actionsCaisse[act]) { ev.preventDefault(); actionsCaisse[act](id); }
 });
 document.addEventListener("input", ev => {
   const f = ev.target.dataset?.f; if (!f) return;
@@ -1976,6 +2004,7 @@ document.addEventListener("submit", ev => {
   r.clinique = String(f.get("clinique") || "").trim() || CLINIQUE_DEFAUT;
   r.joursRouge = Math.max(1, Math.round(num(f.get("joursRouge"))) || 30);
   r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 90);
+  if (f.has("factNom")) r.facture = { nom: String(f.get("factNom") || "").trim(), adresse: String(f.get("factAdresse") || "").trim(), tel: String(f.get("factTel") || "").trim(), email: String(f.get("factEmail") || "").trim(), mention: String(f.get("factMention") || "").trim() };
   if (f.has("devise")) r.devise = String(f.get("devise") || "").trim().toUpperCase().slice(0, 6) || "USD";
   sauver(); rendre(); toast("Réglages enregistrés.");
 });
@@ -2350,7 +2379,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */
@@ -2362,7 +2391,7 @@ const ACTIONS_LECTURE = new Set(["scanArticle", "scanFermer", "scanValider", "sc
    téléphones, la modification la plus récente l'emporte ; les entrées et sorties
    de stock sont des lignes séparées, elles s'additionnent. */
 const URL_PARTAGE = ABO.partage || (/^https:\/\//.test(ABO.site || "") ? ABO.site.replace(/\/+$/, "") + "/api/partage" : "");
-const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs"];
+const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs", "ventes", "assureurs"];
 const REGLAGES_LOCAUX = ["derniereSauvegarde", "paiementEnCours", "telMomo"];
 const ID_OK = /^[\w.-]{1,80}$/;
 const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -2615,7 +2644,7 @@ const actionsPartage = {
     confirmer(T("Retirer {u} ? Cette personne ne pourra plus se connecter sur les téléphones du partage.", { u: u.user }), () => { D.utilisateurs = D.utilisateurs.filter(x => x.id !== id); });
   },
 };
-const ACTIONS_ADMIN = new Set(["ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
+const ACTIONS_ADMIN = new Set(["venteAnnuler", "ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
 
 /* ------------------------------------------------------------------ */
 /* Fournisseurs : fiche avec type et coordonnées (partagée)            */
@@ -2659,7 +2688,7 @@ function enregistrerFournisseur(nom, champs, ancien) {
   nom = String(nom || "").trim(); if (!nom) return null;
   D.fournisseurs = D.fournisseurs || [];
   let f = ancien || fournisseurParNom(nom);
-  if (!f) { f = { id: uid(), nom }; D.fournisseurs.push(f); }
+  if (!f) { f = { id: uid(), cree: maintenantISO(), nom }; D.fournisseurs.push(f); }
   const avant = f.nom;
   f.nom = nom;
   for (const k of ["type", ...CHAMPS_CONTACT]) if (champs[k] !== undefined) f[k] = champs[k];
@@ -2792,7 +2821,7 @@ function ajouterCode(a, code) {
 }
 
 const FORMATS_SCAN = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "code_93", "itf", "codabar", "qr_code", "data_matrix"];
-const TITRES_SCAN = { entree: "📷 Scanner une entrée", sortie: "📷 Scanner une sortie", chercher: "📷 Scanner un article", code: "📷 Scanner le code de l'article" };
+const TITRES_SCAN = { vente: "📷 Scanner un produit vendu", entree: "📷 Scanner une entrée", sortie: "📷 Scanner une sortie", chercher: "📷 Scanner un article", code: "📷 Scanner le code de l'article" };
 const dlgScan = $("#dlgScan");
 let scan = null, scanMem = {}, scanInconnu = null;
 /* Retour à chaque scan : clic + voyant vert si réussi, son grave + voyant rouge sinon, et vibration courte */
@@ -2912,6 +2941,12 @@ function traiterCode(t, mode) {
     if (inp) { inp.value = ic.code; inp.dispatchEvent(new Event("input", { bubbles: true })); }
     return toast(T("Code lu : {c}", { c: ic.code }));
   }
+  if (mode === "vente") {
+    if (!a) { toast(T("Produit inconnu : {c}. Enregistrez-le d'abord avec une entrée de stock.", { c: ic.code })); return formVente(); }
+    if (stockVendable(a.id) <= 0) { toast(T("Plus de stock pour « {a} ».", { a: a.nom })); return formVente(); }
+    const g = ic.g || {}, lp = g.lot ? lotsDe(a.id).find(x => memeNom(x.numero, g.lot) && resteLot(x) > 0) : null;
+    ajouterLigneVente(a, lp ? lp.id : ""); return formVente();
+  }
   if (!a) return dlgInconnu(ic, mode);
   if (mode === "chercher") return ficheArticle(a);
   if (mode === "sortie") return sortieScannee(a, ic);
@@ -2949,7 +2984,7 @@ const actionsScan = {
   scanSortie: () => ouvrirScan("sortie"),
   scanArticle: () => ouvrirScan("chercher"),
   scanCode: () => ouvrirScan("code"),
-  scanFermer: () => fermerScan(),
+  scanFermer: () => { const m = scan && scan.mode; fermerScan(); if (m === "vente" && venteEnCours) formVente(); },
   scanValider: () => { const i = $("#scanSaisie"); if (i && i.value.trim()) codeLu(i.value); else { voyant("ko", "Tapez d'abord le code."); if (i) i.focus(); } },
   scanTorche: async () => { try { const tr = scan.flux.getVideoTracks()[0]; scan.torche = !scan.torche; await tr.applyConstraints({ advanced: [{ torch: scan.torche }] }); } catch (e) { } },
   scanNouvelArticle: () => {
@@ -2969,6 +3004,333 @@ if (dlgScan) {
   dlgScan.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "scanSaisie") { e.preventDefault(); actionsScan.scanValider(); } });
 }
 window.__stockScan = { analyserGS1, cleCode, infoCode, decoderZXing, lecteurZXing };
+
+/* ------------------------------------------------------------------ */
+/* Caisse : vente au patient, encaissement et reçu                      */
+/* Chaque vente crée les sorties de stock (lots qui expirent en premier) */
+/* et garde son reçu (imprimer, PDF, WhatsApp).                         */
+/* ------------------------------------------------------------------ */
+const MODES_PAIEMENT = ["Espèces", "Mobile Money", "Carte bancaire", "Crédit (paiera plus tard)", "Autre"];
+let venteEnCours = null;
+const ventesListe = () => D.ventes || (D.ventes = []);
+const heureMaintenant = () => new Date().toTimeString().slice(0, 8);
+function numeroRecu(date) {
+  const p = "R" + date.replace(/-/g, "").slice(2), n = ventesListe().filter(v => String(v.numero || "").startsWith(p)).length + 1;
+  const app = PT && PT.appareil ? "-" + String(PT.appareil).replace(/[^\w]/g, "").slice(0, 2).toUpperCase() : "";
+  return `${p}-${String(n).padStart(3, "0")}${app}`;
+}
+/* Lots à utiliser pour une quantité : le lot lu sur la boîte d'abord, puis ceux qui expirent en premier (jamais un lot périmé) */
+function repartirLots(articleId, qte, lotPref, deja) {
+  const pris = deja || {};
+  const ls = lotsDe(articleId).map(l => ({ l, r: resteLot(l) - (pris[l.id] || 0), st: statut(l.expiration) }))
+    .filter(x => x.r > 1e-9 && x.st.c !== "x").sort((a, b) => (b.l.id === lotPref) - (a.l.id === lotPref) || a.st.j - b.st.j);
+  const res = []; let reste = qte;
+  for (const x of ls) { if (reste <= 1e-9) break; const q = Math.min(reste, x.r); res.push({ lot: x.l, qte: Math.round(q * 1000) / 1000 }); pris[x.l.id] = (pris[x.l.id] || 0) + q; reste -= q; }
+  return reste > 1e-9 ? null : res;
+}
+const stockVendable = id => lotsDe(id).filter(l => statut(l.expiration).c !== "x").reduce((t, l) => t + Math.max(0, resteLot(l)), 0);
+function lireVente() {
+  const v = venteEnCours; if (!v || !dlg.open) return;
+  const el = dlgForm.elements;
+  for (const k of ["patient", "tel", "mode", "recu", "remarque", "assureur", "taux", "adherent"]) if (el[k]) v[k] = el[k].value;
+  v.lignes.forEach((l, i) => { if (el["q_" + i]) l.qte = el["q_" + i].value; if (el["p_" + i]) l.prix = el["p_" + i].value; });
+}
+function ajouterLigneVente(a, lotPref) {
+  const v = venteEnCours; if (!v || !a) return;
+  const ex = v.lignes.find(l => l.articleId === a.id);
+  if (ex) ex.qte = String(num(ex.qte) + 1);
+  else v.lignes.push({ articleId: a.id, qte: "1", prix: aPrix(a.prixVente) ? String(a.prixVente) : "", lotPref: lotPref || "" });
+}
+const totalVente = v => v.lignes.reduce((t, l) => t + (aPrix(lirePrix(l.prix)) ? lirePrix(l.prix) * num(l.qte) : 0), 0);
+function formVente(nouvelle) {
+  if (nouvelle || !venteEnCours) venteEnCours = { patient: "", tel: "", mode: "Espèces", recu: "", remarque: "", assureur: "", taux: "", adherent: "", lignes: [] };
+  const v = venteEnCours, dispo = D.articles.filter(a => stockVendable(a.id) > 0).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  ouvrir(`<h3>Nouvelle vente</h3>${zoneErr}<div id="zoneVente">
+  <div class="f2"><label><span>Patient ou client</span><input name="patient" value="${esc(v.patient)}" autocomplete="off"></label>
+  <label><span>Téléphone (pour envoyer le reçu)</span><input name="tel" type="tel" inputmode="tel" value="${esc(v.tel)}" placeholder="+243…"></label></div>
+  ${v.lignes.length ? `<div class="tw"><table class="lignesVente"><thead><tr><th>Article</th><th class="n">Quantité</th><th class="n">${esc(T("Prix ({u})", { u: devise() }))}</th><th class="n">Montant</th><th></th></tr></thead><tbody>
+  ${v.lignes.map((l, i) => { const a = article(l.articleId) || { nom: "?" }; const m = aPrix(lirePrix(l.prix)) ? lirePrix(l.prix) * num(l.qte) : null;
+    return `<tr><td><b class="notr">${esc(a.nom)}</b><div class="muted">${esc(T("en stock : {n}", { n: fmtN(stockVendable(l.articleId)) }))}</div></td>
+    <td class="n"><input name="q_${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.qte)}" style="width:5.5em"></td>
+    <td class="n"><input name="p_${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.prix)}" style="width:6.5em"></td>
+    <td class="n" id="mt_${i}">${m === null ? "—" : fmtPrix(m)}</td>
+    <td><button type="button" class="sm dan" data-act="venteRetirer" data-id="${i}" aria-label="Retirer">✕</button></td></tr>`; }).join("")}
+  </tbody></table></div>` : `<p class="muted">${esc(T("Ajoutez les produits vendus : choisissez-les dans la liste ou scannez-les."))}</p>`}
+  <div class="bar"><select name="ajout" class="grow" aria-label="${esc(T("Produit à ajouter"))}"><option value="">${esc(T("— ajouter un produit —"))}</option>${dispo.map(a => `<option value="${a.id}">${esc(a.nom)} (${fmtN(stockVendable(a.id))} ${esc(a.unite)})</option>`).join("")}</select>
+  <button type="button" data-act="venteAjouter">+ Ajouter</button><button type="button" class="pri" data-act="scanVente">📷 Scanner</button></div>
+  <fieldset class="blocFourn"><legend>Assurance ou mutuelle</legend>
+  <div class="f2"><label><span>Assurance ou mutuelle</span><select name="assureur"><option value="">${esc(T("Aucune : le patient paie tout"))}</option>${assureursListe().slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === v.assureur ? " selected" : ""}>${esc(a.nom)}</option>`).join("")}</select></label>
+  <label><span>Part payée par l'assurance (%)</span><input name="taux" type="number" min="0" max="100" step="any" value="${esc(v.taux)}"></label>
+  <label><span>N° d'adhérent ou de carte</span><input name="adherent" value="${esc(v.adherent)}"></label></div>
+  <button type="button" class="sm" data-act="assListeVente">🛡 ${esc(T("Gérer les assurances"))}</button></fieldset>
+  <div class="totalVente" id="totalVente">${esc(T("Total : {m}", { m: fmtPrix(totalVente(v)) }))}</div>
+  <div class="partsVente" id="partsVente" hidden></div>
+  <div class="f2"><label><span>Mode de paiement</span><select name="mode">${opts(MODES_PAIEMENT, v.mode)}</select></label>
+  <label><span>${esc(T("Montant reçu ({u})", { u: devise() }))}</span><input name="recu" type="number" min="0" step="any" inputmode="decimal" value="${esc(v.recu)}"></label></div>
+  <div class="info" id="monnaie" hidden></div>
+  <label><span>Remarque</span><input name="remarque" value="${esc(v.remarque)}"></label></div>`, f => {
+    lireVente();
+    if (!v.lignes.length) return "Ajoutez au moins un produit.";
+    for (const l of v.lignes) {
+      const a = article(l.articleId); if (!a) return "Produit introuvable.";
+      if (num(l.qte) <= 0) return T("Quantité manquante pour « {a} ».", { a: a.nom });
+      if (!aPrix(lirePrix(l.prix))) return T("Prix de vente manquant pour « {a} ».", { a: a.nom });
+    }
+    /* Répartition sur les lots, tout ou rien */
+    const pris = {}, parts = [];
+    for (const l of v.lignes) {
+      const a = article(l.articleId), r = repartirLots(a.id, num(l.qte), l.lotPref, pris);
+      if (!r) return T("Stock insuffisant pour « {a} » : il reste {n} {u} (lots non périmés).", { a: a.nom, n: fmtN(stockVendable(a.id)), u: a.unite });
+      parts.push({ l, a, r });
+    }
+    const date = aujourdhui(), id = uid(), total = Math.round(totalVente(v) * 100) / 100;
+    const as = v.assureur ? assureur(v.assureur) : null, taux = as ? num(v.taux) : 0;
+    if (as && (v.taux === "" || taux < 0 || taux > 100)) return "La part de l'assurance doit être entre 0 et 100 %.";
+    const pa = as ? Math.round(total * taux) / 100 : 0, pp = Math.round((total - pa) * 100) / 100;
+    const recu = lirePrix(v.recu);
+    if (v.mode === "Espèces" && aPrix(recu) && recu + 1e-9 < pp) return T("Le montant reçu est plus petit que le total ({m}).", { m: fmtPrix(pp) });
+    const vente = { id, cree: maintenantISO(), numero: numeroRecu(date), date, heure: heureMaintenant(), patient: v.patient.trim(), tel: v.tel.trim(), mode: v.mode, recu: aPrix(recu) ? recu : null, total, remarque: v.remarque.trim(), lignes: [], sortieIds: [], par: (utilisateurCourant() || {}).user || "" };
+    if (as) Object.assign(vente, { assureurId: as.id, assureurNom: as.nom, taux, adherent: v.adherent.trim(), partAssurance: pa, partPatient: pp });
+    for (const { l, a, r } of parts) {
+      const prix = lirePrix(l.prix);
+      vente.lignes.push({ articleId: a.id, nom: a.nom, unite: a.unite, qte: num(l.qte), prix, lots: r.map(x => x.lot.numero) });
+      for (const x of r) { const sid = uid(); D.sorties.push({ id: sid, cree: maintenantISO(), articleId: a.id, lotId: x.lot.id, qte: x.qte, motif: "vente", date, service: "", beneficiaire: vente.patient || T("Vente {n}", { n: vente.numero }), prixVente: prix, venteId: id }); vente.sortieIds.push(sid); }
+      a.prixVente = prix;
+    }
+    ventesListe().push(vente);
+    venteEnCours = null;
+    toast(T("Vente enregistrée : reçu {n}.", { n: vente.numero }));
+    apresOk = () => ouvrirRecu(vente);
+  });
+  dlg.classList.add("large");
+  pied(`<button type="button" data-act="venteAbandon">Annuler</button><button type="submit" class="pri">💰 Encaisser et faire le reçu</button>`);
+  dlgForm.dataset.id = "";
+  const el = dlgForm.elements;
+  const maj = () => {
+    lireVente();
+    v.lignes.forEach((l, i) => { const z = $("#mt_" + i); if (z) z.textContent = aPrix(lirePrix(l.prix)) ? fmtPrix(lirePrix(l.prix) * num(l.qte)) : "—"; });
+    const tt = totalVente(v), r = lirePrix(v.recu), z = $("#monnaie"), as = v.assureur ? assureur(v.assureur) : null;
+    const pa = as ? Math.round(tt * num(v.taux)) / 100 : 0, t = tt - pa, zp = $("#partsVente");
+    $("#totalVente").textContent = T("Total : {m}", { m: fmtPrix(tt) });
+    zp.hidden = !as; if (as) zp.textContent = T("Part assurance : {a} · Part patient à payer : {p}", { a: fmtPrix(pa), p: fmtPrix(t) });
+    z.hidden = !(aPrix(r) && r > 0);
+    if (!z.hidden) z.textContent = r + 1e-9 >= t ? T("Monnaie à rendre : {m}", { m: fmtPrix(r - t) }) : T("Il manque {m}.", { m: fmtPrix(t - r) });
+  };
+  $("#zoneVente").addEventListener("input", maj); maj();
+  el.assureur.addEventListener("change", () => { const a = assureur(el.assureur.value); el.taux.value = a ? a.taux : ""; maj(); });
+  if (el.ajout) el.ajout.addEventListener("change", () => { if (el.ajout.value) actionsCaisse.venteAjouter(); });
+}
+/* En-tête des factures : nom (Réglages, sinon nom de l'établissement), adresse, téléphone, e-mail, mention */
+function enteteFacture() {
+  const f = D.reglages.facture || {}, infos = [];
+  if (f.adresse) infos.push([T("Adresse"), f.adresse]);
+  if (f.tel) infos.push([T("Téléphone"), f.tel]);
+  if (f.email) infos.push([T("Adresse e-mail"), f.email]);
+  if (f.mention) infos.push([T("Mention"), f.mention]);
+  return { nom: f.nom || D.reglages.clinique || CLINIQUE_DEFAUT, infos };
+}
+function numeroFacture(date) {
+  const p = "F" + date.replace(/-/g, "").slice(2), n = [...D.sorties, ...D.utilisations].filter(x => String(x.numeroFacture || "").startsWith(p)).length + 1;
+  const app = PT && PT.appareil ? "-" + String(PT.appareil).replace(/[^\w]/g, "").slice(0, 2).toUpperCase() : "";
+  return `${p}-${String(n).padStart(3, "0")}${app}`;
+}
+function modeleFacture(x, lignes, infos, fichier) {
+  const tot = lignes.reduce((t, l) => t + (aPrix(l.prix) ? l.prix * l.qte : 0), 0);
+  return {
+    clinique: enteteFacture().nom, titre: T("FACTURE"), numero: T("Facture n° {n}", { n: x.numeroFacture }), titreDoc: T("Facture n° {n}", { n: x.numeroFacture }),
+    infos: [...enteteFacture().infos, [T("Date"), dateHeure(x.date, x)], ...infos],
+    entetes: [T("N°"), T("Article"), T("Quantité"), T("Prix unitaire"), T("Montant")], align: ["center", "left", "right", "right", "right"], W: [0.06, 0.44, 0.14, 0.18, 0.18],
+    lignes: lignes.map((l, i) => [String(i + 1), l.nom, `${fmtN(l.qte)} ${l.unite || ""}`.trim(), fmtPrix(l.prix), aPrix(l.prix) ? fmtPrix(l.prix * l.qte) : "—"]),
+    obsTitre: "", obs: "", notes: [T("Total : {m}", { m: fmtPrix(tot) }), T("Merci de votre confiance.")],
+    signatures: [T("Pour l'établissement"), T("Reçu par")], champsSig: [T("Nom :"), T("Signature :")],
+    edite: editeLe() + " · Stock Clinique · APSA", fichier: `facture_${x.numeroFacture}`,
+  };
+}
+function modeleFactureSortie(s) {
+  if (!s.numeroFacture) s.numeroFacture = numeroFacture(s.date || aujourdhui());
+  const a = article(s.articleId) || { nom: "?" }, l = lot(s.lotId) || {};
+  const infos = [[T("Patient / bénéficiaire"), s.beneficiaire || "—"], ...(s.service ? [[T("Service"), T(s.service)]] : []), [T("Motif"), T(MOTIFS[s.motif] || s.motif)]];
+  return modeleFacture(s, [{ nom: a.nom + (l.numero ? " (" + T("lot {l}", { l: l.numero }) + ")" : ""), qte: num(s.qte), unite: a.unite, prix: s.prixVente }], infos);
+}
+function modeleFactureActe(u) {
+  if (!u.numeroFacture) u.numeroFacture = numeroFacture(u.date || aujourdhui());
+  const e = D.equipements.find(x => x.id === u.equipementId) || { nom: "?" };
+  return modeleFacture(u, [{ nom: T("Actes avec : {e}", { e: e.nom }), qte: num(u.actes), unite: "", prix: u.prixActe }], [[T("Patient / bénéficiaire"), u.patient || "—"], ...(e.service ? [[T("Service"), T(e.service)]] : [])]);
+}
+let factureOuverte = null;
+function ouvrirFacture(m) {
+  factureOuverte = m;
+  ouvrir(`<h3>${esc(m.titreDoc)}</h3><div class="recuApercu">${htmlReq(m)}</div>`, () => true);
+  dlg.classList.add("large");
+  pied(`<button type="button" data-act="factWa">💬 WhatsApp</button><button type="button" data-act="factPdf">📕 PDF</button><button type="button" data-act="factImpr">🖨 Imprimer</button><button type="submit" class="pri">Fermer</button>`);
+  sauver();
+}
+function texteFacture(m) { return [m.clinique, m.numero, ...m.infos.map(([a, b]) => `${a} : ${b}`), ...m.lignes.map(l => `• ${l[1]} × ${l[2]} = ${l[4]}`), ...m.notes, m.edite || editeLe()].join("\n"); }
+function modeleRecu(v) {
+  const lignes = v.lignes.map((l, i) => [String(i + 1), l.nom + (l.lots && l.lots.length ? " (" + T("lot {l}", { l: l.lots.join(", ") }) + ")" : ""), `${fmtN(l.qte)} ${l.unite || ""}`.trim(), fmtPrix(l.prix), fmtPrix(l.prix * l.qte)]);
+  const notes = [T("Total : {m}", { m: fmtPrix(v.total) })];
+  if (v.assureurId) notes.push(T("Part payée par {a} ({t} %) : {m}", { a: v.assureurNom, t: fmtN(v.taux), m: fmtPrix(v.partAssurance) }) + (v.adherent ? " · " + T("N° d'adhérent : {n}", { n: v.adherent }) : ""), T("Part payée par le patient : {m}", { m: fmtPrix(partPatient(v)) }));
+  if (aPrix(v.recu)) notes.push(T("Montant reçu : {m}", { m: fmtPrix(v.recu) }), T("Monnaie rendue : {m}", { m: fmtPrix(Math.max(0, v.recu - partPatient(v))) }));
+  if (v.annule) notes.push(T("REÇU ANNULÉ le {d}", { d: fmtD(v.annuleLe) }));
+  notes.push(T("Merci de votre confiance."));
+  return {
+    clinique: enteteFacture().nom, titre: T("FACTURE"), numero: T("Facture n° {n}", { n: v.numero }), titreDoc: T("Facture n° {n}", { n: v.numero }),
+    infos: [...enteteFacture().infos, [T("Date"), `${fmtD(v.date)} ${v.heure || ""}`.trim()], [T("Patient ou client"), v.patient || "—"], ...(v.tel ? [[T("Téléphone"), v.tel]] : []), [T("Mode de paiement"), T(v.mode)], ...(v.par ? [[T("Caissier"), v.par]] : [])],
+    entetes: [T("N°"), T("Article"), T("Quantité"), T("Prix unitaire"), T("Montant")],
+    align: ["center", "left", "right", "right", "right"], W: [0.06, 0.44, 0.14, 0.18, 0.18],
+    lignes, obsTitre: T("Remarque"), obs: v.remarque || "", notes,
+    signatures: [T("Caissier")], champsSig: [T("Signature :")],
+    edite: editeLe() + " · Stock Clinique · APSA", fichier: `recu_${v.numero}`,
+  };
+}
+function texteRecu(v) {
+  const L = [enteteFacture().nom, T("Facture n° {n}", { n: v.numero }) + ` · ${fmtD(v.date)} ${v.heure || ""}`];
+  if (v.patient) L.push(T("Patient ou client") + " : " + v.patient);
+  for (const l of v.lignes) L.push(`• ${l.nom} × ${fmtN(l.qte)} = ${fmtPrix(l.prix * l.qte)}`);
+  L.push(T("Total : {m}", { m: fmtPrix(v.total) }) + ` (${T(v.mode)})`);
+  if (v.assureurId) L.push(T("Part payée par {a} ({t} %) : {m}", { a: v.assureurNom, t: fmtN(v.taux), m: fmtPrix(v.partAssurance) }), T("Part payée par le patient : {m}", { m: fmtPrix(partPatient(v)) }));
+  if (v.annule) L.push(T("REÇU ANNULÉ le {d}", { d: fmtD(v.annuleLe) }));
+  L.push(T("Merci de votre confiance."));
+  return L.join("\n");
+}
+function ouvrirRecu(v) {
+  if (!v) return;
+  ouvrir(`<h3>${esc(T("Reçu n° {n}", { n: v.numero }))}</h3>${v.annule ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${esc(T("REÇU ANNULÉ le {d}", { d: fmtD(v.annuleLe) }))}</div>` : ""}
+  <div class="recuApercu">${htmlReq(modeleRecu(v))}</div>`, () => true);
+  dlg.classList.add("large");
+  pied(`${v.annule ? "" : `<button type="button" class="dan" data-act="venteAnnuler" data-id="${v.id}" style="margin-right:auto">Annuler le reçu</button>`}<button type="button" data-act="recuWa" data-id="${v.id}">💬 WhatsApp</button><button type="button" data-act="recuPdf" data-id="${v.id}">📕 PDF</button><button type="button" data-act="recuImprimer" data-id="${v.id}">🖨 Imprimer</button><button type="submit" class="pri">Fermer</button>`);
+  dlgForm.dataset.id = v.id;
+}
+VUES.caisse = () => {
+  const j = filtres.caisseJour || aujourdhui();
+  const vs = ventesListe().filter(v => v.date === j).sort((a, b) => String(b.heure || "").localeCompare(String(a.heure || "")) || String(b.numero).localeCompare(String(a.numero)));
+  const ok = vs.filter(v => !v.annule), tot = ok.reduce((t, v) => t + partPatient(v), 0), totAss = ok.reduce((t, v) => t + partAssurance(v), 0);
+  const parMode = MODES_PAIEMENT.map(m => [m, ok.filter(v => v.mode === m).reduce((t, v) => t + partPatient(v), 0)]).filter(x => x[1] > 0);
+  const dues = assureursListe().reduce((t, a) => t + aReclamer(a).reduce((s, v) => s + partAssurance(v), 0), 0);
+  return `<h2>Caisse</h2>
+  <p class="sub">Vendez aux patients, encaissez et donnez le reçu. Le stock baisse tout seul, en prenant d'abord les lots qui expirent le plus tôt.</p>
+  <div class="bar noprint"><button class="pri" data-act="nouvelleVente">💰 Nouvelle vente</button><button class="pri" data-act="scanVenteNouvelle">📷 Scanner</button>
+  <button data-act="assListe">🛡 Assurances</button><input type="date" data-f="caisseJour" value="${esc(j)}" aria-label="${esc(T("Jour"))}" style="width:auto"><button data-act="csv" data-id="ventes">Exporter (Excel)</button></div>
+  <div class="grid"><div class="card kpi g"><div class="v">${fmtPrix(tot)}</div><div class="l">${esc(T("encaissé le {d}", { d: fmtD(j) }))}</div></div>
+  <div class="card kpi"><div class="v">${ok.length}</div><div class="l">${esc(T("ventes"))}</div></div>
+  ${totAss ? `<div class="card kpi"><div class="v">${fmtPrix(totAss)}</div><div class="l">${esc(T("part des assurances ce jour"))}</div></div>` : ""}
+  ${dues ? `<button class="card kpi o" data-act="assListe"><div class="v">${fmtPrix(dues)}</div><div class="l">${esc(T("à réclamer aux assurances"))}</div></button>` : ""}
+  ${parMode.map(([m, t]) => `<div class="card kpi"><div class="v">${fmtPrix(t)}</div><div class="l">${esc(T(m))}</div></div>`).join("")}</div>
+  ${vs.length ? `<div class="tw"><table class="stack"><thead><tr><th>Heure</th><th>N° de reçu</th><th>Patient ou client</th><th>Articles</th><th class="n">Montant</th><th>Paiement</th><th class="noprint"></th></tr></thead><tbody>
+  ${vs.map(v => `<tr${v.annule ? ` class="annule"` : ""}><td>${esc(v.heure || "")}</td><td class="notr">${esc(v.numero)}</td><td>${esc(v.patient || "—")}</td><td>${v.lignes.map(l => `<div><span class="notr">${esc(l.nom)}</span> × ${fmtN(l.qte)}</div>`).join("")}</td>
+  <td class="n">${fmtPrix(v.total)}${v.assureurId ? `<div class="muted">${esc(T("dont {a} : {m}", { a: v.assureurNom, m: fmtPrix(v.partAssurance) }))}</div>` : ""}${v.annule ? `<div><span class="pill r">${esc(T("Annulé"))}</span></div>` : ""}</td><td>${esc(T(v.mode))}</td>
+  <td class="acts noprint"><button class="sm" data-act="voirRecu" data-id="${v.id}">${esc(T("Reçu"))}</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">${esc(T("Aucune vente ce jour-là."))}</div>`}`;
+};
+const actionsCaisse = {
+  factureSortie: id => { const s = D.sorties.find(x => x.id === id); if (!s) return; const vt = s.venteId && ventesListe().find(v => v.id === s.venteId); if (vt) return ouvrirRecu(vt); ouvrirFacture(modeleFactureSortie(s)); },
+  factureActe: id => { const u = D.utilisations.find(x => x.id === id); if (u) ouvrirFacture(modeleFactureActe(u)); },
+  factImpr: () => factureOuverte && imprimerModele(factureOuverte),
+  factPdf: () => { const m = factureOuverte; if (!m) return; telecharger(m.fichier + ".pdf", pourPdf(() => pdfReq(m)), "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Facture téléchargée en PDF."); },
+  factWa: () => { const m = factureOuverte; if (m) window.open(`https://wa.me/?text=${encodeURIComponent(texteFacture(m))}`, "_blank", "noopener"); },
+  nouvelleVente: () => formVente(true),
+  scanVenteNouvelle: () => { venteEnCours = { patient: "", tel: "", mode: "Espèces", recu: "", remarque: "", lignes: [] }; ouvrirScan("vente"); },
+  scanVente: () => { lireVente(); ouvrirScan("vente"); },
+  venteAjouter: () => { lireVente(); const s = dlgForm.elements.ajout; const a = s && article(s.value); if (!a) return; ajouterLigneVente(a); formVente(); },
+  venteRetirer: id => { lireVente(); venteEnCours.lignes.splice(+id, 1); formVente(); },
+  venteAbandon: () => { venteEnCours = null; fermer(); },
+  assListeVente: () => { lireVente(); listeAssureurs(); },
+  venteReprendre: () => formVente(),
+  voirRecu: id => ouvrirRecu(ventesListe().find(v => v.id === id)),
+  recuImprimer: id => imprimerModele(modeleRecu(ventesListe().find(v => v.id === id))),
+  recuPdf: id => { const v = ventesListe().find(x => x.id === id); const m = modeleRecu(v); telecharger(m.fichier + ".pdf", pourPdf(() => pdfReq(m)), "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Reçu téléchargé en PDF."); },
+  recuWa: id => { const v = ventesListe().find(x => x.id === id); const n = chiffresTel(v.tel); window.open(`https://wa.me/${n}?text=${encodeURIComponent(texteRecu(v))}`, "_blank", "noopener"); },
+  venteAnnuler: id => {
+    const v = ventesListe().find(x => x.id === id); if (!v || v.annule) return;
+    confirmer(T("Annuler le reçu n° {n} ? Les produits reviennent dans le stock et le montant n'est plus compté.", { n: v.numero }), () => {
+      const ids = new Set(v.sortieIds || []); D.sorties = D.sorties.filter(s => !ids.has(s.id) && s.venteId !== v.id);
+      v.annule = true; v.annuleLe = aujourdhui(); v.annulePar = (utilisateurCourant() || {}).user || "";
+      toast(T("Reçu {n} annulé.", { n: v.numero })); apresOk = () => ouvrirRecu(v); return true;
+    });
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Assurances et mutuelles : part assurance / part patient, relevés     */
+/* ------------------------------------------------------------------ */
+const TYPES_ASSUREUR = ["Assurance", "Mutuelle de santé", "Employeur", "Programme ou ONG", "Autre"];
+const assureursListe = () => D.assureurs || (D.assureurs = []);
+const assureur = id => assureursListe().find(a => a.id === id) || null;
+const partAssurance = v => num(v.partAssurance);
+const partPatient = v => v.partPatient !== undefined && v.partPatient !== null ? num(v.partPatient) : num(v.total);
+const aReclamer = a => ventesListe().filter(v => !v.annule && v.assureurId === a.id && !v.assurancePayee && partAssurance(v) > 0);
+function formAssureur(a) {
+  const n = !a; a = a || { type: "Mutuelle de santé", taux: 80 };
+  ouvrir(`<h3>${n ? "Nouvelle assurance ou mutuelle" : "Modifier l'assurance ou la mutuelle"}</h3>${zoneErr}
+  <div class="f2"><label><span>Nom *</span><input name="nom" required value="${esc(a.nom)}"></label>
+  <label><span>Type</span><select name="type">${opts(TYPES_ASSUREUR, a.type)}</select></label>
+  <label><span>Part payée par l'assurance (%)</span><input name="taux" type="number" min="0" max="100" step="any" value="${esc(a.taux ?? "")}"></label>
+  <label><span>Téléphone</span><input name="tel" type="tel" value="${esc(a.tel)}"></label>
+  <label><span>Adresse e-mail</span><input name="email" type="email" value="${esc(a.email)}"></label></div>
+  <label><span>Remarques</span><textarea name="notes" rows="2">${esc(a.notes)}</textarea></label>`, v => {
+    if (!v.nom) return "Le nom est obligatoire.";
+    if (assureursListe().some(x => x.id !== a.id && memeNom(x.nom, v.nom))) return "Une assurance porte déjà ce nom.";
+    const t = num(v.taux); if (v.taux === "" || t < 0 || t > 100) return "La part de l'assurance doit être entre 0 et 100 %.";
+    if (v.email && !EMAIL_OK.test(v.email)) return "L'adresse e-mail n'est pas valide.";
+    const o = { nom: v.nom, type: v.type, taux: t, tel: v.tel, email: v.email, notes: v.notes };
+    if (n) assureursListe().push({ id: uid(), cree: maintenantISO(), ...o }); else Object.assign(a, o, { modifie: maintenantISO() });
+    toast(n ? "Assurance ajoutée." : "Assurance modifiée.");
+    apresOk = () => listeAssureurs();
+  });
+  const nv = n ? 0 : ventesListe().filter(v => v.assureurId === a.id).length;
+  pied(`${!n && !nv ? `<button type="button" class="dan" data-act="assSuppr" style="margin-right:auto">Supprimer</button>` : ""}<button type="button" data-act="assListe">Annuler</button><button type="submit" class="pri">Enregistrer</button>`);
+  dlgForm.dataset.id = a.id || "";
+}
+function listeAssureurs() {
+  const as = assureursListe().slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  ouvrir(`<h3>Assurances et mutuelles</h3>
+  <p class="muted" style="margin-top:0">La part de l'assurance est notée sur chaque vente. Le relevé liste ce que chaque assurance doit encore : imprimez-le ou envoyez-le, puis marquez-le payé.</p>
+  ${as.length ? `<div class="tw"><table class="stack"><thead><tr><th>Assurance ou mutuelle</th><th class="n">Part</th><th class="n">À réclamer</th><th></th></tr></thead><tbody>${as.map(a => { const r = aReclamer(a), t = r.reduce((s, v) => s + partAssurance(v), 0);
+    return `<tr><td><b class="notr">${esc(a.nom)}</b><div class="muted">${esc(T(a.type || ""))}${a.tel ? " · " + esc(a.tel) : ""}</div></td><td class="n">${fmtN(num(a.taux))} %</td><td class="n">${fmtPrix(t)}<div class="muted">${esc(T("{n} vente(s)", { n: r.length }))}</div></td>
+    <td class="acts"><button type="button" class="sm" data-act="assReleve" data-id="${a.id}">${esc(T("Relevé"))}</button><button type="button" class="sm" data-act="assEdit" data-id="${a.id}">${esc(T("Modifier"))}</button></td></tr>`; }).join("")}</tbody></table></div>`
+    : `<div class="card empty">${esc(T("Aucune assurance pour l'instant."))}</div>`}`, () => true);
+  dlg.classList.add("large");
+  pied(`<button type="button" data-act="assNouveau">+ Nouvelle assurance ou mutuelle</button>${venteEnCours ? `<button type="submit" class="pri" data-act="venteReprendre">${esc(T("Retour à la vente"))}</button>` : `<button type="submit" class="pri">Fermer</button>`}`);
+  dlgForm.dataset.id = "";
+}
+function modeleReleve(a) {
+  const vs = aReclamer(a).sort((x, y) => (x.date + x.heure).localeCompare(y.date + y.heure));
+  const tot = vs.reduce((s, v) => s + partAssurance(v), 0);
+  return {
+    clinique: D.reglages.clinique || CLINIQUE_DEFAUT, titre: T("RELEVÉ DES SOINS À REMBOURSER"), numero: a.nom, titreDoc: T("Relevé : {a}", { a: a.nom }),
+    infos: [[T("Assurance ou mutuelle"), a.nom], [T("Date"), fmtD(aujourdhui())], [T("Nombre de reçus"), String(vs.length)], [T("Total à rembourser"), fmtPrix(tot)]],
+    entetes: [T("Date"), T("N° de reçu"), T("Patient ou client"), T("N° d'adhérent"), T("Total"), T("Part assurance")],
+    align: ["left", "left", "left", "left", "right", "right"], W: [0.13, 0.17, 0.24, 0.16, 0.15, 0.15],
+    lignes: vs.map(v => [fmtD(v.date), v.numero, v.patient || "—", v.adherent || "—", fmtPrix(v.total), fmtPrix(partAssurance(v))]),
+    obsTitre: "", obs: "", notes: [T("Total à rembourser : {m}", { m: fmtPrix(tot) })],
+    signatures: [T("Pour l'établissement"), T("Pour l'assurance")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
+    edite: editeLe() + " · Stock Clinique · APSA", fichier: `releve_${a.nom.replace(/[^\w-]+/g, "_")}_${aujourdhui()}`,
+  };
+}
+function ouvrirReleve(a) {
+  const vs = aReclamer(a);
+  ouvrir(`<h3>${esc(T("Relevé : {a}", { a: a.nom }))}</h3><div class="recuApercu">${htmlReq(modeleReleve(a))}</div>`, () => true);
+  dlg.classList.add("large");
+  pied(`<button type="button" data-act="assListe">Retour</button>${vs.length ? `<button type="button" data-act="assPaye" data-id="${a.id}">${esc(T("✓ Marquer comme payé"))}</button><button type="button" data-act="assReleveCsv" data-id="${a.id}">Excel</button><button type="button" data-act="assRelevePdf" data-id="${a.id}">📕 PDF</button><button type="button" data-act="assReleveImpr" data-id="${a.id}">🖨 Imprimer</button>` : ""}<button type="submit" class="pri">Fermer</button>`);
+  dlgForm.dataset.id = a.id;
+}
+Object.assign(actionsCaisse, {
+  assListe: () => listeAssureurs(),
+  assNouveau: () => formAssureur(null),
+  assEdit: id => formAssureur(assureur(id)),
+  assSuppr: () => { const a = assureur(dlgForm.dataset.id); if (!a) return; confirmer(T("Supprimer « {a} » ?", { a: a.nom }), () => { D.assureurs = assureursListe().filter(x => x !== a); toast("Assurance supprimée."); apresOk = () => listeAssureurs(); return true; }); },
+  assReleve: id => ouvrirReleve(assureur(id)),
+  assReleveImpr: id => imprimerModele(modeleReleve(assureur(id))),
+  assRelevePdf: id => { const m = modeleReleve(assureur(id)); telecharger(m.fichier + ".pdf", pourPdf(() => pdfReq(m)), "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Relevé téléchargé en PDF."); },
+  assReleveCsv: id => { const m = modeleReleve(assureur(id)); telecharger(m.fichier + ".csv", csv([m.entetes, ...m.lignes]), "text/csv;charset=utf-8"); },
+  assPaye: id => {
+    const a = assureur(id), vs = aReclamer(a), t = vs.reduce((s, v) => s + partAssurance(v), 0);
+    confirmer(T("« {a} » a payé {m} pour {n} reçu(s) ? Ces reçus seront marqués payés.", { a: a.nom, m: fmtPrix(t), n: vs.length }), () => {
+      const j = aujourdhui(); for (const v of vs) { v.assurancePayee = true; v.assurancePayeeLe = j; }
+      toast("Relevé marqué payé."); apresOk = () => listeAssureurs(); return true;
+    });
+  },
+});
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
