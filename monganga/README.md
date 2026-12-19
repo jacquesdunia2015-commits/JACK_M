@@ -24,3 +24,10 @@ Cloudflare > Workers > Créer > Importer un dépôt GitHub > `JACK_M`, branche `
 ## Outils
 
 - `outils/guide.py` : régénère le guide d'utilisation Word (puis PDF avec LibreOffice).
+
+## Ordonnance (19 décembre 2026)
+- Version soignants : ordonnance pré-remplie avec les traitements acceptés, modifiable (posologie, voie, durée, quantité, non substituable), contrôles (allergies, grossesse, créatinine, interactions, doublons, poids de l'enfant, stupéfiants refusés), signature, numéro unique, code QR, impression ou PDF.
+- Version patients : « Demander une ordonnance à un médecin » prépare un code `MGD1:` (JSON compressé deflate-raw, base64url). Le médecin l'ouvre dans « Téléconsultations », valide ou corrige, et renvoie un code `MGR1:` signé (ECDSA P-256, clé gardée dans le coffre chiffré). Le patient voit l'ordonnance seulement si la signature est valide.
+- Mentions de l'ordonnance : en-tête de la structure, numéro, date et heure, prescripteur (qualité, n° d'Ordre), patient (âge, sexe, poids, grossesse, allergies), DCI, forme, posologie, voie, durée, quantité, fin d'ordonnance barrée, cadre signature et cachet, code QR. Aucun modèle officiel RDC trouvé : à confirmer avec le CNOM et l'ACOREP.
+- Code QR : bibliothèque `vendor/qrcode.js` (qrcode-generator de Kazuhiko Arase, licence MIT).
+- Les doses viennent de `base.js` (table provisoire), jamais générées par l'IA.

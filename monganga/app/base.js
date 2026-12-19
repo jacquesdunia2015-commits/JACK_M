@@ -610,3 +610,51 @@ window.MG_BASE = (function () {
   return { tranche, URGENCES, DANGERS, ZONES, TYPES_DOULEUR, AGGRAVE, LOCAUX, F, MOTIFS, EXAMENS, MEDS, MAL, seuilHb, respRapide,
     version: "0.1 prototype (19 décembre 2026)", statut: "Contenu provisoire rédigé par APSA, à valider par le comité scientifique avant toute utilisation réelle." };
 })();
+
+/* ---------- Ordonnance : explications pour le patient, allergies, quantités, médicaments sous contrôle ---------- */
+(function (B) {
+  const nAL = p => (!p.poids || p.poids < 5) ? 0 : p.poids < 15 ? 1 : p.poids < 25 ? 2 : p.poids < 35 ? 3 : 4;
+  const I = {
+    al: { duree: "3 jours", qte: p => nAL(p) ? (nAL(p) * 6) + " comprimés" : "", allerg: ["artemether", "lumefantrine", "coartem"], expl: "Médicament contre le paludisme. Prenez toutes les prises, même si vous allez mieux, avec un repas ou du lait." },
+    artesunate_rectal: { duree: "Une seule fois", qte: () => "1 suppositoire", allerg: ["artesunate"], expl: "Médicament contre le paludisme grave, donné par l'anus avant d'aller à l'hôpital. Allez tout de suite à l'hôpital." },
+    artesunate_inj: { duree: "Jusqu'au relais par la bouche", qte: () => "", allerg: ["artesunate"], expl: "Médicament contre le paludisme grave, donné par piqûre à l'hôpital." },
+    paracetamol: { duree: "Si besoin, 3 jours au plus", qte: p => (p.poids && p.poids >= 40) || (!p.poids && p.ageMois >= 180) ? "24 comprimés de 500 mg" : p.poids ? "1 flacon de sirop 120 mg / 5 ml (100 ml)" : "", allerg: ["paracetamol", "doliprane", "efferalgan"], expl: "Contre la fièvre et la douleur. Ne dépassez jamais 4 prises par jour." },
+    amox_enfant: { duree: "5 jours", qte: p => { if (!p.poids) return ""; const n = Math.max(0.5, Math.round(Math.min(40 * p.poids, 1000) / 125) / 2); return Math.ceil(n * 10) + " comprimés dispersibles de 250 mg (" + String(n).replace(".", ",") + " par prise, arrondi au demi-comprimé)"; }, allerg: ["penicill", "amoxi", "ampicil"], expl: "Antibiotique. Donnez-le jusqu'au bout, même si l'enfant va mieux." },
+    amox_adulte: { duree: "5 jours", qte: () => "30 gélules de 500 mg", allerg: ["penicill", "amoxi", "ampicil"], expl: "Antibiotique. Prenez-le jusqu'au bout, même si vous allez mieux." },
+    sro: { duree: "Tant que dure la diarrhée", qte: () => "4 sachets", allerg: [], expl: "Sels à mélanger dans de l'eau potable selon le sachet, pour remplacer l'eau perdue par la diarrhée." },
+    zinc: { duree: "10 à 14 jours", qte: p => p.ageMois < 6 ? "7 comprimés de 20 mg" : "14 comprimés de 20 mg", allerg: ["zinc"], expl: "Aide l'enfant à guérir plus vite de la diarrhée. Faites fondre le comprimé dans un peu d'eau ou de lait." },
+    cipro: { duree: "3 jours", qte: p => p.ageMois >= 180 ? "6 comprimés de 500 mg" : "", allerg: ["cipro", "quinolon", "floxacine"], expl: "Antibiotique contre la diarrhée avec du sang. Prenez-le jusqu'au bout." },
+    nitrofurantoine: { duree: "5 jours", qte: () => "10 gélules de 100 mg", allerg: ["nitrofur"], expl: "Antibiotique contre l'infection urinaire. Buvez beaucoup d'eau." },
+    amlodipine: { duree: "1 mois, à renouveler", qte: () => "30 comprimés de 5 mg", allerg: ["amlodipin"], expl: "Contre la tension élevée. À prendre chaque jour, sans arrêter sans l'avis du soignant." },
+    metformine: { duree: "1 mois, à renouveler", qte: () => "30 comprimés de 500 mg", allerg: ["metformin"], expl: "Contre le diabète. À prendre au repas, chaque jour." },
+    albendazole: { duree: "Une seule prise", qte: () => "1 comprimé", allerg: ["albendazol"], expl: "Contre les vers intestinaux." },
+    permethrine: { duree: "2 applications à 7 jours d'intervalle", qte: () => "1 tube par adulte", allerg: ["permethrin"], expl: "Crème contre la gale. Toute la famille doit être traitée le même jour." }
+  };
+  for (const [k, v] of Object.entries(I)) Object.assign(B.MEDS[k], v);
+  // Interactions connues entre médicaments de la table (liste courte, à compléter par le pharmacien du comité)
+  B.INTERACTIONS = [[["cipro"], ["zinc"], "Le zinc diminue l'absorption de la ciprofloxacine : les donner à 2 heures d'intervalle."]];
+  // Médicaments sous contrôle spécial : jamais prescrits avec Monganga
+  B.CONTROLES = ["morphine", "tramadol", "codeine", "pethidine", "fentanyl", "diazepam", "lorazepam", "alprazolam", "bromazepam", "clonazepam", "midazolam", "phenobarbital", "ketamine", "methadone", "buprenorphine", "pentazocine", "oxycodone", "zolpidem", "methylphenidate", "nalbuphine"];
+})(window.MG_BASE);
+
+/* Données de rédaction des ordonnances (provisoire, à valider par le comité scientifique APSA) :
+   DCI (nom générique), forme et dosage, voie d'administration. */
+(function (B) {
+  const D = {
+    al: ["Artéméther + luméfantrine", "comprimé 20 mg / 120 mg", "orale"],
+    artesunate_rectal: ["Artésunate", "suppositoire 100 mg (dose avant transfert)", "rectale"],
+    artesunate_inj: ["Artésunate", "poudre pour injection 60 mg", "intraveineuse ou intramusculaire"],
+    paracetamol: ["Paracétamol", "comprimé 500 mg ou sirop 120 mg / 5 ml", "orale"],
+    amox_enfant: ["Amoxicilline", "comprimé dispersible 250 mg ou sirop 125 mg / 5 ml", "orale"],
+    amox_adulte: ["Amoxicilline", "gélule 500 mg", "orale"],
+    sro: ["Sels de réhydratation orale (SRO, faible osmolarité)", "sachet pour 1 litre d'eau", "orale"],
+    zinc: ["Sulfate de zinc", "comprimé dispersible 20 mg", "orale"],
+    cipro: ["Ciprofloxacine", "comprimé 500 mg", "orale"],
+    nitrofurantoine: ["Nitrofurantoïne", "gélule 100 mg", "orale"],
+    amlodipine: ["Amlodipine", "comprimé 5 mg", "orale"],
+    metformine: ["Metformine", "comprimé 500 mg", "orale"],
+    albendazole: ["Albendazole", "comprimé 400 mg", "orale"],
+    permethrine: ["Perméthrine", "crème 5 %", "cutanée"]
+  };
+  for (const [k, v] of Object.entries(D)) if (B.MEDS[k]) Object.assign(B.MEDS[k], { dci: v[0], forme: v[1], voie: v[2] });
+})(window.MG_BASE);

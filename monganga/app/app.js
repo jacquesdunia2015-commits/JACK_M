@@ -32,10 +32,10 @@ function demander(titre, o) {
   o = o || {};
   return new Promise(res => {
     const d = document.createElement("div"); d.className = "voile";
-    d.innerHTML = `<div class="modale"><p>${esc(titre)}</p>${o.champ ? `<input id="dm_v" type="${o.type || "text"}" ${o.type === "password" ? 'inputmode="numeric" maxlength="8"' : ""} placeholder="${esc(o.indice || "")}">` : ""}${o.champ2 ? `<label>${esc(o.champ2)}</label><input id="dm_v2" type="password" inputmode="numeric" maxlength="8">` : ""}<button class="btn ${o.danger ? "rouge" : ""}" id="dm_ok">${esc(o.ok || "OK")}</button> <button class="btn second" id="dm_no">Annuler</button></div>`;
+    d.innerHTML = `<div class="modale"><p><b>${esc(titre)}</b></p>${o.texte ? `<p>${esc(o.texte)}</p>` : ""}${typeof o.champ === "string" ? `<label>${esc(o.champ)}</label>` : ""}${o.champ ? `<input id="dm_v" type="${o.type || "text"}" ${o.type === "password" ? 'inputmode="numeric" maxlength="8"' : ""} placeholder="${esc(o.indice || "")}">` : ""}${o.champ2 ? `<label>${esc(o.champ2)}</label>${o.type2 === "text" ? `<input id="dm_v2" type="text">` : `<input id="dm_v2" type="password" inputmode="numeric" maxlength="8">`}` : ""}<button class="btn ${o.danger ? "rouge" : ""}" id="dm_ok">${esc(o.ok || "OK")}</button> ${o.seulOk ? "" : `<button class="btn second" id="dm_no">Annuler</button>`}</div>`;
     document.body.appendChild(d);
     d.querySelector("#dm_ok").onclick = () => { const v = o.champ ? d.querySelector("#dm_v").value : true, v2 = o.champ2 ? d.querySelector("#dm_v2").value : null; d.remove(); res(o.champ2 ? [v, v2] : v); };
-    d.querySelector("#dm_no").onclick = () => { d.remove(); res(null); };
+    if (!o.seulOk) d.querySelector("#dm_no").onclick = () => { d.remove(); res(null); };
   });
 }
 function pro() { return S && S.reglages.mode === "pro"; }
@@ -65,7 +65,7 @@ async function deriver(pin, sel) {
   const base = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey({ name: "PBKDF2", salt: sel, iterations: 150000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 }
-function videS() { return { version: 1, reglages: { mode: "patient", langue: "fr", soignant: "", profession: "", ordre: "", structure: "", ville: "", urgence: "", declarePro: false }, profils: [], consultations: [] }; }
+function videS() { return { version: 1, reglages: { mode: "patient", langue: "fr", soignant: "", profession: "", ordre: "", structure: "", adresse: "", telStructure: "", ville: "", urgence: "", declarePro: false }, profils: [], consultations: [] }; }
 let ENREG = null;
 function sauver() {
   if (ANONYME || !CLE) return;
@@ -292,7 +292,7 @@ function rendre() {
   const h = (location.hash || "#accueil").slice(1), [ecran, arg] = h.split("/");
   const liens = [["accueil", T("nav_accueil")], ["consult", T("nav_consult")], ["dossiers", T("nav_dossiers")], ["biblio", pro() ? "Bibliothèque" : T("nav_biblio")], ["reglages", T("nav_reglages")]];
   nav.innerHTML = liens.map(([k, n]) => `<a href="#${k}" class="${ecran === k ? "actif" : ""}">${esc(n)}</a>`).join("") + (ANONYME ? `<span class="badge non">Mode anonyme</span>` : `<a href="#" onclick="App.verrouiller();return false">🔒 ${esc(T("verrouiller"))}</a>`);
-  const E = { accueil: ecranAccueil, consult: ecranConsult, dossiers: ecranDossiers, profil: ecranProfil, voir: ecranVoir, biblio: ecranBiblio, maladie: ecranMaladie, reglages: ecranReglages, imprimer: ecranImprimer };
+  const E = { valider: ecranValider, accueil: ecranAccueil, consult: ecranConsult, dossiers: ecranDossiers, profil: ecranProfil, voir: ecranVoir, biblio: ecranBiblio, maladie: ecranMaladie, reglages: ecranReglages, imprimer: ecranImprimer };
   m.innerHTML = (E[ecran] || ecranAccueil)(arg) + modaleAvertissement();
   window.scrollTo(0, 0);
 }
@@ -314,6 +314,7 @@ function ecranAccueil() {
   <div class="grille">
     <a class="tuile" href="#dossiers"><b>Dossiers</b><span>${S.profils.length} personne(s), ${S.consultations.filter(c => c.statut === "terminée").length} consultation(s)</span></a>
     <a class="tuile" href="#biblio"><b>${pro() ? "Bibliothèque médicale" : "Comprendre les maladies"}</b><span>${B.MAL.length} fiches</span></a>
+    ${pro() ? `<a class="tuile" href="#valider"><b>Téléconsultations</b><span>Valider les demandes d'ordonnance des patients</span></a>` : ""}
     <a class="tuile" href="#reglages"><b>Changer de version</b><span>${pro() ? "Passer à la version patients" : "Je suis un soignant"}</span></a>
   </div>`;
 }
@@ -762,6 +763,160 @@ function securite(a, p, props) {
   if (f.has("hypoglycemie")) add("rouge", "Glycémie basse : donner du sucre ou du glucose maintenant.");
   return al;
 }
+
+/* ---------- Ordonnance pratique ----------
+   Les médicaments et les doses viennent UNIQUEMENT de la table de doses (base.js), jamais inventés par l'IA.
+   Soignant : ordonnance pré-remplie, modifiable, vérifiée, signée, imprimable.
+   Patient : la proposition part au médecin sous forme de code ; il valide ou corrige en un clic et renvoie un
+   code signé (ECDSA P-256) ; le patient voit l'ordonnance seulement après cette validation. */
+function ligneDepuisMed(med, p) {
+  const m = B.MEDS[med], ctx = ctxPatient(p), d = m.dose(ctx);
+  return { id: uid("l"), med, nom: m.nom, dci: m.dci || "", forme: m.forme || "", voie: m.voie || "", poso: d.texte, duree: m.duree || "", qte: m.qte ? m.qte(ctx) : "", bloque: !!d.bloque, libre: false, nonSubst: false };
+}
+function syncOrdo(p) {
+  C.ordo = C.ordo || [];
+  const acc = Object.entries(C.traitements || {}).filter(([k, t]) => t.statut === "accepte").map(([k]) => k);
+  C.ordo = C.ordo.filter(l => l.libre || acc.includes(l.med));
+  acc.forEach(med => { if (!C.ordo.some(l => l.med === med)) C.ordo.push(ligneDepuisMed(med, p)); });
+}
+function verifOrdo(lignes, pat) {
+  const al = [], add = (n, t) => al.push({ n, t }), norm = window.MG_NORM, allerg = norm(pat.allergies || "");
+  const motsAllergie = allerg.split(/[^a-z]+/).filter(w => w.length >= 4);
+  const noms = {};
+  lignes.forEach(l => {
+    const n = norm(l.nom), m = l.med && B.MEDS[l.med];
+    if (B.CONTROLES.some(x => n.includes(x))) add("bloque", l.nom + " : médicament sous contrôle spécial. Il ne se prescrit pas avec Monganga (ordonnance papier réglementaire).");
+    if (m && (m.allerg || []).some(k => allerg.includes(k) || (k.startsWith("penicill") && /penicill|amoxi|ampicil/.test(allerg)))) add("rouge", l.nom + " : allergie signalée (" + pat.allergies + ").");
+    else if (motsAllergie.some(w => n.includes(w))) add("rouge", l.nom + " : le nom ressemble à une allergie signalée (" + pat.allergies + ").");
+    if (l.libre) add("jaune", l.nom + " : ligne ajoutée à la main ; Monganga n'a pas vérifié la dose.");
+    if (l.bloque) add("rouge", l.nom + " : la dose n'a pas pu être calculée (" + l.poso + ").");
+    if (m && m.ciGrossesse && pat.enceinte) add("rouge", l.nom + " : contre-indiqué pendant la grossesse.");
+    if (m && ["metformine", "nitrofurantoine"].includes(l.med) && pat.creatinineHaute) add("rouge", l.nom + " : créatinine élevée, à revoir.");
+    if (noms[n]) add("jaune", l.nom + " : écrit deux fois."); noms[n] = 1;
+    if (!l.poso.trim()) add("rouge", l.nom + " : posologie vide.");
+    if (!String(l.qte || "").trim()) add("jaune", l.nom + " : quantité à délivrer à compléter (nombre de boîtes, flacons ou comprimés).");
+    if (!String(l.duree || "").trim()) add("jaune", l.nom + " : durée du traitement à compléter.");
+  });
+  B.INTERACTIONS.forEach(([a, b, t]) => { if (lignes.some(l => a.includes(l.med)) && lignes.some(l => b.includes(l.med))) add("jaune", t); });
+  if (pat.ageMois < 180 && !pat.poids && lignes.length) add("rouge", "Poids de l'enfant manquant : les doses ne peuvent pas être vérifiées.");
+  return al;
+}
+function patOrdo(p) { const c = ctxPatient(p); return { allergies: p.allergies || "", enceinte: !!p.enceinte, ageMois: c.ageMois, poids: c.poids, creatinineHaute: (C && C.resultats && C.resultats.creatinine) === "haute" }; }
+function editeurOrdo(lignes, cible, verrou) {
+  return `<div class="ordo-ed">${lignes.map(l => `<div class="carte ligne-ordo">
+      <div class="deux"><div><label>Médicament</label><input value="${esc(l.nom)}" ${verrou || !l.libre ? "readonly" : ""} onchange="App.ordoChamp('${cible}','${l.id}','nom',this.value)"></div>
+      <div><label>Quantité à délivrer</label><input value="${esc(l.qte)}" ${verrou ? "readonly" : ""} onchange="App.ordoChamp('${cible}','${l.id}','qte',this.value)"></div></div>
+      ${l.dci ? `<p class="petit">DCI : <b>${esc(l.dci)}</b> · ${esc(l.forme)}</p>` : ""}
+      <label>Posologie (dose, nombre de prises par jour, moment)</label><textarea ${verrou ? "readonly" : ""} onchange="App.ordoChamp('${cible}','${l.id}','poso',this.value)">${esc(l.poso)}</textarea>
+      <div class="deux"><div><label>Voie</label><input value="${esc(l.voie || "")}" ${verrou ? "readonly" : ""} placeholder="orale, rectale, cutanée…" onchange="App.ordoChamp('${cible}','${l.id}','voie',this.value)"></div>
+      <div><label class="case"><input type="checkbox" ${l.nonSubst ? "checked" : ""} ${verrou ? "disabled" : ""} onchange="App.ordoChamp('${cible}','${l.id}','nonSubst',this.checked)"> Non substituable</label></div></div>
+      <div class="deux"><div><label>Durée</label><input value="${esc(l.duree)}" ${verrou ? "readonly" : ""} onchange="App.ordoChamp('${cible}','${l.id}','duree',this.value)"></div>
+      <div>${verrou ? "" : `<label>&nbsp;</label><button class="btn petit rouge" onclick="App.ordoRetirer('${cible}','${l.id}')">Retirer</button>`}</div></div>
+      ${l.libre ? `<span class="badge non">Ligne à la main : dose non vérifiée par Monganga</span>` : `<span class="badge ok">Dose calculée par Monganga (table provisoire)</span>`}
+    </div>`).join("") || `<p class="petit">Aucun médicament pour l'instant.</p>`}
+    ${verrou ? "" : `<button class="btn petit second" onclick="App.ordoAjouter('${cible}')">+ Ajouter un médicament à la main</button>`}</div>`;
+}
+function lignesCible(cible) { if (cible === "consult") return C.ordo; const t = (S.teleconsults || []).find(x => x.id === cible); return t ? t.lignes : []; }
+function apresModifOrdo(cible) {
+  if (cible === "consult") { if (C.ordoSignee) { C.ordoSignee = null; journal("Ordonnance modifiée : signature retirée"); } }
+  else { const t = S.teleconsults.find(x => x.id === cible); if (t && t.reponse) { t.reponse = null; } }
+  sauver();
+}
+function blocOrdoPro(p, rougesNonLus) {
+  syncOrdo(p);
+  const al = verifOrdo(C.ordo, patOrdo(p)), bloque = al.some(x => x.n === "bloque"), r = S.reglages, sig = C.ordoSignee;
+  return `<h2>Ordonnance</h2><p class="petit">Pré-remplie avec les traitements acceptés. Vous pouvez modifier la posologie, la durée et la quantité, retirer ou ajouter un médicament, puis signer.</p>
+  ${editeurOrdo(C.ordo, "consult", !!sig)}
+  ${al.map(x => `<div class="alerte ${x.n === "jaune" ? "jaune" : "rouge"}">${x.n === "jaune" ? "🟡" : "🔴"} ${esc(x.t)}</div>`).join("")}
+  ${sig ? `<div class="alerte vert">🟢 Signée par ${esc(sig.nom)} (n° d'Ordre ${esc(sig.ordre)}) le ${dateHeure(sig.t)}. <button class="btn petit second" onclick="App.designer()">Modifier</button></div>`
+    : `<button class="btn" ${!C.ordo.length || bloque || rougesNonLus ? "disabled" : ""} onclick="App.signer()">Signer l'ordonnance</button>${!r.soignant || !r.ordre ? `<p class="petit rouge-t">Avant de signer, écrivez votre nom et votre numéro d'Ordre dans Réglages.</p>` : ""}${rougesNonLus ? `<p class="petit rouge-t">Lisez et cochez d'abord les alertes rouges du filet de sécurité.</p>` : ""}`}
+  <p><button class="btn bleu" ${sig ? "" : "disabled"} onclick="App.imprimer('ordonnance')">Imprimer ou enregistrer l'ordonnance en PDF</button></p>`;
+}
+
+/* Codes de téléconsultation (compressés, encodés) */
+function b64url(u) { return b64(u).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function deb64url(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return deb64(s); }
+async function flux(bytes, T) { const s = new Blob([bytes]).stream().pipeThrough(new T("deflate-raw")); return new Uint8Array(await new Response(s).arrayBuffer()); }
+async function encoder(obj, pre) {
+  const b = enc.encode(JSON.stringify(obj));
+  if (window.CompressionStream) return pre + "1:" + b64url(await flux(b, CompressionStream));
+  return pre + "0:" + b64url(b);
+}
+async function decoder(code, pre) {
+  code = String(code || "").trim().replace(/\s+/g, "");
+  const m = code.match(new RegExp("^" + pre + "([01]):(.+)$")); if (!m) throw new Error("Ce code n'est pas un code Monganga valide.");
+  let b = deb64url(m[2]); if (m[1] === "1") { if (!window.DecompressionStream) throw new Error("Ce navigateur ne peut pas lire ce code."); b = await flux(b, DecompressionStream); }
+  return JSON.parse(dec.decode(b));
+}
+async function cleSignature() {
+  if (S.cleSignature) return S.cleSignature;
+  const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  S.cleSignature = { priv: await crypto.subtle.exportKey("jwk", k.privateKey), pub: await crypto.subtle.exportKey("jwk", k.publicKey) }; sauver();
+  return S.cleSignature;
+}
+async function signerObjet(p) {
+  const k = await cleSignature(), priv = await crypto.subtle.importKey("jwk", k.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, priv, enc.encode(JSON.stringify(p)));
+  return { p, pub: { kty: k.pub.kty, crv: k.pub.crv, x: k.pub.x, y: k.pub.y }, sig: b64url(sig) };
+}
+async function verifierObjet(o) {
+  const pub = await crypto.subtle.importKey("jwk", Object.assign({ ext: true }, o.pub), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub, deb64url(o.sig), enc.encode(JSON.stringify(o.p)));
+}
+async function empreinte(pub) { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(pub.x + pub.y))); return [...h.slice(0, 4)].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase(); }
+
+/* Patient : demande d'ordonnance */
+function demandeDepuis(c, p) {
+  const a = analyser(c, p), hyps = a.liste.filter((r, i) => i === 0 || r.p >= 0.2).slice(0, 3), ctx = ctxPatient(p);
+  const props = traitementsProposes(hyps, p).filter(t => !t.d.bloque).map(t => { const l = ligneDepuisMed(t.med, p); return { med: l.med, nom: l.nom, dci: l.dci, forme: l.forme, voie: l.voie, poso: l.poso, duree: l.duree, qte: l.qte }; });
+  return { t: "demande", v: 1, id: c.demande ? c.demande.id : uid("d"), date: maintenant(),
+    patient: { nom: p.nom, sexe: p.sexe, age: ageTexte(p), ageMois: ctx.ageMois, poids: ctx.poids, enceinte: !!p.enceinte, allaite: !!p.allaite, allergies: p.allergies || "", antecedents: p.antecedents || [], traitements: p.traitements || "" },
+    plaintes: Object.entries(c.reponses || {}).filter(e => e[1] === "oui").map(e => B.F[e[0]] ? (B.F[e[0]].p || B.F[e[0]].q || e[0]) : e[0]),
+    douleurs: (c.douleurs || []).map(d => B.ZONES[d.zone].med + " " + d.intensite + "/10" + (d.type ? " (" + d.type.toLowerCase() + ")" : "") + (d.depuisN ? ", depuis " + d.depuisN + " " + d.depuisU : "")),
+    dangers: c.dangers || [], vitaux: texteVitaux(c), creatinineHaute: (c.resultats || {}).creatinine === "haute",
+    resultats: Object.entries(c.resultats || {}).map(([e, v]) => B.EXAMENS[e].nom + " : " + (B.EXAMENS[e].type === "choix" ? B.EXAMENS[e].options[v] : Array.isArray(v) ? v.map(k => B.EXAMENS[e].options[k]).join(", ") : v + " " + (B.EXAMENS[e].unite || ""))),
+    urgence: a.urgence.niveau, hypotheses: hyps.map(r => ({ id: r.m.id, nom: r.m.nom, p: Math.round(r.p * 100) })), propositions: props };
+}
+function carteOrdoPatient(c) {
+  if (c.ordoValidee) { const o = c.ordoValidee;
+    if (o.statut === "refusee") return `<div class="carte orange"><b>Réponse du médecin</b><p>Le médecin ${esc(o.medecin.nom)} demande que vous soyez examiné en personne : ${esc(o.conseils || "")}</p></div>`;
+    return `<div class="carte verte"><b>Ordonnance validée par un médecin</b><p class="petit">Signée par ${esc(o.medecin.nom)} (${esc(o.medecin.profession || "médecin")}, n° d'Ordre déclaré ${esc(o.medecin.ordre)}) le ${dateHeure(o.date)}. Signature vérifiée : le contenu n'a pas été modifié depuis. Empreinte du signataire : ${esc(o.empreinte)}. Dans ce prototype, APSA ne vérifie pas encore l'identité des médecins.</p>
+      ${o.lignes.map(l => `<div class="ligne-patient"><b>${esc(l.nom)}</b>${l.qte ? " · " + esc(l.qte) : ""}<br>${esc(l.poso)}${l.duree ? " · " + esc(l.duree) : ""}${l.med && B.MEDS[l.med] && B.MEDS[l.med].expl ? `<br><span class="petit">${esc(B.MEDS[l.med].expl)}</span>` : ""}</div>`).join("")}
+      ${o.conseils ? `<p><b>Conseils du médecin :</b> ${esc(o.conseils)}</p>` : ""}
+      <button class="btn bleu" onclick="App.imprimerVoir('${c.id}','ordovalidee')">Imprimer ou enregistrer en PDF</button></div>`; }
+  if (c.demande) return `<div class="carte bleue"><b>En attente de la validation d'un médecin</b>
+    <p class="petit">Envoyez ce code à votre médecin (par exemple par WhatsApp). Il l'ouvre dans Monganga, version soignants, vérifie, corrige si besoin, et vous renvoie un code de réponse. La téléconsultation intégrée avec des médecins inscrits à l'Ordre n'est pas encore ouverte.</p>
+    <textarea readonly class="code" id="code_dem_${c.id}">${esc(c.demandeCode || "")}</textarea>
+    <button class="btn petit" onclick="App.copier('code_dem_${c.id}')">Copier le code</button> <button class="btn petit second" onclick="App.partagerCode('${c.id}')">Partager</button>
+    <label>Coller ici la réponse du médecin</label><textarea id="rep_${c.id}" class="code" placeholder="MGR1:…"></textarea>
+    <button class="btn" onclick="App.ouvrirReponse('${c.id}')">Ouvrir la réponse</button></div>`;
+  return `<div class="carte"><b>Médicaments</b><p>Monganga prépare une proposition d'ordonnance selon vos plaintes et vos résultats, mais <b>vous ne la recevez qu'après la validation d'un médecin</b>. Évitez de prendre des antibiotiques ou des antipaludiques sans test et sans avis d'un soignant.</p>
+    <button class="btn bleu" onclick="App.demanderOrdo('${c.id}')">Demander une ordonnance à un médecin</button></div>`;
+}
+
+/* Soignant : valider une demande de téléconsultation */
+function ecranValider(id) {
+  if (!pro()) return `<div class="carte orange">Cette page est réservée à la version soignants (Réglages).</div>`;
+  S.teleconsults = S.teleconsults || [];
+  const t = id && S.teleconsults.find(x => x.id === id);
+  if (!t) return `<h1>Demandes de téléconsultation</h1>
+    <div class="carte"><label>Coller le code reçu du patient</label><textarea id="code_in" class="code" placeholder="MGD1:…"></textarea><button class="btn" onclick="App.ouvrirDemande()">Ouvrir la demande</button></div>
+    ${S.teleconsults.slice().reverse().map(x => `<a class="carte lien" href="#valider/${x.id}"><b>${esc(x.demande.patient.nom)}</b> · ${esc(x.demande.patient.age)} · reçue le ${dateHeure(x.recue)}<br><span class="petit">${x.reponse ? (x.reponse.p.statut === "validee" ? "Validée" : "Refusée") + " le " + dateHeure(x.reponse.p.date) : "À traiter"}</span></a>`).join("")}`;
+  const d = t.demande, pt = d.patient, al = verifOrdo(t.lignes, { allergies: pt.allergies, enceinte: pt.enceinte, ageMois: pt.ageMois, poids: pt.poids, creatinineHaute: d.creatinineHaute }), bloque = al.some(x => x.n === "bloque");
+  return `<p><a class="btn petit second" href="#valider">← Toutes les demandes</a></p><h1>Demande de ${esc(pt.nom)}</h1>
+  <div class="carte"><p><b>${pt.sexe === "F" ? "Femme" : "Homme"}, ${esc(pt.age)}</b>${pt.poids ? " · " + esc(pt.poids) + " kg" : ""}${pt.enceinte ? " · <b>enceinte</b>" : ""}${pt.allaite ? " · allaite" : ""}<br>Allergies : ${esc(pt.allergies || "aucune signalée")} · Maladies connues : ${esc((pt.antecedents || []).join(", ") || "aucune")} · Traitements en cours : ${esc(pt.traitements || "aucun")}</p>
+    ${d.dangers.length ? `<p class="rouge-t"><b>Signes de danger signalés :</b> ${esc(d.dangers.join(", "))}</p>` : ""}
+    <p><b>Plaintes :</b> ${esc(d.plaintes.join(" ; ") || "—")}</p><p><b>Douleurs :</b> ${esc(d.douleurs.join(" ; ") || "—")}</p>
+    <p><b>Mesures :</b> ${esc(d.vitaux || "—")}</p><p><b>Résultats :</b> ${esc(d.resultats.join(" ; ") || "aucun")}</p>
+    <p><b>Hypothèses de Monganga :</b> ${esc(d.hypotheses.map(h => h.nom + " (" + h.p + " %)").join(", ") || "—")} · urgence ${d.urgence}/5</p></div>
+  ${d.urgence <= 2 || d.dangers.length ? `<div class="alerte rouge">🔴 Urgence ${d.urgence}/5 : une consultation en personne est probablement nécessaire.</div>` : ""}
+  <h2>Ordonnance proposée</h2>${editeurOrdo(t.lignes, t.id, !!t.reponse)}
+  ${al.map(x => `<div class="alerte ${x.n === "jaune" ? "jaune" : "rouge"}">${x.n === "jaune" ? "🟡" : "🔴"} ${esc(x.t)}</div>`).join("")}
+  <label>Conseils pour le patient</label><textarea id="conseils" ${t.reponse ? "readonly" : ""}>${esc(t.conseils || "")}</textarea>
+  ${t.reponse ? `<div class="alerte vert">🟢 Réponse signée le ${dateHeure(t.reponse.p.date)}. Envoyez ce code au patient :</div><textarea readonly class="code" id="code_rep">${esc(t.code)}</textarea><button class="btn" onclick="App.copier('code_rep')">Copier le code de réponse</button> <button class="btn second" onclick="App.annulerReponse('${t.id}')">Modifier</button>`
+    : `<p><button class="btn" ${!t.lignes.length || bloque ? "disabled" : ""} onclick="App.repondreDemande('${t.id}','validee')">Valider et signer</button> <button class="btn rouge" onclick="App.repondreDemande('${t.id}','refusee')">Refuser : le patient doit venir</button></p>${!S.reglages.soignant || !S.reglages.ordre ? `<p class="petit rouge-t">Écrivez d'abord votre nom et votre numéro d'Ordre dans Réglages.</p>` : ""}`}`;
+}
+
 function etapeConduite(p) {
   const a = analyser(C, p), hyps = hypothesesRetenues(a);
   C.resume = hyps.map(h => h.m.simple).slice(0, 2).join(", ") || "Sans piste claire";
@@ -783,18 +938,18 @@ function conduitePro(a, hyps, p) {
   ${hyps.map(h => `<div class="carte petit"><b>${esc(h.m.nom)} :</b> ${esc(h.m.pro.conseils)}</div>`).join("")}
   <h2>Référence</h2>
   <div class="carte ${refer ? "rouge-clair" : ""}">${refer ? "<b>Une référence est recommandée.</b> " : ""}<label class="case"><input type="checkbox" ${C.refere ? "checked" : ""} onchange="App.referer(this.checked)"> Je réfère ce patient</label>${C.refere ? `<label>Vers quelle structure ?</label><input id="ref_vers" value="${esc(C.refereVers || "")}" onchange="App.refVers(this.value)" placeholder="Ex. : Hôpital général de référence">` : ""}</div>
-  <h2>Documents</h2>
-  <p><button class="btn bleu" ${rouges.length && !lu ? "disabled" : ""} onclick="App.imprimer('ordonnance')">Ordonnance</button> <button class="btn bleu" onclick="App.imprimer('reference')">Lettre de référence</button> <button class="btn second" onclick="App.imprimer('resume')">Résumé de consultation</button></p>
-  ${rouges.length && !lu ? `<p class="petit rouge-t">Lisez et cochez les alertes rouges pour pouvoir imprimer l'ordonnance.</p>` : ""}
+  ${blocOrdoPro(p, rouges.length && !lu)}
+  <h2>Autres documents</h2>
+  <p><button class="btn bleu" onclick="App.imprimer('reference')">Lettre de référence</button> <button class="btn second" onclick="App.imprimer('resume')">Résumé de consultation</button></p>
   <button class="btn" onclick="App.terminer()">Terminer et enregistrer la consultation</button>`;
 }
 function conduitePatient(a, hyps, p) {
   const u = a.urgence.niveau;
   return `<h1>${esc(T("t_que_faire"))}</h1>${blocUrgence(a.urgence)}
   ${hyps.length ? `<div class="carte"><b>Pistes principales</b>${hyps.slice(0, 3).map(h => `<p><b>${esc(h.m.simple)}</b> : ${esc(h.m.patient)}</p>`).join("")}</div>` : ""}
-  <div class="carte"><b>Médicaments</b><p>Monganga ne donne pas d'ordonnance. Un médecin ou un infirmier doit vous examiner et décider du traitement. Évitez de prendre des antibiotiques ou des antipaludiques sans test et sans avis d'un soignant.</p>${u >= 4 ? `<p class="petit">Contre la fièvre ou la douleur, un médicament courant comme le paracétamol peut être pris en respectant la notice et la dose pour l'âge et le poids.</p>` : ""}</div>
+  ${u <= 2 ? `<div class="carte rouge-clair"><b>Médicaments</b><p>Avec ce niveau d'urgence, il faut être examiné en personne aujourd'hui : la téléconsultation ne suffit pas.</p></div>` : carteOrdoPatient(C)}
   <div class="carte rouge-clair"><b>Allez tout de suite au centre de santé ou à l'hôpital si :</b><ul><li>la respiration devient difficile ou très rapide ;</li><li>il y a des convulsions, une grande somnolence ou une confusion ;</li><li>la personne ne peut plus boire, vomit tout, ou urine très peu ;</li><li>la douleur devient très forte, ou la fièvre ne baisse pas après 2 jours ;</li><li>il y a un saignement, ou pour un enfant, s'il devient plus malade.</li></ul></div>
-  <div class="carte bleue"><b>Parler à un médecin</b><p>La téléconsultation avec des médecins inscrits à l'Ordre n'est pas encore ouverte dans ce prototype. Vous pouvez préparer un résumé à montrer ou envoyer à votre soignant.</p>
+  <div class="carte"><b>Résumé pour le soignant</b><p class="petit">À montrer à votre soignant si vous allez en consultation.</p>
     <button class="btn bleu" onclick="App.imprimer('resume')">Voir le résumé pour le soignant</button> <button class="btn second" onclick="App.partager()">Partager le résumé</button></div>
   <button class="btn" onclick="App.terminer()">Terminer et enregistrer</button>`;
 }
@@ -803,7 +958,7 @@ async function traiter(med, statut) {
   let raison = ""; if (statut === "refuse") { const r = await demander("Pourquoi refusez-vous ce traitement ? (facultatif)", { champ: true }); if (r === null) return; raison = r; }
   const p = profil(C.profilId), d = B.MEDS[med].dose(ctxPatient(p));
   C.traitements[med] = { statut, raison, texte: d.texte, nom: B.MEDS[med].nom, t: maintenant() };
-  journal((statut === "accepte" ? "Traitement accepté : " : "Traitement refusé : ") + B.MEDS[med].nom + (raison ? " (" + raison + ")" : "")); sauver(); rendre();
+  journal((statut === "accepte" ? "Traitement accepté : " : "Traitement refusé : ") + B.MEDS[med].nom + (raison ? " (" + raison + ")" : "")); if (C.ordoSignee) { C.ordoSignee = null; journal("Ordonnance modifiée : signature retirée"); } syncOrdo(p); sauver(); rendre();
 }
 function terminer() {
   const p = profil(C.profilId), a = analyser(C, p);
@@ -830,16 +985,45 @@ function texteVitaux(c) {
   if (v.tas) l.push("TA " + v.tas + "/" + (v.tad || "?") + " mmHg"); if (v.glyc) l.push("Glycémie " + v.glyc + " " + (v.unite === "mmol" ? "mmol/L" : "g/L")); if (v.pb) l.push("PB " + v.pb + " mm"); if (v.poids) l.push("Poids " + v.poids + " kg");
   return l.join(" · ");
 }
+/* Ordonnance conforme aux mentions habituelles d'une ordonnance médicale (OMS, Guide de la bonne prescription ;
+   usages de l'Ordre des médecins). Aucun modèle officiel propre à la RD Congo n'a été trouvé : à confirmer avec le CNOM et l'ACOREP. */
+function numeroOrdo() { const d = new Date(), z = n => String(n).padStart(2, "0"); const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let x = ""; const r = crypto.getRandomValues(new Uint8Array(5)); r.forEach(v => x += a[v % a.length]); return "MG-" + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "-" + x; }
+function initiales(nom) { return String(nom || "").split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase() + ".").join(""); }
+function qrSvg(texte) {
+  if (!window.qrcode) return "";
+  try { window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"]; const q = window.qrcode(0, "M"); q.addData(texte); q.make(); return q.createSvgTag({ cellSize: 2, margin: 2, scalable: false }); } catch (e) { return ""; }
+}
+function docOrdonnance(c, p, valide) {
+  const v = valide ? c.ordoValidee : null, r = S.reglages, ctx = ctxPatient(p);
+  const sg = v ? Object.assign({ t: v.date, numero: v.numero }, v.medecin) : c.ordoSignee;
+  const lignes = v ? v.lignes : (c.ordo || []);
+  const st = sg && sg.structure ? { nom: sg.structure, adresse: v ? v.medecin.adresse : r.adresse, tel: v ? v.medecin.tel : r.telStructure, ville: v ? v.medecin.ville : r.ville } : { nom: r.structure, adresse: r.adresse, tel: r.telStructure, ville: r.ville };
+  const num = sg && sg.numero ? sg.numero : "(attribué à la signature)";
+  const qrTexte = ["ORDONNANCE MONGANGA (PROTOTYPE APSA)", "N° " + num, "Date : " + (sg ? dateHeure(sg.t) : "non signée"), "Prescripteur : " + (sg ? sg.nom + " · Ordre " + sg.ordre : "—"),
+    "Patient : " + initiales(p.nom) + " · " + ageTexte(p), "Médicaments : " + lignes.map(l => l.dci || l.nom).join(", "), v ? "Signature électronique vérifiée, empreinte " + v.empreinte : "", "Vérification en ligne : pas encore disponible"].filter(Boolean).join("\n");
+  const ligne = (l, i) => `<li><b>${esc(l.dci ? l.dci.toUpperCase() : l.nom)}</b>${l.forme ? `, ${esc(l.forme)}` : ""}${l.nonSubst ? ` <b class="rouge-t">· NON SUBSTITUABLE</b>` : ""}
+      <br>Posologie : ${esc(l.poso)}${l.voie ? `<br>Voie : ${esc(l.voie)}` : ""}<br>Durée du traitement : ${esc(l.duree || "………")}<br>Quantité à délivrer : <b>${esc(l.qte || "………")}</b>
+      ${v && l.med && B.MEDS[l.med] && B.MEDS[l.med].expl ? `<br><i>Pour le patient : ${esc(B.MEDS[l.med].expl)}</i>` : ""}</li>`;
+  return `<div class="doc-entete"><img src="logo-apsa.png" alt="APSA"><div><b>${esc(st.nom || "Structure de santé (à renseigner dans Réglages)")}</b><br>${esc([st.adresse, st.ville].filter(Boolean).join(", "))}${st.tel ? "<br>Tél. : " + esc(st.tel) : ""}</div></div>
+  <div class="filigrane">PROTOTYPE MONGANGA · NON AUTORISÉ · NE PAS UTILISER POUR SOIGNER</div>
+  <div class="ordo-tete"><div><h2>ORDONNANCE MÉDICALE</h2><p>N° <b>${esc(num)}</b><br>Date et heure : <b>${sg ? dateHeure(sg.t) : dateHeure(maintenant())}</b>${v ? "<br>Téléconsultation" : ""}</p></div><div class="qr">${sg ? qrSvg(qrTexte) : ""}</div></div>
+  <div class="ordo-cadres"><div><b>Prescripteur</b><br>${esc(sg ? sg.nom : r.soignant || "………")}<br>Qualité : ${esc((sg ? sg.profession : r.profession) || "………")}<br>N° d'inscription à l'Ordre : ${esc((sg ? sg.ordre : r.ordre) || "………")}</div>
+    <div><b>Patient</b><br>${esc(p.nom)}<br>${p.sexe === "F" ? "Femme" : "Homme"} · ${ageTexte(p)}${ctx.poids ? " · Poids : " + ctx.poids + " kg" : (ctx.ageMois < 180 ? " · Poids : ………" : "")}${p.enceinte ? "<br><b>Enceinte</b>" : ""}${p.allaite ? "<br>Allaite" : ""}<br>Allergies : ${esc(p.allergies || "aucune connue")}</div></div>
+  ${lignes.length ? `<ol class="ordo">${lignes.map(ligne).join("")}</ol>` : "<p>Aucun médicament.</p>"}
+  <p class="ordo-fin">Fin de l'ordonnance : ${lignes.length} médicament${lignes.length > 1 ? "s" : ""}. Aucune ligne ne peut être ajoutée en dessous.</p><div class="barre"></div>
+  ${v && v.conseils ? `<p><b>Conseils :</b> ${esc(v.conseils)}</p>` : ""}
+  <div class="signature"><p>${sg ? "Signé électroniquement le " + dateHeure(sg.t) + (v ? "<br>Signature électronique vérifiée, empreinte " + esc(v.empreinte) : "") : "<b>Non signée</b>"}</p><div class="cachet">Signature et cachet du prescripteur</div></div>
+  ${sg ? `<p class="petit">Le code QR reprend le numéro, la date, le prescripteur et les médicaments. Dans ce prototype, la vérification en ligne de l'ordonnance n'existe pas encore.</p>` : ""}
+  <p class="petit doc-pied">Ordonnance préparée avec Monganga (APSA), prototype non autorisé. Les doses viennent d'une table provisoire, à valider par le comité scientifique APSA. Document produit le ${dateHeure(maintenant())}.</p>`;
+}
+
 function docConsult(c, p, type) {
   const a = analyser(c, p), hyps = (() => { const Cs = C; C = c; const h = hypothesesRetenues(a); C = Cs; return h; })();
   const r = S.reglages, signe = `<div class="signature"><p>${type === "ordonnance" ? "Prescripteur" : "Soignant"} : ${esc(r.soignant || "………………………")} ${r.profession ? "(" + esc(r.profession) + ")" : ""}<br>N° d'inscription à l'Ordre : ${esc(r.ordre || "………………")}</p><p>Signature et cachet :<br><br><br></p></div>`;
   const pied = `<p class="petit doc-pied">Document produit le ${dateHeure(maintenant())} avec Monganga (APSA), prototype non autorisé. Il ne remplace pas l'examen et la décision d'un soignant.</p>`;
   const douleurs = (c.douleurs || []).length ? `<div class="doc-corps">${svgCorps("face", c.douleurs, false, 120)}${svgCorps("dos", c.douleurs, false, 120)}</div><ul>${c.douleurs.map(d => `<li><b>${esc(B.ZONES[d.zone].med)}</b> : ${resumeDouleur(d)}</li>`).join("")}</ul>` : "<p>Pas de douleur localisée.</p>";
   const plaintes = Object.entries(c.reponses || {}).filter(([k, v]) => v === "oui").map(([k]) => B.F[k] ? B.F[k].p : k);
-  if (type === "ordonnance") {
-    const meds = Object.values(c.traitements || {}).filter(t => t.statut === "accepte");
-    return entete("Ordonnance") + blocPatient(c, p) + (meds.length ? `<ol class="ordo">${meds.map(t => `<li><b>${esc(t.nom)}</b><br>${esc(t.texte)}</li>`).join("")}</ol>` : "<p>Aucun médicament accepté.</p>") + signe + pied;
-  }
+  if (type === "ordonnance" || type === "ordovalidee") return docOrdonnance(c, p, type === "ordovalidee");
   const corps = `<h2>Motif et plaintes</h2><p>${esc((c.motifs || []).map(m => (B.MOTIFS.find(x => x.id === m) || {}).nom).filter(Boolean).join(", ") || "—")}</p>${plaintes.length ? `<p>${esc(plaintes.join(" ; "))}.</p>` : ""}
     ${(c.dangers || []).length ? `<p class="rouge-t"><b>Signes de danger :</b> ${esc(c.dangers.map(d => { for (const l of Object.values(B.DANGERS)) { const x = l.find(y => y[0] === d); if (x) return x[1]; } return d; }).join(" ; "))}</p>` : ""}
     <h2>Localisation des douleurs</h2>${douleurs}
@@ -893,7 +1077,8 @@ function ecranProfil(id) {
 function ecranVoir(id) {
   const c = S.consultations.find(x => x.id === id), p = c && profil(c.profilId); if (!c || !p) return "<p>Consultation introuvable.</p>";
   return `<p><button class="btn second petit" onclick="location.hash='#profil/${p.id}'">← Dossier de ${esc(p.nom)}</button>
-  ${c.mode === "pro" ? `<button class="btn bleu petit" onclick="App.imprimerVoir('${id}','ordonnance')">Ordonnance</button> <button class="btn bleu petit" onclick="App.imprimerVoir('${id}','reference')">Lettre de référence</button>` : ""} <button class="btn petit" onclick="App.imprimerVoir('${id}','resume')">Résumé</button></p>
+  ${c.mode === "pro" ? `<button class="btn bleu petit" onclick="App.imprimerVoir('${id}','reference')">Lettre de référence</button>` : ""} <button class="btn petit" onclick="App.imprimerVoir('${id}','resume')">Résumé</button></p>
+  ${c.mode !== "pro" ? carteOrdoPatient(c) : (c.ordoSignee ? `<p><button class="btn bleu petit" onclick="App.imprimerVoir('${id}','ordonnance')">Ordonnance signée</button></p>` : "")}
   <div class="document">${docConsult(c, p, "resume")}</div>
   <details class="carte"><summary><b>Journal (date et heure de chaque action)</b></summary><table class="tab">${(c.journal || []).map(j => `<tr><td>${dateHeure(j.t)}</td><td>${esc(j.a)}</td></tr>`).join("")}</table></details>`;
 }
@@ -928,6 +1113,8 @@ function ecranReglages() {
     <label>Profession</label><input id="r_profession" value="${esc(r.profession)}" placeholder="Ex. : infirmier titulaire, médecin">
     <label>Numéro d'inscription à l'Ordre</label><input id="r_ordre" value="${esc(r.ordre)}">
     <label>Nom de la structure (en-tête des documents)</label><input id="r_structure" value="${esc(r.structure)}">
+    <label>Adresse de la structure</label><input id="r_adresse" value="${esc(r.adresse || "")}" placeholder="Avenue, numéro, quartier, commune">
+    <label>Téléphone de la structure</label><input id="r_telStructure" value="${esc(r.telStructure || "")}" inputmode="tel">
     <label>Ville</label><input id="r_ville" value="${esc(r.ville)}">
     <label>Numéro d'urgence de votre ville (vérifié par vous)</label><input id="r_urgence" value="${esc(r.urgence)}">
     <button class="btn" onclick="App.enregistrerReglages()">Enregistrer</button></div>
@@ -944,7 +1131,7 @@ async function mode(m) {
   }
   S.reglages.mode = m; sauver(); toast(m === "pro" ? "Version soignants" : "Version patients"); rendre();
 }
-function enregistrerReglages() { ["soignant", "profession", "ordre", "structure", "ville", "urgence"].forEach(k => { S.reglages[k] = $("#r_" + k).value.trim(); }); sauver(); toast("Réglages enregistrés."); }
+function enregistrerReglages() { ["soignant", "profession", "ordre", "structure", "adresse", "telStructure", "ville", "urgence"].forEach(k => { S.reglages[k] = $("#r_" + k).value.trim(); }); sauver(); toast("Réglages enregistrés."); }
 async function changerCode() {
   const r = await demander("Nouveau code secret (4 à 8 chiffres)", { champ: true, type: "password", champ2: "Confirmez le nouveau code" }); if (!r) return; const a = r[0]; if (!/^\d{4,8}$/.test(a)) return toast("Le code doit avoir 4 à 8 chiffres.");
   if (r[1] !== a) return toast("Les deux codes sont différents.");
@@ -984,7 +1171,57 @@ window.App = {
   refVers(v) { C.refereVers = v; journal("Référé vers : " + v); sauver(); },
   suiviFait(id) { const c = S.consultations.find(x => x.id === id); c.suiviFait = maintenant(); sauver(); rendre(); },
   async supprimerProfil(id) { if (!(await demander("Supprimer ce dossier et toutes ses consultations ?", { ok: "Supprimer", danger: true }))) return; S.profils = S.profils.filter(p => p.id !== id); S.consultations = S.consultations.filter(c => c.profilId !== id); sauver(); location.hash = "#dossiers"; },
-  imprimerVoir(id, type) { IMPRESSION = { id, type }; location.hash = "#imprimer"; }
+  imprimerVoir(id, type) { IMPRESSION = { id, type }; location.hash = "#imprimer"; },
+  ordoChamp(cible, id, champ, v) { const l = lignesCible(cible).find(x => x.id === id); if (!l) return; l[champ] = v; if (cible === "consult") journal("Ordonnance : " + l.nom + ", " + champ + " modifié"); apresModifOrdo(cible); rendre(); },
+  async ordoRetirer(cible, id) { const ls = lignesCible(cible), l = ls.find(x => x.id === id); if (!l) return;
+    if (cible === "consult" && l.med && C.traitements && C.traitements[l.med]) { C.traitements[l.med].statut = "refuse"; C.traitements[l.med].raison = "retiré de l'ordonnance"; }
+    ls.splice(ls.indexOf(l), 1); if (cible === "consult") journal("Ordonnance : " + l.nom + " retiré"); apresModifOrdo(cible); rendre(); },
+  async ordoAjouter(cible) {
+    const r = await demander("Ajouter un médicament à la main", { champ: "Nom générique (DCI), forme et dosage (ex. : Ibuprofène comprimé 400 mg)", champ2: "Posologie (ex. : 1 comprimé 3 fois par jour après le repas)", type2: "text", ok: "Ajouter" });
+    if (!r || !r[0] || !r[0].trim()) return; const nom = r[0].trim(), n = window.MG_NORM(nom);
+    if (B.CONTROLES.some(x => n.includes(x))) { await demander("Médicament sous contrôle spécial", { texte: nom + " ne peut pas être prescrit avec Monganga. Il demande une ordonnance papier réglementaire.", ok: "Compris", seulOk: true }); return; }
+    lignesCible(cible).push({ id: uid("l"), med: null, nom, dci: "", forme: "", voie: "", poso: (r[1] || "").trim(), duree: "", qte: "", libre: true, nonSubst: false });
+    if (cible === "consult") journal("Ordonnance : ligne ajoutée à la main, " + nom); apresModifOrdo(cible); rendre(); },
+  async signer() {
+    const r = S.reglages; if (!r.soignant || !r.ordre) { toast("Écrivez votre nom et votre numéro d'Ordre dans Réglages."); location.hash = "#reglages"; return; }
+    const p = profil(C.profilId), al = verifOrdo(C.ordo, patOrdo(p));
+    if (al.some(x => x.n === "bloque")) return;
+    const ok = await demander("Signer l'ordonnance", { texte: "Vous signez en tant que " + r.soignant + " (n° d'Ordre " + r.ordre + "). Vous confirmez avoir vérifié chaque médicament, sa dose et sa durée" + (al.length ? ", ainsi que les " + al.length + " alerte(s) affichée(s)" : "") + ".", ok: "Je signe" });
+    if (!ok) return; C.ordoSignee = { nom: r.soignant, ordre: r.ordre, profession: r.profession || "", structure: r.structure || "", t: maintenant(), numero: numeroOrdo() }; journal("Ordonnance signée par " + r.soignant); sauver(); rendre(); },
+  designer() { C.ordoSignee = null; journal("Signature retirée pour modifier l'ordonnance"); sauver(); rendre(); },
+  async demanderOrdo(id) {
+    const c = S.consultations.find(x => x.id === id), p = profil(c.profilId);
+    const ok = await demander("Demander une ordonnance", { texte: "Monganga va préparer un code avec vos plaintes, vos mesures, vos résultats et une proposition de médicaments. Vous l'enverrez vous-même à un médecin de votre choix. Le code contient des informations de santé : ne l'envoyez qu'à un soignant.", ok: "Préparer le code" });
+    if (!ok) return; const d = demandeDepuis(c, p); c.demande = { id: d.id, t: maintenant() }; c.demandeCode = await encoder(d, "MGD"); journal("Demande d'ordonnance préparée"); sauver(); rendre(); },
+  async copier(idEl) { const e = document.getElementById(idEl); try { await navigator.clipboard.writeText(e.value); toast("Code copié."); } catch (er) { e.select(); toast("Sélectionnez le code et copiez-le."); } },
+  async partagerCode(id) { const c = S.consultations.find(x => x.id === id), t = "Demande d'ordonnance Monganga (à ouvrir dans Monganga, version soignants) :\n" + c.demandeCode;
+    if (navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { } }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(t); },
+  async ouvrirReponse(id) {
+    const c = S.consultations.find(x => x.id === id), code = (document.getElementById("rep_" + id) || {}).value;
+    try { const o = await decoder(code, "MGR");
+      if (!o || !o.p || o.p.t !== "reponse") throw new Error("Ce code n'est pas une réponse de médecin.");
+      if (o.p.demandeId !== c.demande.id) throw new Error("Cette réponse correspond à une autre demande.");
+      if (!(await verifierObjet(o))) throw new Error("La signature ne correspond pas : la réponse a peut-être été modifiée.");
+      c.ordoValidee = Object.assign({}, o.p, { empreinte: await empreinte(o.pub) }); journal("Réponse du médecin reçue : " + (o.p.statut === "validee" ? "ordonnance validée" : "examen en personne demandé")); sauver(); rendre();
+    } catch (e) { toast(e.message || "Code illisible."); } },
+  async ouvrirDemande() {
+    const code = ($("#code_in") || {}).value;
+    try { const d = await decoder(code, "MGD"); if (!d || d.t !== "demande") throw new Error("Ce code n'est pas une demande d'ordonnance.");
+      S.teleconsults = S.teleconsults || []; let t = S.teleconsults.find(x => x.demande.id === d.id);
+      if (!t) { t = { id: uid("t"), recue: maintenant(), demande: d, lignes: (d.propositions || []).map(l => Object.assign({ id: uid("l"), libre: !l.med || !B.MEDS[l.med] }, l)), conseils: "" }; S.teleconsults.push(t); }
+      sauver(); location.hash = "#valider/" + t.id;
+    } catch (e) { toast(e.message || "Code illisible."); } },
+  async repondreDemande(id, statut) {
+    const t = S.teleconsults.find(x => x.id === id), r = S.reglages;
+    if (!r.soignant || !r.ordre) { toast("Écrivez votre nom et votre numéro d'Ordre dans Réglages."); location.hash = "#reglages"; return; }
+    t.conseils = ($("#conseils") || {}).value || "";
+    if (statut === "refusee" && !t.conseils.trim()) { const x = await demander("Pourquoi le patient doit-il venir ?", { champ: "Message pour le patient", ok: "Envoyer" }); if (!x || !x.trim()) return; t.conseils = x; }
+    if (statut === "validee") { const ok = await demander("Valider et signer", { texte: "Vous signez cette ordonnance de téléconsultation en tant que " + r.soignant + " (n° d'Ordre " + r.ordre + ") pour " + t.demande.patient.nom + ".", ok: "Je signe" }); if (!ok) return; }
+    const charge = { t: "reponse", v: 1, demandeId: t.demande.id, statut, numero: numeroOrdo(), lignes: statut === "validee" ? t.lignes.map(l => ({ med: l.med, nom: l.nom, dci: l.dci || "", forme: l.forme || "", voie: l.voie || "", poso: l.poso, duree: l.duree, qte: l.qte, libre: !!l.libre, nonSubst: !!l.nonSubst })) : [], conseils: t.conseils,
+      medecin: { nom: r.soignant, profession: r.profession || "", ordre: r.ordre, structure: r.structure || "", adresse: r.adresse || "", tel: r.telStructure || "", ville: r.ville || "" }, date: maintenant() };
+    t.reponse = await signerObjet(charge); t.code = await encoder(t.reponse, "MGR"); sauver(); rendre(); },
+  annulerReponse(id) { const t = S.teleconsults.find(x => x.id === id); t.reponse = null; t.code = ""; sauver(); rendre(); }
 };
 
 (function () { const sel = $("#langue"); const c = LS.get("monganga-langue") || "fr"; window.MG_LANGUE = window.MG_LANG[c] ? c : "fr"; document.documentElement.lang = window.MG_LANGUE; sel.innerHTML = Object.entries(window.MG_LANG).map(([k, l]) => `<option value="${k}" ${k === window.MG_LANGUE ? "selected" : ""}>${esc(l.nom)}</option>`).join(""); })();

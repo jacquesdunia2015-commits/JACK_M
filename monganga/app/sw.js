@@ -1,7 +1,7 @@
 // Service worker de Monganga : application installable et utilisable HORS LIGNE.
 // Rien n'est envoyé sur internet : les dossiers restent chiffrés sur le téléphone.
-const CACHE = "monganga-v1";
-const FICHIERS = ["./", "./index.html", "./base.js", "./app.js", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./logo-apsa.png", "./logo-embleme.png",
+const CACHE = "monganga-v2";
+const FICHIERS = ["./", "./index.html", "./vendor/qrcode.js", "./base.js", "./app.js", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./logo-apsa.png", "./logo-embleme.png",
   "./langues/langues.js", "./langues/en.js", "./langues/sw.js", "./langues/ln.js", "./langues/lua.js", "./langues/kg.js",
   "./guide/Guide-utilisation-Monganga.pdf", "./guide/Guide-utilisation-Monganga.docx"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FICHIERS.map(f => c.add(f)))).then(() => self.skipWaiting())); });
