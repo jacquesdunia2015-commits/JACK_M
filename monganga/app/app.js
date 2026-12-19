@@ -15,6 +15,7 @@ let CLE = null;          // clé AES en mémoire
 let ANONYME = false;     // mode sans enregistrement
 let C = null;            // consultation en cours
 let ESSAIS = 0;
+let VU = false;
 let DERNIERE_ACTIVITE = Date.now();
 
 /* ---------- Outils ---------- */
@@ -25,6 +26,18 @@ function maintenant() { return new Date().toISOString(); }
 function dateHeure(iso) { const d = new Date(iso); const z = n => String(n).padStart(2, "0"); return z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + " à " + z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds()); }
 function dateCourte(iso) { const d = new Date(iso); const z = n => String(n).padStart(2, "0"); return z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear(); }
 function toast(m) { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+/* Boîte de dialogue dans la page (remplace alert, confirm et prompt, bloqués dans certains cadres) */
+function demander(titre, o) {
+  o = o || {};
+  return new Promise(res => {
+    const d = document.createElement("div"); d.className = "voile";
+    d.innerHTML = `<div class="modale"><p>${esc(titre)}</p>${o.champ ? `<input id="dm_v" type="${o.type || "text"}" ${o.type === "password" ? 'inputmode="numeric" maxlength="8"' : ""} placeholder="${esc(o.indice || "")}">` : ""}${o.champ2 ? `<label>${esc(o.champ2)}</label><input id="dm_v2" type="password" inputmode="numeric" maxlength="8">` : ""}<button class="btn ${o.danger ? "rouge" : ""}" id="dm_ok">${esc(o.ok || "OK")}</button> <button class="btn second" id="dm_no">Annuler</button></div>`;
+    document.body.appendChild(d);
+    d.querySelector("#dm_ok").onclick = () => { const v = o.champ ? d.querySelector("#dm_v").value : true, v2 = o.champ2 ? d.querySelector("#dm_v2").value : null; d.remove(); res(o.champ2 ? [v, v2] : v); };
+    d.querySelector("#dm_no").onclick = () => { d.remove(); res(null); };
+  });
+}
 function pro() { return S && S.reglages.mode === "pro"; }
 function num(v) { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isNaN(n) ? null : n; }
 function journal(a) { if (C) { C.journal = C.journal || []; C.journal.push({ t: maintenant(), a }); } }
@@ -59,21 +72,21 @@ function sauver() {
   clearTimeout(ENREG);
   ENREG = setTimeout(async () => {
     try {
-      const c = JSON.parse(localStorage.getItem(CLE_COFFRE));
+      const c = JSON.parse(LS.get(CLE_COFFRE));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, CLE, enc.encode(JSON.stringify(S)));
-      localStorage.setItem(CLE_COFFRE, JSON.stringify({ v: 1, sel: c.sel, iv: b64(iv), ct: b64(ct) }));
+      if (!LS.set(CLE_COFFRE, JSON.stringify({ v: 1, sel: c.sel, iv: b64(iv), ct: b64(ct) }))) throw new Error();
     } catch (e) { toast("Enregistrement impossible : la mémoire du téléphone est peut-être pleine (photos ?)."); }
   }, 300);
 }
 async function creerCoffre(pin) {
   const sel = crypto.getRandomValues(new Uint8Array(16));
   CLE = await deriver(pin, sel); S = videS();
-  localStorage.setItem(CLE_COFFRE, JSON.stringify({ v: 1, sel: b64(sel), iv: "", ct: "" }));
+  if (!LS.set(CLE_COFFRE, JSON.stringify({ v: 1, sel: b64(sel), iv: "", ct: "" }))) toast("Ce navigateur ne permet pas d'enregistrer : utilisez le mode anonyme ou ouvrez Monganga à son adresse.");
   sauver();
 }
 async function ouvrirCoffre(pin) {
-  const c = JSON.parse(localStorage.getItem(CLE_COFFRE));
+  const c = JSON.parse(LS.get(CLE_COFFRE));
   const cle = await deriver(pin, deb64(c.sel));
   if (!c.ct) { CLE = cle; S = videS(); return true; }
   try {
@@ -87,7 +100,7 @@ setInterval(() => { if (S && !ANONYME && Date.now() - DERNIERE_ACTIVITE > 10 * 6
 
 /* ---------- Écran de déverrouillage ---------- */
 function ecranCode() {
-  const existe = !!localStorage.getItem(CLE_COFFRE);
+  const existe = !!LS.get(CLE_COFFRE);
   if (!window.crypto || !crypto.subtle) return `<div class="carte orange"><b>Ce navigateur ne permet pas le chiffrement.</b><p>Ouvrez Monganga avec Chrome à jour, à une adresse qui commence par https.</p></div>`;
   return `<div class="carte" style="max-width:440px;margin:20px auto">
     <h1>${existe ? "Ouvrir Monganga" : "Bienvenue dans Monganga"}</h1>
@@ -103,14 +116,14 @@ function ecranCode() {
 
 /* ---------- Avertissement ---------- */
 function modaleAvertissement() {
-  if (localStorage.getItem(CLE_VU)) return "";
+  if (LS.get(CLE_VU) || VU) return "";
   return `<div class="voile"><div class="modale">
     <h2>Avant de commencer</h2>
     <p><b>Monganga est un prototype en essai.</b> Elle n'a pas encore les autorisations des autorités sanitaires de la RD Congo.</p>
     <p><b>Elle ne remplace pas un médecin ni un infirmier.</b> Elle propose des pistes et une orientation ; seul un soignant peut poser un diagnostic et prescrire.</p>
     <p><b>En cas d'urgence,</b> allez tout de suite au centre de santé ou à l'hôpital le plus proche.</p>
     <p class="petit">Le contenu médical est provisoire et doit être validé par le comité scientifique d'APSA.</p>
-    <button class="btn" onclick="localStorage.setItem('${CLE_VU}','1');App.rendre()">J'ai compris</button>
+    <button class="btn" onclick="App.vu()">J'ai compris</button>
   </div></div>`;
 }
 
@@ -668,9 +681,9 @@ function carteHypothese(r, p) {
     ${pro() ? `<div class="decision">${dec ? `<span class="badge ${dec.statut === "accepte" ? "ok" : "non"}">${dec.statut === "accepte" ? "Retenu" : "Écarté" + (dec.raison ? " : " + esc(dec.raison) : "")}</span> <button class="btn petit second" onclick="App.decider('${r.m.id}',null)">Changer</button>` : `<button class="btn petit" onclick="App.decider('${r.m.id}','accepte')">Retenir</button> <button class="btn petit second" onclick="App.decider('${r.m.id}','refuse')">Écarter</button>`} <a class="petit" href="#maladie/${r.m.id}">Voir la fiche</a></div>` : `<a class="petit" href="#maladie/${r.m.id}">En savoir plus</a>`}
   </div>`;
 }
-function decider(id, statut) {
+async function decider(id, statut) {
   if (statut === null) { delete C.decisions[id]; journal("Décision annulée : " + id); sauver(); return rendre(); }
-  let raison = ""; if (statut === "refuse") { raison = prompt("Pourquoi écartez-vous cette hypothèse ? (facultatif, aide à améliorer Monganga)") || ""; }
+  let raison = ""; if (statut === "refuse") { const r = await demander("Pourquoi écartez-vous cette hypothèse ? (facultatif, aide à améliorer Monganga)", { champ: true }); if (r === null) return; raison = r; }
   C.decisions[id] = { statut, raison, t: maintenant() }; journal((statut === "accepte" ? "Hypothèse retenue : " : "Hypothèse écartée : ") + id + (raison ? " (" + raison + ")" : "")); sauver(); rendre();
 }
 function preciser(ks) { C.extra = (C.extra || []).concat(ks); aller("questions"); }
@@ -785,9 +798,9 @@ function conduitePatient(a, hyps, p) {
     <button class="btn bleu" onclick="App.imprimer('resume')">Voir le résumé pour le soignant</button> <button class="btn second" onclick="App.partager()">Partager le résumé</button></div>
   <button class="btn" onclick="App.terminer()">Terminer et enregistrer</button>`;
 }
-function traiter(med, statut) {
+async function traiter(med, statut) {
   if (statut === null) { delete C.traitements[med]; journal("Décision de traitement annulée : " + med); sauver(); return rendre(); }
-  let raison = ""; if (statut === "refuse") raison = prompt("Pourquoi refusez-vous ce traitement ? (facultatif)") || "";
+  let raison = ""; if (statut === "refuse") { const r = await demander("Pourquoi refusez-vous ce traitement ? (facultatif)", { champ: true }); if (r === null) return; raison = r; }
   const p = profil(C.profilId), d = B.MEDS[med].dose(ctxPatient(p));
   C.traitements[med] = { statut, raison, texte: d.texte, nom: B.MEDS[med].nom, t: maintenant() };
   journal((statut === "accepte" ? "Traitement accepté : " : "Traitement refusé : ") + B.MEDS[med].nom + (raison ? " (" + raison + ")" : "")); sauver(); rendre();
@@ -844,7 +857,7 @@ function imprimer(type) { IMPRESSION = { id: C ? C.id : IMPRESSION && IMPRESSION
 function ecranImprimer() {
   if (!IMPRESSION) return "<p>Rien à imprimer.</p>";
   const c = S.consultations.find(x => x.id === IMPRESSION.id), p = c && profil(c.profilId); if (!c || !p) return "<p>Consultation introuvable.</p>";
-  return `<div class="no-print"><button class="btn" onclick="window.print()">Imprimer ou enregistrer en PDF</button> <button class="btn second" onclick="history.back()">Retour</button></div><div class="document">${docConsult(c, p, IMPRESSION.type)}</div>`;
+  return `<div class="no-print"><button class="btn" onclick="window.print()">Imprimer ou enregistrer en PDF</button> <button class="btn second" onclick="App.copierDoc()">Copier le texte</button> <button class="btn second" onclick="history.back()">Retour</button></div><div class="document">${docConsult(c, p, IMPRESSION.type)}</div>`;
 }
 function texteResume(c, p) {
   const a = analyser(c, p);
@@ -924,23 +937,23 @@ function ecranReglages() {
     <p class="petit">Application créée par APSA, Actions pour la Promotion de la Santé en Afrique · Tél. et WhatsApp : +243 999 870 833 · contact@apsasante.com</p>
     <p><a class="btn petit second" href="guide/Guide-utilisation-Monganga.pdf" target="_blank">Guide d'utilisation (PDF)</a> <a class="btn petit second" href="guide/Guide-utilisation-Monganga.docx">Guide (Word)</a></p></div>`;
 }
-function mode(m) {
+async function mode(m) {
   if (m === "pro" && !S.reglages.declarePro) {
-    if (!confirm("La version soignants est réservée aux professionnels de santé (infirmiers, médecins, sages-femmes). Confirmez-vous être un professionnel de santé ?")) return rendre();
+    if (!(await demander("La version soignants est réservée aux professionnels de santé (infirmiers, médecins, sages-femmes). Confirmez-vous être un professionnel de santé ?", { ok: "Oui, je suis soignant" }))) return rendre();
     S.reglages.declarePro = true;
   }
   S.reglages.mode = m; sauver(); toast(m === "pro" ? "Version soignants" : "Version patients"); rendre();
 }
 function enregistrerReglages() { ["soignant", "profession", "ordre", "structure", "ville", "urgence"].forEach(k => { S.reglages[k] = $("#r_" + k).value.trim(); }); sauver(); toast("Réglages enregistrés."); }
 async function changerCode() {
-  const a = prompt("Nouveau code secret (4 à 8 chiffres)"); if (!a) return; if (!/^\d{4,8}$/.test(a)) return toast("Le code doit avoir 4 à 8 chiffres.");
-  if (prompt("Confirmez le nouveau code") !== a) return toast("Les deux codes sont différents.");
+  const r = await demander("Nouveau code secret (4 à 8 chiffres)", { champ: true, type: "password", champ2: "Confirmez le nouveau code" }); if (!r) return; const a = r[0]; if (!/^\d{4,8}$/.test(a)) return toast("Le code doit avoir 4 à 8 chiffres.");
+  if (r[1] !== a) return toast("Les deux codes sont différents.");
   const sel = crypto.getRandomValues(new Uint8Array(16)); CLE = await deriver(a, sel);
-  localStorage.setItem(CLE_COFFRE, JSON.stringify({ v: 1, sel: b64(sel), iv: "", ct: "" })); sauver(); toast("Code changé.");
+  LS.set(CLE_COFFRE, JSON.stringify({ v: 1, sel: b64(sel), iv: "", ct: "" })); sauver(); toast("Code changé.");
 }
-function effacerTout(depuisCode) {
-  if (!confirm("Effacer TOUTES les données de Monganga sur ce téléphone ? Cette action est définitive.")) return;
-  localStorage.removeItem(CLE_COFFRE); S = null; CLE = null; C = null; ANONYME = false; location.hash = ""; toast("Toutes les données ont été effacées."); rendre();
+async function effacerTout(depuisCode) {
+  if (!(await demander("Effacer TOUTES les données de Monganga sur ce téléphone ? Cette action est définitive.", { ok: "Effacer tout", danger: true }))) return;
+  LS.del(CLE_COFFRE); S = null; CLE = null; C = null; ANONYME = false; location.hash = ""; toast("Toutes les données ont été effacées."); rendre();
 }
 
 /* ---------- Actions exposées ---------- */
@@ -948,7 +961,7 @@ window.App = {
   rendre, verrouiller, aller, zone, enregistrerZone, retirerZone, validerDangers, validerCorps, repondre, chrono, validerMesures, photo, retirerPhoto,
   voix, voixParler, voixComprendre, voixRelire, voixConfirmer, picto, dire,
   voixFermer() { if (RECO) { try { RECO.stop(); } catch (e) { } } const m = $("#modaleVoix"); if (m) m.remove(); },
-  langue(code) { window.MG_LANGUE = code; localStorage.setItem("monganga-langue", code); document.documentElement.lang = code; if (S) { S.reglages.langue = code; sauver(); } const st = (window.MG_LANG[code] || {}).statut; if (code !== "fr" && st) toast(window.MG_LANG[code].nom + " : " + st + ". Ce qui n'est pas traduit reste en français."); rendre(); },
+  langue(code) { window.MG_LANGUE = code; LS.set("monganga-langue", code); document.documentElement.lang = code; if (S) { S.reglages.langue = code; sauver(); } const st = (window.MG_LANG[code] || {}).statut; if (code !== "fr" && st) toast(window.MG_LANG[code].nom + " : " + st + ". Ce qui n'est pas traduit reste en français."); rendre(); },
   decider, preciser, validerResultats, traiter, terminer, imprimer, partager, enregistrerProfil, mode, enregistrerReglages, changerCode, effacerTout,
   async code(existe) {
     const pin = $("#pin").value;
@@ -959,6 +972,8 @@ window.App = {
     if (!ok) { ESSAIS++; if (ESSAIS >= 5) setTimeout(() => { ESSAIS = 0; }, 30000); return toast("Code incorrect."); }
     ESSAIS = 0; rendre();
   },
+  vu() { VU = true; LS.set(CLE_VU, "1"); rendre(); },
+  async copierDoc() { const d = $(".document"); try { await navigator.clipboard.writeText(d.innerText); toast("Texte copié."); } catch (e) { toast("Copie impossible ici."); } },
   anonyme() { ANONYME = true; S = videS(); toast("Mode anonyme : rien ne sera gardé."); rendre(); },
   nouvelle() { const e = S.consultations.find(c => c.statut === "en cours"); if (e && !(e.profilId || e.douleurs.length)) S.consultations = S.consultations.filter(x => x !== e); else if (e) { e.statut = "abandonnée"; } nouvelleConsult(); VUE = "face"; setTimeout(rendre, 0); },
   reprendre(id) { C = S.consultations.find(c => c.id === id); setTimeout(rendre, 0); },
@@ -968,10 +983,10 @@ window.App = {
   referer(v) { C.refere = v; journal(v ? "Patient référé" : "Référence annulée"); sauver(); rendre(); },
   refVers(v) { C.refereVers = v; journal("Référé vers : " + v); sauver(); },
   suiviFait(id) { const c = S.consultations.find(x => x.id === id); c.suiviFait = maintenant(); sauver(); rendre(); },
-  supprimerProfil(id) { if (!confirm("Supprimer ce dossier et toutes ses consultations ?")) return; S.profils = S.profils.filter(p => p.id !== id); S.consultations = S.consultations.filter(c => c.profilId !== id); sauver(); location.hash = "#dossiers"; },
+  async supprimerProfil(id) { if (!(await demander("Supprimer ce dossier et toutes ses consultations ?", { ok: "Supprimer", danger: true }))) return; S.profils = S.profils.filter(p => p.id !== id); S.consultations = S.consultations.filter(c => c.profilId !== id); sauver(); location.hash = "#dossiers"; },
   imprimerVoir(id, type) { IMPRESSION = { id, type }; location.hash = "#imprimer"; }
 };
 
-(function () { const sel = $("#langue"); const c = localStorage.getItem("monganga-langue") || "fr"; window.MG_LANGUE = window.MG_LANG[c] ? c : "fr"; document.documentElement.lang = window.MG_LANGUE; sel.innerHTML = Object.entries(window.MG_LANG).map(([k, l]) => `<option value="${k}" ${k === window.MG_LANGUE ? "selected" : ""}>${esc(l.nom)}</option>`).join(""); })();
+(function () { const sel = $("#langue"); const c = LS.get("monganga-langue") || "fr"; window.MG_LANGUE = window.MG_LANG[c] ? c : "fr"; document.documentElement.lang = window.MG_LANGUE; sel.innerHTML = Object.entries(window.MG_LANG).map(([k, l]) => `<option value="${k}" ${k === window.MG_LANGUE ? "selected" : ""}>${esc(l.nom)}</option>`).join(""); })();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => { });
 rendre();

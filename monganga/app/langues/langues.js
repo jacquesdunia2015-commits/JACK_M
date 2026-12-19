@@ -33,6 +33,7 @@ window.MG_LANG.fr = {
   lexique: [
     [["fievre", "corps chaud", "j'ai chaud", "temperature", "chaleur dans le corps"], "fievre_declaree"],
     [["frisson", "je tremble", "tremble de froid"], "frissons"],
+    [["transpire la nuit", "sueurs la nuit", "sueurs nocturnes", "mouille les draps"], "sueurs_nocturnes"],
     [["transpir", "sueur"], "sueurs"],
     [["mal a la tete", "mal de tete", "maux de tete", "la tete tape", "tete qui tape", "tete me fait mal", "cephal", "migraine"], "cephalees"],
     [["tousse", "toux"], "toux"],
@@ -103,5 +104,12 @@ window.MG_COMPRENDRE = function (texte, code) {
     if (trouves.includes(k)) continue;
     for (const e of exprs) { const n = window.MG_NORM(e); if (n && t.includes(n)) { trouves.push(k); break; } }
   }
+  /* Durées : « depuis 3 semaines », « for 10 days », « siku 10 », « wiki 3 » */
+  const mots = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, dix: 10, quinze: 15, one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10, moja: 1, mbili: 2, tatu: 3, nne: 4, tano: 5 };
+  let jours = 0; const re = /(\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|dix|quinze|one|two|three|four|five|ten)\s*(jours?|semaines?|mois|days?|weeks?|months?)|(siku|wiki|mwezi|miezi)\s*(\d+|moja|mbili|tatu|nne|tano)/g; let m;
+  while ((m = re.exec(t))) { const n = m[1] ? (mots[m[1]] || +m[1]) : (mots[m[4]] || +m[4]); const u = m[2] || m[3]; const j = /^(sem|week|wiki)/.test(u) ? n * 7 : /^(mois|month|mwezi|miezi)/.test(u) ? n * 30 : n; jours = Math.max(jours, j); }
+  if (jours > 14 && trouves.includes("toux") && !trouves.includes("toux_plus2sem")) trouves.push("toux_plus2sem");
+  if (jours > 7 && trouves.includes("fievre_declaree") && !trouves.includes("fievre_plus7j")) trouves.push("fievre_plus7j");
+  if (jours > 14 && trouves.includes("diarrhee") && !trouves.includes("diarrhee_chronique")) trouves.push("diarrhee_chronique");
   return trouves;
 };
