@@ -1,0 +1,67 @@
+/* Conseils économico-financiers de Kibo, communs à l'application et au site.
+   u : conseils valables partout [titre, texte] ; r : conseils propres à chaque région ;
+   rg : noms des régions (AF Afrique, EU Europe, NA Amérique du Nord, LA Amérique latine, AS Asie-Océanie, ME Moyen-Orient). */
+window.KECO={
+fr:{t:'Conseils économico-financiers',i:"Comment épargner, utiliser son revenu du mois et investir : des règles éprouvées, puis des conseils adaptés à votre région.",
+n:"Conseils généraux, à adapter à votre situation. Ce ne sont pas des conseils personnalisés.",g:'Partout dans le monde',rl:'Votre région',
+rg:{AF:'Afrique',EU:'Europe',NA:'Amérique du Nord',LA:'Amérique latine et Caraïbes',AS:'Asie et Océanie',ME:'Moyen-Orient'},
+u:[['Payez-vous en premier',"Dès que le revenu arrive, mettez 10 à 20 % de côté avant toute dépense. Ce qui reste, c'est votre budget du mois."],
+['La règle 50/30/20','50 % pour les besoins (logement, nourriture, transport), 30 % pour les envies, 20 % pour l’épargne et les dettes. Avec un petit revenu, protégez d’abord les besoins, puis épargnez même un peu.'],
+["Un fonds d'urgence d'abord","Gardez 3 à 6 mois de dépenses sur une épargne disponible à tout moment avant d'investir ailleurs. Il vous évite de vous endetter au premier imprévu."],
+['Remboursez les dettes chères','Commencez par les crédits au taux le plus élevé : cartes, prêts rapides, avances. Aucun placement ne rapporte autant que ce que coûte une dette chère.'],
+["Battez l'inflation","L'argent qui dort perd de la valeur chaque année. Placez l'épargne de long terme dans ce qui rapporte plus que la hausse des prix."],
+['Diversifiez, pensez long terme','Ne mettez jamais tout au même endroit : répartissez entre épargne, activité, terre ou immobilier et fonds indiciels, et gardez vos placements plusieurs années.'],
+['Fuyez les promesses miracles','Un gain « garanti » de 10 % par mois est une arnaque. Vérifiez toujours que la société est agréée par l’autorité financière de votre pays.']],
+r:{AF:[['Le mobile money comme coffre','Ouvrez une épargne mobile (M-Shwari, MoKash, MoMo…) séparée de votre compte de dépenses : l’argent est moins à portée de main.'],
+['Tontines et coopératives','Une tontine ou une SACCO bien tenue donne de la discipline et des prêts à taux bas. Exigez des règles écrites et un registre des cotisations.'],
+["Bons du Trésor dans votre monnaie","Les bons et obligations de l'État rapportent souvent plus que l'inflation, dès de petits montants, via la banque centrale ou un courtier agréé."]],
+EU:[['Utilisez les comptes défiscalisés','Livret A et PEA en France, ISA au Royaume-Uni, plans d’épargne retraite ailleurs : ils réduisent l’impôt sur vos gains.'],
+['Un ETF chaque mois','Un versement automatique dans un fonds indiciel mondial à frais bas (moins de 0,3 % par an) est la façon la plus simple de faire grandir l’épargne.'],
+['Préparez la retraite tôt','Les pensions publiques baissent : complétez avec un plan retraite, surtout si votre employeur verse aussi.']],
+NA:[["Prenez l'abondement de l'employeur",'401(k) aux États-Unis, REER collectif au Canada : versez au moins ce qu’il faut pour obtenir toute la contribution de l’employeur, c’est un gain immédiat.'],
+['Comptes à l’abri de l’impôt','Roth IRA, CELI (TFSA) : vos gains y poussent sans impôt. Remplissez-les avant les comptes ordinaires.'],
+['Soignez votre cote de crédit','Payez vos cartes en entier chaque mois : un bon score fait baisser le coût du prêt immobilier et du prêt auto.']],
+LA:[["Protégez-vous de l'inflation","Préférez les placements indexés sur l'inflation (Tesouro IPCA+, UDIBONOS…) à l'argent qui dort sur un compte courant."],
+['Une part en devise forte','Garder une petite part de l’épargne en dollars ou en euros amortit les chocs de change.'],
+['Évitez le crédit cher','Les taux des cartes de crédit sont très élevés : fuyez le paiement minimum et les achats en plusieurs fois avec intérêts.']],
+AS:[['Épargnez automatiquement','Programmez un versement mensuel (SIP en Inde, plans d’épargne ailleurs) vers un fonds indiciel : la régularité fait le travail.'],
+["Les plans aidés par l'État",'PPF en Inde, NISA au Japon, ISA en Corée : profitez des avantages fiscaux pour l’épargne de long terme.'],
+["L'or avec mesure","L'or protège en cas de crise mais ne verse aucun revenu : limitez-le à 5 à 10 % de votre patrimoine."]],
+ME:[['Des placements conformes à vos valeurs','Sukuk, fonds et comptes conformes à la charia permettent d’épargner et d’investir sans renoncer à vos principes.'],
+['Diversifiez au-delà du pétrole','Les économies de la région dépendent du pétrole : répartissez votre patrimoine entre pays et secteurs.'],
+["Préparez l'après-contrat",'Expatrié ? Constituez une épargne et une retraite transférables : la fin d’un contrat arrive souvent vite.']]}},
+en:{t:'Economic and financial advice',i:'How to save, use your monthly income and invest: proven rules first, then advice for your region.',
+n:'General advice, to adapt to your situation. This is not personal financial advice.',g:'Everywhere in the world',rl:'Your region',
+rg:{AF:'Africa',EU:'Europe',NA:'North America',LA:'Latin America and the Caribbean',AS:'Asia and Oceania',ME:'Middle East'},
+u:[['Pay yourself first','As soon as income arrives, put 10 to 20% aside before spending anything. What is left is your budget for the month.'],
+['The 50/30/20 rule','50% for needs (housing, food, transport), 30% for wants, 20% for savings and debt. On a small income, protect needs first, then save even a little.'],
+['Emergency fund first','Keep 3 to 6 months of spending in savings you can reach at any time before investing elsewhere. It keeps you out of debt when the unexpected happens.'],
+['Pay off expensive debt','Start with the highest-rate loans: cards, quick loans, advances. No investment earns as much as expensive debt costs.'],
+['Beat inflation','Idle money loses value every year. Put long-term savings into things that earn more than rising prices.'],
+['Diversify, think long term','Never put everything in one place: spread across savings, a business, land or property and index funds, and hold investments for several years.'],
+['Avoid miracle promises','A “guaranteed” 10% a month is a scam. Always check that the company is licensed by your country’s financial regulator.']],
+r:{AF:[['Mobile money as a safe','Open a mobile savings account (M-Shwari, MoKash, MoMo…) separate from your spending account: the money is less within reach.'],
+['Savings groups and SACCOs','A well-run tontine or SACCO brings discipline and low-rate loans. Insist on written rules and a contributions register.'],
+['Treasury bills in your currency','Government bills and bonds often pay more than inflation, from small amounts, through the central bank or a licensed broker.']],
+EU:[['Use tax-free accounts','Livret A and PEA in France, ISA in the UK, pension plans elsewhere: they cut the tax on your gains.'],
+['An ETF every month','An automatic monthly payment into a low-fee global index fund (under 0.3% a year) is the simplest way to grow savings.'],
+['Start your pension early','State pensions are shrinking: top up with a pension plan, especially if your employer contributes.']],
+NA:[['Take the employer match','401(k) in the US, group RRSP in Canada: contribute at least enough to get the full employer match. It is an instant gain.'],
+['Tax-sheltered accounts','Roth IRA, TFSA: your gains grow tax-free. Fill them before ordinary accounts.'],
+['Look after your credit score','Pay your cards in full every month: a good score lowers the cost of your mortgage and car loan.']],
+LA:[['Protect yourself from inflation','Prefer inflation-linked investments (Tesouro IPCA+, UDIBONOS…) to money sitting in a current account.'],
+['Some savings in a strong currency','Keeping a small share of savings in dollars or euros cushions currency shocks.'],
+['Avoid expensive credit','Credit card rates are very high: avoid minimum payments and interest-bearing instalment purchases.']],
+AS:[['Save automatically','Set up a monthly payment (SIP in India, savings plans elsewhere) into an index fund: regularity does the work.'],
+['Government-backed plans','PPF in India, NISA in Japan, ISA in Korea: use the tax benefits for long-term savings.'],
+['Gold in moderation','Gold protects in a crisis but pays no income: keep it to 5 to 10% of your wealth.']],
+ME:[['Investments that match your values','Sharia-compliant sukuk, funds and accounts let you save and invest without giving up your principles.'],
+['Diversify beyond oil','The region’s economies depend on oil: spread your wealth across countries and sectors.'],
+['Plan for after your contract','Expatriate? Build savings and a pension you can take with you: contracts often end sooner than expected.']]}}
+};
+window.KECO_REG=function(c){c=(c||'').toUpperCase();
+  const AF='DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW';
+  if(AF.split(' ').includes(c))return 'AF';if(['US','CA'].includes(c))return 'NA';
+  if('MX BR AR CO CL PE VE EC BO PY UY GT HN SV NI CR PA CU DO HT JM TT BS BB'.split(' ').includes(c))return 'LA';
+  if('AE SA QA KW BH OM JO LB IQ IL TR IR YE SY PS'.split(' ').includes(c))return 'ME';
+  if('JP KR CN IN ID PH TH SG HK PK BD VN MY LK NP MM KH TW AU NZ MN LA'.split(' ').includes(c))return 'AS';return 'EU'};
