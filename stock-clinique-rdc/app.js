@@ -49,6 +49,7 @@ const ONGLETS = [
   ["entrees", "Entrées"],
   ["sorties", "Sorties"],
   ["caisse", "Caisse"],
+  ["commandes", "Commandes"],
   ["requisitions", "Réquisitions"],
   ["rapports", "Rapports"],
   ["peremptions", "Péremptions"],
@@ -65,7 +66,7 @@ function vide() {
   return {
     version: 1,
     reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true, devise: "USD" },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [], ventes: [], assureurs: [],
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [], ventes: [], assureurs: [], commandes: [],
   };
 }
 /* Prix d'achat et de vente (demande du 19 décembre 2026) : la version RDC garde les prix.
@@ -478,7 +479,8 @@ VUES.accueil = () => {
   ${bas.length ? `<h3>Stock bas (sous le seuil)</h3>
   <div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th class="n">En stock</th><th class="n">Seuil</th></tr></thead><tbody>
   ${bas.map(a => `<tr class="lr"><td>${esc(a.nom)}</td><td>${esc(a.categorie)}</td><td class="n">${fmtN(stockArticle(a.id))} ${esc(a.unite)}</td><td class="n">${fmtN(num(a.seuil))}</td></tr>`).join("")}
-  </tbody></table></div>` : ""}
+  </tbody></table></div>
+  <div class="bar noprint"><button class="pri" data-act="cmdNouvelle">🛒 ${esc(T("Préparer le bon de commande"))}</button><button data-act="aller" data-id="commandes">${esc(T("Voir les commandes"))}</button></div>` : ""}
   ${maint.length ? `<h3>Maintenance des équipements</h3>
   <div class="tw"><table class="stack"><thead><tr><th>Équipement</th><th>Service</th><th>Prochaine maintenance</th><th class="noprint"></th></tr></thead><tbody>
   ${maint.map(x => `<tr class="lr"><td><b>${esc(x.e.nom)}</b></td><td>${esc(x.e.service)}</td><td>${fmtD(x.e.maintenance)} ${pilleMaint(x.j)}</td><td class="acts noprint"><button class="sm" data-act="editEquip" data-id="${x.e.id}">Modifier</button></td></tr>`).join("")}
@@ -978,6 +980,7 @@ function formEntree(l, articleId, preset, depuisScan) {
       scanMem = { fournisseur: v.fournisseur, dateEntree: v.dateEntree, note: v.note, fabricant: "" };
       apresOk = suite => { if (suite) ouvrirScan("entree"); };
     }
+    if (n && preset && typeof preset.ensuite === "function") apresOk = () => preset.ensuite();
   });
   pied(depuisScan ? `<button type="button" data-act="annuler">Annuler</button><button type="submit" data-suite="1">Enregistrer et scanner le suivant</button><button type="submit" class="pri">Enregistrer</button>` : boutonsStd(n ? "" : "supprEntree"));
   dlgForm.dataset.id = l.id || "";
@@ -1682,6 +1685,8 @@ function exporter(quoi) {
     ...D.sorties.map(s => { const a = article(s.articleId) || {}, l = lot(s.lotId) || {}; return [s.date, a.nom, l.numero, l.fabrication, l.expiration, num(s.qte), MOTIFS[s.motif] || s.motif, s.service, s.beneficiaire]; })];
   else if (quoi === "equipements") L = [["Nom", "Type", "Service", "État", "Marque/modèle", "N° série", "Quantité", "Date achat", "Actes", "Prochaine maintenance", "Prix d'achat unitaire", "Prix d'un acte", "Monnaie"],
     ...D.equipements.map(e => { const b = bilanEquip(e); return [e.nom, e.type, e.service, e.etat, e.marque, e.serie, num(e.quantite), e.dateAchat, b.actes, e.maintenance, aPrix(e.prixAchat) ? e.prixAchat : "", aPrix(e.prixActe) ? e.prixActe : "", devise()]; })];
+  else if (quoi === "commandes") L = [["N° du bon", "Date", "Fournisseur", "Article", "Quantité", "Unité", "Prix d'achat unitaire", "Montant", "Monnaie", "État", "Livraison souhaitée le"],
+    ...commandesListe().flatMap(c => c.lignes.map(l => [c.numero, c.date, c.fournisseur, l.nom, l.qte, l.unite, aPrix(l.prix) ? l.prix : "", aPrix(l.prix) ? Math.round(l.prix * l.qte * 100) / 100 : "", devise(), T(STATUTS_CMD[c.statut] || c.statut), c.livraison || ""]))];
   if (!L) return;
   const src = { entrees: D.lots, sorties: D.sorties, articles: D.articles, equipements: D.equipements }[quoi];
   if (src) L = L.map((ligne, i) => [...ligne, i === 0 ? "Enregistré le" : fiche1(src[i - 1])]);
@@ -2379,7 +2384,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */
@@ -2391,7 +2396,7 @@ const ACTIONS_LECTURE = new Set(["factureSortie", "factureActe", "factImpr", "fa
    téléphones, la modification la plus récente l'emporte ; les entrées et sorties
    de stock sont des lignes séparées, elles s'additionnent. */
 const URL_PARTAGE = ABO.partage || (/^https:\/\//.test(ABO.site || "") ? ABO.site.replace(/\/+$/, "") + "/api/partage" : "");
-const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs", "ventes", "assureurs"];
+const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs", "ventes", "assureurs", "commandes"];
 const REGLAGES_LOCAUX = ["derniereSauvegarde", "paiementEnCours", "telMomo"];
 const ID_OK = /^[\w.-]{1,80}$/;
 const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -3330,6 +3335,183 @@ Object.assign(actionsCaisse, {
       toast("Relevé marqué payé."); apresOk = () => listeAssureurs(); return true;
     });
   },
+});
+
+/* ------------------------------------------------------------------ */
+/* Bons de commande aux fournisseurs (étape 4, 19 décembre 2026)       */
+/* L'application propose les articles sous le seuil ; le bon est envoyé */
+/* par l'utilisateur lui-même (WhatsApp, e-mail, PDF, papier).          */
+/* ------------------------------------------------------------------ */
+const STATUTS_CMD = { brouillon: "Préparé", envoye: "Envoyé", recu: "Reçu", annule: "Annulé" };
+const commandesListe = () => (D.commandes = D.commandes || []);
+let cmdEnCours = null, commandeOuverte = null;
+function numeroCommande(date) {
+  const p = "BC" + date.replace(/-/g, "").slice(2), n = commandesListe().filter(c => String(c.numero || "").startsWith(p)).length + 1;
+  const app = PT && PT.appareil ? "-" + String(PT.appareil).replace(/[^\w]/g, "").slice(0, 2).toUpperCase() : "";
+  return `${p}-${String(n).padStart(3, "0")}${app}`;
+}
+/* Dernier fournisseur chez qui l'article a été acheté */
+function dernierFournisseur(aid) {
+  const l = lotsDe(aid).filter(x => x.fournisseur).sort((a, b) => String(b.dateEntree || "").localeCompare(String(a.dateEntree || "")))[0];
+  return l ? l.fournisseur : "";
+}
+/* Articles sous le seuil, avec la quantité proposée : de quoi revenir à 2 fois le seuil,
+   ou 1 mois de consommation moyenne si elle est plus grande */
+function articlesACommander(fourn) {
+  const prop = new Map(rapProp("", 1).L.map(x => [x.a.id, x.q]));
+  return D.articles.map(a => {
+    const s = num(a.seuil), st = stockUtilisable(a.id);
+    if (!(s > 0 && st <= s)) return null;
+    const f = dernierFournisseur(a.id);
+    if (fourn !== undefined && f !== fourn) return null;
+    return { a, st, s, f, q: Math.max(1, Math.ceil(2 * s - st), prop.get(a.id) || 0) };
+  }).filter(Boolean).sort((x, y) => parNom(x.a.nom, y.a.nom));
+}
+const ligneCmd = (a, qte) => ({ articleId: a.id, qte: String(qte), prix: aPrix(a.prixAchat) ? String(a.prixAchat) : "" });
+const totalCmd = c => c.lignes.reduce((t, l) => t + (aPrix(lirePrix(l.prix)) ? lirePrix(l.prix) * num(l.qte) : 0), 0);
+function lireCmd() {
+  const c = cmdEnCours; if (!c || !dlg.open) return;
+  const el = dlgForm.elements;
+  for (const k of ["fournisseur", "date", "livraison", "remarque"]) if (el[k]) c[k] = el[k].value;
+  c.lignes.forEach((l, i) => { if (el["cq_" + i]) l.qte = el["cq_" + i].value; if (el["cp_" + i]) l.prix = el["cp_" + i].value; });
+}
+function formCommande(c) {
+  if (c) cmdEnCours = { id: c.id, fournisseur: c.fournisseur, date: c.date, livraison: c.livraison || "", remarque: c.remarque || "", lignes: c.lignes.map(l => ({ articleId: l.articleId, qte: String(l.qte), prix: aPrix(l.prix) ? String(l.prix) : "" })) };
+  const v = cmdEnCours, f = fournisseurParNom(v.fournisseur);
+  ouvrir(`<h3>${v.id ? "Modifier le bon de commande" : "Nouveau bon de commande"}</h3>${zoneErr}<div id="zoneCmd">
+  <div class="f2"><label><span>Fournisseur *</span><input name="fournisseur" list="listeFourn" required value="${esc(v.fournisseur)}" autocomplete="off"></label>
+  <label><span>Date</span><input name="date" type="date" value="${esc(v.date)}"></label>
+  <label><span>Livraison souhaitée le</span><input name="livraison" type="date" value="${esc(v.livraison)}"></label></div>
+  <datalist id="listeFourn">${nomsFournisseurs().map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+  ${f ? liensContact(f) : ""}
+  ${v.lignes.length ? `<div class="tw"><table class="lignesVente"><thead><tr><th>Article</th><th class="n">Quantité</th><th class="n">${esc(T("Prix ({u})", { u: devise() }))}</th><th class="n">Montant</th><th></th></tr></thead><tbody>
+  ${v.lignes.map((l, i) => { const a = article(l.articleId) || { nom: "?" }; const m = aPrix(lirePrix(l.prix)) ? lirePrix(l.prix) * num(l.qte) : null;
+    return `<tr><td><b class="notr">${esc(a.nom)}</b><div class="muted">${esc(T("en stock : {n}", { n: fmtN(stockUtilisable(l.articleId)) }))}${num(a.seuil) ? " · " + esc(T("Seuil")) + " " + fmtN(num(a.seuil)) : ""}</div></td>
+    <td class="n"><input name="cq_${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.qte)}" style="width:5.5em"></td>
+    <td class="n"><input name="cp_${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.prix)}" style="width:6.5em"></td>
+    <td class="n" id="cm_${i}">${m === null ? "—" : fmtPrix(m)}</td>
+    <td><button type="button" class="sm dan" data-act="cmdRetirer" data-id="${i}" aria-label="Retirer">✕</button></td></tr>`; }).join("")}
+  </tbody></table></div>` : `<p class="muted">${esc(T("Ajoutez les produits à commander."))}</p>`}
+  <div class="bar"><select name="ajoutCmd" class="grow" aria-label="${esc(T("Produit à ajouter"))}"><option value="">${esc(T("— ajouter un produit —"))}</option>${D.articles.slice().sort((a, b) => parNom(a.nom, b.nom)).map(a => `<option value="${a.id}">${esc(a.nom)} (${fmtN(stockUtilisable(a.id))} ${esc(a.unite)})</option>`).join("")}</select>
+  <button type="button" data-act="cmdAjouter">+ Ajouter</button><button type="button" data-act="cmdSousSeuil">📉 ${esc(T("Ajouter les articles sous le seuil"))}</button></div>
+  <div class="totalVente" id="totalCmd">${esc(T("Total estimé : {m}", { m: fmtPrix(totalCmd(v)) }))}</div>
+  <label><span>Remarque</span><input name="remarque" value="${esc(v.remarque)}"></label></div>`, () => {
+    lireCmd();
+    if (!v.fournisseur.trim()) return "Écrivez le fournisseur.";
+    const lignes = v.lignes.filter(l => num(l.qte) > 0);
+    if (!lignes.length) return "Ajoutez au moins un produit.";
+    for (const l of lignes) if (l.prix !== "" && !(lirePrix(l.prix) >= 0)) return T("Prix invalide pour « {a} ».", { a: (article(l.articleId) || {}).nom || "?" });
+    const o = { fournisseur: v.fournisseur.trim(), date: v.date || aujourdhui(), livraison: v.livraison || "", remarque: v.remarque.trim(),
+      lignes: lignes.map(l => { const a = article(l.articleId) || {}; return { articleId: l.articleId, nom: a.nom || "?", unite: a.unite || "", qte: num(l.qte), prix: aPrix(lirePrix(l.prix)) ? lirePrix(l.prix) : null }; }) };
+    let c = v.id && commandesListe().find(x => x.id === v.id);
+    if (c) Object.assign(c, o, { modifie: maintenantISO() });
+    else { c = { id: uid(), cree: maintenantISO(), numero: numeroCommande(o.date), statut: "brouillon", recues: 0, par: (utilisateurCourant() || {}).user || "", ...o }; commandesListe().push(c); }
+    if (!fournisseurParNom(o.fournisseur)) enregistrerFournisseur(o.fournisseur, {});
+    cmdEnCours = null;
+    toast(T("Bon de commande {n} enregistré.", { n: c.numero }));
+    apresOk = () => ouvrirCommande(c);
+  });
+  dlg.classList.add("large");
+  pied(`<button type="button" data-act="cmdAbandon">Annuler</button><button type="submit" class="pri">Enregistrer le bon de commande</button>`);
+  const z = $("#zoneCmd");
+  z.addEventListener("input", () => {
+    lireCmd();
+    v.lignes.forEach((l, i) => { const e = $("#cm_" + i); if (e) e.textContent = aPrix(lirePrix(l.prix)) ? fmtPrix(lirePrix(l.prix) * num(l.qte)) : "—"; });
+    $("#totalCmd").textContent = T("Total estimé : {m}", { m: fmtPrix(totalCmd(v)) });
+  });
+  dlgForm.elements.ajoutCmd.addEventListener("change", () => { if (dlgForm.elements.ajoutCmd.value) actionsCaisse.cmdAjouter(); });
+  dlgForm.elements.fournisseur.addEventListener("change", () => { lireCmd(); formCommande(); });
+}
+function nouvelleCommande(fourn) {
+  cmdEnCours = { fournisseur: fourn || "", date: aujourdhui(), livraison: "", remarque: "", lignes: articlesACommander(fourn === undefined || fourn === null ? undefined : fourn).map(x => ligneCmd(x.a, x.q)) };
+  formCommande();
+}
+function modeleCommande(c) {
+  const f = fournisseurParNom(c.fournisseur) || {};
+  const infosF = [[T("Fournisseur"), c.fournisseur], ...(f.tel ? [[T("Téléphone"), f.tel]] : []), ...(f.email ? [[T("Adresse e-mail"), f.email]] : []), ...(f.adresse ? [[T("Adresse"), f.adresse]] : [])];
+  const tot = c.lignes.reduce((t, l) => t + (aPrix(l.prix) ? l.prix * l.qte : 0), 0);
+  const notes = [T("Total estimé : {m}", { m: fmtPrix(tot) })];
+  if (c.statut === "annule") notes.push(T("BON DE COMMANDE ANNULÉ"));
+  notes.push(T("Merci de confirmer la disponibilité, les prix et la date de livraison."));
+  return {
+    clinique: enteteFacture().nom, titre: T("BON DE COMMANDE"), numero: T("Bon de commande n° {n}", { n: c.numero }), titreDoc: T("Bon de commande n° {n}", { n: c.numero }),
+    infos: [...enteteFacture().infos, [T("Date"), dateHeure(c.date, c)], ...infosF, ...(c.livraison ? [[T("Livraison souhaitée le"), fmtD(c.livraison)]] : [])],
+    entetes: [T("N°"), T("Article"), T("Quantité"), T("Prix unitaire"), T("Montant")], align: ["center", "left", "right", "right", "right"], W: [0.06, 0.44, 0.14, 0.18, 0.18],
+    lignes: c.lignes.map((l, i) => [String(i + 1), l.nom, `${fmtN(l.qte)} ${l.unite || ""}`.trim(), aPrix(l.prix) ? fmtPrix(l.prix) : "—", aPrix(l.prix) ? fmtPrix(l.prix * l.qte) : "—"]),
+    obsTitre: T("Remarque"), obs: c.remarque || "", notes,
+    signatures: [T("Pour l'établissement"), T("Pour le fournisseur")], champsSig: [T("Nom :"), T("Signature :")],
+    edite: editeLe() + " · Stock Clinique · APSA", fichier: `bon_de_commande_${c.numero}`,
+  };
+}
+function texteCommande(c) {
+  const m = modeleCommande(c);
+  return [m.clinique, m.numero, `${T("Date")} : ${dateHeure(c.date, c)}`, ...(c.livraison ? [`${T("Livraison souhaitée le")} : ${fmtD(c.livraison)}`] : []), "",
+    ...c.lignes.map(l => `• ${l.nom} : ${fmtN(l.qte)} ${l.unite || ""}`.trim() + (aPrix(l.prix) ? ` × ${fmtPrix(l.prix)}` : "")), "", ...m.notes, ...(c.remarque ? [c.remarque] : []), m.edite].join("\n");
+}
+const pilleCmd = s => `<span class="pill ${s === "recu" ? "g" : s === "annule" ? "r" : s === "envoye" ? "o" : ""}">${esc(T(STATUTS_CMD[s] || s))}</span>`;
+function ouvrirCommande(c) {
+  if (!c) return; commandeOuverte = c;
+  const f = fournisseurParNom(c.fournisseur) || {};
+  const actif = c.statut !== "annule" && c.statut !== "recu";
+  ouvrir(`<h3>${esc(T("Bon de commande n° {n}", { n: c.numero }))} ${pilleCmd(c.statut)}</h3>
+  ${c.envoyeLe ? `<p class="muted">${esc(T("Envoyé le {d} à {h}", { d: fmtD(jourLocal(c.envoyeLe)), h: hms(c.envoyeLe) }))}</p>` : ""}
+  ${c.statut === "envoye" && c.recues ? `<p class="muted">${esc(T("Entrées déjà enregistrées : {n} sur {m}", { n: c.recues, m: c.lignes.length }))}</p>` : ""}
+  ${liensContact(f)}
+  <div class="recuApercu">${htmlReq(modeleCommande(c))}</div>`, () => true);
+  dlg.classList.add("large");
+  pied(`${actif ? `<button type="button" class="dan" data-act="cmdAnnuler" data-id="${c.id}" style="margin-right:auto">Annuler le bon</button>` : ""}
+  ${actif ? `<button type="button" data-act="cmdModifier" data-id="${c.id}">Modifier</button>` : ""}
+  <button type="button" data-act="cmdWa" data-id="${c.id}">💬 WhatsApp</button>${f.email ? `<button type="button" data-act="cmdMail" data-id="${c.id}">✉️ E-mail</button>` : ""}
+  <button type="button" data-act="cmdPdf" data-id="${c.id}">📕 PDF</button><button type="button" data-act="cmdWord" data-id="${c.id}">📄 Word</button><button type="button" data-act="cmdImpr" data-id="${c.id}">🖨 Imprimer</button>
+  ${c.statut === "brouillon" ? `<button type="button" data-act="cmdEnvoye" data-id="${c.id}">✓ Marquer comme envoyé</button>` : ""}
+  ${actif ? `<button type="button" class="pri" data-act="cmdRecevoir" data-id="${c.id}">📦 Réception : enregistrer les entrées</button>` : `<button type="submit" class="pri">Fermer</button>`}`);
+}
+/* Réception : une fiche d'entrée par ligne (lot et date d'expiration à remplir), l'une après l'autre */
+function recevoirCommande(c) {
+  const i = c.recues || 0;
+  if (i >= c.lignes.length) { c.statut = "recu"; c.recuLe = maintenantISO(); sauver(); rendre(); toast(T("Commande {n} reçue : toutes les entrées sont enregistrées.", { n: c.numero })); return; }
+  const l = c.lignes[i], a = article(l.articleId);
+  if (!a) { c.recues = i + 1; return recevoirCommande(c); }
+  formEntree(null, a.id, { qte: l.qte, prixAchat: aPrix(l.prix) ? l.prix : undefined, fournisseur: c.fournisseur, note: T("Bon de commande n° {n}", { n: c.numero }),
+    ensuite: () => { c.recues = i + 1; if (c.statut === "brouillon") c.statut = "envoye"; sauver(); recevoirCommande(c); } });
+  toast(T("Article {i} sur {n} : écrivez le lot et la date d'expiration.", { i: i + 1, n: c.lignes.length }));
+}
+VUES.commandes = () => {
+  const bas = articlesACommander(), parF = {};
+  for (const x of bas) (parF[x.f] = parF[x.f] || []).push(x);
+  const cs = commandesListe().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.numero).localeCompare(String(a.numero)));
+  return `<h2>Commandes</h2>
+  <p class="sub">Quand un article passe sous son seuil, l'application le propose ici. Préparez le bon de commande, envoyez-le au fournisseur, puis enregistrez la livraison.</p>
+  <div class="bar noprint"><button class="pri" data-act="cmdNouvelle">+ Nouveau bon de commande</button><button data-act="listeFourn">🏭 Fournisseurs</button><button data-act="csv" data-id="commandes">Exporter (Excel)</button></div>
+  <h3>${esc(T("Articles sous le seuil ({n})", { n: bas.length }))}</h3>
+  ${bas.length ? `<div class="tw"><table class="stack"><thead><tr><th>Article</th><th class="n">En stock</th><th class="n">Seuil</th><th class="n">${esc(T("À commander"))}</th><th>${esc(T("Dernier fournisseur"))}</th></tr></thead><tbody>
+  ${bas.map(x => `<tr class="lr"><td><b class="notr">${esc(x.a.nom)}</b></td><td class="n">${fmtN(x.st)} ${esc(x.a.unite)}</td><td class="n">${fmtN(x.s)}</td><td class="n">${fmtN(x.q)}</td><td>${esc(x.f || "—")}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="bar noprint">${Object.keys(parF).sort(parNom).map(f => `<button data-act="cmdPourFourn" data-id="${esc(f)}">🛒 ${esc(f ? T("Bon pour {f} ({n})", { f, n: parF[f].length }) : T("Bon sans fournisseur connu ({n})", { n: parF[f].length }))}</button>`).join("")}</div>`
+  : `<div class="card empty">${esc(T("Aucun article sous le seuil. Écrivez un seuil minimum sur chaque article pour que l'application vous prévienne."))}</div>`}
+  <h3>${esc(T("Bons de commande"))}</h3>
+  ${cs.length ? `<div class="tw"><table class="stack"><thead><tr><th>N°</th><th>Date</th><th>Fournisseur</th><th class="n">Articles</th><th class="n">${esc(T("Total estimé"))}</th><th>État</th><th class="noprint"></th></tr></thead><tbody>
+  ${cs.map(c => `<tr${c.statut === "annule" ? ` class="annule"` : ""}><td class="notr"><b>${esc(c.numero)}</b></td><td>${fmtD(c.date)}${quand(c, c.date) ? `<div class="muted">${esc(quand(c, c.date))}</div>` : ""}</td><td>${esc(c.fournisseur)}</td><td class="n">${c.lignes.length}</td><td class="n">${fmtPrix(c.lignes.reduce((t, l) => t + (aPrix(l.prix) ? l.prix * l.qte : 0), 0))}</td><td>${pilleCmd(c.statut)}</td>
+  <td class="acts noprint"><button class="sm" data-act="cmdVoir" data-id="${c.id}">${esc(T("Voir"))}</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">${esc(T("Aucun bon de commande pour l'instant."))}</div>`}`;
+};
+Object.assign(actionsCaisse, {
+  cmdNouvelle: () => nouvelleCommande(),
+  cmdPourFourn: id => nouvelleCommande(id || ""),
+  cmdAjouter: () => { lireCmd(); const s = dlgForm.elements.ajoutCmd; const a = s && article(s.value); if (!a || !cmdEnCours) return; if (!cmdEnCours.lignes.some(l => l.articleId === a.id)) cmdEnCours.lignes.push(ligneCmd(a, Math.max(1, Math.ceil(2 * num(a.seuil) - stockUtilisable(a.id))))); formCommande(); },
+  cmdSousSeuil: () => { lireCmd(); if (!cmdEnCours) return; let n = 0; for (const x of articlesACommander()) if (!cmdEnCours.lignes.some(l => l.articleId === x.a.id)) { cmdEnCours.lignes.push(ligneCmd(x.a, x.q)); n++; } formCommande(); toast(n ? T("{n} article(s) ajouté(s).", { n }) : T("Aucun autre article sous le seuil.")); },
+  cmdRetirer: id => { lireCmd(); if (cmdEnCours) cmdEnCours.lignes.splice(+id, 1); formCommande(); },
+  cmdAbandon: () => { cmdEnCours = null; fermer(); },
+  cmdVoir: id => ouvrirCommande(commandesListe().find(c => c.id === id)),
+  cmdModifier: id => formCommande(commandesListe().find(c => c.id === id)),
+  cmdImpr: id => imprimerModele(modeleCommande(commandesListe().find(c => c.id === id))),
+  cmdPdf: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; let m; const pdf = pourPdf(() => { m = modeleCommande(c); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Bon de commande téléchargé en PDF."); },
+  cmdWord: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; const m = modeleCommande(c); telecharger(m.fichier + ".docx", docxReq(m), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Bon de commande téléchargé en Word (modifiable)."); },
+  cmdWa: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; const f = fournisseurParNom(c.fournisseur) || {}; const num_ = chiffresTel(f.whatsapp || ""); window.open(`https://wa.me/${num_}?text=${encodeURIComponent(texteCommande(c))}`, "_blank", "noopener"); },
+  cmdMail: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; const f = fournisseurParNom(c.fournisseur) || {}; if (!f.email) return; window.open(`mailto:${encodeURIComponent(f.email)}?subject=${encodeURIComponent(T("Bon de commande n° {n}", { n: c.numero }) + " · " + enteteFacture().nom)}&body=${encodeURIComponent(texteCommande(c))}`, "_blank"); },
+  cmdEnvoye: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; c.statut = "envoye"; c.envoyeLe = maintenantISO(); sauver(); rendre(); ouvrirCommande(c); toast("Bon de commande marqué envoyé."); },
+  cmdRecevoir: id => { const c = commandesListe().find(x => x.id === id); if (c) recevoirCommande(c); },
+  cmdAnnuler: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; confirmer(T("Annuler le bon de commande n° {n} ? Il reste dans la liste, marqué annulé.", { n: c.numero }), () => { c.statut = "annule"; c.annuleLe = maintenantISO(); toast(T("Bon de commande {n} annulé.", { n: c.numero })); }); },
 });
 
 /* Démarrage */
