@@ -320,8 +320,10 @@ window.MG_BASE = (function () {
     } },
     paracetamol: { nom: "Paracétamol", classe: "antalgique", dose: p => {
       if (!p.poids) return { bloque: true, texte: "Poids nécessaire pour calculer la dose." };
-      const mg = Math.min(1000, arr(p.poids * 15, 10));
-      return { texte: mg + " mg par prise (15 mg/kg), toutes les 6 heures si besoin, sans dépasser 4 prises par 24 heures." };
+      if (p.poids >= 50) return { texte: "1 g (2 comprimés de 500 mg) par prise, toutes les 6 heures si besoin, sans dépasser 4 g (8 comprimés) par 24 heures." };
+      if (p.poids >= 33) return { texte: "500 mg (1 comprimé de 500 mg) par prise, toutes les 6 heures si besoin, sans dépasser 4 prises par 24 heures." };
+      const mg = arr(p.poids * 15, 10), ml = Math.round(mg / 24 * 2) / 2;
+      return { texte: mg + " mg par prise (15 mg/kg), soit " + String(ml).replace(".", ",") + " ml de sirop 120 mg / 5 ml, toutes les 6 heures si besoin, sans dépasser 4 prises par 24 heures." };
     } },
     amox_enfant: { nom: "Amoxicilline (comprimés dispersibles ou sirop)", classe: "antibiotique", dose: p => {
       if (!p.poids) return { bloque: true, texte: "Poids nécessaire pour calculer la dose." };
@@ -618,7 +620,7 @@ window.MG_BASE = (function () {
     al: { duree: "3 jours", qte: p => nAL(p) ? (nAL(p) * 6) + " comprimés" : "", allerg: ["artemether", "lumefantrine", "coartem"], expl: "Médicament contre le paludisme. Prenez toutes les prises, même si vous allez mieux, avec un repas ou du lait." },
     artesunate_rectal: { duree: "Une seule fois", qte: () => "1 suppositoire", allerg: ["artesunate"], expl: "Médicament contre le paludisme grave, donné par l'anus avant d'aller à l'hôpital. Allez tout de suite à l'hôpital." },
     artesunate_inj: { duree: "Jusqu'au relais par la bouche", qte: () => "", allerg: ["artesunate"], expl: "Médicament contre le paludisme grave, donné par piqûre à l'hôpital." },
-    paracetamol: { duree: "Si besoin, 3 jours au plus", qte: p => (p.poids && p.poids >= 40) || (!p.poids && p.ageMois >= 180) ? "24 comprimés de 500 mg" : p.poids ? "1 flacon de sirop 120 mg / 5 ml (100 ml)" : "", allerg: ["paracetamol", "doliprane", "efferalgan"], expl: "Contre la fièvre et la douleur. Ne dépassez jamais 4 prises par jour." },
+    paracetamol: { duree: "Si besoin, 3 jours au plus", qte: p => !p.poids ? "" : p.poids >= 50 ? "24 comprimés de 500 mg" : p.poids >= 33 ? "12 comprimés de 500 mg" : "1 flacon de sirop 120 mg / 5 ml (100 ml)", formeP: p => p.poids >= 33 ? "comprimé 500 mg" : "sirop 120 mg / 5 ml", allerg: ["paracetamol", "doliprane", "efferalgan"], expl: "Contre la fièvre et la douleur. Ne dépassez jamais 4 prises par jour." },
     amox_enfant: { duree: "5 jours", qte: p => { if (!p.poids) return ""; const n = Math.max(0.5, Math.round(Math.min(40 * p.poids, 1000) / 125) / 2); return Math.ceil(n * 10) + " comprimés dispersibles de 250 mg (" + String(n).replace(".", ",") + " par prise, arrondi au demi-comprimé)"; }, allerg: ["penicill", "amoxi", "ampicil"], expl: "Antibiotique. Donnez-le jusqu'au bout, même si l'enfant va mieux." },
     amox_adulte: { duree: "5 jours", qte: () => "30 gélules de 500 mg", allerg: ["penicill", "amoxi", "ampicil"], expl: "Antibiotique. Prenez-le jusqu'au bout, même si vous allez mieux." },
     sro: { duree: "Tant que dure la diarrhée", qte: () => "4 sachets", allerg: [], expl: "Sels à mélanger dans de l'eau potable selon le sachet, pour remplacer l'eau perdue par la diarrhée." },

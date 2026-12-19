@@ -771,7 +771,7 @@ function securite(a, p, props) {
    code signé (ECDSA P-256) ; le patient voit l'ordonnance seulement après cette validation. */
 function ligneDepuisMed(med, p) {
   const m = B.MEDS[med], ctx = ctxPatient(p), d = m.dose(ctx);
-  return { id: uid("l"), med, nom: m.nom, dci: m.dci || "", forme: m.forme || "", voie: m.voie || "", poso: d.texte, duree: m.duree || "", qte: m.qte ? m.qte(ctx) : "", bloque: !!d.bloque, libre: false, nonSubst: false };
+  return { id: uid("l"), med, nom: m.nom, dci: m.dci || "", forme: (m.formeP ? m.formeP(ctx) : m.forme) || "", voie: m.voie || "", poso: d.texte, duree: m.duree || "", qte: m.qte ? m.qte(ctx) : "", bloque: !!d.bloque, libre: false, nonSubst: false };
 }
 function syncOrdo(p) {
   C.ordo = C.ordo || [];
@@ -1010,7 +1010,7 @@ function docOrdonnance(c, p, valide) {
   <div class="ordo-cadres"><div><b>Prescripteur</b><br>${esc(sg ? sg.nom : r.soignant || "………")}<br>Qualité : ${esc((sg ? sg.profession : r.profession) || "………")}<br>N° d'inscription à l'Ordre : ${esc((sg ? sg.ordre : r.ordre) || "………")}</div>
     <div><b>Patient</b><br>${esc(p.nom)}<br>${p.sexe === "F" ? "Femme" : "Homme"} · ${ageTexte(p)}${ctx.poids ? " · Poids : " + ctx.poids + " kg" : (ctx.ageMois < 180 ? " · Poids : ………" : "")}${p.enceinte ? "<br><b>Enceinte</b>" : ""}${p.allaite ? "<br>Allaite" : ""}<br>Allergies : ${esc(p.allergies || "aucune connue")}</div></div>
   ${lignes.length ? `<ol class="ordo">${lignes.map(ligne).join("")}</ol>` : "<p>Aucun médicament.</p>"}
-  <p class="ordo-fin">Fin de l'ordonnance : ${lignes.length} médicament${lignes.length > 1 ? "s" : ""}. Aucune ligne ne peut être ajoutée en dessous.</p><div class="barre"></div>
+  <p class="ordo-fin">Fin de l'ordonnance : ${lignes.length} (${["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"][lignes.length] || lignes.length}) médicament${lignes.length > 1 ? "s" : ""}. Aucune ligne ne peut être ajoutée en dessous.</p><div class="barre"></div>
   ${v && v.conseils ? `<p><b>Conseils :</b> ${esc(v.conseils)}</p>` : ""}
   <div class="signature"><p>${sg ? "Signé électroniquement le " + dateHeure(sg.t) + (v ? "<br>Signature électronique vérifiée, empreinte " + esc(v.empreinte) : "") : "<b>Non signée</b>"}</p><div class="cachet">Signature et cachet du prescripteur</div></div>
   ${sg ? `<p class="petit">Le code QR reprend le numéro, la date, le prescripteur et les médicaments. Dans ce prototype, la vérification en ligne de l'ordonnance n'existe pas encore.</p>` : ""}
