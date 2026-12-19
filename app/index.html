@@ -167,7 +167,7 @@ dialog.large{width:min(920px,96vw)}
 .formule.promo{border-color:color-mix(in srgb,var(--rdc-jaune) 70%,var(--line))}
 .moyen a.payer{display:inline-flex;margin:6px 8px 4px 0;font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}.moyen .sm{vertical-align:middle}
 .moyen.auto{border:2px solid #ffcc00;background:#fffbe6;margin-bottom:6px}.moyen.auto #btnAuto{font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}
-.moyen[hidden]{display:none}.codePartage{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25em;letter-spacing:1px;word-break:break-all;user-select:all}p.codePartage{text-align:center;padding:10px;border:2px dashed var(--bord,#ccc);border-radius:10px}.choixPartage{border:0;padding:0;margin:8px 0;display:grid;gap:8px}.choixPartage label{display:flex;gap:8px;align-items:flex-start}.choixPays{display:block;margin:0 0 8px;max-width:320px}.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+.moyen[hidden]{display:none}.lampe{display:inline-block;width:20px;height:20px;border-radius:50%;background:#b7c0c8;border:2px solid #fff;box-shadow:0 0 0 1px #8995a0;flex:none;transition:background .15s,box-shadow .15s}.lampe.ok{background:#16a34a;box-shadow:0 0 0 1px #0d7a35,0 0 14px 4px #22c55e}.lampe.ko{background:#dc2626;box-shadow:0 0 0 1px #991b1b,0 0 14px 4px #ef4444}dialog.scan{width:min(520px,96vw)}.scanTete{display:flex;align-items:center;gap:10px;margin-bottom:8px}.scanTete b{flex:1}.scanVue{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3}.scanVue video{width:100%;height:100%;object-fit:cover;display:block}.scanCadre{position:absolute;inset:20% 8%;border:3px solid #f7d618;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35);transition:border-color .15s}.scanVue[data-etat=ok] .scanCadre{border-color:#22c55e}.scanVue[data-etat=ko] .scanCadre{border-color:#ef4444}.avecBtn{display:flex;gap:6px}.avecBtn input{flex:1;min-width:0}.avecBtn button{flex:none;padding:0 12px}fieldset.blocFourn{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}fieldset.blocFourn legend{font-weight:600;padding:0 4px}#contactsFourn summary{cursor:pointer;color:var(--bleu,#0057b8);margin:4px 0}.contacts{display:flex;flex-wrap:wrap;gap:4px 12px}.contacts a{white-space:nowrap}.codePartage{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25em;letter-spacing:1px;word-break:break-all;user-select:all}p.codePartage{text-align:center;padding:10px;border:2px dashed var(--bord,#ccc);border-radius:10px}.choixPartage{border:0;padding:0;margin:8px 0;display:grid;gap:8px}.choixPartage label{display:flex;gap:8px;align-items:flex-start}.choixPays{display:block;margin:0 0 8px;max-width:320px}.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
 a.btn{display:inline-block;text-decoration:none;margin-top:4px}
 #impression{display:none}
 .rapTypes button{font-weight:600}.rapNav{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.rapNav b{min-width:9em;text-align:center}
@@ -214,6 +214,7 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <footer id="credit" class="credit noprint"></footer>
 
 <dialog id="dlg"><form id="dlgForm" method="dialog" novalidate></form></dialog>
+<dialog id="dlgScan" class="scan" aria-label="Scanner"></dialog>
 <div id="impression"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fichierImport" accept=".json,application/json" hidden>
@@ -225,6 +226,7 @@ button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri)
 <script src="langues-plus.js"></script>
 <script src="langues-monde.js"></script>
 <script src="abonnement.js"></script>
+<script src="zxing.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
