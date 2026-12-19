@@ -13,7 +13,7 @@ Application de cours, d'exercices et de préparation à l'ENAFEP et à l'Examen 
 
 ## Codes d'activation
 
-La clé publique est dans `app/config.js`. La **clé privée n'est pas dans ce dépôt** : APSA la garde et la charge dans Administration > Codes d'activation.
+APSA crée sa clé dans Administration > Codes d'activation > « Créer une nouvelle clé APSA ». La **clé privée reste sur le téléphone de l'administrateur** (avec une copie de secours à télécharger) et n'est jamais dans ce dépôt. La clé publique affichée s'ajoute dans `clesPubliques` de `app/config.js` pour que les codes marchent sur tous les téléphones.
 
 ## Mise en ligne (Cloudflare Workers)
 

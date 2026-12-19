@@ -355,11 +355,21 @@ VUES["abonnement"] = (cid) => {
   };
   $("#act").onclick = async () => { const r = await activerCode($("#code").value.trim(), e); toast(r.msg); if (r.ok) rendre(); };
 };
-async function cleVerif() { return crypto.subtle.importKey("jwk", C.clePublique, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]); }
+function clesPubliques() {
+  const l = [].concat(C.clesPubliques || [], C.clePublique ? [C.clePublique] : []);
+  try { const a = JSON.parse(localStorage.getItem(CLE_ADMIN) || "null"); if (a && a.x && a.y) l.push({ kty: "EC", crv: "P-256", x: a.x, y: a.y }); } catch (e) {}
+  return l;
+}
+async function verifierSignature(sig, data) {
+  for (const k of clesPubliques()) {
+    try { const cle = await crypto.subtle.importKey("jwk", k, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]); if (await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, sig, data)) return true; } catch (e) {}
+  }
+  return false;
+}
 async function activerCode(code, e) {
   try {
     const [v, p, s] = code.replace(/\s+/g, "").split("."); if (v !== "BOY1" || !p || !s) return { ok: false, msg: "Ce code n'a pas le bon format." };
-    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, await cleVerif(), deb64u(s), new TextEncoder().encode(p));
+    const ok = await verifierSignature(deb64u(s), new TextEncoder().encode(p));
     if (!ok) return { ok: false, msg: "Code non valide." };
     const d = JSON.parse(new TextDecoder().decode(deb64u(p)));
     if (d.c !== identifiant(e)) return { ok: false, msg: "Ce code est prévu pour un autre identifiant (" + d.c + ")." };
@@ -531,7 +541,10 @@ VUES["admin"] = function (onglet, pi, pf, pm) {
     V(tete + `<p class="petit">Vérifie chaque paiement dans ton relevé Airtel Money avant de créer un code. Les preuves arrivent surtout par WhatsApp ; celles de ce téléphone sont listées ici.</p>` + (D.demandes.slice().reverse().map(d => `<div class="carte"><b>${esc(d.nom)}</b> (${esc(d.ident)}) · ${esc((trouverFormule(d.formule) || {}).nom || d.formule)} · ${fc(d.montant)}<br><span class="petit">${esc(d.operateur)} · réf. ${esc(d.reference)} · ${dateH(d.date)} · ${esc(d.statut)}</span><br><a class="btn petit" href="#/admin/codes/${encodeURIComponent(d.ident)}/${d.formule}/${d.mois || 1}">Créer le code</a></div>`).join("") || "<p>Aucune demande sur ce téléphone.</p>"));
   } else if (onglet === "codes") {
     const cle = localStorage.getItem(CLE_ADMIN);
-    V(tete + `<div class="carte">${cle ? `<span class="badge ok">Clé APSA chargée sur ce téléphone</span> <button class="btn petit second" id="oub">Retirer la clé</button>` : `<p>Pour créer des codes, charge le fichier de clé privée APSA (cle-privee-boyekoli-APSA.json). Il reste sur ce téléphone et n'est jamais envoyé.</p><input type="file" id="fk" accept=".json,application/json">`}</div>
+    V(tete + `<div class="carte">${cle ? `<span class="badge ok">Clé APSA chargée sur ce téléphone</span> <button class="btn petit second" id="oub">Retirer la clé</button>` : `<p>Pour créer des codes, ce téléphone a besoin de la clé privée APSA. Elle reste sur ce téléphone et n'est jamais envoyée.</p>
+      <label>Charger un fichier de clé privée APSA</label><input type="file" id="fk" accept=".json,application/json">
+      <p class="petit">Pas encore de clé ? Crée-la ici : l'application garde la clé privée sur ce téléphone, te propose d'en télécharger une copie de secours, et affiche la clé publique à envoyer pour la mise à jour de Boyekoli.</p>
+      <button class="btn second" id="nk">Créer une nouvelle clé APSA</button><div id="pk"></div>`}</div>
     <div class="carte"><label>Identifiant de l'élève (téléphone ou code E-…)</label><input id="ci" value="${esc(pi || "")}">
     <label>Formule</label><select id="cf">${reglage("formulesEleve").map(f => `<option value="${f.id}" ${f.id === pf ? "selected" : ""}>${esc(f.nom)}</option>`).join("")}</select>
     <label>Durée (Essentiel et Plus)</label><select id="cm">${reglage("durees").map(d => `<option value="${d.mois}" ${String(d.mois) === pm ? "selected" : ""}>${d.mois} mois</option>`).join("")}</select>
@@ -539,6 +552,18 @@ VUES["admin"] = function (onglet, pi, pf, pm) {
     <div class="carte"><h3>Derniers codes créés</h3>${D.codesGeneres.slice(-10).reverse().map(g => `<div class="petit">${dateH(g.date)} · ${esc(g.ident)} · ${esc(g.formule)}</div>`).join("") || "<p class='petit'>Aucun.</p>"}</div>`);
     if ($("#fk")) $("#fk").onchange = async () => { try { const j = JSON.parse(await $("#fk").files[0].text()); const jwk = j.jwk || j; await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]); localStorage.setItem(CLE_ADMIN, JSON.stringify(jwk)); toast("Clé chargée."); rendre(); } catch (e) { toast("Fichier de clé non valide."); } };
     if ($("#oub")) $("#oub").onclick = () => { localStorage.removeItem(CLE_ADMIN); rendre(); };
+    if ($("#nk")) $("#nk").onclick = async () => {
+      const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+      const priv = await crypto.subtle.exportKey("jwk", k.privateKey); const pub = await crypto.subtle.exportKey("jwk", k.publicKey);
+      localStorage.setItem(CLE_ADMIN, JSON.stringify(priv));
+      const pubTxt = JSON.stringify({ kty: pub.kty, crv: pub.crv, x: pub.x, y: pub.y });
+      const fichier = URL.createObjectURL(new Blob([JSON.stringify({ usage: "Boyekoli APSA : clé privée qui signe les codes d'activation. À garder secrète.", jwk: priv }, null, 1)], { type: "application/json" }));
+      $("#pk").innerHTML = `<p><b>Clé créée et gardée sur ce téléphone.</b></p>
+        <a class="btn" href="${fichier}" download="cle-privee-boyekoli-APSA.json">Télécharger la copie de secours (secrète)</a>
+        <p class="petit">Clé publique à envoyer pour la mise à jour de Boyekoli (elle n'est pas secrète) :</p><p class="code">${esc(pubTxt)}</p><button class="btn second" id="cpk">Copier la clé publique</button>
+        <p class="petit">Les codes créés avec cette clé marchent déjà sur ce téléphone. Sur les autres téléphones, ils marcheront quand la clé publique aura été ajoutée à Boyekoli.</p>`;
+      $("#cpk").onclick = () => navigator.clipboard.writeText(pubTxt).then(() => toast("Clé publique copiée."));
+    };
     $("#gen").onclick = async () => {
       const ident = $("#ci").value.trim().toUpperCase().startsWith("E-") ? $("#ci").value.trim().toUpperCase() : chiffres($("#ci").value);
       if (!ident) return toast("Écris l'identifiant.");

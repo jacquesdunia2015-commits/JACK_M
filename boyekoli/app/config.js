@@ -51,6 +51,7 @@ window.BOY_CONFIG = {
   /* Paiement automatique (agrégateur Mobile Money) : adresse du serveur quand il existera */
   serveurPaiement: "",
 
-  /* Clé publique : vérifie les codes d'activation signés par APSA (clé privée gardée par APSA) */
-  clePublique: {"kty":"EC","crv":"P-256","x":"ton2FL7YzDmr-3Y1NBYra7T4i4xvmfoIfjyLqdCPMEw","y":"5UJ28cycCwZs8rBrMNqndKZd1JzIkLcOqG6bSziOdUU"},
+  /* Clés publiques : vérifient les codes d'activation signés par APSA (la clé privée reste chez APSA).
+     Ajoutez dans clesPubliques la clé publique affichée par Administration > Codes d'activation. */
+  clesPubliques: [],
 };
