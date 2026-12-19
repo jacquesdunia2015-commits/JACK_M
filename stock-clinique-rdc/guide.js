@@ -188,7 +188,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. En cas de problème",
+    "t": "19. Scanner, fournisseurs et prix",
+    "e": [
+     "Dans « Entrées », touchez « 📷 Scanner ». La première fois, autorisez la caméra.",
+     "Montrez le code-barres ou le QR code de la boîte à la caméra. Un clic et une lampe verte : le code est lu. Une lampe rouge et un son grave : rapprochez la boîte, ou tapez les chiffres du code puis touchez « Valider ».",
+     "Médicament déjà connu : la fiche d'entrée s'ouvre. Sur les boîtes avec un petit code carré, le lot et la date d'expiration se remplissent seuls : vérifiez-les.",
+     "Médicament nouveau : touchez « + Nouvel article avec ce code », ou choisissez l'article qui existe déjà puis touchez « Ajouter le code ».",
+     "Écrivez la quantité et le prix d'achat d'une unité. Le prix est obligatoire : écrivez 0 pour un don gratuit.",
+     "Écrivez le fournisseur : le nom de la pharmacie, du dépôt pharmaceutique, du fabricant ou de l'établissement, son type et, si vous voulez, son téléphone, son WhatsApp, son site web et son e-mail. Ces coordonnées sont gardées dans « 🏭 Fournisseurs ».",
+     "Touchez « Enregistrer et scanner le suivant » pour la boîte suivante de la même livraison : le fournisseur reste rempli.",
+     "Pour une sortie, touchez « 📷 Scanner » dans « Sorties » et écrivez le prix de vente d'une unité. Si un prix change, écrivez le nouveau : les anciennes entrées et sorties gardent leur ancien prix. La monnaie se choisit dans « Réglages & sauvegarde »."
+    ]
+   },
+   {
+    "t": "20. En cas de problème",
     "e": [
      "Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.",
      "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.",
@@ -383,7 +396,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. If there is a problem",
+    "t": "19. Scanning, suppliers and prices",
+    "e": [
+     "In “Stock in”, tap “📷 Scan”. The first time, allow the camera.",
+     "Show the barcode or QR code on the box to the camera. A click and a green light: the code is read. A red light and a low sound: bring the box closer, or type the numbers of the code and tap “Confirm”.",
+     "Medicine already known: the entry form opens. On boxes with a small square code, the lot and expiry date fill in by themselves: check them.",
+     "New medicine: tap “+ New item with this code”, or choose the item that already exists and tap “Add the code”.",
+     "Write the quantity and the purchase price of one unit. The price is required: write 0 for a free donation.",
+     "Write the supplier: the name of the pharmacy, pharmaceutical depot, manufacturer or facility, its type and, if you want, its phone, WhatsApp, website and email. These details are kept in “🏭 Suppliers”.",
+     "Tap “Save and scan the next one” for the next box of the same delivery: the supplier stays filled in.",
+     "For a stock exit, tap “📷 Scan” in “Stock out” and write the selling price of one unit. If a price changes, write the new one: earlier entries and exits keep their old price. Choose the currency in “Settings & backup”."
+    ]
+   },
+   {
+    "t": "20. If there is a problem",
     "e": [
      "Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.",
      "This guide is also in the “Guide” tab. You can download it as PDF or Word.",
@@ -578,7 +604,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Ukipata tatizo",
+    "t": "19. Kuchanganua, wasambazaji na bei",
+    "e": [
+     "Katika « Zilizoingia », gusa « 📷 Changanua ». Mara ya kwanza, ruhusu kamera.",
+     "Onyesha kamera msimbo pau au msimbo QR wa boksi. Mlio mdogo na taa ya kijani: msimbo umesomwa. Taa nyekundu na sauti nzito: sogeza boksi karibu, au andika tarakimu za msimbo kisha gusa « Thibitisha ».",
+     "Dawa inayojulikana tayari: fomu ya kuingiza inafunguka. Kwenye maboksi yenye msimbo mdogo wa mraba, kundi na tarehe ya mwisho hujaa zenyewe: zihakiki.",
+     "Dawa mpya: gusa « + Bidhaa mpya yenye msimbo huu », au chagua bidhaa iliyopo kisha gusa « Ongeza msimbo ».",
+     "Andika idadi na bei ya kununua ya kipimo kimoja. Bei ni lazima: andika 0 kwa msaada wa bure.",
+     "Andika msambazaji: jina la duka la dawa, ghala la dawa, mtengenezaji au kituo, aina yake na, ukipenda, simu, WhatsApp, tovuti na barua pepe. Mawasiliano haya yanahifadhiwa katika « 🏭 Wasambazaji ».",
+     "Gusa « Hifadhi na changanua inayofuata » kwa boksi linalofuata la mzigo uleule: msambazaji anabaki amejazwa.",
+     "Kwa bidhaa inayotoka, gusa « 📷 Changanua » katika « Zilizotoka » na uandike bei ya kuuza ya kipimo kimoja. Bei ikibadilika, andika mpya: kuingia na kutoka kwa zamani kunabaki na bei ya zamani. Sarafu inachaguliwa katika « Mipangilio na nakala »."
+    ]
+   },
+   {
+    "t": "20. Ukipata tatizo",
     "e": [
      "Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.",
      "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.",
@@ -773,7 +812,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Soki likambo moko ezali",
+    "t": "19. Kotanga code, bapesi mpe ntalo",
+    "e": [
+     "Na « Biloko bikoti », simba « 📷 Kotanga ». Mbala ya liboso, ndima caméra.",
+     "Lakisa code-barre to QR code ya boîte na caméra. Lokito moke mpe mwinda ya vert: code etangami. Mwinda ya motane mpe lokito ya monene: pusana na boîte, to koma mitango ya code mpe simba « Kondima ».",
+     "Nkisi oyo eyebani: fiche ya kokota efungwami. Na ba boîte oyo ezali na code moke ya carré, lot mpe date ya suka emitondisaka: tala yango.",
+     "Nkisi ya sika: simba « + Eloko ya sika na code oyo », to pona eloko oyo ezali kala mpe simba « Kobakisa code ».",
+     "Koma motango mpe ntalo ya kosomba ya eloko moko. Ntalo esengeli: koma 0 soki ezali likabo ya ofele.",
+     "Koma mopesi: nkombo ya famasi, ya dépôt ya nkisi, ya mosali ya nkisi to ya lopitalo, lolenge na ye mpe, soki olingi, telefone, WhatsApp, site web mpe e-mail na ye. Ba nimero yango ebombami na « 🏭 Bapesi ».",
+     "Simba « Kobomba mpe kotanga oyo elandi » mpo na boîte oyo elandi ya livraison moko: mopesi atikali.",
+     "Mpo na kobimisa, simba « 📷 Kotanga » na « Biloko bibimi » mpe koma ntalo ya koteka ya eloko moko. Soki ntalo ebongwani, koma oyo ya sika: kokota mpe kobima ya kala ebatelaka ntalo ya kala. Mbongo eponamaka na « Mibongiseli & sauvegarde »."
+    ]
+   },
+   {
+    "t": "20. Soki likambo moko ezali",
     "e": [
      "Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.",
      "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.",
@@ -968,7 +1020,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Biampa kudi lutatu",
+    "t": "19. Kubala code, bafidi ne mishinga",
+    "e": [
+     "Mu « Entrées », tuta « 📷 Bala ». Musangu wa kumpala, itabila caméra.",
+     "Leja caméra code-barre anyi QR code wa boîte. Diyoyo dikese ne muinda wa vert: code mubadibue. Muinda mukunze ne diyoyo dinene: sembeja boîte, anyi funda nomba ya code ne tuta « Kuitaba ».",
+     "Manga adi amanyike: fiche wa dibuela udi unzuluka. Ku ba boîte badi ne code mukese wa carré, lot ne dituku dia ndekelu bidi biuwila nkayabi: biakonkonone.",
+     "Manga mapiamapia: tuta « + Tshintu tshipiatshipia ne code eu », anyi sungula tshintu tshidiku kale ne tuta « Kudisha code ».",
+     "Funda bungi ne mushinga wa kusumba wa tshintu tshimue. Mushinga udi ukengedibua: funda 0 bua dipa dia patupu.",
+     "Funda mufidi: dina dia pharmacie, dia dépôt wa manga, dia muenji wa manga anyi dia lupitadi, tshisumbu tshiende ne, bu musue, telefone, WhatsApp, site web ne e-mail wende. Ba nomba aba badi balama mu « 🏭 Bafidi ».",
+     "Tuta « Lama ne bala tshidi tshilonda » bua boîte udi ulonda wa livraison umue: mufidi udi ushala mufunda.",
+     "Bua kupatula, tuta « 📷 Bala » mu « Sorties » ne funda mushinga wa kupana wa tshintu tshimue. Mushinga ushintuluka, funda mupiamupia: mabuela ne mapatuka a kale adi alama mushinga wa kale. Lupetu ludi lusunguluibua mu « Réglages & sauvegarde »."
+    ]
+   },
+   {
+    "t": "20. Biampa kudi lutatu",
     "e": [
      "Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.",
      "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.",
@@ -1163,7 +1228,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Kana mpasi mosi kele",
+    "t": "19. Kutanga code, bapesi mpi bantalu",
+    "e": [
+     "Na « Bima me kota », simba « 📷 Kutanga ». Mbala ya ntete, ndima caméra.",
+     "Monisa caméra code-barre to QR code ya boîte. Ndinga mosi ya fioti mpi mwinda ya vert: code me tangama. Mwinda ya mbwaki mpi ndinga ya nene: fianisa boîte, to sonika bitalu ya code mpi simba « Kundima ».",
+     "Bilongo ya bo me zaba: fiche ya kukota ke kangukaka. Na ba boîte ya kele ti code ya fioti ya carré, lot mpi date ya nsuka ke fulukaka yo mosi: tala yo.",
+     "Bilongo ya mpa: simba « + Kima ya mpa na code yai », to pona kima ya kele dezia mpi simba « Kubakisa code ».",
+     "Sonika kiteso mpi ntalu ya kusumba ya kima mosi. Ntalu kele ya mfunu: sonika 0 sambu na dikabu ya ofele.",
+     "Sonika mupesi: zina ya famasi, ya dépôt ya bilongo, ya musadi ya bilongo to ya lupitalu, mutindu na yandi mpi, kana nge me zola, telefone, WhatsApp, site web mpi e-mail na yandi. Ba nimero yai ke bumbama na « 🏭 Bapesi ».",
+     "Simba « Kubumba mpi kutanga ya ke landa » sambu na boîte ya ke landa ya livraison mosi: mupesi ke bikala.",
+     "Sambu na kubasisa, simba « 📷 Kutanga » na « Bima me basika » mpi sonika ntalu ya kuteka ya kima mosi. Kana ntalu me soba, sonika ya mpa: bakukota mpi bakubasika ya ntama ke bumbaka ntalu ya ntama. Mbongo ke ponamaka na « Kuyidika & sauvegarde »."
+    ]
+   },
+   {
+    "t": "20. Kana mpasi mosi kele",
     "e": [
      "Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.",
      "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.",
@@ -1358,7 +1436,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Si hay un problema",
+    "t": "19. Escáner, proveedores y precios",
+    "e": [
+     "En « Entradas », toque « 📷 Escanear ». La primera vez, permita la cámara.",
+     "Muestre a la cámara el código de barras o el código QR de la caja. Un clic y una luz verde: el código está leído. Una luz roja y un sonido grave: acerque la caja, o escriba los números del código y toque « Validar ».",
+     "Medicamento ya conocido: se abre la ficha de entrada. En las cajas con un pequeño código cuadrado, el lote y la fecha de caducidad se rellenan solos: compruébelos.",
+     "Medicamento nuevo: toque « + Nuevo artículo con este código », o elija el artículo que ya existe y toque « Añadir el código ».",
+     "Escriba la cantidad y el precio de compra de una unidad. El precio es obligatorio: escriba 0 para una donación gratuita.",
+     "Escriba el proveedor: el nombre de la farmacia, del depósito farmacéutico, del fabricante o del establecimiento, su tipo y, si quiere, su teléfono, su WhatsApp, su sitio web y su correo. Estos datos se guardan en « 🏭 Proveedores ».",
+     "Toque « Guardar y escanear el siguiente » para la caja siguiente de la misma entrega: el proveedor queda rellenado.",
+     "Para una salida, toque « 📷 Escanear » en « Salidas » y escriba el precio de venta de una unidad. Si un precio cambia, escriba el nuevo: las entradas y salidas anteriores guardan su precio antiguo. La moneda se elige en « Ajustes y copia de seguridad »."
+    ]
+   },
+   {
+    "t": "20. Si hay un problema",
     "e": [
      "Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.",
      "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.",
@@ -1553,7 +1644,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. कोई समस्या हो तो",
+    "t": "19. स्कैनर, आपूर्तिकर्ता और मूल्य",
+    "e": [
+     "“प्राप्ति” में “📷 स्कैन” छुएँ। पहली बार कैमरे की अनुमति दें।",
+     "डिब्बे का बारकोड या QR कोड कैमरे के सामने रखें। एक क्लिक और हरी बत्ती: कोड पढ़ लिया गया। लाल बत्ती और भारी आवाज़: डिब्बा पास लाएँ, या कोड के अंक लिखकर “पुष्टि करें” छुएँ।",
+     "पहले से जानी दवा: आवक का फ़ॉर्म खुल जाता है। छोटे चौकोर कोड वाले डिब्बों पर लॉट और समाप्ति तिथि अपने-आप भर जाती है: उन्हें जाँच लें।",
+     "नई दवा: “+ इस कोड से नई वस्तु” छुएँ, या पहले से मौजूद वस्तु चुनकर “कोड जोड़ें” छुएँ।",
+     "मात्रा और एक इकाई का खरीद मूल्य लिखें। मूल्य ज़रूरी है: मुफ़्त दान के लिए 0 लिखें।",
+     "आपूर्तिकर्ता लिखें: फ़ार्मेसी, दवा डिपो, निर्माता या संस्था का नाम, उसका प्रकार और चाहें तो फ़ोन, व्हाट्सऐप, वेबसाइट और ईमेल। ये संपर्क “🏭 आपूर्तिकर्ता” में रखे जाते हैं।",
+     "उसी खेप के अगले डिब्बे के लिए “सहेजें और अगला स्कैन करें” छुएँ: आपूर्तिकर्ता भरा रहता है।",
+     "जावक के लिए “निकासी” में “📷 स्कैन” छुएँ और एक इकाई का बिक्री मूल्य लिखें। मूल्य बदले तो नया लिखें: पुरानी आवक और जावक अपना पुराना मूल्य रखती हैं। मुद्रा “सेटिंग्स और बैकअप” में चुनें।"
+    ]
+   },
+   {
+    "t": "20. कोई समस्या हो तो",
     "e": [
      "पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।",
      "यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।",
@@ -1748,7 +1852,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. 遇到问题时",
+    "t": "19. 扫描、供应商和价格",
+    "e": [
+     "在“入库”中点击“📷 扫描”。第一次使用时请允许摄像头。",
+     "把盒子上的条形码或二维码对准摄像头。一声轻响和绿灯：编码已读取。红灯和低沉的声音：把盒子靠近些，或输入编码数字后点击“确认”。",
+     "已知药品：入库表单会打开。带有小方形码的盒子，批号和有效期会自动填写：请核对。",
+     "新药品：点击“+ 用此编码新建物品”，或选择已有物品后点击“添加编码”。",
+     "填写数量和单位进价。价格为必填项：免费捐赠请填 0。",
+     "填写供应商：药房、药品仓库、生产商或机构的名称、类型，如愿意可填写电话、WhatsApp、网站和电子邮箱。这些联系方式保存在“🏭 供应商”中。",
+     "同一批货的下一盒，点击“保存并扫描下一个”：供应商会保留。",
+     "出库时，在“出库”中点击“📷 扫描”并填写单位售价。价格变动时填写新价格：以前的入库和出库保留原价。货币在“设置与备份”中选择。"
+    ]
+   },
+   {
+    "t": "20. 遇到问题时",
     "e": [
      "忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。",
      "本指南也在“指南”标签里。可以下载 PDF 或 Word 版。",
@@ -1943,7 +2060,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Ni gɛlɛya dɔ bɛ yen",
+    "t": "19. Kode lajɛli, feerebagaw ani sɔngɔw",
+    "e": [
+     "« Donniw » kɔnɔ, « 📷 Lajɛ » digi. Siɲɛ fɔlɔ, kamera to a ka baara kɛ.",
+     "Buwati ka code-barre walima QR code jira kamera la. Kumakan fitinin ni yeelen binkɛnɛ: kode kalanna. Yeelen bilen ni kumakan girinman: buwati gɛrɛ, walima kode jatew sɛbɛn ka « Sɔn » digi.",
+     "Fura min dɔnnen don: donta sɛbɛn bɛ dayɛlɛ. Buwati minnu bɛ ni kode kare fitinin ye, lot ni ban don bɛ fa u yɛrɛ ma: u lajɛ.",
+     "Fura kura: « + Fɛn kura ni nin kode ye » digi, walima fɛn min bɛ yen kaban, o sugandi ka « Kode fara a kan » digi.",
+     "Hakɛ ni kelen sanni sɔngɔ sɛbɛn. Sɔngɔ ka kan ka sɛbɛn: 0 sɛbɛn nilifɛn fu kama.",
+     "Feerebaga sɛbɛn: furaso, fura maracogo, dilanbaga walima dɔgɔtɔrɔso tɔgɔ, a suguya ani, n'i b'a fɛ, a ka telefɔni, WhatsApp, siti ani e-mail. O kunnafoniw bɛ mara « 🏭 Feerebagaw » kɔnɔ.",
+     "« A mara ani nata lajɛ » digi buwati nata kama min bɛ o bila kelen kɔnɔ: feerebaga bɛ to sɛbɛnnen.",
+     "Bɔli kama, « 📷 Lajɛ » digi « Bɔliw » kɔnɔ ka kelen feereli sɔngɔ sɛbɛn. Ni sɔngɔ dɔ yɛlɛmana, a kura sɛbɛn: donta ni bɔta kɔrɔw bɛ u sɔngɔ kɔrɔ mara. Wari suguya bɛ sugandi « Labɛnw & sauvegarde » kɔnɔ."
+    ]
+   },
+   {
+    "t": "20. Ni gɛlɛya dɔ bɛ yen",
     "e": [
      "I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.",
      "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.",
@@ -2138,7 +2268,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Su am jafe-jafe",
+    "t": "19. Jàng code, jaaykat yi ak njëg yi",
+    "e": [
+     "Ci « Li dugg », laal « 📷 Jàng ». Bi ci jëkk, nangul kamera bi.",
+     "Wonal kamera bi code-barre walla QR code bu boîte bi. Benn klik ak lamp bu wert: code bi jàng nañu ko. Lamp bu xonq ak baat bu dër: jegesil boîte bi, walla bindal siffar yu code bi te laal « Dëggal ».",
+     "Garab bu ñu xam: fiche dugg bi dafay ubbiku. Ci boîte yi am code bu ndaw bu carré, lot bi ak bisu jeexital dañuy fees seen bopp: saytul leen.",
+     "Garab bu bees: laal « + Marsandiis bu bees ak code bii », walla tànnal marsandiis bu fi nekkoon te laal « Yokk code bi ».",
+     "Bindal lim bi ak njëgu jënd bu benn. Njëg bi war na: bindal 0 bu dee sarax bu amul pay.",
+     "Bindal jaaykat bi: turu farmasi bi, dépôt garab bi, defarkat bi walla barab paj bi, xeetam ak, bu nga bëggee, telefonam, WhatsApp-am, site web-am ak e-mail-am. Nimero yooyu dañuy des ci « 🏭 Jaaykat yi ».",
+     "Laal « Denc te jàng bi ci topp » ngir boîte bi ci topp ci benn livraison bi: jaaykat bi dafay des.",
+     "Ngir génne, laal « 📷 Jàng » ci « Li génn » te bind njëgu jaay bu benn. Bu njëg soppikoo, bindal bu bees bi: dugg ak génn yu jëkk dañuy denc seen njëg bu yàgg. Xaalis bi dañu koy tànn ci « Réglage & sauvegarde »."
+    ]
+   },
+   {
+    "t": "20. Su am jafe-jafe",
     "e": [
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
      "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
@@ -2333,7 +2476,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Iyo hari ikibazo",
+    "t": "19. Gusikana, abatanga-bicuruzwa n'ibiciro",
+    "e": [
+     "Muri « Ibyinjiye », kanda « 📷 Sikana ». Ubwa mbere, emera kamera.",
+     "Erekeza kamera kode y'imirongo cyangwa kode QR y'agasanduku. Ijwi rito n'itara ry'icyatsi: kode yasomwe. Itara ritukura n'ijwi rinini: egereza agasanduku, cyangwa wandike imibare ya kode hanyuma ukande « Emeza ».",
+     "Umuti usanzwe uzwi: ifishi y'icyinjira irafunguka. Ku dusanduku dufite kode nto ya kare, lot n'itariki birangirira byiyuzuza: bigenzure.",
+     "Umuti mushya: kanda « + Igicuruzwa gishya gifite iyi kode », cyangwa uhitemo igicuruzwa gisanzwe gihari hanyuma ukande « Ongeraho kode ».",
+     "Andika ingano n'igiciro cyo kugura ikintu kimwe. Igiciro ni ngombwa: andika 0 ku mpano y'ubuntu.",
+     "Andika umutanga-bicuruzwa: izina rya farumasi, ububiko bw'imiti, uruganda cyangwa ikigo, ubwoko bwacyo n'iyo ubishaka telefoni, WhatsApp, urubuga na imeyili. Aya makuru abikwa muri « 🏭 Abatanga-bicuruzwa ».",
+     "Kanda « Bika hanyuma usikane igikurikira » ku gasanduku gakurikira k'ibyo byazanywe rimwe: umutanga-bicuruzwa aguma yanditse.",
+     "Ku bisohoka, kanda « 📷 Sikana » muri « Ibisohotse » wandike igiciro cyo kugurisha ikintu kimwe. Igiciro nikihinduka, andika igishya: ibyinjiye n'ibyasohotse mbere bigumana igiciro cya kera. Ifaranga rihitirwamo muri « Igenamiterere n'ububiko bwa kopi »."
+    ]
+   },
+   {
+    "t": "20. Iyo hari ikibazo",
     "e": [
      "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
      "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
@@ -2528,7 +2684,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. عند حدوث مشكلة",
+    "t": "19. المسح والمورّدون والأسعار",
+    "e": [
+     "في « الإدخالات » المس « 📷 مسح ». في المرة الأولى اسمح باستخدام الكاميرا.",
+     "وجّه الرمز الشريطي أو رمز QR الموجود على العلبة نحو الكاميرا. نقرة وضوء أخضر: تمت قراءة الرمز. ضوء أحمر وصوت منخفض: قرّب العلبة، أو اكتب أرقام الرمز ثم المس « تأكيد ».",
+     "دواء معروف: تُفتح استمارة الإدخال. على العلب التي تحمل رمزًا مربعًا صغيرًا تُملأ التشغيلة وتاريخ الانتهاء تلقائيًا: تحقّق منهما.",
+     "دواء جديد: المس « + صنف جديد بهذا الرمز »، أو اختر الصنف الموجود ثم المس « إضافة الرمز ».",
+     "اكتب الكمية وسعر شراء الوحدة. السعر إلزامي: اكتب 0 للتبرّع المجاني.",
+     "اكتب المورّد: اسم الصيدلية أو مستودع الأدوية أو المصنّع أو المؤسسة، ونوعه، وإن شئت هاتفه وواتساب وموقعه وبريده. تُحفظ هذه البيانات في « 🏭 المورّدون ».",
+     "المس « حفظ ومسح التالي » للعلبة التالية من الشحنة نفسها: يبقى المورّد مكتوبًا.",
+     "للإخراج، المس « 📷 مسح » في « الإخراجات » واكتب سعر بيع الوحدة. إذا تغيّر السعر فاكتب الجديد: تحتفظ الإدخالات والإخراجات السابقة بسعرها القديم. تُختار العملة في « الإعدادات والنسخ الاحتياطي »."
+    ]
+   },
+   {
+    "t": "20. عند حدوث مشكلة",
     "e": [
      "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
      "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
@@ -2723,7 +2892,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Em caso de problema",
+    "t": "19. Leitor, fornecedores e preços",
+    "e": [
+     "Em « Entradas », toque em « 📷 Ler código ». Na primeira vez, autorize a câmara.",
+     "Mostre à câmara o código de barras ou o código QR da caixa. Um clique e uma luz verde: o código foi lido. Uma luz vermelha e um som grave: aproxime a caixa, ou escreva os números do código e toque em « Validar ».",
+     "Medicamento já conhecido: abre-se a ficha de entrada. Nas caixas com um pequeno código quadrado, o lote e a validade preenchem-se sozinhos: verifique-os.",
+     "Medicamento novo: toque em « + Novo artigo com este código », ou escolha o artigo que já existe e toque em « Acrescentar o código ».",
+     "Escreva a quantidade e o preço de compra de uma unidade. O preço é obrigatório: escreva 0 para uma doação gratuita.",
+     "Escreva o fornecedor: o nome da farmácia, do depósito farmacêutico, do fabricante ou do estabelecimento, o seu tipo e, se quiser, telefone, WhatsApp, site e e-mail. Estes contactos ficam em « 🏭 Fornecedores ».",
+     "Toque em « Guardar e ler o seguinte » para a caixa seguinte da mesma entrega: o fornecedor fica preenchido.",
+     "Para uma saída, toque em « 📷 Ler código » em « Saídas » e escreva o preço de venda de uma unidade. Se um preço mudar, escreva o novo: as entradas e saídas anteriores guardam o preço antigo. A moeda escolhe-se em « Configurações & cópia de segurança »."
+    ]
+   },
+   {
+    "t": "20. Em caso de problema",
     "e": [
      "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
      "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
@@ -2918,7 +3100,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Bei Problemen",
+    "t": "19. Scannen, Lieferanten und Preise",
+    "e": [
+     "Tippen Sie in „Eingänge“ auf „📷 Scannen“. Erlauben Sie beim ersten Mal die Kamera.",
+     "Halten Sie den Barcode oder QR-Code der Schachtel vor die Kamera. Ein Klick und ein grünes Licht: Der Code ist gelesen. Ein rotes Licht und ein tiefer Ton: Schachtel näher halten oder die Ziffern des Codes eingeben und auf „Bestätigen“ tippen.",
+     "Bekanntes Medikament: Das Eingangsformular öffnet sich. Bei Schachteln mit kleinem quadratischem Code füllen sich Charge und Verfallsdatum selbst aus: Prüfen Sie sie.",
+     "Neues Medikament: Tippen Sie auf „+ Neuer Artikel mit diesem Code“ oder wählen Sie den bestehenden Artikel und tippen Sie auf „Code hinzufügen“.",
+     "Geben Sie die Menge und den Einkaufspreis einer Einheit ein. Der Preis ist Pflicht: 0 für eine kostenlose Spende.",
+     "Geben Sie den Lieferanten ein: Name der Apotheke, des Pharmadepots, des Herstellers oder der Einrichtung, die Art und auf Wunsch Telefon, WhatsApp, Website und E-Mail. Diese Daten werden unter „🏭 Lieferanten“ gespeichert.",
+     "Tippen Sie auf „Speichern und nächsten scannen“ für die nächste Schachtel derselben Lieferung: Der Lieferant bleibt ausgefüllt.",
+     "Für einen Ausgang tippen Sie in „Ausgänge“ auf „📷 Scannen“ und geben den Verkaufspreis einer Einheit ein. Ändert sich ein Preis, geben Sie den neuen ein: Frühere Eingänge und Ausgänge behalten ihren alten Preis. Die Währung wählen Sie in „Einstellungen & Sicherung“."
+    ]
+   },
+   {
+    "t": "20. Bei Problemen",
     "e": [
      "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
      "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
@@ -3113,7 +3308,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. In caso di problemi",
+    "t": "19. Scanner, fornitori e prezzi",
+    "e": [
+     "In « Entrate », tocca « 📷 Scansiona ». La prima volta, consenti la fotocamera.",
+     "Mostra alla fotocamera il codice a barre o il codice QR della scatola. Un clic e una luce verde: il codice è letto. Una luce rossa e un suono grave: avvicina la scatola, oppure scrivi le cifre del codice e tocca « Conferma ».",
+     "Medicinale già noto: si apre la scheda di entrata. Sulle scatole con un piccolo codice quadrato, lotto e scadenza si compilano da soli: controllali.",
+     "Medicinale nuovo: tocca « + Nuovo articolo con questo codice », oppure scegli l'articolo già esistente e tocca « Aggiungi il codice ».",
+     "Scrivi la quantità e il prezzo d'acquisto di un'unità. Il prezzo è obbligatorio: scrivi 0 per una donazione gratuita.",
+     "Scrivi il fornitore: il nome della farmacia, del deposito farmaceutico, del produttore o della struttura, il tipo e, se vuoi, telefono, WhatsApp, sito web ed e-mail. Questi recapiti restano in « 🏭 Fornitori ».",
+     "Tocca « Salva e scansiona il successivo » per la scatola successiva della stessa consegna: il fornitore resta compilato.",
+     "Per un'uscita, tocca « 📷 Scansiona » in « Uscite » e scrivi il prezzo di vendita di un'unità. Se un prezzo cambia, scrivi il nuovo: le entrate e uscite precedenti conservano il vecchio prezzo. La valuta si sceglie in « Impostazioni e backup »."
+    ]
+   },
+   {
+    "t": "20. In caso di problemi",
     "e": [
      "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
      "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
@@ -3308,7 +3516,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Idan akwai matsala",
+    "t": "19. Dubawa, masu kawowa da farashi",
+    "e": [
+     "A cikin “Shigowar kaya”, taɓa “📷 Duba”. A karon farko, ba da izinin kyamara.",
+     "Nuna wa kyamara barcode ko lambar QR na akwatin. Ƙara da fitila kore: an karanta lamba. Fitila ja da murya mai nauyi: kusantar da akwatin, ko rubuta lambobin sannan ka taɓa “Tabbatar”.",
+     "Maganin da aka sani: fom ɗin shigarwa yana buɗewa. A akwatunan da ke da ƙaramin lamba mai murabba'i, rukuni da ranar ƙarewa suna cika kansu: duba su.",
+     "Sabon magani: taɓa “+ Sabon kaya da wannan lamba”, ko zaɓi kayan da ke akwai sannan ka taɓa “Ƙara lamba”.",
+     "Rubuta adadi da farashin saye na ɗaya. Farashi wajibi ne: rubuta 0 don kyauta.",
+     "Rubuta mai kawowa: sunan kantin magani, ma'ajiyar magunguna, mai sarrafawa ko cibiya, nau'insa kuma idan kana so wayarsa, WhatsApp, shafin yanar gizo da imel. Ana ajiye waɗannan a “🏭 Masu kawowa”.",
+     "Taɓa “Ajiye ka duba na gaba” don akwati na gaba na kayan da suka zo tare: mai kawowa yana nan a rubuce.",
+     "Don fitarwa, taɓa “📷 Duba” a cikin “Fitar kaya” ka rubuta farashin sayarwa na ɗaya. Idan farashi ya canza, rubuta sabon: tsoffin shigarwa da fitarwa suna riƙe tsohon farashi. Ana zaɓar kuɗi a “Saituna & kwafin ajiya”."
+    ]
+   },
+   {
+    "t": "20. Idan akwai matsala",
     "e": [
      "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
      "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
@@ -3503,7 +3724,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Tí ìṣòro bá wà",
+    "t": "19. Ṣíṣàyẹ̀wò, àwọn olùpèsè àti iye owó",
+    "e": [
+     "Nínú “Ọjà tó wọlé”, tẹ “📷 Ṣàyẹ̀wò”. Ní ìgbà àkọ́kọ́, gba kámẹ́rà láàyè.",
+     "Fi barcode tàbí kóòdù QR àpótí han kámẹ́rà. Ìró kékeré àti iná ewé: a ti ka kóòdù. Iná pupa àti ohùn tó wúwo: mú àpótí súnmọ́, tàbí tẹ nọ́mbà kóòdù kí o sì tẹ “Jẹ́rìí”.",
+     "Oògùn tí a ti mọ̀: fọ́ọ̀mù ìwọlé yóò ṣí. Lórí àpótí tí ó ní kóòdù onígun mẹ́rin kékeré, ìpín àti ọjọ́ ìparí ń kún fúnra wọn: ṣàyẹ̀wò wọn.",
+     "Oògùn tuntun: tẹ “+ Ọjà tuntun pẹ̀lú kóòdù yìí”, tàbí yan ọjà tó ti wà kí o sì tẹ “Fi kóòdù kún”.",
+     "Kọ iye àti iye ìrà ẹyọ kan. Iye owó pọndandan: kọ 0 fún ẹ̀bùn ọ̀fẹ́.",
+     "Kọ olùpèsè: orúkọ ilé ìtajà oògùn, ilé ìpamọ́ oògùn, olùṣelọ́pọ̀ tàbí ilé ìwòsàn, irú rẹ̀ àti, tí o bá fẹ́, fóònù, WhatsApp, ojú òpó wẹ́ẹ̀bù àti ímeèlì rẹ̀. A ń pa àwọn wọ̀nyí mọ́ nínú “🏭 Àwọn olùpèsè”.",
+     "Tẹ “Fi pamọ́ kí o sì ṣàyẹ̀wò èyí tó kàn” fún àpótí tó kàn nínú ẹrù kan náà: olùpèsè yóò wà níbẹ̀.",
+     "Fún ìjáde, tẹ “📷 Ṣàyẹ̀wò” nínú “Ọjà tó jáde” kí o sì kọ iye títà ẹyọ kan. Tí iye bá yí padà, kọ tuntun: àwọn ìwọlé àti ìjáde àtijọ́ ń pa iye àtijọ́ mọ́. A ń yan owó nínú “Ètò àti ẹ̀dà ìpamọ́”."
+    ]
+   },
+   {
+    "t": "20. Tí ìṣòro bá wà",
     "e": [
      "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
      "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
@@ -3698,7 +3932,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Ọ bụrụ na nsogbu dị",
+    "t": "19. Nyocha koodu, ndị na-eweta na ọnụahịa",
+    "e": [
+     "N'ime “Ihe batara”, metụ “📷 Nyochaa”. Na nke mbụ, kwe ka igwefoto rụọ ọrụ.",
+     "Gosi igwefoto barcode ma ọ bụ koodu QR dị n'igbe. Ụda nta na ọkụ akwụkwọ ndụ: agụọla koodu. Ọkụ uhie na ụda dị arọ: bịaruo igbe nso, ma ọ bụ dee ọnụọgụ koodu wee metụ “Kwado”.",
+     "Ọgwụ amaralarị: fọm mbata na-emepe. N'igbe ndị nwere obere koodu square, otu na ụbọchị njedebe na-ejupụta onwe ha: lelee ha.",
+     "Ọgwụ ọhụrụ: metụ “+ Ngwaahịa ọhụrụ nwere koodu a”, ma ọ bụ họrọ ngwaahịa dị adị wee metụ “Tinye koodu”.",
+     "Dee ọnụọgụ na ọnụahịa nzụta otu. Ọnụahịa dị mkpa: dee 0 maka onyinye n'efu.",
+     "Dee onye na-eweta: aha ụlọ ahịa ọgwụ, ebe nchekwa ọgwụ, onye na-emepụta ma ọ bụ ụlọ ọgwụ, ụdị ya, ma ọ bụrụ na ịchọrọ, ekwentị, WhatsApp, weebụsaịtị na email ya. A na-echekwa ha na “🏭 Ndị na-eweta”.",
+     "Metụ “Chekwaa ma nyochaa nke na-esote” maka igbe na-esote nke otu nnyefe ahụ: onye na-eweta na-anọgide.",
+     "Maka ọpụpụ, metụ “📷 Nyochaa” n'ime “Ihe pụrụ” ma dee ọnụahịa ire otu. Ọ bụrụ na ọnụahịa gbanwere, dee nke ọhụrụ: mbata na ọpụpụ ochie na-edebe ọnụahịa ochie ha. A na-ahọrọ ego na “Ntọala na nchekwa”."
+    ]
+   },
+   {
+    "t": "20. Ọ bụrụ na nsogbu dị",
     "e": [
      "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
      "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
@@ -3893,7 +4140,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. So caɗeele ngoodii",
+    "t": "19. Ƴeewtugol kod, jeeyooɓe e cogguuji",
+    "e": [
+     "E nder « Ko naati », meemu « 📷 Ƴeewto ». Laawol aranol, yamir kamera.",
+     "Hollu kamera barcode walla QR code bowal ngal. Sowtu pamaru e lampa haaka: kod taraama. Lampa boɗeewa e sowtu tekkungu: ɓadtin bowal ngal, walla winndu limooje kod ngal meemaa « Teeŋtin ».",
+     "Lekki anndaaɗi: kaayit naatgol ngal udditotoo. E bowle jogiiɗe kod pamarngal carré, lot e ñalngu gasgol ina keewa hoore mum: ƴeewto ɗi.",
+     "Lekki kesi: meemu « + Jeeyi kesi e kod ngal », walla suɓo jeeyi woodooji meemaa « Ɓeydu kod ».",
+     "Winndu limoore e coggu soodgol gooto. Coggu ina tilsii: winndu 0 so ko dokkal ndeke.",
+     "Winndu jeeyoowo: innde farmasi, dépôt lekki, defoowo walla nokku safrorde, fannu mum e, so a yiɗii, telefon, WhatsApp, lowre geese e e-mail mum. Ɗii ina ndeenee e « 🏭 Jeeyooɓe ».",
+     "Meemu « Danndu ƴeewto ngol rewɗo » ngam bowal rewngal e nder addaande wootere: jeeyoowo oo ina heddoo winndaaɗo.",
+     "Ngam yaltude, meemu « 📷 Ƴeewto » e nder « Ko yalti » winndaa coggu yeeyirgol gooto. So coggu waylii, winndu kesu ngu: naatgol e yaltugol ɓooyɗi ina ndanndi coggu ɓooyngu. Kaalis ina suɓee e « Teelte & danndugol »."
+    ]
+   },
+   {
+    "t": "20. So caɗeele ngoodii",
     "e": [
      "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
      "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
@@ -4088,7 +4348,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Sɛ ɔhaw bi ba a",
+    "t": "19. Hwɛ koodu, wɔn a wɔde nneɛma brɛ ne bo",
+    "e": [
+     "Wɔ “Nneɛma a ɛbaeɛ” mu, mia “📷 Hwɛ”. Mfiase no, ma kamera kwan.",
+     "Kyerɛ kamera no barcode anaa QR koodu a ɛwɔ adaka no so. Nnyigyei ketewa ne kanea ahabammono: wɔakenkan koodu no. Kanea kɔkɔɔ ne nnyigyei a emu yɛ duru: fa adaka no bɛn, anaa kyerɛw koodu no nɔma na mia “Si so dua”.",
+     "Aduru a wonim dedaw: ba krataa no bue. Adaka a ɛwɔ koodu ketewa ahinanan so no, lot ne da a ɛbɛsa hyɛ ma ankasa: hwɛ mu.",
+     "Aduru foforo: mia “+ Adeɛ foforo a ɛwɔ koodu yi”, anaa yi adeɛ a ɛwɔ hɔ dedaw na mia “Fa koodu ka ho”.",
+     "Kyerɛw dodow ne baako bo a wɔtɔ. Bo no ho hia: kyerɛw 0 sɛ ɛyɛ akyɛde a.",
+     "Kyerɛw ɔde nneɛma brɛfo: aduruton, nnuru sie, ɔyɛfo anaa ayaresabea din, ne su ne, sɛ wopɛ a, ne fon, WhatsApp, wɛbsaet ne email. Wɔkora eyinom wɔ “🏭 Wɔn a wɔde nneɛma brɛ” mu.",
+     "Mia “Kora na hwɛ nea edi hɔ” ma adaka a edi hɔ wɔ nneɛma koro a ɛbae no mu: ɔde nneɛma brɛfo no da so wɔ hɔ.",
+     "Sɛ ɛrefi a, mia “📷 Hwɛ” wɔ “Nneɛma a ɛfiri adi” mu na kyerɛw baako bo a wɔtɔn. Sɛ bo sesa a, kyerɛw foforo no: ba ne fi a atwam kora wɔn bo dedaw. Wopaw sika wɔ “Nhyehyɛeɛ ne backup” mu."
+    ]
+   },
+   {
+    "t": "20. Sɛ ɔhaw bi ba a",
     "e": [
      "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
      "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
@@ -4283,7 +4556,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Si gen pwoblèm",
+    "t": "19. Eskane, founisè ak pri",
+    "e": [
+     "Nan « Antre », touche « 📷 Eskane ». Premye fwa a, pèmèt kamera a.",
+     "Montre kamera a kòd ba oswa kòd QR bwat la. Yon ti klik ak yon limyè vèt: kòd la li. Yon limyè wouj ak yon son grav: rapwoche bwat la, oswa tape chif kòd la epi touche « Valide ».",
+     "Medikaman ou deja konnen: fich antre a louvri. Sou bwat ki gen yon ti kòd kare, lò a ak dat ekspirasyon an ranpli pou kont yo: verifye yo.",
+     "Nouvo medikaman: touche « + Nouvo atik ak kòd sa a », oswa chwazi atik ki egziste deja epi touche « Ajoute kòd la ».",
+     "Ekri kantite a ak pri acha yon inite. Pri a obligatwa: ekri 0 pou yon don gratis.",
+     "Ekri founisè a: non famasi a, depo famasetik la, fabrikan an oswa etablisman an, kalite li epi, si w vle, telefòn li, WhatsApp li, sit entènèt li ak imèl li. Kowòdone sa yo rete nan « 🏭 Founisè ».",
+     "Touche « Anrejistre epi eskane pwochen an » pou pwochen bwat nan menm livrezon an: founisè a rete ranpli.",
+     "Pou yon sòti, touche « 📷 Eskane » nan « Sòti » epi ekri pri vant yon inite. Si yon pri chanje, ekri nouvo a: ansyen antre ak sòti yo kenbe ansyen pri yo. Ou chwazi lajan an nan « Reglaj & sovgad »."
+    ]
+   },
+   {
+    "t": "20. Si gen pwoblèm",
     "e": [
      "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
      "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
@@ -4478,7 +4764,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. 困ったときは",
+    "t": "19. スキャン、仕入先、価格",
+    "e": [
+     "「入庫」で「📷 スキャン」をタップします。初回はカメラを許可してください。",
+     "箱のバーコードまたはQRコードをカメラに向けます。カチッという音と緑のランプ：読み取り成功です。赤いランプと低い音：箱を近づけるか、コードの数字を入力して「確定」をタップします。",
+     "登録済みの薬：入庫フォームが開きます。小さな四角いコードのある箱では、ロットと使用期限が自動で入ります：確認してください。",
+     "新しい薬：「+ このコードで新しい品目」をタップするか、既存の品目を選んで「コードを追加」をタップします。",
+     "数量と1単位の仕入価格を入力します。価格は必須です：無料の寄付は0と入力します。",
+     "仕入先を入力します：薬局、医薬品倉庫、製造元、施設の名前と種類、必要なら電話、WhatsApp、ウェブサイト、メール。連絡先は「🏭 仕入先」に保存されます。",
+     "同じ納品の次の箱は「保存して次をスキャン」をタップします：仕入先はそのまま残ります。",
+     "出庫は「出庫」で「📷 スキャン」をタップし、1単位の販売価格を入力します。価格が変わったら新しい価格を入力します：過去の入庫と出庫は元の価格のままです。通貨は「設定とバックアップ」で選びます。"
+    ]
+   },
+   {
+    "t": "20. 困ったときは",
     "e": [
      "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
      "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
@@ -4673,7 +4972,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. 문제가 생겼을 때",
+    "t": "19. 스캔, 공급업체와 가격",
+    "e": [
+     "“입고”에서 “📷 스캔”를 누르세요. 처음에는 카메라를 허용하세요.",
+     "상자의 바코드나 QR 코드를 카메라에 보여 주세요. 딸깍 소리와 초록 불: 코드를 읽었습니다. 빨간 불과 낮은 소리: 상자를 가까이 대거나 코드 숫자를 입력하고 “확인”를 누르세요.",
+     "이미 등록된 약: 입고 양식이 열립니다. 작은 네모 코드가 있는 상자는 로트와 유효기한이 저절로 채워집니다: 확인하세요.",
+     "새 약: “+ 이 코드로 새 품목”를 누르거나, 이미 있는 품목을 골라 “코드 추가”를 누르세요.",
+     "수량과 단위당 구입 가격을 입력하세요. 가격은 필수입니다: 무료 기부는 0을 입력하세요.",
+     "공급업체를 입력하세요: 약국, 의약품 창고, 제조사 또는 기관의 이름과 유형, 원하면 전화, WhatsApp, 웹사이트, 이메일. 이 연락처는 “🏭 공급업체”에 저장됩니다.",
+     "같은 배송의 다음 상자는 “저장하고 다음 스캔”를 누르세요: 공급업체가 그대로 남습니다.",
+     "출고할 때는 “출고”에서 “📷 스캔”를 누르고 단위당 판매 가격을 입력하세요. 가격이 바뀌면 새 가격을 입력하세요: 이전 입고와 출고는 예전 가격을 유지합니다. 통화는 “설정 및 백업”에서 고릅니다."
+    ]
+   },
+   {
+    "t": "20. 문제가 생겼을 때",
     "e": [
      "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
      "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
@@ -4868,7 +5180,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Jika ada masalah",
+    "t": "19. Pindai, pemasok dan harga",
+    "e": [
+     "Di “Stok masuk”, sentuh “📷 Pindai”. Pertama kali, izinkan kamera.",
+     "Arahkan barcode atau kode QR pada kotak ke kamera. Bunyi klik dan lampu hijau: kode terbaca. Lampu merah dan bunyi rendah: dekatkan kotak, atau ketik angka kodenya lalu sentuh “Konfirmasi”.",
+     "Obat yang sudah dikenal: formulir barang masuk terbuka. Pada kotak dengan kode persegi kecil, lot dan tanggal kedaluwarsa terisi sendiri: periksa kembali.",
+     "Obat baru: sentuh “+ Barang baru dengan kode ini”, atau pilih barang yang sudah ada lalu sentuh “Tambahkan kode”.",
+     "Tulis jumlah dan harga beli satu satuan. Harga wajib: tulis 0 untuk donasi gratis.",
+     "Tulis pemasok: nama apotek, depo farmasi, produsen atau fasilitas, jenisnya dan, jika mau, telepon, WhatsApp, situs web dan emailnya. Kontak ini disimpan di “🏭 Pemasok”.",
+     "Sentuh “Simpan dan pindai berikutnya” untuk kotak berikutnya dari kiriman yang sama: pemasok tetap terisi.",
+     "Untuk barang keluar, sentuh “📷 Pindai” di “Stok keluar” dan tulis harga jual satu satuan. Jika harga berubah, tulis yang baru: barang masuk dan keluar sebelumnya tetap menyimpan harga lama. Mata uang dipilih di “Pengaturan & cadangan”."
+    ]
+   },
+   {
+    "t": "20. Jika ada masalah",
     "e": [
      "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
      "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
@@ -5063,7 +5388,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. Khi gặp sự cố",
+    "t": "19. Quét mã, nhà cung cấp và giá",
+    "e": [
+     "Trong “Nhập kho”, chạm “📷 Quét”. Lần đầu, hãy cho phép camera.",
+     "Đưa mã vạch hoặc mã QR trên hộp trước camera. Một tiếng tách và đèn xanh: đã đọc mã. Đèn đỏ và tiếng trầm: đưa hộp lại gần, hoặc nhập các số của mã rồi chạm “Xác nhận”.",
+     "Thuốc đã biết: phiếu nhập kho mở ra. Với hộp có mã vuông nhỏ, lô và hạn dùng tự điền: hãy kiểm tra.",
+     "Thuốc mới: chạm “+ Mặt hàng mới với mã này”, hoặc chọn mặt hàng đã có rồi chạm “Thêm mã”.",
+     "Ghi số lượng và giá mua một đơn vị. Giá là bắt buộc: ghi 0 nếu là quà tặng miễn phí.",
+     "Ghi nhà cung cấp: tên nhà thuốc, kho dược, nhà sản xuất hoặc cơ sở, loại và nếu muốn thì điện thoại, WhatsApp, trang web và email. Các thông tin này được lưu trong “🏭 Nhà cung cấp”.",
+     "Chạm “Lưu và quét tiếp” cho hộp tiếp theo của cùng chuyến hàng: nhà cung cấp vẫn được giữ.",
+     "Khi xuất kho, chạm “📷 Quét” trong “Xuất kho” và ghi giá bán một đơn vị. Nếu giá thay đổi, ghi giá mới: các lần nhập và xuất trước giữ giá cũ. Chọn tiền tệ trong “Cài đặt & sao lưu”."
+    ]
+   },
+   {
+    "t": "20. Khi gặp sự cố",
     "e": [
      "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
      "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
@@ -5258,7 +5596,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. เมื่อมีปัญหา",
+    "t": "19. สแกน ผู้จำหน่าย และราคา",
+    "e": [
+     "ใน “รับเข้า” แตะ “📷 สแกน” ครั้งแรกให้อนุญาตกล้อง",
+     "หันบาร์โค้ดหรือคิวอาร์โค้ดบนกล่องเข้าหากล้อง เสียงคลิกและไฟสีเขียว: อ่านรหัสแล้ว ไฟสีแดงและเสียงทุ้ม: ขยับกล่องให้ใกล้ขึ้น หรือพิมพ์ตัวเลขของรหัสแล้วแตะ “ยืนยัน”",
+     "ยาที่มีอยู่แล้ว: แบบฟอร์มรับเข้าจะเปิดขึ้น กล่องที่มีรหัสสี่เหลี่ยมเล็ก ๆ ล็อตและวันหมดอายุจะกรอกให้เอง: โปรดตรวจสอบ",
+     "ยาใหม่: แตะ “+ รายการใหม่ด้วยรหัสนี้” หรือเลือกรายการที่มีอยู่แล้วแตะ “เพิ่มรหัส”",
+     "ใส่จำนวนและราคาซื้อต่อหน่วย ต้องใส่ราคา: ใส่ 0 สำหรับของบริจาคฟรี",
+     "ใส่ผู้จำหน่าย: ชื่อร้านขายยา คลังยา ผู้ผลิต หรือสถานพยาบาล ประเภท และถ้าต้องการ โทรศัพท์ WhatsApp เว็บไซต์ และอีเมล ข้อมูลเหล่านี้เก็บไว้ใน “🏭 ผู้จำหน่าย”",
+     "แตะ “บันทึกแล้วสแกนรายการถัดไป” สำหรับกล่องถัดไปของการส่งครั้งเดียวกัน: ผู้จำหน่ายยังกรอกไว้",
+     "สำหรับการจ่ายออก แตะ “📷 สแกน” ใน “จ่ายออก” แล้วใส่ราคาขายต่อหน่วย ถ้าราคาเปลี่ยน ให้ใส่ราคาใหม่: การรับเข้าและจ่ายออกก่อนหน้ายังเก็บราคาเดิม เลือกสกุลเงินใน “ตั้งค่าและสำรองข้อมูล”"
+    ]
+   },
+   {
+    "t": "20. เมื่อมีปัญหา",
     "e": [
      "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
      "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
@@ -5453,7 +5804,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. সমস্যা হলে",
+    "t": "19. স্ক্যান, সরবরাহকারী ও মূল্য",
+    "e": [
+     "“স্টক ইন”-এ “📷 স্ক্যান” ছুঁয়ে দিন। প্রথমবার ক্যামেরার অনুমতি দিন।",
+     "বাক্সের বারকোড বা QR কোড ক্যামেরার সামনে ধরুন। একটি ক্লিক ও সবুজ বাতি: কোড পড়া হয়েছে। লাল বাতি ও ভারী শব্দ: বাক্স কাছে আনুন, অথবা কোডের সংখ্যা লিখে “নিশ্চিত করুন” ছুঁয়ে দিন।",
+     "আগে থেকে জানা ওষুধ: আগমনের ফর্ম খুলে যায়। ছোট বর্গাকার কোডওয়ালা বাক্সে লট ও মেয়াদ নিজে থেকেই ভরে যায়: যাচাই করুন।",
+     "নতুন ওষুধ: “+ এই কোড দিয়ে নতুন পণ্য” ছুঁয়ে দিন, অথবা আগে থেকে থাকা পণ্য বেছে “কোড যোগ করুন” ছুঁয়ে দিন।",
+     "পরিমাণ ও এক এককের ক্রয়মূল্য লিখুন। মূল্য আবশ্যক: বিনামূল্যের দানের জন্য 0 লিখুন।",
+     "সরবরাহকারী লিখুন: ফার্মেসি, ওষুধের ডিপো, প্রস্তুতকারক বা প্রতিষ্ঠানের নাম, ধরন এবং চাইলে ফোন, হোয়াটসঅ্যাপ, ওয়েবসাইট ও ইমেল। এসব যোগাযোগ “🏭 সরবরাহকারী”-এ রাখা হয়।",
+     "একই চালানের পরের বাক্সের জন্য “সংরক্ষণ করে পরেরটি স্ক্যান করুন” ছুঁয়ে দিন: সরবরাহকারী লেখা থাকে।",
+     "প্রস্থানের জন্য “স্টক আউট”-এ “📷 স্ক্যান” ছুঁয়ে এক এককের বিক্রয়মূল্য লিখুন। মূল্য বদলালে নতুনটি লিখুন: আগের আগমন ও প্রস্থান পুরোনো মূল্য রাখে। মুদ্রা “সেটিংস ও ব্যাকআপ”-এ বেছে নিন।"
+    ]
+   },
+   {
+    "t": "20. সমস্যা হলে",
     "e": [
      "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
      "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
@@ -5648,7 +6012,20 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "19. مسئلہ ہو تو",
+    "t": "19. اسکین، سپلائرز اور قیمتیں",
+    "e": [
+     "« آمد » میں « 📷 اسکین » کو چھوئیں۔ پہلی بار کیمرے کی اجازت دیں۔",
+     "ڈبے کا بارکوڈ یا QR کوڈ کیمرے کے سامنے رکھیں۔ ایک کلک اور سبز روشنی: کوڈ پڑھ لیا گیا۔ سرخ روشنی اور بھاری آواز: ڈبہ قریب کریں، یا کوڈ کے ہندسے لکھ کر « تصدیق کریں » کو چھوئیں۔",
+     "پہلے سے معلوم دوا: آمد کا فارم کھل جاتا ہے۔ چھوٹے چوکور کوڈ والے ڈبوں پر لاٹ اور میعاد خود بھر جاتی ہے: جانچ لیں۔",
+     "نئی دوا: « + اس کوڈ سے نیا آئٹم » کو چھوئیں، یا موجود آئٹم چن کر « کوڈ شامل کریں » کو چھوئیں۔",
+     "مقدار اور ایک اکائی کی قیمتِ خرید لکھیں۔ قیمت ضروری ہے: مفت عطیے کے لیے 0 لکھیں۔",
+     "سپلائر لکھیں: فارمیسی، دواؤں کے ڈپو، صانع یا ادارے کا نام، اس کی قسم اور چاہیں تو فون، واٹس ایپ، ویب سائٹ اور ای میل۔ یہ رابطے « 🏭 سپلائرز » میں رکھے جاتے ہیں۔",
+     "اسی کھیپ کے اگلے ڈبے کے لیے « محفوظ کریں اور اگلا اسکین کریں » کو چھوئیں: سپلائر لکھا رہتا ہے۔",
+     "اخراج کے لیے « اخراج » میں « 📷 اسکین » کو چھوئیں اور ایک اکائی کی قیمتِ فروخت لکھیں۔ قیمت بدلے تو نئی لکھیں: پرانی آمد اور اخراج اپنی پرانی قیمت رکھتے ہیں۔ کرنسی « ترتیبات اور بیک اپ » میں چنیں۔"
+    ]
+   },
+   {
+    "t": "20. مسئلہ ہو تو",
     "e": [
      "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
      "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",

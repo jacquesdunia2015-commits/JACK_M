@@ -13,7 +13,7 @@ LANGUES_GUIDE = ['fr', 'en', 'sw', 'ln', 'lua', 'kg', 'es', 'hi', 'zh', 'bm', 'w
 # dépasse 12 Mo). Les autres PDF s'ouvrent depuis le site quand il y a internet.
 PDF_INTEGRES = ['fr', 'en', 'sw', 'ln', 'lua', 'kg', 'rw']
 guide = {f'{l}.{x}': b64(f'guide/GUIDE-UTILISATION-{l}.{x}') for l in LANGUES_GUIDE for x in ['pdf', 'docx'] if x == 'docx' or l in PDF_INTEGRES}
-for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'langues-monde.js', 'abonnement.js', 'app.js']:
+for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'langues-monde.js', 'abonnement.js', 'zxing.min.js', 'app.js']:
     a = f'<script src="{f}"></script>'
     assert a in s, a
     js = open(f, encoding='utf-8').read().replace('</script', '<\\/script')

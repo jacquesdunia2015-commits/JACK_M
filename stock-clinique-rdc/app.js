@@ -40,6 +40,8 @@ const MOTIFS = {
   inventaire: "Écart d'inventaire",
 };
 /* Motifs qu'on peut choisir à la main (l'écart d'inventaire est créé par l'onglet Inventaire) */
+/* Sorties qui ont un prix de vente obligatoire : remis à un patient ou client, ou à un service */
+const MOTIFS_PRIX = new Set(["vente", "interne"]);
 const MOTIFS_SAISIE = Object.entries(MOTIFS).filter(([k]) => k !== "inventaire");
 const ONGLETS = [
   ["accueil", "Tableau de bord"],
@@ -61,13 +63,13 @@ const ONGLETS = [
 function vide() {
   return {
     version: 1,
-    reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [],
+    reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true, devise: "USD" },
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [],
   };
 }
-/* L'application ne garde aucun montant d'argent : les anciens prix, coûts et
-   la monnaie sont effacés des données (enregistrées, restaurées ou en ligne). */
-const CHAMPS_ARGENT = ["prixAchat", "prixVente", "coutAchat", "prixActe", "devise"];
+/* Prix d'achat et de vente (demande du 19 décembre 2026) : la version RDC garde les prix.
+   Plus aucun champ d'argent n'est effacé ; les fonctions restent pour la compatibilité. */
+const CHAMPS_ARGENT = [];
 function sansArgent(o) {
   let change = false;
   if (o && typeof o === "object") for (const k of CHAMPS_ARGENT) if (k in o) { delete o[k]; change = true; }
@@ -179,6 +181,11 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : 0; };
 const fmtN = n => enLocale(l => (Math.round(n * 100) / 100).toLocaleString(l, { maximumFractionDigits: 2 }));
 /* Montant en argent : 6,50 plutôt que 6,5 */
+const devise = () => (D && D.reglages && D.reglages.devise) || "USD";
+const aPrix = x => x !== undefined && x !== null && x !== "" && !isNaN(+x);
+const lirePrix = v => v === undefined || String(v).trim() === "" ? null : Math.max(0, Math.round(num(String(v).replace(",", ".")) * 100) / 100);
+const fmtPrix = n => aPrix(n) ? `${fmtArgent(+n)} ${devise()}` : "—";
+const champPrix = (nom, libelle, val, id) => `<label><span>${esc(T(libelle, { u: devise() }))}</span><input name="${nom}"${id ? ` id="${id}"` : ""} type="number" min="0" step="any" inputmode="decimal" value="${aPrix(val) ? esc(val) : ""}"></label>`;
 const fmtArgent = n => enLocale(l => (Math.round(n * 100) / 100).toLocaleString(l, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }));
 function aujourdhui() {
   const t = new Date();
@@ -614,7 +621,7 @@ function tableLots(rows, actions = true) {
 VUES.articles = () => {
   const q = (filtres.art || "").toLowerCase(), cat = filtres.artCat || "", sv = filtres.artSv || "", sec = filtres.artSec || "";
   const sections = [...new Set(D.articles.map(a => a.section).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-  const liste = D.articles.filter(a => (!q || [a.nom, a.code, a.section, a.notes].join(" ").toLowerCase().includes(q)) && (!cat || a.categorie === cat) && (!sv || a.service === sv) && (!sec || a.section === sec))
+  const liste = D.articles.filter(a => (!q || [a.nom, a.code, ...(a.codes || []), a.section, a.notes].join(" ").toLowerCase().includes(q) || (cleCode(q) && articleParCode(q) === a)) && (!cat || a.categorie === cat) && (!sv || a.service === sv) && (!sec || a.section === sec))
     .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
   return `<h2>Articles & stock</h2>
   <p class="sub">Médicaments, réactifs, consommables et produits : quantité en stock et péremption la plus proche.</p>
@@ -624,6 +631,7 @@ VUES.articles = () => {
     <select data-f="artSv" aria-label="Service" style="width:auto"><option value="">Tous services</option>${opts(servicesListe(), sv)}</select>
     ${sections.length ? `<select data-f="artSec" aria-label="Section" style="width:auto"><option value="">Toutes sections</option>${opts(sections, sec)}</select>` : ""}
     <button class="pri" data-act="nouvelArticle">+ Nouvel article</button>
+    <button data-act="scanArticle">📷 Scanner</button>
     <button data-act="csv" data-id="articles">Exporter (Excel)</button>
   </div>
   ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Article</th><th>Catégorie</th><th>Service</th><th class="n">En stock</th><th>Péremption la plus proche</th><th class="noprint"></th></tr></thead><tbody>
@@ -637,15 +645,16 @@ VUES.articles = () => {
 
 VUES.entrees = () => {
   const q = (filtres.ent || "").toLowerCase();
-  const liste = D.lots.map(l => ({ l, a: article(l.articleId) })).filter(x => x.a && (!q || (x.a.nom + " " + x.l.numero + " " + (x.l.fournisseur || "")).toLowerCase().includes(q)))
+  const liste = D.lots.map(l => ({ l, a: article(l.articleId) })).filter(x => x.a && (!q || (x.a.nom + " " + x.l.numero + " " + (x.l.fournisseur || "") + " " + (x.l.fabricant || "")).toLowerCase().includes(q)))
     .sort((x, y) => (y.l.dateEntree || "").localeCompare(x.l.dateEntree || ""));
   return `<h2>Entrées de stock</h2>
   <p class="sub">Chaque livraison reçue, avec son numéro de lot, ses dates de fabrication et d'expiration et sa quantité.</p>
   <div class="bar noprint"><input class="grow" type="search" placeholder="Rechercher (article, lot, fournisseur)…" data-f="ent" value="${esc(filtres.ent || "")}" aria-label="Rechercher">
-  <button class="pri" data-act="nouvelleEntree">+ Nouvelle entrée</button><button data-act="csv" data-id="entrees">Exporter (Excel)</button></div>
-  ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Quantité</th><th>Fournisseur</th><th class="noprint"></th></tr></thead><tbody>
+  <button class="pri" data-act="nouvelleEntree">+ Nouvelle entrée</button><button class="pri" data-act="scanEntree">📷 Scanner</button><button data-act="listeFourn">🏭 Fournisseurs</button><button data-act="csv" data-id="entrees">Exporter (Excel)</button></div>
+  ${(() => { const t = liste.reduce((s, x) => s + (aPrix(x.l.prixAchat) ? x.l.prixAchat * num(x.l.qte) : 0), 0); return t ? `<p class="muted">${esc(T("Total des achats affichés : {m}", { m: fmtPrix(t) }))}</p>` : ""; })()}
+  ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Quantité</th><th class="n">Prix d'achat</th><th>Fournisseur</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(({ l, a }) => { const s = statut(l.expiration); return `<tr><td>${fmtD(l.dateEntree)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l.numero)}</td><td>${l.fabrication ? fmtD(l.fabrication) : "—"}</td><td>${pastille(s)}<div class="muted">${fmtD(l.expiration)}</div></td>
-  <td class="n">${fmtN(num(l.qte))} ${esc(a.unite)}<div class="muted">${T("reste {n}", { n: fmtN(resteLot(l)) })}</div></td><td>${esc(l.fournisseur || "—")}</td>
+  <td class="n">${fmtN(num(l.qte))} ${esc(a.unite)}<div class="muted">${T("reste {n}", { n: fmtN(resteLot(l)) })}</div></td><td class="n">${aPrix(l.prixAchat) ? `${fmtPrix(l.prixAchat)}<div class="muted">${esc(T("total {m}", { m: fmtPrix(l.prixAchat * num(l.qte)) }))}</div>` : "—"}</td><td>${esc(l.fournisseur || "—")}${(() => { const f = fournisseurParNom(l.fournisseur); return f && f.type ? `<div class="muted">${esc(T(f.type))}</div>` : ""; })()}${l.fabricant ? `<div class="muted">${esc(T("Fabricant : {f}", { f: l.fabricant }))}</div>` : ""}</td>
   <td class="acts noprint"><button class="sm" data-act="editEntree" data-id="${l.id}">Modifier</button></td></tr>`; }).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune entrée enregistrée.</div>`}`;
 };
@@ -659,10 +668,11 @@ VUES.sorties = () => {
   <p class="sub">Chaque sortie est rattachée à un lot précis, avec sa quantité et son motif.</p>
   <div class="bar noprint"><input class="grow" type="search" placeholder="Rechercher (article, lot, patient, service)…" data-f="sor" value="${esc(filtres.sor || "")}" aria-label="Rechercher">
   <select data-f="sorM" style="width:auto" aria-label="Motif"><option value="">Tous motifs</option>${Object.entries(MOTIFS).map(([k, v]) => `<option value="${k}"${k === m ? " selected" : ""}>${v}</option>`).join("")}</select>
-  <button class="pri" data-act="nouvelleSortie">− Nouvelle sortie</button><button data-act="csv" data-id="sorties">Exporter (Excel)</button></div>
-  ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th class="n">Quantité</th><th>Motif</th><th>Service / patient</th><th class="noprint"></th></tr></thead><tbody>
+  <button class="pri" data-act="nouvelleSortie">− Nouvelle sortie</button><button class="pri" data-act="scanSortie">📷 Scanner</button><button data-act="csv" data-id="sorties">Exporter (Excel)</button></div>
+  ${(() => { const t = liste.reduce((x, y) => x + (aPrix(y.s.prixVente) ? y.s.prixVente * num(y.s.qte) : 0), 0); return t ? `<p class="muted">${esc(T("Total des ventes affichées : {m}", { m: fmtPrix(t) }))}</p>` : ""; })()}
+  ${liste.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Article</th><th>N° de lot</th><th class="n">Quantité</th><th class="n">Prix de vente</th><th>Motif</th><th>Service / patient</th><th class="noprint"></th></tr></thead><tbody>
   ${liste.map(({ s, a, l }) => `<tr><td>${fmtD(s.date)}</td><td><b>${esc(a.nom)}</b></td><td>${esc(l?.numero || "—")}${l ? `<div class="muted">${l.fabrication ? T("fab. {d}", { d: fmtD(l.fabrication) }) + " · " : ""}${T("exp. {d}", { d: fmtD(l.expiration) })}</div>` : ""}</td>
-  <td class="n">${num(s.qte) < 0 ? `+${fmtN(-num(s.qte))} ${esc(a.unite)}<div class="muted">${T("surplus trouvé")}</div>` : `${fmtN(num(s.qte))} ${esc(a.unite)}`}</td><td>${s.motif === "vente" ? `<span class="pill g">Patient</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
+  <td class="n">${num(s.qte) < 0 ? `+${fmtN(-num(s.qte))} ${esc(a.unite)}<div class="muted">${T("surplus trouvé")}</div>` : `${fmtN(num(s.qte))} ${esc(a.unite)}`}</td><td class="n">${aPrix(s.prixVente) ? `${fmtPrix(s.prixVente)}<div class="muted">${esc(T("total {m}", { m: fmtPrix(s.prixVente * num(s.qte)) }))}</div>` : "—"}</td><td>${s.motif === "vente" ? `<span class="pill g">Patient</span>` : `<span class="pill n">${esc(MOTIFS[s.motif] || s.motif)}</span>`}</td>
   <td>${esc(s.service || "")}${s.beneficiaire ? `<div class="muted">${esc(s.beneficiaire)}</div>` : ""}</td>
   <td class="acts noprint"><button class="sm" data-act="editSortie" data-id="${s.id}">Modifier</button></td></tr>`).join("")}
   </tbody></table></div>` : `<div class="card empty">Aucune sortie enregistrée.</div>`}`;
@@ -796,7 +806,8 @@ VUES.reglages = () => {
     <label><span>Nom de la clinique</span><input name="clinique" value="${esc(r.clinique)}" placeholder="${esc(T("Nom de votre clinique, hôpital ou centre de santé"))}"></label>
     <label><span>Rouge si expiration dans moins de (jours)</span><input name="joursRouge" type="number" min="1" value="${r.joursRouge}"></label>
     <label><span>Orange si expiration dans moins de (jours)</span><input name="joursOrange" type="number" min="2" value="${r.joursOrange}"></label>
-  </div><button class="pri" type="submit">Enregistrer les réglages</button></form>
+    <label><span>Monnaie des prix</span><input name="devise" value="${esc(r.devise || "USD")}" list="devises" maxlength="6" autocomplete="off" style="text-transform:uppercase"></label>
+  </div><datalist id="devises">${["USD", "CDF", "EUR", "RWF", "BIF", "UGX", "KES", "TZS", "XAF", "XOF", "NGN", "GHS", "ZAR", "AOA", "ZMW"].map(x => `<option>${x}</option>`).join("")}</datalist><button class="pri" type="submit">Enregistrer les réglages</button></form>
   <h3>${T("Logo de l'établissement")}</h3>
   <div class="card logoEtabCarte" style="max-width:720px">
     <p class="muted" style="margin-top:0">${T("Le logo de votre clinique, hôpital ou centre de santé s'affiche en haut de l'application et sur les réquisitions, PDF et Word. Sans logo, c'est le nom de l'établissement qui s'affiche.")}</p>
@@ -842,9 +853,9 @@ VUES.reglages = () => {
 /* Formulaires (boîte de dialogue)                                     */
 /* ------------------------------------------------------------------ */
 const dlg = $("#dlg"), dlgForm = $("#dlgForm");
-let surValider = null;
+let surValider = null, apresOk = null;
 function ouvrir(html, valider) {
-  dlg.classList.remove("large");
+  dlg.classList.remove("large"); apresOk = null;
   dlgForm.innerHTML = html + `<div class="foot" id="dlgFoot"></div>`;
   traduire(dlgForm);
   surValider = valider;
@@ -866,33 +877,38 @@ function confirmer(msg, ok) {
 dlgForm.addEventListener("submit", e => {
   e.preventDefault();
   if (!surValider) return fermer();
+  const suite = !!(e.submitter && e.submitter.dataset.suite);
   const err = surValider(lireForm());
-  if (err === true || err === undefined) { fermer(); sauver(); rendre(); }
+  if (err === true || err === undefined) { const f = apresOk; apresOk = null; fermer(); sauver(); rendre(); if (f) f(suite); }
   else if (typeof err === "string") { const z = $("#dlgErr"); if (z) { z.textContent = T(err); z.hidden = false; } else toast(err); }
 });
-dlg.addEventListener("cancel", () => { surValider = null; });
+dlg.addEventListener("cancel", () => { surValider = null; apresOk = null; });
 dlg.addEventListener("close", () => { if (attenteNuage) setTimeout(appliquerNuage, 0); });
 const zoneErr = `<div class="info" id="dlgErr" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>`;
 const boutonsStd = (suppr) => `${suppr ? `<button type="button" class="dan" data-act="${suppr}" style="margin-right:auto">Supprimer</button>` : ""}<button type="button" data-act="annuler">Annuler</button><button type="submit" class="pri">Enregistrer</button>`;
 
 /* --- Article --- */
-function formArticle(a) {
-  const n = !a; a = a || { categorie: "Médicament", unite: "unité(s)" };
+function formArticle(a, preset) {
+  const n = !a; a = a || Object.assign({ categorie: "Médicament", unite: "unité(s)" }, preset && preset.code ? { code: preset.code } : {});
   ouvrir(`<h3>${n ? "Nouvel article" : "Modifier l'article"}</h3>${zoneErr}
   <div class="f2"><label><span>Nom de l'article *</span><input name="nom" required value="${esc(a.nom)}" placeholder="ex. Paracétamol 500 mg"></label>
-  <label><span>Code / référence</span><input name="code" value="${esc(a.code)}"></label>
+  <label><span>Code-barres / référence</span><span class="avecBtn"><input name="code" value="${esc(a.code)}" autocomplete="off"><button type="button" data-act="scanCode" title="Scanner" aria-label="Scanner">📷</button></span></label>
   <label><span>Catégorie</span><select name="categorie">${opts(CATEGORIES, a.categorie)}</select></label>
   <label><span>Service principal</span>${selService(a.service, true)}</label>
   <label><span>Section (ex. Biochimie, Sérologie…)</span><input name="section" value="${esc(a.section)}" list="sections"></label>
   <label><span>Unité</span><input name="unite" value="${esc(a.unite)}" placeholder="comprimé, flacon, boîte, test…" list="unites"></label>
-  <label><span>Seuil minimum (alerte stock bas)</span><input name="seuil" type="number" min="0" step="any" value="${esc(a.seuil ?? "")}"></label></div>
+  <label><span>Seuil minimum (alerte stock bas)</span><input name="seuil" type="number" min="0" step="any" value="${esc(a.seuil ?? "")}"></label>
+  ${champPrix("prixAchat", "Prix d'achat habituel (par unité, {u})", a.prixAchat)}
+  ${champPrix("prixVente", "Prix de vente (par unité, {u})", a.prixVente)}</div>
+  ${(a.codes || []).length ? `<p class="muted">${esc(T("Autres codes-barres : {c}", { c: a.codes.join(", ") }))}</p>` : ""}
   <label><span>Remarques</span><textarea name="notes" rows="2">${esc(a.notes)}</textarea></label>
   <datalist id="unites"><option>comprimé</option><option>gélule</option><option>flacon</option><option>ampoule</option><option>boîte</option><option>test</option><option>kit</option><option>tube</option><option>paire</option><option>pièce</option><option>ml</option><option>kit</option><option>litre</option><option>sachet</option></datalist>
   <datalist id="sections">${[...new Set([...SECTIONS_LABO, ...D.articles.map(x => x.section).filter(Boolean)])].map(x => `<option>${esc(x)}</option>`).join("")}</datalist>`, v => {
     if (!v.nom) return "Le nom de l'article est obligatoire.";
     if (D.articles.some(x => x.id !== a.id && x.nom.toLowerCase() === v.nom.toLowerCase())) return "Un article porte déjà ce nom.";
-    const o = { nom: v.nom, code: v.code, categorie: v.categorie, service: v.service, section: v.section, unite: v.unite || "unité(s)", seuil: num(v.seuil), notes: v.notes };
-    if (n) D.articles.push({ id: uid(), ...o }); else { sansArgent(a); Object.assign(a, o); }
+    const autre = v.code && articleParCode(v.code); if (autre && autre.id !== a.id) return T("Ce code est déjà celui de l'article « {a} ».", { a: autre.nom });
+    const o = { nom: v.nom, code: v.code, categorie: v.categorie, service: v.service, section: v.section, unite: v.unite || "unité(s)", seuil: num(v.seuil), notes: v.notes, prixAchat: lirePrix(v.prixAchat), prixVente: lirePrix(v.prixVente) };
+    if (n) { const nv = { id: uid(), ...o }; D.articles.push(nv); if (preset && preset.ensuite) apresOk = () => preset.ensuite(nv); } else { sansArgent(a); Object.assign(a, o); }
     toast(n ? "Article créé." : "Article modifié.");
   });
   pied(boutonsStd(n ? "" : "supprArticle"));
@@ -900,19 +916,29 @@ function formArticle(a) {
 }
 
 /* --- Entrée (lot) --- */
-function formEntree(l, articleId) {
+function formEntree(l, articleId, preset, depuisScan) {
   if (!D.articles.length) { toast("Créez d'abord un article."); return formArticle(); }
-  const n = !l; l = l || { articleId: articleId || "", dateEntree: aujourdhui() };
+  const n = !l; l = l || Object.assign({ articleId: articleId || "", dateEntree: aujourdhui() }, preset || {});
+  const fi = fournisseurParNom(l.fournisseur) || {};
   ouvrir(`<h3>${n ? "Nouvelle entrée de stock" : "Modifier l'entrée"}</h3>${zoneErr}
   <label><span>Article *</span><select name="articleId" id="selArt" required><option value="">— choisir —</option>${D.articles.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === l.articleId ? " selected" : ""}>${esc(a.nom)} (${esc(T(a.categorie))})</option>`).join("")}</select></label>
   <div class="f2"><label><span>Numéro de lot *</span><input name="numero" required value="${esc(l.numero)}"></label>
   <label><span>Quantité reçue *</span><input name="qte" type="number" min="0" step="any" required value="${esc(l.qte ?? "")}"></label>
+  ${champPrix("prixAchat", "Prix d'achat (par unité, {u})", n && !aPrix(l.prixAchat) ? (article(l.articleId) || {}).prixAchat : l.prixAchat)}
+  <div class="info" id="totE" hidden></div>
   <label><span>Date de fabrication</span><input name="fabrication" type="date" max="${aujourdhui()}" value="${esc(l.fabrication)}"></label>
   <label><span>Date d'expiration *</span><input name="expiration" type="date" required value="${esc(l.expiration)}"></label>
   <label><span>Date de réception</span><input name="dateEntree" type="date" value="${esc(l.dateEntree)}"></label>
-  <label><span>Fournisseur</span><input name="fournisseur" value="${esc(l.fournisseur)}" list="fourn"></label></div>
+  <label><span>Fabricant (si connu)</span><input name="fabricant" value="${esc(l.fabricant)}" list="fabr"></label></div>
+  <fieldset class="blocFourn"><legend>Fournisseur : d'où vient le produit</legend>
+  <div class="f2"><label><span>Nom (pharmacie, dépôt pharmaceutique, fabricant ou établissement)</span><input name="fournisseur" value="${esc(l.fournisseur)}" list="fourn" autocomplete="off"></label>
+  <label><span>Type de fournisseur</span><select name="type"><option value="">— choisir —</option>${opts(TYPES_FOURN, fi.type || l.type)}</select></label></div>
+  <details id="contactsFourn"><summary>Coordonnées du fournisseur (facultatif)</summary>${champsContact(fi, "f_")}</details></fieldset>
   <label><span>Remarque (bon de livraison…)</span><input name="note" value="${esc(l.note)}"></label>
-  <datalist id="fourn">${[...new Set(D.lots.map(x => x.fournisseur).filter(Boolean))].map(f => `<option>${esc(f)}</option>`).join("")}</datalist>
+  ${l.lu ? `<div class="info">${esc(T("Lot et date d'expiration lus sur la boîte : vérifiez-les."))}</div>` : ""}
+  <div class="info" id="lotExiste" hidden></div>
+  <datalist id="fourn">${nomsFournisseurs().map(f => `<option>${esc(f)}</option>`).join("")}</datalist>
+  <datalist id="fabr">${[...new Set(D.lots.map(x => x.fabricant).filter(Boolean))].map(f => `<option>${esc(f)}</option>`).join("")}</datalist>
   <div class="info" id="apercuExp" hidden></div>`, v => {
     if (!v.articleId) return "Choisissez l'article.";
     if (!v.numero) return "Le numéro de lot est obligatoire.";
@@ -922,40 +948,71 @@ function formEntree(l, articleId) {
     if (num(v.qte) <= 0) return "La quantité doit être supérieure à 0.";
     if (!n && num(v.qte) < sortiDuLot(l.id)) return T("Impossible : {n} unités de ce lot sont déjà sorties.", { n: fmtN(sortiDuLot(l.id)) });
     if (!n && v.articleId !== l.articleId && sortiDuLot(l.id) > 0) return "Ce lot a déjà des sorties : l'article ne peut plus être changé.";
-    const o = { articleId: v.articleId, numero: v.numero, fabrication: v.fabrication, expiration: v.expiration, qte: num(v.qte), dateEntree: v.dateEntree || aujourdhui(), fournisseur: v.fournisseur, note: v.note };
+    if (!aPrix(lirePrix(v.prixAchat))) return "Le prix d'achat est obligatoire (écrivez 0 pour un don gratuit).";
+    const errC = verifierContact(v, "f_"); if (errC) return errC;
+    const o = { articleId: v.articleId, numero: v.numero, fabrication: v.fabrication, expiration: v.expiration, qte: num(v.qte), dateEntree: v.dateEntree || aujourdhui(), fournisseur: v.fournisseur, fabricant: v.fabricant, note: v.note, prixAchat: lirePrix(v.prixAchat) };
+    if (aPrix(o.prixAchat)) { const ar = article(v.articleId); if (ar) ar.prixAchat = o.prixAchat; }
     if (n) D.lots.push({ id: uid(), ...o }); else { sansArgent(l); Object.assign(l, o); }
+    if (v.fournisseur) enregistrerFournisseur(v.fournisseur, { type: v.type, tel: v.f_tel, whatsapp: v.f_whatsapp, site: v.f_site, email: v.f_email, adresse: v.f_adresse });
     toast(n ? "Entrée enregistrée." : "Entrée modifiée.");
+    if (depuisScan) {
+      /* Même livraison : le fournisseur, la date et la remarque restent remplis pour la boîte suivante */
+      scanMem = { fournisseur: v.fournisseur, dateEntree: v.dateEntree, note: v.note, fabricant: "" };
+      apresOk = suite => { if (suite) ouvrirScan("entree"); };
+    }
   });
-  pied(boutonsStd(n ? "" : "supprEntree"));
+  pied(depuisScan ? `<button type="button" data-act="annuler">Annuler</button><button type="submit" data-suite="1">Enregistrer et scanner le suivant</button><button type="submit" class="pri">Enregistrer</button>` : boutonsStd(n ? "" : "supprEntree"));
   dlgForm.dataset.id = l.id || "";
   const maj = () => { const e = dlgForm.elements.expiration.value, z = $("#apercuExp"); if (!e) { z.hidden = true; return; } const s = statut(e); z.hidden = false; z.innerHTML = esc(T("Couleur de ce lot :")) + " " + pastille(s); };
   dlgForm.elements.expiration.addEventListener("input", maj); maj();
+  /* Fournisseur déjà connu : son type et ses coordonnées se remplissent */
+  const el = dlgForm.elements, fin = el.fournisseur;
+  fin.addEventListener("change", () => {
+    const f = fournisseurParNom(fin.value); if (!f) return;
+    if (f.type) el.type.value = f.type;
+    for (const k of CHAMPS_CONTACT) if (el["f_" + k]) el["f_" + k].value = f[k] || "";
+  });
+  const lotEx = () => {
+    const z = $("#lotExiste"), num0 = el.numero.value.trim(), aid = el.articleId.value;
+    const x = num0 && aid ? D.lots.find(y => y.id !== l.id && y.articleId === aid && memeNom(y.numero, num0)) : null;
+    z.hidden = !x; if (x) z.textContent = T("Ce lot existe déjà (reçu le {d}, quantité {n}). Cette entrée sera ajoutée en plus.", { d: fmtD(x.dateEntree), n: fmtN(num(x.qte)) });
+  };
+  el.numero.addEventListener("input", lotEx); el.articleId.addEventListener("change", lotEx); lotEx();
+  /* Prix d'achat : repris de l'article, montant total calculé */
+  const totE = () => { const z = $("#totE"), p = lirePrix(el.prixAchat.value), q = num(el.qte.value); z.hidden = !(aPrix(p) && q > 0); if (!z.hidden) z.textContent = T("Montant total : {m}", { m: fmtPrix(p * q) }); };
+  el.articleId.addEventListener("change", () => { const ar = article(el.articleId.value); if (ar && aPrix(ar.prixAchat) && !el.prixAchat.value) el.prixAchat.value = ar.prixAchat; totE(); });
+  el.qte.addEventListener("input", totE); el.prixAchat.addEventListener("input", totE); totE();
 }
 
 /* --- Sortie --- */
-function formSortie(s, preset) {
+function formSortie(s, preset, depuisScan) {
   if (!D.lots.length) { toast("Aucun stock : enregistrez d'abord une entrée."); return formEntree(); }
   const n = !s; s = s || Object.assign({ motif: "vente", date: aujourdhui() }, preset || {});
   ouvrir(`<h3>${n ? "Nouvelle sortie de stock" : "Modifier la sortie"}</h3>${zoneErr}
   <label><span>Article *</span><select name="articleId" id="selArtS" required><option value="">— choisir —</option>${D.articles.filter(a => stockArticle(a.id) > 0 || a.id === s.articleId).sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(a => `<option value="${a.id}"${a.id === s.articleId ? " selected" : ""}>${esc(a.nom)} — ${fmtN(stockArticle(a.id))} ${esc(a.unite)} ${esc(T("en stock"))}</option>`).join("")}</select></label>
   <label><span>Lot * (le plus proche de la péremption est proposé en premier)</span><select name="lotId" id="selLot" required></select></label>
   <div class="f2"><label><span>Quantité *</span><input name="qte" type="number" min="0" step="any" required value="${esc(s.qte ?? "")}"></label>
+  ${champPrix("prixVente", "Prix de vente (par unité, {u})", n && !aPrix(s.prixVente) && MOTIFS_PRIX.has(s.motif || "vente") ? (article(s.articleId) || {}).prixVente : s.prixVente)}
   <label><span>Motif</span><select name="motif" id="selMotif">${MOTIFS_SAISIE.map(([k, v]) => `<option value="${k}"${k === s.motif ? " selected" : ""}>${v}</option>`).join("")}</select></label>
   <label><span>Date</span><input name="date" type="date" value="${esc(s.date)}"></label>
   <label><span>Service demandeur</span>${selService(s.service, true)}</label>
   <label><span>Patient / bénéficiaire</span><input name="beneficiaire" value="${esc(s.beneficiaire)}"></label></div>
-  <div class="info" id="totS"></div>`, v => {
+  <div class="info" id="totS"></div><div class="info" id="montantS" hidden></div>`, v => {
     if (!v.articleId) return "Choisissez l'article.";
     if (!v.lotId) return "Choisissez le lot.";
     const q = num(v.qte); if (q <= 0) return "La quantité doit être supérieure à 0.";
+    if (MOTIFS_PRIX.has(v.motif) && !aPrix(lirePrix(v.prixVente))) return "Le prix de vente est obligatoire (écrivez 0 si c'est gratuit).";
     const l = lot(v.lotId), dispo = resteLot(l, s.id);
     if (q > dispo + 1e-9) return T("Quantité insuffisante dans ce lot : il reste {n}.", { n: fmtN(dispo) });
-    const o = { articleId: v.articleId, lotId: v.lotId, qte: q, motif: v.motif, date: v.date || aujourdhui(), service: v.service, beneficiaire: v.beneficiaire };
+    const o = { articleId: v.articleId, lotId: v.lotId, qte: q, motif: v.motif, date: v.date || aujourdhui(), service: v.service, beneficiaire: v.beneficiaire, prixVente: lirePrix(v.prixVente) };
+    /* Le dernier prix de vente devient le prix habituel ; les sorties passées gardent leur prix */
+    if (MOTIFS_PRIX.has(v.motif) && aPrix(o.prixVente)) { const ar = article(v.articleId); if (ar) ar.prixVente = o.prixVente; }
     if (n) D.sorties.push({ id: uid(), ...o }); else { sansArgent(s); Object.assign(s, o); }
     const st = statut(l.expiration);
     toast(st.c === "x" ? "Sortie enregistrée — attention : ce lot est périmé !" : n ? "Sortie enregistrée." : "Sortie modifiée.");
+    if (depuisScan) apresOk = suite => { if (suite) ouvrirScan("sortie"); };
   });
-  pied(boutonsStd(n ? "" : "supprSortie"));
+  pied(depuisScan ? `<button type="button" data-act="annuler">Annuler</button><button type="submit" data-suite="1">Enregistrer et scanner le suivant</button><button type="submit" class="pri">Enregistrer</button>` : boutonsStd(n ? "" : "supprSortie"));
   dlgForm.dataset.id = s.id || "";
   const selA = $("#selArtS"), selL = $("#selLot");
   const remplirLots = (garder) => {
@@ -972,6 +1029,12 @@ function formSortie(s, preset) {
   selA.addEventListener("change", () => remplirLots());
   selL.addEventListener("change", total);
   remplirLots(s.lotId);
+  /* Prix de vente : repris de l'article, montant total calculé */
+  const el = dlgForm.elements;
+  const montant = () => { const z = $("#montantS"), p = lirePrix(el.prixVente.value), q = num(el.qte.value); z.hidden = !(aPrix(p) && q > 0); if (!z.hidden) z.textContent = T("Montant total : {m}", { m: fmtPrix(p * q) }); };
+  selA.addEventListener("change", () => { const ar = article(selA.value); if (ar && aPrix(ar.prixVente) && MOTIFS_PRIX.has(el.motif.value)) el.prixVente.value = ar.prixVente; montant(); });
+  el.motif.addEventListener("change", () => { const ar = article(selA.value); if (ar && aPrix(ar.prixVente) && MOTIFS_PRIX.has(el.motif.value) && !el.prixVente.value) el.prixVente.value = ar.prixVente; montant(); });
+  el.qte.addEventListener("input", montant); el.prixVente.addEventListener("input", montant); montant();
 }
 
 /* --- Équipement --- */
@@ -987,10 +1050,12 @@ function formEquip(e) {
   <label><span>Quantité</span><input name="quantite" type="number" min="1" step="1" value="${esc(e.quantite)}"></label>
   <label><span>Date d'achat</span><input name="dateAchat" type="date" value="${esc(e.dateAchat)}"></label>
   <label><span>Fournisseur</span><input name="fournisseur" value="${esc(e.fournisseur)}"></label>
-  <label><span>Prochaine maintenance</span><input name="maintenance" type="date" value="${esc(e.maintenance)}"></label></div>
+  <label><span>Prochaine maintenance</span><input name="maintenance" type="date" value="${esc(e.maintenance)}"></label>
+  ${champPrix("prixAchat", "Prix d'achat (par unité, {u})", e.prixAchat)}
+  ${champPrix("prixActe", "Prix d'un acte ou examen ({u})", e.prixActe)}</div>
   <label><span>Remarques</span><textarea name="notes" rows="2">${esc(e.notes)}</textarea></label>`, v => {
     if (!v.nom) return "Le nom est obligatoire.";
-    const o = { nom: v.nom, type: v.type, service: v.service, etat: v.etat, marque: v.marque, serie: v.serie, quantite: Math.max(1, Math.round(num(v.quantite)) || 1), dateAchat: v.dateAchat, fournisseur: v.fournisseur, maintenance: v.maintenance, notes: v.notes };
+    const o = { nom: v.nom, type: v.type, service: v.service, etat: v.etat, marque: v.marque, serie: v.serie, quantite: Math.max(1, Math.round(num(v.quantite)) || 1), dateAchat: v.dateAchat, fournisseur: v.fournisseur, maintenance: v.maintenance, notes: v.notes, prixAchat: lirePrix(v.prixAchat), prixActe: lirePrix(v.prixActe) };
     if (n) D.equipements.push({ id: uid(), ...o }); else { sansArgent(e); Object.assign(e, o); }
     toast(n ? "Équipement enregistré." : "Équipement modifié.");
   });
@@ -1007,14 +1072,16 @@ function formUtil(u, eqId) {
   <label><span>Équipement *</span><select name="equipementId" id="selEq">${D.equipements.map(e => `<option value="${e.id}"${e.id === u.equipementId ? " selected" : ""}>${esc(e.nom)} (${esc(T(e.service))})</option>`).join("")}</select></label>
   <div class="f2"><label><span>Date</span><input name="date" type="date" value="${esc(u.date)}"></label>
   <label><span>Nombre d'actes *</span><input name="actes" type="number" min="0" step="1" value="${esc(u.actes)}"></label>
-  <label><span>Patient / remarque</span><input name="patient" value="${esc(u.patient)}"></label></div>`, v => {
+  <label><span>Patient / remarque</span><input name="patient" value="${esc(u.patient)}"></label>
+  ${champPrix("prixActe", "Prix d'un acte ou examen ({u})", n && !aPrix(u.prixActe) ? (D.equipements.find(e => e.id === u.equipementId) || D.equipements[0] || {}).prixActe : u.prixActe)}</div>`, v => {
     if (num(v.actes) <= 0) return "Indiquez au moins 1 acte.";
-    const o = { equipementId: v.equipementId, date: v.date || aujourdhui(), actes: num(v.actes), patient: v.patient };
+    const o = { equipementId: v.equipementId, date: v.date || aujourdhui(), actes: num(v.actes), patient: v.patient, prixActe: lirePrix(v.prixActe) };
     if (n) D.utilisations.push({ id: uid(), ...o }); else { sansArgent(u); Object.assign(u, o); }
     toast("Actes enregistrés.");
   });
   pied(boutonsStd(n ? "" : "supprUtil"));
   dlgForm.dataset.id = u.id || "";
+  const sq = $("#selEq"); if (sq) sq.addEventListener("change", () => { const e = D.equipements.find(x => x.id === sq.value); if (e && aPrix(e.prixActe)) dlgForm.elements.prixActe.value = e.prixActe; });
 }
 
 function histEquip(e) {
@@ -1023,7 +1090,7 @@ function histEquip(e) {
   ouvrir(`<h3>${esc(e.nom)}</h3><p class="muted" style="margin-top:0"><span>${esc(e.type)}</span> · <span>${esc(e.service)}</span>${e.marque ? " · " + esc(e.marque) : ""}${e.serie ? " · S/N " + esc(e.serie) : ""}${e.maintenance ? " · " + esc(T("prochaine maintenance {d}", { d: fmtD(e.maintenance) })) : ""}</p>
   <div class="grid"><div class="card kpi p"><div class="v">${fmtN(b.actes)}</div><div class="l">actes réalisés</div></div><div class="card kpi"><div class="v">${fmtN(num(e.quantite) || 1)}</div><div class="l">quantité</div></div></div>
   <h3>Historique des actes</h3>
-  ${us.length ? `<div class="tw"><table><thead><tr><th>Date</th><th class="n">Actes</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td>${fmtD(u.date)}${u.patient ? `<div class="muted">${esc(u.patient)}</div>` : ""}</td><td class="n">${fmtN(num(u.actes))}</td><td class="acts"><button type="button" class="sm" data-act="editUtil" data-id="${u.id}">Modifier</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun acte enregistré.</p>`}`, () => true);
+  ${us.length ? `<div class="tw"><table><thead><tr><th>Date</th><th class="n">Actes</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td>${fmtD(u.date)}${u.patient ? `<div class="muted">${esc(u.patient)}</div>` : ""}</td><td class="n">${fmtN(num(u.actes))}${aPrix(u.prixActe) ? `<div class="muted">${esc(T("total {m}", { m: fmtPrix(u.prixActe * num(u.actes)) }))}</div>` : ""}</td><td class="acts"><button type="button" class="sm" data-act="editUtil" data-id="${u.id}">Modifier</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun acte enregistré.</p>`}`, () => true);
   pied(`<button type="button" data-act="utilEquip" data-id="${e.id}">+ Actes</button><button type="submit" class="pri">Fermer</button>`);
 }
 
@@ -1031,9 +1098,10 @@ function ficheArticle(a) {
   const ls = lotsDe(a.id).map(l => ({ l, a, reste: resteLot(l), s: statut(l.expiration) })).sort((x, y) => x.s.j - y.s.j);
   const b = bilanArticle(a);
   ouvrir(`<h3>${esc(a.nom)}</h3><p class="muted" style="margin-top:0"><span>${esc(a.categorie)}</span>${a.service ? ` · <span>${esc(a.service)}</span>` : ""}</p>
+  ${aPrix(a.prixAchat) || aPrix(a.prixVente) ? `<p class="muted">${esc(T("Prix actuels : achat {a}, vente {v}. Chaque entrée et sortie garde le prix du jour où elle a été faite.", { a: fmtPrix(a.prixAchat), v: fmtPrix(a.prixVente) }))}</p>` : ""}
   <div class="grid"><div class="card kpi"><div class="v">${fmtN(b.stock)}</div><div class="l">${esc(a.unite)} ${esc(T("en stock"))}</div></div><div class="card kpi"><div class="v">${fmtN(b.qEnt)}</div><div class="l">reçu au total</div></div><div class="card kpi p"><div class="v">${fmtN(b.qSor)}</div><div class="l">sorti au total</div></div></div>
   <h3>Lots</h3>${legende()}
-  ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.l.fabrication ? fmtD(x.l.fabrication) : "—"}</td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
+  ${ls.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Fabrication</th><th>Expiration</th><th class="n">Reçu</th><th class="n">Prix d'achat</th><th class="n">Reste</th></tr></thead><tbody>${ls.map(x => `<tr class="l${x.reste > 0 ? x.s.c : "n"}"><td>${esc(x.l.numero)}<div class="muted">${esc(T("reçu le {d}", { d: fmtD(x.l.dateEntree) }))}</div></td><td>${x.l.fabrication ? fmtD(x.l.fabrication) : "—"}</td><td>${x.reste > 0 ? pastille(x.s) : `<span class="pill n">Épuisé</span>`}<div class="muted">${fmtD(x.l.expiration)}</div></td><td class="n">${fmtN(num(x.l.qte))}</td><td class="n">${fmtPrix(x.l.prixAchat)}</td><td class="n">${fmtN(x.reste)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun lot reçu.</p>`}`, () => true);
   pied(`<button type="button" data-act="entreeArt" data-id="${a.id}">+ Entrée</button>${b.stock > 0 ? `<button type="button" data-act="sortieArt" data-id="${a.id}">− Sortie</button>` : ""}<button type="submit" class="pri">Fermer</button>`);
 }
 
@@ -1582,14 +1650,14 @@ function csv(lignes) {
 }
 function exporter(quoi) {
   const d = aujourdhui(); let L;
-  if (quoi === "articles") L = [["Article", "Code", "Catégorie", "Service", "Section", "Unité", "Stock", "Seuil", "Péremption la plus proche", "Remarques"],
-    ...D.articles.map(a => { const p = pireStatut(a.id); return [a.nom, a.code, a.categorie, a.service, a.section, a.unite, stockArticle(a.id), num(a.seuil), p ? p.t : "", a.notes]; })];
-  else if (quoi === "entrees") L = [["Date réception", "Article", "N° lot", "Date de fabrication", "Expiration", "Statut", "Quantité", "Reste", "Fournisseur", "Remarque"],
-    ...D.lots.map(l => { const a = article(l.articleId) || {}; return [l.dateEntree, a.nom, l.numero, l.fabrication, l.expiration, statut(l.expiration).t, num(l.qte), resteLot(l), l.fournisseur, l.note]; })];
-  else if (quoi === "sorties") L = [["Date", "Article", "N° lot", "Fabrication lot", "Expiration lot", "Quantité", "Motif", "Service", "Patient / bénéficiaire"],
+  if (quoi === "articles") L = [["Article", "Code", "Catégorie", "Service", "Section", "Unité", "Stock", "Seuil", "Péremption la plus proche", "Remarques", "Prix d'achat unitaire", "Prix de vente unitaire", "Monnaie"],
+    ...D.articles.map(a => { const p = pireStatut(a.id); return [a.nom, a.code, a.categorie, a.service, a.section, a.unite, stockArticle(a.id), num(a.seuil), p ? p.t : "", a.notes, aPrix(a.prixAchat) ? a.prixAchat : "", aPrix(a.prixVente) ? a.prixVente : "", devise()]; })];
+  else if (quoi === "entrees") L = [["Date réception", "Article", "N° lot", "Date de fabrication", "Expiration", "Statut", "Quantité", "Reste", "Fournisseur", "Type de fournisseur", "Téléphone", "Numéro WhatsApp", "Adresse e-mail", "Site web", "Fabricant", "Remarque", "Prix d'achat unitaire", "Montant", "Monnaie"],
+    ...D.lots.map(l => { const a = article(l.articleId) || {}, f = fournisseurParNom(l.fournisseur) || {}; return [l.dateEntree, a.nom, l.numero, l.fabrication, l.expiration, statut(l.expiration).t, num(l.qte), resteLot(l), l.fournisseur, f.type ? T(f.type) : "", f.tel, f.whatsapp, f.email, f.site, l.fabricant, l.note, aPrix(l.prixAchat) ? l.prixAchat : "", aPrix(l.prixAchat) ? Math.round(l.prixAchat * num(l.qte) * 100) / 100 : "", devise()]; })];
+  else if (quoi === "sorties") L = [["Date", "Article", "N° lot", "Fabrication lot", "Expiration lot", "Quantité", "Motif", "Service", "Patient / bénéficiaire", "Prix de vente unitaire", "Montant", "Monnaie"],
     ...D.sorties.map(s => { const a = article(s.articleId) || {}, l = lot(s.lotId) || {}; return [s.date, a.nom, l.numero, l.fabrication, l.expiration, num(s.qte), MOTIFS[s.motif] || s.motif, s.service, s.beneficiaire]; })];
-  else if (quoi === "equipements") L = [["Nom", "Type", "Service", "État", "Marque/modèle", "N° série", "Quantité", "Date achat", "Actes", "Prochaine maintenance"],
-    ...D.equipements.map(e => { const b = bilanEquip(e); return [e.nom, e.type, e.service, e.etat, e.marque, e.serie, num(e.quantite), e.dateAchat, b.actes, e.maintenance]; })];
+  else if (quoi === "equipements") L = [["Nom", "Type", "Service", "État", "Marque/modèle", "N° série", "Quantité", "Date achat", "Actes", "Prochaine maintenance", "Prix d'achat unitaire", "Prix d'un acte", "Monnaie"],
+    ...D.equipements.map(e => { const b = bilanEquip(e); return [e.nom, e.type, e.service, e.etat, e.marque, e.serie, num(e.quantite), e.dateAchat, b.actes, e.maintenance, aPrix(e.prixAchat) ? e.prixAchat : "", aPrix(e.prixActe) ? e.prixActe : "", devise()]; })];
   if (!L) return;
   const traduits = new Set([...CATEGORIES, ...SERVICES, ...TYPES_EQ, ...ETATS, ...Object.values(MOTIFS)]);
   L = L.map((ligne, i) => ligne.map(c => i === 0 || (typeof c === "string" && traduits.has(c)) ? T(c) : c));
@@ -1846,6 +1914,7 @@ document.addEventListener("click", ev => {
   if (ACTIONS_ADMIN.has(act) && !estAdmin()) return toast("Réservé à un administrateur de l'établissement.");
   if (actions[act]) { ev.preventDefault(); actions[act](); }
   else if (actionsPartage[act]) { ev.preventDefault(); actionsPartage[act](id); }
+  else if (actionsScan[act]) { ev.preventDefault(); actionsScan[act](id); }
 });
 document.addEventListener("input", ev => {
   const f = ev.target.dataset?.f; if (!f) return;
@@ -1907,6 +1976,7 @@ document.addEventListener("submit", ev => {
   r.clinique = String(f.get("clinique") || "").trim() || CLINIQUE_DEFAUT;
   r.joursRouge = Math.max(1, Math.round(num(f.get("joursRouge"))) || 30);
   r.joursOrange = Math.max(r.joursRouge + 1, Math.round(num(f.get("joursOrange"))) || 90);
+  if (f.has("devise")) r.devise = String(f.get("devise") || "").trim().toUpperCase().slice(0, 6) || "USD";
   sauver(); rendre(); toast("Réglages enregistrés.");
 });
 { const fl = $("#fichierLogo"); if (fl) fl.addEventListener("change", ev => chargerLogo(ev.target.files && ev.target.files[0])); }
@@ -2280,7 +2350,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */
@@ -2292,7 +2362,7 @@ const ACTIONS_LECTURE = new Set(["ptSync", "ptQuitter", "ptCopier", "ptRejoindre
    téléphones, la modification la plus récente l'emporte ; les entrées et sorties
    de stock sont des lignes séparées, elles s'additionnent. */
 const URL_PARTAGE = ABO.partage || (/^https:\/\//.test(ABO.site || "") ? ABO.site.replace(/\/+$/, "") + "/api/partage" : "");
-const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs"];
+const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs"];
 const REGLAGES_LOCAUX = ["derniereSauvegarde", "paiementEnCours", "telMomo"];
 const ID_OK = /^[\w.-]{1,80}$/;
 const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -2546,6 +2616,359 @@ const actionsPartage = {
   },
 };
 const ACTIONS_ADMIN = new Set(["ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
+
+/* ------------------------------------------------------------------ */
+/* Fournisseurs : fiche avec type et coordonnées (partagée)            */
+/* ------------------------------------------------------------------ */
+const TYPES_FOURN = ["Pharmacie", "Dépôt pharmaceutique", "Fabricant / laboratoire", "Établissement de santé", "Centrale d'achat", "Programme, ONG ou don", "Autre"];
+const memeNom = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+const fournisseurParNom = nom => nom ? (D.fournisseurs || []).find(f => memeNom(f.nom, nom)) || null : null;
+function nomsFournisseurs() {
+  const m = new Map();
+  for (const f of D.fournisseurs || []) if (f.nom) m.set(f.nom.trim().toLowerCase(), f.nom.trim());
+  for (const l of D.lots) if (l.fournisseur && !m.has(l.fournisseur.trim().toLowerCase())) m.set(l.fournisseur.trim().toLowerCase(), l.fournisseur.trim());
+  return [...m.values()].sort((a, b) => a.localeCompare(b, "fr"));
+}
+const lienSite = s => { s = String(s || "").trim(); return !s ? "" : /^https?:\/\//i.test(s) ? s : "https://" + s; };
+const chiffresTel = s => String(s || "").replace(/[^\d]/g, "");
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CHAMPS_CONTACT = ["tel", "whatsapp", "site", "email", "adresse"];
+function liensContact(f) {
+  if (!f) return "";
+  const l = [];
+  if (f.tel) l.push(`<a href="tel:${esc(f.tel.replace(/[^\d+]/g, ""))}">📞 ${esc(f.tel)}</a>`);
+  if (f.whatsapp && chiffresTel(f.whatsapp)) l.push(`<a href="https://wa.me/${chiffresTel(f.whatsapp)}" target="_blank" rel="noopener">💬 ${esc(f.whatsapp)}</a>`);
+  if (f.email) l.push(`<a href="mailto:${esc(f.email)}">✉️ ${esc(f.email)}</a>`);
+  if (f.site) l.push(`<a href="${esc(lienSite(f.site))}" target="_blank" rel="noopener">🌐 ${esc(f.site)}</a>`);
+  if (f.adresse) l.push(`<span>📍 ${esc(f.adresse)}</span>`);
+  return l.length ? `<div class="contacts">${l.join("")}</div>` : "";
+}
+/* Champs de coordonnées (formulaire fournisseur et entrée de stock) */
+const champsContact = (f, prefixe = "") => `<div class="f2">
+  <label><span>Téléphone</span><input name="${prefixe}tel" type="tel" inputmode="tel" value="${esc(f.tel)}" placeholder="+243…"></label>
+  <label><span>Numéro WhatsApp</span><input name="${prefixe}whatsapp" type="tel" inputmode="tel" value="${esc(f.whatsapp)}" placeholder="+243…"></label>
+  <label><span>Adresse e-mail</span><input name="${prefixe}email" type="email" inputmode="email" value="${esc(f.email)}" placeholder="nom@exemple.com"></label>
+  <label><span>Site web</span><input name="${prefixe}site" type="url" inputmode="url" value="${esc(f.site)}" placeholder="www.exemple.com"></label>
+  <label><span>Adresse (ville, quartier)</span><input name="${prefixe}adresse" value="${esc(f.adresse)}"></label></div>`;
+function verifierContact(v, prefixe = "") {
+  const e = v[prefixe + "email"];
+  if (e && !EMAIL_OK.test(e)) return "L'adresse e-mail du fournisseur n'est pas valide.";
+}
+/* Crée ou met à jour la fiche d'un fournisseur (renvoie la fiche) */
+function enregistrerFournisseur(nom, champs, ancien) {
+  nom = String(nom || "").trim(); if (!nom) return null;
+  D.fournisseurs = D.fournisseurs || [];
+  let f = ancien || fournisseurParNom(nom);
+  if (!f) { f = { id: uid(), nom }; D.fournisseurs.push(f); }
+  const avant = f.nom;
+  f.nom = nom;
+  for (const k of ["type", ...CHAMPS_CONTACT]) if (champs[k] !== undefined) f[k] = champs[k];
+  /* Nom changé : les entrées déjà enregistrées suivent */
+  if (avant && avant !== nom) for (const l of D.lots) if (memeNom(l.fournisseur, avant)) l.fournisseur = nom;
+  return f;
+}
+function formFournisseur(f, retour) {
+  const n = !f; f = f || { type: "" };
+  ouvrir(`<h3>${n ? "Nouveau fournisseur" : "Modifier le fournisseur"}</h3>${zoneErr}
+  <p class="muted" style="margin-top:0">Pharmacie, dépôt pharmaceutique, fabricant ou établissement d'où viennent les produits.</p>
+  <div class="f2"><label><span>Nom du fournisseur *</span><input name="nom" required value="${esc(f.nom)}"></label>
+  <label><span>Type de fournisseur</span><select name="type"><option value="">— choisir —</option>${opts(TYPES_FOURN, f.type)}</select></label></div>
+  ${champsContact(f)}
+  <label><span>Remarques</span><textarea name="notes" rows="2">${esc(f.notes)}</textarea></label>`, v => {
+    if (!v.nom) return "Le nom du fournisseur est obligatoire.";
+    const autre = fournisseurParNom(v.nom); if (autre && autre !== f && !n) return "Un fournisseur porte déjà ce nom.";
+    if (n && autre) return "Un fournisseur porte déjà ce nom.";
+    const err = verifierContact(v); if (err) return err;
+    enregistrerFournisseur(v.nom, { type: v.type, tel: v.tel, whatsapp: v.whatsapp, site: v.site, email: v.email, adresse: v.adresse }, n ? null : f);
+    const fi = fournisseurParNom(v.nom); if (fi) fi.notes = v.notes;
+    toast(n ? "Fournisseur ajouté." : "Fournisseur modifié.");
+    if (retour) apresOk = () => listeFournisseurs();
+  });
+  const nl = n ? 0 : D.lots.filter(l => memeNom(l.fournisseur, f.nom)).length;
+  pied(`${!n && !nl ? `<button type="button" class="dan" data-act="supprFourn" style="margin-right:auto">Supprimer</button>` : ""}<button type="button" data-act="${retour ? "listeFourn" : "annuler"}">Annuler</button><button type="submit" class="pri">Enregistrer</button>`);
+  dlgForm.dataset.id = f.id || "";
+}
+function listeFournisseurs() {
+  /* Les fournisseurs écrits dans d'anciennes entrées reçoivent une fiche */
+  for (const nom of nomsFournisseurs()) if (!fournisseurParNom(nom)) enregistrerFournisseur(nom, {});
+  const fs = (D.fournisseurs || []).slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  ouvrir(`<h3>Fournisseurs</h3>
+  <p class="muted" style="margin-top:0">Pharmacies, dépôts pharmaceutiques, fabricants et établissements d'où viennent vos produits, avec leurs coordonnées.</p>
+  ${fs.length ? `<div class="tw"><table class="stack"><thead><tr><th>Fournisseur</th><th>Coordonnées</th><th class="n">Entrées</th><th></th></tr></thead><tbody>${fs.map(f => `<tr><td><b class="notr">${esc(f.nom)}</b>${f.type ? `<div class="muted">${esc(T(f.type))}</div>` : ""}</td><td>${liensContact(f) || `<span class="muted">—</span>`}</td><td class="n">${D.lots.filter(l => memeNom(l.fournisseur, f.nom)).length}</td><td class="acts"><button type="button" class="sm" data-act="editFourn" data-id="${f.id}">Modifier</button></td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="card empty">Aucun fournisseur pour l'instant.</div>`}`, () => true);
+  dlg.classList.add("large");
+  pied(`<button type="button" data-act="nouveauFourn">+ Nouveau fournisseur</button><button type="submit" class="pri">Fermer</button>`);
+  dlgForm.dataset.id = "";
+  if (D.fournisseurs && D.fournisseurs.length !== fs.length) sauver();
+}
+
+/* ------------------------------------------------------------------ */
+/* Scanner : codes-barres, QR codes et DataMatrix par la caméra         */
+/* Lecteur intégré du navigateur (BarcodeDetector) s'il existe, sinon   */
+/* ZXing (zxing.min.js). Tout se passe sur le téléphone, sans internet. */
+/* ------------------------------------------------------------------ */
+/* Clé de comparaison : un même produit peut être lu en EAN-13, UPC-A ou GTIN-14 (zéros en tête) */
+function cleCode(c) {
+  const s = String(c || "").trim();
+  if (!s) return "";
+  return /^\d{6,14}$/.test(s) ? s.replace(/^0+/, "") || "0" : s.toUpperCase();
+}
+/* Lecture des codes GS1 des boîtes de médicaments : GTIN (01), lot (10), expiration (17),
+   fabrication (11), série (21). Formats : brut (DataMatrix), entre parenthèses, ou lien GS1 (QR). */
+function analyserGS1(brut) {
+  let s = String(brut || "").trim();
+  if (!s) return null;
+  const r = {}, date = v => {
+    if (!/^\d{6}$/.test(v)) return "";
+    const a = 2000 + +v.slice(0, 2), m = +v.slice(2, 4); let j = +v.slice(4, 6);
+    if (m < 1 || m > 12) return "";
+    if (!j) j = new Date(Date.UTC(a, m, 0)).getUTCDate();
+    return `${a}-${String(m).padStart(2, "0")}-${String(j).padStart(2, "0")}`;
+  };
+  const poser = (ai, v) => {
+    v = String(v || "").trim(); if (!v) return;
+    if (ai === "01" || ai === "02") { if (/^\d{14}$/.test(v)) r.gtin = v; }
+    else if (ai === "10") r.lot = v.slice(0, 20);
+    else if (ai === "17") { const d = date(v); if (d) r.exp = d; }
+    else if (ai === "11") { const d = date(v); if (d) r.fab = d; }
+    else if (ai === "21") r.serie = v.slice(0, 20);
+  };
+  /* Lien GS1 (QR code) : https://…/01/<GTIN>/10/<lot>?17=AAMMJJ */
+  const u = /^https?:\/\/[^/?#]+([^?#]*)(?:\?([^#]*))?/i.exec(s);
+  if (u) {
+    const p = u[1].split("/").filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+    const i = p.indexOf("01"); if (i < 0 || !/^\d{14}$/.test(p[i + 1] || "")) return null;
+    for (let k = i; k + 1 < p.length; k += 2) poser(p[k], p[k + 1]);
+    for (const kv of (u[2] || "").split("&")) { const [k, v] = kv.split("="); if (/^\d{2}$/.test(k || "")) try { poser(k, decodeURIComponent(v || "")); } catch (e) { } }
+    return r.gtin ? r : null;
+  }
+  /* Forme lisible : (01)03600000000017(17)270630(10)AB12 */
+  if (/^\(\d{2,4}\)/.test(s)) {
+    for (const m of s.matchAll(/\((\d{2,4})\)([^(]*)/g)) poser(m[1], m[2]);
+    return r.gtin || r.lot ? r : null;
+  }
+  /* Forme brute : préfixe de symbologie (]d2, ]Q3, ]C1, ]e0) et séparateurs GS (caractère 29) */
+  const avecPrefixe = /^\][A-Za-z]\d/.test(s) || s.charCodeAt(0) === 29;
+  s = s.replace(/^\][A-Za-z]\d/, "").replace(/^\x1d+/, "");
+  if (!/^0[12]\d{14}/.test(s) || (!avecPrefixe && s.length < 16 && !s.includes("\x1d"))) return null;
+  if (!avecPrefixe && s.length === 14) return null;
+  let i = 0;
+  while (i < s.length) {
+    if (s[i] === "\x1d") { i++; continue; }
+    const p2 = s.substr(i, 2);
+    let lai = 2, fixe = 0;
+    const F2 = { "00": 18, "01": 14, "02": 14, "03": 14, "04": 16, "20": 2 };
+    if (F2[p2]) fixe = F2[p2];
+    else if (/^1[1-9]$/.test(p2)) fixe = 6;
+    else if (/^(10|21|22|30|37|9\d)$/.test(p2)) fixe = 0;
+    else if (/^3[1-6]$/.test(p2)) { lai = 4; fixe = 6; }
+    else if (p2 === "41") { lai = 3; fixe = 13; }
+    else if (/^(23|24|25|40|42|71)$/.test(p2)) lai = 3;
+    else if (s.substr(i, 4) === "7003") { lai = 4; fixe = 10; }
+    else if (/^(70|72|80|81|82)$/.test(p2)) lai = 4;
+    else break;
+    const ai = s.substr(i, lai); i += lai;
+    let v;
+    if (fixe) { v = s.substr(i, fixe); i += fixe; }
+    else { const g = s.indexOf("\x1d", i); v = g < 0 ? s.slice(i) : s.slice(i, g); i = g < 0 ? s.length : g + 1; }
+    poser(ai, v);
+  }
+  return r.gtin ? r : null;
+}
+function infoCode(t) {
+  t = String(t || "").replace(/[\r\n]+/g, "").trim();
+  const g = analyserGS1(t);
+  return { brut: t, g: g || {}, code: g && g.gtin ? g.gtin : t.replace(/\x1d/g, "").slice(0, 120) };
+}
+function articleParCode(code) {
+  const k = cleCode(code); if (!k) return null;
+  return D.articles.find(a => cleCode(a.code) === k || (a.codes || []).some(c => cleCode(c) === k)) || null;
+}
+function ajouterCode(a, code) {
+  if (!a || !code) return;
+  sansArgent(a);
+  if (!a.code) a.code = code;
+  else if (cleCode(a.code) !== cleCode(code) && !(a.codes || []).some(c => cleCode(c) === cleCode(code))) a.codes = [...(a.codes || []), code];
+}
+
+const FORMATS_SCAN = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "code_93", "itf", "codabar", "qr_code", "data_matrix"];
+const TITRES_SCAN = { entree: "📷 Scanner une entrée", sortie: "📷 Scanner une sortie", chercher: "📷 Scanner un article", code: "📷 Scanner le code de l'article" };
+const dlgScan = $("#dlgScan");
+let scan = null, scanMem = {}, scanInconnu = null;
+/* Retour à chaque scan : clic + voyant vert si réussi, son grave + voyant rouge sinon, et vibration courte */
+function son(ok) {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    const c = son.c || (son.c = new C()); if (c.state === "suspended") c.resume();
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+    o.type = "square"; o.frequency.value = ok ? 2200 : 180;
+    g.gain.setValueAtTime(ok ? 0.25 : 0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + (ok ? 0.035 : 0.35));
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + (ok ? 0.04 : 0.36));
+  } catch (e) { }
+}
+function voyant(etat, msg) {
+  const l = $("#scanLampe"), v = dlgScan && dlgScan.querySelector(".scanVue");
+  if (l) { l.className = "lampe " + (etat || ""); l.title = etat === "ok" ? T("Code lu") : etat === "ko" ? T("Code non lu") : ""; }
+  if (v) v.dataset.etat = etat || "";
+  if (msg) etatScan(msg);
+  if (etat) { son(etat === "ok"); try { if (navigator.vibrate) navigator.vibrate(etat === "ok" ? 60 : [90, 60, 90]); } catch (e) { } }
+}
+/* Décodage d'une image (luminance) avec ZXing ; sert aussi aux tests */
+function decoderZXing(Z, lecteur, lum, w, h) {
+  try { return lecteur.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.RGBLuminanceSource(lum, w, h)))).getText(); }
+  catch (e) { return null; } finally { try { lecteur.reset(); } catch (e) { } }
+}
+function lecteurZXing() {
+  const Z = window.ZXing; if (!Z || !Z.MultiFormatReader) return null;
+  const F = Z.BarcodeFormat, h = new Map();
+  h.set(Z.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.CODE_93, F.ITF, F.CODABAR, F.QR_CODE, F.DATA_MATRIX]);
+  h.set(Z.DecodeHintType.TRY_HARDER, true);
+  const r = new Z.MultiFormatReader(); r.setHints(h);
+  return { Z, r };
+}
+async function lecteurCodes() {
+  if ("BarcodeDetector" in window) {
+    try {
+      const sup = await window.BarcodeDetector.getSupportedFormats();
+      const f = FORMATS_SCAN.filter(x => sup.includes(x));
+      if (f.length) { const d = new window.BarcodeDetector({ formats: f }); return async v => { const r = await d.detect(v); return r && r[0] ? r[0].rawValue : null; }; }
+    } catch (e) { }
+  }
+  const zx = lecteurZXing(); if (!zx) return null;
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+  return async v => {
+    const w0 = v.videoWidth, h0 = v.videoHeight; if (!w0 || !h0 || !cx) return null;
+    const k = Math.min(1, 900 / Math.max(w0, h0)), w = cv.width = Math.round(w0 * k), h = cv.height = Math.round(h0 * k);
+    cx.drawImage(v, 0, 0, w, h);
+    const px = cx.getImageData(0, 0, w, h).data, lum = new Uint8ClampedArray(w * h);
+    for (let i = 0, j = 0; i < lum.length; i++, j += 4) lum[i] = (px[j] * 77 + px[j + 1] * 150 + px[j + 2] * 29) >> 8;
+    return decoderZXing(zx.Z, zx.r, lum, w, h);
+  };
+}
+function etatScan(msg) { const e = $("#scanEtat"); if (e) e.textContent = T(msg); }
+async function demarrerCamera() {
+  const s = scan;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return voyant("ko", "Caméra indisponible ici. Tapez le code ci-dessous.");
+  let flux;
+  try { flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); }
+  catch (e) { if (scan !== s) return; return voyant("ko", e && e.name === "NotAllowedError" ? "La caméra est refusée. Autorisez-la dans le navigateur, ou tapez le code ci-dessous." : "Caméra indisponible ici. Tapez le code ci-dessous."); }
+  if (scan !== s) { flux.getTracks().forEach(t => t.stop()); return; }
+  s.flux = flux;
+  const v = $("#scanVideo"); v.srcObject = flux; v.muted = true; v.setAttribute("playsinline", "");
+  try { await v.play(); } catch (e) { }
+  try { const tr = flux.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.torch) $("#scanTorche").hidden = false; } catch (e) { }
+  s.lire = await lecteurCodes();
+  if (scan !== s) return;
+  if (!s.lire) return voyant("ko", "Lecture automatique indisponible ici. Tapez le code ci-dessous.");
+  etatScan("Montrez le code-barres ou le QR code à la caméra.");
+  boucleScan(s);
+}
+function boucleScan(s) {
+  if (!s.debut) s.debut = Date.now();
+  s.minuteur = setTimeout(async () => {
+    if (scan !== s) return;
+    let t = null; try { t = await s.lire($("#scanVideo")); } catch (e) { }
+    if (scan !== s) return;
+    if (t) return codeLu(t);
+    /* Rien lu depuis 10 secondes : voyant rouge et conseil, puis on continue */
+    if (Date.now() - s.debut > 10000) { s.debut = Date.now(); voyant("ko", "Code pas encore lu : rapprochez la boîte, évitez les reflets, ou tapez le code."); setTimeout(() => { if (scan === s) voyant(""); }, 1500); }
+    boucleScan(s);
+  }, 200);
+}
+function fermerScan() {
+  const s = scan; scan = null;
+  if (s) { clearTimeout(s.minuteur); if (s.flux) s.flux.getTracks().forEach(t => t.stop()); }
+  const v = $("#scanVideo"); if (v) v.srcObject = null;
+  if (dlgScan && dlgScan.open) dlgScan.close();
+}
+function ouvrirScan(mode) {
+  if (!dlgScan) return;
+  fermerScan();
+  if (mode !== "code" && dlg.open) fermer();
+  scan = { mode };
+  dlgScan.innerHTML = `<div class="scanTete"><span id="scanLampe" class="lampe" aria-hidden="true"></span><b>${esc(T(TITRES_SCAN[mode] || TITRES_SCAN.entree))}</b><button type="button" class="sm" data-act="scanFermer">${esc(T("Fermer"))}</button></div>
+  <div class="scanVue"><video id="scanVideo" playsinline muted></video><div class="scanCadre"></div></div>
+  <p id="scanEtat" class="muted" role="status">${esc(T("Ouverture de la caméra…"))}</p>
+  <button type="button" id="scanTorche" class="sm" data-act="scanTorche" hidden>🔦 ${esc(T("Lampe"))}</button>
+  <div class="bar" style="margin-top:8px"><input id="scanSaisie" class="grow" autocomplete="off" enterkeyhint="done" placeholder="${esc(T("Ou tapez le code (chiffres sous le code-barres)"))}" aria-label="${esc(T("Code du produit"))}"><button type="button" class="pri" data-act="scanValider">${esc(T("Valider"))}</button></div>
+  <p class="muted" style="font-size:.85em;margin-bottom:0">${esc(T("Un lecteur de codes-barres USB ou Bluetooth marche aussi : il écrit le code dans ce champ."))}</p>`;
+  dlgScan.showModal();
+  demarrerCamera();
+}
+function codeLu(brut) {
+  const t = String(brut || "").trim(), s = scan;
+  if (!t || !infoCode(t).code) return voyant("ko", "Code non valable. Recommencez ou tapez le code.");
+  if (!s || s.lu) return;
+  s.lu = true; clearTimeout(s.minuteur);
+  voyant("ok", "Code lu ✓");
+  /* Le voyant vert reste visible un instant, puis la fiche s'ouvre */
+  setTimeout(() => { if (scan !== s) return; fermerScan(); traiterCode(t, s.mode); }, 450);
+}
+function traiterCode(t, mode) {
+  const ic = infoCode(t), a = articleParCode(ic.code);
+  if (!ic.code) return;
+  if (mode === "code") {
+    const inp = dlgForm.elements.code;
+    if (inp) { inp.value = ic.code; inp.dispatchEvent(new Event("input", { bubbles: true })); }
+    return toast(T("Code lu : {c}", { c: ic.code }));
+  }
+  if (!a) return dlgInconnu(ic, mode);
+  if (mode === "chercher") return ficheArticle(a);
+  if (mode === "sortie") return sortieScannee(a, ic);
+  return entreeScannee(a, ic);
+}
+function entreeScannee(a, ic) {
+  const g = ic.g || {};
+  formEntree(null, a.id, Object.assign({}, scanMem, { numero: g.lot || "", expiration: g.exp || "", fabrication: g.fab || "", lu: !!(g.lot || g.exp) }), true);
+}
+function sortieScannee(a, ic) {
+  if (stockArticle(a.id) <= 0) { ouvrirScan("sortie"); return voyant("ko", T("Plus de stock pour « {a} ».", { a: a.nom })); }
+  const g = ic.g || {};
+  const l = g.lot ? lotsDe(a.id).find(x => memeNom(x.numero, g.lot) && resteLot(x) > 0) : null;
+  formSortie(null, { articleId: a.id, lotId: l ? l.id : undefined }, true);
+}
+function dlgInconnu(ic, mode) {
+  scanInconnu = { ic, mode };
+  const arts = D.articles.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  ouvrir(`<h3>Produit inconnu</h3>${zoneErr}
+  <p>${esc(T("Aucun article n'a ce code :"))} <b class="notr">${esc(ic.code)}</b></p>
+  ${ic.g && (ic.g.lot || ic.g.exp) ? `<p class="muted">${esc(T("Lu sur la boîte : lot {l}, expiration {d}.", { l: ic.g.lot || "—", d: ic.g.exp ? fmtD(ic.g.exp) : "—" }))}</p>` : ""}
+  ${mode === "sortie" ? `<p class="info">${esc(T("Pour une sortie, le produit doit déjà être en stock. Faites d'abord son entrée."))}</p>` : ""}
+  <p class="muted">${esc(T("Créez un nouvel article avec ce code, ou ajoutez ce code à un article qui existe déjà (même médicament, autre boîte ou autre fabricant)."))}</p>
+  ${arts.length ? `<label><span>Article existant</span><select name="articleId"><option value="">— choisir —</option>${arts.map(a => `<option value="${a.id}">${esc(a.nom)}</option>`).join("")}</select></label>` : ""}`, v => {
+    if (!v.articleId) return "Choisissez l'article.";
+    const a = article(v.articleId); ajouterCode(a, ic.code);
+    toast(T("Code ajouté à « {a} ».", { a: a.nom }));
+    apresOk = () => mode === "chercher" ? ficheArticle(a) : mode === "sortie" ? sortieScannee(a, ic) : entreeScannee(a, ic);
+  });
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" data-act="scanNouvelArticle">+ Nouvel article avec ce code</button>${arts.length ? `<button type="submit" class="pri">Ajouter le code</button>` : ""}`);
+}
+
+const actionsScan = {
+  scanEntree: () => ouvrirScan("entree"),
+  scanSortie: () => ouvrirScan("sortie"),
+  scanArticle: () => ouvrirScan("chercher"),
+  scanCode: () => ouvrirScan("code"),
+  scanFermer: () => fermerScan(),
+  scanValider: () => { const i = $("#scanSaisie"); if (i && i.value.trim()) codeLu(i.value); else { voyant("ko", "Tapez d'abord le code."); if (i) i.focus(); } },
+  scanTorche: async () => { try { const tr = scan.flux.getVideoTracks()[0]; scan.torche = !scan.torche; await tr.applyConstraints({ advanced: [{ torch: scan.torche }] }); } catch (e) { } },
+  scanNouvelArticle: () => {
+    const s = scanInconnu; if (!s) return;
+    formArticle(null, { code: s.ic.code, ensuite: a => s.mode === "chercher" ? ficheArticle(a) : entreeScannee(a, s.ic) });
+  },
+  listeFourn: () => listeFournisseurs(),
+  nouveauFourn: () => formFournisseur(null, true),
+  editFourn: id => formFournisseur((D.fournisseurs || []).find(f => f.id === id), true),
+  supprFourn: () => {
+    const f = (D.fournisseurs || []).find(x => x.id === dlgForm.dataset.id); if (!f) return;
+    confirmer(T("Supprimer le fournisseur « {f} » ?", { f: f.nom }), () => { D.fournisseurs = D.fournisseurs.filter(x => x !== f); toast("Fournisseur supprimé."); apresOk = () => listeFournisseurs(); return true; });
+  },
+};
+if (dlgScan) {
+  dlgScan.addEventListener("close", () => { if (scan) fermerScan(); });
+  dlgScan.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "scanSaisie") { e.preventDefault(); actionsScan.scanValider(); } });
+}
+window.__stockScan = { analyserGS1, cleCode, infoCode, decoderZXing, lecteurZXing };
 
 /* Démarrage */
 { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h)) onglet = h; }
