@@ -16,7 +16,7 @@ const POLICE = { hi: "'Noto Sans Devanagari','Liberation Sans',sans-serif", zh: 
 // Les émojis des boutons sont retirés des guides PDF et Word : ils y pèsent lourd (images en couleur).
 const sansEmoji = s => String(s).replace(/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]\uFE0F?|\uFE0F|\u200D) ?/gu, "");
 const esc = s => sansEmoji(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const NOM = "Stock Clinique";
+const NOM = "APSA Clinique";
 // En-tête de chaque guide : logo officiel APSA, puis coordonnées de l'association (abonnement.js), puis nom de l'application
 const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "logo-apsa-complet.png")).toString("base64");
 const SITES = [ABO.site, ABO.siteProchain].filter(Boolean).map(u => u.replace(/^https:\/\//, ""));
@@ -39,6 +39,8 @@ const L = {
 };
 // Libellés des langues ajoutées (traduction par IA, à faire relire)
 for (const [k] of LANGUES) if (!L[k]) L[k] = JSON.parse(fs.readFileSync(path.join(__dirname, "libelles", k + ".json"), "utf8"));
+// Mot « Sommaire » dans chaque langue (liste des parties en début de guide)
+const SOMMAIRE = {"fr": "Sommaire", "en": "Contents", "es": "Índice", "pt": "Índice", "de": "Inhalt", "it": "Sommario", "ht": "Sa ki ladan", "id": "Daftar isi", "sw": "Yaliyomo", "ln": "Biloko ezali na kati", "lua": "Bidi munda", "kg": "Bima ya kele na kati", "rw": "Ibirimo", "bm": "Kɔnɔnafɛnw", "wo": "Li ci biir", "ha": "Abubuwan ciki", "yo": "Àwọn àkóónú", "ig": "Ihe dị n'ime", "ff": "Ko woni e nder", "tw": "Nea ɛwɔ mu", "hi": "विषय-सूची", "zh": "目录", "ar": "المحتويات", "ja": "目次", "ko": "목차", "vi": "Mục lục", "th": "สารบัญ", "bn": "সূচিপত্র", "ur": "فہرست"};
 const nb = n => String(n).replace(".", ",");
 const parMois = f => Math.round(f.prix / Math.round(f.jours / 30.5) * 100) / 100;
 const argent = n => (n % 1 ? n.toFixed(2) : String(n));
@@ -53,21 +55,23 @@ for (const [k, n] of LANGUES) {
   const g = G[k]; if (!g) throw new Error("guide absent : " + k);
   const html = `<!DOCTYPE html><html lang="${k}"${RTL.has(k) ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><title>${esc(NOM)} — ${esc(g.titre)}</title><style>
 body{font-family:${POLICE[k] || "'Liberation Sans',Arial,sans-serif"};font-size:12pt;line-height:1.5}
+h1,h2{font-family:${POLICE[k] || "'Liberation Sans',Arial,sans-serif"}}
 h1.cl{color:#0057b8;text-align:center;font-size:20pt;border-bottom:3pt solid #f7d618;padding-bottom:6pt;margin-bottom:2pt}
 .bande{height:4pt;background:#ce1021;margin:0 0 10pt}
 h1{font-size:16pt;color:#0057b8}h2{font-size:12.5pt;color:#003d82;margin:14pt 0 4pt}li{margin:4pt 0}
 body[dir=rtl],html[dir=rtl] body{direction:rtl}html[dir=rtl] th,html[dir=rtl] td{text-align:right}
 table{border-collapse:collapse;width:100%;margin:6pt 0 4pt}th,td{border:1px solid #9bb7d9;padding:4pt 6pt;text-align:left}th{background:#e8f2ff}
-.credit{text-align:center;color:#444;font-size:9.5pt}.logo{text-align:center;margin:0 0 2pt}.contacts{text-align:center;color:#13325b;font-size:10pt;margin:0 0 8pt}.sous{font-size:13pt;color:#13325b}</style></head><body>
-<p class="logo"><img src="${LOGO}" width="250" height="96" alt="APSA"></p>
-<p class="contacts">${contacts(k).map(esc).join("<br>")}</p>
+.credit{text-align:center;color:#444;font-size:9.5pt}.logo{text-align:center;margin:0 0 2pt}.contacts{text-align:center;color:#13325b;font-size:10pt;margin:0 0 8pt}.sous{font-size:13pt;color:#13325b}.som p{margin:1pt 0 1pt 12pt;font-size:11pt}</style></head><body>
+<p class="logo" align="center"><img src="${LOGO}" width="250" height="96" alt="APSA"></p>
+<p class="contacts" align="center">${contacts(k).map(esc).join("<br>")}</p>
 <h1 class="cl">${esc(NOM)}<br><span class="sous">${esc(tr("Guide d'utilisation", k))}</span></h1><div class="bande"></div>
 <h1>${esc(g.titre)} (${esc(n)})</h1><p class="credit">${esc(L[k][7])}</p><p>${esc(g.intro)}</p>
+<h2>${esc(SOMMAIRE[k] || "Sommaire")}</h2><div class="som">${g.sections.map(s => `<p>${esc(s.t)}</p>`).join("")}</div>
 ${tableau(k)}
 ${g.sections.map(s => `<h2>${esc(s.t)}</h2><ol>${s.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol>`).join("")}
 </body></html>`;
   fs.writeFileSync(path.join(__dirname, `GUIDE-UTILISATION-${k}.html`), html);
-  md += `\n---\n\n<a id="${k}"></a>\n## ${g.titre} (${n})\n\n${contacts(k).join(" · ")}\n\n${L[k][7]}\n\n${g.intro}\n${tableau(k, true)}` + g.sections.map(s => `\n### ${s.t}\n\n${s.e.map((e, j) => `${j + 1}. ${e}`).join("\n")}\n`).join("");
+  md += `\n---\n\n<a id="${k}"></a>\n## ${g.titre} (${n})\n\n${contacts(k).join(" · ")}\n\n${L[k][7]}\n\n${g.intro}\n\n### ${SOMMAIRE[k] || "Sommaire"}\n\n${g.sections.map(s => `- ${s.t}`).join("\n")}\n${tableau(k, true)}` + g.sections.map(s => `\n### ${s.t}\n\n${s.e.map((e, j) => `${j + 1}. ${e}`).join("\n")}\n`).join("");
 }
 fs.writeFileSync(path.join(__dirname, "GUIDE-UTILISATION.md"), md);
 console.log("ok", LANGUES.length);
