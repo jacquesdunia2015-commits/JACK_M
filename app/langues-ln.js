@@ -1,4 +1,4 @@
-/* Lingala (lingála) pour Stock Clinique RDC.
+/* Lingala (lingála) pour APSA Clinique.
  * Clé : le texte français. Les textes absents ici restent en français,
  * comme on le parle souvent dans les cliniques (lot, stock, péremption…).
  * À faire relire par un locuteur de Kinshasa avant la vente.

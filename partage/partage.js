@@ -1,4 +1,4 @@
-/* Partage des données de Stock Clinique entre les appareils d'un même établissement.
+/* Partage des données de APSA Clinique entre les appareils d'un même établissement.
  *
  *   POST …/api/partage/sync   {salle, auth, creer?, depuis, appareil, changes:[{k, t, del, v}]}
  *   POST …/api/partage/suppr  {salle, auth}   efface tout l'espace (changement de code)

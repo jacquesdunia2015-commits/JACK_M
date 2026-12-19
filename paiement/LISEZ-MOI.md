@@ -17,7 +17,7 @@ Ne jamais écrire une clé dans ce dépôt, qui est public.
 
 | Nom du secret | Contenu |
 |---|---|
-| `CLE_PRIVEE_JWK` | Le contenu du fichier de clé privée fournisseur de Stock Clinique (signe les codes d'activation) |
+| `CLE_PRIVEE_JWK` | Le contenu du fichier de clé privée fournisseur de APSA Clinique (signe les codes d'activation) |
 | `FLEXPAY_MARCHAND`, `FLEXPAY_JETON` | Code marchand et jeton remis par FlexPaie |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Clés Stripe ; adresse des avis : `https://<site>/apsa/api/stripe`, événement `checkout.session.completed` |
 | `JETON_ADMIN` | Un mot de passe long (24 caractères ou plus) pour ouvrir la page de gestion `/apsa/gestion.html` : demandes d'adhésion, demandes de documents et ventes |

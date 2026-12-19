@@ -1,10 +1,10 @@
-/* Guide simple de Stock Clinique RDC, en 29 langues : pas à pas, phrases courtes, pour tous les utilisateurs.
+/* Guide simple de APSA Clinique, en 29 langues : pas à pas, phrases courtes, pour tous les utilisateurs.
    Même contenu pour l'onglet « Guide » de l'application et pour les fichiers GUIDE-UTILISATION (Word, PDF).
    Les mots entre « » (ou “ ”) sont les boutons de l'application, dans la langue choisie. Relecture par des locuteurs natifs conseillée (les langues ajoutées depuis le kinyarwanda sont traduites par IA). */
 window.STOCK_GUIDE = {
  "fr": {
   "titre": "Guide simple",
-  "intro": "Ce guide explique pas à pas comment utiliser Stock Clinique RDC. Lisez une partie à la fois et faites les étapes dans l'ordre. Les mots entre « » sont écrits sur les boutons à toucher.",
+  "intro": "Ce guide explique pas à pas comment utiliser APSA Clinique. Lisez une partie à la fois et faites les étapes dans l'ordre. Les mots entre « » sont écrits sur les boutons à toucher.",
   "sections": [
    {
     "t": "1. Les mots à connaître",
@@ -50,7 +50,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Ouvrir, partager et installer l'application",
     "e": [
-     "Sur un ordinateur, le plus simple : ouvrez le fichier StockClinique-RDC.html par un double-clic. Il s'ouvre dans votre navigateur (Chrome, Edge, Firefox ou Safari) et marche sans internet.",
+     "Sur un ordinateur, le plus simple : ouvrez le fichier APSA-Clinique.html par un double-clic. Il s'ouvre dans votre navigateur (Chrome, Edge, Firefox ou Safari) et marche sans internet.",
      "Pour donner l'application à quelqu'un : envoyez ce fichier par WhatsApp ou par mail. La personne l'enregistre sur son ordinateur, puis l'ouvre par un double-clic.",
      "Sur un téléphone, ouvrez plutôt le lien de l'application reçu par WhatsApp ou par mail, puis installez-la comme ci-dessous.",
      "Chaque appareil garde ses propres données. Pour les passer sur un autre appareil, utilisez la sauvegarde (voir plus bas).",
@@ -256,7 +256,7 @@ window.STOCK_GUIDE = {
  },
  "en": {
   "titre": "Simple guide",
-  "intro": "This guide explains, step by step, how to use Stock Clinique RDC. Read one part at a time and do the steps in order. The words in “ ” are written on the buttons you tap.",
+  "intro": "This guide explains, step by step, how to use APSA Clinique. Read one part at a time and do the steps in order. The words in “ ” are written on the buttons you tap.",
   "sections": [
    {
     "t": "1. Words to know",
@@ -302,7 +302,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Open, share and install the app",
     "e": [
-     "On a computer, the easiest way: double-click the file StockClinique-RDC.html. It opens in your browser (Chrome, Edge, Firefox or Safari) and works without internet.",
+     "On a computer, the easiest way: double-click the file APSA-Clinique.html. It opens in your browser (Chrome, Edge, Firefox or Safari) and works without internet.",
      "To give the app to someone: send this file by WhatsApp or by email. The person saves it on their computer, then double-clicks it.",
      "On a phone, open the app's link received by WhatsApp or email instead, then install it as shown below.",
      "Each device keeps its own data. To move it to another device, use the backup (see below).",
@@ -508,7 +508,7 @@ window.STOCK_GUIDE = {
  },
  "sw": {
   "titre": "Mwongozo rahisi",
-  "intro": "Mwongozo huu unaeleza hatua kwa hatua jinsi ya kutumia Stock Clinique RDC. Soma sehemu moja kwa wakati, na fanya hatua kwa mpangilio. Maneno yaliyo ndani ya « » yameandikwa kwenye vitufe vya kugusa.",
+  "intro": "Mwongozo huu unaeleza hatua kwa hatua jinsi ya kutumia APSA Clinique. Soma sehemu moja kwa wakati, na fanya hatua kwa mpangilio. Maneno yaliyo ndani ya « » yameandikwa kwenye vitufe vya kugusa.",
   "sections": [
    {
     "t": "1. Maneno ya kujua",
@@ -554,7 +554,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Kufungua, kushiriki na kusakinisha programu",
     "e": [
-     "Kwenye kompyuta, njia rahisi: bofya mara mbili faili StockClinique-RDC.html. Inafunguka kwenye kivinjari chako (Chrome, Edge, Firefox au Safari) na inafanya kazi bila intaneti.",
+     "Kwenye kompyuta, njia rahisi: bofya mara mbili faili APSA-Clinique.html. Inafunguka kwenye kivinjari chako (Chrome, Edge, Firefox au Safari) na inafanya kazi bila intaneti.",
      "Kumpa mtu programu: tuma faili hii kwa WhatsApp au kwa barua pepe. Mtu huyo anaihifadhi kwenye kompyuta yake, kisha anaibofya mara mbili.",
      "Kwenye simu, fungua badala yake kiungo cha programu ulichopokea kwa WhatsApp au barua pepe, kisha isakinishe kama hapa chini.",
      "Kila kifaa kinahifadhi data zake. Kuzihamisha kwenye kifaa kingine, tumia nakala ya akiba (tazama hapa chini).",
@@ -760,7 +760,7 @@ window.STOCK_GUIDE = {
  },
  "ln": {
   "titre": "Guide ya pete",
-  "intro": "Guide oyo elakisi, etape na etape, ndenge ya kosalela Stock Clinique RDC. Tanga eteni moko na moko, mpe salá ba etape na molongo. Maloba oyo ezali na kati ya « » ekomami na ba bouton oyo okofina.",
+  "intro": "Guide oyo elakisi, etape na etape, ndenge ya kosalela APSA Clinique. Tanga eteni moko na moko, mpe salá ba etape na molongo. Maloba oyo ezali na kati ya « » ekomami na ba bouton oyo okofina.",
   "sections": [
    {
     "t": "1. Maloba ya koyeba",
@@ -806,7 +806,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Kofungola, kokabola mpe ko-installer application",
     "e": [
-     "Na ordinateur, nzela ya pete: kanga mbala mibale (double-clic) na fichier StockClinique-RDC.html. Ekofungwama na navigateur na yo (Chrome, Edge, Firefox to Safari) mpe ekosala ata internet ezali te.",
+     "Na ordinateur, nzela ya pete: kanga mbala mibale (double-clic) na fichier APSA-Clinique.html. Ekofungwama na navigateur na yo (Chrome, Edge, Firefox to Safari) mpe ekosala ata internet ezali te.",
      "Mpo na kopesa moto application: tinda fichier oyo na WhatsApp to na mail. Moto yango abomba yango na ordinateur na ye, sima afungola yango na double-clic.",
      "Na telefone, fungola nde lien ya application oyo ozwi na WhatsApp to na mail, sima tia yango ndenge ezali awa na nse.",
      "Esaleli moko na moko ebombaka ba données na yango. Mpo na kotinda yango na esaleli mosusu, salela sauvegarde (tala na nse).",
@@ -1012,7 +1012,7 @@ window.STOCK_GUIDE = {
  },
  "lua": {
   "titre": "Mukanda wa dilonga wa bupele",
-  "intro": "Mukanda eu udi uleja tshitupa ne tshitupa mua kuenza mudimu ne Stock Clinique RDC. Badilayi tshitupa tshimue tshimue, ne enzayi malu ku malu. Miaku idi munda mua « » mmifunda pa ma bouton anudi nulenga.",
+  "intro": "Mukanda eu udi uleja tshitupa ne tshitupa mua kuenza mudimu ne APSA Clinique. Badilayi tshitupa tshimue tshimue, ne enzayi malu ku malu. Miaku idi munda mua « » mmifunda pa ma bouton anudi nulenga.",
   "sections": [
    {
     "t": "1. Miaku ya kumanya",
@@ -1058,7 +1058,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Kubulula, kupesha ne kubika application",
     "e": [
-     "Mu ordinateur, njila mupepele: lengayi misangu ibidi (double-clic) pa fichier StockClinique-RDC.html. Udi ubuluka mu navigateur webe (Chrome, Edge, Firefox anyi Safari) ne wenza mudimu kakuyi internet.",
+     "Mu ordinateur, njila mupepele: lengayi misangu ibidi (double-clic) pa fichier APSA-Clinique.html. Udi ubuluka mu navigateur webe (Chrome, Edge, Firefox anyi Safari) ne wenza mudimu kakuyi internet.",
      "Bua kupesha muntu application: tumayi fichier eu ku WhatsApp anyi ku mail. Muntu au udi ulama mu ordinateur wende, pashishe ubulula ne double-clic.",
      "Mu telefone, bululayi lien wa application uudi muangate ku WhatsApp anyi ku mail, pashishe bikayi application bu mudibi apa muinshi.",
      "Tshiamu tshionso tshidi tshilama ma données atshi. Bua kuatuma mu tshiamu tshikuabu, enzayi mudimu ne sauvegarde (tangilayi muinshi).",
@@ -1264,7 +1264,7 @@ window.STOCK_GUIDE = {
  },
  "kg": {
   "titre": "Nzila ya pete ya kusadila",
-  "intro": "Mukanda yai ke monisa, kitini na kitini, mutindu ya kusadila Stock Clinique RDC. Tanga kitini mosi na mosi, mpi sala ba etape na ndonga. Bangogo yina kele na kati ya « » me sonamaka na ba bouton yina nge ke simba.",
+  "intro": "Mukanda yai ke monisa, kitini na kitini, mutindu ya kusadila APSA Clinique. Tanga kitini mosi na mosi, mpi sala ba etape na ndonga. Bangogo yina kele na kati ya « » me sonamaka na ba bouton yina nge ke simba.",
   "sections": [
    {
     "t": "1. Bangogo ya kuzaba",
@@ -1310,7 +1310,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Kuzibula, kukabula mpi kutula application",
     "e": [
-     "Na ordinateur, nzila ya pete: simba mbala zole (double-clic) na fichier StockClinique-RDC.html. Yo ke zibuka na navigateur na nge (Chrome, Edge, Firefox to Safari) mpi yo ke sala ata internet kele ve.",
+     "Na ordinateur, nzila ya pete: simba mbala zole (double-clic) na fichier APSA-Clinique.html. Yo ke zibuka na navigateur na nge (Chrome, Edge, Firefox to Safari) mpi yo ke sala ata internet kele ve.",
      "Sambu na kupesa muntu application: tinda fichier yai na WhatsApp to na mail. Muntu yina ke bumba yo na ordinateur na yandi, na nima ke zibula yo na double-clic.",
      "Na telefone, zibula nde lien ya application yina nge me baka na WhatsApp to na mail, na nima tula yo bonso yo kele awa na nsi.",
      "Konso kima ke bumbaka ba données na yo. Sambu na kunata yo na kima ya nkaka, sadila sauvegarde (tala na nsi).",
@@ -1516,7 +1516,7 @@ window.STOCK_GUIDE = {
  },
  "es": {
   "titre": "Guía sencilla",
-  "intro": "Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte cada vez y haga los pasos en orden. Las palabras entre « » están escritas en los botones que debe tocar.",
+  "intro": "Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada vez y haga los pasos en orden. Las palabras entre « » están escritas en los botones que debe tocar.",
   "sections": [
    {
     "t": "1. Palabras que hay que conocer",
@@ -1562,7 +1562,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Abrir, compartir e instalar la aplicación",
     "e": [
-     "En un ordenador, lo más fácil: haga doble clic en el archivo StockClinique-RDC.html. Se abre en su navegador (Chrome, Edge, Firefox o Safari) y funciona sin internet.",
+     "En un ordenador, lo más fácil: haga doble clic en el archivo APSA-Clinique.html. Se abre en su navegador (Chrome, Edge, Firefox o Safari) y funciona sin internet.",
      "Para dar la aplicación a alguien: envíe este archivo por WhatsApp o por correo. La persona lo guarda en su ordenador y lo abre con doble clic.",
      "En un teléfono, abra mejor el enlace de la aplicación recibido por WhatsApp o por correo y luego instálela como se indica abajo.",
      "Cada aparato guarda sus propios datos. Para pasarlos a otro aparato, use la copia de seguridad (ver más abajo).",
@@ -1768,7 +1768,7 @@ window.STOCK_GUIDE = {
  },
  "hi": {
   "titre": "आसान गाइड",
-  "intro": "यह गाइड कदम-दर-कदम बताती है कि Stock Clinique RDC का उपयोग कैसे करें। एक बार में एक भाग पढ़ें और कदम क्रम से करें। “ ” के अंदर लिखे शब्द उन बटनों पर लिखे हैं जिन्हें आप दबाते हैं।",
+  "intro": "यह गाइड कदम-दर-कदम बताती है कि APSA Clinique का उपयोग कैसे करें। एक बार में एक भाग पढ़ें और कदम क्रम से करें। “ ” के अंदर लिखे शब्द उन बटनों पर लिखे हैं जिन्हें आप दबाते हैं।",
   "sections": [
    {
     "t": "1. जानने लायक शब्द",
@@ -1814,7 +1814,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. ऐप खोलें, भेजें और इंस्टॉल करें",
     "e": [
-     "कंप्यूटर पर सबसे आसान तरीका: फ़ाइल StockClinique-RDC.html पर दो बार क्लिक करें। यह आपके ब्राउज़र (Chrome, Edge, Firefox या Safari) में खुलती है और बिना इंटरनेट के चलती है।",
+     "कंप्यूटर पर सबसे आसान तरीका: फ़ाइल APSA-Clinique.html पर दो बार क्लिक करें। यह आपके ब्राउज़र (Chrome, Edge, Firefox या Safari) में खुलती है और बिना इंटरनेट के चलती है।",
      "किसी को ऐप देने के लिए: यह फ़ाइल WhatsApp या ईमेल से भेजें। वह व्यक्ति इसे अपने कंप्यूटर में सहेजता है, फिर दो बार क्लिक करके खोलता है।",
      "फ़ोन पर, WhatsApp या ईमेल से मिला ऐप का लिंक खोलें, फिर नीचे बताए अनुसार उसे इंस्टॉल करें।",
      "हर उपकरण अपना डेटा खुद रखता है। उसे दूसरे उपकरण पर ले जाने के लिए बैकअप का उपयोग करें (नीचे देखें)।",
@@ -2020,7 +2020,7 @@ window.STOCK_GUIDE = {
  },
  "zh": {
   "titre": "简明使用指南",
-  "intro": "本指南一步一步说明如何使用 Stock Clinique RDC。每次读一部分，并按顺序操作。“ ”里的字就是您要点的按钮上的字。",
+  "intro": "本指南一步一步说明如何使用 APSA Clinique。每次读一部分，并按顺序操作。“ ”里的字就是您要点的按钮上的字。",
   "sections": [
    {
     "t": "1. 需要知道的词",
@@ -2066,7 +2066,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. 打开、分享和安装应用",
     "e": [
-     "在电脑上，最简单的方法：双击文件 StockClinique-RDC.html。它会在浏览器（Chrome、Edge、Firefox 或 Safari）中打开，没有网络也能使用。",
+     "在电脑上，最简单的方法：双击文件 APSA-Clinique.html。它会在浏览器（Chrome、Edge、Firefox 或 Safari）中打开，没有网络也能使用。",
      "把应用给别人：通过 WhatsApp 或电子邮件发送这个文件。对方把它保存到电脑上，然后双击打开。",
      "在手机上，请打开通过 WhatsApp 或电子邮件收到的应用链接，然后按下面的方法安装。",
      "每台设备保存自己的数据。要把数据转到另一台设备，请使用备份（见下文）。",
@@ -2272,7 +2272,7 @@ window.STOCK_GUIDE = {
  },
  "bm": {
   "titre": "Ɲɛfɔli nɔgɔman",
-  "intro": "Ɲɛfɔli nin bɛ a jira cogo min na ka Stock Clinique RDC baara, sen o sen. Yɔrɔ kelen kelen kalan, ka baaraw kɛ u tugun ɲɔgɔn na. Kumaden minnu bɛ « » kɔnɔ, olu sɛbɛnnen bɛ butɔn minnu digi la.",
+  "intro": "Ɲɛfɔli nin bɛ a jira cogo min na ka APSA Clinique baara, sen o sen. Yɔrɔ kelen kelen kalan, ka baaraw kɛ u tugun ɲɔgɔn na. Kumaden minnu bɛ « » kɔnɔ, olu sɛbɛnnen bɛ butɔn minnu digi la.",
   "sections": [
    {
     "t": "1. Kumaden minnu ka kan ka dɔn",
@@ -2318,7 +2318,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Application dayɛlɛli, a ci mɔgɔ ma ani a bilali",
     "e": [
-     "Ordinatɛri kan, sira nɔgɔman: fichier StockClinique-RDC.html digi siɲɛ fila (double-clic). A bɛ dayɛlɛ i ka navigateur kɔnɔ (Chrome, Edge, Firefox walima Safari) ani a bɛ baara kɛ hali internet tɛ yen.",
+     "Ordinatɛri kan, sira nɔgɔman: fichier APSA-Clinique.html digi siɲɛ fila (double-clic). A bɛ dayɛlɛ i ka navigateur kɔnɔ (Chrome, Edge, Firefox walima Safari) ani a bɛ baara kɛ hali internet tɛ yen.",
      "Ka application di mɔgɔ ma: nin fichier ci WhatsApp walima mail fɛ. O mɔgɔ b'a mara a ka ordinatɛri kan, o kɔ k'a dayɛlɛ ni double-clic ye.",
      "Telefɔni kan, application lien min sɔrɔla WhatsApp walima mail fɛ, o dayɛlɛ, o kɔ k'a bila i n'a fɔ a bɛ cogo min na duguma.",
      "Minɛn kelen kelen bɛɛ b'a yɛrɛ ka données mara. Ka u ta ka taa minɛn wɛrɛ kan, sauvegarde kɛ (a filɛ duguma).",
@@ -2524,7 +2524,7 @@ window.STOCK_GUIDE = {
  },
  "wo": {
   "titre": "Guide bu yomb",
-  "intro": "Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo Stock Clinique RDC. Jàngal benn pàcc ci benn yoon, te def jëf yi ci seen toftaloo. Baat yi nekk ci biir « » ñoo bind ci bouton yi ngay bës.",
+  "intro": "Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo APSA Clinique. Jàngal benn pàcc ci benn yoon, te def jëf yi ci seen toftaloo. Baat yi nekk ci biir « » ñoo bind ci bouton yi ngay bës.",
   "sections": [
    {
     "t": "1. Baat yi war a xam",
@@ -2570,7 +2570,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Ubbi, yónnee te teg application bi",
     "e": [
-     "Ci ordinatëer, yoon wi gën a yomb: bësal ñaari yoon (double-clic) ci fichier StockClinique-RDC.html. Dafay ubbiku ci sa navigateur (Chrome, Edge, Firefox walla Safari) te dafay dox doonte amul internet.",
+     "Ci ordinatëer, yoon wi gën a yomb: bësal ñaari yoon (double-clic) ci fichier APSA-Clinique.html. Dafay ubbiku ci sa navigateur (Chrome, Edge, Firefox walla Safari) te dafay dox doonte amul internet.",
      "Ngir jox kenn application bi: yónneel fichier bii ci WhatsApp walla ci mail. Nit ki dina ko denc ci ordinatëeram, ba noppi ubbi ko ak double-clic.",
      "Ci telefon, ubbil lien bu application bi nga jot ci WhatsApp walla ci mail, ba noppi teg ko ni mu nekke ci suuf.",
      "Bépp jumtukaay dafay denc ay données yu ko moom. Ngir yóbbu leen ci beneen jumtukaay, jëfandikoo sauvegarde (xoolal ci suuf).",
@@ -2776,7 +2776,7 @@ window.STOCK_GUIDE = {
  },
  "rw": {
   "titre": "Imfashanyigisho yoroshye",
-  "intro": "Iyi mfashanyigisho isobanura intambwe ku yindi uko wakoresha Stock Clinique RDC. Soma igice kimwe icyarimwe kandi ukore intambwe ukurikije uko zikurikirana. Amagambo ari hagati ya « » yanditse kuri buto zo gukanda. (Ubusemuzi bwakozwe na AI, buzasubirwamo n'abavuga Ikinyarwanda.)",
+  "intro": "Iyi mfashanyigisho isobanura intambwe ku yindi uko wakoresha APSA Clinique. Soma igice kimwe icyarimwe kandi ukore intambwe ukurikije uko zikurikirana. Amagambo ari hagati ya « » yanditse kuri buto zo gukanda. (Ubusemuzi bwakozwe na AI, buzasubirwamo n'abavuga Ikinyarwanda.)",
   "sections": [
    {
     "t": "1. Amagambo yo kumenya",
@@ -2822,7 +2822,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Gufungura, gusangiza no gushyiraho porogaramu",
     "e": [
-     "Kuri mudasobwa, inzira yoroshye: fungura dosiye StockClinique-RDC.html ukanze kabiri. Ifungukira muri mushakisha yawe (Chrome, Edge, Firefox cyangwa Safari) kandi ikora nta interineti.",
+     "Kuri mudasobwa, inzira yoroshye: fungura dosiye APSA-Clinique.html ukanze kabiri. Ifungukira muri mushakisha yawe (Chrome, Edge, Firefox cyangwa Safari) kandi ikora nta interineti.",
      "Guha undi muntu porogaramu: ohereza iyo dosiye kuri WhatsApp cyangwa kuri imeyili. Uwo muntu ayibika kuri mudasobwa ye, hanyuma akayifungura akanze kabiri.",
      "Kuri telefoni, fungura ahubwo umurongo (lien) wa porogaramu wakiriye kuri WhatsApp cyangwa kuri imeyili, hanyuma uyishyireho nk'uko bisobanuwe hepfo.",
      "Buri gikoresho kibika amakuru yacyo. Kugira ngo uyimurire ku kindi gikoresho, koresha kopi y'amakuru (reba hepfo).",
@@ -3028,7 +3028,7 @@ window.STOCK_GUIDE = {
  },
  "ar": {
   "titre": "دليل مبسّط",
-  "intro": "يشرح هذا الدليل خطوة بخطوة كيفية استخدام Stock Clinique RDC. اقرأ جزءًا واحدًا في كل مرة ونفّذ الخطوات بالترتيب. الكلمات الموجودة بين « » مكتوبة على الأزرار التي تلمسها. (ترجمة بالذكاء الاصطناعي، يجب أن يراجعها متحدثون أصليون.)",
+  "intro": "يشرح هذا الدليل خطوة بخطوة كيفية استخدام APSA Clinique. اقرأ جزءًا واحدًا في كل مرة ونفّذ الخطوات بالترتيب. الكلمات الموجودة بين « » مكتوبة على الأزرار التي تلمسها. (ترجمة بالذكاء الاصطناعي، يجب أن يراجعها متحدثون أصليون.)",
   "sections": [
    {
     "t": "1. كلمات يجب معرفتها",
@@ -3074,7 +3074,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. فتح التطبيق ومشاركته وتثبيته",
     "e": [
-     "على الكمبيوتر، الأسهل: افتح الملف StockClinique-RDC.html بنقرة مزدوجة. يُفتح في متصفحك (Chrome أو Edge أو Firefox أو Safari) ويعمل بدون إنترنت.",
+     "على الكمبيوتر، الأسهل: افتح الملف APSA-Clinique.html بنقرة مزدوجة. يُفتح في متصفحك (Chrome أو Edge أو Firefox أو Safari) ويعمل بدون إنترنت.",
      "لإعطاء التطبيق لشخص آخر: أرسل هذا الملف عبر WhatsApp أو بالبريد الإلكتروني. يحفظه الشخص على الكمبيوتر، ثم يفتحه بنقرة مزدوجة.",
      "على الهاتف، افتح بدلًا من ذلك رابط التطبيق الذي وصلك عبر WhatsApp أو بالبريد الإلكتروني، ثم ثبّته كما هو موضح أدناه.",
      "كل جهاز يحتفظ ببياناته الخاصة. لنقلها إلى جهاز آخر، استخدم النسخة الاحتياطية (انظر أدناه).",
@@ -3280,7 +3280,7 @@ window.STOCK_GUIDE = {
  },
  "pt": {
   "titre": "Guia simples",
-  "intro": "Este guia explica passo a passo como usar o Stock Clinique RDC. Leia uma parte de cada vez e faça os passos na ordem. As palavras entre “ ” estão escritas nos botões que você deve tocar. (Tradução feita por IA, a ser revisada por falantes nativos.)",
+  "intro": "Este guia explica passo a passo como usar o APSA Clinique. Leia uma parte de cada vez e faça os passos na ordem. As palavras entre “ ” estão escritas nos botões que você deve tocar. (Tradução feita por IA, a ser revisada por falantes nativos.)",
   "sections": [
    {
     "t": "1. As palavras que você precisa saber",
@@ -3326,7 +3326,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Abrir, compartilhar e instalar o aplicativo",
     "e": [
-     "No computador, o mais simples: abra o arquivo StockClinique-RDC.html com um clique duplo. Ele abre no seu navegador (Chrome, Edge, Firefox ou Safari) e funciona sem internet.",
+     "No computador, o mais simples: abra o arquivo APSA-Clinique.html com um clique duplo. Ele abre no seu navegador (Chrome, Edge, Firefox ou Safari) e funciona sem internet.",
      "Para dar o aplicativo a alguém: envie esse arquivo pelo WhatsApp ou por e-mail. A pessoa salva o arquivo no computador e depois o abre com um clique duplo.",
      "No telefone, abra de preferência o link do aplicativo recebido pelo WhatsApp ou por e-mail e depois instale-o como explicado abaixo.",
      "Cada aparelho guarda seus próprios dados. Para passá-los para outro aparelho, use a cópia de segurança (veja mais abaixo).",
@@ -3532,7 +3532,7 @@ window.STOCK_GUIDE = {
  },
  "de": {
   "titre": "Einfache Anleitung",
-  "intro": "Diese Anleitung erklärt Schritt für Schritt, wie Sie Stock Clinique RDC benutzen. Lesen Sie immer nur einen Teil und machen Sie die Schritte der Reihe nach. Die Wörter in „ “ stehen auf den Tasten, die Sie antippen. (KI-Übersetzung, muss noch von Muttersprachlern geprüft werden.)",
+  "intro": "Diese Anleitung erklärt Schritt für Schritt, wie Sie APSA Clinique benutzen. Lesen Sie immer nur einen Teil und machen Sie die Schritte der Reihe nach. Die Wörter in „ “ stehen auf den Tasten, die Sie antippen. (KI-Übersetzung, muss noch von Muttersprachlern geprüft werden.)",
   "sections": [
    {
     "t": "1. Wichtige Wörter",
@@ -3578,7 +3578,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Die App öffnen, teilen und installieren",
     "e": [
-     "Am Computer ist es am einfachsten: Öffnen Sie die Datei StockClinique-RDC.html mit einem Doppelklick. Sie öffnet sich in Ihrem Browser (Chrome, Edge, Firefox oder Safari) und funktioniert ohne Internet.",
+     "Am Computer ist es am einfachsten: Öffnen Sie die Datei APSA-Clinique.html mit einem Doppelklick. Sie öffnet sich in Ihrem Browser (Chrome, Edge, Firefox oder Safari) und funktioniert ohne Internet.",
      "Um die App jemandem zu geben: Senden Sie diese Datei per WhatsApp oder per E-Mail. Die Person speichert sie auf ihrem Computer und öffnet sie dann mit einem Doppelklick.",
      "Auf einem Handy öffnen Sie besser den Link zur App, den Sie per WhatsApp oder E-Mail bekommen haben, und installieren sie dann wie unten beschrieben.",
      "Jedes Gerät hat seine eigenen Daten. Um sie auf ein anderes Gerät zu bringen, nutzen Sie die Sicherung (siehe unten).",
@@ -3784,7 +3784,7 @@ window.STOCK_GUIDE = {
  },
  "it": {
   "titre": "Guida semplice",
-  "intro": "Questa guida spiega passo dopo passo come usare Stock Clinique RDC. Leggete una parte alla volta e fate i passaggi nell'ordine. Le parole tra « » sono scritte sui pulsanti da toccare. (Traduzione fatta dall'IA, da rivedere da persone di madrelingua.)",
+  "intro": "Questa guida spiega passo dopo passo come usare APSA Clinique. Leggete una parte alla volta e fate i passaggi nell'ordine. Le parole tra « » sono scritte sui pulsanti da toccare. (Traduzione fatta dall'IA, da rivedere da persone di madrelingua.)",
   "sections": [
    {
     "t": "1. Le parole da conoscere",
@@ -3830,7 +3830,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Aprire, condividere e installare l'applicazione",
     "e": [
-     "Su un computer, la cosa più semplice: aprite il file StockClinique-RDC.html con un doppio clic. Si apre nel vostro browser (Chrome, Edge, Firefox o Safari) e funziona senza internet.",
+     "Su un computer, la cosa più semplice: aprite il file APSA-Clinique.html con un doppio clic. Si apre nel vostro browser (Chrome, Edge, Firefox o Safari) e funziona senza internet.",
      "Per dare l'applicazione a qualcuno: inviate questo file tramite WhatsApp o per e-mail. La persona lo salva sul suo computer, poi lo apre con un doppio clic.",
      "Su un telefono, aprite invece il link dell'applicazione ricevuto tramite WhatsApp o per e-mail, poi installatela come qui sotto.",
      "Ogni dispositivo conserva i propri dati. Per passarli su un altro dispositivo, usate il backup (vedi più avanti).",
@@ -4036,7 +4036,7 @@ window.STOCK_GUIDE = {
  },
  "ha": {
   "titre": "Jagora mai sauƙi",
-  "intro": "Wannan jagora yana bayyana mataki-mataki yadda ake amfani da Stock Clinique RDC. Ku karanta sashe ɗaya a lokaci guda kuma ku bi matakan a jere. Kalmomin da ke cikin “ ” an rubuta su a kan maɓallan da ake taɓawa. (Fassarar AI ce, sai masu magana da harshen sun duba ta.)",
+  "intro": "Wannan jagora yana bayyana mataki-mataki yadda ake amfani da APSA Clinique. Ku karanta sashe ɗaya a lokaci guda kuma ku bi matakan a jere. Kalmomin da ke cikin “ ” an rubuta su a kan maɓallan da ake taɓawa. (Fassarar AI ce, sai masu magana da harshen sun duba ta.)",
   "sections": [
    {
     "t": "1. Kalmomin da ya kamata ku sani",
@@ -4082,7 +4082,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Buɗe, raba da shigar da manhajar",
     "e": [
-     "A kwamfuta, hanya mafi sauƙi: buɗe fayil ɗin StockClinique-RDC.html ta danna shi sau biyu. Zai buɗe a burauzarku (Chrome, Edge, Firefox ko Safari) kuma yana aiki ba tare da intanet ba.",
+     "A kwamfuta, hanya mafi sauƙi: buɗe fayil ɗin APSA-Clinique.html ta danna shi sau biyu. Zai buɗe a burauzarku (Chrome, Edge, Firefox ko Safari) kuma yana aiki ba tare da intanet ba.",
      "Don ba wani manhajar: aika wannan fayil ta WhatsApp ko imel. Mutumin zai ajiye shi a kwamfuta, sannan ya buɗe shi ta danna sau biyu.",
      "A waya kuwa, ku buɗe hanyar haɗin manhajar da kuka karɓa ta WhatsApp ko imel, sannan ku shigar da ita kamar yadda ke ƙasa.",
      "Kowace na'ura tana riƙe da bayananta. Don mayar da su zuwa wata na'ura, yi amfani da kwafin ajiya (duba ƙasa).",
@@ -4288,7 +4288,7 @@ window.STOCK_GUIDE = {
  },
  "yo": {
   "titre": "Ìtọ́sọ́nà tó rọrùn",
-  "intro": "Ìtọ́sọ́nà yìí ń ṣàlàyé ní ìgbésẹ̀-ìgbésẹ̀ bí a ṣe ń lo Stock Clinique RDC. Ẹ ka apá kan lẹ́ẹ̀kan, kí ẹ sì ṣe àwọn ìgbésẹ̀ náà ní ṣísẹ̀-n-tẹ̀lé. Àwọn ọ̀rọ̀ tó wà láàrin “ ” ni a kọ sórí bọ́tìnnì tí ẹ ó fọwọ́ kàn. (Ìtumọ̀ yìí jẹ́ ti AI, àwọn tí èdè Yorùbá jẹ́ èdè abínibí wọn ní láti ṣàyẹ̀wò rẹ̀.)",
+  "intro": "Ìtọ́sọ́nà yìí ń ṣàlàyé ní ìgbésẹ̀-ìgbésẹ̀ bí a ṣe ń lo APSA Clinique. Ẹ ka apá kan lẹ́ẹ̀kan, kí ẹ sì ṣe àwọn ìgbésẹ̀ náà ní ṣísẹ̀-n-tẹ̀lé. Àwọn ọ̀rọ̀ tó wà láàrin “ ” ni a kọ sórí bọ́tìnnì tí ẹ ó fọwọ́ kàn. (Ìtumọ̀ yìí jẹ́ ti AI, àwọn tí èdè Yorùbá jẹ́ èdè abínibí wọn ní láti ṣàyẹ̀wò rẹ̀.)",
   "sections": [
    {
     "t": "1. Àwọn ọ̀rọ̀ tí ẹ gbọ́dọ̀ mọ̀",
@@ -4334,7 +4334,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Ṣíṣí, pínpín àti fífi áàpù sórí ẹ̀rọ",
     "e": [
-     "Lórí kọ̀ǹpútà, ọ̀nà tó rọrùn jù: ẹ ṣí fáìlì StockClinique-RDC.html nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì. Yóò ṣí nínú aṣàwákiri yín (Chrome, Edge, Firefox tàbí Safari), yóò sì ṣiṣẹ́ láìsí ayélujára.",
+     "Lórí kọ̀ǹpútà, ọ̀nà tó rọrùn jù: ẹ ṣí fáìlì APSA-Clinique.html nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì. Yóò ṣí nínú aṣàwákiri yín (Chrome, Edge, Firefox tàbí Safari), yóò sì ṣiṣẹ́ láìsí ayélujára.",
      "Láti fún ẹnìkan ní áàpù: ẹ fi fáìlì yìí ránṣẹ́ lórí WhatsApp tàbí e-mail. Ẹni náà yóò fi pamọ́ sórí kọ̀ǹpútà rẹ̀, lẹ́yìn náà yóò ṣí i nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì.",
      "Lórí fóònù, ẹ kúkú ṣí ìjápọ̀ áàpù tí ẹ gbà lórí WhatsApp tàbí e-mail, lẹ́yìn náà ẹ fi sórí ẹ̀rọ bí ó ṣe wà nísàlẹ̀.",
      "Ẹ̀rọ kọ̀ọ̀kan ló ń pa dátà tirẹ̀ mọ́. Láti gbé e sórí ẹ̀rọ míràn, ẹ lo ẹ̀dà ìpamọ́ (ẹ wo nísàlẹ̀).",
@@ -4540,7 +4540,7 @@ window.STOCK_GUIDE = {
  },
  "ig": {
   "titre": "Ntuziaka dị mfe",
-  "intro": "Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji Stock Clinique RDC. Gụọ otu akụkụ n'otu oge ma mee nzọụkwụ ndị ahụ n'usoro. Okwu dị n'ime “ ” bụ ihe e dere na bọtịnụ ị ga-apị. (Ọ bụ AI sụgharịrị ya, ndị na-asụ asụsụ a ga-elele ya.)",
+  "intro": "Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji APSA Clinique. Gụọ otu akụkụ n'otu oge ma mee nzọụkwụ ndị ahụ n'usoro. Okwu dị n'ime “ ” bụ ihe e dere na bọtịnụ ị ga-apị. (Ọ bụ AI sụgharịrị ya, ndị na-asụ asụsụ a ga-elele ya.)",
   "sections": [
    {
     "t": "1. Okwu ị ga-amata",
@@ -4586,7 +4586,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Mepee, kesaa ma wụnye app ahụ",
     "e": [
-     "Na kọmputa, ụzọ kacha mfe: pịa faịlụ StockClinique-RDC.html ugboro abụọ. Ọ na-emeghe na browser gị (Chrome, Edge, Firefox ma ọ bụ Safari) ma na-arụ ọrụ na-enweghị ịntanetị.",
+     "Na kọmputa, ụzọ kacha mfe: pịa faịlụ APSA-Clinique.html ugboro abụọ. Ọ na-emeghe na browser gị (Chrome, Edge, Firefox ma ọ bụ Safari) ma na-arụ ọrụ na-enweghị ịntanetị.",
      "Iji nye mmadụ app ahụ: ziga faịlụ a site na WhatsApp ma ọ bụ email. Onye ahụ na-echekwa ya na kọmputa ya, wee pịa ya ugboro abụọ.",
      "Na ekwentị, kama nke ahụ, mepee link app ahụ ị natara na WhatsApp ma ọ bụ email, wee wụnye ya dị ka e gosiri n'okpuru.",
      "Ngwa ọ bụla na-edebe data nke ya. Iji bufee ya na ngwa ọzọ, jiri nchekwa (lee n'okpuru).",
@@ -4792,7 +4792,7 @@ window.STOCK_GUIDE = {
  },
  "ff": {
   "titre": "Gaydal ganndal",
-  "intro": "Ngal gaydal ina firta, daawal e daawal, no huutoretee Stock Clinique RDC. Jaŋngu taƴre wootere e sahaa, waɗaa peeje ɗee e dewgal mum. Konngi ɗi ngoni hakkunde « » ko ɗi winndaa e butoŋaaji ɗi ñoƴƴetee. (Ɗum ko firo AI, ina haani ƴeewteede e ɓe Pulaar ko ɗemngal maɓɓe.)",
+  "intro": "Ngal gaydal ina firta, daawal e daawal, no huutoretee APSA Clinique. Jaŋngu taƴre wootere e sahaa, waɗaa peeje ɗee e dewgal mum. Konngi ɗi ngoni hakkunde « » ko ɗi winndaa e butoŋaaji ɗi ñoƴƴetee. (Ɗum ko firo AI, ina haani ƴeewteede e ɓe Pulaar ko ɗemngal maɓɓe.)",
   "sections": [
    {
     "t": "1. Konngi ɗi haani anndeede",
@@ -4838,7 +4838,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Uddit, lollin e aaf jaaɓnirgal ngal",
     "e": [
-     "E ordinateer, ko ɓuri newde : uddit fiilde StockClinique-RDC.html e dobagol ɗiɗi. Ina uddoo e wanngorde maa (Chrome, Edge, Firefox walla Safari) ina gollira tawi alaa enternet.",
+     "E ordinateer, ko ɓuri newde : uddit fiilde APSA-Clinique.html e dobagol ɗiɗi. Ina uddoo e wanngorde maa (Chrome, Edge, Firefox walla Safari) ina gollira tawi alaa enternet.",
      "Ngam okkude goɗɗo jaaɓnirgal ngal : neldu fiilde nde e WhatsApp walla e iimeel. Neɗɗo oo danndoo nde e ordinateer mum, refti o uddita nde e dobagol ɗiɗi.",
      "E telefon, ko ɓuri moƴƴude ko udditde jokkol jaaɓnirgal ngal ngol heɓ-ɗaa e WhatsApp walla e iimeel, refti aafaa ngal wano les ɗoo.",
      "Kala kaɓirgol ina danndoo keɓe mum. Ngam dirtinde ɗe e kaɓirgol goɗngol, huutoro danndugol (ƴeew les).",
@@ -5044,7 +5044,7 @@ window.STOCK_GUIDE = {
  },
  "tw": {
   "titre": "Akwankyerɛ a ɛyɛ mmerɛ",
-  "intro": "Akwankyerɛ yi kyerɛ wo nkakrankakra sɛdeɛ wobɛfa Stock Clinique RDC adi dwuma. Kenkan ɔfa baako bere biara na yɛ anammɔn no sɛdeɛ ɛdi so. Nsɛm a ɛwɔ “ ” mu no na wɔakyerɛw wɔ button a wobɛmia no so. (AI na ɛkyerɛɛ aseɛ, ɛsɛ sɛ Twifoɔ hwɛ mu.)",
+  "intro": "Akwankyerɛ yi kyerɛ wo nkakrankakra sɛdeɛ wobɛfa APSA Clinique adi dwuma. Kenkan ɔfa baako bere biara na yɛ anammɔn no sɛdeɛ ɛdi so. Nsɛm a ɛwɔ “ ” mu no na wɔakyerɛw wɔ button a wobɛmia no so. (AI na ɛkyerɛɛ aseɛ, ɛsɛ sɛ Twifoɔ hwɛ mu.)",
   "sections": [
    {
     "t": "1. Nsɛmfua a ɛsɛ sɛ wohunu",
@@ -5090,7 +5090,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Bue, kyɛ na install app no",
     "e": [
-     "Wɔ kɔmputa so, ɔkwan a ɛyɛ mmerɛ: fa klik mmienu bue fael StockClinique-RDC.html. Ɛbue wɔ wo browser (Chrome, Edge, Firefox anaa Safari) mu na ɛyɛ adwuma a intanɛt nni hɔ.",
+     "Wɔ kɔmputa so, ɔkwan a ɛyɛ mmerɛ: fa klik mmienu bue fael APSA-Clinique.html. Ɛbue wɔ wo browser (Chrome, Edge, Firefox anaa Safari) mu na ɛyɛ adwuma a intanɛt nni hɔ.",
      "Sɛ wopɛ sɛ wode app no ma obi a: fa fael yi soma no wɔ WhatsApp anaa e-mail so. Onipa no sie no wɔ ne kɔmputa so, na ɔfa klik mmienu bue.",
      "Wɔ fon so, bue app no link a wonyaeɛ wɔ WhatsApp anaa e-mail so, na install no sɛdeɛ ɛwɔ aseɛ ha.",
      "Afidie biara kora ne nsɛm. Sɛ wopɛ sɛ wode kɔ afidie foforɔ so a, fa backup di dwuma (hwɛ aseɛ ha).",
@@ -5296,7 +5296,7 @@ window.STOCK_GUIDE = {
  },
  "ht": {
   "titre": "Gid senp",
-  "intro": "Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati alafwa epi fè etap yo nan lòd. Mo ki ant « » yo ekri sou bouton pou touche yo. (Tradiksyon fèt ak IA, moun ki pale lang lan dwe revize l.)",
+  "intro": "Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alafwa epi fè etap yo nan lòd. Mo ki ant « » yo ekri sou bouton pou touche yo. (Tradiksyon fèt ak IA, moun ki pale lang lan dwe revize l.)",
   "sections": [
    {
     "t": "1. Mo pou konnen",
@@ -5342,7 +5342,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Louvri, pataje epi enstale aplikasyon an",
     "e": [
-     "Sou yon òdinatè, sa ki pi senp: louvri fichye StockClinique-RDC.html la ak de klik. Li louvri nan navigatè ou (Chrome, Edge, Firefox oswa Safari) epi li mache san entènèt.",
+     "Sou yon òdinatè, sa ki pi senp: louvri fichye APSA-Clinique.html la ak de klik. Li louvri nan navigatè ou (Chrome, Edge, Firefox oswa Safari) epi li mache san entènèt.",
      "Pou bay yon moun aplikasyon an: voye fichye sa a pa WhatsApp oswa pa imèl. Moun nan anrejistre l sou òdinatè li, epi li louvri l ak de klik.",
      "Sou yon telefòn, pito louvri lyen aplikasyon an ou resevwa pa WhatsApp oswa pa imèl, epi enstale l jan sa ekri anba a.",
      "Chak aparèy kenbe pwòp done pa l. Pou pase yo sou yon lòt aparèy, sèvi ak sovgad la (gade pi ba).",
@@ -5548,7 +5548,7 @@ window.STOCK_GUIDE = {
  },
  "ja": {
   "titre": "かんたんガイド",
-  "intro": "このガイドでは、Stock Clinique RDC の使い方を一歩ずつ説明します。一度に1つの部分を読み、順番に手順を行ってください。「」の中の言葉は、タッチするボタンに書かれています。（AIによる翻訳です。ネイティブスピーカーの確認が必要です。）",
+  "intro": "このガイドでは、APSA Clinique の使い方を一歩ずつ説明します。一度に1つの部分を読み、順番に手順を行ってください。「」の中の言葉は、タッチするボタンに書かれています。（AIによる翻訳です。ネイティブスピーカーの確認が必要です。）",
   "sections": [
    {
     "t": "1. 知っておきたい言葉",
@@ -5594,7 +5594,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. アプリを開く・共有する・インストールする",
     "e": [
-     "パソコンでいちばんかんたんな方法：StockClinique-RDC.html のファイルをダブルクリックして開きます。ブラウザー（Chrome、Edge、Firefox、Safari）で開き、インターネットなしで使えます。",
+     "パソコンでいちばんかんたんな方法：APSA-Clinique.html のファイルをダブルクリックして開きます。ブラウザー（Chrome、Edge、Firefox、Safari）で開き、インターネットなしで使えます。",
      "アプリをほかの人に渡すには：このファイルを WhatsApp かメールで送ります。受け取った人は、ファイルをパソコンに保存し、ダブルクリックで開きます。",
      "電話では、WhatsApp やメールで受け取ったアプリのリンクを開き、下のようにインストールしてください。",
      "データは端末ごとに保存されます。別の端末に移すには、バックアップを使います（下を見てください）。",
@@ -5800,7 +5800,7 @@ window.STOCK_GUIDE = {
  },
  "ko": {
   "titre": "쉬운 안내서",
-  "intro": "이 안내서는 Stock Clinique RDC 사용법을 한 단계씩 설명합니다. 한 번에 한 부분씩 읽고, 순서대로 따라 하세요. “ ” 안의 말은 누르는 버튼에 적혀 있는 글자입니다. (AI 번역입니다. 원어민의 검토가 필요합니다.)",
+  "intro": "이 안내서는 APSA Clinique 사용법을 한 단계씩 설명합니다. 한 번에 한 부분씩 읽고, 순서대로 따라 하세요. “ ” 안의 말은 누르는 버튼에 적혀 있는 글자입니다. (AI 번역입니다. 원어민의 검토가 필요합니다.)",
   "sections": [
    {
     "t": "1. 알아야 할 말",
@@ -5846,7 +5846,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. 앱 열기, 나누기, 설치하기",
     "e": [
-     "컴퓨터에서 가장 쉬운 방법: StockClinique-RDC.html 파일을 두 번 클릭하세요. 브라우저(Chrome, Edge, Firefox, Safari)에서 열리고 인터넷 없이 작동합니다.",
+     "컴퓨터에서 가장 쉬운 방법: APSA-Clinique.html 파일을 두 번 클릭하세요. 브라우저(Chrome, Edge, Firefox, Safari)에서 열리고 인터넷 없이 작동합니다.",
      "다른 사람에게 앱을 주려면: 이 파일을 WhatsApp이나 이메일로 보내세요. 받은 사람은 파일을 컴퓨터에 저장하고 두 번 클릭해서 엽니다.",
      "휴대폰에서는 WhatsApp이나 이메일로 받은 앱 링크를 연 다음, 아래처럼 설치하세요.",
      "기기마다 데이터가 따로 저장됩니다. 다른 기기로 옮기려면 백업을 사용하세요 (아래 참고).",
@@ -6052,7 +6052,7 @@ window.STOCK_GUIDE = {
  },
  "id": {
   "titre": "Panduan sederhana",
-  "intro": "Panduan ini menjelaskan langkah demi langkah cara memakai Stock Clinique RDC. Baca satu bagian setiap kali dan lakukan langkah-langkahnya secara berurutan. Kata-kata di dalam “ ” tertulis pada tombol yang perlu disentuh. (Terjemahan AI, perlu diperiksa oleh penutur asli.)",
+  "intro": "Panduan ini menjelaskan langkah demi langkah cara memakai APSA Clinique. Baca satu bagian setiap kali dan lakukan langkah-langkahnya secara berurutan. Kata-kata di dalam “ ” tertulis pada tombol yang perlu disentuh. (Terjemahan AI, perlu diperiksa oleh penutur asli.)",
   "sections": [
    {
     "t": "1. Kata-kata yang perlu diketahui",
@@ -6098,7 +6098,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Membuka, membagikan, dan memasang aplikasi",
     "e": [
-     "Di komputer, cara paling mudah: buka file StockClinique-RDC.html dengan klik dua kali. File terbuka di browser Anda (Chrome, Edge, Firefox, atau Safari) dan berjalan tanpa internet.",
+     "Di komputer, cara paling mudah: buka file APSA-Clinique.html dengan klik dua kali. File terbuka di browser Anda (Chrome, Edge, Firefox, atau Safari) dan berjalan tanpa internet.",
      "Untuk memberikan aplikasi kepada orang lain: kirim file ini lewat WhatsApp atau e-mail. Orang itu menyimpannya di komputernya, lalu membukanya dengan klik dua kali.",
      "Di ponsel, lebih baik buka tautan aplikasi yang diterima lewat WhatsApp atau e-mail, lalu pasang seperti di bawah ini.",
      "Setiap perangkat menyimpan datanya sendiri. Untuk memindahkannya ke perangkat lain, gunakan cadangan (lihat di bawah).",
@@ -6304,7 +6304,7 @@ window.STOCK_GUIDE = {
  },
  "vi": {
   "titre": "Hướng dẫn đơn giản",
-  "intro": "Hướng dẫn này giải thích từng bước cách dùng Stock Clinique RDC. Mỗi lần đọc một phần và làm các bước theo thứ tự. Các chữ trong “ ” là chữ ghi trên nút bạn cần chạm. (Bản dịch bằng AI, cần người bản ngữ kiểm tra lại.)",
+  "intro": "Hướng dẫn này giải thích từng bước cách dùng APSA Clinique. Mỗi lần đọc một phần và làm các bước theo thứ tự. Các chữ trong “ ” là chữ ghi trên nút bạn cần chạm. (Bản dịch bằng AI, cần người bản ngữ kiểm tra lại.)",
   "sections": [
    {
     "t": "1. Những từ cần biết",
@@ -6350,7 +6350,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. Mở, chia sẻ và cài đặt ứng dụng",
     "e": [
-     "Trên máy tính, cách dễ nhất: bấm đúp vào file StockClinique-RDC.html. File mở trong trình duyệt (Chrome, Edge, Firefox hoặc Safari) và chạy không cần internet.",
+     "Trên máy tính, cách dễ nhất: bấm đúp vào file APSA-Clinique.html. File mở trong trình duyệt (Chrome, Edge, Firefox hoặc Safari) và chạy không cần internet.",
      "Để đưa ứng dụng cho người khác: gửi file này qua WhatsApp hoặc e-mail. Người đó lưu file vào máy tính, rồi bấm đúp để mở.",
      "Trên điện thoại, hãy mở đường link của ứng dụng nhận qua WhatsApp hoặc e-mail, rồi cài đặt như bên dưới.",
      "Mỗi thiết bị giữ dữ liệu riêng. Để chuyển sang thiết bị khác, hãy dùng bản sao lưu (xem bên dưới).",
@@ -6556,7 +6556,7 @@ window.STOCK_GUIDE = {
  },
  "th": {
   "titre": "คู่มือฉบับง่าย",
-  "intro": "คู่มือนี้อธิบายทีละขั้นตอนว่าจะใช้ Stock Clinique RDC อย่างไร กรุณาอ่านทีละส่วน และทำตามขั้นตอนตามลำดับ คำที่อยู่ใน “ ” คือคำที่เขียนบนปุ่มที่ต้องแตะ (คำแปลโดย AI ควรให้ผู้ที่ใช้ภาษาไทยเป็นภาษาแม่ตรวจทาน)",
+  "intro": "คู่มือนี้อธิบายทีละขั้นตอนว่าจะใช้ APSA Clinique อย่างไร กรุณาอ่านทีละส่วน และทำตามขั้นตอนตามลำดับ คำที่อยู่ใน “ ” คือคำที่เขียนบนปุ่มที่ต้องแตะ (คำแปลโดย AI ควรให้ผู้ที่ใช้ภาษาไทยเป็นภาษาแม่ตรวจทาน)",
   "sections": [
    {
     "t": "1. คำที่ควรรู้",
@@ -6602,7 +6602,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. เปิด แบ่งปัน และติดตั้งแอป",
     "e": [
-     "ในคอมพิวเตอร์ วิธีที่ง่ายที่สุด: ดับเบิลคลิกเปิดไฟล์ StockClinique-RDC.html ไฟล์จะเปิดในเบราว์เซอร์ของคุณ (Chrome, Edge, Firefox หรือ Safari) และใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต",
+     "ในคอมพิวเตอร์ วิธีที่ง่ายที่สุด: ดับเบิลคลิกเปิดไฟล์ APSA-Clinique.html ไฟล์จะเปิดในเบราว์เซอร์ของคุณ (Chrome, Edge, Firefox หรือ Safari) และใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต",
      "ถ้าจะให้แอปกับคนอื่น: ส่งไฟล์นี้ทาง WhatsApp หรืออีเมล ผู้รับบันทึกไฟล์ลงคอมพิวเตอร์ แล้วดับเบิลคลิกเปิด",
      "ในโทรศัพท์ ให้เปิดลิงก์ของแอปที่ได้รับทาง WhatsApp หรืออีเมลแทน แล้วติดตั้งตามวิธีด้านล่าง",
      "แต่ละเครื่องเก็บข้อมูลของตัวเอง ถ้าจะย้ายข้อมูลไปเครื่องอื่น ให้ใช้การสำรองข้อมูล (ดูด้านล่าง)",
@@ -6808,7 +6808,7 @@ window.STOCK_GUIDE = {
  },
  "bn": {
   "titre": "সহজ গাইড",
-  "intro": "এই গাইডে ধাপে ধাপে বোঝানো হয়েছে কীভাবে Stock Clinique RDC ব্যবহার করবেন। একবারে একটি অংশ পড়ুন এবং ধাপগুলো ক্রম অনুযায়ী করুন। “ ” চিহ্নের ভেতরের শব্দগুলো চাপার বোতামে লেখা থাকে। (AI দিয়ে অনুবাদ করা, মাতৃভাষীদের দিয়ে যাচাই করাতে হবে।)",
+  "intro": "এই গাইডে ধাপে ধাপে বোঝানো হয়েছে কীভাবে APSA Clinique ব্যবহার করবেন। একবারে একটি অংশ পড়ুন এবং ধাপগুলো ক্রম অনুযায়ী করুন। “ ” চিহ্নের ভেতরের শব্দগুলো চাপার বোতামে লেখা থাকে। (AI দিয়ে অনুবাদ করা, মাতৃভাষীদের দিয়ে যাচাই করাতে হবে।)",
   "sections": [
    {
     "t": "1. যে শব্দগুলো জানা দরকার",
@@ -6854,7 +6854,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. অ্যাপ খোলা, শেয়ার করা ও ইনস্টল করা",
     "e": [
-     "কম্পিউটারে সবচেয়ে সহজ: StockClinique-RDC.html ফাইলটি ডাবল-ক্লিক করে খুলুন। এটি আপনার ব্রাউজারে (Chrome, Edge, Firefox বা Safari) খোলে এবং ইন্টারনেট ছাড়াই চলে।",
+     "কম্পিউটারে সবচেয়ে সহজ: APSA-Clinique.html ফাইলটি ডাবল-ক্লিক করে খুলুন। এটি আপনার ব্রাউজারে (Chrome, Edge, Firefox বা Safari) খোলে এবং ইন্টারনেট ছাড়াই চলে।",
      "কাউকে অ্যাপটি দিতে: এই ফাইলটি WhatsApp বা ই-মেইলে পাঠান। তিনি ফাইলটি নিজের কম্পিউটারে সংরক্ষণ করে ডাবল-ক্লিক করে খুলবেন।",
      "ফোনে বরং WhatsApp বা ই-মেইলে পাওয়া অ্যাপের লিংকটি খুলুন, তারপর নিচের মতো ইনস্টল করুন।",
      "প্রতিটি ডিভাইস নিজের ডেটা রাখে। অন্য ডিভাইসে নিতে ব্যাকআপ ব্যবহার করুন (নিচে দেখুন)।",
@@ -7060,7 +7060,7 @@ window.STOCK_GUIDE = {
  },
  "ur": {
   "titre": "آسان گائیڈ",
-  "intro": "یہ گائیڈ قدم بہ قدم بتاتی ہے کہ Stock Clinique RDC کیسے استعمال کریں۔ ایک وقت میں ایک حصہ پڑھیں اور قدم ترتیب سے کریں۔ «» کے اندر لکھے الفاظ ان بٹنوں پر لکھے ہوتے ہیں جنہیں دبانا ہے۔ (AI ترجمہ، اہلِ زبان کو اس کا جائزہ لینا ہے۔)",
+  "intro": "یہ گائیڈ قدم بہ قدم بتاتی ہے کہ APSA Clinique کیسے استعمال کریں۔ ایک وقت میں ایک حصہ پڑھیں اور قدم ترتیب سے کریں۔ «» کے اندر لکھے الفاظ ان بٹنوں پر لکھے ہوتے ہیں جنہیں دبانا ہے۔ (AI ترجمہ، اہلِ زبان کو اس کا جائزہ لینا ہے۔)",
   "sections": [
    {
     "t": "1. جاننے کے لیے الفاظ",
@@ -7106,7 +7106,7 @@ window.STOCK_GUIDE = {
    {
     "t": "5. ایپ کھولیں، شیئر کریں اور انسٹال کریں",
     "e": [
-     "کمپیوٹر پر سب سے آسان: فائل StockClinique-RDC.html پر ڈبل کلک کر کے کھولیں۔ یہ آپ کے براؤزر (Chrome، Edge، Firefox یا Safari) میں کھلتی ہے اور انٹرنیٹ کے بغیر چلتی ہے۔",
+     "کمپیوٹر پر سب سے آسان: فائل APSA-Clinique.html پر ڈبل کلک کر کے کھولیں۔ یہ آپ کے براؤزر (Chrome، Edge، Firefox یا Safari) میں کھلتی ہے اور انٹرنیٹ کے بغیر چلتی ہے۔",
      "کسی کو ایپ دینے کے لیے: یہ فائل WhatsApp یا ای میل سے بھیجیں۔ وہ شخص اسے اپنے کمپیوٹر پر محفوظ کرے، پھر ڈبل کلک سے کھولے۔",
      "فون پر، WhatsApp یا ای میل سے ملا ہوا ایپ کا لنک کھولیں، پھر نیچے بتائے گئے طریقے سے انسٹال کریں۔",
      "ہر ڈیوائس اپنا ڈیٹا الگ رکھتی ہے۔ ڈیٹا کو دوسری ڈیوائس پر لے جانے کے لیے بیک اپ استعمال کریں (نیچے دیکھیں)۔",

@@ -14,13 +14,13 @@
  * que si ses clés sont enregistrées. Les clés sont des « secrets » Cloudflare, jamais dans ce fichier. */
 import { DurableObject } from "cloudflare:workers";
 import { routePartage } from "../partage/partage.js";
-export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (Stock Clinique)
+export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (APSA Clinique)
 
 const DEVISE = "USD";
 /* Mêmes formules, dans le même ordre, que sur le site. Les prix d'ici font foi. */
 const APPS = {
   stock: {
-    nom: "Stock Clinique", prefixe: "SC1", lancement: { formule: 0, prix: 5, fois: 6 },
+    nom: "APSA Clinique", prefixe: "SC1", lancement: { formule: 0, prix: 5, fois: 6 },
     formules: [["1 mois", 31, 10], ["3 mois", 92, 27], ["6 mois", 183, 48], ["12 mois", 366, 84], ["2 ans", 731, 156], ["4 ans", 1461, 288], ["5 ans", 1826, 300]],
   },
 };

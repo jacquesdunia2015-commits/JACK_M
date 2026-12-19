@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stock Clinique</title>
-<meta name="claude:search" content="Site de présentation d'une application de gestion des stocks pour cliniques et centres de santé. On y découvre les fonctions, les prix de l'abonnement, les questions fréquentes et un bouton pour essayer l'application. Page vitrine aux couleurs bleu ciel, jaune et rouge, avec une maquette du tableau de bord.">
-<meta name="description" content="Stock Clinique : la gestion des stocks de votre clinique, même sans internet. Entrées, sorties, lots, péremptions, équipements et rapports. Essai gratuit de 30 jours.">
+<title>APSA Clinique · Stock, caisse et dossiers pour pharmacies, cliniques et hôpitaux</title>
+<meta name="claude:search" content="Site de présentation d'APSA Clinique, une application pour pharmacies, cliniques, hôpitaux, centres de santé et laboratoires : stock, caisse, factures, assurances, commandes, rapport au ministère, dossiers patients, laboratoire et comptabilité. On y voit ce que l'application apporte à chaque structure, ses fonctions, ses prix et un essai gratuit de 30 jours.">
+<meta name="description" content="APSA Clinique : stock, lots et péremptions, caisse et factures, assurances, bons de commande, rapport au ministère, dossiers patients, laboratoire et comptabilité. Pour pharmacies, cliniques, hôpitaux et centres de santé. Sans internet, 29 langues, 30 jours gratuits.">
 <meta name="theme-color" content="#0a6fd6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a6fd6'/%3E%3Crect x='14' y='22' width='36' height='28' rx='4' fill='%23fff'/%3E%3Cpath d='M28 27h8v6h6v8h-6v6h-8v-6h-6v-8h6z' fill='%23ce1021'/%3E%3Cpath d='M14 22l6-8h24l6 8' fill='%23f7d618'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,18 +120,18 @@ details p{color:var(--muted);margin:10px 0 0}
 footer{background:#071a2e;color:#a9bdd3;padding:40px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 footer b{color:#fff}
+.apsa-top{border-left:0;padding-left:0;padding-right:14px;border-right:1px solid var(--line)}
+.cta.center{justify-content:center;margin-top:36px}
 </style>
 </head>
 <body>
 <div class="flag"></div>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Stock Clinique">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a6fd6"/><path d="M14 22l6-8h24l6 8z" fill="#f7d618"/><rect x="14" y="22" width="36" height="28" rx="4" fill="#fff"/><path d="M28 27h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#ce1021"/></svg>
-      Stock Clinique
-    </a>
-    <a class="apsa" href="#contact" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="logo-apsa.png" alt="APSA" width="34" height="34"></a>
+    <a class="apsa apsa-top" href="#contact" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="logo-apsa.png" alt="APSA" width="34" height="34"></a>
+    <a class="logo" href="#top" aria-label="APSA Clinique">APSA Clinique</a>
     <nav>
+      <a href="#pour-qui" data-i="n0">Pour qui</a>
       <a href="#fonctions" data-i="n1">Fonctions</a>
       <a href="#prix" data-i="n2">Prix</a>
       <a href="#questions" data-i="n3">Questions</a>
@@ -140,23 +140,22 @@ footer b{color:#fff}
     <button class="lang" id="lang" type="button" aria-label="Change language">English</button>
   </div>
 </header>
-
 <main id="top">
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag" data-i="tag">Pour les cliniques et centres de santé de RDC</span>
-      <h1 data-i="h1">Vos médicaments et consommables, toujours sous contrôle.</h1>
-      <p class="lead" data-i="lead">Stock Clinique enregistre les entrées et les sorties, suit les lots et les dates de péremption, et vous prévient avant une rupture. Elle fonctionne sur ordinateur et sur téléphone, même sans internet.</p>
+      <span class="tag" data-i="tag">Pharmacies · Cliniques · Hôpitaux · Centres de santé · Laboratoires</span>
+      <h1 data-i="h1">Fini les ruptures, les produits périmés et l'argent qui disparaît.</h1>
+      <p class="lead" data-i="lead">APSA Clinique réunit votre stock, votre caisse, vos factures, vos assurances et vos dossiers patients dans une seule application. Sur téléphone ou ordinateur, même sans internet, en 29 langues.</p>
       <div class="cta">
-        <a class="btn main" href="app/index.html" data-i="try">Essayer l'application</a>
-        <a class="btn ghost" href="https://wa.me/243999870833" target="_blank" rel="noopener" data-i="wa">Écrire sur WhatsApp</a>
+        <a class="btn main" href="app/index.html" data-i="try">Essayer gratuitement 30 jours</a>
+        <a class="btn ghost" href="https://wa.me/243999870833" target="_blank" rel="noopener" data-i="wa">Demander une démonstration</a>
       </div>
-      <small data-i="free">30 jours gratuits, sans engagement.</small>
-      <p class="smart" data-i="smart">Après 3 mois d'utilisation, Stock Clinique vous propose elle-même les commandes et les réquisitions à faire, selon votre consommation moyenne de ces 3 premiers mois.</p>
+      <small data-i="free">Toutes les fonctions ouvertes pendant l'essai. Sans engagement.</small>
+      <p class="smart" data-i="smart">Curieux ? Ouvrez l'application, chargez les données d'exemple et regardez une clinique tourner en deux minutes.</p>
     </div>
-    <div class="mock" aria-label="Aperçu du tableau de bord" role="img">
-      <div class="top"><i></i><i></i><i></i><span data-i="m0">Tableau de bord · Ma clinique</span></div>
+    <div class="mock" aria-label="Exemple d'écran : tableau de bord" role="img">
+      <div class="top"><i></i><i></i><i></i><span data-i="m0">Exemple · Tableau de bord</span></div>
       <div class="body">
         <div class="kpis">
           <div class="kpi"><b>248</b><span data-i="m1">articles en stock</span></div>
@@ -174,27 +173,37 @@ footer b{color:#fff}
     </div>
   </div>
 </section>
-
-<section id="fonctions">
+<section id="pour-qui">
   <div class="wrap">
-    <h2 data-i="fh">Tout ce qu'il faut pour gérer le stock d'une formation sanitaire</h2>
-    <p class="intro" data-i="fi">Pensée pour la pharmacie, le laboratoire, la maternité et tous les autres services d'un hôpital ou d'une clinique, comme les urgences, le bloc opératoire ou l'hospitalisation. Simple à prendre en main, même pour un personnel peu habitué à l'informatique.</p>
-    <div class="grid" id="feats"></div>
-    <div class="who" id="who"></div>
+    <h2 data-i="ph0">Ce qu'elle change dans votre formation sanitaire</h2>
+    <p class="intro" data-i="pi0">Une seule application, pensée pour le terrain en Afrique, qui s'adapte à votre structure.</p>
+    <div class="grid" id="pour"></div>
   </div>
 </section>
-
 <section class="soft">
   <div class="wrap">
-    <h2 data-i="hh">Commencer prend quelques minutes</h2>
+    <h2 data-i="wh">Pourquoi les responsables l'adoptent</h2>
+    <div class="grid" id="why"></div>
+  </div>
+</section>
+<section id="fonctions">
+  <div class="wrap">
+    <h2 data-i="fh">Tout ce qu'elle sait faire</h2>
+    <p class="intro" data-i="fi">Seize outils dans votre poche. Simples à prendre en main, même pour un personnel peu habitué à l'informatique.</p>
+    <div class="grid" id="feats"></div>
+    <div class="cta center"><a class="btn main" href="app/index.html" data-i="try3">Voir l'application maintenant</a></div>
+  </div>
+</section>
+<section class="soft">
+  <div class="wrap">
+    <h2 data-i="hh">Démarrez en quelques minutes</h2>
     <div class="steps">
-      <div class="step"><h3 data-i="st1">Ouvrez l'application</h3><p data-i="sp1">Sur un ordinateur ou un téléphone, dans le navigateur. Ajoutez vos services, vos articles et votre stock de départ.</p></div>
-      <div class="step"><h3 data-i="st2">Utilisez-la 30 jours gratuitement</h3><p data-i="sp2">Toutes les fonctions sont ouvertes pendant l'essai. Vous voyez par vous-même ce qu'elle change dans votre travail.</p></div>
+      <div class="step"><h3 data-i="st1">Ouvrez l'application</h3><p data-i="sp1">Sur un ordinateur ou un téléphone, dans le navigateur, et installez-la en un geste. Ajoutez vos services, vos articles et votre stock de départ.</p></div>
+      <div class="step"><h3 data-i="st2">Utilisez-la 30 jours gratuitement</h3><p data-i="sp2">Toutes les fonctions sont ouvertes. Vous voyez par vous-même ce qu'elle change dans votre travail.</p></div>
       <div class="step"><h3 data-i="st3">Activez votre abonnement</h3><p data-i="sp3">Payez par Airtel Money, puis recevez votre code d'activation sur WhatsApp. Vos données restent en place.</p></div>
     </div>
   </div>
 </section>
-
 <section class="price" id="prix">
   <div class="wrap">
     <h2 data-i="ph">Un prix simple, en dollars</h2>
@@ -261,14 +270,14 @@ footer b{color:#fff}
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
-      <h2 data-i="ch">Parlons de votre clinique</h2>
+      <h2 data-i="ch">Parlons de votre formation sanitaire</h2>
       <p data-i="cp">Une question, une démonstration, ou l'envie de commencer l'essai ? Écrivez-nous sur WhatsApp, nous vous répondons rapidement.</p>
       <div class="num">+243 999 870 833</div>
       <div style="margin-top:6px;font-weight:600">contact@apsasante.com</div>
     </div>
     <div class="cta">
       <a class="btn dark" href="https://wa.me/243999870833" target="_blank" rel="noopener" data-i="wa2">Écrire sur WhatsApp</a>
-      <a class="btn main" style="background:#fff" href="app/index.html" data-i="try2">Essayer l'application</a>
+      <a class="btn main" style="background:#fff" href="app/index.html" data-i="try2">Essayer gratuitement</a>
     </div>
   </div>
 </section>
@@ -276,7 +285,7 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><span class="apsa-pied"><img src="logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="167" height="64"></span><br><b>Stock Clinique</b><br><span data-i="fo1">Une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique, Goma, République démocratique du Congo. APSA crée des applications de santé numérique pour innover dans la santé et le bien-être en Afrique.</span></div>
+    <div><span class="apsa-pied"><img src="logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="167" height="64"></span><br><b>APSA Clinique</b><br><span data-i="fo1">Une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique, Goma, République démocratique du Congo. APSA crée des applications de santé numérique pour innover dans la santé et le bien-être en Afrique.</span></div>
     <div>WhatsApp : +243 999 870 833<br>contact@apsasante.com<br>© <span id="yr"></span> APSA</div>
   </div>
 </footer>
@@ -293,41 +302,77 @@ const ico = {
   sheet:'<rect x="8" y="8" width="24" height="24" rx="3" fill="#dff5e6"/><path d="M8 16h24M8 24h24M16 8v24" stroke="#17663a" stroke-width="2"/>',
   off:'<path d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0" stroke="#0a6fd6" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="28" r="3" fill="#0a6fd6"/><path d="M8 8l24 24" stroke="#ce1021" stroke-width="3" stroke-linecap="round"/>',
   bulb:'<path d="M20 6a10 10 0 0 0-6 18v4h12v-4A10 10 0 0 0 20 6z" fill="#fff1b8"/><path d="M15 32h10M16 36h8" stroke="#7a5b00" stroke-width="2.5" stroke-linecap="round"/><path d="M17 18l3 3 4-6" stroke="#0a6fd6" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  lang:'<circle cx="20" cy="20" r="14" fill="#cfe5ff"/><path d="M6 20h28M20 6c-6 8-6 20 0 28M20 6c6 8 6 20 0 28" stroke="#0a6fd6" stroke-width="2" fill="none"/>'
+  lang:'<circle cx="20" cy="20" r="14" fill="#cfe5ff"/><path d="M6 20h28M20 6c-6 8-6 20 0 28M20 6c6 8 6 20 0 28" stroke="#0a6fd6" stroke-width="2" fill="none"/>',
+  scan:'<path d="M8 13V8h5M27 8h5v5M32 27v5h-5M13 32H8v-5" stroke="#0a6fd6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 14v12M17 14v12M21 14v12M25 14v12" stroke="#0b1f33" stroke-width="2"/><circle cx="31" cy="31" r="4" fill="#17a34a"/>',
+  cash:'<rect x="6" y="11" width="28" height="18" rx="3" fill="#dff5e6"/><circle cx="20" cy="20" r="5" fill="none" stroke="#17663a" stroke-width="2.5"/><path d="M10 15h3M27 25h3" stroke="#17663a" stroke-width="2.5" stroke-linecap="round"/>',
+  shield:'<path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z" fill="#cfe5ff"/><path d="M14 20l4 4 8-8" stroke="#0a6fd6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  cart:'<path d="M6 9h4l4 16h16l3-11H12" stroke="#0a6fd6" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="31" r="2.5" fill="#0a6fd6"/><circle cx="28" cy="31" r="2.5" fill="#0a6fd6"/>',
+  gov:'<path d="M6 15L20 7l14 8z" fill="#fff1b8"/><path d="M10 17v11M17 17v11M23 17v11M30 17v11M7 31h26" stroke="#7a5b00" stroke-width="2.5" stroke-linecap="round"/>',
+  person:'<circle cx="20" cy="14" r="6" fill="#cfe5ff" stroke="#0a6fd6" stroke-width="2"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11" fill="#cfe5ff" stroke="#0a6fd6" stroke-width="2"/>',
+  flask:'<path d="M16 6h8M17 6v10L8 32h24L23 16V6" stroke="#0a6fd6" stroke-width="2.5" fill="#fff" stroke-linejoin="round"/><path d="M12 26h16l2 6H10z" fill="#fde0e4"/>',
+  sync:'<path d="M10 16a11 11 0 0 1 19-4M30 24a11 11 0 0 1-19 4" stroke="#0a6fd6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M29 6v6h-6M11 34v-6h6" stroke="#0a6fd6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  home:'<path d="M6 19L20 7l14 12v14H6z" fill="#cfe5ff"/><path d="M17 33v-8h6v8" fill="#0a6fd6"/><path d="M18 15h4v3h3v4h-3v3h-4v-3h-3v-4h3z" fill="#ce1021"/>'
 };
-const feats = [
-  ['box',{fr:['Articles et stock','Médicaments, consommables, réactifs et matériel, classés par catégorie et par service.'],en:['Items and stock','Medicines, supplies, reagents and materials, sorted by category and department.']}],
-  ['move',{fr:['Entrées et sorties','Chaque mouvement est noté avec la date, la quantité, le fournisseur ou le motif.'],en:['Stock in and out','Every movement is recorded with date, quantity, supplier or reason.']}],
-  ['clock',{fr:['Lots et péremptions','Des alertes avant qu\'un produit n\'expire ou ne manque, pour éviter les pertes.'],en:['Batches and expiry','Alerts before an item expires or runs out, so nothing goes to waste.']}],
-  ['tool',{fr:['Équipements par service','Inventaire des appareils, leur état et le nombre d\'actes réalisés avec chacun.'],en:['Equipment by department','Inventory of devices, their condition and how many procedures each one performed.']}],
-  ['chart',{fr:['Rapports automatiques','La consommation par période, calculée à partir des entrées et des sorties.'],en:['Automatic reports','Consumption over any period, calculated from stock in and out.']}],
-  ['doc',{fr:['Réquisitions prêtes','Préparez une réquisition, puis téléchargez-la en Word ou en PDF, ou imprimez-la.'],en:['Ready-made requisitions','Prepare a requisition, then download it as Word or PDF, or print it.']}],
-  ['bulb',{fr:['Commandes suggérées','Après 3 mois d\'utilisation, l\'application vous propose les commandes et les réquisitions à faire, selon votre consommation moyenne de ces 3 mois.'],en:['Suggested orders','After 3 months of use, the app suggests the orders and requisitions to make, based on your average consumption over those 3 months.']}],
-  ['sheet',{fr:['Export Excel et sauvegarde','Exportez vos listes vers Excel et gardez une copie de vos données.'],en:['Excel export and backup','Export your lists to Excel and keep a copy of your data.']}],
-  ['off',{fr:['Sans internet','Elle marche hors ligne. Les données restent sur votre appareil, protégées par un mot de passe.'],en:['No internet needed','It works offline. Data stays on your device, protected by a password.']}],
-  ['lang',{fr:['11 langues','Français, anglais, swahili, lingala, tshiluba, kikongo, espagnol, hindi, chinois mandarin, bambara et wolof, avec un guide d\'utilisation PDF et Word dans chaque langue.'],en:['11 languages','French, English, Swahili, Lingala, Tshiluba, Kikongo, Spanish, Hindi, Mandarin Chinese, Bambara and Wolof, with a PDF and Word user guide in each language.']}]
+const pour = [
+  ['cart',{fr:['Pharmacies','Scannez la boîte, la vente est faite et la facture sort. Les lots qui expirent bientôt partent en premier, et les bons de commande aux grossistes se préparent tout seuls.'],en:['Pharmacies','Scan the box, the sale is done and the invoice is ready. Batches that expire soonest go out first, and purchase orders to wholesalers prepare themselves.']}],
+  ['home',{fr:['Cliniques','Caisse, factures, part de l\'assurance et part du patient, dossiers patients chiffrés : tout l\'accueil tient dans un téléphone.'],en:['Clinics','Cash desk, invoices, insurer share and patient share, encrypted patient records: your whole front desk fits in one phone.']}],
+  ['tool',{fr:['Hôpitaux','Chaque service a son stock, ses réquisitions et ses équipements. Plusieurs téléphones partagent le même stock, chaque personne avec son rôle.'],en:['Hospitals','Each department has its own stock, requisitions and equipment. Several phones share the same stock, each person with their own role.']}],
+  ['gov',{fr:['Centres de santé','Le rapport mensuel de gestion des médicaments se remplit tout seul : stock du début, entrées, consommation, pertes et jours de rupture, prêt à signer pour la zone de santé.'],en:['Health centres','The monthly medicines report fills itself in: opening stock, receipts, consumption, losses and stock-out days, ready to sign for the health zone.']}],
+  ['flask',{fr:['Laboratoires','Demandes d\'examen, résultats imprimables en PDF, et le réactif utilisé sort du stock tout seul.'],en:['Laboratories','Test requests, results you can print as PDF, and the reagent used leaves the stock by itself.']}],
+  ['box',{fr:['Dépôts pharmaceutiques','Lots, dates de péremption, entrées des fournisseurs, inventaires et bons de commande, avec l\'heure exacte de chaque mouvement.'],en:['Medical stores','Batches, expiry dates, supplier receipts, stock counts and purchase orders, with the exact time of every movement.']}]
 ];
-const who = {fr:['Cliniques','Centres de santé','Hôpitaux','Pharmacies','Laboratoires','Maternités','Autres services d\'un hôpital ou d\'une clinique'],en:['Clinics','Health centres','Hospitals','Pharmacies','Laboratories','Maternity units','Other hospital or clinic departments']};
+const why = [
+  ['clock',{fr:['Moins de ruptures','L\'application vous prévient avant que le stock ne manque, et calcule ce qu\'il faut commander d\'après votre vraie consommation.'],en:['Fewer stock-outs','The app warns you before stock runs out, and works out what to order from your real consumption.']}],
+  ['bulb',{fr:['Moins de pertes','Alertes avant la péremption, et le lot le plus proche de la date sort en premier.'],en:['Less waste','Alerts before expiry, and the batch closest to its date goes out first.']}],
+  ['cash',{fr:['L\'argent sous contrôle','Prix d\'achat et de vente, caisse du jour, recettes et dépenses du mois : vous savez où va chaque franc.'],en:['Money under control','Purchase and selling prices, daily cash, monthly income and expenses: you know where every franc goes.']}],
+  ['doc',{fr:['Factures et assurances','Une facture à chaque vente, et un relevé prêt à envoyer à chaque assurance ou mutuelle.'],en:['Invoices and insurers','An invoice for every sale, and a statement ready to send to each insurer or mutual.']}],
+  ['gov',{fr:['Le rapport au ministère, prêt','Plus de recopiage à la main en fin de mois : le rapport s\'imprime ou se télécharge en PDF, Word ou Excel.'],en:['Ministry report, ready','No more copying by hand at month end: the report prints or downloads as PDF, Word or Excel.']}],
+  ['shield',{fr:['Patients protégés','Les dossiers sont chiffrés et ne s\'ouvrent qu\'avec le mot de passe du personnel autorisé.'],en:['Patients protected','Records are encrypted and open only with an authorised staff member\'s password.']}],
+  ['clock',{fr:['Tout est tracé','Date et heure exacte, à la seconde, sur chaque action et chaque document imprimé.'],en:['Everything is traced','Exact date and time, to the second, on every action and every printed document.']}],
+  ['off',{fr:['Elle marche partout','Sans internet, sur téléphone ou ordinateur, en 29 langues dont le lingala, le swahili, le tshiluba et le kikongo.'],en:['It works anywhere','Without internet, on phone or computer, in 29 languages including Lingala, Swahili, Tshiluba and Kikongo.']}]
+];
+const feats = [
+  ['box',{fr:['Stock, lots et péremptions','Médicaments, consommables, réactifs et matériel, par catégorie et par service, avec alertes de couleur.'],en:['Stock, batches and expiry','Medicines, supplies, reagents and materials, by category and department, with colour alerts.']}],
+  ['scan',{fr:['Scanner par la caméra','Codes-barres, QR codes et codes des boîtes de médicaments (lot et date lus tout seuls), avec bip et voyant vert ou rouge.'],en:['Camera scanner','Barcodes, QR codes and medicine box codes (batch and date read automatically), with a beep and a green or red light.']}],
+  ['move',{fr:['Entrées et fournisseurs','Chaque entrée avec son fournisseur, son prix d\'achat et ses coordonnées : téléphone, WhatsApp, e-mail.'],en:['Receipts and suppliers','Every receipt with its supplier, purchase price and contacts: phone, WhatsApp, email.']}],
+  ['cash',{fr:['Caisse et factures','Vente aux patients, reçu ou facture à l\'en-tête de votre établissement, par impression, PDF ou WhatsApp. Mobile Money accepté.'],en:['Cash desk and invoices','Sales to patients, receipt or invoice with your facility\'s letterhead, printed, as PDF or by WhatsApp. Mobile Money accepted.']}],
+  ['shield',{fr:['Assurances et mutuelles','Part de l\'assurance et part du patient, relevés à réclamer, paiements suivis.'],en:['Insurers and mutuals','Insurer share and patient share, statements to claim, payments tracked.']}],
+  ['cart',{fr:['Bons de commande','Les articles sous le seuil sont proposés avec la bonne quantité, groupés par fournisseur, prêts à envoyer.'],en:['Purchase orders','Items below the threshold are proposed with the right quantity, grouped by supplier, ready to send.']}],
+  ['doc',{fr:['Réquisitions et inventaires','Préparés en quelques gestes, en Word ou en PDF, avec la date et l\'heure.'],en:['Requisitions and stock counts','Ready in a few taps, as Word or PDF, with the date and time.']}],
+  ['gov',{fr:['Rapport mensuel au ministère','Les mêmes colonnes que le rapport de gestion des médicaments des formations sanitaires, prêt à signer.'],en:['Monthly ministry report','The same columns as the facilities\' medicines management report, ready to sign.']}],
+  ['person',{fr:['Dossiers patients','Fiche, visites, examens, chiffrés et réservés au personnel soignant.'],en:['Patient records','Profile, visits and tests, encrypted and reserved for clinical staff.']}],
+  ['flask',{fr:['Laboratoire','Demandes et résultats d\'examens, avec sortie automatique du réactif.'],en:['Laboratory','Test requests and results, with the reagent taken out of stock automatically.']}],
+  ['chart',{fr:['Comptabilité simple','Ventes, assurances et achats comptés tout seuls, autres recettes et dépenses à ajouter.'],en:['Simple accounting','Sales, insurers and purchases counted automatically; add other income and expenses.']}],
+  ['bulb',{fr:['Commandes suggérées','Après 3 mois, l\'application propose elle-même les commandes et les réquisitions d\'après votre consommation.'],en:['Suggested orders','After 3 months, the app suggests orders and requisitions from your consumption.']}],
+  ['tool',{fr:['Équipements par service','Appareils, état et nombre d\'actes réalisés avec chacun.'],en:['Equipment by department','Devices, condition and number of procedures done with each.']}],
+  ['sync',{fr:['Partage entre téléphones','Toute l\'équipe sur le même stock, avec des rôles : administrateur, personnel soignant, personnel.'],en:['Sharing between phones','The whole team on the same stock, with roles: administrator, clinical staff, staff.']}],
+  ['off',{fr:['Sans internet','Elle fonctionne hors ligne, protégée par un mot de passe. Internet sert seulement au partage.'],en:['No internet needed','It works offline, protected by a password. Internet is only used for sharing.']}],
+  ['lang',{fr:['29 langues et un guide','Chaque écran dans votre langue, avec un guide pas à pas en PDF et en Word.'],en:['29 languages and a guide','Every screen in your language, with a step-by-step guide in PDF and Word.']}]
+];
 const faq = [
-  {fr:['Faut-il internet pour l\'utiliser ?','Non. Une fois ouverte, l\'application fonctionne hors ligne, sur ordinateur comme sur téléphone.'],en:['Do I need internet?','No. Once opened, the app works offline, on a computer or a phone.']},
-  {fr:['Où sont gardées mes données ?','Sur votre appareil. Vous pouvez faire une sauvegarde et exporter vos listes vers Excel à tout moment.'],en:['Where is my data kept?','On your device. You can make a backup and export your lists to Excel at any time.']},
+  {fr:['Faut-il internet pour l\'utiliser ?','Non. Une fois ouverte, l\'application fonctionne hors ligne, sur ordinateur comme sur téléphone. Internet sert seulement à partager le stock entre plusieurs téléphones.'],en:['Do I need internet?','No. Once opened, the app works offline, on a computer or a phone. Internet is only used to share stock between several phones.']},
+  {fr:['Plusieurs personnes peuvent-elles l\'utiliser ?','Oui. Activez le partage : chaque téléphone voit le même stock, et chaque personne a son rôle et son mot de passe.'],en:['Can several people use it?','Yes. Turn on sharing: each phone sees the same stock, and each person has their own role and password.']},
+  {fr:['Où sont gardées mes données ?','Sur votre appareil. Si vous activez le partage, une copie passe par notre serveur pour synchroniser les téléphones ; les dossiers patients y restent chiffrés. Vous pouvez aussi faire une sauvegarde et exporter vers Excel.'],en:['Where is my data kept?','On your device. If you turn on sharing, a copy goes through our server to keep the phones in sync; patient records stay encrypted there. You can also make a backup and export to Excel.']},
+  {fr:['Est-ce adapté à ma structure ?','Oui, que vous soyez une pharmacie, une clinique, un hôpital, un centre de santé, un laboratoire ou un dépôt. Vous utilisez seulement les onglets dont vous avez besoin.'],en:['Does it fit my facility?','Yes, whether you run a pharmacy, clinic, hospital, health centre, laboratory or medical store. You only use the tabs you need.']},
   {fr:['Comment payer l\'abonnement ?','Par Airtel Money. Après le paiement, vous recevez sur WhatsApp un code d\'activation à saisir dans l\'application.'],en:['How do I pay?','With Airtel Money. After payment, you receive an activation code on WhatsApp to enter in the app.']},
-  {fr:['Que se passe-t-il après les 30 jours gratuits ?','Vous choisissez votre formule : 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois, ou une formule longue : 27 $ pour 3 mois, 48 $ pour 6 mois, 84 $ pour 12 mois, 156 $ pour 2 ans, 288 $ pour 4 ans ou 300 $ pour 5 ans.'],en:['What happens after the free 30 days?','You pick a plan: $5 a month for the first 6 months, then $10 a month, or a longer plan: $27 for 3 months, $48 for 6 months, $84 for 12 months, $156 for 2 years, $288 for 4 years or $300 for 5 years.']},
-  {fr:['Qui a créé Stock Clinique ?','L\'association APSA, Actions pour la Promotion de la Santé en Afrique, basée à Goma. La santé numérique fait partie de ses activités : APSA crée des applications pour innover dans la santé et le bien-être en Afrique, et Stock Clinique est l\'une de ces innovations.'],en:['Who made Stock Clinique?','The APSA association, Actions for Health Promotion in Africa, based in Goma. Digital health is one of its activities: APSA creates apps to bring innovation to health and well-being in Africa, and Stock Clinique is one of these innovations.']}
+  {fr:['Que se passe-t-il après les 30 jours gratuits ?','Vous choisissez votre formule : 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois, ou une formule longue : 27 $ pour 3 mois, 48 $ pour 6 mois, 84 $ pour 12 mois, 156 $ pour 2 ans, 288 $ pour 4 ans ou 300 $ pour 5 ans.'],en:['What happens after the 30 free days?','You choose your plan: $5 a month for the first 6 months, then $10 a month, or a longer plan: $27 for 3 months, $48 for 6 months, $84 for 12 months, $156 for 2 years, $288 for 4 years or $300 for 5 years.']},
+  {fr:['Qui a créé APSA Clinique ?','L\'association APSA, Actions pour la Promotion de la Santé en Afrique, basée à Goma. APSA crée des applications pour innover dans la santé et le bien-être en Afrique.'],en:['Who made APSA Clinique?','The APSA association, Actions for Health Promotion in Africa, based in Goma. APSA creates apps to bring innovation to health and well-being in Africa.']}
 ];
 const en = {
-  n1:'Features',n2:'Pricing',n3:'Questions',n4:'Contact',
-  tag:'For clinics and health centres in the DRC',
-  h1:'Your medicines and supplies, always under control.',
-  lead:'Stock Clinique records stock in and out, tracks batches and expiry dates, and warns you before you run out. It works on computers and phones, even without internet.',
-  try:'Try the app',smart:'After 3 months of use, Stock Clinique suggests the orders and requisitions to make, based on your average consumption over those first 3 months.',wa:'Message us on WhatsApp',free:'30 days free, no commitment.',
-  m0:'Dashboard · My clinic',m1:'items in stock',m2:'expiring soon',m3:'out of stock',
+  n0:'Who it\'s for',n1:'Features',n2:'Pricing',n3:'Questions',n4:'Contact',
+  tag:'Pharmacies · Clinics · Hospitals · Health centres · Laboratories',
+  h1:'No more stock-outs, expired products or money that disappears.',
+  lead:'APSA Clinique brings your stock, cash desk, invoices, insurers and patient records together in one app. On phone or computer, even without internet, in 29 languages.',
+  try:'Try it free for 30 days',wa:'Ask for a demo',free:'Every feature open during the trial. No commitment.',
+  smart:'Curious? Open the app, load the sample data and watch a clinic run in two minutes.',
+  m0:'Example · Dashboard',m1:'items in stock',m2:'expiring soon',m3:'out of stock',
   s1:'In stock',s1b:'In stock',s2:'Expires in 20 days',s3:'Low stock',s4:'To reorder',
-  fh:'Everything you need to manage a health facility\'s stock',
-  fi:'Built for the pharmacy, the laboratory, the maternity ward and every other hospital or clinic department, such as the emergency room, the operating theatre or the wards. Easy to learn, even for staff new to computers.',
-  hh:'Getting started takes a few minutes',
-  st1:'Open the app',sp1:'On a computer or phone, in the browser. Add your departments, items and opening stock.',
-  st2:'Use it free for 30 days',sp2:'Every feature is open during the trial, so you can see what it changes in your work.',
+  ph0:'What it changes in your health facility',pi0:'One app, built for real conditions in Africa, that adapts to your facility.',
+  wh:'Why managers choose it',
+  fh:'Everything it can do',fi:'Sixteen tools in your pocket. Easy to learn, even for staff new to computers.',try3:'See the app now',
+  hh:'Start in a few minutes',
+  st1:'Open the app',sp1:'On a computer or phone, in the browser, and install it in one tap. Add your departments, items and opening stock.',
+  st2:'Use it free for 30 days',sp2:'Every feature is open, so you can see for yourself what it changes in your work.',
   st3:'Activate your subscription',sp3:'Pay with Airtel Money, then receive your activation code on WhatsApp. Your data stays in place.',
   ph:'Simple pricing, in dollars',pi:'One price for every health facility, whatever its size.',
   t1:'1st month',t1b:'Free',t2:'First 6 months',t2b:'$5 a month',t3:'After that',t3b:'$10 a month, or less with longer plans',
@@ -339,18 +384,20 @@ const en = {
   p3:'12 months',p3p:'instead of $120, that is $7 a month',p3b:'The best saving over the year',
   pay:'Plans from 3 months to 5 years apply to the standard $10 monthly price. Pay with Airtel Money at +243 999 870 833; the activation code is sent on WhatsApp.',
   qh:'Frequently asked questions',
-  ch:'Let\'s talk about your clinic',cp:'A question, a demo, or ready to start the trial? Message us on WhatsApp and we will get back to you quickly.',
-  wa2:'Message us on WhatsApp',try2:'Try the app',
+  ch:'Let\'s talk about your health facility',cp:'A question, a demo, or ready to start the trial? Message us on WhatsApp and we will get back to you quickly.',
+  wa2:'Message us on WhatsApp',try2:'Try it free',
   fo1:'An app by the APSA association, Actions for Health Promotion in Africa, Goma, Democratic Republic of the Congo. APSA creates digital health apps to bring innovation to health and well-being in Africa.'
 };
 const fr = {};
 document.querySelectorAll('[data-i]').forEach(e => fr[e.dataset.i] = e.textContent);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const carte = (l) => ([k,t]) => `<div class="f"><svg viewBox="0 0 40 40" aria-hidden="true">${ico[k]}</svg><h3>${esc(t[l][0])}</h3><p>${esc(t[l][1])}</p></div>`;
 const btn = document.getElementById('lang');
 function render(l){
   document.documentElement.lang = l;
-  document.getElementById('feats').innerHTML = feats.map(([k,t]) => `<div class="f"><svg viewBox="0 0 40 40" aria-hidden="true">${ico[k]}</svg><h3>${esc(t[l][0])}</h3><p>${esc(t[l][1])}</p></div>`).join('');
-  document.getElementById('who').innerHTML = who[l].map(w => `<span>${esc(w)}</span>`).join('');
+  document.getElementById('pour').innerHTML = pour.map(carte(l)).join('');
+  document.getElementById('why').innerHTML = why.map(carte(l)).join('');
+  document.getElementById('feats').innerHTML = feats.map(carte(l)).join('');
   document.getElementById('faq').innerHTML = faq.map(q => `<details><summary>${esc(q[l][0])}</summary><p>${esc(q[l][1])}</p></details>`).join('');
   document.querySelectorAll('[data-i]').forEach(e => { const k = e.dataset.i; e.textContent = l === 'en' ? (en[k] || fr[k]) : fr[k]; });
   btn.textContent = l === 'en' ? 'Français' : 'English';

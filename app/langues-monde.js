@@ -1,4 +1,4 @@
-/* Langues du monde pour Stock Clinique : arabe, portugais, allemand, italien, haoussa, yoruba, igbo, pulaar, twi,
+/* Langues du monde pour APSA Clinique : arabe, portugais, allemand, italien, haoussa, yoruba, igbo, pulaar, twi,
    créole haïtien, japonais, coréen, indonésien, vietnamien, thaï, bengali, ourdou.
    Traduction automatique (IA) : à faire relire par des locuteurs natifs. Clé : le texte français. */
 (function () {
@@ -4830,24 +4830,24 @@
 "bn": "ব্যাকআপ পুনরুদ্ধার হয়েছে।",
 "ur": "بیک اپ بحال ہو گیا۔"
 },
-"Ce fichier n'est pas une sauvegarde valide de Stock Clinique.": {
-"ar": "هذا الملف ليس نسخة احتياطية صالحة من Stock Clinique.",
-"pt": "Este arquivo não é uma cópia de segurança válida do Stock Clinique.",
-"de": "Diese Datei ist keine gültige Sicherung von Stock Clinique.",
-"it": "Questo file non è un backup valido di Stock Clinique.",
-"ha": "Wannan fayil ba ingantaccen kwafin ajiya na Stock Clinique ba ne.",
-"yo": "Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ Stock Clinique tó tọ́.",
-"ig": "Faịlụ a abụghị nchekwa Stock Clinique ziri ezi.",
-"ff": "Ndee fiilde wonaa danndugol Stock Clinique laaɓtungol.",
-"tw": "Saa fael yi nyɛ Stock Clinique backup papa.",
-"ht": "Fichye sa a pa yon sovgad Stock Clinique ki valab.",
-"ja": "このファイルは正しい Stock Clinique のバックアップではありません。",
-"ko": "이 파일은 올바른 Stock Clinique 백업이 아닙니다.",
-"id": "File ini bukan cadangan Stock Clinique yang sah.",
-"vi": "File này không phải là bản sao lưu hợp lệ của Stock Clinique.",
-"th": "ไฟล์นี้ไม่ใช่ข้อมูลสำรองของ Stock Clinique ที่ถูกต้อง",
-"bn": "এই ফাইলটি Stock Clinique-এর বৈধ ব্যাকআপ নয়।",
-"ur": "یہ فائل Stock Clinique کا درست بیک اپ نہیں ہے۔"
+"Ce fichier n'est pas une sauvegarde valide de APSA Clinique.": {
+"ar": "هذا الملف ليس نسخة احتياطية صالحة من APSA Clinique.",
+"pt": "Este arquivo não é uma cópia de segurança válida do APSA Clinique.",
+"de": "Diese Datei ist keine gültige Sicherung von APSA Clinique.",
+"it": "Questo file non è un backup valido di APSA Clinique.",
+"ha": "Wannan fayil ba ingantaccen kwafin ajiya na APSA Clinique ba ne.",
+"yo": "Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ APSA Clinique tó tọ́.",
+"ig": "Faịlụ a abụghị nchekwa APSA Clinique ziri ezi.",
+"ff": "Ndee fiilde wonaa danndugol APSA Clinique laaɓtungol.",
+"tw": "Saa fael yi nyɛ APSA Clinique backup papa.",
+"ht": "Fichye sa a pa yon sovgad APSA Clinique ki valab.",
+"ja": "このファイルは正しい APSA Clinique のバックアップではありません。",
+"ko": "이 파일은 올바른 APSA Clinique 백업이 아닙니다.",
+"id": "File ini bukan cadangan APSA Clinique yang sah.",
+"vi": "File này không phải là bản sao lưu hợp lệ của APSA Clinique.",
+"th": "ไฟล์นี้ไม่ใช่ข้อมูลสำรองของ APSA Clinique ที่ถูกต้อง",
+"bn": "এই ফাইলটি APSA Clinique-এর বৈধ ব্যাকআপ নয়।",
+"ur": "یہ فائل APSA Clinique کا درست بیک اپ نہیں ہے۔"
 },
 "Fichier exporté (s'ouvre avec Excel).": {
 "ar": "تم تصدير الملف (يُفتح بـ Excel).",
@@ -11518,24 +11518,24 @@
 "bn": "আগে কিছু স্টক ইন লিখুন।",
 "ur": "پہلے کچھ اسٹاک آمد درج کریں۔"
 },
-"Envoyé depuis Stock Clinique RDC": {
-"ar": "أُرسل من Stock Clinique RDC",
-"pt": "Enviado do Stock Clinique RDC",
-"de": "Gesendet aus Stock Clinique RDC",
-"it": "Inviato da Stock Clinique RDC",
-"ha": "An aiko daga Stock Clinique RDC",
-"yo": "A fi ránṣẹ́ láti Stock Clinique RDC",
-"ig": "E zitere ya site na Stock Clinique RDC",
-"ff": "Neldaa gila e Stock Clinique RDC",
-"tw": "Wɔfiri Stock Clinique RDC so somaeɛ",
-"ht": "Voye depi Stock Clinique RDC",
-"ja": "Stock Clinique RDC から送信",
-"ko": "Stock Clinique RDC에서 보냄",
-"id": "Dikirim dari Stock Clinique RDC",
-"vi": "Gửi từ Stock Clinique RDC",
-"th": "ส่งจาก Stock Clinique RDC",
-"bn": "Stock Clinique RDC থেকে পাঠানো",
-"ur": "Stock Clinique RDC سے بھیجا گیا"
+"Envoyé depuis APSA Clinique": {
+"ar": "أُرسل من APSA Clinique",
+"pt": "Enviado do APSA Clinique",
+"de": "Gesendet aus APSA Clinique",
+"it": "Inviato da APSA Clinique",
+"ha": "An aiko daga APSA Clinique",
+"yo": "A fi ránṣẹ́ láti APSA Clinique",
+"ig": "E zitere ya site na APSA Clinique",
+"ff": "Neldaa gila e APSA Clinique",
+"tw": "Wɔfiri APSA Clinique so somaeɛ",
+"ht": "Voye depi APSA Clinique",
+"ja": "APSA Clinique から送信",
+"ko": "APSA Clinique에서 보냄",
+"id": "Dikirim dari APSA Clinique",
+"vi": "Gửi từ APSA Clinique",
+"th": "ส่งจาก APSA Clinique",
+"bn": "APSA Clinique থেকে পাঠানো",
+"ur": "APSA Clinique سے بھیجا گیا"
 },
 "FICHE DE COMPTAGE (INVENTAIRE)": {
 "ar": "ورقة العدّ (الجرد)",
@@ -12677,24 +12677,24 @@
 "bn": "নতুন? গাইডে প্রতিটি স্ক্রিন ধাপে ধাপে বোঝানো আছে।",
 "ur": "نئے ہیں؟ گائیڈ ہر اسکرین کو قدم بہ قدم سمجھاتی ہے۔"
 },
-"Bienvenue dans Stock Clinique": {
-"ar": "مرحبًا بك في Stock Clinique",
-"pt": "Bem-vindo ao Stock Clinique",
-"de": "Willkommen bei Stock Clinique",
-"it": "Benvenuti in Stock Clinique",
-"ha": "Barka da zuwa Stock Clinique",
-"yo": "Ẹ káàbọ̀ sí Stock Clinique",
-"ig": "Nnọọ na Stock Clinique",
-"ff": "A jaɓɓaama e Stock Clinique",
-"tw": "Akwaaba ba Stock Clinique",
-"ht": "Byenveni nan Stock Clinique",
-"ja": "Stock Clinique へようこそ",
-"ko": "Stock Clinique에 오신 것을 환영합니다",
-"id": "Selamat datang di Stock Clinique",
-"vi": "Chào mừng đến với Stock Clinique",
-"th": "ยินดีต้อนรับสู่ Stock Clinique",
-"bn": "Stock Clinique-এ স্বাগতম",
-"ur": "Stock Clinique میں خوش آمدید"
+"Bienvenue dans APSA Clinique": {
+"ar": "مرحبًا بك في APSA Clinique",
+"pt": "Bem-vindo ao APSA Clinique",
+"de": "Willkommen bei APSA Clinique",
+"it": "Benvenuti in APSA Clinique",
+"ha": "Barka da zuwa APSA Clinique",
+"yo": "Ẹ káàbọ̀ sí APSA Clinique",
+"ig": "Nnọọ na APSA Clinique",
+"ff": "A jaɓɓaama e APSA Clinique",
+"tw": "Akwaaba ba APSA Clinique",
+"ht": "Byenveni nan APSA Clinique",
+"ja": "APSA Clinique へようこそ",
+"ko": "APSA Clinique에 오신 것을 환영합니다",
+"id": "Selamat datang di APSA Clinique",
+"vi": "Chào mừng đến với APSA Clinique",
+"th": "ยินดีต้อนรับสู่ APSA Clinique",
+"bn": "APSA Clinique-এ স্বাগতম",
+"ur": "APSA Clinique میں خوش آمدید"
 },
 "Votre langue": {
 "ar": "لغتك",
@@ -13057,24 +13057,24 @@
 "bn": "আপনার ক্লিনিকের জন্য সহজ স্টক ব্যবস্থাপনা, ইন্টারনেট ছাড়াও।",
 "ur": "آپ کے کلینک کے اسٹاک کا آسان انتظام، انٹرنیٹ کے بغیر بھی۔"
 },
-"Ce que fait Stock Clinique": {
-"ar": "ماذا يفعل Stock Clinique",
-"pt": "O que o Stock Clinique faz",
-"de": "Was Stock Clinique macht",
-"it": "Cosa fa Stock Clinique",
-"ha": "Abin da Stock Clinique ke yi",
-"yo": "Ohun tí Stock Clinique ń ṣe",
-"ig": "Ihe Stock Clinique na-eme",
-"ff": "Ko Stock Clinique waɗata",
-"tw": "Nea Stock Clinique yɛ",
-"ht": "Sa Stock Clinique fè",
-"ja": "Stock Clinique でできること",
-"ko": "Stock Clinique가 하는 일",
-"id": "Yang dilakukan Stock Clinique",
-"vi": "Stock Clinique làm được gì",
-"th": "Stock Clinique ทำอะไรได้บ้าง",
-"bn": "Stock Clinique কী করে",
-"ur": "Stock Clinique کیا کرتا ہے"
+"Ce que fait APSA Clinique": {
+"ar": "ماذا يفعل APSA Clinique",
+"pt": "O que o APSA Clinique faz",
+"de": "Was APSA Clinique macht",
+"it": "Cosa fa APSA Clinique",
+"ha": "Abin da APSA Clinique ke yi",
+"yo": "Ohun tí APSA Clinique ń ṣe",
+"ig": "Ihe APSA Clinique na-eme",
+"ff": "Ko APSA Clinique waɗata",
+"tw": "Nea APSA Clinique yɛ",
+"ht": "Sa APSA Clinique fè",
+"ja": "APSA Clinique でできること",
+"ko": "APSA Clinique가 하는 일",
+"id": "Yang dilakukan APSA Clinique",
+"vi": "APSA Clinique làm được gì",
+"th": "APSA Clinique ทำอะไรได้บ้าง",
+"bn": "APSA Clinique কী করে",
+"ur": "APSA Clinique کیا کرتا ہے"
 },
 "📦 Stock, entrées et sorties de chaque médicament, réactif et consommable": {
 "ar": "📦 المخزون والإدخالات والإخراجات لكل دواء وكاشف ومستهلك",
@@ -13266,24 +13266,24 @@
 "bn": "ব্যবহার নির্দেশিকায় প্রতিটি স্ক্রিন ধাপে ধাপে বোঝানো আছে। স্ক্রিনের ওপরে 📘 বোতাম দিয়ে যেকোনো সময় এটি আবার খুলতে পারবেন।",
 "ur": "استعمال کی گائیڈ ہر اسکرین کو قدم بہ قدم سمجھاتی ہے۔ آپ اسے اسکرین کے اوپر 📘 بٹن سے کسی بھی وقت دوبارہ کھول سکتے ہیں۔"
 },
-"À quoi sert Stock Clinique ?": {
-"ar": "ما فائدة Stock Clinique؟",
-"pt": "Para que serve o Stock Clinique?",
-"de": "Wofür ist Stock Clinique da?",
-"it": "A cosa serve Stock Clinique?",
-"ha": "Menene amfanin Stock Clinique?",
-"yo": "Kí ni Stock Clinique wà fún?",
-"ig": "Gịnị ka Stock Clinique bara?",
-"ff": "Ko honɗum Stock Clinique nafata ?",
-"tw": "Dɛn na Stock Clinique yɛ?",
-"ht": "Kisa Stock Clinique fè?",
-"ja": "Stock Clinique は何に使いますか？",
-"ko": "Stock Clinique는 어디에 쓰나요?",
-"id": "Untuk apa Stock Clinique?",
-"vi": "Stock Clinique dùng để làm gì?",
-"th": "Stock Clinique ใช้ทำอะไร?",
-"bn": "Stock Clinique কিসের জন্য?",
-"ur": "Stock Clinique کس کام آتا ہے؟"
+"À quoi sert APSA Clinique ?": {
+"ar": "ما فائدة APSA Clinique؟",
+"pt": "Para que serve o APSA Clinique?",
+"de": "Wofür ist APSA Clinique da?",
+"it": "A cosa serve APSA Clinique?",
+"ha": "Menene amfanin APSA Clinique?",
+"yo": "Kí ni APSA Clinique wà fún?",
+"ig": "Gịnị ka APSA Clinique bara?",
+"ff": "Ko honɗum APSA Clinique nafata ?",
+"tw": "Dɛn na APSA Clinique yɛ?",
+"ht": "Kisa APSA Clinique fè?",
+"ja": "APSA Clinique は何に使いますか？",
+"ko": "APSA Clinique는 어디에 쓰나요?",
+"id": "Untuk apa APSA Clinique?",
+"vi": "APSA Clinique dùng để làm gì?",
+"th": "APSA Clinique ใช้ทำอะไร?",
+"bn": "APSA Clinique কিসের জন্য?",
+"ur": "APSA Clinique کس کام آتا ہے؟"
 },
 "Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander.": {
 "ar": "يساعد عيادتك أو مستشفاك أو مركزك الصحي على ألّا تنفد الأدوية أو الكواشف أبدًا للمرضى، وعلى تجنّب الخسائر بسبب المنتجات المنتهية الصلاحية، وعلى معرفة ما يدخل وما يخرج وما يجب طلبه في أي وقت.",
@@ -28212,3 +28212,6 @@
 };
   for (const k in M) { D[k] = D[k] || {}; for (const l in M[k]) D[k][l] = M[k][l]; }
 })();
+
+/* Présentation marketing d'APSA Clinique (écran de connexion) */
+(function(){var D=window.STOCK_TRADUCTIONS||(window.STOCK_TRADUCTIONS={});var K=["Stock, caisse, factures et dossiers patients dans une seule application, même sans internet.", "Elle aide votre pharmacie, clinique, hôpital, centre de santé ou laboratoire à ne jamais manquer de médicaments, à éviter les pertes, à suivre chaque franc, à facturer patients et assurances, et à rendre le rapport mensuel à temps.", "📦 Stock, lots et péremptions, avec alertes avant la rupture", "📷 Scanner de codes-barres par la caméra", "💵 Caisse, factures et Mobile Money", "🛡 Assurances et mutuelles", "🛒 Bons de commande et réquisitions proposés automatiquement", "🏛 Rapport mensuel au ministère prêt à signer", "🩺 Dossiers patients chiffrés et laboratoire", "📊 Comptabilité et rapports PDF, Word et Excel", "📶 Marche sans internet, sur téléphone et ordinateur, en 29 langues"];var T={"en": ["Stock, cash desk, invoices and patient records in one app, even without internet.", "It helps your pharmacy, clinic, hospital, health centre or laboratory never run out of medicines, avoid losses, track every franc, bill patients and insurers, and hand in the monthly report on time.", "📦 Stock, batches and expiry dates, with alerts before stock-outs", "📷 Barcode scanner using the camera", "💵 Cash desk, invoices and Mobile Money", "🛡 Insurers and mutuals", "🛒 Purchase orders and requisitions suggested automatically", "🏛 Monthly ministry report ready to sign", "🩺 Encrypted patient records and laboratory", "📊 Accounting and PDF, Word and Excel reports", "📶 Works without internet, on phone and computer, in 29 languages"], "es": ["Stock, caja, facturas e historiales de pacientes en una sola aplicación, incluso sin internet.", "Ayuda a su farmacia, clínica, hospital, centro de salud o laboratorio a no quedarse nunca sin medicamentos, evitar pérdidas, seguir cada franco, facturar a pacientes y seguros, y entregar el informe mensual a tiempo.", "📦 Stock, lotes y caducidades, con alertas antes de la rotura", "📷 Escáner de códigos de barras con la cámara", "💵 Caja, facturas y Mobile Money", "🛡 Seguros y mutuas", "🛒 Pedidos y requisiciones propuestos automáticamente", "🏛 Informe mensual al ministerio listo para firmar", "🩺 Historiales de pacientes cifrados y laboratorio", "📊 Contabilidad e informes en PDF, Word y Excel", "📶 Funciona sin internet, en teléfono y ordenador, en 29 idiomas"], "pt": ["Stock, caixa, faturas e processos de doentes numa só aplicação, mesmo sem internet.", "Ajuda a sua farmácia, clínica, hospital, centro de saúde ou laboratório a nunca ficar sem medicamentos, evitar perdas, seguir cada franco, faturar doentes e seguradoras e entregar o relatório mensal a tempo.", "📦 Stock, lotes e validades, com alertas antes da rutura", "📷 Leitor de códigos de barras pela câmara", "💵 Caixa, faturas e Mobile Money", "🛡 Seguradoras e mútuas", "🛒 Notas de encomenda e requisições propostas automaticamente", "🏛 Relatório mensal ao ministério pronto a assinar", "🩺 Processos de doentes cifrados e laboratório", "📊 Contabilidade e relatórios em PDF, Word e Excel", "📶 Funciona sem internet, no telefone e no computador, em 29 línguas"], "de": ["Lager, Kasse, Rechnungen und Patientenakten in einer App, auch ohne Internet.", "Sie hilft Ihrer Apotheke, Klinik, Ihrem Krankenhaus, Gesundheitszentrum oder Labor, nie ohne Medikamente zu sein, Verluste zu vermeiden, jeden Franc zu verfolgen, Patienten und Versicherungen abzurechnen und den Monatsbericht pünktlich abzugeben.", "📦 Bestand, Chargen und Verfallsdaten, mit Warnungen vor Engpässen", "📷 Barcode-Scanner über die Kamera", "💵 Kasse, Rechnungen und Mobile Money", "🛡 Versicherungen und Krankenkassen", "🛒 Bestellungen und Anforderungen automatisch vorgeschlagen", "🏛 Monatsbericht an das Ministerium unterschriftsbereit", "🩺 Verschlüsselte Patientenakten und Labor", "📊 Buchhaltung und Berichte als PDF, Word und Excel", "📶 Funktioniert ohne Internet, auf Telefon und Computer, in 29 Sprachen"], "it": ["Scorte, cassa, fatture e cartelle dei pazienti in un'unica app, anche senza internet.", "Aiuta la vostra farmacia, clinica, ospedale, centro sanitario o laboratorio a non restare mai senza farmaci, evitare perdite, seguire ogni franco, fatturare pazienti e assicurazioni e consegnare il rapporto mensile in tempo.", "📦 Scorte, lotti e scadenze, con avvisi prima della rottura", "📷 Scanner di codici a barre con la fotocamera", "💵 Cassa, fatture e Mobile Money", "🛡 Assicurazioni e mutue", "🛒 Ordini e richieste proposti automaticamente", "🏛 Rapporto mensile al ministero pronto da firmare", "🩺 Cartelle dei pazienti cifrate e laboratorio", "📊 Contabilità e rapporti in PDF, Word ed Excel", "📶 Funziona senza internet, su telefono e computer, in 29 lingue"], "ht": ["Stòk, kès, fakti ak dosye pasyan nan yon sèl aplikasyon, menm san entènèt.", "Li ede famasi, klinik, lopital, sant sante oswa laboratwa w pa janm manke medikaman, evite pèt, swiv chak fran, fè fakti pou pasyan ak asirans, epi remèt rapò chak mwa a alè.", "📦 Stòk, lo ak dat ekspirasyon, ak alèt anvan rupti", "📷 Eskanè kòd ba ak kamera a", "💵 Kès, fakti ak Mobile Money", "🛡 Asirans ak mityèl", "🛒 Kòmand ak rekizisyon pwopoze otomatikman", "🏛 Rapò chak mwa pou ministè a pare pou siyen", "🩺 Dosye pasyan chifre ak laboratwa", "📊 Kontabilite ak rapò PDF, Word ak Excel", "📶 Mache san entènèt, sou telefòn ak òdinatè, nan 29 lang"], "id": ["Stok, kasir, faktur dan rekam medis pasien dalam satu aplikasi, bahkan tanpa internet.", "Membantu apotek, klinik, rumah sakit, puskesmas atau laboratorium Anda agar tidak pernah kehabisan obat, menghindari kerugian, melacak setiap franc, menagih pasien dan asuransi, serta menyerahkan laporan bulanan tepat waktu.", "📦 Stok, batch dan tanggal kedaluwarsa, dengan peringatan sebelum habis", "📷 Pemindai barcode dengan kamera", "💵 Kasir, faktur dan Mobile Money", "🛡 Asuransi dan mutual", "🛒 Pesanan pembelian dan permintaan diusulkan otomatis", "🏛 Laporan bulanan ke kementerian siap ditandatangani", "🩺 Rekam medis pasien terenkripsi dan laboratorium", "📊 Akuntansi dan laporan PDF, Word dan Excel", "📶 Berjalan tanpa internet, di ponsel dan komputer, dalam 29 bahasa"], "sw": ["Akiba, keshia, ankara na faili za wagonjwa katika programu moja, hata bila intaneti.", "Inasaidia duka la dawa, kliniki, hospitali, kituo cha afya au maabara yako kutokosa dawa kamwe, kuepuka hasara, kufuatilia kila faranga, kutoza wagonjwa na bima, na kuwasilisha ripoti ya mwezi kwa wakati.", "📦 Akiba, bechi na tarehe za kuisha, na tahadhari kabla ya kuisha", "📷 Kichanganuzi cha misimbopau kwa kamera", "💵 Keshia, ankara na Mobile Money", "🛡 Bima na mifuko ya afya", "🛒 Oda za ununuzi na maombi yanayopendekezwa yenyewe", "🏛 Ripoti ya mwezi kwa wizara tayari kusainiwa", "🩺 Faili za wagonjwa zilizosimbwa na maabara", "📊 Uhasibu na ripoti za PDF, Word na Excel", "📶 Inafanya kazi bila intaneti, kwenye simu na kompyuta, kwa lugha 29"], "ln": ["Stock, caisse, ba facture mpe ba dossier ya bakɔnɔ na application moko, ata soki internet ezali te.", "Esalisaka pharmacie, clinique, lopitalo, centre de santé to laboratoire na yo ete nkisi esila te, oboya bobungisi, olanda franc nyonso, ofuta bakɔnɔ mpe baasirans, mpe ozongisa rapport ya sanza na ngonga.", "📦 Stock, ba lot mpe mikolo ya kosila, na bakebisi liboso ya kosila", "📷 Scanner ya ba code-barre na caméra", "💵 Caisse, ba facture mpe Mobile Money", "🛡 Baasirans mpe ba mutuelle", "🛒 Ba bon de commande mpe ba réquisition oyo epesamaka yango moko", "🏛 Rapport ya sanza mpo na ministère, prêt mpo na kotia signature", "🩺 Ba dossier ya bakɔnɔ na sekele mpe laboratoire", "📊 Comptabilité mpe ba rapport PDF, Word mpe Excel", "📶 Esalaka kozanga internet, na telefone mpe ordinateur, na minoko 29"], "lua": ["Stock, caisse, ba facture ne bidimu bia babedi mu application umue, nansha kakuyi internet.", "Udi wambuluisha pharmacie, clinique, lupitadi, centre de santé anyi laboratoire webe bua manga kaapu, bua kuepuka dijimija, kulonda franc yonso, kufutshisha babedi ne baasirans, ne kufila rapport wa ngondo mu dîba.", "📦 Stock, ba lot ne matuku a kujika, ne makenga kumpala kua kupua", "📷 Scanner wa ba code-barre ne caméra", "💵 Caisse, ba facture ne Mobile Money", "🛡 Baasirans ne ba mutuelle", "🛒 Ba bon de commande ne ba réquisition bidi bipeshibua nkayabi", "🏛 Rapport wa ngondo bua ministère mulongolola bua kuteka signature", "🩺 Bidimu bia babedi ne musoko ne laboratoire", "📊 Comptabilité ne ba rapport PDF, Word ne Excel", "📶 Udi wenza mudimu kakuyi internet, pa telefone ne ordinateur, mu miakulu 29"], "kg": ["Stock, caisse, ba facture ti ba dossier ya bambefo na application mosi, ata kana internet kele ve.", "Yo ke sadisa pharmacie, clinique, lupitalu, centre de santé to laboratoire na nge sambu bisumu ya nkisi kumana ve, kuvanda ve ti bubungisi, kulanda franc yonso, kufutisa bambefo ti baasirans, ti kupesa rapport ya ngonda na ntangu.", "📦 Stock, ba lot ti bilumbu ya kumana, ti bikebisi na ntwala ya kumana", "📷 Scanner ya ba code-barre ti caméra", "💵 Caisse, ba facture ti Mobile Money", "🛡 Baasirans ti ba mutuelle", "🛒 Ba bon de commande ti ba réquisition yina ke pesamaka yo mosi", "🏛 Rapport ya ngonda sambu na ministère, me kubama sambu na kutula signature", "🩺 Ba dossier ya bambefo ti kinsweki ti laboratoire", "📊 Comptabilité ti ba rapport PDF, Word ti Excel", "📶 Yo ke sala kukonda internet, na telefone ti ordinateur, na bandinga 29"], "rw": ["Ububiko, kasi, fagitire n'amadosiye y'abarwayi muri porogaramu imwe, ndetse nta interineti.", "Ifasha farumasi, ivuriro, ibitaro, ikigo nderabuzima cyangwa laboratwari yawe kutabura imiti, kwirinda igihombo, gukurikirana buri franc, kwishyuza abarwayi n'ubwishingizi, no gutanga raporo y'ukwezi ku gihe.", "📦 Ububiko, lots n'amatariki yo kurangira, n'imiburo mbere yo kubura", "📷 Gusoma barcode ukoresheje kamera", "💵 Kasi, fagitire na Mobile Money", "🛡 Ubwishingizi na mituweli", "🛒 Komande na rekizisiyo bitangwa byonyine", "🏛 Raporo y'ukwezi ya minisiteri yiteguye gusinywa", "🩺 Amadosiye y'abarwayi afunze mu ibanga na laboratwari", "📊 Ibaruramari na raporo za PDF, Word na Excel", "📶 Ikora nta interineti, kuri telefoni na mudasobwa, mu ndimi 29"], "bm": ["Maracogo, wari bɔnyɔrɔ, fakitiri ani banabagatɔw ka sɛbɛnw application kelen kɔnɔ, hali ni ɛntɛrinɛti tɛ.", "A bɛ i ka furafeerelikɛyɔrɔ, kilinikɛ, dɔgɔtɔrɔso, kɛnɛyaso walima laboratwari dɛmɛ walasa fura kana ban abada, ka bɔnɛ bali, ka dɔrɔmɛ bɛɛ kɔlɔsi, ka banabagatɔw ni asiransiw sara, ani ka kalo rapɔɔri di a waati la.", "📦 Maracogo, lotiw ani banni donw, ni lasɔminiw ye sani a ka ban", "📷 Kodi-barew lajɛ ni kamera ye", "💵 Wari bɔnyɔrɔ, fakitiriw ani Mobile Money", "🛡 Asiransiw ani mitiyɛliw", "🛒 Komandiw ani rekizisiyɔnw bɛ fɔ u yɛrɛ ma", "🏛 Kalo rapɔɔri minisiri ye, labɛnnen ka bolonɔ bila a la", "🩺 Banabagatɔw ka sɛbɛnw ni gundo ye ani laboratwari", "📊 Jatebɔ ani rapɔɔriw PDF, Word ani Excel la", "📶 A bɛ baara kɛ ni ɛntɛrinɛti tɛ, telefɔni ni ɔridinatɛri kan, kan 29 la"], "wo": ["Stock, kees, faktiir ak kayitu jarag yi ci benn application, ba ci lu internet amul.", "Day dimbali sa farmasi, klinik, lopitaal, sant de sante walla laboratwaar ngir garab yi du jeex mukk, nga moytu ñàkk, topp bépp dërëm, feyloo jarag yi ak asiraas yi, te jox rapooru weer wi ci waxtu.", "📦 Stock, lot yi ak bési jeexital, ak artu balaa muy jeex", "📷 Skaneer kood-baar ak kamera", "💵 Kees, faktiir ak Mobile Money", "🛡 Asiraas ak mitiyel", "🛒 Komand ak rekizisiyoŋ yu ñuy wax ci seen bopp", "🏛 Rapoŕu weer wi ngir ministeer bi, pare ngir xaatim", "🩺 Kayitu jarag yu ñu tëj ak kod ak laboratwaar", "📊 Kontabilite ak rapoor PDF, Word ak Excel", "📶 Day dox te amul internet, ci telefon ak ordinatëer, ci 29 làkk"], "hi": ["स्टॉक, कैश काउंटर, बिल और मरीज़ों की फ़ाइलें एक ही ऐप में, बिना इंटरनेट के भी।", "यह आपकी फ़ार्मेसी, क्लिनिक, अस्पताल, स्वास्थ्य केंद्र या लैब की मदद करता है कि दवाइयाँ कभी ख़त्म न हों, नुकसान से बचें, हर फ़्रैंक का हिसाब रहे, मरीज़ों और बीमा को बिल भेजें और मासिक रिपोर्ट समय पर दें।", "📦 स्टॉक, बैच और समाप्ति तिथियाँ, कमी से पहले चेतावनी के साथ", "📷 कैमरे से बारकोड स्कैनर", "💵 कैश काउंटर, बिल और मोबाइल मनी", "🛡 बीमा और म्यूचुअल", "🛒 ख़रीद आदेश और माँग-पत्र अपने आप सुझाए जाते हैं", "🏛 मंत्रालय की मासिक रिपोर्ट हस्ताक्षर के लिए तैयार", "🩺 एन्क्रिप्टेड मरीज़ फ़ाइलें और लैब", "📊 लेखा और PDF, Word व Excel रिपोर्ट", "📶 बिना इंटरनेट, फ़ोन और कंप्यूटर पर, 29 भाषाओं में चलता है"], "zh": ["库存、收银、发票和患者档案，一个应用全搞定，没有网络也能用。", "帮助您的药房、诊所、医院、卫生中心或化验室永不断药、减少损失、管好每一分钱、向患者和保险开票，并按时上交月报。", "📦 库存、批号和有效期，缺货前提醒", "📷 用摄像头扫描条形码", "💵 收银、发票和移动支付", "🛡 保险和互助会", "🛒 自动建议采购单和领用单", "🏛 卫生部月报，签字即可上交", "🩺 加密的患者档案和化验室", "📊 财务以及 PDF、Word 和 Excel 报表", "📶 无需网络，手机和电脑都能用，支持 29 种语言"], "ar": ["المخزون والصندوق والفواتير وملفات المرضى في تطبيق واحد، حتى بدون إنترنت.", "يساعد صيدليتك أو عيادتك أو مستشفاك أو مركزك الصحي أو مختبرك على ألا تنفد الأدوية أبدًا، وتجنب الخسائر، وتتبع كل فرنك، وفوترة المرضى وشركات التأمين، وتسليم التقرير الشهري في وقته.", "📦 المخزون والدفعات وتواريخ الانتهاء، مع تنبيهات قبل النفاد", "📷 ماسح الرموز الشريطية بالكاميرا", "💵 الصندوق والفواتير والدفع عبر الهاتف", "🛡 التأمينات والتعاضديات", "🛒 أوامر الشراء والطلبات مقترحة تلقائيًا", "🏛 التقرير الشهري للوزارة جاهز للتوقيع", "🩺 ملفات مرضى مشفّرة ومختبر", "📊 المحاسبة وتقارير PDF وWord وExcel", "📶 يعمل بدون إنترنت، على الهاتف والحاسوب، بـ29 لغة"], "ja": ["在庫、レジ、請求書、患者カルテをひとつのアプリで。インターネットなしでも使えます。", "薬局、診療所、病院、保健センター、検査室で、薬を切らさず、損失を防ぎ、お金の流れを把握し、患者と保険に請求し、月次報告を期限内に提出できます。", "📦 在庫・ロット・使用期限、欠品前にお知らせ", "📷 カメラでバーコードを読み取り", "💵 レジ、請求書、モバイルマネー", "🛡 保険と共済", "🛒 発注書と請求伝票を自動で提案", "🏛 省への月次報告、署名するだけ", "🩺 暗号化された患者カルテと検査室", "📊 会計と PDF・Word・Excel の報告書", "📶 インターネットなしで、スマホでもパソコンでも、29言語で動きます"], "ko": ["재고, 계산대, 청구서, 환자 기록을 하나의 앱으로, 인터넷 없이도.", "약국, 병원, 의원, 보건소, 검사실이 약이 떨어지지 않게 하고, 손실을 막고, 돈의 흐름을 관리하고, 환자와 보험에 청구하고, 월간 보고서를 제때 내도록 돕습니다.", "📦 재고, 로트, 유효기한, 품절 전 알림", "📷 카메라로 바코드 스캔", "💵 계산대, 청구서, 모바일 머니", "🛡 보험과 공제조합", "🛒 구매 주문서와 청구서를 자동 제안", "🏛 보건부 월간 보고서, 서명만 하면 끝", "🩺 암호화된 환자 기록과 검사실", "📊 회계와 PDF, Word, Excel 보고서", "📶 인터넷 없이 휴대폰과 컴퓨터에서 29개 언어로 작동"], "vi": ["Kho, thu ngân, hóa đơn và hồ sơ bệnh nhân trong một ứng dụng, kể cả khi không có internet.", "Giúp nhà thuốc, phòng khám, bệnh viện, trạm y tế hoặc phòng xét nghiệm của bạn không bao giờ hết thuốc, tránh thất thoát, theo dõi từng đồng, lập hóa đơn cho bệnh nhân và bảo hiểm, và nộp báo cáo tháng đúng hạn.", "📦 Kho, lô và hạn dùng, cảnh báo trước khi hết", "📷 Quét mã vạch bằng camera", "💵 Thu ngân, hóa đơn và Mobile Money", "🛡 Bảo hiểm và quỹ tương hỗ", "🛒 Đơn đặt hàng và phiếu yêu cầu được đề xuất tự động", "🏛 Báo cáo tháng gửi bộ, sẵn sàng ký", "🩺 Hồ sơ bệnh nhân được mã hóa và xét nghiệm", "📊 Kế toán và báo cáo PDF, Word, Excel", "📶 Chạy không cần internet, trên điện thoại và máy tính, 29 ngôn ngữ"], "th": ["สต็อก แคชเชียร์ ใบแจ้งหนี้ และแฟ้มผู้ป่วยในแอปเดียว แม้ไม่มีอินเทอร์เน็ต", "ช่วยร้านยา คลินิก โรงพยาบาล ศูนย์สุขภาพ หรือห้องปฏิบัติการของคุณไม่ให้ยาขาด ลดการสูญเสีย ติดตามทุกฟรังก์ เรียกเก็บเงินจากผู้ป่วยและประกัน และส่งรายงานประจำเดือนตรงเวลา", "📦 สต็อก ล็อต และวันหมดอายุ พร้อมแจ้งเตือนก่อนของหมด", "📷 สแกนบาร์โค้ดด้วยกล้อง", "💵 แคชเชียร์ ใบแจ้งหนี้ และโมบายมันนี่", "🛡 ประกันและกองทุนสวัสดิการ", "🛒 ใบสั่งซื้อและใบเบิกเสนอให้อัตโนมัติ", "🏛 รายงานประจำเดือนถึงกระทรวง พร้อมลงนาม", "🩺 แฟ้มผู้ป่วยเข้ารหัสและห้องปฏิบัติการ", "📊 บัญชีและรายงาน PDF, Word และ Excel", "📶 ใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต บนโทรศัพท์และคอมพิวเตอร์ 29 ภาษา"], "bn": ["স্টক, ক্যাশ, বিল ও রোগীর নথি এক অ্যাপে, ইন্টারনেট ছাড়াও।", "আপনার ফার্মেসি, ক্লিনিক, হাসপাতাল, স্বাস্থ্যকেন্দ্র বা ল্যাবকে কখনো ওষুধ ফুরিয়ে না যেতে, ক্ষতি এড়াতে, প্রতিটি ফ্রাঁর হিসাব রাখতে, রোগী ও বীমাকে বিল দিতে এবং মাসিক রিপোর্ট সময়মতো জমা দিতে সাহায্য করে।", "📦 স্টক, ব্যাচ ও মেয়াদ, ফুরানোর আগে সতর্কতা", "📷 ক্যামেরা দিয়ে বারকোড স্ক্যানার", "💵 ক্যাশ, বিল ও মোবাইল মানি", "🛡 বীমা ও পারস্পরিক তহবিল", "🛒 ক্রয় আদেশ ও চাহিদাপত্র নিজে থেকে প্রস্তাবিত", "🏛 মন্ত্রণালয়ের মাসিক রিপোর্ট স্বাক্ষরের জন্য প্রস্তুত", "🩺 এনক্রিপ্ট করা রোগীর নথি ও ল্যাব", "📊 হিসাব ও PDF, Word, Excel রিপোর্ট", "📶 ইন্টারনেট ছাড়া, ফোন ও কম্পিউটারে, ২৯টি ভাষায় চলে"], "ur": ["اسٹاک، کیش کاؤنٹر، بل اور مریضوں کی فائلیں ایک ہی ایپ میں، انٹرنیٹ کے بغیر بھی۔", "یہ آپ کی فارمیسی، کلینک، اسپتال، صحت مرکز یا لیبارٹری کی مدد کرتی ہے کہ دوائیں کبھی ختم نہ ہوں، نقصان سے بچیں، ہر فرانک کا حساب رہے، مریضوں اور بیموں کو بل دیں اور ماہانہ رپورٹ وقت پر جمع کرائیں۔", "📦 اسٹاک، بیچ اور میعاد، کمی سے پہلے انتباہ کے ساتھ", "📷 کیمرے سے بارکوڈ اسکینر", "💵 کیش کاؤنٹر، بل اور موبائل منی", "🛡 بیمے اور باہمی فنڈ", "🛒 خریداری آرڈر اور طلب نامے خود تجویز ہوتے ہیں", "🏛 وزارت کی ماہانہ رپورٹ دستخط کے لیے تیار", "🩺 خفیہ کردہ مریض فائلیں اور لیبارٹری", "📊 حساب کتاب اور PDF، Word اور Excel رپورٹیں", "📶 انٹرنیٹ کے بغیر، فون اور کمپیوٹر پر، 29 زبانوں میں چلتی ہے"], "ha": ["Ajiya, wurin biya, takardun kuɗi da fayilolin marasa lafiya a manhaja ɗaya, ko babu intanet.", "Tana taimaka wa kantin magani, asibiti, cibiyar lafiya ko dakin gwajinka kada magani ya ƙare, a guji asara, a bi kowane kuɗi, a karɓi kuɗi daga marasa lafiya da inshora, a kuma kai rahoton wata a kan lokaci.", "📦 Ajiya, rukunin kaya da ranar ƙarewa, tare da faɗakarwa kafin ƙarewa", "📷 Na'urar karanta lambar bar ta kyamara", "💵 Wurin biya, takardun kuɗi da Mobile Money", "🛡 Inshora da ƙungiyoyin taimakon juna", "🛒 Odar saye da buƙatu ana gabatar da su kai tsaye", "🏛 Rahoton wata ga ma'aikatar lafiya a shirye don sa hannu", "🩺 Fayilolin marasa lafiya a ɓoye da dakin gwaji", "📊 Lissafin kuɗi da rahotanni PDF, Word da Excel", "📶 Tana aiki ba tare da intanet ba, a waya da kwamfuta, cikin harsuna 29"], "yo": ["Ìpamọ́, ibi ìsanwó, ìwé owó àti fáìlì aláìsàn nínú ohun èlò kan, kódà láìsí íntánẹ́ẹ̀tì.", "Ó ń ran ilé oògùn, ilé ìwòsàn, ilé ìwòsàn ńlá, ibùdó ìlera tàbí yàrá ìwádìí rẹ lọ́wọ́ kí oògùn má tán láé, kí o yẹra fún àdánù, kí o tọpinpin gbogbo owó, kí o gba owó lọ́wọ́ aláìsàn àti ìbánigbófò, kí o sì fi ìròyìn oṣù ránṣẹ́ lásìkò.", "📦 Ìpamọ́, àwọn ìpele àti ọjọ́ ìparí, pẹ̀lú ìkìlọ̀ kí ó tó tán", "📷 Ẹ̀rọ ìwò kóòdù-bá pẹ̀lú kámẹ́rà", "💵 Ibi ìsanwó, ìwé owó àti Mobile Money", "🛡 Ìbánigbófò àti ẹgbẹ́ àjọṣepọ̀", "🛒 Àṣẹ ríra àti ìbéèrè tí a dábàá fúnra wọn", "🏛 Ìròyìn oṣù sí ilé iṣẹ́ ìjọba, ó ṣetán fún ìbuwọ́lù", "🩺 Fáìlì aláìsàn tí a fi àṣírí pamọ́ àti yàrá ìwádìí", "📊 Ìṣirò owó àti ìròyìn PDF, Word àti Excel", "📶 Ó ń ṣiṣẹ́ láìsí íntánẹ́ẹ̀tì, lórí fóònù àti kọ̀ǹpútà, ní èdè 29"], "ig": ["Ngwaahịa, ebe ịkwụ ụgwọ, akwụkwọ ụgwọ na faịlụ ndị ọrịa n'otu ngwa, ọbụlagodi na-enweghị ịntanetị.", "Ọ na-enyere ụlọ ahịa ọgwụ, ụlọ ọgwụ, ụlọ ọgwụ ukwu, ebe nlekọta ahụike ma ọ bụ ụlọ nyocha gị aka ka ọgwụ ghara ịgwụ, zere mfu, soro ego ọ bụla, nata ụgwọ n'aka ndị ọrịa na mkpuchi, ma nyefee akụkọ ọnwa n'oge.", "📦 Ngwaahịa, ìgwè na ụbọchị ngwụcha, ya na ịdọ aka na ntị tupu ọ gwụ", "📷 Ihe nyocha koodu-bar site na igwefoto", "💵 Ebe ịkwụ ụgwọ, akwụkwọ ụgwọ na Mobile Money", "🛡 Mkpuchi na otu enyemaka", "🛒 Iwu ịzụ ahịa na arịrịọ a na-atụ aro n'onwe ha", "🏛 Akụkọ ọnwa nye ministrị dị njikere maka mbinye aka", "🩺 Faịlụ ndị ọrịa ezoro ezo na ụlọ nyocha", "📊 Ndekọ ego na akụkọ PDF, Word na Excel", "📶 Ọ na-arụ ọrụ na-enweghị ịntanetị, na ekwentị na kọmputa, n'asụsụ 29"], "ff": ["Ndesaa, kees, faktiiraaji e kaayitaaji ñawɓe e jaaɓnirgal gootal, hay so enternet alaa.", "Ina wallita farmasiiji maa, kiliniik, opitaal, nokku cellal walla laboratoor maa ngam lekki ɓe ndesaa ɓe ɗi gasataa, daɗndaade waasde, rewde kala kaalis, yoɓnude ñawɓe e asiraas, e totte ciimtol lewru ndun e waktu mum.", "📦 Ndesaa, lot-ji e ñalɗi gasgol, e reentinde hade gasde", "📷 Jaŋgirde kood-baar e kamera", "💵 Kees, faktiiraaji e Mobile Money", "🛡 Asiraas e mitiyel", "🛒 Yamiroyɗi soodugol e ɗaɓɓaangal ina hollee e hoore mum", "🏛 Ciimtol lewru ngam ministeer, ina moƴƴi ngam siifde", "🩺 Kaayitaaji ñawɓe suuɗaaɗi e laboratoor", "📊 Hiisa kaalis e ciimte PDF, Word e Excel", "📶 Ina gollira tawa enternet alaa, e tilifon e ordinateer, e ɗemɗe 29"], "tw": ["Akorae, sika gyinabea, akontaa krataa ne ayarefo fael wɔ app baako mu, sɛ intanɛt nni hɔ mpo a.", "Ɛboa wo nnuru dwumadibea, ayaresabea, ayaresabea kɛse, akwahosan fie anaa lab sɛnea nnuru remma nsa da, wobɛkwati sɛe, wobɛhwɛ sika biara, wobɛgye ayarefo ne insurance ka, na wode ɔsram amanneɛbɔ bɛma bere a ɛsɛ mu.", "📦 Akorae, akuwakuw ne da a ɛbɛba awiei, ne kɔkɔbɔ ansa na asa", "📷 Barcode hwɛfo a ɛde kamera di dwuma", "💵 Sika gyinabea, akontaa krataa ne Mobile Money", "🛡 Insurance ne mutual", "🛒 Adetɔ ahyɛde ne abisade a ɛno ara kyerɛ", "🏛 Ɔsram amanneɛbɔ ma minisitiri, ayɛ krado ama nsaano", "🩺 Ayarefo fael a ahintaw ne lab", "📊 Akontaabu ne amanneɛbɔ PDF, Word ne Excel", "📶 Ɛyɛ adwuma a intanɛt nni hɔ, wɔ fon ne kɔmputa so, kasa 29 mu"]};K.forEach(function(k,i){D[k]=D[k]||{};for(var l in T)D[k][l]=T[l][i];});})();

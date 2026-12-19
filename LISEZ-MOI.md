@@ -1,8 +1,8 @@
 # Site APSA Santé
 
-Cette branche contient le site en ligne d'APSA et l'application Stock Clinique RDC.
+Cette branche contient le site en ligne d'APSA et l'application APSA Clinique.
 
-- `index.html` : page d'accueil de Stock Clinique.
+- `index.html` : page d'accueil de APSA Clinique.
 - `app/` : l'application, installable sur téléphone et ordinateur.
 - `apsa/` : le site de l'association APSA.
 - `paiement/` : le programme de paiement des abonnements (voir son LISEZ-MOI).
