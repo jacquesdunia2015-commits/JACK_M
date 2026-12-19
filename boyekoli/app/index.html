@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boyekoli — cours et examens pour la RDC</title>
+<meta name="claude:search" content="Application de cours pour élèves du primaire et du secondaire : leçons, exercices à choix multiples corrigés, examens blancs chronométrés, fiches de résultats, cours vidéo et audio des enseignants et salle de cours en direct. Espaces élève, parent, enseignant et administrateur, abonnements en francs congolais. Interface verte et bleu marine avec le logo de l'association.">
+<meta name="description" content="Boyekoli : cours, exercices et préparation à l'ENAFEP et à l'Examen d'État. Application créée par APSA (Actions pour la Promotion de la Santé en Afrique).">
+<meta name="theme-color" content="#0c7a4e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--vert:#0c7a4e;--vert2:#e8f3ec;--bleu:#122e5a;--orange:#e88f1c;--orange2:#fff4e0;--gris:#5b6470;--fond:#f6f8f7;--bord:#d9e1dc;--rouge:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:#1d2329;font-size:16px;line-height:1.45}
+header.haut{background:#fff;border-bottom:3px solid var(--vert);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header.haut img.logo{height:46px;width:auto}
+header.haut .nomapp{margin-left:auto;text-align:right}
+header.haut .nomapp b{display:block;color:var(--vert);font-size:20px;letter-spacing:.3px}
+header.haut .nomapp small{color:var(--gris);font-size:12px}
+nav.menu{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--bleu)}
+nav.menu a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:16px;white-space:nowrap;font-size:14px}
+nav.menu a.actif{background:var(--vert)}
+main{max-width:860px;margin:0 auto;padding:12px}
+h1{font-size:22px;color:var(--bleu);margin:8px 0 10px}
+h2{font-size:18px;color:var(--vert);margin:18px 0 8px}
+h3{font-size:16px;color:var(--bleu);margin:12px 0 6px}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:14px;margin:10px 0}
+.carte.verte{background:var(--vert2);border-color:#b9dcc6}
+.carte.orange{background:var(--orange2);border-color:#f1d29e}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.btn{display:inline-block;background:var(--vert);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+.btn.second{background:#fff;color:var(--vert);border:1px solid var(--vert)}
+.btn.bleu{background:var(--bleu)}
+.btn.orange{background:var(--orange)}
+.btn.rouge{background:var(--rouge)}
+.btn.petit{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:14px;color:var(--gris);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bord);border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+textarea{min-height:80px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#eef1f4;color:var(--gris);margin:2px 4px 2px 0}
+.badge.attente{background:var(--orange2);color:#8a5300}
+.badge.ok{background:var(--vert2);color:var(--vert)}
+.badge.non{background:#fde8e7;color:var(--rouge)}
+.petit{font-size:13px;color:var(--gris)}
+.liste>div{border-bottom:1px solid var(--bord);padding:10px 0}
+.liste>div:last-child{border-bottom:0}
+.qcm{margin:10px 0;padding:10px;border:1px solid var(--bord);border-radius:10px;background:#fff}
+.qcm .opt{display:block;border:1px solid var(--bord);border-radius:8px;padding:8px 10px;margin:5px 0;cursor:pointer;background:#fff}
+.qcm .opt.choisi{border-color:var(--bleu);background:#eef3fb}
+.qcm .opt.juste{border-color:var(--vert);background:var(--vert2)}
+.qcm .opt.faux{border-color:var(--rouge);background:#fde8e7}
+.qcm.verrou{opacity:.55}
+.score{font-size:28px;font-weight:700;color:var(--vert)}
+.chrono{position:sticky;top:64px;background:var(--bleu);color:#fff;border-radius:10px;padding:6px 12px;display:inline-block;z-index:4}
+footer.bas{text-align:center;color:var(--gris);font-size:12px;padding:20px 10px 40px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#f0f2f4;border-radius:6px;padding:8px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bleu);color:#fff;padding:10px 16px;border-radius:10px;z-index:20;max-width:90%}
+table.tab{width:100%;border-collapse:collapse;font-size:14px}
+table.tab th,table.tab td{border:1px solid var(--bord);padding:6px;text-align:left}
+table.tab th{background:var(--bleu);color:#fff}
+.barre{position:relative;height:22px;background:#eef1f4;border-radius:11px;overflow:hidden;margin:10px 0}
+.barre>div{height:100%;width:0;background:var(--vert);transition:width .3s}
+.barre>span{position:absolute;left:10px;top:2px;font-size:12px;color:#1d2329}
+.ecran{position:relative;background:#0c1f3a;border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin:10px 0}
+.ecran video{width:100%;height:100%;object-fit:contain;background:#0c1f3a}
+.vinfo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;font-size:15px}
+.chat{max-height:260px;overflow-y:auto;font-size:14px}
+.chat>div{padding:6px 0;border-bottom:1px solid var(--bord)}
+.ligne{display:flex;gap:6px;margin-top:8px}.ligne input{flex:1}
+.grille2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media(max-width:640px){.grille2{grid-template-columns:1fr}}
+.horsligne{color:#fff;background:var(--orange);border-radius:16px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.fichier{padding:10px 0;border-bottom:1px solid var(--bord)}.fichier:last-of-type{border-bottom:0}
+.entete-doc{text-align:center}
+.entete-doc img{width:260px;max-width:80%}
+.entete-doc .coord{font-size:12px;color:var(--gris)}
+.cache-impression{}
+.seul-impression{display:none}
+@media print{
+  header.haut,nav.menu,footer.bas,.cache-impression,.btn{display:none!important}
+  .seul-impression{display:block}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .carte{border:1px solid #999;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="haut">
+  <img class="logo" src="logo-apsa.png" alt="APSA — Actions pour la Promotion de la Santé en Afrique">
+  <div class="nomapp"><b>Boyekoli</b><small>Cours et examens · RDC</small></div>
+</header>
+<nav class="menu" id="menu"></nav>
+<main id="vue"><p>Chargement…</p></main>
+<footer class="bas">
+  Boyekoli · application créée par APSA (Actions pour la Promotion de la Santé en Afrique)<br>
+  Tél. et WhatsApp : +243 999 870 833 · contact@apsasante.com · apsasante.jacquesdunia2015.workers.dev
+</footer>
+<script src="config.js"></script>
+<script src="lecons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
