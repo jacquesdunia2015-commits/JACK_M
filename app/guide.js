@@ -215,7 +215,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. En cas de problème",
+    "t": "21. Commandes aux fournisseurs",
+    "e": [
+     "Écrivez un seuil minimum sur chaque article. Quand le stock passe sous ce seuil, l'article apparaît dans l'onglet « Commandes » et sur le « Tableau de bord ».",
+     "Dans « Commandes », touchez le bouton d'un fournisseur, ou « + Nouveau bon de commande ». Les articles et les quantités proposées sont déjà remplis : corrigez-les si besoin.",
+     "Touchez « Enregistrer le bon de commande ». Le bon porte le nom de l'établissement, son numéro, la date et l'heure.",
+     "Envoyez-le au fournisseur par « 💬 WhatsApp » ou par e-mail, ou imprimez-le. Puis touchez « ✓ Marquer comme envoyé ».",
+     "À la livraison, touchez « 📦 Réception : enregistrer les entrées ». Pour chaque produit, écrivez le lot et la date d'expiration : le stock monte tout seul."
+    ]
+   },
+   {
+    "t": "22. En cas de problème",
     "e": [
      "Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.",
      "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.",
@@ -437,7 +447,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. If there is a problem",
+    "t": "21. Orders to suppliers",
+    "e": [
+     "Write a minimum threshold on each item. When the stock falls below it, the item shows in the “Orders” tab and on the “Dashboard”.",
+     "In “Orders”, tap a supplier's button, or “+ New purchase order”. The items and suggested quantities are already filled in: correct them if needed.",
+     "Tap “Save the purchase order”. The order shows the facility's name, its number, the date and the time.",
+     "Send it to the supplier by “💬 WhatsApp” or email, or print it. Then tap “✓ Mark as sent”.",
+     "When the delivery arrives, tap “📦 Delivery: record the entries”. For each product, write the lot and expiry date: the stock goes up by itself."
+    ]
+   },
+   {
+    "t": "22. If there is a problem",
     "e": [
      "Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.",
      "This guide is also in the “Guide” tab. You can download it as PDF or Word.",
@@ -659,7 +679,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Ukipata tatizo",
+    "t": "21. Maagizo kwa wasambazaji",
+    "e": [
+     "Andika kiwango cha chini kwa kila bidhaa. Akiba ikishuka chini yake, bidhaa inaonekana kwenye kichupo « Maagizo » na kwenye « Dashibodi ».",
+     "Kwenye « Maagizo », gusa kitufe cha msambazaji, au « + Agizo jipya la ununuzi ». Bidhaa na idadi zinazopendekezwa tayari zimejazwa: zirekebishe ikihitajika.",
+     "Gusa « Hifadhi agizo la ununuzi ». Agizo lina jina la kituo, nambari yake, tarehe na saa.",
+     "Litume kwa msambazaji kupitia « 💬 WhatsApp » au barua pepe, au lichapishe. Kisha gusa « ✓ Weka alama imetumwa ».",
+     "Mzigo ukifika, gusa « 📦 Kupokea: andika zilizoingia ». Kwa kila bidhaa, andika bechi na tarehe ya kuisha: akiba huongezeka yenyewe."
+    ]
+   },
+   {
+    "t": "22. Ukipata tatizo",
     "e": [
      "Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.",
      "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.",
@@ -881,7 +911,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Soki likambo moko ezali",
+    "t": "21. Bakomande epai ya batekisi",
+    "e": [
+     "Komá seuil ya moke na eloko nyonso. Soki stock ekiti na nse na yango, eloko ebimaka na « Bakomande » mpe na « Ebandeli ».",
+     "Na « Bakomande », finá bouton ya motekisi moko, to « + Bon ya komande ya sika ». Biloko mpe motango oyo epesami esili kotondisama: bongisá yango soki esengeli.",
+     "Finá « Bomba bon ya komande ». Bon ezali na nkombo ya lopitalo, nimero na yango, mokolo mpe ngonga.",
+     "Tindá yango na motekisi na « 💬 WhatsApp » to na e-mail, to bimisá yango. Sima finá « ✓ Tyá elembo etindami ».",
+     "Ntango biloko ekomi, finá « 📦 Kozwa: komá biloko oyo ekoti ». Mpo na eloko moko na moko, komá lot mpe mokolo ya kosila: stock ebakisamaka yango moko."
+    ]
+   },
+   {
+    "t": "22. Soki likambo moko ezali",
     "e": [
      "Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.",
      "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.",
@@ -1103,7 +1143,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Biampa kudi lutatu",
+    "t": "21. Malomba kudi basumbishi",
+    "e": [
+     "Funda seuil mukese pa tshintu tshionso. Stock patshidi tshipueka muinshi muende, tshintu tshidi tshimueneka mu « Malomba » ne pa « Tableau de bord ».",
+     "Mu « Malomba », lenga bouton wa musumbishi, anyi « + Mukanda mupia wa dilomba ». Bintu ne bungi budibu baleja bidi bimane kuuja: bilongolole bikala bikengela.",
+     "Lenga « Lama mukanda wa dilomba ». Mukanda udi ne dîna dia tshilongelu, nomba wende, dituku ne ora.",
+     "Mutume kudi musumbishi ku « 💬 WhatsApp » anyi ku e-mail, anyi umupatule. Pashishe lenga « ✓ Teka tshimanyinu ne mutuma ».",
+     "Pabidi bintu bilua, lenga « 📦 Kuangata: funda bintu bidi bibuela ». Bua tshintu tshionso, funda lot ne dituku dia kujika: stock udi ubanda nkayende."
+    ]
+   },
+   {
+    "t": "22. Biampa kudi lutatu",
     "e": [
      "Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.",
      "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.",
@@ -1325,7 +1375,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Kana mpasi mosi kele",
+    "t": "21. Bakomande na bateki",
+    "e": [
+     "Sonika seuil ya fioti na konso kima. Kana stock me kulumuka na nsi na yo, kima ke monika na « Bakomande » mpi na « Lubantiku ».",
+     "Na « Bakomande », simba bouton ya muteki mosi, to « + Bon ya komande ya mpa ». Bima ti ntalu ya bo me monisa me fuluka dezia: sungika yo kana yo ke fwana.",
+     "Simba « Bumba bon ya komande ». Bon kele ti zina ya nzo ya lusansu, nimero na yo, kilumbu ti ngunga.",
+     "Tinda yo na muteki na « 💬 WhatsApp » to na e-mail, to basisa yo. Na nima simba « ✓ Tula kidimbu me tindama ».",
+     "Kana bima me kuma, simba « 📦 Kubaka: sonika bima yina me kota ». Sambu na konso kima, sonika lot ti kilumbu ya kumana: stock ke kumata yo mosi."
+    ]
+   },
+   {
+    "t": "22. Kana mpasi mosi kele",
     "e": [
      "Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.",
      "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.",
@@ -1547,7 +1607,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Si hay un problema",
+    "t": "21. Pedidos a los proveedores",
+    "e": [
+     "Escriba un umbral mínimo en cada artículo. Cuando el stock baja de ese umbral, el artículo aparece en la pestaña « Pedidos » y en el « Panel ».",
+     "En « Pedidos », toque el botón de un proveedor, o « + Nuevo pedido ». Los artículos y las cantidades propuestas ya están rellenados: corríjalos si hace falta.",
+     "Toque « Guardar el pedido ». La orden lleva el nombre del establecimiento, su número, la fecha y la hora.",
+     "Envíela al proveedor por « 💬 WhatsApp » o por correo, o imprímala. Luego toque « ✓ Marcar como enviado ».",
+     "Al recibir la entrega, toque « 📦 Recepción: registrar las entradas ». Para cada producto, escriba el lote y la fecha de caducidad: el stock sube solo."
+    ]
+   },
+   {
+    "t": "22. Si hay un problema",
     "e": [
      "Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.",
      "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.",
@@ -1769,7 +1839,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. कोई समस्या हो तो",
+    "t": "21. आपूर्तिकर्ताओं को ऑर्डर",
+    "e": [
+     "हर चीज़ पर न्यूनतम सीमा लिखें। जब स्टॉक उससे नीचे जाता है, चीज़ “ऑर्डर” टैब में और “डैशबोर्ड” पर दिखती है।",
+     "“ऑर्डर” में किसी आपूर्तिकर्ता का बटन छुएँ, या “+ नया खरीद आदेश”। चीज़ें और सुझाई गई मात्राएँ पहले से भरी होती हैं: ज़रूरत हो तो सुधारें।",
+     "“खरीद आदेश सहेजें” छुएँ। आदेश पर संस्थान का नाम, संख्या, तारीख और समय होता है।",
+     "इसे “💬 व्हाट्सऐप” या ईमेल से आपूर्तिकर्ता को भेजें, या प्रिंट करें। फिर “✓ भेजा गया चिह्नित करें” छुएँ।",
+     "डिलीवरी आने पर “📦 प्राप्ति: प्रविष्टियाँ दर्ज करें” छुएँ। हर उत्पाद के लिए लॉट और समाप्ति तिथि लिखें: स्टॉक अपने आप बढ़ जाता है।"
+    ]
+   },
+   {
+    "t": "22. कोई समस्या हो तो",
     "e": [
      "पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।",
      "यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।",
@@ -1991,7 +2071,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. 遇到问题时",
+    "t": "21. 向供应商订货",
+    "e": [
+     "为每个物品填写最低库存。库存低于它时，物品会出现在“订货”标签和“仪表盘”上。",
+     "在“订货”中，点击某个供应商的按钮，或点击“+ 新采购单”。物品和建议数量已经填好：需要时修改。",
+     "点击“保存采购单”。采购单上有机构名称、单号、日期和时间。",
+     "通过“💬 WhatsApp”或电子邮件发给供应商，或打印出来。然后点击“✓ 标记为已发送”。",
+     "货到时，点击“📦 收货：登记入库”。为每个产品填写批号和有效期：库存会自动增加。"
+    ]
+   },
+   {
+    "t": "22. 遇到问题时",
     "e": [
      "忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。",
      "本指南也在“指南”标签里。可以下载 PDF 或 Word 版。",
@@ -2213,7 +2303,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Ni gɛlɛya dɔ bɛ yen",
+    "t": "21. Kɔmandiw feerekɛlaw ma",
+    "e": [
+     "Dan fitinin sɛbɛn fɛn kelen kelen bɛɛ la. Ni maracogo jiginna o duguma, fɛn bɛ bɔ « Kɔmandiw » kɔnɔ ani « Kunnafoni tablo » kan.",
+     "« Kɔmandiw » kɔnɔ, feerekɛla dɔ butɔn digi, walima « + Kɔmandi sɛbɛn kura ». Fɛnw ni hakɛ minnu jirala, olu fanin don ka ban: u latilen ni a ka kan.",
+     "« Kɔmandi sɛbɛn mara » digi. Sɛbɛn bɛ furakɛyɔrɔ tɔgɔ, a nimɔrɔ, don ani waati yira.",
+     "A ci feerekɛla ma « 💬 WhatsApp » fɛ walima imeli fɛ, walima a labɔ. O kɔfɛ « ✓ A taamasyɛn ko a cira » digi.",
+     "Ni fɛnw sera, « 📦 Sɔrɔli: donniw sɛbɛn » digi. Fɛn kelen kelen bɛɛ la, lot ni a ban don sɛbɛn: maracogo bɛ yɛlɛ a yɛrɛ ma."
+    ]
+   },
+   {
+    "t": "22. Ni gɛlɛya dɔ bɛ yen",
     "e": [
      "I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.",
      "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.",
@@ -2435,7 +2535,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Su am jafe-jafe",
+    "t": "21. Komand ci jaaykat yi",
+    "e": [
+     "Bindal seuil bu gëna tuuti ci bépp njëg. Bu stock bi wàcce ci suufam, njëg bi dina feeñ ci « Komand yi » ak ci « Tableau de bord ».",
+     "Ci « Komand yi », bësal butoŋu jaaykat, walla « + Bon komand bu bees ». Njëg yi ak lim yu ñu sàkku fees nañu ba noppi: defar leen bu soxlawee.",
+     "Bësal « Denc bon komand bi ». Bon bi am na turu bérab bi, nimero bi, bés bi ak waxtu wi.",
+     "Yónneel ko jaaykat bi ci « 💬 WhatsApp » walla ci imeel, walla móol ko. Ginnaaw ga bësal « ✓ Màndargal ne yónnee nañu ko ».",
+     "Bu njëg yi agsee, bësal « 📦 Jot: bindal duggal yi ». Ci bépp njëg, bindal lot bi ak bésu jeex bi: stock bi dina yokku ci boppam."
+    ]
+   },
+   {
+    "t": "22. Su am jafe-jafe",
     "e": [
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
      "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
@@ -2657,7 +2767,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Iyo hari ikibazo",
+    "t": "21. Gutumiza ku batanga ibicuruzwa",
+    "e": [
+     "Andika urugero rwo hasi kuri buri gicuruzwa. Iyo ububiko bugiye munsi yarwo, igicuruzwa kigaragara muri « Ibitumizwa » no ku « Incamake ».",
+     "Muri « Ibitumizwa », kanda buto y'utanga ibicuruzwa, cyangwa « + Itumiza rishya ». Ibicuruzwa n'ingano byatanzwe biba byuzuye: bikosore niba bikenewe.",
+     "Kanda « Bika itumiza ». Itumiza ririho izina ry'ikigo, nimero yaryo, itariki n'isaha.",
+     "Ryohereze utanga ibicuruzwa kuri « 💬 WhatsApp » cyangwa kuri imeyili, cyangwa urisohore. Hanyuma ukande « ✓ Shyiraho ko ryoherejwe ».",
+     "Iyo ibicuruzwa bigeze, kanda « 📦 Kwakira: andika ibyinjiye ». Kuri buri gicuruzwa, andika loti n'itariki yo kurangira: ububiko bwiyongera ubwabwo."
+    ]
+   },
+   {
+    "t": "22. Iyo hari ikibazo",
     "e": [
      "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
      "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
@@ -2879,7 +2999,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. عند حدوث مشكلة",
+    "t": "21. الطلبيات إلى المورّدين",
+    "e": [
+     "اكتب حدًا أدنى لكل صنف. عندما ينزل المخزون تحته، يظهر الصنف في تبويب « الطلبيات » وعلى « لوحة المتابعة ».",
+     "في « الطلبيات »، المس زر أحد المورّدين أو « + أمر شراء جديد ». الأصناف والكميات المقترحة مملوءة مسبقًا: صحّحها عند الحاجة.",
+     "المس « حفظ أمر الشراء ». يحمل الأمر اسم المؤسسة ورقمه والتاريخ والساعة.",
+     "أرسله إلى المورّد عبر « 💬 واتساب » أو البريد الإلكتروني، أو اطبعه. ثم المس « ✓ تعليم كمُرسَل ».",
+     "عند التسليم، المس « 📦 الاستلام: تسجيل الإدخالات ». لكل منتج، اكتب رقم الدفعة وتاريخ الانتهاء: يرتفع المخزون تلقائيًا."
+    ]
+   },
+   {
+    "t": "22. عند حدوث مشكلة",
     "e": [
      "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
      "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
@@ -3101,7 +3231,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Em caso de problema",
+    "t": "21. Encomendas aos fornecedores",
+    "e": [
+     "Escreva um limiar mínimo em cada artigo. Quando o stock fica abaixo dele, o artigo aparece no separador « Encomendas » e no « Painel ».",
+     "Em « Encomendas », toque no botão de um fornecedor, ou em « + Nova nota de encomenda ». Os artigos e as quantidades propostas já estão preenchidos: corrija-os se for preciso.",
+     "Toque em « Guardar a nota de encomenda ». A nota tem o nome do estabelecimento, o número, a data e a hora.",
+     "Envie-a ao fornecedor por « 💬 WhatsApp » ou por e-mail, ou imprima-a. Depois toque em « ✓ Marcar como enviada ».",
+     "Na entrega, toque em « 📦 Receção: registar as entradas ». Para cada produto, escreva o lote e a data de validade: o stock sobe sozinho."
+    ]
+   },
+   {
+    "t": "22. Em caso de problema",
     "e": [
      "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
      "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
@@ -3323,7 +3463,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Bei Problemen",
+    "t": "21. Bestellungen bei Lieferanten",
+    "e": [
+     "Tragen Sie bei jedem Artikel einen Mindestbestand ein. Fällt der Bestand darunter, erscheint der Artikel im Reiter „Bestellungen“ und auf dem „Übersicht“.",
+     "Tippen Sie in „Bestellungen“ auf die Schaltfläche eines Lieferanten oder auf „+ Neue Bestellung“. Artikel und vorgeschlagene Mengen sind schon ausgefüllt: bei Bedarf korrigieren.",
+     "Tippen Sie auf „Bestellung speichern“. Der Bestellschein trägt den Namen der Einrichtung, seine Nummer, Datum und Uhrzeit.",
+     "Senden Sie ihn per „💬 WhatsApp“ oder E-Mail an den Lieferanten oder drucken Sie ihn. Dann „✓ Als gesendet markieren“ tippen.",
+     "Bei der Lieferung „📦 Lieferung: Eingänge erfassen“ tippen. Für jedes Produkt Charge und Verfallsdatum eintragen: der Bestand steigt von selbst."
+    ]
+   },
+   {
+    "t": "22. Bei Problemen",
     "e": [
      "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
      "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
@@ -3545,7 +3695,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. In caso di problemi",
+    "t": "21. Ordini ai fornitori",
+    "e": [
+     "Scrivete una soglia minima su ogni articolo. Quando lo stock scende sotto, l'articolo compare nella scheda « Ordini » e nella « Pannello principale ».",
+     "In « Ordini », toccate il pulsante di un fornitore, o « + Nuovo buono d'ordine ». Articoli e quantità proposte sono già compilati: correggeteli se serve.",
+     "Toccate « Salva il buono d'ordine ». Il buono riporta il nome della struttura, il numero, la data e l'ora.",
+     "Inviatelo al fornitore con « 💬 WhatsApp » o per e-mail, oppure stampatelo. Poi toccate « ✓ Segna come inviato ».",
+     "Alla consegna, toccate « 📦 Ricezione: registra le entrate ». Per ogni prodotto scrivete il lotto e la data di scadenza: lo stock sale da solo."
+    ]
+   },
+   {
+    "t": "22. In caso di problemi",
     "e": [
      "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
      "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
@@ -3767,7 +3927,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Idan akwai matsala",
+    "t": "21. Oda ga masu kawo kaya",
+    "e": [
+     "Rubuta mafi ƙarancin iyaka a kowane kaya. Idan ajiya ta faɗi ƙasa da shi, kayan zai bayyana a “Oda” da kuma a “Babban shafi”.",
+     "A “Oda”, taɓa maɓallin mai kawo kaya, ko “+ Sabuwar takardar oda”. An riga an cika kaya da yawan da aka ba da shawara: gyara su idan ana buƙata.",
+     "Taɓa “Adana takardar oda”. Takardar tana ɗauke da sunan cibiyar, lambarta, kwanan wata da lokaci.",
+     "Aika wa mai kawo kaya ta “💬 WhatsApp” ko imel, ko buga ta. Sannan taɓa “✓ Nuna an aika”.",
+     "Idan kaya ya iso, taɓa “📦 Karɓa: rubuta shigarwa”. Ga kowane kaya, rubuta rukuni da ranar ƙarewa: ajiya tana ƙaruwa da kanta."
+    ]
+   },
+   {
+    "t": "22. Idan akwai matsala",
     "e": [
      "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
      "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
@@ -3989,7 +4159,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Tí ìṣòro bá wà",
+    "t": "21. Àṣẹ ọjà sí àwọn olùpèsè",
+    "e": [
+     "Kọ ààlà tó kéré jù sórí ọjà kọ̀ọ̀kan. Nígbà tí ìpamọ́ bá lọ sísàlẹ̀ rẹ̀, ọjà náà yóò hàn nínú “Àṣẹ ọjà” àti lórí “Pátákó ìṣàkóso”.",
+     "Nínú “Àṣẹ ọjà”, tẹ bọ́tìnì olùpèsè kan, tàbí “+ Ìwé àṣẹ ọjà tuntun”. Àwọn ọjà àti iye tí a dábàá ti kún tẹ́lẹ̀: ṣàtúnṣe wọn bí ó bá yẹ.",
+     "Tẹ “Fi ìwé àṣẹ ọjà pamọ́”. Ìwé náà ní orúkọ ilé-iṣẹ́ ìlera, nọ́mbà rẹ̀, ọjọ́ àti wákàtí.",
+     "Fi ránṣẹ́ sí olùpèsè pẹ̀lú “💬 WhatsApp” tàbí ímeèlì, tàbí tẹ̀ ẹ́ jáde. Lẹ́yìn náà tẹ “✓ Sàmì sí i pé a ti fi ránṣẹ́”.",
+     "Nígbà tí ọjà bá dé, tẹ “📦 Gbígbà: kọ àwọn ìwọlé sílẹ̀”. Fún ọjà kọ̀ọ̀kan, kọ ìdì àti ọjọ́ ìparí: ìpamọ́ yóò pọ̀ sí i fúnra rẹ̀."
+    ]
+   },
+   {
+    "t": "22. Tí ìṣòro bá wà",
     "e": [
      "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
      "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
@@ -4211,7 +4391,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Ọ bụrụ na nsogbu dị",
+    "t": "21. Ịtụ ahịa n'aka ndị na-ebubata",
+    "e": [
+     "Dee oke kacha nta n'ihe ọ bụla. Mgbe ngwaahịa dị n'ụlọ nchekwa gbadara n'okpuru ya, ihe ahụ na-apụta na “Ịtụ ahịa” na na “Ihu nlele”.",
+     "Na “Ịtụ ahịa”, pịa bọtịnụ onye na-ebubata, ma ọ bụ “+ Akwụkwọ ịtụ ahịa ọhụrụ”. E juputala ihe na ọnụọgụ a tụrụ aro: dozie ha ma ọ dị mkpa.",
+     "Pịa “Chekwaa akwụkwọ ịtụ ahịa”. Akwụkwọ ahụ nwere aha ụlọ ọgwụ, nọmba ya, ụbọchị na oge.",
+     "Ziga ya onye na-ebubata site na “💬 WhatsApp” ma ọ bụ ozi-e, ma ọ bụ bipụta ya. Mgbe ahụ pịa “✓ Kaa akara na e zigara”.",
+     "Mgbe ihe bịarutere, pịa “📦 Nnata: dekọọ ntinye”. Maka ngwaahịa ọ bụla, dee ụyọkọ na ụbọchị ọ ga-agwụ: ngwaahịa n'ụlọ nchekwa na-abawanye n'onwe ya."
+    ]
+   },
+   {
+    "t": "22. Ọ bụrụ na nsogbu dị",
     "e": [
      "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
      "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
@@ -4433,7 +4623,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. So caɗeele ngoodii",
+    "t": "21. Ɗaɓɓi e jeeyooɓe",
+    "e": [
+     "Winndu kaaɗi famɗuɗi e kuuje kala. So ndesaa juuti les mum, kuuje ɗe ina feeñaa e « Ɗaɓɓi » e dow « Tabalo gollirde ».",
+     "E « Ɗaɓɓi », ñoƴƴu butong jeeyoowo, walla « + Kaayit ɗaɓɓaangol kesol ». Kuuje e limooje rewnaaɗe ɗe keewnaama gila: feewnu ɗe so ina haani.",
+     "Ñoƴƴu « Mooftu kaayit ɗaɓɓaangol ». Kaayit oo ina jogii innde safrirdu, limoore mum, ñalnde e waktu.",
+     "Neldu ɗum jeeyoowo e « 💬 WhatsApp » walla iimeel, walla muultu ɗum. Refti ñoƴƴu « ✓ Maaku wonde neldaama ».",
+     "So kuuje ɗe njottii, ñoƴƴu « 📦 Jaɓɓugol: winndu naatgol ». E kuuje kala, winndu lot e ñalnde timmugol: ndesaa ina ɓeydoo e hoore mum."
+    ]
+   },
+   {
+    "t": "22. So caɗeele ngoodii",
     "e": [
      "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
      "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
@@ -4655,7 +4855,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Sɛ ɔhaw bi ba a",
+    "t": "21. Ahyɛde ma nneɛma brɛfo",
+    "e": [
+     "Kyerɛw ano hye a ɛba fam koraa wɔ adeɛ biara so. Sɛ akorae no ba fam sen saa a, adeɛ no da adi wɔ “Ahyɛde” ne “Nhwɛsoɔ pon” so.",
+     "Wɔ “Ahyɛde” mu, mia nneɛma brɛfo bi bɔtɔn, anaa “+ Ahyɛde krataa foforo”. Wɔahyɛ nneɛma ne dodoɔ a wɔkamfo kyerɛ ma dedaw: siesie sɛ ɛho hia a.",
+     "Mia “Kora ahyɛde krataa”. Krataa no so wɔ ayaresabea no din, ne nɔma, da ne dɔnhwere.",
+     "Fa “💬 WhatsApp” anaa email soma ma nneɛma brɛfo no, anaa tintim. Na afei mia “✓ Hyɛ no sɛ wɔasoma”.",
+     "Sɛ nneɛma no ba a, mia “📦 Nnyeeɛ: kyerɛw nea aba”. Adeɛ biara, kyerɛw ne kuo ne da a ɛbɛsa: akorae no bɛkɔ soro ankasa."
+    ]
+   },
+   {
+    "t": "22. Sɛ ɔhaw bi ba a",
     "e": [
      "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
      "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
@@ -4877,7 +5087,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Si gen pwoblèm",
+    "t": "21. Kòmand bay founisè yo",
+    "e": [
+     "Ekri yon papòt minimòm sou chak atik. Lè stòk la desann anba l, atik la parèt nan onglè « Kòmand » ak sou « Tablo bò ».",
+     "Nan « Kòmand », touche bouton yon founisè, oswa « + Nouvo bon kòmand ». Atik yo ak kantite yo pwopoze yo deja ranpli: korije yo si sa nesesè.",
+     "Touche « Anrejistre bon kòmand lan ». Bon an gen non etablisman an, nimewo l, dat la ak lè a.",
+     "Voye l bay founisè a pa « 💬 WhatsApp » oswa pa imèl, oswa enprime l. Apre sa touche « ✓ Make l voye ».",
+     "Lè livrezon an rive, touche « 📦 Resepsyon: anrejistre antre yo ». Pou chak pwodui, ekri lò a ak dat ekspirasyon an: stòk la monte pou kont li."
+    ]
+   },
+   {
+    "t": "22. Si gen pwoblèm",
     "e": [
      "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
      "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
@@ -5099,7 +5319,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. 困ったときは",
+    "t": "21. 仕入先への発注",
+    "e": [
+     "各品目に最低在庫を書きます。在庫がそれを下回ると、品目が「発注」タブと「ダッシュボード」に表示されます。",
+     "「発注」で仕入先のボタン、または「+ 新しい発注書」をタップします。品目と提案数量は入力済みです。必要なら修正します。",
+     "「発注書を保存」をタップします。発注書には施設名、番号、日付と時刻が載ります。",
+     "「💬 WhatsApp」やメールで仕入先に送るか、印刷します。そのあと「✓ 送信済みにする」をタップします。",
+     "納品時に「📦 受領：入庫を記録」をタップします。各製品のロットと有効期限を書くと、在庫が自動で増えます。"
+    ]
+   },
+   {
+    "t": "22. 困ったときは",
     "e": [
      "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
      "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
@@ -5321,7 +5551,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. 문제가 생겼을 때",
+    "t": "21. 공급업체 주문",
+    "e": [
+     "품목마다 최소 기준을 쓰세요. 재고가 그 아래로 내려가면 품목이 “주문” 탭과 “대시보드”에 나타납니다.",
+     "“주문”에서 공급업체 버튼이나 “+ 새 구매 주문서”을 누르세요. 품목과 제안 수량이 이미 채워져 있으니 필요하면 고치세요.",
+     "“구매 주문서 저장”을 누르세요. 주문서에는 기관 이름, 번호, 날짜와 시간이 들어갑니다.",
+     "“💬 WhatsApp”나 이메일로 공급업체에 보내거나 인쇄하세요. 그다음 “✓ 보냄으로 표시”을 누르세요.",
+     "납품되면 “📦 입고: 입고 기록”을 누르세요. 제품마다 로트와 유효기간을 쓰면 재고가 저절로 늘어납니다."
+    ]
+   },
+   {
+    "t": "22. 문제가 생겼을 때",
     "e": [
      "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
      "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
@@ -5543,7 +5783,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Jika ada masalah",
+    "t": "21. Pesanan ke pemasok",
+    "e": [
+     "Tulis batas minimum pada setiap barang. Saat stok turun di bawahnya, barang muncul di tab “Pesanan” dan di “Dasbor”.",
+     "Di “Pesanan”, ketuk tombol pemasok, atau “+ Surat pesanan baru”. Barang dan jumlah usulan sudah terisi: perbaiki bila perlu.",
+     "Ketuk “Simpan surat pesanan”. Surat pesanan memuat nama fasilitas, nomornya, tanggal dan jam.",
+     "Kirim ke pemasok lewat “💬 WhatsApp” atau email, atau cetak. Lalu ketuk “✓ Tandai terkirim”.",
+     "Saat barang tiba, ketuk “📦 Penerimaan: catat barang masuk”. Untuk setiap produk, tulis lot dan tanggal kedaluwarsa: stok naik sendiri."
+    ]
+   },
+   {
+    "t": "22. Jika ada masalah",
     "e": [
      "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
      "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
@@ -5765,7 +6015,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. Khi gặp sự cố",
+    "t": "21. Đặt hàng nhà cung cấp",
+    "e": [
+     "Ghi ngưỡng tối thiểu cho mỗi mặt hàng. Khi tồn kho xuống dưới ngưỡng, mặt hàng hiện trong thẻ “Đơn đặt hàng” và trên “Tổng quan”.",
+     "Trong “Đơn đặt hàng”, chạm nút của một nhà cung cấp, hoặc “+ Phiếu đặt hàng mới”. Mặt hàng và số lượng đề xuất đã được điền sẵn: sửa nếu cần.",
+     "Chạm “Lưu phiếu đặt hàng”. Phiếu có tên cơ sở, số phiếu, ngày và giờ.",
+     "Gửi cho nhà cung cấp qua “💬 WhatsApp” hoặc email, hoặc in ra. Sau đó chạm “✓ Đánh dấu đã gửi”.",
+     "Khi hàng đến, chạm “📦 Nhận hàng: ghi các lần nhập”. Với mỗi sản phẩm, ghi số lô và hạn dùng: tồn kho tự tăng."
+    ]
+   },
+   {
+    "t": "22. Khi gặp sự cố",
     "e": [
      "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
      "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
@@ -5987,7 +6247,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. เมื่อมีปัญหา",
+    "t": "21. การสั่งซื้อจากผู้จำหน่าย",
+    "e": [
+     "เขียนเกณฑ์ขั้นต่ำให้ทุกรายการ เมื่อสต็อกต่ำกว่าเกณฑ์ รายการจะแสดงในแท็บ “การสั่งซื้อ” และบน “หน้าหลัก”",
+     "ใน “การสั่งซื้อ” แตะปุ่มของผู้จำหน่าย หรือ “+ ใบสั่งซื้อใหม่” รายการและจำนวนที่เสนอกรอกไว้แล้ว แก้ไขได้ถ้าจำเป็น",
+     "แตะ “บันทึกใบสั่งซื้อ” ใบสั่งซื้อมีชื่อสถานพยาบาล เลขที่ วันที่ และเวลา",
+     "ส่งให้ผู้จำหน่ายทาง “💬 WhatsApp” หรืออีเมล หรือพิมพ์ออกมา แล้วแตะ “✓ ทำเครื่องหมายว่าส่งแล้ว”",
+     "เมื่อของมาถึง แตะ “📦 รับของ: บันทึกการรับเข้า” เขียนเลขล็อตและวันหมดอายุของแต่ละสินค้า สต็อกจะเพิ่มขึ้นเอง"
+    ]
+   },
+   {
+    "t": "22. เมื่อมีปัญหา",
     "e": [
      "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
      "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
@@ -6209,7 +6479,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. সমস্যা হলে",
+    "t": "21. সরবরাহকারীর কাছে অর্ডার",
+    "e": [
+     "প্রতিটি পণ্যে ন্যূনতম সীমা লিখুন। মজুদ তার নিচে নামলে পণ্যটি “অর্ডার” ট্যাবে ও “ড্যাশবোর্ড”-এ দেখা যায়।",
+     "“অর্ডার”-এ কোনো সরবরাহকারীর বোতাম, বা “+ নতুন ক্রয়াদেশ” ছুঁয়ে দিন। পণ্য ও প্রস্তাবিত পরিমাণ আগেই ভরা থাকে: দরকার হলে ঠিক করুন।",
+     "“ক্রয়াদেশ সংরক্ষণ করুন” ছুঁয়ে দিন। ক্রয়াদেশে প্রতিষ্ঠানের নাম, নম্বর, তারিখ ও সময় থাকে।",
+     "“💬 WhatsApp” বা ই-মেইলে সরবরাহকারীকে পাঠান, বা ছাপুন। তারপর “✓ পাঠানো চিহ্ন দিন” ছুঁয়ে দিন।",
+     "মাল এলে “📦 গ্রহণ: প্রবেশ নথিভুক্ত করুন” ছুঁয়ে দিন। প্রতিটি পণ্যের লট ও মেয়াদের তারিখ লিখুন: মজুদ নিজে থেকে বাড়ে।"
+    ]
+   },
+   {
+    "t": "22. সমস্যা হলে",
     "e": [
      "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
      "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
@@ -6431,7 +6711,17 @@ window.STOCK_GUIDE = {
     ]
    },
    {
-    "t": "21. مسئلہ ہو تو",
+    "t": "21. فراہم کنندگان کو آرڈر",
+    "e": [
+     "ہر چیز پر کم از کم حد لکھیں۔ جب اسٹاک اس سے نیچے جائے تو چیز « آرڈر » ٹیب میں اور « ڈیش بورڈ » پر نظر آتی ہے۔",
+     "« آرڈر » میں کسی فراہم کنندہ کا بٹن، یا « + نیا خریداری آرڈر » چھوئیں۔ اشیاء اور تجویز کردہ مقداریں پہلے سے بھری ہوتی ہیں: ضرورت ہو تو درست کریں۔",
+     "« خریداری آرڈر محفوظ کریں » چھوئیں۔ آرڈر پر ادارے کا نام، نمبر، تاریخ اور وقت ہوتا ہے۔",
+     "اسے « 💬 WhatsApp » یا ای میل سے فراہم کنندہ کو بھیجیں، یا پرنٹ کریں۔ پھر « ✓ بھیجا گیا نشان لگائیں » چھوئیں۔",
+     "ترسیل آنے پر « 📦 وصولی: اندراجات درج کریں » چھوئیں۔ ہر پروڈکٹ کا لاٹ اور میعاد ختم ہونے کی تاریخ لکھیں: اسٹاک خود بڑھ جاتا ہے۔"
+    ]
+   },
+   {
+    "t": "22. مسئلہ ہو تو",
     "e": [
      "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
      "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",
