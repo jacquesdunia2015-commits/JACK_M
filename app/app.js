@@ -50,6 +50,9 @@ const ONGLETS = [
   ["sorties", "Sorties"],
   ["caisse", "Caisse"],
   ["commandes", "Commandes"],
+  ["patients", "Patients"],
+  ["labo", "Laboratoire"],
+  ["compta", "Comptabilité"],
   ["requisitions", "Réquisitions"],
   ["rapports", "Rapports"],
   ["peremptions", "Péremptions"],
@@ -66,7 +69,7 @@ function vide() {
   return {
     version: 1,
     reglages: { clinique: CLINIQUE_DEFAUT, joursRouge: 30, joursOrange: 90, v2: true, devise: "USD" },
-    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [], ventes: [], assureurs: [], commandes: [],
+    articles: [], lots: [], sorties: [], equipements: [], utilisations: [], requisitions: [], inventaires: [], utilisateurs: [], fournisseurs: [], ventes: [], assureurs: [], commandes: [], dossiers: [], clesDossiers: [], compta: [],
   };
 }
 /* Prix d'achat et de vente (demande du 19 décembre 2026) : la version RDC garde les prix.
@@ -311,7 +314,7 @@ async function verifier(user, mdp) {
 }
 function ouvrirSession(c) { ouvert = true; noterSession(c.hash); activite(); rendre(); }
 function verrouiller() {
-  ouvert = false; sessionMem = ""; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
+  fermerDossiers(); ouvert = false; sessionMem = ""; try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { }
   if (dlg.open) { surValider = null; dlg.close(); }
   rendre(); window.scrollTo(0, 0);
 }
@@ -2027,9 +2030,9 @@ document.addEventListener("submit", async ev => {
       if (user.length < 3) return err("Le nom d'utilisateur doit compter au moins 3 caractères.");
       if (mdp.length < 6) return err("Le mot de passe doit compter au moins 6 caractères.");
       if (mdp !== String(f.get("mdp2") || "")) return err("Les deux mots de passe ne sont pas identiques.");
-      ouvrirSession(await enregistrerCompte(user, mdp)); toast("Compte créé. Bienvenue !");
+      const cNouveau = await enregistrerCompte(user, mdp); await ouvrirCleDossiers(user, mdp, "admin"); ouvrirSession(cNouveau); toast("Compte créé. Bienvenue !");
     } else {
-      const u = await verifier(user, mdp); if (u) { ouvrirSession(u); return; }
+      const u = await verifier(user, mdp); if (u) { await ouvrirCleDossiers(u.user, mdp, avecUtilisateurs() ? u.role : "admin"); ouvrirSession(u); return; }
       await new Promise(r => setTimeout(r, 800));
       err("Nom d'utilisateur ou mot de passe incorrect.");
       ev.target.elements.mdp.value = ""; ev.target.elements.mdp.focus();
@@ -2055,6 +2058,10 @@ function formMdp() {
     const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, n = { user: v.user, sel, iter, hash: await empreinte(v.mdp, sel, iter) };
     if (estDev || !avecUtilisateurs()) localStorage.setItem(CLE_COMPTE, JSON.stringify(n));
     if (rec) { Object.assign(rec, n); sauver(); }
+    if (peutDossiers()) {
+      if (!DOS.raw) await ouvrirCleDossiers(c.user, v.ancien, role());
+      if (DOS.raw) { retirerCle(c.user); await envelopperCle(v.user, v.mdp); sauver(); }
+    }
     noterSession(n.hash);
     fermer(); rendre(); toast("Nom d'utilisateur et mot de passe modifiés.");
   });
@@ -2441,7 +2448,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */
@@ -2453,7 +2460,7 @@ const ACTIONS_LECTURE = new Set(["cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmd
    téléphones, la modification la plus récente l'emporte ; les entrées et sorties
    de stock sont des lignes séparées, elles s'additionnent. */
 const URL_PARTAGE = ABO.partage || (/^https:\/\//.test(ABO.site || "") ? ABO.site.replace(/\/+$/, "") + "/api/partage" : "");
-const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs", "ventes", "assureurs", "commandes"];
+const COLS_PARTAGE = [...COLS, "inventaires", "utilisateurs", "fournisseurs", "ventes", "assureurs", "commandes", "dossiers", "clesDossiers", "compta"];
 const REGLAGES_LOCAUX = ["derniereSauvegarde", "paiementEnCours", "telMomo"];
 const ID_OK = /^[\w.-]{1,80}$/;
 const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -2580,7 +2587,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (PT && document.visibilityState !== "hidden" && Date.now() - ptDernierEssai > 100000) syncPartage(); }, 120000);
 
 /* Utilisateurs de l'établissement (partagés entre les téléphones) */
-const ROLES = { admin: "Administrateur", personnel: "Personnel" };
+const ROLES = { admin: "Administrateur", soignant: "Personnel soignant", personnel: "Personnel" };
 function compteDansListe(c, role) {
   if (!c) return;
   D.utilisateurs = D.utilisateurs || [];
@@ -2638,8 +2645,8 @@ function dlgUtilisateur(u) {
   ${u ? `<p><b class="notr">${esc(u.user)}</b></p>` : `<label><span>Nom d'utilisateur</span><input name="user" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>`}
   <div class="f2"><label><span>Mot de passe</span><input name="mdp" type="password" required autocomplete="new-password"></label>
   <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label></div>
-  ${u ? "" : `<label><span>${T("Rôle")}</span><select name="role"><option value="personnel">${T(ROLES.personnel)}</option><option value="admin">${T(ROLES.admin)}</option></select></label>
-  <p class="muted">${T("Personnel : travaille sur le stock. Administrateur : voit aussi le code de partage, gère les utilisateurs et peut tout effacer.")}</p>`}`, () => false);
+  ${u ? "" : `<label><span>${T("Rôle")}</span><select name="role"><option value="personnel">${T(ROLES.personnel)}</option><option value="soignant">${T(ROLES.soignant)}</option><option value="admin">${T(ROLES.admin)}</option></select></label>
+  <p class="muted">${T("Personnel : travaille sur le stock. Personnel soignant : ouvre aussi les dossiers patients et le laboratoire. Administrateur : voit aussi le code de partage, gère les utilisateurs et peut tout effacer.")}</p>`}`, () => false);
   pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnUtil">Enregistrer</button>`);
   $("#btnUtil").addEventListener("click", async () => {
     const g = n => (dlgForm.elements[n] || {}).value || "", e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
@@ -2649,8 +2656,11 @@ function dlgUtilisateur(u) {
     if (mdp !== g("mdp2")) return e("Les deux mots de passe ne sont pas identiques.");
     if (!u && D.utilisateurs.some(x => x.user.toLowerCase() === user.toLowerCase())) return e("Ce nom d'utilisateur existe déjà.");
     const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, hash = await empreinte(mdp, sel, iter);
-    if (u) Object.assign(u, { sel, iter, hash }); else D.utilisateurs.push({ id: uid(), user, sel, iter, hash, role: g("role") === "admin" ? "admin" : "personnel" });
-    fermer(); sauver(); rendre(); toast(u ? "Mot de passe modifié." : "Utilisateur ajouté.");
+    const r = u ? u.role : (["admin", "soignant"].includes(g("role")) ? g("role") : "personnel");
+    if (u) Object.assign(u, { sel, iter, hash }); else D.utilisateurs.push({ id: uid(), user, sel, iter, hash, role: r });
+    let note = "";
+    if (ROLES_DOSSIERS.has(r)) { if (DOS.raw) await envelopperCle(user, mdp); else note = " " + T("Ouvrez d'abord les dossiers patients sur ce téléphone pour lui en donner l'accès."); } else retirerCle(user);
+    fermer(); sauver(); rendre(); toast(T(u ? "Mot de passe modifié." : "Utilisateur ajouté.") + note);
   });
 }
 function blocPartage() {
@@ -2662,7 +2672,7 @@ function blocPartage() {
   <p class="muted" style="margin-bottom:0">${T("Les données partent chiffrées : seuls les téléphones qui ont le code peuvent les lire.")}</p></div>`;
   const util = adm ? `<h4>${T("Utilisateurs de l'établissement")}</h4>
   <p class="muted" style="margin-top:0">${T("Chaque personne se connecte avec son nom et son mot de passe, sur n'importe quel téléphone du partage.")}</p>
-  <div class="tablewrap"><table><tbody>${(D.utilisateurs || []).map(u => `<tr><td class="notr"><b>${esc(u.user)}</b></td><td>${T(ROLES[u.role] || ROLES.personnel)}</td><td class="acts"><button class="sm" data-act="ptRole" data-id="${esc(u.id)}">${T(u.role === "admin" ? "Mettre en personnel" : "Mettre en administrateur")}</button><button class="sm" data-act="ptMdp" data-id="${esc(u.id)}">${T("Nouveau mot de passe")}</button><button class="sm" data-act="ptRetirer" data-id="${esc(u.id)}">${T("Retirer")}</button></td></tr>`).join("")}</tbody></table></div>
+  <div class="tablewrap"><table><tbody>${(D.utilisateurs || []).map(u => `<tr><td class="notr"><b>${esc(u.user)}</b></td><td>${T(ROLES[u.role] || ROLES.personnel)}</td><td class="acts"><button class="sm" data-act="ptRole" data-id="${esc(u.id)}">${T(u.role === "admin" ? "Mettre en personnel" : u.role === "soignant" ? "Mettre en administrateur" : "Mettre en personnel soignant")}</button><button class="sm" data-act="ptMdp" data-id="${esc(u.id)}">${T("Nouveau mot de passe")}</button><button class="sm" data-act="ptRetirer" data-id="${esc(u.id)}">${T("Retirer")}</button></td></tr>`).join("")}</tbody></table></div>
   <button data-act="ptAjouter">${T("+ Ajouter un utilisateur")}</button>` : `<p class="muted">${T("Votre rôle : {r}.", { r: T(ROLES[role()] || ROLES.personnel) })}</p>`;
   return `<h3>${T("Partager entre téléphones")}</h3><div class="card" style="max-width:720px">
   ${PT.perdu ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${T("Le code de partage a changé ou le partage a été supprimé. Demandez le nouveau code à l'administrateur.")}</div>`
@@ -2697,7 +2707,11 @@ const actionsPartage = {
   ptRole: id => {
     const u = D.utilisateurs.find(x => x.id === id); if (!u) return;
     if (u.role === "admin" && D.utilisateurs.filter(x => x.role === "admin").length < 2) return toast("Il faut garder au moins un administrateur.");
-    u.role = u.role === "admin" ? "personnel" : "admin"; sauver(); rendre();
+    /* personnel → personnel soignant → administrateur → personnel */
+    u.role = u.role === "personnel" || !u.role ? "soignant" : u.role === "soignant" ? "admin" : "personnel";
+    if (!ROLES_DOSSIERS.has(u.role)) retirerCle(u.user);
+    sauver(); rendre();
+    if (ROLES_DOSSIERS.has(u.role) && !clesDossiers().some(x => x.id === idCle(u.user))) { toast(T("Donnez un nouveau mot de passe à {u} pour lui ouvrir les dossiers patients.", { u: u.user })); dlgUtilisateur(u); }
   },
   ptRetirer: id => {
     const u = D.utilisateurs.find(x => x.id === id); if (!u) return;
@@ -2706,7 +2720,7 @@ const actionsPartage = {
     confirmer(T("Retirer {u} ? Cette personne ne pourra plus se connecter sur les téléphones du partage.", { u: u.user }), () => { D.utilisateurs = D.utilisateurs.filter(x => x.id !== id); });
   },
 };
-const ACTIONS_ADMIN = new Set(["venteAnnuler", "ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
+const ACTIONS_ADMIN = new Set(["comptaAjout", "comptaModif", "comptaSuppr", "venteAnnuler", "ptCreer", "ptCopier", "ptChanger", "ptAjouter", "ptMdp", "ptRole", "ptRetirer", "toutEffacer", "restaurer"]);
 
 /* ------------------------------------------------------------------ */
 /* Fournisseurs : fiche avec type et coordonnées (partagée)            */
@@ -3569,6 +3583,324 @@ Object.assign(actionsCaisse, {
   cmdEnvoye: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; c.statut = "envoye"; c.envoyeLe = maintenantISO(); sauver(); rendre(); ouvrirCommande(c); toast("Bon de commande marqué envoyé."); },
   cmdRecevoir: id => { const c = commandesListe().find(x => x.id === id); if (c) recevoirCommande(c); },
   cmdAnnuler: id => { const c = commandesListe().find(x => x.id === id); if (!c) return; confirmer(T("Annuler le bon de commande n° {n} ? Il reste dans la liste, marqué annulé.", { n: c.numero }), () => { c.statut = "annule"; c.annuleLe = maintenantISO(); toast(T("Bon de commande {n} annulé.", { n: c.numero })); }); },
+});
+
+/* ------------------------------------------------------------------ */
+/* Dossiers patients chiffrés, laboratoire et comptabilité (étape 6)   */
+/* ------------------------------------------------------------------ */
+/* Chaque dossier est chiffré (AES-GCM 256 bits) avec la « clé des dossiers ». Cette clé n'est gardée
+   que chiffrée, une fois pour chaque compte autorisé (administrateur, personnel soignant), avec une
+   clé tirée de son mot de passe (PBKDF2-SHA-256). Les dossiers ne sont en clair qu'en mémoire,
+   pendant la session. Sans le mot de passe d'un compte autorisé, personne ne peut les lire. */
+const ROLES_DOSSIERS = new Set(["admin", "soignant"]);
+const DOS = { raw: null, cle: null, cache: new Map(), enCours: new Set() };
+const clesDossiers = () => (D.clesDossiers = D.clesDossiers || []);
+const dossiersListe = () => (D.dossiers = D.dossiers || []);
+/* L'identifiant de la clé ne montre pas le nom d'utilisateur (il part en clair vers le serveur de partage) */
+const idCle = u => "k" + empreinteTexte("dossiers:" + String(u || "").trim().toLowerCase());
+const peutDossiers = () => ROLES_DOSSIERS.has(role());
+const dossiersOuverts = () => !!DOS.cle && peutDossiers();
+const octets = s => new TextEncoder().encode(s);
+async function cleMdp(mdp, sel, iter) {
+  const k = await crypto.subtle.importKey("raw", octets(mdp), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: octets("dossiers:" + sel), iterations: iter }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function aesChiffrer(cle, u8) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cle, u8));
+  const o = new Uint8Array(12 + ct.length); o.set(iv); o.set(ct, 12); return b64.enc(o);
+}
+async function aesDechiffrer(cle, s) { const u = b64.dec(s); return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12) }, cle, u.subarray(12))); }
+async function poserCle(raw) { DOS.raw = raw; DOS.cle = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]); DOS.cache.clear(); DOS.enCours.clear(); }
+function fermerDossiers() { DOS.raw = null; DOS.cle = null; DOS.cache.clear(); DOS.enCours.clear(); }
+/* Donne l'accès aux dossiers à un compte : la clé est chiffrée avec son mot de passe */
+async function envelopperCle(user, mdp) {
+  if (!DOS.raw || !window.crypto || !crypto.subtle) return false;
+  const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
+  const o = { id: idCle(user), sel, iter, w: await aesChiffrer(await cleMdp(mdp, sel, iter), DOS.raw), maj: maintenantISO() };
+  const L = clesDossiers(), i = L.findIndex(x => x.id === o.id); if (i >= 0) L[i] = o; else L.push(o);
+  return true;
+}
+function retirerCle(user) { const L = clesDossiers(), i = L.findIndex(x => x.id === idCle(user)); if (i >= 0) L.splice(i, 1); }
+/* À la connexion : ouvre la clé des dossiers ; la crée au tout premier usage */
+async function ouvrirCleDossiers(user, mdp, roleU) {
+  try {
+    if (!window.crypto || !crypto.subtle || !ROLES_DOSSIERS.has(roleU)) return false;
+    const e = clesDossiers().find(x => x.id === idCle(user));
+    if (e) { await poserCle(await aesDechiffrer(await cleMdp(mdp, e.sel, e.iter), e.w)); return true; }
+    if (!clesDossiers().length && !dossiersListe().length) { await poserCle(crypto.getRandomValues(new Uint8Array(32))); await envelopperCle(user, mdp); sauver(); return true; }
+  } catch (err) { }
+  return false;
+}
+/* Déchiffre en mémoire les dossiers nouveaux ou changés (sur ce téléphone ou un autre) */
+function majCache() {
+  if (!DOS.cle) return;
+  const ids = new Set();
+  for (const d of dossiersListe()) {
+    ids.add(d.id); const c = DOS.cache.get(d.id);
+    if ((c && (c.local || c.v === d.v)) || DOS.enCours.has(d.v)) continue;
+    DOS.enCours.add(d.v); const cle = DOS.cle;
+    aesDechiffrer(cle, d.v).then(u => {
+      if (DOS.cle !== cle) return; const cur = DOS.cache.get(d.id); if (cur && cur.local) return;
+      DOS.cache.set(d.id, { v: d.v, rec: JSON.parse(new TextDecoder().decode(u)) });
+      if (["patients", "labo"].includes(onglet) && !dlg.open) rendre();
+    }).catch(() => { }).finally(() => DOS.enCours.delete(d.v));
+  }
+  for (const [id, c] of [...DOS.cache]) if (!ids.has(id) && !c.local) DOS.cache.delete(id);
+}
+const patientsListe = () => { majCache(); return [...DOS.cache.values()].map(c => c.rec).filter(Boolean); };
+const patient = id => { const c = DOS.cache.get(id); return c && c.rec; };
+async function persisterDossier(rec) {
+  DOS.cache.set(rec.id, { v: null, rec, local: true });
+  const cle = DOS.cle; if (!cle) return;
+  const v = await aesChiffrer(cle, octets(JSON.stringify(rec)));
+  const L = dossiersListe(), o = { id: rec.id, v, maj: maintenantISO() }, i = L.findIndex(x => x.id === rec.id);
+  if (i >= 0) L[i] = o; else L.push(o);
+  DOS.cache.set(rec.id, { v, rec });
+  sauver();
+}
+function numeroPatient() {
+  const n = patientsListe().reduce((m, p) => Math.max(m, +(String(p.numero || "").match(/^P(\d+)/) || [0, 0])[1]), 0) + 1;
+  const app = PT && PT.appareil ? "-" + String(PT.appareil).replace(/[^\w]/g, "").slice(0, 2).toUpperCase() : "";
+  return "P" + String(n).padStart(5, "0") + app;
+}
+const agePatient = p => { if (!p.naissance) return p.age ? T("{n} an(s)", { n: p.age }) : ""; const a = new Date(aujourdhui()).getFullYear() - new Date(p.naissance).getFullYear() - (aujourdhui().slice(5) < p.naissance.slice(5) ? 1 : 0); return a >= 1 ? T("{n} an(s)", { n: a }) : T("moins d'un an"); };
+const SEXES = ["Féminin", "Masculin"];
+function blocVerrouDossiers() {
+  if (!peutDossiers()) return `<div class="card empty">${esc(T("Les dossiers patients sont réservés aux administrateurs et au personnel soignant."))}</div>`;
+  const u = utilisateurCourant(), aCle = u && clesDossiers().some(x => x.id === idCle(u.user)), vide_ = !clesDossiers().length && !dossiersListe().length;
+  if (!aCle && !vide_) return `<div class="card empty">${esc(T("Votre compte n'a pas encore accès aux dossiers. Un administrateur doit vous donner un nouveau mot de passe dans Réglages."))}</div>`;
+  return `<div class="card"><h3 style="margin-top:0">🔒 ${esc(T("Dossiers protégés"))}</h3>
+  <p>${esc(T("Les dossiers patients sont chiffrés. Écrivez votre mot de passe pour les ouvrir sur ce téléphone."))}</p>
+  <div class="bar"><input type="password" id="mdpDossiers" autocomplete="current-password" aria-label="${esc(T("Mot de passe"))}" class="grow"><button class="pri" data-act="patOuvrir">${esc(T("Ouvrir les dossiers"))}</button></div></div>`;
+}
+VUES.patients = () => {
+  const tete = `<h2>Patients</h2><p class="sub">Dossiers des patients : identité, visites et examens. Ils sont chiffrés et seuls les administrateurs et le personnel soignant peuvent les ouvrir.</p>`;
+  if (!dossiersOuverts()) return tete + blocVerrouDossiers();
+  const q = (filtres.patQ || "").trim().toLowerCase();
+  const L = patientsListe().filter(p => !q || [p.nom, p.numero, p.tel].some(x => String(x || "").toLowerCase().includes(q))).sort((a, b) => parNom(a.nom || "", b.nom || ""));
+  const der = p => [...(p.visites || []), ...(p.examens || [])].map(x => x.date).sort().pop();
+  return tete + `<div class="bar noprint"><button class="pri" data-act="patNouveau">+ Nouveau patient</button><input type="search" data-f="patQ" value="${esc(filtres.patQ || "")}" placeholder="${esc(T("Nom, n° de dossier ou téléphone"))}" class="grow"><button data-act="patFermer">🔒 ${esc(T("Fermer les dossiers"))}</button></div>
+  ${L.length ? `<div class="tw"><table class="stack"><thead><tr><th>N°</th><th>${esc(T("Nom"))}</th><th>${esc(T("Sexe et âge"))}</th><th>Téléphone</th><th>${esc(T("Dernière visite"))}</th><th class="noprint"></th></tr></thead><tbody>
+  ${L.map(p => `<tr><td class="notr"><b>${esc(p.numero)}</b></td><td class="notr">${esc(p.nom)}</td><td>${esc([p.sexe ? T(p.sexe) : "", agePatient(p)].filter(Boolean).join(", "))}</td><td class="notr">${esc(p.tel || "")}</td><td>${der(p) ? fmtD(der(p)) : "—"}</td><td class="acts noprint"><button class="sm" data-act="patVoir" data-id="${p.id}">${esc(T("Ouvrir"))}</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">${esc(T(q ? "Aucun patient ne correspond." : "Aucun dossier pour l'instant."))}</div>`}`;
+};
+function formPatient(p) {
+  const n = !p; p = p || {};
+  ouvrir(`<h3>${n ? "Nouveau patient" : "Modifier le dossier"}</h3>${zoneErr}
+  <div class="f2"><label><span>Nom complet *</span><input name="nom" required value="${esc(p.nom)}" autocomplete="off"></label>
+  <label><span>Sexe</span><select name="sexe"><option value=""></option>${SEXES.map(s => `<option value="${s}"${s === p.sexe ? " selected" : ""}>${esc(T(s))}</option>`).join("")}</select></label>
+  <label><span>Date de naissance</span><input name="naissance" type="date" max="${aujourdhui()}" value="${esc(p.naissance)}"></label>
+  <label><span>Âge (si la date n'est pas connue)</span><input name="age" type="number" min="0" max="130" value="${esc(p.age)}"></label>
+  <label><span>Téléphone</span><input name="tel" type="tel" inputmode="tel" value="${esc(p.tel)}" placeholder="+243…"></label>
+  <label><span>Adresse</span><input name="adresse" value="${esc(p.adresse)}"></label></div>
+  <label><span>Allergies</span><input name="allergies" value="${esc(p.allergies)}"></label>
+  <label><span>Antécédents</span><textarea name="antecedents" rows="2">${esc(p.antecedents || "")}</textarea></label>
+  <label><span>Remarque</span><textarea name="notes" rows="2">${esc(p.notes || "")}</textarea></label>
+  ${n ? "" : traceFiche(p)}`, v => {
+    if (!dossiersOuverts()) return "Les dossiers sont fermés. Ouvrez-les avec votre mot de passe.";
+    if (!v.nom.trim()) return "Écrivez le nom du patient.";
+    const o = { nom: v.nom.trim(), sexe: v.sexe, naissance: v.naissance, age: v.age, tel: v.tel.trim(), adresse: v.adresse.trim(), allergies: v.allergies.trim(), antecedents: v.antecedents.trim(), notes: v.notes.trim() };
+    const rec = n ? { id: uid(), numero: numeroPatient(), cree: maintenantISO(), par: (utilisateurCourant() || {}).user || "", visites: [], examens: [], ...o } : Object.assign({}, p, o, { modifie: maintenantISO() });
+    persisterDossier(rec);
+    toast(n ? T("Dossier {n} créé.", { n: rec.numero }) : "Dossier modifié.");
+    apresOk = () => ficheDossier(rec.id);
+  });  pied(boutonsStd(""));
+}
+function ficheDossier(id) {
+  const p = patient(id); if (!p) return;
+  const vis = (p.visites || []).slice().sort((a, b) => String(b.date + b.cree).localeCompare(String(a.date + a.cree)));
+  const exa = (p.examens || []).slice().sort((a, b) => String(b.date + b.cree).localeCompare(String(a.date + a.cree)));
+  ouvrir(`<h3 class="notr">${esc(p.nom)} · ${esc(p.numero)}</h3>
+  <p class="muted">${esc([p.sexe ? T(p.sexe) : "", agePatient(p), p.tel, p.adresse].filter(Boolean).join(" · "))}</p>
+  ${p.allergies ? `<div class="info" style="background:var(--rouge-bg);color:var(--rouge)">${esc(T("Allergies : {a}", { a: p.allergies }))}</div>` : ""}
+  ${p.antecedents ? `<p><b>${esc(T("Antécédents"))} :</b> ${esc(p.antecedents)}</p>` : ""}
+  <div class="bar"><button type="button" class="pri" data-act="visNouvelle" data-id="${p.id}">+ ${esc(T("Visite"))}</button><button type="button" class="pri" data-act="exaNouveau" data-id="${p.id}">🔬 + ${esc(T("Examen"))}</button><button type="button" data-act="patModifier" data-id="${p.id}">Modifier</button><button type="button" data-act="patImpr" data-id="${p.id}">🖨 Imprimer</button><button type="button" data-act="patPdf" data-id="${p.id}">📕 PDF</button></div>
+  <h3>${esc(T("Visites ({n})", { n: vis.length }))}</h3>
+  ${vis.length ? vis.map(x => `<div class="card" style="margin-bottom:8px"><b>${esc(dateHeure(x.date, x))}</b>${x.par ? ` · <span class="notr">${esc(x.par)}</span>` : ""}<button type="button" class="sm" data-act="visModifier" data-id="${p.id}|${x.id}" style="float:right">Modifier</button>
+    ${x.motif ? `<div><b>${esc(T("Motif"))} :</b> ${esc(x.motif)}</div>` : ""}${x.examen ? `<div><b>${esc(T("Examen clinique"))} :</b> ${esc(x.examen)}</div>` : ""}${x.diagnostic ? `<div><b>${esc(T("Diagnostic"))} :</b> ${esc(x.diagnostic)}</div>` : ""}${x.traitement ? `<div><b>${esc(T("Traitement"))} :</b> ${esc(x.traitement)}</div>` : ""}</div>`).join("") : `<p class="muted">${esc(T("Aucune visite."))}</p>`}
+  <h3>${esc(T("Examens de laboratoire ({n})", { n: exa.length }))}</h3>
+  ${exa.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>${esc(T("Examen"))}</th><th>${esc(T("Résultat"))}</th><th class="noprint"></th></tr></thead><tbody>${exa.map(x => `<tr><td>${esc(dateHeure(x.date, x))}</td><td>${esc(x.examen)}</td><td>${x.statut === "rendu" ? esc([x.resultat, x.unite].filter(Boolean).join(" ")) + (x.interpretation ? ` <span class="pill ${/Anormal|Positif/.test(x.interpretation) ? "r" : "g"}">${esc(T(x.interpretation))}</span>` : "") : `<span class="pill o">${esc(T("En attente"))}</span>`}</td><td class="acts noprint"><button type="button" class="sm" data-act="exaResultat" data-id="${p.id}|${x.id}">${esc(T(x.statut === "rendu" ? "Modifier" : "Résultat"))}</button>${x.statut === "rendu" ? `<button type="button" class="sm" data-act="exaImpr" data-id="${p.id}|${x.id}">🖨</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">${esc(T("Aucun examen."))}</p>`}
+  ${traceFiche(p)}`, () => true);
+  dlg.classList.add("large");
+  pied(`<button type="submit" class="pri">Fermer</button>`);
+}
+function formVisite(p, x) {
+  const n = !x; x = x || { date: aujourdhui() };
+  ouvrir(`<h3>${n ? "Nouvelle visite" : "Modifier la visite"}</h3><p class="notr muted">${esc(p.nom)} · ${esc(p.numero)}</p>${zoneErr}
+  <label><span>Date</span><input name="date" type="date" max="${aujourdhui()}" value="${esc(x.date)}"></label>
+  <label><span>Motif de la visite *</span><input name="motif" required value="${esc(x.motif)}"></label>
+  <label><span>Examen clinique</span><textarea name="examen" rows="2">${esc(x.examen || "")}</textarea></label>
+  <label><span>Diagnostic</span><input name="diagnostic" value="${esc(x.diagnostic)}"></label>
+  <label><span>Traitement</span><textarea name="traitement" rows="2">${esc(x.traitement || "")}</textarea></label>
+  ${n ? "" : traceFiche(x)}`, v => {
+    if (!dossiersOuverts()) return "Les dossiers sont fermés. Ouvrez-les avec votre mot de passe.";
+    if (!v.motif.trim()) return "Écrivez le motif de la visite.";
+    const o = { date: v.date || aujourdhui(), motif: v.motif.trim(), examen: v.examen.trim(), diagnostic: v.diagnostic.trim(), traitement: v.traitement.trim() };
+    const rec = Object.assign({}, p, { visites: (p.visites || []).slice() });
+    if (n) rec.visites.push({ id: uid(), cree: maintenantISO(), par: (utilisateurCourant() || {}).user || "", ...o });
+    else rec.visites = rec.visites.map(y => y.id === x.id ? Object.assign({}, y, o, { modifie: maintenantISO() }) : y);
+    persisterDossier(rec); toast(n ? "Visite enregistrée." : "Visite modifiée.");
+    apresOk = () => ficheDossier(p.id);
+  });  pied(boutonsStd(""));
+}
+const EXAMENS_LABO = ["Goutte épaisse (paludisme)", "TDR paludisme", "Hémoglobine", "Numération formule sanguine (NFS)", "Vitesse de sédimentation", "Groupe sanguin et rhésus", "Glycémie", "HbA1c", "Créatinine", "Urée", "Transaminases (ALAT, ASAT)", "Test VIH (dépistage)", "Syphilis (RPR ou TDR)", "Hépatite B (AgHBs)", "Hépatite C", "Widal (fièvre typhoïde)", "Test de grossesse", "Examen d'urine (bandelette)", "Examen des selles", "Crachat (BAAR, tuberculose)", "CRP", "Potassium", "Chlore"];
+const INTERPRETATIONS = ["Normal", "Anormal", "Négatif", "Positif"];
+function formExamen(p, x, resultat) {
+  const n = !x; x = x || { date: aujourdhui() };
+  const reactifs = D.articles.filter(a => /Réactif|Consommable/i.test(a.categorie || "") || a.service === "Laboratoire").sort((a, b) => parNom(a.nom, b.nom));
+  const avecPatient = !!p;
+  ouvrir(`<h3>${n ? "Demande d'examen" : resultat ? "Résultat de l'examen" : "Modifier l'examen"}</h3>${zoneErr}
+  ${avecPatient ? `<p class="notr muted">${esc(p.nom)} · ${esc(p.numero)}</p>` : `<label><span>Patient *</span><select name="patientId" required><option value="">— choisir —</option>${patientsListe().sort((a, b) => parNom(a.nom || "", b.nom || "")).map(q => `<option value="${q.id}">${esc(q.nom)} (${esc(q.numero)})</option>`).join("")}</select></label>`}
+  <div class="f2"><label><span>Examen *</span><input name="examen" list="listeExamens" required value="${esc(x.examen)}" autocomplete="off"></label>
+  <label><span>Date de la demande</span><input name="date" type="date" max="${aujourdhui()}" value="${esc(x.date)}"></label></div>
+  <datalist id="listeExamens">${EXAMENS_LABO.map(e => `<option value="${esc(T(e))}">`).join("")}</datalist>
+  <fieldset class="blocFourn"><legend>Résultat</legend>
+  <div class="f2"><label><span>Résultat</span><input name="resultat" value="${esc(x.resultat)}"></label>
+  <label><span>Unité</span><input name="unite" value="${esc(x.unite)}"></label>
+  <label><span>Valeurs normales</span><input name="normes" value="${esc(x.normes)}"></label>
+  <label><span>Interprétation</span><select name="interpretation"><option value=""></option>${INTERPRETATIONS.map(i => `<option value="${i}"${i === x.interpretation ? " selected" : ""}>${esc(T(i))}</option>`).join("")}</select></label></div>
+  <label><span>Remarque du laboratoire</span><input name="remarque" value="${esc(x.remarque)}"></label></fieldset>
+  ${x.sortieId ? `<p class="muted">${esc(T("Réactif déjà retiré du stock."))}</p>` : `<fieldset class="blocFourn"><legend>Réactif utilisé (facultatif)</legend>
+  <div class="f2"><label><span>Réactif ou consommable</span><select name="reactifId"><option value="">${esc(T("Aucun"))}</option>${reactifs.map(a => `<option value="${a.id}"${a.id === x.reactifId ? " selected" : ""}>${esc(a.nom)} (${fmtN(stockVendable(a.id))} ${esc(a.unite)})</option>`).join("")}</select></label>
+  <label><span>Quantité utilisée</span><input name="reactifQte" type="number" min="0" step="any" value="${esc(x.reactifQte ?? "")}"></label></div>
+  <p class="muted">${esc(T("Le réactif est retiré du stock quand le résultat est enregistré."))}</p></fieldset>`}
+  ${n ? "" : traceFiche(x)}`, v => {
+    if (!dossiersOuverts()) return "Les dossiers sont fermés. Ouvrez-les avec votre mot de passe.";
+    const pp = p || patient(v.patientId); if (!pp) return "Choisissez le patient.";
+    if (!v.examen.trim()) return "Écrivez l'examen demandé.";
+    const rendu = !!v.resultat.trim();
+    const o = { examen: v.examen.trim(), date: v.date || aujourdhui(), resultat: v.resultat.trim(), unite: v.unite.trim(), normes: v.normes.trim(), interpretation: v.interpretation, remarque: v.remarque.trim(), statut: rendu ? "rendu" : "demande" };
+    if (!x.sortieId) { o.reactifId = v.reactifId || ""; o.reactifQte = num(v.reactifQte) || ""; }
+    let ex = n ? { id: uid(), cree: maintenantISO(), par: (utilisateurCourant() || {}).user || "", ...o } : Object.assign({}, x, o, { modifie: maintenantISO() });
+    if (rendu && !ex.rendu) { ex.rendu = maintenantISO(); ex.technicien = (utilisateurCourant() || {}).user || ""; }
+    if (rendu && !ex.sortieId && ex.reactifId && num(ex.reactifQte) > 0) {
+      const parts = repartirLots(ex.reactifId, num(ex.reactifQte));
+      if (!parts) return T("Stock insuffisant pour le réactif choisi : il reste {n}.", { n: fmtN(stockVendable(ex.reactifId)) });
+      const sid = uid();
+      parts.forEach((pa, i) => D.sorties.push({ id: i ? uid() : sid, cree: maintenantISO(), articleId: ex.reactifId, lotId: pa.lot.id, qte: pa.qte, date: aujourdhui(), motif: "interne", service: "Laboratoire", beneficiaire: T("Examen de laboratoire") }));
+      ex.sortieId = sid;
+    }
+    const rec = Object.assign({}, pp, { examens: (pp.examens || []).slice() });
+    if (n) rec.examens.push(ex); else rec.examens = rec.examens.map(y => y.id === ex.id ? ex : y);
+    persisterDossier(rec);
+    toast(rendu ? "Résultat enregistré." : "Demande d'examen enregistrée.");
+    apresOk = () => onglet === "labo" ? null : ficheDossier(pp.id);
+  });  pied(boutonsStd(""));
+}
+function modeleDossier(p) {
+  const lignes = [...(p.visites || []).map(x => [dateHeure(x.date, x), T("Visite"), [x.motif, x.diagnostic && T("Diagnostic") + " : " + x.diagnostic, x.traitement && T("Traitement") + " : " + x.traitement].filter(Boolean).join(" · ")]),
+    ...(p.examens || []).map(x => [dateHeure(x.date, x), T("Examen"), x.examen + (x.statut === "rendu" ? " : " + [x.resultat, x.unite, x.interpretation && T(x.interpretation)].filter(Boolean).join(" ") : " (" + T("En attente") + ")")])].sort((a, b) => b[0].localeCompare(a[0]));
+  return {
+    clinique: enteteFacture().nom, titre: T("DOSSIER DU PATIENT"), numero: T("Dossier n° {n}", { n: p.numero }), titreDoc: T("Dossier n° {n}", { n: p.numero }),
+    infos: [[T("Nom"), p.nom], [T("Sexe et âge"), [p.sexe ? T(p.sexe) : "", agePatient(p)].filter(Boolean).join(", ") || "—"], ...(p.tel ? [[T("Téléphone"), p.tel]] : []), ...(p.adresse ? [[T("Adresse"), p.adresse]] : []), ...(p.allergies ? [[T("Allergies"), p.allergies]] : []), ...(p.antecedents ? [[T("Antécédents"), p.antecedents]] : [])],
+    entetes: [T("Date"), T("Type"), T("Détail")], align: ["left", "left", "left"], W: [0.24, 0.14, 0.62], lignes,
+    obsTitre: T("Remarque"), obs: p.notes || "", notes: [T("Document confidentiel : informations médicales du patient.")],
+    signatures: [T("Le soignant")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · Stock Clinique · APSA", fichier: `dossier_${p.numero}`,
+  };
+}
+function modeleExamen(p, x) {
+  return {
+    clinique: enteteFacture().nom, titre: T("RÉSULTAT D'EXAMEN DE LABORATOIRE"), numero: `${p.nom} · ${p.numero}`, titreDoc: T("Résultat d'examen"),
+    infos: [...enteteFacture().infos, [T("Patient"), p.nom], [T("Dossier n° {n}", { n: p.numero }), [p.sexe ? T(p.sexe) : "", agePatient(p)].filter(Boolean).join(", ")], [T("Demandé le"), dateHeure(x.date, x)], ...(x.rendu ? [[T("Résultat rendu le"), `${fmtD(jourLocal(x.rendu))} ${hms(x.rendu)}`]] : [])],
+    entetes: [T("Examen"), T("Résultat"), T("Unité"), T("Valeurs normales"), T("Interprétation")], align: ["left", "left", "left", "left", "left"], W: [0.3, 0.2, 0.12, 0.2, 0.18],
+    lignes: [[x.examen, x.resultat || "—", x.unite || "", x.normes || "", x.interpretation ? T(x.interpretation) : ""]],
+    obsTitre: T("Remarque"), obs: x.remarque || "", notes: [T("Document confidentiel : informations médicales du patient.")],
+    signatures: [T("Le technicien de laboratoire")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · Stock Clinique · APSA", fichier: `examen_${p.numero}_${x.date}`,
+  };
+}
+VUES.labo = () => {
+  const tete = `<h2>Laboratoire</h2><p class="sub">Demandes d'examens et résultats des patients. Le réactif utilisé peut être retiré du stock en même temps.</p>`;
+  if (!dossiersOuverts()) return tete + blocVerrouDossiers();
+  const tous = filtres.laboTous === "1";
+  const L = patientsListe().flatMap(p => (p.examens || []).map(x => ({ p, x }))).filter(o => tous || o.x.statut !== "rendu").sort((a, b) => String(b.x.date + b.x.cree).localeCompare(String(a.x.date + a.x.cree)));
+  const att = patientsListe().reduce((t, p) => t + (p.examens || []).filter(x => x.statut !== "rendu").length, 0);
+  return tete + `<div class="bar noprint"><button class="pri" data-act="exaNouveauLabo">🔬 ${esc(T("Nouvelle demande d'examen"))}</button>
+  <button class="sm${tous ? "" : " pri"}" data-act="laboFiltre" data-id="0">${esc(T("En attente ({n})", { n: att }))}</button><button class="sm${tous ? " pri" : ""}" data-act="laboFiltre" data-id="1">${esc(T("Tous les examens"))}</button></div>
+  ${L.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Patient</th><th>${esc(T("Examen"))}</th><th>${esc(T("Résultat"))}</th><th class="noprint"></th></tr></thead><tbody>
+  ${L.map(({ p, x }) => `<tr><td>${esc(dateHeure(x.date, x))}</td><td class="notr">${esc(p.nom)}<div class="muted">${esc(p.numero)}</div></td><td>${esc(x.examen)}</td><td>${x.statut === "rendu" ? esc([x.resultat, x.unite].filter(Boolean).join(" ")) : `<span class="pill o">${esc(T("En attente"))}</span>`}</td>
+  <td class="acts noprint"><button class="sm" data-act="exaResultat" data-id="${p.id}|${x.id}">${esc(T(x.statut === "rendu" ? "Modifier" : "Résultat"))}</button>${x.statut === "rendu" ? `<button class="sm" data-act="exaImpr" data-id="${p.id}|${x.id}">🖨</button><button class="sm" data-act="exaPdf" data-id="${p.id}|${x.id}">PDF</button>` : ""}</td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">${esc(T(tous ? "Aucun examen pour l'instant." : "Aucun examen en attente."))}</div>`}`;
+};
+/* Comptabilité simple : recettes et dépenses du mois */
+const CAT_RECETTES = ["Consultations", "Examens de laboratoire", "Actes et soins", "Hospitalisation", "Subvention ou don", "Autre recette"];
+const CAT_DEPENSES = ["Salaires et primes", "Loyer", "Électricité et eau", "Carburant et transport", "Communication", "Entretien et réparations", "Fournitures de bureau", "Impôts et taxes", "Autre dépense"];
+const comptaListe = () => (D.compta = D.compta || []);
+function mouvementsCompta(mois) {
+  const dans = d => String(d || "").slice(0, 7) === mois, L = [];
+  for (const v of ventesListe()) if (!v.annule && dans(v.date)) L.push({ auto: 1, type: "recette", date: v.date, cree: v.cree, cat: T("Ventes de la caisse"), lib: T("Facture n° {n}", { n: v.numero }), m: partPatient(v), mode: T(v.mode) });
+  for (const v of ventesListe()) if (!v.annule && v.assurancePayee && dans(v.assurancePayeeLe)) L.push({ auto: 1, type: "recette", date: v.assurancePayeeLe, cat: T("Paiements des assurances"), lib: `${v.assureurNom || ""} · ${v.numero}`, m: partAssurance(v), mode: "" });
+  for (const l of D.lots) if (aPrix(l.prixAchat) && dans(l.dateEntree)) { const a = article(l.articleId) || {}; L.push({ auto: 1, type: "depense", date: l.dateEntree, cree: l.cree, cat: T("Achats de stock"), lib: `${a.nom || "?"} (${T("lot {l}", { l: l.numero })})`, m: Math.round(l.prixAchat * num(l.qte) * 100) / 100, mode: l.fournisseur || "" }); }
+  for (const c of comptaListe()) if (dans(c.date)) L.push({ id: c.id, type: c.type, date: c.date, cree: c.cree, cat: T(c.categorie), lib: c.libelle, m: num(c.montant), mode: c.mode ? T(c.mode) : "" });
+  return L.sort((a, b) => String(a.date + (a.cree || "")).localeCompare(String(b.date + (b.cree || ""))));
+}
+const moisCompta = () => filtres.comptaMois || aujourdhui().slice(0, 7);
+VUES.compta = () => {
+  const tete = `<h2>Comptabilité</h2><p class="sub">Recettes et dépenses du mois. Les ventes de la caisse, les paiements des assurances et les achats de stock sont comptés tout seuls ; ajoutez le reste à la main.</p>`;
+  if (PT && !estAdmin()) return tete + `<div class="card empty">${esc(T("La comptabilité est réservée aux administrateurs."))}</div>`;
+  const mois = moisCompta(), L = mouvementsCompta(mois);
+  const rec = L.filter(x => x.type === "recette").reduce((t, x) => t + x.m, 0), dep = L.filter(x => x.type === "depense").reduce((t, x) => t + x.m, 0);
+  return tete + `<div class="bar noprint"><button class="pri" data-act="comptaAjout" data-id="recette">+ ${esc(T("Recette"))}</button><button class="pri" data-act="comptaAjout" data-id="depense">+ ${esc(T("Dépense"))}</button>
+  <input type="month" data-f="comptaMois" value="${esc(mois)}" aria-label="${esc(T("Mois"))}" style="width:auto"><button data-act="comptaCsv">Excel</button><button data-act="comptaPdf">📕 PDF</button><button data-act="comptaImpr">🖨 Imprimer</button></div>
+  <div class="grid"><div class="card kpi g"><div class="v">${fmtPrix(rec)}</div><div class="l">${esc(T("Recettes"))}</div></div><div class="card kpi r"><div class="v">${fmtPrix(dep)}</div><div class="l">${esc(T("Dépenses"))}</div></div><div class="card kpi${rec - dep < 0 ? " r" : ""}"><div class="v">${fmtPrix(rec - dep)}</div><div class="l">${esc(T("Solde du mois"))}</div></div></div>
+  ${L.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>${esc(T("Catégorie"))}</th><th>${esc(T("Libellé"))}</th><th class="n">${esc(T("Recette"))}</th><th class="n">${esc(T("Dépense"))}</th><th class="noprint"></th></tr></thead><tbody>
+  ${L.map(x => `<tr><td>${esc(dateHeure(x.date, x))}</td><td>${esc(x.cat)}</td><td>${esc(x.lib || "")}${x.mode ? `<div class="muted">${esc(x.mode)}</div>` : ""}</td><td class="n">${x.type === "recette" ? fmtPrix(x.m) : ""}</td><td class="n">${x.type === "depense" ? fmtPrix(x.m) : ""}</td><td class="acts noprint">${x.id ? `<button class="sm" data-act="comptaModif" data-id="${x.id}">Modifier</button>` : `<span class="muted">${esc(T("automatique"))}</span>`}</td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty">${esc(T("Aucune recette ni dépense ce mois-ci."))}</div>`}`;
+};
+function formCompta(type, c) {
+  const n = !c; c = c || { type, date: aujourdhui(), mode: "Espèces" }; type = c.type;
+  const cats = type === "recette" ? CAT_RECETTES : CAT_DEPENSES;
+  ouvrir(`<h3>${type === "recette" ? (n ? "Nouvelle recette" : "Modifier la recette") : (n ? "Nouvelle dépense" : "Modifier la dépense")}</h3>${zoneErr}
+  <div class="f2"><label><span>Date</span><input name="date" type="date" value="${esc(c.date)}"></label>
+  <label><span>Catégorie</span><select name="categorie">${opts(cats, c.categorie)}</select></label>
+  <label><span>${esc(T("Montant ({u}) *", { u: devise() }))}</span><input name="montant" type="number" min="0" step="any" inputmode="decimal" required value="${esc(c.montant ?? "")}"></label>
+  <label><span>Mode de paiement</span><select name="mode">${opts(MODES_PAIEMENT, c.mode)}</select></label></div>
+  <label><span>Libellé</span><input name="libelle" value="${esc(c.libelle)}"></label>${n ? "" : traceFiche(c)}`, v => {
+    const m = lirePrix(v.montant); if (!(m > 0)) return "Écrivez un montant plus grand que 0.";
+    const o = { type, date: v.date || aujourdhui(), categorie: v.categorie, montant: m, mode: v.mode, libelle: v.libelle.trim() };
+    if (n) comptaListe().push({ id: uid(), cree: maintenantISO(), par: (utilisateurCourant() || {}).user || "", ...o }); else Object.assign(c, o, { modifie: maintenantISO() });
+    toast(type === "recette" ? "Recette enregistrée." : "Dépense enregistrée.");
+  });
+  pied(boutonsStd(n ? "" : "comptaSuppr"));
+  dlgForm.dataset.id = c.id || "";
+}
+function modeleCompta() {
+  const mois = moisCompta(), L = mouvementsCompta(mois), rec = L.filter(x => x.type === "recette").reduce((t, x) => t + x.m, 0), dep = L.filter(x => x.type === "depense").reduce((t, x) => t + x.m, 0);
+  return {
+    clinique: enteteFacture().nom, titre: T("RECETTES ET DÉPENSES DU MOIS"), numero: nomMois(dateLocale(mois + "-01")), titreDoc: T("Recettes et dépenses"),
+    infos: [...enteteFacture().infos, [T("Recettes"), fmtPrix(rec)], [T("Dépenses"), fmtPrix(dep)], [T("Solde du mois"), fmtPrix(rec - dep)]],
+    entetes: [T("Date"), T("Catégorie"), T("Libellé"), T("Recette"), T("Dépense")], align: ["left", "left", "left", "right", "right"], W: [0.18, 0.2, 0.32, 0.15, 0.15],
+    lignes: L.map(x => [dateHeure(x.date, x), x.cat, x.lib || "", x.type === "recette" ? fmtPrix(x.m) : "", x.type === "depense" ? fmtPrix(x.m) : ""]),
+    obsTitre: "", obs: "", notes: [T("Les ventes de la caisse, les paiements des assurances et les achats de stock sont repris automatiquement.")],
+    signatures: [T("Établi par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · Stock Clinique · APSA", fichier: `comptabilite_${mois}`,
+  };
+}
+const exaPar = id => { const [pid, xid] = String(id).split("|"), p = patient(pid); return { p, x: p && (p.examens || []).find(e => e.id === xid) }; };
+Object.assign(actionsCaisse, {
+  patOuvrir: async () => {
+    const el = $("#mdpDossiers"), mdp = el ? el.value : "", u = utilisateurCourant(); if (!u || !mdp) return;
+    if (!(await verifierContre(u, mdp))) { toast("Mot de passe incorrect."); return; }
+    if (await ouvrirCleDossiers(u.user, mdp, role())) { toast("Dossiers ouverts."); rendre(); } else toast("Impossible d'ouvrir les dossiers avec ce compte.");
+  },
+  patFermer: () => { fermerDossiers(); rendre(); toast("Dossiers fermés."); },
+  patNouveau: () => dossiersOuverts() && formPatient(),
+  patVoir: id => ficheDossier(id),
+  patModifier: id => { const p = patient(id); if (p) formPatient(p); },
+  patImpr: id => { const p = patient(id); if (p) imprimerModele(modeleDossier(p)); },
+  patPdf: id => { const p = patient(id); if (!p) return; let m; const pdf = pourPdf(() => { m = modeleDossier(p); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); },
+  visNouvelle: id => { const p = patient(id); if (p) formVisite(p); },
+  visModifier: id => { const [pid, vid] = String(id).split("|"), p = patient(pid); if (p) formVisite(p, (p.visites || []).find(v => v.id === vid)); },
+  exaNouveau: id => { const p = patient(id); if (p) formExamen(p); },
+  exaNouveauLabo: () => { if (!dossiersOuverts()) return; if (!patientsListe().length) { toast("Créez d'abord le dossier du patient."); return formPatient(); } formExamen(null); },
+  exaResultat: id => { const { p, x } = exaPar(id); if (x) formExamen(p, x, true); },
+  exaImpr: id => { const { p, x } = exaPar(id); if (x) imprimerModele(modeleExamen(p, x)); },
+  exaPdf: id => { const { p, x } = exaPar(id); if (!x) return; let m; const pdf = pourPdf(() => { m = modeleExamen(p, x); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); },
+  laboFiltre: id => { filtres.laboTous = id; rendre(); },
+  comptaAjout: id => formCompta(id === "depense" ? "depense" : "recette"),
+  comptaModif: id => { const c = comptaListe().find(x => x.id === id); if (c) formCompta(c.type, c); },
+  comptaSuppr: () => { const id = dlgForm.dataset.id, c = comptaListe().find(x => x.id === id); if (!c) return; confirmer(T("Supprimer cette ligne ({m}) ?", { m: fmtPrix(c.montant) }), () => { comptaListe().splice(comptaListe().indexOf(c), 1); toast("Ligne supprimée."); }); },
+  comptaCsv: () => { const m = modeleCompta(); telecharger(m.fichier + ".csv", rapCsv(m), "text/csv;charset=utf-8"); toast("Fichier exporté (s'ouvre avec Excel)."); },
+  comptaPdf: () => { let m; const pdf = pourPdf(() => { m = modeleCompta(); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); },
+  comptaImpr: () => imprimerModele(modeleCompta()),
 });
 
 /* Démarrage */
