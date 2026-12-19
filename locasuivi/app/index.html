@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LocaSuivi — Suivi des loyers</title>
+<meta name="description" content="LocaSuivi : suivi des loyers pour bailleurs et agences en RDC. Logements, locataires, baux, paiements, reçus, retards, relances WhatsApp et SMS. Fonctionne hors ligne sur téléphone et ordinateur. Une application APSA.">
+<meta name="theme-color" content="#0b6b45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LocaSuivi">
+<style>
+/*
+  VOICE   calme et sûr, comme un carnet de loyers bien tenu.
+  IDEA    le carnet de quittances : une ligne par mois, une case cochée quand c'est payé.
+  PICTURE la grille des mois de chaque bail (vert payé, orange partiel, rouge en retard) est l'élément central.
+  COLOUR  vert APSA #0b6b45 ; ambre pour l'attente, rouge pour le retard.
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#f5f7f5,#0e1311);--card:light-dark(#fff,#161d1a);--ink:light-dark(#122019,#e9f0ec);--mute:light-dark(#566760,#9db0a7);
+ --line:light-dark(#dde6e1,#26332d);--pri:light-dark(#0b6b45,#4fc98f);--pri-bg:#0b6b45;--soft:light-dark(#e6f3ec,#173126);
+ --vert:#1e8e3e;--vert-bg:light-dark(#e3f4e8,#143222);--jaune:#a07800;--jaune-bg:light-dark(#fff6cc,#3a3210);
+ --orange:#d97706;--orange-bg:light-dark(#fff1dc,#3a2a10);--rouge:#d93025;--rouge-bg:light-dark(#fde6e4,#3c1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--pri)}
+header.top{background:var(--pri-bg);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(3vw,12px) 0}
+.tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:10px;padding:4px 8px;display:flex;align-items:center}
+.logo img{height:38px;width:auto;display:block}
+.titre{flex:1}
+.titre b{font-size:20px;display:block;line-height:1.1}
+.titre small{opacity:.9;font-size:13px}
+.outils{display:flex;gap:6px;align-items:center}
+.outils select,.outils button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;min-height:38px;padding:0 8px;font:inherit;font-size:14px}
+.outils select option{color:#000}
+nav.onglets{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+nav.onglets a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px 10px 0 0;white-space:nowrap;font-size:15px;opacity:.9}
+nav.onglets a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:14px max(3vw,12px) 40px}
+h1{font-size:24px;margin:6px 0 12px}h2{font-size:19px;margin:22px 0 10px}h3{margin:0 0 10px;font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.kpi .v{font-size:26px;font-weight:700;line-height:1.15}.kpi .l{color:var(--mute);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.pri,.btn.pri{background:var(--pri-bg);border-color:var(--pri-bg);color:#fff}
+button.sm,.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.dan{color:var(--rouge)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}label>span{display:block;margin-bottom:3px}
+input,select,textarea{font:16px system-ui,sans-serif;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+input[type=checkbox]{width:22px;min-height:22px}
+.f2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-size:13px;font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.muted{color:var(--mute);font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-vert{background:var(--vert-bg);color:var(--vert)}.p-jaune{background:var(--jaune-bg);color:var(--jaune)}.p-orange{background:var(--orange-bg);color:var(--orange)}.p-rouge{background:var(--rouge-bg);color:var(--rouge)}.p-gris{background:var(--soft);color:var(--mute)}
+.mois{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.mois div{border-radius:10px;padding:6px 8px;font-size:13px;border:1px solid var(--line)}
+.mois b{display:block;font-size:14px}
+.m-paye{background:var(--vert-bg);border-color:transparent!important}.m-partiel{background:var(--orange-bg)}.m-retard{background:var(--rouge-bg)}.m-avenir{background:var(--card)}.m-avance{background:var(--vert-bg);outline:2px dashed var(--vert);outline-offset:-3px}
+.info{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.warn{background:var(--orange-bg);color:light-dark(#6b3a00,#ffd9a8)}.dan{background:var(--rouge-bg)}
+.abo-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.vide{padding:28px 10px;text-align:center;color:var(--mute)}
+dialog{border:none;border-radius:16px;padding:0;width:min(640px,96vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog.large{width:min(900px,96vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{padding:16px;display:block}
+.pied{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;position:sticky;bottom:-16px;background:var(--card);padding:10px 0}
+.err{color:var(--rouge);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#123;color:#fff;padding:10px 16px;border-radius:12px;z-index:50;max-width:92vw}
+.formules{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.formule{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;cursor:pointer;color:var(--ink)}
+.formule:has(input:checked){border-color:var(--pri)}
+.formule input{width:20px;min-height:20px}
+.formule strong{display:block;font-size:18px}
+.remise{font-style:normal;background:var(--orange-bg);color:var(--orange);border-radius:8px;padding:0 6px;font-size:13px}
+.moyen{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+footer.credit{max-width:1180px;margin:0 auto;padding:10px max(3vw,12px) 30px;color:var(--mute);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+footer.credit img{height:28px;width:auto;background:#fff;border-radius:6px;padding:2px 4px}
+.ecran-pin{position:fixed;inset:0;background:var(--bg);z-index:60;display:grid;place-items:center;padding:20px}
+.ecran-pin .card{width:min(380px,100%);text-align:center}
+.recu{max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.recu h2{margin:0}
+.only-print{display:none}
+@media print{
+ header.top,nav,.noprint,footer.credit,.abo-ban,.toast{display:none!important}
+ body{background:#fff;color:#000}main{padding:0;max-width:none}.card,.recu{border:1px solid #999}
+ .only-print{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top noprint">
+ <div class="tete">
+  <div class="logo"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></div>
+  <div class="titre"><b>LocaSuivi</b><small id="sousTitre">Suivi des loyers</small></div>
+  <div class="outils">
+   <button type="button" id="btnInstaller" hidden>⬇ <span id="txtInstaller">Installer</span></button>
+   <select id="choixLangue" aria-label="Langue"></select>
+  </div>
+ </div>
+ <nav class="onglets" id="onglets" aria-label="Menu"></nav>
+</header>
+<main id="vue" tabindex="-1"></main>
+<footer class="credit noprint" id="credit"></footer>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<script src="abonnement.js"></script>
+<script src="langues.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+Cannot save: the browser's storage is full. Please make a backup.
+Late: {m}
+Partial
+Up to date
+This is not a LocaSuivi activation code. It starts with LS1. Check that it was copied in full.
+This browser cannot check the code. Open LocaSuivi from its https address.
+This code is not valid (wrong signature). Ask APSA for a new code.
+This code is not valid.
+Subscribe
+Free trial: {n} day(s) left, until {d}.
+Full free trial: {n} day(s) left, until {d}.
+You track {n} properties, more than your plan allows ({l}). LocaSuivi is read-only: you can view, print and back up. Subscribe to continue. Nothing is deleted.
+Subscription ended on {d}. Renew it to continue.
+Your subscription ends on {d}. Remember to renew it.
+Close
+LocaSuivi is read-only. Subscribe to add or change data.
+Rent tracking
+Install
+An APSA app, Actions pour la Promotion de la Santé en Afrique
+Welcome to LocaSuivi
+LocaSuivi helps you track your rents: who paid, who is late, how much you expect this month. It keeps a receipt for every payment and prepares WhatsApp or SMS reminders for your tenants.
+30-day free trial, no limits. Your data stays on this device: remember to make backups.
+Usual rent currency
+US dollar ($)
+Congolese franc (FC)
+Start
+Try with an example
+Dashboard
+Expected this month ({m})
+Received this month
+Unpaid to date
+Occupied properties
+{o} of {n}
+Record a payment
+New lease
+Add a property
+Late
+Tenant
+Property
+Balance due
+Late by
+{n} d
+Remind
+Nobody is late.
+Leases ending soon
+ended
+in {n} d
+No lease ends in the next 60 days.
+Start by adding your properties, then your tenants and their leases.
+Properties
+{n} property(ies)
+Address
+Rent
+Occupied by
+Vacant
+Rent out
+No property yet.
+Your plan allows {n} property(ies). Choose a bigger plan to add more.
+Edit property
+Type
+Currency
+Notes
+Delete
+Enter the name and the rent.
+Saved.
+Tenants
+Add a tenant
+Search a name or phone number
+Name
+Phone
+Status
+Blacklist
+No tenant.
+Edit tenant
+Reminder language
+Put on my blacklist (do not rent to this person again)
+Enter the name.
+Warning: this number belongs to “{n}”, on your blacklist. Continue?
+Leases
+Paid until
+Ended on {d}
+No lease.
+Add a property first.
+Edit lease
+Property *
+Tenant *
+New tenant…
+Deposit received
+Rent paid in advance is recorded as a payment: LocaSuivi spreads it over the following months by itself.
+Notes and terms
+Choose the property and tenant, the start date and the rent.
+The lease end is before its start.
+“{n}” is on your blacklist. Continue?
+Advance not yet allocated: {m}
+on day {j} of each month
+Next: {m} on {d}
+Lease
+no end date
+Deposit
+not received
+Remind the tenant
+Edit
+End the lease
+Print
+Month by month
+Due date: {d}
+Paid
+Paid in advance
+{m} left
+Unpaid
+Upcoming
+The lease has not started yet.
+Payments received
+Date
+Amount
+Method
+Receipt
+No payment recorded.
+Guarantor
+Create a lease first.
+Edit payment
+Lease (tenant · property) *
+Payment method
+Choose the lease, the amount and the date.
+Payment recorded. Here is the receipt.
+Balance due to date: {m}
+Up to date. Next rent: {m} on {d}
+Payments
+Month
+Excel (CSV)
+Month total
+{n} payment(s)
+No payment this month.
+Receipt {num} — {b}\nReceived from {l}: {m} ({moyen}) on {d}.\nProperty: {x}.\nMonths: {mois}.\nBalance due: {r}.\nThank you.
+partial
+Rent receipt
+Received from
+the sum of
+Months paid
+Payment date
+Balance due to date
+Landlord's signature
+Printed on {d}
+Receipt made with LocaSuivi, an APSA app
+Print or PDF
+Send by WhatsApp
+Remind {n}
+Message language
+Message (you can edit it)
+This tenant has no phone number: add it to their record.
+The message goes from your phone, by WhatsApp or SMS. LocaSuivi sends nothing by itself.
+{n} · {l}: {m} unpaid ({mois})
+{n} · {l}: rent {m}
+already paid {m}
+Lease ends: {n} · {l}
+Calendar for the next 60 days
+This week: {n} rent(s) expected.
+Nothing planned.
+Reports
+Expense (repair, tax…)
+Annual report {a}
+Expected
+Received
+Expenses
+Total
+Unpaid by tenant
+No unpaid rent.
+Expense
+Enter the purpose and the amount.
+Settings
+Landlord
+The activation code is tied to this name: keep it the same.
+Usual currency
+Appearance
+Same as device
+Light
+Dark
+Save
+Subscription
+Full free trial until {d}.
+{f} plan until {d} ({n} properties).
+Free {f} plan: {n} properties at most.
+You track {n} property(ies).
+Subscribe or enter a code
+PIN code
+Ask for a code when LocaSuivi opens on this device.
+Change the code
+Choose a code
+Remove the code
+Backup
+Your data is only on this device. Make a backup every week and keep the file somewhere else (WhatsApp to yourself, USB stick, Google Drive). The file also lets you move to another phone or computer.
+Download a backup
+Restore
+Last backup: {d}
+Install on another device
+About
+LocaSuivi is an app of the association APSA, Actions pour la Promotion de la Santé en Afrique.
+Activity log
+Erase everything on this device
+Your activation code is tied to “{n}”. If you change the name, it will stop working. Continue?
+Replace the data on this device with the backup from {d}?
+Backup restored.
+This file is not a LocaSuivi backup.
+If you forget the code, you will have to erase everything and restore a backup.
+The code must have 4 to 8 digits.
+The two codes are different.
+Code saved.
+Open
+Wrong code.
+up to {n} properties
+1 month
+{n} months
+instead of {p} $
+Copy
+LocaSuivi subscription
+free trial until {d}
+subscribed until {d}
+free plan ({n} properties)
+The saved code is for “{n}”. The name in Settings must be exactly the same.
+Free forever up to {n} properties. Beyond that, choose a plan:
+Choose the plan
+Pay
+Contact APSA to pay.
+Pay by card
+Payment reference: LocaSuivi {n}
+Send the proof to APSA
+Send to APSA by WhatsApp
+APSA checks the payment and replies with an activation code.
+Enter the activation code
+Activation code (starts with LS1.)
+Activate
+Paste the activation code received from APSA.
+This code is for “{n}”. The name in Settings must be exactly the same.
+This code ended on {d}.
+Subscription active until {d}. Thank you!
+open LocaSuivi in Chrome, tap “Install” at the top, or the ⋮ menu then “Install app”.
+open LocaSuivi in Safari, tap Share ⬆ then “Add to Home Screen”.
+in Chrome or Edge, click the install icon in the address bar, or the ⋮ menu then “Install LocaSuivi”.
+Once installed, LocaSuivi opens like an app and works without internet.
+Machine translation, to be checked by a native speaker.
+Remove the PIN code?
+This property has leases: delete them first.
+Delete this property?
+This tenant has leases: delete them first.
+Delete this tenant?
+Delete this lease and its {n} payment(s)? To keep the history, use “End the lease” instead.
+Delete this lease?
+Delete this payment?
+The property becomes vacant again. The payment history is kept.
+Copied.
+Erase everything on this device? Make a backup first.
+Really erase everything?
+LocaSuivi is installed.
+Install LocaSuivi
+Your name or your agency's name *
+Your phone (WhatsApp)
+Property name *
+Address (street, number, neighbourhood, commune, city)
+Monthly rent *
+Full name *
+Phone (WhatsApp)
+ID document (type and number)
+Occupation / employer
+Guarantor (name)
+Guarantor's phone
+Lease start *
+Lease end
+Payment day in the month
+Deposit (amount)
+Amount received *
+Date *
+Transaction no. (Mobile Money, bank)
+Note
+Purpose *
+Amount *
+Address (on receipts)
+Usual payment day
+New code (4 to 8 digits)
+Repeat the code
+Transaction no. (SMS received after payment)
+Tenant's move-out date
+Calendar
+Guide
+Apartment
+House
+Studio
+Room
+Shop
+Office
+Warehouse
+Land
+Other
+Cash
+Bank
+All
+Unpaid
+Upcoming rents
+Lease ends
+Discovery
+Agency
