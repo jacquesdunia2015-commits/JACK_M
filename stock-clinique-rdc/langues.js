@@ -1,4 +1,4 @@
-/* Traductions de Stock Clinique.
+/* Traductions de APSA Clinique.
  * Clé : le texte français. Valeurs : [anglais, kinyarwanda, kiswahili].
  * {n}, {a}… sont des valeurs insérées par l'application : ne pas les traduire.
  * Les textes absents restent en français.
@@ -291,7 +291,7 @@ const L = {
 "Réglages enregistrés.": ["Settings saved.", "Igenamiterere ryabitswe.", "Mipangilio imehifadhiwa."],
 "Sauvegarde téléchargée.": ["Backup downloaded.", "Kopi yakuweho.", "Nakala imepakuliwa."],
 "Sauvegarde restaurée.": ["Backup restored.", "Kopi yagaruwe.", "Nakala imerejeshwa."],
-"Ce fichier n'est pas une sauvegarde valide de Stock Clinique.": ["This file is not a valid Stock Clinique backup.", "Iyi dosiye si kopi yemewe ya Stock Clinique.", "Faili hii si nakala halali ya Stock Clinique."],
+"Ce fichier n'est pas une sauvegarde valide de APSA Clinique.": ["This file is not a valid APSA Clinique backup.", "Iyi dosiye si kopi yemewe ya APSA Clinique.", "Faili hii si nakala halali ya APSA Clinique."],
 "Fichier exporté (s'ouvre avec Excel).": ["File exported (opens with Excel).", "Dosiye yoherejwe (ifungurwa na Excel).", "Faili imehamishwa (inafunguka kwa Excel)."],
 "Téléchargement impossible ici ({c}).": ["Download not possible here ({c}).", "Ntibishoboka gukuramo hano ({c}).", "Haiwezekani kupakua hapa ({c})."],
 "⚠ Impossible d'enregistrer : mémoire du navigateur pleine ou bloquée. Faites une sauvegarde.": ["⚠ Cannot save: browser storage is full or blocked. Make a backup.", "⚠ Ntibishoboka kubika: ububiko bwa mushakisha bwuzuye cyangwa bwafunzwe. Bika kopi.", "⚠ Haiwezekani kuhifadhi: hifadhi ya kivinjari imejaa au imezuiwa. Fanya nakala."],

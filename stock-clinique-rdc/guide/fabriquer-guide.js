@@ -16,7 +16,7 @@ const POLICE = { hi: "'Noto Sans Devanagari','Liberation Sans',sans-serif", zh: 
 // Les émojis des boutons sont retirés des guides PDF et Word : ils y pèsent lourd (images en couleur).
 const sansEmoji = s => String(s).replace(/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]\uFE0F?|\uFE0F|\u200D) ?/gu, "");
 const esc = s => sansEmoji(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const NOM = "Stock Clinique";
+const NOM = "APSA Clinique";
 // En-tête de chaque guide : logo officiel APSA, puis coordonnées de l'association (abonnement.js), puis nom de l'application
 const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "logo-apsa-complet.png")).toString("base64");
 const SITES = [ABO.site, ABO.siteProchain].filter(Boolean).map(u => u.replace(/^https:\/\//, ""));

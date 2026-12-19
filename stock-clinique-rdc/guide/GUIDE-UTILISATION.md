@@ -1,6 +1,6 @@
 ![APSA](../logo-apsa-complet.png)
 
-# Stock Clinique — Guide d'utilisation
+# APSA Clinique — Guide d'utilisation
 
 - [Français](#fr)
 - [English](#en)
@@ -41,7 +41,7 @@ Téléphone et WhatsApp : +243 999 870 833 · Site web : apsasante.jacquesdunia2
 
 Application créée par APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Ce guide explique pas à pas comment utiliser Stock Clinique RDC. Lisez une partie à la fois et faites les étapes dans l'ordre. Les mots entre « » sont écrits sur les boutons à toucher.
+Ce guide explique pas à pas comment utiliser APSA Clinique. Lisez une partie à la fois et faites les étapes dans l'ordre. Les mots entre « » sont écrits sur les boutons à toucher.
 
 ### Prix de l'abonnement
 
@@ -92,7 +92,7 @@ Ce guide explique pas à pas comment utiliser Stock Clinique RDC. Lisez une part
 
 ### 5. Ouvrir, partager et installer l'application
 
-1. Sur un ordinateur, le plus simple : ouvrez le fichier StockClinique-RDC.html par un double-clic. Il s'ouvre dans votre navigateur (Chrome, Edge, Firefox ou Safari) et marche sans internet.
+1. Sur un ordinateur, le plus simple : ouvrez le fichier APSA-Clinique.html par un double-clic. Il s'ouvre dans votre navigateur (Chrome, Edge, Firefox ou Safari) et marche sans internet.
 2. Pour donner l'application à quelqu'un : envoyez ce fichier par WhatsApp ou par mail. La personne l'enregistre sur son ordinateur, puis l'ouvre par un double-clic.
 3. Sur un téléphone, ouvrez plutôt le lien de l'application reçu par WhatsApp ou par mail, puis installez-la comme ci-dessous.
 4. Chaque appareil garde ses propres données. Pour les passer sur un autre appareil, utilisez la sauvegarde (voir plus bas).
@@ -217,7 +217,7 @@ Phone and WhatsApp : +243 999 870 833 · Website : apsasante.jacquesdunia2015.wo
 
 App made by APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DRC
 
-This guide explains, step by step, how to use Stock Clinique RDC. Read one part at a time and do the steps in order. The words in “ ” are written on the buttons you tap.
+This guide explains, step by step, how to use APSA Clinique. Read one part at a time and do the steps in order. The words in “ ” are written on the buttons you tap.
 
 ### Subscription prices
 
@@ -268,7 +268,7 @@ This guide explains, step by step, how to use Stock Clinique RDC. Read one part 
 
 ### 5. Open, share and install the app
 
-1. On a computer, the easiest way: double-click the file StockClinique-RDC.html. It opens in your browser (Chrome, Edge, Firefox or Safari) and works without internet.
+1. On a computer, the easiest way: double-click the file APSA-Clinique.html. It opens in your browser (Chrome, Edge, Firefox or Safari) and works without internet.
 2. To give the app to someone: send this file by WhatsApp or by email. The person saves it on their computer, then double-clicks it.
 3. On a phone, open the app's link received by WhatsApp or email instead, then install it as shown below.
 4. Each device keeps its own data. To move it to another device, use the backup (see below).
@@ -393,7 +393,7 @@ Simu na WhatsApp : +243 999 870 833 · Tovuti : apsasante.jacquesdunia2015.worke
 
 Programu imetengenezwa na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DRC
 
-Mwongozo huu unaeleza hatua kwa hatua jinsi ya kutumia Stock Clinique RDC. Soma sehemu moja kwa wakati, na fanya hatua kwa mpangilio. Maneno yaliyo ndani ya « » yameandikwa kwenye vitufe vya kugusa.
+Mwongozo huu unaeleza hatua kwa hatua jinsi ya kutumia APSA Clinique. Soma sehemu moja kwa wakati, na fanya hatua kwa mpangilio. Maneno yaliyo ndani ya « » yameandikwa kwenye vitufe vya kugusa.
 
 ### Bei ya usajili
 
@@ -444,7 +444,7 @@ Siku 30 za majaribio bure. Baadaye, usajili wa mwezi 1 ni 5 $ kwa miezi 6 ya kwa
 
 ### 5. Kufungua, kushiriki na kusakinisha programu
 
-1. Kwenye kompyuta, njia rahisi: bofya mara mbili faili StockClinique-RDC.html. Inafunguka kwenye kivinjari chako (Chrome, Edge, Firefox au Safari) na inafanya kazi bila intaneti.
+1. Kwenye kompyuta, njia rahisi: bofya mara mbili faili APSA-Clinique.html. Inafunguka kwenye kivinjari chako (Chrome, Edge, Firefox au Safari) na inafanya kazi bila intaneti.
 2. Kumpa mtu programu: tuma faili hii kwa WhatsApp au kwa barua pepe. Mtu huyo anaihifadhi kwenye kompyuta yake, kisha anaibofya mara mbili.
 3. Kwenye simu, fungua badala yake kiungo cha programu ulichopokea kwa WhatsApp au barua pepe, kisha isakinishe kama hapa chini.
 4. Kila kifaa kinahifadhi data zake. Kuzihamisha kwenye kifaa kingine, tumia nakala ya akiba (tazama hapa chini).
@@ -569,7 +569,7 @@ Telefone mpe WhatsApp : +243 999 870 833 · Site internet : apsasante.jacquesdun
 
 Application esalemi na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Guide oyo elakisi, etape na etape, ndenge ya kosalela Stock Clinique RDC. Tanga eteni moko na moko, mpe salá ba etape na molongo. Maloba oyo ezali na kati ya « » ekomami na ba bouton oyo okofina.
+Guide oyo elakisi, etape na etape, ndenge ya kosalela APSA Clinique. Tanga eteni moko na moko, mpe salá ba etape na molongo. Maloba oyo ezali na kati ya « » ekomami na ba bouton oyo okofina.
 
 ### Ntalo ya abonnement
 
@@ -620,7 +620,7 @@ Mikolo 30 ya komeka ofele. Sima, abonnement ya sanza 1 ezali 5 $ mpo na sanza 6 
 
 ### 5. Kofungola, kokabola mpe ko-installer application
 
-1. Na ordinateur, nzela ya pete: kanga mbala mibale (double-clic) na fichier StockClinique-RDC.html. Ekofungwama na navigateur na yo (Chrome, Edge, Firefox to Safari) mpe ekosala ata internet ezali te.
+1. Na ordinateur, nzela ya pete: kanga mbala mibale (double-clic) na fichier APSA-Clinique.html. Ekofungwama na navigateur na yo (Chrome, Edge, Firefox to Safari) mpe ekosala ata internet ezali te.
 2. Mpo na kopesa moto application: tinda fichier oyo na WhatsApp to na mail. Moto yango abomba yango na ordinateur na ye, sima afungola yango na double-clic.
 3. Na telefone, fungola nde lien ya application oyo ozwi na WhatsApp to na mail, sima tia yango ndenge ezali awa na nse.
 4. Esaleli moko na moko ebombaka ba données na yango. Mpo na kotinda yango na esaleli mosusu, salela sauvegarde (tala na nse).
@@ -745,7 +745,7 @@ Telefone ne WhatsApp : +243 999 870 833 · Site internet : apsasante.jacquesduni
 
 Application mienzibue kudi APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Mukanda eu udi uleja tshitupa ne tshitupa mua kuenza mudimu ne Stock Clinique RDC. Badilayi tshitupa tshimue tshimue, ne enzayi malu ku malu. Miaku idi munda mua « » mmifunda pa ma bouton anudi nulenga.
+Mukanda eu udi uleja tshitupa ne tshitupa mua kuenza mudimu ne APSA Clinique. Badilayi tshitupa tshimue tshimue, ne enzayi malu ku malu. Miaku idi munda mua « » mmifunda pa ma bouton anudi nulenga.
 
 ### Mushinga wa abonnement
 
@@ -796,7 +796,7 @@ Matuku 30 a diteta dia patupu. Pashishe, abonnement wa ngondo 1 udi 5 $ mu ngond
 
 ### 5. Kubulula, kupesha ne kubika application
 
-1. Mu ordinateur, njila mupepele: lengayi misangu ibidi (double-clic) pa fichier StockClinique-RDC.html. Udi ubuluka mu navigateur webe (Chrome, Edge, Firefox anyi Safari) ne wenza mudimu kakuyi internet.
+1. Mu ordinateur, njila mupepele: lengayi misangu ibidi (double-clic) pa fichier APSA-Clinique.html. Udi ubuluka mu navigateur webe (Chrome, Edge, Firefox anyi Safari) ne wenza mudimu kakuyi internet.
 2. Bua kupesha muntu application: tumayi fichier eu ku WhatsApp anyi ku mail. Muntu au udi ulama mu ordinateur wende, pashishe ubulula ne double-clic.
 3. Mu telefone, bululayi lien wa application uudi muangate ku WhatsApp anyi ku mail, pashishe bikayi application bu mudibi apa muinshi.
 4. Tshiamu tshionso tshidi tshilama ma données atshi. Bua kuatuma mu tshiamu tshikuabu, enzayi mudimu ne sauvegarde (tangilayi muinshi).
@@ -921,7 +921,7 @@ Telefone mpi WhatsApp : +243 999 870 833 · Site internet : apsasante.jacquesdun
 
 Application me salama na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Mukanda yai ke monisa, kitini na kitini, mutindu ya kusadila Stock Clinique RDC. Tanga kitini mosi na mosi, mpi sala ba etape na ndonga. Bangogo yina kele na kati ya « » me sonamaka na ba bouton yina nge ke simba.
+Mukanda yai ke monisa, kitini na kitini, mutindu ya kusadila APSA Clinique. Tanga kitini mosi na mosi, mpi sala ba etape na ndonga. Bangogo yina kele na kati ya « » me sonamaka na ba bouton yina nge ke simba.
 
 ### Ntalu ya abonnement
 
@@ -972,7 +972,7 @@ Bilumbu 30 ya kumeka ya pamba. Na nima, abonnement ya ngonda 1 kele 5 $ na ngond
 
 ### 5. Kuzibula, kukabula mpi kutula application
 
-1. Na ordinateur, nzila ya pete: simba mbala zole (double-clic) na fichier StockClinique-RDC.html. Yo ke zibuka na navigateur na nge (Chrome, Edge, Firefox to Safari) mpi yo ke sala ata internet kele ve.
+1. Na ordinateur, nzila ya pete: simba mbala zole (double-clic) na fichier APSA-Clinique.html. Yo ke zibuka na navigateur na nge (Chrome, Edge, Firefox to Safari) mpi yo ke sala ata internet kele ve.
 2. Sambu na kupesa muntu application: tinda fichier yai na WhatsApp to na mail. Muntu yina ke bumba yo na ordinateur na yandi, na nima ke zibula yo na double-clic.
 3. Na telefone, zibula nde lien ya application yina nge me baka na WhatsApp to na mail, na nima tula yo bonso yo kele awa na nsi.
 4. Konso kima ke bumbaka ba données na yo. Sambu na kunata yo na kima ya nkaka, sadila sauvegarde (tala na nsi).
@@ -1097,7 +1097,7 @@ Teléfono y WhatsApp : +243 999 870 833 · Sitio web : apsasante.jacquesdunia201
 
 Aplicación creada por APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte cada vez y haga los pasos en orden. Las palabras entre « » están escritas en los botones que debe tocar.
+Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada vez y haga los pasos en orden. Las palabras entre « » están escritas en los botones que debe tocar.
 
 ### Precios de la suscripción
 
@@ -1148,7 +1148,7 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 
 ### 5. Abrir, compartir e instalar la aplicación
 
-1. En un ordenador, lo más fácil: haga doble clic en el archivo StockClinique-RDC.html. Se abre en su navegador (Chrome, Edge, Firefox o Safari) y funciona sin internet.
+1. En un ordenador, lo más fácil: haga doble clic en el archivo APSA-Clinique.html. Se abre en su navegador (Chrome, Edge, Firefox o Safari) y funciona sin internet.
 2. Para dar la aplicación a alguien: envíe este archivo por WhatsApp o por correo. La persona lo guarda en su ordenador y lo abre con doble clic.
 3. En un teléfono, abra mejor el enlace de la aplicación recibido por WhatsApp o por correo y luego instálela como se indica abajo.
 4. Cada aparato guarda sus propios datos. Para pasarlos a otro aparato, use la copia de seguridad (ver más abajo).
@@ -1273,7 +1273,7 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 
 ऐप APSA द्वारा बनाया गया — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-यह गाइड कदम-दर-कदम बताती है कि Stock Clinique RDC का उपयोग कैसे करें। एक बार में एक भाग पढ़ें और कदम क्रम से करें। “ ” के अंदर लिखे शब्द उन बटनों पर लिखे हैं जिन्हें आप दबाते हैं।
+यह गाइड कदम-दर-कदम बताती है कि APSA Clinique का उपयोग कैसे करें। एक बार में एक भाग पढ़ें और कदम क्रम से करें। “ ” के अंदर लिखे शब्द उन बटनों पर लिखे हैं जिन्हें आप दबाते हैं।
 
 ### सदस्यता की कीमतें
 
@@ -1324,7 +1324,7 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 
 ### 5. ऐप खोलें, भेजें और इंस्टॉल करें
 
-1. कंप्यूटर पर सबसे आसान तरीका: फ़ाइल StockClinique-RDC.html पर दो बार क्लिक करें। यह आपके ब्राउज़र (Chrome, Edge, Firefox या Safari) में खुलती है और बिना इंटरनेट के चलती है।
+1. कंप्यूटर पर सबसे आसान तरीका: फ़ाइल APSA-Clinique.html पर दो बार क्लिक करें। यह आपके ब्राउज़र (Chrome, Edge, Firefox या Safari) में खुलती है और बिना इंटरनेट के चलती है।
 2. किसी को ऐप देने के लिए: यह फ़ाइल WhatsApp या ईमेल से भेजें। वह व्यक्ति इसे अपने कंप्यूटर में सहेजता है, फिर दो बार क्लिक करके खोलता है।
 3. फ़ोन पर, WhatsApp या ईमेल से मिला ऐप का लिंक खोलें, फिर नीचे बताए अनुसार उसे इंस्टॉल करें।
 4. हर उपकरण अपना डेटा खुद रखता है। उसे दूसरे उपकरण पर ले जाने के लिए बैकअप का उपयोग करें (नीचे देखें)।
@@ -1449,7 +1449,7 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 
 应用由 APSA 开发 — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-本指南一步一步说明如何使用 Stock Clinique RDC。每次读一部分，并按顺序操作。“ ”里的字就是您要点的按钮上的字。
+本指南一步一步说明如何使用 APSA Clinique。每次读一部分，并按顺序操作。“ ”里的字就是您要点的按钮上的字。
 
 ### 订阅价格
 
@@ -1500,7 +1500,7 @@ Esta guía explica, paso a paso, cómo usar Stock Clinique RDC. Lea una parte ca
 
 ### 5. 打开、分享和安装应用
 
-1. 在电脑上，最简单的方法：双击文件 StockClinique-RDC.html。它会在浏览器（Chrome、Edge、Firefox 或 Safari）中打开，没有网络也能使用。
+1. 在电脑上，最简单的方法：双击文件 APSA-Clinique.html。它会在浏览器（Chrome、Edge、Firefox 或 Safari）中打开，没有网络也能使用。
 2. 把应用给别人：通过 WhatsApp 或电子邮件发送这个文件。对方把它保存到电脑上，然后双击打开。
 3. 在手机上，请打开通过 WhatsApp 或电子邮件收到的应用链接，然后按下面的方法安装。
 4. 每台设备保存自己的数据。要把数据转到另一台设备，请使用备份（见下文）。
@@ -1625,7 +1625,7 @@ Telefɔni ni WhatsApp : +243 999 870 833 · Ɛntɛrinɛti siti : apsasante.jacqu
 
 Application dilanna APSA fɛ — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Ɲɛfɔli nin bɛ a jira cogo min na ka Stock Clinique RDC baara, sen o sen. Yɔrɔ kelen kelen kalan, ka baaraw kɛ u tugun ɲɔgɔn na. Kumaden minnu bɛ « » kɔnɔ, olu sɛbɛnnen bɛ butɔn minnu digi la.
+Ɲɛfɔli nin bɛ a jira cogo min na ka APSA Clinique baara, sen o sen. Yɔrɔ kelen kelen kalan, ka baaraw kɛ u tugun ɲɔgɔn na. Kumaden minnu bɛ « » kɔnɔ, olu sɛbɛnnen bɛ butɔn minnu digi la.
 
 ### Abonnement sɔngɔ
 
@@ -1676,7 +1676,7 @@ Tile 30 lajɛli fu. O kɔ, kalo 1 abonnement ye 5 $ ye kalo 6 fɔlɔw kɔnɔ (da
 
 ### 5. Application dayɛlɛli, a ci mɔgɔ ma ani a bilali
 
-1. Ordinatɛri kan, sira nɔgɔman: fichier StockClinique-RDC.html digi siɲɛ fila (double-clic). A bɛ dayɛlɛ i ka navigateur kɔnɔ (Chrome, Edge, Firefox walima Safari) ani a bɛ baara kɛ hali internet tɛ yen.
+1. Ordinatɛri kan, sira nɔgɔman: fichier APSA-Clinique.html digi siɲɛ fila (double-clic). A bɛ dayɛlɛ i ka navigateur kɔnɔ (Chrome, Edge, Firefox walima Safari) ani a bɛ baara kɛ hali internet tɛ yen.
 2. Ka application di mɔgɔ ma: nin fichier ci WhatsApp walima mail fɛ. O mɔgɔ b'a mara a ka ordinatɛri kan, o kɔ k'a dayɛlɛ ni double-clic ye.
 3. Telefɔni kan, application lien min sɔrɔla WhatsApp walima mail fɛ, o dayɛlɛ, o kɔ k'a bila i n'a fɔ a bɛ cogo min na duguma.
 4. Minɛn kelen kelen bɛɛ b'a yɛrɛ ka données mara. Ka u ta ka taa minɛn wɛrɛ kan, sauvegarde kɛ (a filɛ duguma).
@@ -1801,7 +1801,7 @@ Telefon ak WhatsApp : +243 999 870 833 · Site web : apsasante.jacquesdunia2015.
 
 Application bi APSA moo ko def — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo Stock Clinique RDC. Jàngal benn pàcc ci benn yoon, te def jëf yi ci seen toftaloo. Baat yi nekk ci biir « » ñoo bind ci bouton yi ngay bës.
+Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo APSA Clinique. Jàngal benn pàcc ci benn yoon, te def jëf yi ci seen toftaloo. Baat yi nekk ci biir « » ñoo bind ci bouton yi ngay bës.
 
 ### Njëgu abonnement
 
@@ -1852,7 +1852,7 @@ Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo Stock Clinique RDC. 
 
 ### 5. Ubbi, yónnee te teg application bi
 
-1. Ci ordinatëer, yoon wi gën a yomb: bësal ñaari yoon (double-clic) ci fichier StockClinique-RDC.html. Dafay ubbiku ci sa navigateur (Chrome, Edge, Firefox walla Safari) te dafay dox doonte amul internet.
+1. Ci ordinatëer, yoon wi gën a yomb: bësal ñaari yoon (double-clic) ci fichier APSA-Clinique.html. Dafay ubbiku ci sa navigateur (Chrome, Edge, Firefox walla Safari) te dafay dox doonte amul internet.
 2. Ngir jox kenn application bi: yónneel fichier bii ci WhatsApp walla ci mail. Nit ki dina ko denc ci ordinatëeram, ba noppi ubbi ko ak double-clic.
 3. Ci telefon, ubbil lien bu application bi nga jot ci WhatsApp walla ci mail, ba noppi teg ko ni mu nekke ci suuf.
 4. Bépp jumtukaay dafay denc ay données yu ko moom. Ngir yóbbu leen ci beneen jumtukaay, jëfandikoo sauvegarde (xoolal ci suuf).
@@ -1977,7 +1977,7 @@ Telefoni na WhatsApp : +243 999 870 833 · Urubuga : apsasante.jacquesdunia2015.
 
 Porogaramu yakozwe na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC (ubusemuzi bwa AI, buzasubirwamo)
 
-Iyi mfashanyigisho isobanura intambwe ku yindi uko wakoresha Stock Clinique RDC. Soma igice kimwe icyarimwe kandi ukore intambwe ukurikije uko zikurikirana. Amagambo ari hagati ya « » yanditse kuri buto zo gukanda. (Ubusemuzi bwakozwe na AI, buzasubirwamo n'abavuga Ikinyarwanda.)
+Iyi mfashanyigisho isobanura intambwe ku yindi uko wakoresha APSA Clinique. Soma igice kimwe icyarimwe kandi ukore intambwe ukurikije uko zikurikirana. Amagambo ari hagati ya « » yanditse kuri buto zo gukanda. (Ubusemuzi bwakozwe na AI, buzasubirwamo n'abavuga Ikinyarwanda.)
 
 ### Ibiciro by'ifatabuguzi
 
@@ -2028,7 +2028,7 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 
 ### 5. Gufungura, gusangiza no gushyiraho porogaramu
 
-1. Kuri mudasobwa, inzira yoroshye: fungura dosiye StockClinique-RDC.html ukanze kabiri. Ifungukira muri mushakisha yawe (Chrome, Edge, Firefox cyangwa Safari) kandi ikora nta interineti.
+1. Kuri mudasobwa, inzira yoroshye: fungura dosiye APSA-Clinique.html ukanze kabiri. Ifungukira muri mushakisha yawe (Chrome, Edge, Firefox cyangwa Safari) kandi ikora nta interineti.
 2. Guha undi muntu porogaramu: ohereza iyo dosiye kuri WhatsApp cyangwa kuri imeyili. Uwo muntu ayibika kuri mudasobwa ye, hanyuma akayifungura akanze kabiri.
 3. Kuri telefoni, fungura ahubwo umurongo (lien) wa porogaramu wakiriye kuri WhatsApp cyangwa kuri imeyili, hanyuma uyishyireho nk'uko bisobanuwe hepfo.
 4. Buri gikoresho kibika amakuru yacyo. Kugira ngo uyimurire ku kindi gikoresho, koresha kopi y'amakuru (reba hepfo).
@@ -2153,7 +2153,7 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 
 تطبيق من إنشاء APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma، جمهورية الكونغو الديمقراطية
 
-يشرح هذا الدليل خطوة بخطوة كيفية استخدام Stock Clinique RDC. اقرأ جزءًا واحدًا في كل مرة ونفّذ الخطوات بالترتيب. الكلمات الموجودة بين « » مكتوبة على الأزرار التي تلمسها. (ترجمة بالذكاء الاصطناعي، يجب أن يراجعها متحدثون أصليون.)
+يشرح هذا الدليل خطوة بخطوة كيفية استخدام APSA Clinique. اقرأ جزءًا واحدًا في كل مرة ونفّذ الخطوات بالترتيب. الكلمات الموجودة بين « » مكتوبة على الأزرار التي تلمسها. (ترجمة بالذكاء الاصطناعي، يجب أن يراجعها متحدثون أصليون.)
 
 ### أسعار الاشتراك
 
@@ -2204,7 +2204,7 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 
 ### 5. فتح التطبيق ومشاركته وتثبيته
 
-1. على الكمبيوتر، الأسهل: افتح الملف StockClinique-RDC.html بنقرة مزدوجة. يُفتح في متصفحك (Chrome أو Edge أو Firefox أو Safari) ويعمل بدون إنترنت.
+1. على الكمبيوتر، الأسهل: افتح الملف APSA-Clinique.html بنقرة مزدوجة. يُفتح في متصفحك (Chrome أو Edge أو Firefox أو Safari) ويعمل بدون إنترنت.
 2. لإعطاء التطبيق لشخص آخر: أرسل هذا الملف عبر WhatsApp أو بالبريد الإلكتروني. يحفظه الشخص على الكمبيوتر، ثم يفتحه بنقرة مزدوجة.
 3. على الهاتف، افتح بدلًا من ذلك رابط التطبيق الذي وصلك عبر WhatsApp أو بالبريد الإلكتروني، ثم ثبّته كما هو موضح أدناه.
 4. كل جهاز يحتفظ ببياناته الخاصة. لنقلها إلى جهاز آخر، استخدم النسخة الاحتياطية (انظر أدناه).
@@ -2329,7 +2329,7 @@ Telefone e WhatsApp : +243 999 870 833 · Site : apsasante.jacquesdunia2015.work
 
 Aplicativo criado pela APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Este guia explica passo a passo como usar o Stock Clinique RDC. Leia uma parte de cada vez e faça os passos na ordem. As palavras entre “ ” estão escritas nos botões que você deve tocar. (Tradução feita por IA, a ser revisada por falantes nativos.)
+Este guia explica passo a passo como usar o APSA Clinique. Leia uma parte de cada vez e faça os passos na ordem. As palavras entre “ ” estão escritas nos botões que você deve tocar. (Tradução feita por IA, a ser revisada por falantes nativos.)
 
 ### Preços da assinatura
 
@@ -2380,7 +2380,7 @@ Este guia explica passo a passo como usar o Stock Clinique RDC. Leia uma parte d
 
 ### 5. Abrir, compartilhar e instalar o aplicativo
 
-1. No computador, o mais simples: abra o arquivo StockClinique-RDC.html com um clique duplo. Ele abre no seu navegador (Chrome, Edge, Firefox ou Safari) e funciona sem internet.
+1. No computador, o mais simples: abra o arquivo APSA-Clinique.html com um clique duplo. Ele abre no seu navegador (Chrome, Edge, Firefox ou Safari) e funciona sem internet.
 2. Para dar o aplicativo a alguém: envie esse arquivo pelo WhatsApp ou por e-mail. A pessoa salva o arquivo no computador e depois o abre com um clique duplo.
 3. No telefone, abra de preferência o link do aplicativo recebido pelo WhatsApp ou por e-mail e depois instale-o como explicado abaixo.
 4. Cada aparelho guarda seus próprios dados. Para passá-los para outro aparelho, use a cópia de segurança (veja mais abaixo).
@@ -2505,7 +2505,7 @@ Telefon und WhatsApp : +243 999 870 833 · Website : apsasante.jacquesdunia2015.
 
 App erstellt von APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DR Kongo
 
-Diese Anleitung erklärt Schritt für Schritt, wie Sie Stock Clinique RDC benutzen. Lesen Sie immer nur einen Teil und machen Sie die Schritte der Reihe nach. Die Wörter in „ “ stehen auf den Tasten, die Sie antippen. (KI-Übersetzung, muss noch von Muttersprachlern geprüft werden.)
+Diese Anleitung erklärt Schritt für Schritt, wie Sie APSA Clinique benutzen. Lesen Sie immer nur einen Teil und machen Sie die Schritte der Reihe nach. Die Wörter in „ “ stehen auf den Tasten, die Sie antippen. (KI-Übersetzung, muss noch von Muttersprachlern geprüft werden.)
 
 ### Abonnementpreise
 
@@ -2556,7 +2556,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie Sie Stock Clinique RDC benutz
 
 ### 5. Die App öffnen, teilen und installieren
 
-1. Am Computer ist es am einfachsten: Öffnen Sie die Datei StockClinique-RDC.html mit einem Doppelklick. Sie öffnet sich in Ihrem Browser (Chrome, Edge, Firefox oder Safari) und funktioniert ohne Internet.
+1. Am Computer ist es am einfachsten: Öffnen Sie die Datei APSA-Clinique.html mit einem Doppelklick. Sie öffnet sich in Ihrem Browser (Chrome, Edge, Firefox oder Safari) und funktioniert ohne Internet.
 2. Um die App jemandem zu geben: Senden Sie diese Datei per WhatsApp oder per E-Mail. Die Person speichert sie auf ihrem Computer und öffnet sie dann mit einem Doppelklick.
 3. Auf einem Handy öffnen Sie besser den Link zur App, den Sie per WhatsApp oder E-Mail bekommen haben, und installieren sie dann wie unten beschrieben.
 4. Jedes Gerät hat seine eigenen Daten. Um sie auf ein anderes Gerät zu bringen, nutzen Sie die Sicherung (siehe unten).
@@ -2681,7 +2681,7 @@ Telefono e WhatsApp : +243 999 870 833 · Sito web : apsasante.jacquesdunia2015.
 
 Applicazione creata da APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
-Questa guida spiega passo dopo passo come usare Stock Clinique RDC. Leggete una parte alla volta e fate i passaggi nell'ordine. Le parole tra « » sono scritte sui pulsanti da toccare. (Traduzione fatta dall'IA, da rivedere da persone di madrelingua.)
+Questa guida spiega passo dopo passo come usare APSA Clinique. Leggete una parte alla volta e fate i passaggi nell'ordine. Le parole tra « » sono scritte sui pulsanti da toccare. (Traduzione fatta dall'IA, da rivedere da persone di madrelingua.)
 
 ### Prezzi dell'abbonamento
 
@@ -2732,7 +2732,7 @@ Questa guida spiega passo dopo passo come usare Stock Clinique RDC. Leggete una 
 
 ### 5. Aprire, condividere e installare l'applicazione
 
-1. Su un computer, la cosa più semplice: aprite il file StockClinique-RDC.html con un doppio clic. Si apre nel vostro browser (Chrome, Edge, Firefox o Safari) e funziona senza internet.
+1. Su un computer, la cosa più semplice: aprite il file APSA-Clinique.html con un doppio clic. Si apre nel vostro browser (Chrome, Edge, Firefox o Safari) e funziona senza internet.
 2. Per dare l'applicazione a qualcuno: inviate questo file tramite WhatsApp o per e-mail. La persona lo salva sul suo computer, poi lo apre con un doppio clic.
 3. Su un telefono, aprite invece il link dell'applicazione ricevuto tramite WhatsApp o per e-mail, poi installatela come qui sotto.
 4. Ogni dispositivo conserva i propri dati. Per passarli su un altro dispositivo, usate il backup (vedi più avanti).
@@ -2857,7 +2857,7 @@ Waya da WhatsApp : +243 999 870 833 · Shafin yanar gizo : apsasante.jacquesduni
 
 Manhajar da APSA — Actions pour la Promotion de la Santé en Afrique ta ƙirƙira · WhatsApp +243 999 870 833 · Goma, DR Kongo
 
-Wannan jagora yana bayyana mataki-mataki yadda ake amfani da Stock Clinique RDC. Ku karanta sashe ɗaya a lokaci guda kuma ku bi matakan a jere. Kalmomin da ke cikin “ ” an rubuta su a kan maɓallan da ake taɓawa. (Fassarar AI ce, sai masu magana da harshen sun duba ta.)
+Wannan jagora yana bayyana mataki-mataki yadda ake amfani da APSA Clinique. Ku karanta sashe ɗaya a lokaci guda kuma ku bi matakan a jere. Kalmomin da ke cikin “ ” an rubuta su a kan maɓallan da ake taɓawa. (Fassarar AI ce, sai masu magana da harshen sun duba ta.)
 
 ### Farashin kuɗin amfani
 
@@ -2908,7 +2908,7 @@ Gwaji kyauta na kwana 30. Bayan haka, kuɗin amfani na wata 1 5 $ ne na watanni 
 
 ### 5. Buɗe, raba da shigar da manhajar
 
-1. A kwamfuta, hanya mafi sauƙi: buɗe fayil ɗin StockClinique-RDC.html ta danna shi sau biyu. Zai buɗe a burauzarku (Chrome, Edge, Firefox ko Safari) kuma yana aiki ba tare da intanet ba.
+1. A kwamfuta, hanya mafi sauƙi: buɗe fayil ɗin APSA-Clinique.html ta danna shi sau biyu. Zai buɗe a burauzarku (Chrome, Edge, Firefox ko Safari) kuma yana aiki ba tare da intanet ba.
 2. Don ba wani manhajar: aika wannan fayil ta WhatsApp ko imel. Mutumin zai ajiye shi a kwamfuta, sannan ya buɗe shi ta danna sau biyu.
 3. A waya kuwa, ku buɗe hanyar haɗin manhajar da kuka karɓa ta WhatsApp ko imel, sannan ku shigar da ita kamar yadda ke ƙasa.
 4. Kowace na'ura tana riƙe da bayananta. Don mayar da su zuwa wata na'ura, yi amfani da kwafin ajiya (duba ƙasa).
@@ -3033,7 +3033,7 @@ Fóònù àti WhatsApp : +243 999 870 833 · Ojú-ìwé ayélujára : apsasante.
 
 Áàpù tí APSA — Actions pour la Promotion de la Santé en Afrique ṣẹ̀dá · WhatsApp +243 999 870 833 · Goma, DR Kóńgò
 
-Ìtọ́sọ́nà yìí ń ṣàlàyé ní ìgbésẹ̀-ìgbésẹ̀ bí a ṣe ń lo Stock Clinique RDC. Ẹ ka apá kan lẹ́ẹ̀kan, kí ẹ sì ṣe àwọn ìgbésẹ̀ náà ní ṣísẹ̀-n-tẹ̀lé. Àwọn ọ̀rọ̀ tó wà láàrin “ ” ni a kọ sórí bọ́tìnnì tí ẹ ó fọwọ́ kàn. (Ìtumọ̀ yìí jẹ́ ti AI, àwọn tí èdè Yorùbá jẹ́ èdè abínibí wọn ní láti ṣàyẹ̀wò rẹ̀.)
+Ìtọ́sọ́nà yìí ń ṣàlàyé ní ìgbésẹ̀-ìgbésẹ̀ bí a ṣe ń lo APSA Clinique. Ẹ ka apá kan lẹ́ẹ̀kan, kí ẹ sì ṣe àwọn ìgbésẹ̀ náà ní ṣísẹ̀-n-tẹ̀lé. Àwọn ọ̀rọ̀ tó wà láàrin “ ” ni a kọ sórí bọ́tìnnì tí ẹ ó fọwọ́ kàn. (Ìtumọ̀ yìí jẹ́ ti AI, àwọn tí èdè Yorùbá jẹ́ èdè abínibí wọn ní láti ṣàyẹ̀wò rẹ̀.)
 
 ### Iye owó àsansílẹ̀
 
@@ -3084,7 +3084,7 @@ Fóònù àti WhatsApp : +243 999 870 833 · Ojú-ìwé ayélujára : apsasante.
 
 ### 5. Ṣíṣí, pínpín àti fífi áàpù sórí ẹ̀rọ
 
-1. Lórí kọ̀ǹpútà, ọ̀nà tó rọrùn jù: ẹ ṣí fáìlì StockClinique-RDC.html nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì. Yóò ṣí nínú aṣàwákiri yín (Chrome, Edge, Firefox tàbí Safari), yóò sì ṣiṣẹ́ láìsí ayélujára.
+1. Lórí kọ̀ǹpútà, ọ̀nà tó rọrùn jù: ẹ ṣí fáìlì APSA-Clinique.html nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì. Yóò ṣí nínú aṣàwákiri yín (Chrome, Edge, Firefox tàbí Safari), yóò sì ṣiṣẹ́ láìsí ayélujára.
 2. Láti fún ẹnìkan ní áàpù: ẹ fi fáìlì yìí ránṣẹ́ lórí WhatsApp tàbí e-mail. Ẹni náà yóò fi pamọ́ sórí kọ̀ǹpútà rẹ̀, lẹ́yìn náà yóò ṣí i nípa títẹ̀ ẹ́ lẹ́ẹ̀mejì.
 3. Lórí fóònù, ẹ kúkú ṣí ìjápọ̀ áàpù tí ẹ gbà lórí WhatsApp tàbí e-mail, lẹ́yìn náà ẹ fi sórí ẹ̀rọ bí ó ṣe wà nísàlẹ̀.
 4. Ẹ̀rọ kọ̀ọ̀kan ló ń pa dátà tirẹ̀ mọ́. Láti gbé e sórí ẹ̀rọ míràn, ẹ lo ẹ̀dà ìpamọ́ (ẹ wo nísàlẹ̀).
@@ -3209,7 +3209,7 @@ Ekwentị na WhatsApp : +243 999 870 833 · Weebụsaịtị : apsasante.jacques
 
 APSA — Actions pour la Promotion de la Santé en Afrique mepụtara app a · WhatsApp +243 999 870 833 · Goma, DR Congo
 
-Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji Stock Clinique RDC. Gụọ otu akụkụ n'otu oge ma mee nzọụkwụ ndị ahụ n'usoro. Okwu dị n'ime “ ” bụ ihe e dere na bọtịnụ ị ga-apị. (Ọ bụ AI sụgharịrị ya, ndị na-asụ asụsụ a ga-elele ya.)
+Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji APSA Clinique. Gụọ otu akụkụ n'otu oge ma mee nzọụkwụ ndị ahụ n'usoro. Okwu dị n'ime “ ” bụ ihe e dere na bọtịnụ ị ga-apị. (Ọ bụ AI sụgharịrị ya, ndị na-asụ asụsụ a ga-elele ya.)
 
 ### Ọnụahịa ndebanye aha
 
@@ -3260,7 +3260,7 @@ Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji Stock Clin
 
 ### 5. Mepee, kesaa ma wụnye app ahụ
 
-1. Na kọmputa, ụzọ kacha mfe: pịa faịlụ StockClinique-RDC.html ugboro abụọ. Ọ na-emeghe na browser gị (Chrome, Edge, Firefox ma ọ bụ Safari) ma na-arụ ọrụ na-enweghị ịntanetị.
+1. Na kọmputa, ụzọ kacha mfe: pịa faịlụ APSA-Clinique.html ugboro abụọ. Ọ na-emeghe na browser gị (Chrome, Edge, Firefox ma ọ bụ Safari) ma na-arụ ọrụ na-enweghị ịntanetị.
 2. Iji nye mmadụ app ahụ: ziga faịlụ a site na WhatsApp ma ọ bụ email. Onye ahụ na-echekwa ya na kọmputa ya, wee pịa ya ugboro abụọ.
 3. Na ekwentị, kama nke ahụ, mepee link app ahụ ị natara na WhatsApp ma ọ bụ email, wee wụnye ya dị ka e gosiri n'okpuru.
 4. Ngwa ọ bụla na-edebe data nke ya. Iji bufee ya na ngwa ọzọ, jiri nchekwa (lee n'okpuru).
@@ -3385,7 +3385,7 @@ Telefon e WhatsApp : +243 999 870 833 · Lowre geese : apsasante.jacquesdunia201
 
 Jaaɓnirgal tafaama ko APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RD Kongo
 
-Ngal gaydal ina firta, daawal e daawal, no huutoretee Stock Clinique RDC. Jaŋngu taƴre wootere e sahaa, waɗaa peeje ɗee e dewgal mum. Konngi ɗi ngoni hakkunde « » ko ɗi winndaa e butoŋaaji ɗi ñoƴƴetee. (Ɗum ko firo AI, ina haani ƴeewteede e ɓe Pulaar ko ɗemngal maɓɓe.)
+Ngal gaydal ina firta, daawal e daawal, no huutoretee APSA Clinique. Jaŋngu taƴre wootere e sahaa, waɗaa peeje ɗee e dewgal mum. Konngi ɗi ngoni hakkunde « » ko ɗi winndaa e butoŋaaji ɗi ñoƴƴetee. (Ɗum ko firo AI, ina haani ƴeewteede e ɓe Pulaar ko ɗemngal maɓɓe.)
 
 ### Coggu abonmaa
 
@@ -3436,7 +3436,7 @@ Ngal gaydal ina firta, daawal e daawal, no huutoretee Stock Clinique RDC. Jaŋng
 
 ### 5. Uddit, lollin e aaf jaaɓnirgal ngal
 
-1. E ordinateer, ko ɓuri newde : uddit fiilde StockClinique-RDC.html e dobagol ɗiɗi. Ina uddoo e wanngorde maa (Chrome, Edge, Firefox walla Safari) ina gollira tawi alaa enternet.
+1. E ordinateer, ko ɓuri newde : uddit fiilde APSA-Clinique.html e dobagol ɗiɗi. Ina uddoo e wanngorde maa (Chrome, Edge, Firefox walla Safari) ina gollira tawi alaa enternet.
 2. Ngam okkude goɗɗo jaaɓnirgal ngal : neldu fiilde nde e WhatsApp walla e iimeel. Neɗɗo oo danndoo nde e ordinateer mum, refti o uddita nde e dobagol ɗiɗi.
 3. E telefon, ko ɓuri moƴƴude ko udditde jokkol jaaɓnirgal ngal ngol heɓ-ɗaa e WhatsApp walla e iimeel, refti aafaa ngal wano les ɗoo.
 4. Kala kaɓirgol ina danndoo keɓe mum. Ngam dirtinde ɗe e kaɓirgol goɗngol, huutoro danndugol (ƴeew les).
@@ -3561,7 +3561,7 @@ Fon ne WhatsApp : +243 999 870 833 · Website : apsasante.jacquesdunia2015.worke
 
 App a APSA — Actions pour la Promotion de la Santé en Afrique na ɛyɛeɛ · WhatsApp +243 999 870 833 · Goma, DR Congo
 
-Akwankyerɛ yi kyerɛ wo nkakrankakra sɛdeɛ wobɛfa Stock Clinique RDC adi dwuma. Kenkan ɔfa baako bere biara na yɛ anammɔn no sɛdeɛ ɛdi so. Nsɛm a ɛwɔ “ ” mu no na wɔakyerɛw wɔ button a wobɛmia no so. (AI na ɛkyerɛɛ aseɛ, ɛsɛ sɛ Twifoɔ hwɛ mu.)
+Akwankyerɛ yi kyerɛ wo nkakrankakra sɛdeɛ wobɛfa APSA Clinique adi dwuma. Kenkan ɔfa baako bere biara na yɛ anammɔn no sɛdeɛ ɛdi so. Nsɛm a ɛwɔ “ ” mu no na wɔakyerɛw wɔ button a wobɛmia no so. (AI na ɛkyerɛɛ aseɛ, ɛsɛ sɛ Twifoɔ hwɛ mu.)
 
 ### Subscription boɔ
 
@@ -3612,7 +3612,7 @@ Nna 30 sɔhwɛ kwa. Ɛno akyi, bosome 1 subscription yɛ 5 $ abosome 6 a ɛdi ka
 
 ### 5. Bue, kyɛ na install app no
 
-1. Wɔ kɔmputa so, ɔkwan a ɛyɛ mmerɛ: fa klik mmienu bue fael StockClinique-RDC.html. Ɛbue wɔ wo browser (Chrome, Edge, Firefox anaa Safari) mu na ɛyɛ adwuma a intanɛt nni hɔ.
+1. Wɔ kɔmputa so, ɔkwan a ɛyɛ mmerɛ: fa klik mmienu bue fael APSA-Clinique.html. Ɛbue wɔ wo browser (Chrome, Edge, Firefox anaa Safari) mu na ɛyɛ adwuma a intanɛt nni hɔ.
 2. Sɛ wopɛ sɛ wode app no ma obi a: fa fael yi soma no wɔ WhatsApp anaa e-mail so. Onipa no sie no wɔ ne kɔmputa so, na ɔfa klik mmienu bue.
 3. Wɔ fon so, bue app no link a wonyaeɛ wɔ WhatsApp anaa e-mail so, na install no sɛdeɛ ɛwɔ aseɛ ha.
 4. Afidie biara kora ne nsɛm. Sɛ wopɛ sɛ wode kɔ afidie foforɔ so a, fa backup di dwuma (hwɛ aseɛ ha).
@@ -3737,7 +3737,7 @@ Telefòn ak WhatsApp : +243 999 870 833 · Sit entènèt : apsasante.jacquesduni
 
 Aplikasyon APSA — Actions pour la Promotion de la Santé en Afrique kreye · WhatsApp +243 999 870 833 · Goma, RDK
 
-Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati alafwa epi fè etap yo nan lòd. Mo ki ant « » yo ekri sou bouton pou touche yo. (Tradiksyon fèt ak IA, moun ki pale lang lan dwe revize l.)
+Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alafwa epi fè etap yo nan lòd. Mo ki ant « » yo ekri sou bouton pou touche yo. (Tradiksyon fèt ak IA, moun ki pale lang lan dwe revize l.)
 
 ### Pri abònman
 
@@ -3788,7 +3788,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati
 
 ### 5. Louvri, pataje epi enstale aplikasyon an
 
-1. Sou yon òdinatè, sa ki pi senp: louvri fichye StockClinique-RDC.html la ak de klik. Li louvri nan navigatè ou (Chrome, Edge, Firefox oswa Safari) epi li mache san entènèt.
+1. Sou yon òdinatè, sa ki pi senp: louvri fichye APSA-Clinique.html la ak de klik. Li louvri nan navigatè ou (Chrome, Edge, Firefox oswa Safari) epi li mache san entènèt.
 2. Pou bay yon moun aplikasyon an: voye fichye sa a pa WhatsApp oswa pa imèl. Moun nan anrejistre l sou òdinatè li, epi li louvri l ak de klik.
 3. Sou yon telefòn, pito louvri lyen aplikasyon an ou resevwa pa WhatsApp oswa pa imèl, epi enstale l jan sa ekri anba a.
 4. Chak aparèy kenbe pwòp done pa l. Pou pase yo sou yon lòt aparèy, sèvi ak sovgad la (gade pi ba).
@@ -3913,7 +3913,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati
 
 アプリ制作：APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma、コンゴ民主共和国
 
-このガイドでは、Stock Clinique RDC の使い方を一歩ずつ説明します。一度に1つの部分を読み、順番に手順を行ってください。「」の中の言葉は、タッチするボタンに書かれています。（AIによる翻訳です。ネイティブスピーカーの確認が必要です。）
+このガイドでは、APSA Clinique の使い方を一歩ずつ説明します。一度に1つの部分を読み、順番に手順を行ってください。「」の中の言葉は、タッチするボタンに書かれています。（AIによる翻訳です。ネイティブスピーカーの確認が必要です。）
 
 ### サブスクリプションの料金
 
@@ -3964,7 +3964,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati
 
 ### 5. アプリを開く・共有する・インストールする
 
-1. パソコンでいちばんかんたんな方法：StockClinique-RDC.html のファイルをダブルクリックして開きます。ブラウザー（Chrome、Edge、Firefox、Safari）で開き、インターネットなしで使えます。
+1. パソコンでいちばんかんたんな方法：APSA-Clinique.html のファイルをダブルクリックして開きます。ブラウザー（Chrome、Edge、Firefox、Safari）で開き、インターネットなしで使えます。
 2. アプリをほかの人に渡すには：このファイルを WhatsApp かメールで送ります。受け取った人は、ファイルをパソコンに保存し、ダブルクリックで開きます。
 3. 電話では、WhatsApp やメールで受け取ったアプリのリンクを開き、下のようにインストールしてください。
 4. データは端末ごとに保存されます。別の端末に移すには、バックアップを使います（下を見てください）。
@@ -4089,7 +4089,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati
 
 앱 제작: APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, 콩고민주공화국
 
-이 안내서는 Stock Clinique RDC 사용법을 한 단계씩 설명합니다. 한 번에 한 부분씩 읽고, 순서대로 따라 하세요. “ ” 안의 말은 누르는 버튼에 적혀 있는 글자입니다. (AI 번역입니다. 원어민의 검토가 필요합니다.)
+이 안내서는 APSA Clinique 사용법을 한 단계씩 설명합니다. 한 번에 한 부분씩 읽고, 순서대로 따라 하세요. “ ” 안의 말은 누르는 버튼에 적혀 있는 글자입니다. (AI 번역입니다. 원어민의 검토가 필요합니다.)
 
 ### 구독 가격
 
@@ -4140,7 +4140,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak Stock Clinique RDC. Li yon pati
 
 ### 5. 앱 열기, 나누기, 설치하기
 
-1. 컴퓨터에서 가장 쉬운 방법: StockClinique-RDC.html 파일을 두 번 클릭하세요. 브라우저(Chrome, Edge, Firefox, Safari)에서 열리고 인터넷 없이 작동합니다.
+1. 컴퓨터에서 가장 쉬운 방법: APSA-Clinique.html 파일을 두 번 클릭하세요. 브라우저(Chrome, Edge, Firefox, Safari)에서 열리고 인터넷 없이 작동합니다.
 2. 다른 사람에게 앱을 주려면: 이 파일을 WhatsApp이나 이메일로 보내세요. 받은 사람은 파일을 컴퓨터에 저장하고 두 번 클릭해서 엽니다.
 3. 휴대폰에서는 WhatsApp이나 이메일로 받은 앱 링크를 연 다음, 아래처럼 설치하세요.
 4. 기기마다 데이터가 따로 저장됩니다. 다른 기기로 옮기려면 백업을 사용하세요 (아래 참고).
@@ -4265,7 +4265,7 @@ Telepon dan WhatsApp : +243 999 870 833 · Situs web : apsasante.jacquesdunia201
 
 Aplikasi dibuat oleh APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RD Kongo
 
-Panduan ini menjelaskan langkah demi langkah cara memakai Stock Clinique RDC. Baca satu bagian setiap kali dan lakukan langkah-langkahnya secara berurutan. Kata-kata di dalam “ ” tertulis pada tombol yang perlu disentuh. (Terjemahan AI, perlu diperiksa oleh penutur asli.)
+Panduan ini menjelaskan langkah demi langkah cara memakai APSA Clinique. Baca satu bagian setiap kali dan lakukan langkah-langkahnya secara berurutan. Kata-kata di dalam “ ” tertulis pada tombol yang perlu disentuh. (Terjemahan AI, perlu diperiksa oleh penutur asli.)
 
 ### Harga langganan
 
@@ -4316,7 +4316,7 @@ Uji coba gratis 30 hari. Setelah itu, langganan 1 bulan seharga 5 $ selama 6 bul
 
 ### 5. Membuka, membagikan, dan memasang aplikasi
 
-1. Di komputer, cara paling mudah: buka file StockClinique-RDC.html dengan klik dua kali. File terbuka di browser Anda (Chrome, Edge, Firefox, atau Safari) dan berjalan tanpa internet.
+1. Di komputer, cara paling mudah: buka file APSA-Clinique.html dengan klik dua kali. File terbuka di browser Anda (Chrome, Edge, Firefox, atau Safari) dan berjalan tanpa internet.
 2. Untuk memberikan aplikasi kepada orang lain: kirim file ini lewat WhatsApp atau e-mail. Orang itu menyimpannya di komputernya, lalu membukanya dengan klik dua kali.
 3. Di ponsel, lebih baik buka tautan aplikasi yang diterima lewat WhatsApp atau e-mail, lalu pasang seperti di bawah ini.
 4. Setiap perangkat menyimpan datanya sendiri. Untuk memindahkannya ke perangkat lain, gunakan cadangan (lihat di bawah).
@@ -4441,7 +4441,7 @@ Uji coba gratis 30 hari. Setelah itu, langganan 1 bulan seharga 5 $ selama 6 bul
 
 Ứng dụng do APSA — Actions pour la Promotion de la Santé en Afrique tạo ra · WhatsApp +243 999 870 833 · Goma, CHDC Congo
 
-Hướng dẫn này giải thích từng bước cách dùng Stock Clinique RDC. Mỗi lần đọc một phần và làm các bước theo thứ tự. Các chữ trong “ ” là chữ ghi trên nút bạn cần chạm. (Bản dịch bằng AI, cần người bản ngữ kiểm tra lại.)
+Hướng dẫn này giải thích từng bước cách dùng APSA Clinique. Mỗi lần đọc một phần và làm các bước theo thứ tự. Các chữ trong “ ” là chữ ghi trên nút bạn cần chạm. (Bản dịch bằng AI, cần người bản ngữ kiểm tra lại.)
 
 ### Giá thuê bao
 
@@ -4492,7 +4492,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 ### 5. Mở, chia sẻ và cài đặt ứng dụng
 
-1. Trên máy tính, cách dễ nhất: bấm đúp vào file StockClinique-RDC.html. File mở trong trình duyệt (Chrome, Edge, Firefox hoặc Safari) và chạy không cần internet.
+1. Trên máy tính, cách dễ nhất: bấm đúp vào file APSA-Clinique.html. File mở trong trình duyệt (Chrome, Edge, Firefox hoặc Safari) và chạy không cần internet.
 2. Để đưa ứng dụng cho người khác: gửi file này qua WhatsApp hoặc e-mail. Người đó lưu file vào máy tính, rồi bấm đúp để mở.
 3. Trên điện thoại, hãy mở đường link của ứng dụng nhận qua WhatsApp hoặc e-mail, rồi cài đặt như bên dưới.
 4. Mỗi thiết bị giữ dữ liệu riêng. Để chuyển sang thiết bị khác, hãy dùng bản sao lưu (xem bên dưới).
@@ -4617,7 +4617,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 แอปสร้างโดย APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, สาธารณรัฐประชาธิปไตยคองโก
 
-คู่มือนี้อธิบายทีละขั้นตอนว่าจะใช้ Stock Clinique RDC อย่างไร กรุณาอ่านทีละส่วน และทำตามขั้นตอนตามลำดับ คำที่อยู่ใน “ ” คือคำที่เขียนบนปุ่มที่ต้องแตะ (คำแปลโดย AI ควรให้ผู้ที่ใช้ภาษาไทยเป็นภาษาแม่ตรวจทาน)
+คู่มือนี้อธิบายทีละขั้นตอนว่าจะใช้ APSA Clinique อย่างไร กรุณาอ่านทีละส่วน และทำตามขั้นตอนตามลำดับ คำที่อยู่ใน “ ” คือคำที่เขียนบนปุ่มที่ต้องแตะ (คำแปลโดย AI ควรให้ผู้ที่ใช้ภาษาไทยเป็นภาษาแม่ตรวจทาน)
 
 ### ราคาค่าสมัครใช้งาน
 
@@ -4668,7 +4668,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 ### 5. เปิด แบ่งปัน และติดตั้งแอป
 
-1. ในคอมพิวเตอร์ วิธีที่ง่ายที่สุด: ดับเบิลคลิกเปิดไฟล์ StockClinique-RDC.html ไฟล์จะเปิดในเบราว์เซอร์ของคุณ (Chrome, Edge, Firefox หรือ Safari) และใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต
+1. ในคอมพิวเตอร์ วิธีที่ง่ายที่สุด: ดับเบิลคลิกเปิดไฟล์ APSA-Clinique.html ไฟล์จะเปิดในเบราว์เซอร์ของคุณ (Chrome, Edge, Firefox หรือ Safari) และใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต
 2. ถ้าจะให้แอปกับคนอื่น: ส่งไฟล์นี้ทาง WhatsApp หรืออีเมล ผู้รับบันทึกไฟล์ลงคอมพิวเตอร์ แล้วดับเบิลคลิกเปิด
 3. ในโทรศัพท์ ให้เปิดลิงก์ของแอปที่ได้รับทาง WhatsApp หรืออีเมลแทน แล้วติดตั้งตามวิธีด้านล่าง
 4. แต่ละเครื่องเก็บข้อมูลของตัวเอง ถ้าจะย้ายข้อมูลไปเครื่องอื่น ให้ใช้การสำรองข้อมูล (ดูด้านล่าง)
@@ -4793,7 +4793,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 অ্যাপটি তৈরি করেছে APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, ডিআর কঙ্গো
 
-এই গাইডে ধাপে ধাপে বোঝানো হয়েছে কীভাবে Stock Clinique RDC ব্যবহার করবেন। একবারে একটি অংশ পড়ুন এবং ধাপগুলো ক্রম অনুযায়ী করুন। “ ” চিহ্নের ভেতরের শব্দগুলো চাপার বোতামে লেখা থাকে। (AI দিয়ে অনুবাদ করা, মাতৃভাষীদের দিয়ে যাচাই করাতে হবে।)
+এই গাইডে ধাপে ধাপে বোঝানো হয়েছে কীভাবে APSA Clinique ব্যবহার করবেন। একবারে একটি অংশ পড়ুন এবং ধাপগুলো ক্রম অনুযায়ী করুন। “ ” চিহ্নের ভেতরের শব্দগুলো চাপার বোতামে লেখা থাকে। (AI দিয়ে অনুবাদ করা, মাতৃভাষীদের দিয়ে যাচাই করাতে হবে।)
 
 ### সাবস্ক্রিপশনের দাম
 
@@ -4844,7 +4844,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 ### 5. অ্যাপ খোলা, শেয়ার করা ও ইনস্টল করা
 
-1. কম্পিউটারে সবচেয়ে সহজ: StockClinique-RDC.html ফাইলটি ডাবল-ক্লিক করে খুলুন। এটি আপনার ব্রাউজারে (Chrome, Edge, Firefox বা Safari) খোলে এবং ইন্টারনেট ছাড়াই চলে।
+1. কম্পিউটারে সবচেয়ে সহজ: APSA-Clinique.html ফাইলটি ডাবল-ক্লিক করে খুলুন। এটি আপনার ব্রাউজারে (Chrome, Edge, Firefox বা Safari) খোলে এবং ইন্টারনেট ছাড়াই চলে।
 2. কাউকে অ্যাপটি দিতে: এই ফাইলটি WhatsApp বা ই-মেইলে পাঠান। তিনি ফাইলটি নিজের কম্পিউটারে সংরক্ষণ করে ডাবল-ক্লিক করে খুলবেন।
 3. ফোনে বরং WhatsApp বা ই-মেইলে পাওয়া অ্যাপের লিংকটি খুলুন, তারপর নিচের মতো ইনস্টল করুন।
 4. প্রতিটি ডিভাইস নিজের ডেটা রাখে। অন্য ডিভাইসে নিতে ব্যাকআপ ব্যবহার করুন (নিচে দেখুন)।
@@ -4969,7 +4969,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 ایپ بنانے والے: APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma، جمہوری جمہوریہ کانگو
 
-یہ گائیڈ قدم بہ قدم بتاتی ہے کہ Stock Clinique RDC کیسے استعمال کریں۔ ایک وقت میں ایک حصہ پڑھیں اور قدم ترتیب سے کریں۔ «» کے اندر لکھے الفاظ ان بٹنوں پر لکھے ہوتے ہیں جنہیں دبانا ہے۔ (AI ترجمہ، اہلِ زبان کو اس کا جائزہ لینا ہے۔)
+یہ گائیڈ قدم بہ قدم بتاتی ہے کہ APSA Clinique کیسے استعمال کریں۔ ایک وقت میں ایک حصہ پڑھیں اور قدم ترتیب سے کریں۔ «» کے اندر لکھے الفاظ ان بٹنوں پر لکھے ہوتے ہیں جنہیں دبانا ہے۔ (AI ترجمہ، اہلِ زبان کو اس کا جائزہ لینا ہے۔)
 
 ### سبسکرپشن کی قیمتیں
 
@@ -5020,7 +5020,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 
 ### 5. ایپ کھولیں، شیئر کریں اور انسٹال کریں
 
-1. کمپیوٹر پر سب سے آسان: فائل StockClinique-RDC.html پر ڈبل کلک کر کے کھولیں۔ یہ آپ کے براؤزر (Chrome، Edge، Firefox یا Safari) میں کھلتی ہے اور انٹرنیٹ کے بغیر چلتی ہے۔
+1. کمپیوٹر پر سب سے آسان: فائل APSA-Clinique.html پر ڈبل کلک کر کے کھولیں۔ یہ آپ کے براؤزر (Chrome، Edge، Firefox یا Safari) میں کھلتی ہے اور انٹرنیٹ کے بغیر چلتی ہے۔
 2. کسی کو ایپ دینے کے لیے: یہ فائل WhatsApp یا ای میل سے بھیجیں۔ وہ شخص اسے اپنے کمپیوٹر پر محفوظ کرے، پھر ڈبل کلک سے کھولے۔
 3. فون پر، WhatsApp یا ای میل سے ملا ہوا ایپ کا لنک کھولیں، پھر نیچے بتائے گئے طریقے سے انسٹال کریں۔
 4. ہر ڈیوائس اپنا ڈیٹا الگ رکھتی ہے۔ ڈیٹا کو دوسری ڈیوائس پر لے جانے کے لیے بیک اپ استعمال کریں (نیچے دیکھیں)۔

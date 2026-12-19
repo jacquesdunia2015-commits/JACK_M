@@ -1,4 +1,4 @@
-# Abonnement Stock Clinique RDC — guide du fournisseur
+# Abonnement APSA Clinique — guide du fournisseur
 
 > **Version RDC** : prix en dollars, paiement par M-Pesa, Orange Money ou Airtel Money (rubrique `mobileMoney` de `abonnement.js`), activation manuelle par code. Les passages ci-dessous sur MTN Rwanda, IremboPay et le serveur automatique concernent la version Rwanda.
 

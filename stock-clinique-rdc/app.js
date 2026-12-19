@@ -1,4 +1,4 @@
-/* Stock Clinique — gestion des stocks d'une clinique médicale
+/* APSA Clinique — gestion des stocks d'une clinique médicale
  * (quantités, numéros de lot et dates de péremption ; aucun montant d'argent).
  *
  * Tout est enregistré sur l'appareil (localStorage). Aucune donnée n'est
@@ -14,7 +14,9 @@
 const CLE = "stockCliniqueRDC.v1";
 const CLE_PARTAGE = "stockCliniqueRDC.partage"; /* partage entre téléphones : code, état de synchronisation */
 const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
-const CLINIQUE_DEFAUT = "Stock Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
+const CLINIQUE_DEFAUT = "APSA Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
+// Anciens noms par défaut : remplacés par le nouveau nom à l'ouverture (les données restent).
+const ANCIENS_NOMS = ["Ma clinique", "Stock Clinique", "Stock Clinique RDC"];
 const SERVICES = ["Dentisterie", "Laboratoire", "Infirmerie", "Cabinet médical", "Imagerie médicale", "Réception", "Pharmacie", "Maternité",
   "Urgences", "Hospitalisation", "Pédiatrie", "Bloc opératoire", "Médecine interne", "Vaccination", "Autre"];
 /* Liste des services : ceux de base, puis ceux que la clinique a ajoutés avec « Autre », puis « Autre » */
@@ -100,7 +102,7 @@ function charger() {
       /* Ancien réglage par défaut (2 mois) remplacé par 3 mois pour l'orange */
       if (d.reglages && !d.reglages.v2 && d.reglages.joursOrange === 60) d.reglages.joursOrange = 90;
       d.reglages = Object.assign(base.reglages, d.reglages || {}, { v2: true });
-      if (!d.reglages.clinique || d.reglages.clinique === "Ma clinique") d.reglages.clinique = CLINIQUE_DEFAUT;
+      if (!d.reglages.clinique || ANCIENS_NOMS.includes(d.reglages.clinique)) d.reglages.clinique = CLINIQUE_DEFAUT;
       if (nettoyerArgent(d)) try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) { }
       return d;
     }
@@ -333,7 +335,7 @@ function nav() {
   const nAlertes = lotsActifs().filter(x => x.s.c === "r" || x.s.c === "x").length;
   $("#tabs").innerHTML = ONGLETS.map(([k, t]) =>
     `<button role="tab" data-o="${k}" aria-selected="${k === onglet}">${t}${k === "peremptions" && nAlertes ? `<span class="badge">${nAlertes}</span>` : ""}</button>`).join("");
-  $("#nomClinique").textContent = T(D.reglages.clinique || "Stock Clinique");
+  $("#nomClinique").textContent = T(D.reglages.clinique || "APSA Clinique");
   majLogoEtab();
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
   $("#dateJour").textContent = dateLongue(new Date()) + " · RDC v2";
@@ -374,9 +376,9 @@ async function chargerLogo(f) {
 /* Pas de logo : demande d'un logo gratuit à APSA (WhatsApp, sinon e-mail) */
 function demanderLogo() {
   const n = D.reglages.clinique || "";
-  const msg = `Bonjour APSA, notre établissement n'a pas encore de logo. Pouvez-vous nous en faire un gratuitement pour Stock Clinique ?\nÉtablissement : ${n || "…"}\nVille : …`;
+  const msg = `Bonjour APSA, notre établissement n'a pas encore de logo. Pouvez-vous nous en faire un gratuitement pour APSA Clinique ?\nÉtablissement : ${n || "…"}\nVille : …`;
   if (ABO.whatsapp) window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  else if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Logo gratuit pour Stock Clinique")}&body=${encodeURIComponent(msg)}`;
+  else if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Logo gratuit pour APSA Clinique")}&body=${encodeURIComponent(msg)}`;
 }
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
 /* Logo complet de l'association APSA (intégré dans le fichier unique au moment de la fabrication) */
@@ -426,7 +428,7 @@ VUES.connexion = () => `<div class="card connexion">
   ${pubUtilite()}
   <h2 style="margin-top:0">🔒 Connexion</h2>
   ${logoEtab() ? `<img class="logoEtabConnexion" src="${esc(logoEtab())}" alt="">` : ""}
-  <p class="sub">${esc(T(D.reglages.clinique || "Stock Clinique"))}</p>
+  <p class="sub">${esc(T(D.reglages.clinique || "APSA Clinique"))}</p>
   <form id="formConnexion">${champsCompte("", "current-password")}
   <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
   <button class="pri" type="submit" style="width:100%">Se connecter</button></form>
@@ -551,7 +553,7 @@ function texteResume() {
   L.push(`📉 ${T("Articles sous le seuil minimum : {n}", { n: bas.length })}`, ...bas.slice(0, 15).map(a => `- ${a.nom} : ${fmtN(stockArticle(a.id))} ${T(a.unite || "")} (${T("seuil")} ${fmtN(num(a.seuil))})`));
   if (panne.length) L.push(`🔧 ${T("Équipements en panne ou à réviser : {n}", { n: panne.length })}`, ...panne.slice(0, 10).map(e => `- ${e.nom} (${T(e.service || "")}) : ${T(e.etat)}`));
   if (maint.length) L.push(`🛠 ${T("Maintenances en retard ou proches : {n}", { n: maint.length })}`, ...maint.slice(0, 10).map(x => `- ${x.e.nom} : ${fmtD(x.e.maintenance)}`));
-  L.push("", T("Envoyé depuis Stock Clinique RDC"));
+  L.push("", T("Envoyé depuis APSA Clinique"));
   return L.join("\n");
 }
 function ouvrirResume() {
@@ -577,7 +579,7 @@ function enteteGuide(l) {
   ].filter(Boolean);
   return `<header class="guideEntete notr"><img src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="240" height="92">
   <div class="guideContacts">${lignes.join("")}</div>
-  <div class="guideApp"><b class="notr">Stock Clinique</b><span>${esc(tg("Guide d'utilisation"))}</span></div></header>`;
+  <div class="guideApp"><b class="notr">APSA Clinique</b><span>${esc(tg("Guide d'utilisation"))}</span></div></header>`;
 }
 function htmlGuide(dansDialogue) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
@@ -598,17 +600,17 @@ function ouvrirGuide() {
   dlg.classList.add("large");
 }
 /* Publicité sur l'écran d'ouverture : ce que fait l'application */
-const PUB_FONCTIONS = ["📦 Stock, entrées et sorties de chaque médicament, réactif et consommable", "⏰ Alertes avant la péremption et quand le stock est bas", "🤖 Commandes et réquisitions proposées automatiquement", "🩺 Équipements et maintenance par service", "📊 Rapports PDF, Word et Excel en un clic", "📶 Marche sans internet, sur téléphone et ordinateur, en 29 langues"];
-const pubAccroche = () => `<p class="pubAccroche">${esc(T("La gestion simple du stock de votre clinique, même sans internet."))}</p>`;
-const pubUtilite = () => `<div class="pubUtilite noprint"><b>${esc(T("À quoi sert Stock Clinique ?"))}</b><p>${esc(T("Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander."))}</p></div>`;
-const pubFonctions = () => `<div class="pubFonctions noprint"><b>${esc(T("Ce que fait Stock Clinique"))}</b><ul>${PUB_FONCTIONS.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div>`;
+const PUB_FONCTIONS = ["📦 Stock, lots et péremptions, avec alertes avant la rupture", "📷 Scanner de codes-barres par la caméra", "💵 Caisse, factures et Mobile Money", "🛡 Assurances et mutuelles", "🛒 Bons de commande et réquisitions proposés automatiquement", "🏛 Rapport mensuel au ministère prêt à signer", "🩺 Dossiers patients chiffrés et laboratoire", "📊 Comptabilité et rapports PDF, Word et Excel", "📶 Marche sans internet, sur téléphone et ordinateur, en 29 langues"];
+const pubAccroche = () => `<p class="pubAccroche">${esc(T("Stock, caisse, factures et dossiers patients dans une seule application, même sans internet."))}</p>`;
+const pubUtilite = () => `<div class="pubUtilite noprint"><b>${esc(T("À quoi sert APSA Clinique ?"))}</b><p>${esc(T("Elle aide votre pharmacie, clinique, hôpital, centre de santé ou laboratoire à ne jamais manquer de médicaments, à éviter les pertes, à suivre chaque franc, à facturer patients et assurances, et à rendre le rapport mensuel à temps."))}</p></div>`;
+const pubFonctions = () => `<div class="pubFonctions noprint"><b>${esc(T("Ce que fait APSA Clinique"))}</b><ul>${PUB_FONCTIONS.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div>`;
 /* Guide d'utilisation dès l'ouverture : grand bouton sur l'écran de connexion,
    et fenêtre d'accueil (langue, guide, PDF, Word) tant qu'on n'a pas choisi « Lire le guide » ou « Commencer » */
 const CLE_ACCUEIL = "stockCliniqueRDC.accueilVu";
 const boutonGuideDebutant = () => `<div class="guideDebutant noprint"><button type="button" class="grandGuide" data-act="ouvrirGuide">${esc(T("📘 Guide d'utilisation"))}</button>
   <small>${esc(T("Nouveau ? Le guide explique chaque écran pas à pas."))}</small></div>`;
 function htmlAccueil() {
-  return `<div class="accueilGuide"><h2 style="margin-top:0">👋 ${esc(T("Bienvenue dans Stock Clinique"))}</h2>
+  return `<div class="accueilGuide"><h2 style="margin-top:0">👋 ${esc(T("Bienvenue dans APSA Clinique"))}</h2>
   <p style="margin-bottom:6px"><b>${esc(T("Votre langue"))}</b></p>
   <div class="bar notr" style="margin-top:0">${choixLangues("langueAccueil", LANGUE)}</div>
   <p>${esc(T("Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
@@ -624,7 +626,7 @@ function ouvrirAccueil() {
 const TYPES_GUIDE = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
 async function telechargerGuide(f) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr");
-  let nom = `Guide-utilisation-Stock-Clinique-${l}.${f}`; const cle = `${l}.${f}`;
+  let nom = `Guide-utilisation-APSA-Clinique-${l}.${f}`; const cle = `${l}.${f}`;
   try {
     let u;
     const GF = window.GUIDE_FICHIERS;
@@ -853,7 +855,7 @@ VUES.reglages = () => {
   <h3>${T("Logo de l'établissement")}</h3>
   <div class="card logoEtabCarte" style="max-width:720px">
     <p class="muted" style="margin-top:0">${T("Le logo de votre clinique, hôpital ou centre de santé s'affiche en haut de l'application et sur les réquisitions, PDF et Word. Sans logo, c'est le nom de l'établissement qui s'affiche.")}</p>
-    <div class="apercuLogo">${logoEtab() ? `<img src="${esc(logoEtab())}" alt="${esc(T("Logo de l'établissement"))}">` : `<span class="notr">${esc(r.clinique || "Stock Clinique")}</span>`}</div>
+    <div class="apercuLogo">${logoEtab() ? `<img src="${esc(logoEtab())}" alt="${esc(T("Logo de l'établissement"))}">` : `<span class="notr">${esc(r.clinique || "APSA Clinique")}</span>`}</div>
     <div class="bar"><button type="button" class="pri" data-act="choisirLogo">${T("📷 Choisir le logo")}</button>${logoEtab() ? `<button type="button" data-act="retirerLogo">${T("Retirer le logo")}</button>` : ""}</div>
     ${ABO.whatsapp || ABO.email ? `<div class="info" style="margin:0"><span>${T("<b>Pas de logo ?</b> APSA vous en fait un gratuitement.")}</span> <button type="button" class="sm" data-act="demanderLogo">${T("💬 Demander un logo gratuit")}</button></div>` : ""}
   </div>
@@ -1476,7 +1478,7 @@ function pdfReq(m) {
   objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
   objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
-  objs[5] = `<< /Title ${chainePdf(ansi(m.titreDoc))} /Author ${chainePdf(ansi(m.clinique))} /Producer (Stock Clinique) >>`;
+  objs[5] = `<< /Title ${chainePdf(ansi(m.titreDoc))} /Author ${chainePdf(ansi(m.clinique))} /Producer (APSA Clinique) >>`;
   const kids = [], imId = 6 + 2 * pages.length;
   if (L) objs[imId] = `<< /Type /XObject /Subtype /Image /Width ${L.w} /Height ${L.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${L.bin.length} >>\nstream\n${L.bin}\nendstream`;
   pages.forEach((p, i) => {
@@ -2089,7 +2091,7 @@ $("#fichierImport").addEventListener("change", async ev => {
       if (PT) d.utilisateurs = D.utilisateurs; /* avec le partage, les comptes de l'établissement restent ceux d'aujourd'hui */
       D = d; toast("Sauvegarde restaurée.");
     });
-  } catch (e) { toast("Ce fichier n'est pas une sauvegarde valide de Stock Clinique."); }
+  } catch (e) { toast("Ce fichier n'est pas une sauvegarde valide de APSA Clinique."); }
 });
 { const sl = $("#langue"); if (sl) { sl.innerHTML = Object.entries(LANGUES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(""); sl.value = LANGUE; sl.addEventListener("change", () => changerLangue(sl.value)); } }
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (ONGLETS.some(o => o[0] === h) && h !== onglet) { onglet = h; rendre(); } });
@@ -2185,7 +2187,7 @@ function appliquerNuage() {
   const d = vide();
   const cfg = distant.config && distant.config.get("reglages");
   if (cfg) d.reglages = Object.assign(d.reglages, cfg);
-  const nomChange = !d.reglages.clinique || d.reglages.clinique === "Ma clinique"; if (nomChange) d.reglages.clinique = CLINIQUE_DEFAUT;
+  const nomChange = !d.reglages.clinique || ANCIENS_NOMS.includes(d.reglages.clinique); if (nomChange) d.reglages.clinique = CLINIQUE_DEFAUT;
   synchro = {};
   if (cfg) synchro["config/reglages"] = stable(cfg);
   for (const c of COLS) for (const [id, x] of distant[c] || []) { d[c].push(Object.assign({}, x)); synchro[c + "/" + id] = stable(x); }
@@ -2438,7 +2440,7 @@ function reprendrePaiement() {
 function whatsappAbo() {
   const F = formulesActuelles(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
   const tr = ($("#aboTrans")?.value || "").trim();
-  const msg = `Bonjour, je souhaite activer / renouveler l'abonnement Stock Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
+  const msg = `Bonjour, je souhaite activer / renouveler l'abonnement APSA Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
   window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 function blocAbo() {
@@ -3219,7 +3221,7 @@ function modeleFacture(x, lignes, infos, fichier) {
     lignes: lignes.map((l, i) => [String(i + 1), l.nom, `${fmtN(l.qte)} ${l.unite || ""}`.trim(), fmtPrix(l.prix), aPrix(l.prix) ? fmtPrix(l.prix * l.qte) : "—"]),
     obsTitre: "", obs: "", notes: [T("Total : {m}", { m: fmtPrix(tot) }), T("Merci de votre confiance.")],
     signatures: [T("Pour l'établissement"), T("Reçu par")], champsSig: [T("Nom :"), T("Signature :")],
-    edite: editeLe() + " · Stock Clinique · APSA", fichier: `facture_${x.numeroFacture}`,
+    edite: editeLe() + " · APSA Clinique · APSA", fichier: `facture_${x.numeroFacture}`,
   };
 }
 function modeleFactureSortie(s) {
@@ -3256,7 +3258,7 @@ function modeleRecu(v) {
     align: ["center", "left", "right", "right", "right"], W: [0.06, 0.44, 0.14, 0.18, 0.18],
     lignes, obsTitre: T("Remarque"), obs: v.remarque || "", notes,
     signatures: [T("Caissier")], champsSig: [T("Signature :")],
-    edite: editeLe() + " · Stock Clinique · APSA", fichier: `recu_${v.numero}`,
+    edite: editeLe() + " · APSA Clinique · APSA", fichier: `recu_${v.numero}`,
   };
 }
 function texteRecu(v) {
@@ -3380,7 +3382,7 @@ function modeleReleve(a) {
     lignes: vs.map(v => [fmtD(v.date), v.numero, v.patient || "—", v.adherent || "—", fmtPrix(v.total), fmtPrix(partAssurance(v))]),
     obsTitre: "", obs: "", notes: [T("Total à rembourser : {m}", { m: fmtPrix(tot) })],
     signatures: [T("Pour l'établissement"), T("Pour l'assurance")], champsSig: [T("Nom :"), T("Signature :"), T("Date :")],
-    edite: editeLe() + " · Stock Clinique · APSA", fichier: `releve_${a.nom.replace(/[^\w-]+/g, "_")}_${aujourdhui()}`,
+    edite: editeLe() + " · APSA Clinique · APSA", fichier: `releve_${a.nom.replace(/[^\w-]+/g, "_")}_${aujourdhui()}`,
   };
 }
 function ouvrirReleve(a) {
@@ -3511,7 +3513,7 @@ function modeleCommande(c) {
     lignes: c.lignes.map((l, i) => [String(i + 1), l.nom, `${fmtN(l.qte)} ${l.unite || ""}`.trim(), aPrix(l.prix) ? fmtPrix(l.prix) : "—", aPrix(l.prix) ? fmtPrix(l.prix * l.qte) : "—"]),
     obsTitre: T("Remarque"), obs: c.remarque || "", notes,
     signatures: [T("Pour l'établissement"), T("Pour le fournisseur")], champsSig: [T("Nom :"), T("Signature :")],
-    edite: editeLe() + " · Stock Clinique · APSA", fichier: `bon_de_commande_${c.numero}`,
+    edite: editeLe() + " · APSA Clinique · APSA", fichier: `bon_de_commande_${c.numero}`,
   };
 }
 function texteCommande(c) {
@@ -3795,7 +3797,7 @@ function modeleDossier(p) {
     infos: [[T("Nom"), p.nom], [T("Sexe et âge"), [p.sexe ? T(p.sexe) : "", agePatient(p)].filter(Boolean).join(", ") || "—"], ...(p.tel ? [[T("Téléphone"), p.tel]] : []), ...(p.adresse ? [[T("Adresse"), p.adresse]] : []), ...(p.allergies ? [[T("Allergies"), p.allergies]] : []), ...(p.antecedents ? [[T("Antécédents"), p.antecedents]] : [])],
     entetes: [T("Date"), T("Type"), T("Détail")], align: ["left", "left", "left"], W: [0.24, 0.14, 0.62], lignes,
     obsTitre: T("Remarque"), obs: p.notes || "", notes: [T("Document confidentiel : informations médicales du patient.")],
-    signatures: [T("Le soignant")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · Stock Clinique · APSA", fichier: `dossier_${p.numero}`,
+    signatures: [T("Le soignant")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · APSA Clinique · APSA", fichier: `dossier_${p.numero}`,
   };
 }
 function modeleExamen(p, x) {
@@ -3805,7 +3807,7 @@ function modeleExamen(p, x) {
     entetes: [T("Examen"), T("Résultat"), T("Unité"), T("Valeurs normales"), T("Interprétation")], align: ["left", "left", "left", "left", "left"], W: [0.3, 0.2, 0.12, 0.2, 0.18],
     lignes: [[x.examen, x.resultat || "—", x.unite || "", x.normes || "", x.interpretation ? T(x.interpretation) : ""]],
     obsTitre: T("Remarque"), obs: x.remarque || "", notes: [T("Document confidentiel : informations médicales du patient.")],
-    signatures: [T("Le technicien de laboratoire")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · Stock Clinique · APSA", fichier: `examen_${p.numero}_${x.date}`,
+    signatures: [T("Le technicien de laboratoire")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · APSA Clinique · APSA", fichier: `examen_${p.numero}_${x.date}`,
   };
 }
 VUES.labo = () => {
@@ -3871,7 +3873,7 @@ function modeleCompta() {
     entetes: [T("Date"), T("Catégorie"), T("Libellé"), T("Recette"), T("Dépense")], align: ["left", "left", "left", "right", "right"], W: [0.18, 0.2, 0.32, 0.15, 0.15],
     lignes: L.map(x => [dateHeure(x.date, x), x.cat, x.lib || "", x.type === "recette" ? fmtPrix(x.m) : "", x.type === "depense" ? fmtPrix(x.m) : ""]),
     obsTitre: "", obs: "", notes: [T("Les ventes de la caisse, les paiements des assurances et les achats de stock sont repris automatiquement.")],
-    signatures: [T("Établi par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · Stock Clinique · APSA", fichier: `comptabilite_${mois}`,
+    signatures: [T("Établi par"), T("Vérifié par")], champsSig: [T("Nom :"), T("Signature :")], edite: editeLe() + " · APSA Clinique · APSA", fichier: `comptabilite_${mois}`,
   };
 }
 const exaPar = id => { const [pid, xid] = String(id).split("|"), p = patient(pid); return { p, x: p && (p.examens || []).find(e => e.id === xid) }; };

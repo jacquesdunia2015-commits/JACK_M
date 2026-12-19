@@ -1,4 +1,4 @@
-# Mettre Stock Clinique RDC en ligne (version installable)
+# Mettre APSA Clinique en ligne (version installable)
 
 Une fois en ligne, l'application s'ouvre sur n'importe quel téléphone ou ordinateur, s'installe avec
 une icône comme une vraie application, et marche ensuite sans internet.
@@ -7,7 +7,7 @@ une icône comme une vraie application, et marche ensuite sans internet.
 
 1. Un site avec une adresse en **https** (par exemple apsasante.com). Sans https, l'installation
    et le fonctionnement sans internet ne marchent pas.
-2. Le contenu du dossier `StockClinique-RDC-version-web` (dans le fichier zip).
+2. Le contenu du dossier `APSA-Clinique-version-web` (dans le fichier zip).
 
 ## Les étapes
 

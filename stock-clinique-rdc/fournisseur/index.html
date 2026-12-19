@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Stock Clinique — Outil du fournisseur (abonnements)</title>
+<title>APSA Clinique — Outil du fournisseur (abonnements)</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#0d1416);--card:light-dark(#fff,#152024);--ink:light-dark(#14161a,#e8eeef);--mute:light-dark(#5b6670,#9fb0b5);--line:light-dark(#dfe5e7,#24343a);--pri:light-dark(#1450a3,#6fa3f0);--soft:light-dark(#e8f0fb,#18283c);--rouge:#d93025;--vert:#1e8e3e;--orange:#d97706}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -26,7 +26,7 @@ ol li{margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>Stock Clinique — Outil du fournisseur</h1><p>Créer les codes d'activation des abonnements. Cette page est pour vous seul : ne la donnez pas aux clients.</p></header>
+<header><h1>APSA Clinique — Outil du fournisseur</h1><p>Créer les codes d'activation des abonnements. Cette page est pour vous seul : ne la donnez pas aux clients.</p></header>
 <main>
 
 <section class="card" id="zoneCle">
@@ -98,7 +98,7 @@ const clients = () => { try { return JSON.parse(localStorage.getItem(CLE_CLIENTS
 const garder = c => localStorage.setItem(CLE_CLIENTS, JSON.stringify(c));
 
 async function chargerCle(jwk) {
-  if (!jwk || jwk.kty !== "EC" || !jwk.d) throw new Error("Ce fichier n'est pas une clé privée Stock Clinique.");
+  if (!jwk || jwk.kty !== "EC" || !jwk.d) throw new Error("Ce fichier n'est pas une clé privée APSA Clinique.");
   PRIV = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y, d: jwk.d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   PUB = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y }, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
   $("#etatCle").innerHTML = '<span class="ok">✓ Clé chargée : vous pouvez créer des codes.</span>';
@@ -144,7 +144,7 @@ $("#btnCreer").addEventListener("click", async () => {
 });
 $("#btnCopier").addEventListener("click", async () => { try { await navigator.clipboard.writeText(dernier.code); $("#btnCopier").textContent = "✓ Copié"; setTimeout(() => $("#btnCopier").textContent = "📋 Copier le code", 1500); } catch (e) { alert(dernier.code); } });
 $("#btnWa").addEventListener("click", () => {
-  const msg = `Bonjour, merci pour votre paiement.\nVoici votre code d'activation Stock Clinique pour ${dernier.cl}, valable jusqu'au ${fr(dernier.fin)} :\n\n${dernier.code}\n\nDans l'application : Réglages → Abonnement → Entrer un code d'activation, collez le code puis touchez « Activer ».`;
+  const msg = `Bonjour, merci pour votre paiement.\nVoici votre code d'activation APSA Clinique pour ${dernier.cl}, valable jusqu'au ${fr(dernier.fin)} :\n\n${dernier.code}\n\nDans l'application : Réglages → Abonnement → Entrer un code d'activation, collez le code puis touchez « Activer ».`;
   window.open(`https://wa.me/${String(dernier.tel || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 
@@ -179,7 +179,7 @@ $("#btnNouvelles").addEventListener("click", async () => {
   if (!confirm("Créer une nouvelle paire de clés ? Les codes déjà donnés ne marcheront plus quand vous aurez changé la clé publique de l'application.")) return;
   const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
   const pv = await crypto.subtle.exportKey("jwk", k.privateKey), pb = await crypto.subtle.exportKey("jwk", k.publicKey);
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ usage: "Stock Clinique - cle privee du fournisseur. NE JAMAIS PARTAGER.", kty: pv.kty, crv: pv.crv, x: pv.x, y: pv.y, d: pv.d }, null, 1)], { type: "application/json" }));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ usage: "APSA Clinique - cle privee du fournisseur. NE JAMAIS PARTAGER.", kty: pv.kty, crv: pv.crv, x: pv.x, y: pv.y, d: pv.d }, null, 1)], { type: "application/json" }));
   a.download = "CLE-PRIVEE-FOURNISSEUR-stock-clinique.json"; a.click();
   $("#nouvPub").textContent = JSON.stringify({ kty: pb.kty, crv: pb.crv, x: pb.x, y: pb.y }); $("#nouvelles").hidden = false;
 });

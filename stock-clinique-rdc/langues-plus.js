@@ -1,4 +1,4 @@
-/* Traductions supplémentaires de Stock Clinique RDC : lingala, tshiluba, kikongo, espagnol,
+/* Traductions supplémentaires de APSA Clinique : lingala, tshiluba, kikongo, espagnol,
  * hindi, chinois (simplifié), bambara et wolof, plus les textes anglais et swahili des nouvelles fonctions.
  * Clé : le texte français. Ces traductions ont été faites par l'IA : à faire relire par des
  * locuteurs natifs avant la vente (surtout tshiluba, kikongo, lingala, swahili, bambara, wolof).
@@ -119,7 +119,7 @@ const PLUS = {"Services de la clinique": {"en":"Clinic departments","sw":"Idara 
 "Ce code n'est pas valide (signature incorrecte). Demandez un nouveau code au fournisseur.":{"ln":"Code oyo ezali malamu te (signature ezali malamu te). Senga code ya sika epai ya fournisseur.","lua":"Code eu kena mulelela (signature mubi). Lombayi code mupia kudi mufidi.","kg":"Code yai kele ya mbote ve (signature ya mbi). Lomba code ya mpa na fournisseur.","es":"Este código no es válido (firma incorrecta). Pida un código nuevo al proveedor.","hi":"यह कोड मान्य नहीं है (गलत हस्ताक्षर)। प्रदाता से नया कोड माँगें।","zh":"此激活码无效（签名错误）。请向服务商索取新激活码。","bm":"Nin code man ɲi (signature tɛ bɛn). Code kura ɲini feerekɛla fɛ.","wo":"Code bii baaxul (signature bi jubul). Laajal fournisseur bi code bu bees."},
 "Ce code n'est pas valide.":{"ln":"Code oyo ezali malamu te.","lua":"Code eu kena mulelela.","kg":"Code yai kele ya mbote ve.","es":"Este código no es válido.","hi":"यह कोड मान्य नहीं है।","zh":"此激活码无效。","bm":"Nin code man ɲi.","wo":"Code bii baaxul."},
 "Ce code se termine le {d}, avant l'abonnement actuel. Utilisez le code le plus récent.":{"ln":"Code oyo ekosila na {d}, liboso ya abonnement ya sikoyo. Salela code ya sika koleka.","lua":"Code eu udi ujika dituku dia {d}, kumpala kua abonnement wa katataka. Enzayi mudimu ne code mupia menemene.","kg":"Code yai ke mana na {d}, ntete ya abonnement ya ntangu yai. Sadila code ya mpa kuluta.","es":"Este código termina el {d}, antes que la suscripción actual. Use el código más reciente.","hi":"यह कोड {d} को समाप्त होता है, यानी मौजूदा सदस्यता से पहले। सबसे नया कोड इस्तेमाल करें।","zh":"此激活码于 {d} 到期，早于当前订阅。请使用最新的激活码。","bm":"Nin code bɛ ban {d}, sani abonnement min bɛ yen sisan ka ban. Code kuraman ta.","wo":"Code bii dafay jeex ci {d}, balaa abonnement bi nga am léegi. Jëfandikool code bi gën a bees."},
-"Ce fichier n'est pas une sauvegarde valide de Stock Clinique.":{"ln":"Fichier oyo ezali sauvegarde ya malamu ya Stock Clinique te.","lua":"Fichier eu ki mmu sauvegarde mulelela wa Stock Clinique to.","kg":"Fichier yai kele ve sauvegarde ya mbote ya Stock Clinique.","es":"Este archivo no es una copia de seguridad válida de Stock Clinique.","hi":"यह फ़ाइल Stock Clinique का मान्य बैकअप नहीं है।","zh":"此文件不是有效的 Stock Clinique 备份。","bm":"Nin fichier tɛ Stock Clinique sauvegarde ɲuman ye.","wo":"Fichier bii du sauvegarde Stock Clinique bu baax."},
+"Ce fichier n'est pas une sauvegarde valide de APSA Clinique.":{"ln":"Fichier oyo ezali sauvegarde ya malamu ya APSA Clinique te.","lua":"Fichier eu ki mmu sauvegarde mulelela wa APSA Clinique to.","kg":"Fichier yai kele ve sauvegarde ya mbote ya APSA Clinique.","es":"Este archivo no es una copia de seguridad válida de APSA Clinique.","hi":"यह फ़ाइल APSA Clinique का मान्य बैकअप नहीं है।","zh":"此文件不是有效的 APSA Clinique 备份。","bm":"Nin fichier tɛ APSA Clinique sauvegarde ɲuman ye.","wo":"Fichier bii du sauvegarde APSA Clinique bu baax."},
 "Ce lot a déjà des sorties : l'article ne peut plus être changé.":{"ln":"Lot oyo ezali na ba sortie kala : bakoki lisusu kobongola eloko te.","lua":"Lot eu mmuikale kale ne sorties : kanuena mua kushintulula tshintu to.","kg":"Lot yai kele dezia na ba sortie : nge lenda soba kima diaka ve.","es":"Este lote ya tiene salidas: el artículo ya no se puede cambiar.","hi":"इस बैच की निकासी हो चुकी है: अब आइटम नहीं बदला जा सकता।","zh":"此批次已有出库记录：物品不能再更改。","bm":"Bɔliw kɛra nin lot in na kaban : fɛn tɛ se ka yɛlɛma tugun.","wo":"Lot bii am na ay génn ba noppi : mënatuñu soppi article bi."},
 "Ce navigateur ne permet pas de protéger l'application par mot de passe. Ouvrez-la depuis son adresse https.":{"ln":"Navigateur oyo ekoki te kobatela application na liloba ya sekele. Fungola yango na adresse na yango ya https.","lua":"Navigateur eu kêna mua kukuba application ne mot de passe. Bululayi application ku adresse wende wa https.","kg":"Navigateur yai ke lenda ve kukeba application na mot de passe. Zibula yo na adresse ya yo ya https.","es":"Este navegador no permite proteger la aplicación con contraseña. Ábrala desde su dirección https.","hi":"यह ब्राउज़र ऐप को पासवर्ड से सुरक्षित नहीं कर सकता। इसे इसके https पते से खोलें।","zh":"此浏览器无法用密码保护应用。请通过其 https 地址打开。","bm":"Nin navigateur tɛ se ka application lakana ni gundo daɲɛ ye. A da wuli a ka adresse https fɛ.","wo":"Navigateur bii mënul aar application bi ak baatu jàll. Ubbil ko ci adresu https bi."},
 "Ce navigateur ne permet pas de vérifier le code. Ouvrez l'application depuis son adresse https.":{"ln":"Navigateur oyo ekoki te kotala code. Fungola application na adresse na yango ya https.","lua":"Navigateur eu kêna mua kutangila code. Bululayi application ku adresse wende wa https.","kg":"Navigateur yai ke lenda ve kutala code. Zibula application na adresse ya yo ya https.","es":"Este navegador no permite verificar el código. Abra la aplicación desde su dirección https.","hi":"यह ब्राउज़र कोड की जाँच नहीं कर सकता। ऐप को इसके https पते से खोलें।","zh":"此浏览器无法验证激活码。请通过 https 地址打开应用。","bm":"Nin navigateur tɛ se ka code lajɛ. Application da wuli a ka adresse https fɛ.","wo":"Navigateur bii mënul seet code bi. Ubbil application bi ci adresu https bi."},
@@ -217,7 +217,7 @@ const PLUS = {"Services de la clinique": {"en":"Clinic departments","sw":"Idara 
 "Envoi de la demande de paiement…":{"ln":"Lisenga ya lifuti ezali kotindama…","lua":"Dilomba dia difuta didi ditumibua…","kg":"Bo ke tinda kulomba ya lufutu…","es":"Enviando la solicitud de pago…","hi":"भुगतान अनुरोध भेजा जा रहा है…","zh":"正在发送付款请求…","bm":"Sarali ɲinini bɛ ka ci…","wo":"Ñu ngi yónnee laaju fey bi…"},
 "Envoyer par WhatsApp":{"ln":"Tinda na WhatsApp","lua":"Tuma ku WhatsApp","kg":"Tinda na WhatsApp","es":"Enviar por WhatsApp","hi":"WhatsApp से भेजें","zh":"通过 WhatsApp 发送","bm":"A ci WhatsApp fɛ","wo":"Yónnee ci WhatsApp"},
 "Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.":{"ln":"Tindela fournisseur nimero ya transaction oyo ozwi na SMS. Akozongisela yo code d'activation.","lua":"Tumayi kudi mufidi nomba wa transaction unuvua bapete mu SMS. Yeye neanuandamune ne code d'activation.","kg":"Tinda na fournisseur numéro ya transaction yina nge me baka na SMS. Yandi ta vutula na nge code d'activation.","es":"Envíe al proveedor el número de transacción recibido por SMS. Él le responderá con un código de activación.","hi":"SMS से मिला ट्रांज़ैक्शन नंबर प्रदाता को भेजें। वे आपको एक्टिवेशन कोड भेजेंगे।","zh":"请将短信中收到的交易号发送给服务商。服务商会回复您激活码。","bm":"Transaction nimɔrɔ min sɔrɔla SMS fɛ, o ci feerekɛla ma. A bɛ code d'activation ci i ma.","wo":"Yónneel fournisseur bi nimerowu transaction bi nga jot ci SMS. Dina la tontu ak code d'activation."},
-"Envoyé depuis Stock Clinique RDC":{"ln":"Etindami uta na Stock Clinique RDC","lua":"Mutumibue ku Stock Clinique RDC","kg":"Me tindama na nzila ya Stock Clinique RDC","es":"Enviado desde Stock Clinique RDC","hi":"Stock Clinique RDC से भेजा गया","zh":"发自 Stock Clinique RDC","bm":"A cira ka bɔ Stock Clinique RDC la","wo":"Yónnee nañu ko ci Stock Clinique RDC","en":"Sent from Stock Clinique RDC","sw":"Imetumwa kutoka Stock Clinique RDC"},
+"Envoyé depuis APSA Clinique":{"ln":"Etindami uta na APSA Clinique","lua":"Mutumibue ku APSA Clinique","kg":"Me tindama na nzila ya APSA Clinique","es":"Enviado desde APSA Clinique","hi":"APSA Clinique से भेजा गया","zh":"发自 APSA Clinique","bm":"A cira ka bɔ APSA Clinique la","wo":"Yónnee nañu ko ci APSA Clinique","en":"Sent from APSA Clinique","sw":"Imetumwa kutoka APSA Clinique"},
 "Espace en ligne plein : exportez puis supprimez d'anciennes données.":{"ln":"Esika na internet etondi : bimisa sima longola ba données ya kala.","lua":"Muaba wa pa internet muule : exportayi, pashishe jimijayi données ya kale.","kg":"Kisika ya internet me fuluka : basisa bansangu (Excel), na nima katula bansangu ya ntama.","es":"Espacio en línea lleno: exporte y luego elimine datos antiguos.","hi":"ऑनलाइन जगह भर गई है: पुराना डेटा एक्सपोर्ट करके हटाएँ।","zh":"在线空间已满：请导出后删除旧数据。","bm":"Internet kan marayɔrɔ falenna : kunnafoni kɔrɔw bɔ (exporter), o kɔ u jɔsi.","wo":"Barabu internet bi fees na : exporter ba noppi far données yu yàgg."},
 "Essai gratuit : encore {n} jour(s), jusqu'au {d}.":{"ln":"Komeka ofele : etikali mikolo {n}, tii {d}.","lua":"Diteta dia patupu : matuku {n} adi ashala, kufikila {d}.","kg":"Kumeka ya pamba : bilumbu {n} me bikala, tii {d}.","es":"Prueba gratuita: quedan {n} día(s), hasta el {d}.","hi":"मुफ़्त ट्रायल: {n} दिन बाकी, {d} तक।","zh":"免费试用：剩余 {n} 天，至 {d}。","bm":"Lajɛli fu : tile {n} tora, fo {d}.","wo":"Jéem ci neen : des na {n} fan, ba {d}."},
 "Essai gratuit jusqu'au {d}.":{"ln":"Komeka ofele tii {d}.","lua":"Diteta dia patupu kufikila {d}.","kg":"Kumeka ya pamba tii {d}.","es":"Prueba gratuita hasta el {d}.","hi":"{d} तक मुफ़्त ट्रायल।","zh":"免费试用至 {d}。","bm":"Lajɛli fu fo {d}.","wo":"Jéem ci neen ba {d}."},
@@ -698,17 +698,17 @@ const ACCUEIL = {
 "bm": "I ye kura ye wa? Gafe bɛ ɛkaran bɛɛ ɲɛfɔ kelen kelen.",
 "wo": "Yaa ngi tàmbali? Gindikaay bi dafay leeral écran bu nekk ndànk ndànk."
 },
-"Bienvenue dans Stock Clinique": {
-"en": "Welcome to Stock Clinique",
-"sw": "Karibu Stock Clinique",
-"ln": "Boyei malamu na Stock Clinique",
-"lua": "Wakatuala bimpe mu Stock Clinique",
-"kg": "Beto ke yamba nge na Stock Clinique",
-"es": "Bienvenido a Stock Clinique",
-"hi": "Stock Clinique में आपका स्वागत है",
-"zh": "欢迎使用 Stock Clinique",
-"bm": "I bisimila Stock Clinique la",
-"wo": "Dalal ak jàmm ci Stock Clinique"
+"Bienvenue dans APSA Clinique": {
+"en": "Welcome to APSA Clinique",
+"sw": "Karibu APSA Clinique",
+"ln": "Boyei malamu na APSA Clinique",
+"lua": "Wakatuala bimpe mu APSA Clinique",
+"kg": "Beto ke yamba nge na APSA Clinique",
+"es": "Bienvenido a APSA Clinique",
+"hi": "APSA Clinique में आपका स्वागत है",
+"zh": "欢迎使用 APSA Clinique",
+"bm": "I bisimila APSA Clinique la",
+"wo": "Dalal ak jàmm ci APSA Clinique"
 },
 "Votre langue": {
 "en": "Your language",
@@ -946,17 +946,17 @@ const PUB = {
 "bm": "I ka dɔgɔtɔrɔso stock ɲɛnabɔli nɔgɔman, hali ni ɛntɛrinɛti tɛ.",
 "wo": "Saytu stock bu sa clinique ci yoon wu yomb, donte sax internet amul."
 },
-"Ce que fait Stock Clinique": {
-"en": "What Stock Clinique does",
-"sw": "Stock Clinique inafanya nini",
-"ln": "Oyo Stock Clinique esalaka",
-"lua": "Bidi Stock Clinique wenza",
-"kg": "Yina Stock Clinique ke sala",
-"es": "Lo que hace Stock Clinique",
-"hi": "Stock Clinique क्या करता है",
-"zh": "Stock Clinique 能做什么",
-"bm": "Stock Clinique bɛ min kɛ",
-"wo": "Li Stock Clinique di def"
+"Ce que fait APSA Clinique": {
+"en": "What APSA Clinique does",
+"sw": "APSA Clinique inafanya nini",
+"ln": "Oyo APSA Clinique esalaka",
+"lua": "Bidi APSA Clinique wenza",
+"kg": "Yina APSA Clinique ke sala",
+"es": "Lo que hace APSA Clinique",
+"hi": "APSA Clinique क्या करता है",
+"zh": "APSA Clinique 能做什么",
+"bm": "APSA Clinique bɛ min kɛ",
+"wo": "Li APSA Clinique di def"
 },
 "📦 Stock, entrées et sorties de chaque médicament, réactif et consommable": {
 "en": "📦 Stock, receipts and issues of every medicine, reagent and consumable",
@@ -1086,17 +1086,17 @@ const GUIDE_UTIL = {
 for (const k in GUIDE_UTIL) { D[k] = D[k] || {}; for (const l in GUIDE_UTIL[k]) D[k][l] = GUIDE_UTIL[k][l]; }
 /* Utilité de l'application (traductions faites par l'IA, à faire relire) */
 const UTILITE = {
-"À quoi sert Stock Clinique ?": {
-"en": "What is Stock Clinique for?",
-"sw": "Stock Clinique inasaidia nini?",
-"ln": "Stock Clinique esalisaka na nini?",
-"lua": "Stock Clinique udi wambuluisha bua tshinyi?",
-"kg": "Stock Clinique ke sadisa na inki?",
-"es": "¿Para qué sirve Stock Clinique?",
-"hi": "Stock Clinique किस काम आता है?",
-"zh": "Stock Clinique 有什么用？",
-"bm": "Stock Clinique nafa ye mun ye?",
-"wo": "Lan la Stock Clinique di jariñ?"
+"À quoi sert APSA Clinique ?": {
+"en": "What is APSA Clinique for?",
+"sw": "APSA Clinique inasaidia nini?",
+"ln": "APSA Clinique esalisaka na nini?",
+"lua": "APSA Clinique udi wambuluisha bua tshinyi?",
+"kg": "APSA Clinique ke sadisa na inki?",
+"es": "¿Para qué sirve APSA Clinique?",
+"hi": "APSA Clinique किस काम आता है?",
+"zh": "APSA Clinique 有什么用？",
+"bm": "APSA Clinique nafa ye mun ye?",
+"wo": "Lan la APSA Clinique di jariñ?"
 },
 "Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander.": {
 "en": "It helps your clinic, hospital or health centre never run out of medicines or reagents for patients, avoid losses from expired products, and know at any time what comes in, what goes out and what to order.",
@@ -1165,7 +1165,7 @@ const KINYARWANDA = {
 "Drapeau de la République démocratique du Congo": "Ibendera rya Repubulika Iharanira Demokarasi ya Kongo",
 "En retard de {n} j": "Yatinze iminsi {n}",
 "Enregistrez d'abord des entrées de stock.": "Banza wandike ibyinjiye mu bubiko.",
-"Envoyé depuis Stock Clinique RDC": "Byoherejwe biturutse kuri Stock Clinique RDC",
+"Envoyé depuis APSA Clinique": "Byoherejwe biturutse kuri APSA Clinique",
 "FICHE DE COMPTAGE (INVENTAIRE)": "URUPAPURO RWO KUBARA (IBARURA)",
 "Imprimer la fiche de comptage": "Capa urupapuro rwo kubara",
 "Imprimez la fiche de comptage, ou comptez directement avec le téléphone.": "Capa urupapuro rwo kubara, cyangwa ubarire kuri telefoni.",
@@ -1226,7 +1226,7 @@ const KINYARWANDA = {
 "5 ans": "Imyaka 5",
 "📘 Guide pour débutants": "📘 Imfashanyigisho y'abatangizi",
 "Nouveau ? Le guide explique chaque écran pas à pas.": "Uri mushya? Imfashanyigisho isobanura buri paji intambwe ku yindi.",
-"Bienvenue dans Stock Clinique": "Murakaza neza muri Stock Clinique",
+"Bienvenue dans APSA Clinique": "Murakaza neza muri APSA Clinique",
 "Votre langue": "Ururimi rwawe",
 "Le guide pour débutants explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran.": "Imfashanyigisho y'abatangizi isobanura buri paji intambwe ku yindi. Ushobora kongera kuyifungura igihe cyose ukoresheje buto 📘 iri hejuru.",
 "📘 Lire le guide pour débutants": "📘 Soma imfashanyigisho y'abatangizi",
@@ -1246,7 +1246,7 @@ const KINYARWANDA = {
 "Image trop lourde (plus de 15 Mo).": "Ifoto iremereye cyane (irenga Mo 15).",
 "Cette image n'a pas pu être lue. Essayez une autre image (PNG ou JPEG).": "Iyi foto ntiyashoboye gusomwa. Gerageza indi foto (PNG cyangwa JPEG).",
 "La gestion simple du stock de votre clinique, même sans internet.": "Gucunga ububiko bw'ivuriro ryawe mu buryo bworoshye, n'iyo nta interineti.",
-"Ce que fait Stock Clinique": "Ibyo Stock Clinique ikora",
+"Ce que fait APSA Clinique": "Ibyo APSA Clinique ikora",
 "📦 Stock, entrées et sorties de chaque médicament, réactif et consommable": "📦 Ububiko, ibyinjiye n'ibisohotse bya buri muti, reagent n'ibikoreshwa",
 "⏰ Alertes avant la péremption et quand le stock est bas": "⏰ Imenyesha mbere y'uko igihe kirangira n'igihe ububiko bugabanutse",
 "🤖 Commandes et réquisitions proposées automatiquement": "🤖 Ibyo gutumiza n'ibisabwa bitegurwa mu buryo bwikora",
@@ -1257,7 +1257,7 @@ const KINYARWANDA = {
 "📘 Guide d'utilisation": "📘 Imfashanyigisho y'ikoreshwa",
 "📘 Lire le guide d'utilisation": "📘 Soma imfashanyigisho y'ikoreshwa",
 "Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran.": "Imfashanyigisho y'ikoreshwa isobanura buri paji intambwe ku yindi. Ushobora kongera kuyifungura igihe cyose ukoresheje buto 📘 iri hejuru.",
-"À quoi sert Stock Clinique ?": "Stock Clinique imaze iki?",
+"À quoi sert APSA Clinique ?": "APSA Clinique imaze iki?",
 "Il aide votre clinique, hôpital ou centre de santé à ne jamais manquer de médicaments ni de réactifs pour les malades, à éviter les pertes dues aux produits périmés, et à savoir à tout moment ce qui entre, ce qui sort et ce qu'il faut commander.": "Ifasha ivuriro, ibitaro cyangwa ikigo nderabuzima cyawe kutabura imiti cyangwa reagent ku barwayi, kwirinda igihombo giterwa n'ibicuruzwa byarangije igihe, no kumenya igihe cyose ibyinjira, ibisohoka n'ibigomba gutumizwa."
 };
 for (const k in KINYARWANDA) { D[k] = D[k] || {}; D[k].rw = KINYARWANDA[k]; }
