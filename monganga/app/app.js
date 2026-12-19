@@ -1013,8 +1013,7 @@ function docOrdonnance(c, p, valide) {
   <p class="ordo-fin">Fin de l'ordonnance : ${lignes.length} (${["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"][lignes.length] || lignes.length}) médicament${lignes.length > 1 ? "s" : ""}. Aucune ligne ne peut être ajoutée en dessous.</p><div class="barre"></div>
   ${v && v.conseils ? `<p><b>Conseils :</b> ${esc(v.conseils)}</p>` : ""}
   <div class="signature"><p>${sg ? "Signé électroniquement le " + dateHeure(sg.t) + (v ? "<br>Signature électronique vérifiée, empreinte " + esc(v.empreinte) : "") : "<b>Non signée</b>"}</p><div class="cachet">Signature et cachet du prescripteur</div></div>
-  ${sg ? `<p class="petit">Le code QR reprend le numéro, la date, le prescripteur et les médicaments. Dans ce prototype, la vérification en ligne de l'ordonnance n'existe pas encore.</p>` : ""}
-  <p class="petit doc-pied">Ordonnance préparée avec Monganga (APSA), prototype non autorisé. Les doses viennent d'une table provisoire, à valider par le comité scientifique APSA. Document produit le ${dateHeure(maintenant())}.</p>`;
+  <p class="ordo-pied">Établie avec Monganga · APSA</p>`;
 }
 
 function docConsult(c, p, type) {
@@ -1041,7 +1040,8 @@ function imprimer(type) { IMPRESSION = { id: C ? C.id : IMPRESSION && IMPRESSION
 function ecranImprimer() {
   if (!IMPRESSION) return "<p>Rien à imprimer.</p>";
   const c = S.consultations.find(x => x.id === IMPRESSION.id), p = c && profil(c.profilId); if (!c || !p) return "<p>Consultation introuvable.</p>";
-  return `<div class="no-print"><button class="btn" onclick="window.print()">Imprimer ou enregistrer en PDF</button> <button class="btn second" onclick="App.copierDoc()">Copier le texte</button> <button class="btn second" onclick="history.back()">Retour</button></div><div class="document">${docConsult(c, p, IMPRESSION.type)}</div>`;
+  const avert = /^ordo/.test(IMPRESSION.type) ? `<div class="alerte jaune no-print">🟡 Prototype non autorisé : les doses viennent d'une table provisoire, à valider par le comité scientifique APSA. La vérification en ligne du code QR n'existe pas encore. Relisez chaque ligne avant de signer et de remettre l'ordonnance.</div>` : "";
+  return avert + `<div class="no-print"><button class="btn" onclick="window.print()">Imprimer ou enregistrer en PDF</button> <button class="btn second" onclick="App.copierDoc()">Copier le texte</button> <button class="btn second" onclick="history.back()">Retour</button></div><div class="document">${docConsult(c, p, IMPRESSION.type)}</div>`;
 }
 function texteResume(c, p) {
   const a = analyser(c, p);

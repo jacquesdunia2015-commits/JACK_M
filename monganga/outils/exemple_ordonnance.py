@@ -93,8 +93,6 @@ texte(M, y, "Signé électroniquement le " + quand, taille=9.5)
 c.setDash(3, 3); c.setStrokeColor(HexColor("#888888")); c.roundRect(W - M - 7 * cm, y - 3.2 * cm, 7 * cm, 3.6 * cm, 6); c.setDash()
 texte(W - M - 5.9 * cm, y - 3 * cm, "Signature et cachet du prescripteur", taille=8, coul=GRIS)
 
-# Pied de page
-yb = M + 1.2 * cm
-yb = texte(M, yb, "Le code QR reprend le numéro, la date, le prescripteur et les médicaments. La vérification en ligne de l'ordonnance n'existe pas encore dans ce prototype.", taille=7.5, coul=GRIS, larg=W - 2 * M)
-texte(M, yb, "Ordonnance préparée avec Monganga (APSA), prototype non autorisé. Doses tirées d'une table provisoire, à valider par le comité scientifique APSA. Structure, prescripteur et patient fictifs.", taille=7.5, coul=ROUGE, larg=W - 2 * M)
+# Pied de page discret
+c.setFont("DV", 7.5); c.setFillColor(HexColor("#888888")); c.drawRightString(W - M, M + 0.4 * cm, "Établie avec Monganga · APSA")
 c.showPage(); c.save(); print("ok", OUT)
