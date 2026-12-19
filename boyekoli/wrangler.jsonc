@@ -1,8 +1,18 @@
 {
-  // Boyekoli sur Cloudflare Workers (fichiers statiques).
+  // Boyekoli sur Cloudflare Workers : application (dossier app) + serveur partagé (src/worker.js).
   // Dans Cloudflare : Workers > Créer > Importer un dépôt GitHub > JACK_M,
-  // branche claude/boyekoli, dossier racine : boyekoli
+  // branche claude/boyekoli, dossier racine : boyekoli.
+  // La base D1 « boyekoli » est créée automatiquement au premier déploiement.
   "name": "boyekoli",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app", "not_found_handling": "single-page-application" }
+  "assets": {
+    "directory": "./app",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "boyekoli" }]
+  // Plus tard, pour les grosses vidéos (après activation de R2 dans Cloudflare) :
+  // "r2_buckets": [{ "binding": "FICHIERS", "bucket_name": "boyekoli-fichiers" }]
 }

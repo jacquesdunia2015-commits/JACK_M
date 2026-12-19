@@ -19,13 +19,13 @@ window.BOY_CONFIG = {
   tauxDollar: 2266,                    // francs congolais pour 1 dollar (taux indicatif BCC, 9 oct. 2026)
   essaiJours: 7,                       // essai gratuit de la formule Plus à l'inscription d'un élève
 
-  /* Formules élève (prix en francs congolais) */
+  /* Formules élève (prix en francs congolais). direct: true = accès aux cours en direct (accompagnement en direct). */
   formulesEleve: [
-    { id: "essentiel", nom: "Essentiel", prix: 7000, jours: 31, detail: "Tous les cours enregistrés de sa classe, téléchargements hors ligne, tous les exercices, fiches de résultats." },
-    { id: "plus", nom: "Plus", prix: 16000, jours: 31, detail: "Essentiel + cours en direct en groupe + questions à un enseignant." },
-    { id: "pack-enafep", nom: "Pack ENAFEP", prix: 15000, jours: 92, detail: "6e primaire : leçons, exercices et examens blancs pendant 3 mois." },
-    { id: "pack-etat", nom: "Pack Examen d'État", prix: 23000, jours: 92, detail: "4e année des humanités : leçons, exercices et examens blancs pendant 3 mois." },
-    { id: "annee-etat", nom: "Examen d'État, année complète", prix: 50000, jours: 366, detail: "Toute l'année scolaire, pour une option." },
+    { id: "essentiel", nom: "Essentiel", prix: 7000, jours: 31, direct: false, detail: "Tous les cours de sa classe (PDF, audio, vidéo des enseignants), tous les exercices, examens blancs, fiches de résultats." },
+    { id: "plus", nom: "Plus", prix: 16000, jours: 31, direct: true, detail: "Essentiel + accompagnement en direct : cours en direct avec les enseignants (vidéo et son), questions à l'enseignant." },
+    { id: "pack-enafep", direct: false, nom: "Pack ENAFEP", prix: 15000, jours: 92, detail: "6e primaire : leçons, exercices et examens blancs pendant 3 mois." },
+    { id: "pack-etat", direct: false, nom: "Pack Examen d'État", prix: 23000, jours: 92, detail: "4e année des humanités : leçons, exercices et examens blancs pendant 3 mois." },
+    { id: "annee-etat", direct: false, nom: "Examen d'État, année complète", prix: 50000, jours: 366, detail: "Toute l'année scolaire, pour une option." },
   ],
   /* Réductions sur Essentiel et Plus selon la durée */
   durees: [
