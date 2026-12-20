@@ -1,6 +1,7 @@
 // Tests de LocaSuivi (Node 22 + jsdom) : node tests/test.js [dossier app]
 // npm install jsdom@24 (dans un dossier à part) puis NODE_PATH=…/node_modules node tests/test.js
-const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom"), { webcrypto } = require("crypto");
+const fs = require("fs"), path = require("path"), { JSDOM, VirtualConsole } = require("jsdom"), { webcrypto } = require("crypto");
+const vc = new VirtualConsole(); vc.on("jsdomError", e => { if (!/navigation/.test(e.message)) console.log("jsdom :", e.message); });
 const APP = process.argv[2] || path.join(__dirname, "..", "app");
 const lire = f => fs.readFileSync(path.join(APP, f), "utf8");
 let ok = 0, ko = 0;
@@ -9,7 +10,7 @@ const b64u = u => Buffer.from(u).toString("base64url");
 
 async function demarrer(stock = {}, avant) {
   const html = lire("index.html").replace(/<script src="[^"]+"><\/script>/g, "");
-  const dom = new JSDOM(html, { url: "https://exemple.test/", runScripts: "outside-only", pretendToBeVisual: true });
+  const dom = new JSDOM(html, { url: "https://exemple.test/", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
   const w = dom.window, erreurs = [];
   Object.defineProperty(w, "crypto", { value: webcrypto }); w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
   w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
@@ -25,9 +26,10 @@ async function demarrer(stock = {}, avant) {
   w.eval(lire("langues.js"));
   try { w.eval(lire("app.js")); } catch (e) { erreurs.push(String(e && e.stack || e)); }
   await new Promise(r => setTimeout(r, 30));
-  return { w, erreurs, $: s => w.document.querySelector(s) };
+  return { w, erreurs, $: s => w.document.querySelector(s), stock: () => Object.fromEntries(Object.keys(w.localStorage).map(k => [k, w.localStorage.getItem(k)])) };
 }
 const attendre = ms => new Promise(r => setTimeout(r, ms));
+const $$hint = w => [...w.document.querySelectorAll("#lkHint i")].filter(i => i.textContent.trim());
 
 (async () => {
   // 1. Premier lancement
@@ -120,7 +122,100 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   t("pas d'erreur côté abonnement", !erreurs.length); if (erreurs.length) console.log(erreurs);
   w.close();
 
-  // 8. Installation : manifeste, icônes, service worker
+  // 8. Saisie par les formulaires : logement, locataire (depuis le bail), bail, fin de bail, dépense, réglages
+  ({ w, erreurs, $ } = await demarrer());
+  const soumettre = async () => { $("#dlgForm").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(15); };
+  const remplir = o => { for (const [k, v] of Object.entries(o)) { const e = $("#dlgForm").elements[k]; if (e.type === "checkbox") e.checked = !!v; else e.value = v; } };
+  $("#fBienvenue [name=bailleur]").value = "Agence Formulaires"; $("#fBienvenue").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(120);
+  if ($("#lock").open) $("#lkX").click();
+  w.location.hash = "#/biens"; await attendre(5);
+  w.document.querySelector('[data-act="nouveauBien"]').click(); await attendre(5);
+  remplir({ nom: "", loyer: "" }); await soumettre(); t("formulaire logement : champs obligatoires vérifiés", $("#dlg").open && !$("#dlgErr").hidden);
+  remplir({ nom: "Villa Lac", loyer: "250", adresse: "Av. du Lac 3, Goma" }); await soumettre();
+  let Dx = w.LocaSuivi.D; t("logement ajouté par le formulaire", Dx.biens.length === 1 && Dx.biens[0].loyer === 250);
+  w.document.querySelector('[data-act="nouveauBail"]').click(); await attendre(5);
+  remplir({ bienId: Dx.biens[0].id, locId: "+" }); await soumettre(); await attendre(60);
+  t("nouveau locataire ouvert depuis le bail", /Ajouter un locataire/.test($("#dlgForm").textContent));
+  remplir({ nom: "Grace Kahindo", tel: "0991234567" }); await soumettre(); await attendre(80);
+  t("retour au bail avec le locataire choisi", /Nouveau bail|Modifier le bail/.test($("#dlgForm").textContent) && $("#dlgForm").elements.locId.value === Dx.locataires[0].id);
+  remplir({ debut: "2026-10-01", loyer: "250", jour: "5" }); await soumettre();
+  Dx = w.LocaSuivi.D; t("bail créé", Dx.baux.length === 1 && Dx.baux[0].locId === Dx.locataires[0].id);
+  w.location.hash = "#/bail/" + Dx.baux[0].id; await attendre(5);
+  w.document.querySelector('[data-act="cloreBail"]').click(); await attendre(5); remplir({ date: "2026-12-31" }); await soumettre();
+  t("bail terminé, logement libre", w.LocaSuivi.D.baux[0].clos === "2026-12-31");
+  w.location.hash = "#/rapports"; await attendre(5);
+  w.document.querySelector('[data-act="nouvelleDepense"]').click(); await attendre(5); remplir({ objet: "Peinture", montant: "40" }); await soumettre();
+  t("dépense enregistrée", w.LocaSuivi.D.depenses.length === 1 && /Peinture/.test($("#vue").textContent));
+  w.location.hash = "#/reglages"; await attendre(5);
+  $("#fReg [name=adresse]").value = "Goma"; $("#fReg").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(5);
+  t("réglages enregistrés", w.LocaSuivi.D.reglages.adresse === "Goma");
+  t("pas d'erreur dans les formulaires", !erreurs.length); if (erreurs.length) console.log(erreurs);
+  w.close();
+
+  // 9. Comptes : nom d'utilisateur + mot de passe (comme Kibo)
+  ({ w, erreurs, $ } = await demarrer());
+  $("#fBienvenue [name=bailleur]").value = "Maison Compte"; $("#fBienvenue").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(150);
+  t("après le premier écran, LocaSuivi propose de créer un compte", $("#lock").open && /Protégez vos loyers/.test($("#lkH").textContent));
+  const lk = async (o) => { for (const [k, v] of Object.entries(o)) $("#" + k).value = v; $("#lkW").dispatchEvent(new w.Event("input")); $("#lkF").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(1500); };
+  await lk({ lkU: "jacques", lkW: "court1!", lkC: "court1!" }); t("mot de passe trop court refusé", /8 caractères/.test($("#lkE").textContent));
+  await lk({ lkW: "motdepasse1", lkC: "motdepasse1" }); t("mot de passe sans signe refusé", /signe/.test($("#lkE").textContent));
+  await lk({ lkW: "Loyers#2026", lkC: "Loyers#2027" }); t("confirmation différente refusée", /identiques/.test($("#lkE").textContent));
+  t("indices du mot de passe affichés", $$hint(w).length === 3);
+  await lk({ lkU: "jacques", lkW: "Loyers#2026", lkC: "Loyers#2026" });
+  t("code de secours affiché", $("#codeD").open && /^[A-Z2-9]{4}(-[A-Z2-9]{4}){3}$/.test($("#cdV").textContent));
+  const secours = $("#cdV").textContent;
+  t("Continuer bloqué tant que la case n'est pas cochée", $("#cdGo").disabled);
+  $("#cdOk").checked = true; $("#cdOk").dispatchEvent(new w.Event("change")); $("#cdGo").click(); await attendre(20);
+  t("message de bienvenue au nom de l'utilisateur", $("#hiD").open && /jacques/.test($("#hiT").textContent) && /LocaSuivi/.test($("#hiT").textContent));
+  $("#hiGo").click(); await attendre(20);
+  await w.LocaSuivi.attendre(); await attendre(50);
+  let st = Object.fromEntries(Object.keys(w.localStorage).map(k => [k, w.localStorage.getItem(k)]));
+  const cles = Object.keys(st);
+  t("données chiffrées : plus de copie en clair", !("locasuivi.v1" in st) && cles.some(k => k.startsWith("locasuivi.donnees-")) && !Object.values(st).some(v => /Maison Compte/.test(v)));
+  t("bouton Verrouiller visible", !$("#btnVerrou").hidden);
+  w.close();
+  // Réouverture : écran de connexion
+  ({ w, erreurs, $ } = await demarrer(st));
+  t("à la réouverture : connexion obligatoire, rien d'affiché derrière", $("#lock").open && $("#lock").classList.contains("full") && $("#vue").textContent.trim() === "" && $("#lkX").hidden);
+  t("nom d'utilisateur prérempli", $("#lkU").value === "jacques");
+  await lk({ lkW: "Faux#mot1" }); t("mauvais mot de passe refusé", /incorrect/.test($("#lkE").textContent) && $("#lock").open);
+  await lk({ lkW: "Loyers#2026" }); t("bon mot de passe : données ouvertes", !$("#lock").open && w.LocaSuivi.D.reglages.bailleur === "Maison Compte");
+  // changer le mot de passe
+  w.location.hash = "#/reglages"; await attendre(5);
+  t("carte Mon compte dans Réglages", /Connecté : jacques/.test($("#vue").textContent));
+  w.document.querySelector('[data-act="motDePasse"]').click(); await attendre(40);
+  await lk({ lkO: "Loyers#2026", lkW: "Nouveau@2027", lkC: "Nouveau@2027" }); t("mot de passe changé", !$("#lock").open);
+  st = Object.fromEntries(Object.keys(w.localStorage).map(k => [k, w.localStorage.getItem(k)])); w.close();
+  // mot de passe oublié avec le code de secours
+  ({ w, erreurs, $ } = await demarrer(st));
+  $("#lkForgot").click(); await attendre(20);
+  await lk({ lkR: "AAAA-BBBB-CCCC-DDDD", lkW: "Retour#2028", lkC: "Retour#2028" }); t("mauvais code de secours refusé", /Code de secours incorrect/.test($("#lkE").textContent));
+  await lk({ lkR: secours.toLowerCase(), lkW: "Retour#2028", lkC: "Retour#2028" }); t("code de secours : nouveau mot de passe et données ouvertes", !$("#lock").open && w.LocaSuivi.D.reglages.bailleur === "Maison Compte");
+  // deuxième compte sur le même appareil
+  w.location.hash = "#/reglages"; await attendre(5);
+  w.document.querySelector('[data-act="autreCompte"]').click(); await attendre(40);
+  await lk({ lkU: "jacques", lkW: "Second#2026", lkC: "Second#2026" }); t("nom d'utilisateur déjà pris refusé", /existe déjà/.test($("#lkE").textContent));
+  await lk({ lkU: "agence2", lkW: "Second#2026", lkC: "Second#2026" });
+  $("#cdOk").checked = true; $("#cdOk").dispatchEvent(new w.Event("change")); $("#cdGo").click(); await attendre(20); $("#hiGo").click(); await attendre(20);
+  t("deuxième compte : données vides, écran de bienvenue", /Bienvenue dans LocaSuivi/.test($("#vue").textContent) && w.LocaSuivi.compte.user === "agence2");
+  t("l'essai gratuit ne recommence pas avec un nouveau compte", w.localStorage.getItem("locasuivi.essai") !== null);
+  t("pas d'erreur côté comptes", !erreurs.length); if (erreurs.length) console.log(erreurs);
+  await w.LocaSuivi.attendre(); st = Object.fromEntries(Object.keys(w.localStorage).map(k => [k, w.localStorage.getItem(k)])); w.close();
+  // supprimer un compte
+  ({ w, erreurs, $ } = await demarrer(st));
+  $("#lkU").value = "agence2"; await lk({ lkW: "Second#2026" }); t("connexion au deuxième compte", w.LocaSuivi.compte && w.LocaSuivi.compte.user === "agence2");
+  let recharge = false; w.location.reload = () => { recharge = true; };
+  try { Object.defineProperty(w.location, "reload", { value: () => { recharge = true; } }); } catch (e) { }
+  w.location.hash = "#/reglages"; await attendre(5);
+  if (/Bienvenue dans LocaSuivi/.test($("#vue").textContent)) { $("#fBienvenue [name=bailleur]").value = "Agence 2"; $("#fBienvenue").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(30); w.location.hash = "#/reglages"; await attendre(5); }
+  w.document.querySelector('[data-act="supprimerCompte"]').click(); await attendre(40);
+  await lk({ lkO: "Faux#1234" }); t("suppression : mot de passe vérifié", /incorrect/.test($("#lkE").textContent));
+  await lk({ lkO: "Second#2026" });
+  const restants = JSON.parse(w.localStorage.getItem("locasuivi.comptes")).list.map(a => a.user);
+  t("compte supprimé, l'autre reste", restants.length === 1 && restants[0] === "jacques");
+  w.close();
+
+  // 10. Installation : manifeste, icônes, service worker
   const man = JSON.parse(lire("manifest.webmanifest"));
   t("manifeste : standalone + icônes 192 et 512", man.display === "standalone" && man.icons.some(i => i.sizes === "192x192") && man.icons.some(i => i.sizes === "512x512"));
   const sw = lire("sw.js"), liste = [...sw.matchAll(/"\.\/([^"]+)"/g)].map(m => m[1]).filter(Boolean);

@@ -61,7 +61,17 @@ window.LOCA_LANGUES = {
 "Rapports : attendu, encaissé et dépenses mois par mois, impayés par locataire. Imprimez ou exportez en Excel (CSV).",
 "Vos données restent sur votre appareil. Dans Réglages, touchez « Télécharger une sauvegarde » chaque semaine et gardez le fichier ailleurs.",
 "Pour passer sur un autre téléphone ou ordinateur, installez LocaSuivi et touchez « Restaurer » avec ce fichier.",
-"Vous pouvez aussi demander un code PIN à l'ouverture."
+"Votre compte protège ces données : sans votre mot de passe, personne ne peut les ouvrir sur cet appareil."
+]
+],
+[
+"Votre compte (nom d'utilisateur et mot de passe)",
+[
+"Après le premier écran, LocaSuivi propose de créer votre compte : un nom d'utilisateur (3 à 30 caractères) et un mot de passe. Il faudra les saisir à chaque ouverture.",
+"Le mot de passe doit avoir au moins 8 caractères, dont au moins un chiffre et un signe (* # @ ! …). Les petites marques sous le champ deviennent vertes quand chaque règle est respectée.",
+"LocaSuivi vous donne ensuite un code de secours. Écrivez-le et gardez-le en lieu sûr : c'est le seul moyen de retrouver vos données si vous oubliez le mot de passe (lien « Mot de passe oublié ? »).",
+"Vos données sont chiffrées sur l'appareil. LocaSuivi se verrouille seul après 5 minutes d'absence ; le bouton 🔒 Verrouiller le fait tout de suite.",
+"Dans Réglages → Mon compte : changer le mot de passe, supprimer le compte, ou créer un autre compte (par exemple pour un collègue ou une autre agence) sur le même appareil."
 ]
 ],
 [
@@ -388,7 +398,54 @@ window.LOCA_LANGUES = {
 "Loyers à venir": "Upcoming rents",
 "Fins de bail": "Lease ends",
 "Découverte": "Discovery",
-"Agence": "Agency"
+"Agence": "Agency",
+"Verrouiller": "Lock",
+"Mon compte": "My account",
+"Connecté : {u}": "Signed in: {u}",
+"Verrouillage automatique après 5 minutes d'absence.": "Locks automatically after 5 minutes away.",
+"Changer le mot de passe": "Change password",
+"Supprimer ce compte": "Delete this account",
+"Créer un nouveau compte": "Create a new account",
+"Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir LocaSuivi. Vos données sont chiffrées sur cet appareil.": "Create an account with a username and a password: you will need them to open LocaSuivi. Your data is encrypted on this device.",
+"Créer mon compte": "Create my account",
+"Votre navigateur ne permet pas le chiffrement : ouvrez LocaSuivi en https ou installez l'application.": "Your browser does not allow encryption: open LocaSuivi over https or install the app.",
+"Le mot de passe doit contenir au moins 8 caractères.": "The password must be at least 8 characters long.",
+"Le mot de passe doit contenir au moins un chiffre.": "The password must contain at least one number.",
+"Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.": "The password must contain at least one symbol, for example * # @ or !.",
+"Les deux mots de passe ne sont pas identiques.": "The two passwords do not match.",
+"Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.": "Delete this account and all its data from this device? Type your password to confirm.",
+"Nom d'utilisateur": "Username",
+"Mot de passe actuel": "Current password",
+"Code de secours": "Recovery code",
+"Confirmer le mot de passe": "Confirm password",
+"Afficher": "Show",
+"Mot de passe oublié ?": "Forgot your password?",
+"Retour": "Back",
+"Notez votre code de secours": "Write down your recovery code",
+"Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.": "If you forget your password, this code is the only way to get your data back. Write it down and keep it somewhere safe.",
+"J'ai noté ce code dans un endroit sûr": "I have written this code down somewhere safe",
+"Continuer": "Continue",
+"Bienvenue {u} dans l'application LocaSuivi !": "Welcome {u} to the LocaSuivi app!",
+"Votre compte est prêt. Suivez vos loyers, vos locataires et vos paiements en toute tranquillité.": "Your account is ready. Keep track of your rents, tenants and payments with peace of mind.",
+"Patientez…": "Please wait…",
+"Nom d'utilisateur ou mot de passe incorrect.": "Wrong username or password.",
+"Bon retour, {u} !": "Welcome back, {u}!",
+"Le nom d'utilisateur doit contenir de 3 à 30 caractères.": "The username must be 3 to 30 characters long.",
+"Ce nom d'utilisateur existe déjà sur cet appareil.": "This username already exists on this device.",
+"Compte créé. Vos données sont protégées.": "Account created. Your data is protected.",
+"Code de secours incorrect.": "Wrong recovery code.",
+"Mot de passe modifié.": "Password changed.",
+"Connexion": "Sign in",
+"Protégez vos loyers": "Protect your rent records",
+"Se connecter": "Sign in",
+"Créer le compte": "Create account",
+"Nouveau mot de passe": "New password",
+"Mot de passe": "Password",
+"Plus tard": "Later",
+"Annuler": "Undo",
+"8 caractères minimum": "At least 8 characters",
+"un chiffre": "a number",
+"un signe (* # @ ! …)": "a symbol (* # @ ! …)"
 },
 "relance": {
 "retard": "Hello {nom},\nYour rent for {logement} is not yet paid: {mois}.\nBalance due: {montant}.\nPlease pay as soon as possible or call me to discuss it.\n{bailleur} {tel}",
@@ -447,7 +504,17 @@ window.LOCA_LANGUES = {
 "Reports: expected, received and expenses month by month, unpaid by tenant. Print or export to Excel (CSV).",
 "Your data stays on your device. In Settings, tap “Download a backup” every week and keep the file somewhere else.",
 "To move to another phone or computer, install LocaSuivi and tap “Restore” with that file.",
-"You can also ask for a PIN code when the app opens."
+"Your account protects this data: without your password, nobody can open it on this device."
+]
+],
+[
+"Your account (username and password)",
+[
+"After the first screen, LocaSuivi offers to create your account: a username (3 to 30 characters) and a password. You will type them each time you open the app.",
+"The password needs at least 8 characters, with at least one number and one symbol (* # @ ! …). The small marks under the field turn green as each rule is met.",
+"LocaSuivi then gives you a recovery code. Write it down and keep it safe: it is the only way to get your data back if you forget the password (“Forgot your password?” link).",
+"Your data is encrypted on the device. LocaSuivi locks itself after 5 minutes away; the 🔒 Lock button does it at once.",
+"In Settings → My account: change the password, delete the account, or create another account (for a colleague or another agency) on the same device."
 ]
 ],
 [
@@ -774,7 +841,54 @@ window.LOCA_LANGUES = {
 "Loyers à venir": "Kodi zijazo",
 "Fins de bail": "Mwisho wa mikataba",
 "Découverte": "Ugunduzi",
-"Agence": "Wakala"
+"Agence": "Wakala",
+"Verrouiller": "Funga",
+"Mon compte": "Akaunti yangu",
+"Connecté : {u}": "Umeingia: {u}",
+"Verrouillage automatique après 5 minutes d'absence.": "Hufungwa yenyewe baada ya dakika 5 bila kutumika.",
+"Changer le mot de passe": "Badilisha nenosiri",
+"Supprimer ce compte": "Futa akaunti hii",
+"Créer un nouveau compte": "Fungua akaunti mpya",
+"Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir LocaSuivi. Vos données sont chiffrées sur cet appareil.": "Fungua akaunti kwa jina la mtumiaji na nenosiri: utahitaji kuyaandika ili kufungua LocaSuivi. Data yako imesimbwa kwenye kifaa hiki.",
+"Créer mon compte": "Fungua akaunti yangu",
+"Votre navigateur ne permet pas le chiffrement : ouvrez LocaSuivi en https ou installez l'application.": "Kivinjari chako hakiruhusu usimbaji: fungua LocaSuivi kupitia https au sakinisha programu.",
+"Le mot de passe doit contenir au moins 8 caractères.": "Nenosiri liwe na angalau herufi 8.",
+"Le mot de passe doit contenir au moins un chiffre.": "Nenosiri lazima liwe na angalau tarakimu moja.",
+"Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.": "Nenosiri lazima liwe na angalau alama moja, kwa mfano * # @ au !.",
+"Les deux mots de passe ne sont pas identiques.": "Manenosiri mawili hayafanani.",
+"Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.": "Futa akaunti hii na data yake yote kwenye kifaa hiki? Andika nenosiri lako kuthibitisha.",
+"Nom d'utilisateur": "Jina la mtumiaji",
+"Mot de passe actuel": "Nenosiri la sasa",
+"Code de secours": "Msimbo wa dharura",
+"Confirmer le mot de passe": "Thibitisha nenosiri",
+"Afficher": "Onyesha",
+"Mot de passe oublié ?": "Umesahau nenosiri?",
+"Retour": "Rudi",
+"Notez votre code de secours": "Andika msimbo wako wa dharura",
+"Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.": "Ukisahau nenosiri, msimbo huu ndiyo njia pekee ya kurejesha data yako. Uandike na uuweke mahali salama.",
+"J'ai noté ce code dans un endroit sûr": "Nimeandika msimbo huu mahali salama",
+"Continuer": "Endelea",
+"Bienvenue {u} dans l'application LocaSuivi !": "Karibu {u} kwenye programu ya LocaSuivi!",
+"Votre compte est prêt. Suivez vos loyers, vos locataires et vos paiements en toute tranquillité.": "Akaunti yako iko tayari. Fuatilia kodi zako, wapangaji wako na malipo yako kwa utulivu.",
+"Patientez…": "Subiri…",
+"Nom d'utilisateur ou mot de passe incorrect.": "Jina la mtumiaji au nenosiri si sahihi.",
+"Bon retour, {u} !": "Karibu tena, {u}!",
+"Le nom d'utilisateur doit contenir de 3 à 30 caractères.": "Jina la mtumiaji liwe na herufi 3 hadi 30.",
+"Ce nom d'utilisateur existe déjà sur cet appareil.": "Jina hili la mtumiaji tayari lipo kwenye kifaa hiki.",
+"Compte créé. Vos données sont protégées.": "Akaunti imefunguliwa. Data yako imelindwa.",
+"Code de secours incorrect.": "Msimbo wa dharura si sahihi.",
+"Mot de passe modifié.": "Nenosiri limebadilishwa.",
+"Connexion": "Ingia",
+"Protégez vos loyers": "Linda kumbukumbu za kodi zako",
+"Se connecter": "Ingia",
+"Créer le compte": "Fungua akaunti",
+"Nouveau mot de passe": "Nenosiri jipya",
+"Mot de passe": "Nenosiri",
+"Plus tard": "Baadaye",
+"Annuler": "Tendua",
+"8 caractères minimum": "Angalau herufi 8",
+"un chiffre": "tarakimu moja",
+"un signe (* # @ ! …)": "alama moja (* # @ ! …)"
 },
 "relance": {
 "retard": "Habari {nom},\nKodi yako ya {logement} bado haijalipwa: {mois}.\nDeni lililobaki: {montant}.\nTafadhali lipa haraka iwezekanavyo au unipigie simu tuzungumze.\n{bailleur} {tel}",
@@ -833,7 +947,17 @@ window.LOCA_LANGUES = {
 "Ripoti: kinachotarajiwa, kilichopokelewa na gharama mwezi kwa mwezi, madeni kwa kila mpangaji. Chapisha au hamisha kwenda Excel (CSV).",
 "Data yako inabaki kwenye kifaa chako. Kwenye Mipangilio, gusa « Pakua nakala ya akiba » kila wiki na uweke faili mahali pengine.",
 "Ili kuhamia simu au kompyuta nyingine, sakinisha LocaSuivi na gusa « Rejesha » kwa faili hiyo.",
-"Unaweza pia kuomba namba ya siri (PIN) programu inapofunguliwa."
+"Akaunti yako inalinda data hii: bila nenosiri lako, hakuna anayeweza kuifungua kwenye kifaa hiki."
+]
+],
+[
+"Akaunti yako (jina la mtumiaji na nenosiri)",
+[
+"Baada ya skrini ya kwanza, LocaSuivi inakupendekeza kufungua akaunti yako: jina la mtumiaji (herufi 3 hadi 30) na nenosiri. Utayaandika kila unapofungua programu.",
+"Nenosiri liwe na angalau herufi 8, pamoja na angalau tarakimu moja na alama moja (* # @ ! …). Alama ndogo chini ya sehemu hiyo zinakuwa kijani kila sharti linapotimizwa.",
+"Kisha LocaSuivi inakupa msimbo wa dharura. Uandike na uuweke mahali salama: ndiyo njia pekee ya kurejesha data yako ukisahau nenosiri (kiungo « Umesahau nenosiri? »).",
+"Data yako imesimbwa kwenye kifaa. LocaSuivi hufungwa yenyewe baada ya dakika 5 bila kutumika; kitufe 🔒 Funga hufanya hivyo mara moja.",
+"Kwenye Mipangilio → Akaunti yangu: badilisha nenosiri, futa akaunti, au fungua akaunti nyingine (kwa mwenzako au wakala mwingine) kwenye kifaa hicho hicho."
 ]
 ],
 [
@@ -1161,7 +1285,54 @@ window.LOCA_LANGUES = {
 "Loyers à venir": "Lifuti oyo ezali koya",
 "Fins de bail": "Nsuka ya ba contrat",
 "Découverte": "Komeka",
-"Agence": "Agence"
+"Agence": "Agence",
+"Verrouiller": "Kanga",
+"Mon compte": "Konti na ngai",
+"Connecté : {u}": "Okɔti: {u}",
+"Verrouillage automatique après 5 minutes d'absence.": "Ekokanga yango moko sima ya miniti 5 ozali te.",
+"Changer le mot de passe": "Bongola liloba ya sekele",
+"Supprimer ce compte": "Longola konti oyo",
+"Créer un nouveau compte": "Fungola konti ya sika",
+"Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir LocaSuivi. Vos données sont chiffrées sur cet appareil.": "Fungola konti na nkombo ya mosaleli mpe liloba ya sekele: okosengela kokoma yango mpo na kofungola LocaSuivi. Bansango na yo ebombami na sekele na esaleli oyo.",
+"Créer mon compte": "Fungola konti na ngai",
+"Votre navigateur ne permet pas le chiffrement : ouvrez LocaSuivi en https ou installez l'application.": "Navigateur na yo endimaka sekele te: fungola LocaSuivi na https to tia programme.",
+"Le mot de passe doit contenir au moins 8 caractères.": "Liloba ya sekele esengeli kozala na balɛtrɛ 8 to koleka.",
+"Le mot de passe doit contenir au moins un chiffre.": "Mot de passe esengeli kozala na ata motango moko.",
+"Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !.": "Mot de passe esengeli kozala na ata elembo moko, lokola * # @ to !.",
+"Les deux mots de passe ne sont pas identiques.": "Maloba mibale ya sekele ekokani te.",
+"Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.": "Kolongola konti oyo mpe bansango na yango nyonso na esaleli oyo? Koma liloba ya sekele mpo na kondimisa.",
+"Nom d'utilisateur": "Nkombo ya mosaleli",
+"Mot de passe actuel": "Liloba ya sekele ya sikawa",
+"Code de secours": "Kode ya kozwa lisusu",
+"Confirmer le mot de passe": "Ndimisa liloba ya sekele",
+"Afficher": "Lakisa",
+"Mot de passe oublié ?": "Obosani liloba ya sekele?",
+"Retour": "Zonga",
+"Notez votre code de secours": "Koma kode na yo ya kozwa lisusu",
+"Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.": "Soki obosani liloba ya sekele, kode oyo ezali kaka nzela moko ya kozwa lisusu bansango na yo. Koma yango mpe bomba yango esika ya kobatelama.",
+"J'ai noté ce code dans un endroit sûr": "Nakomi kode oyo esika ya kobatelama",
+"Continuer": "Kokoba",
+"Bienvenue {u} dans l'application LocaSuivi !": "Boyei malamu {u} na programme LocaSuivi!",
+"Votre compte est prêt. Suivez vos loyers, vos locataires et vos paiements en toute tranquillité.": "Konti na yo ezali pene. Landa lifuti na yo, bafandi na yo mpe bafuti na yo na kimya.",
+"Patientez…": "Zela…",
+"Nom d'utilisateur ou mot de passe incorrect.": "Nkombo ya mosaleli to liloba ya sekele ezali malamu te.",
+"Bon retour, {u} !": "Bozongi malamu, {u}!",
+"Le nom d'utilisateur doit contenir de 3 à 30 caractères.": "Nkombo ya mosaleli esengeli kozala na balɛtrɛ 3 kino 30.",
+"Ce nom d'utilisateur existe déjà sur cet appareil.": "Nkombo oyo ya mosaleli ezali kala na esaleli oyo.",
+"Compte créé. Vos données sont protégées.": "Konti efungwami. Bansango na yo ebatelami.",
+"Code de secours incorrect.": "Kode ya kozwa lisusu ezali malamu te.",
+"Mot de passe modifié.": "Liloba ya sekele ebongwani.",
+"Connexion": "Kokɔta",
+"Protégez vos loyers": "Batela buku ya lifuti na yo",
+"Se connecter": "Kokɔta",
+"Créer le compte": "Fungola konti",
+"Nouveau mot de passe": "Liloba ya sekele ya sika",
+"Mot de passe": "Liloba ya sekele",
+"Plus tard": "Sima",
+"Annuler": "Zongisa",
+"8 caractères minimum": "Ata bilembo 8",
+"un chiffre": "motango moko",
+"un signe (* # @ ! …)": "elembo moko (* # @ ! …)"
 },
 "relance": {
 "retard": "Mbote {nom},\nLifuti ya ndako {logement} naino efutami te: {mois}.\nNyongo etikali: {montant}.\nNalingi ofuta noki to obenga ngai tosolola.\n{bailleur} {tel}",
@@ -1220,7 +1391,17 @@ window.LOCA_LANGUES = {
 "Ba rapport: oyo ezelami, oyo ezwami mpe mbongo ebimi sanza na sanza, banyongo ya mofandi na mofandi. Bimisa to tinda na Excel (CSV).",
 "Ba donnée na yo etikalaka na appareil na yo. Na Mibongiseli, finá « Kokita sauvegarde » poso nyonso mpe bomba fichier na esika mosusu.",
 "Mpo na kokende na telefone to ordinateur mosusu, tia LocaSuivi mpe finá « Kozongisa » na fichier yango.",
-"Okoki mpe kosenga code PIN ntango programme efungwami."
+"Konti na yo ebatelaka bansango oyo: soki liloba na yo ya sekele te, moto moko te akoki kofungola yango na esaleli oyo."
+]
+],
+[
+"Konti na yo (nkombo ya mosaleli mpe liloba ya sekele)",
+[
+"Sima ya etando ya liboso, LocaSuivi epesaka yo likanisi ya kofungola konti na yo: nkombo ya mosaleli (balɛtrɛ 3 kino 30) mpe liloba ya sekele. Okokoma yango mbala nyonso ofungoli programme.",
+"Liloba ya sekele esengeli kozala na balɛtrɛ 8 to koleka, na ata motango moko mpe elembo moko (* # @ ! …). Bilembo mike na nse ya esika yango ekokoma ya langi ya mai ya pondu soki mobeko moko na moko etosami.",
+"Sima LocaSuivi epesaka yo kode ya kozwa lisusu. Koma yango mpe bomba yango esika ya kobatelama: ezali kaka nzela moko ya kozwa lisusu bansango na yo soki obosani liloba ya sekele (« Obosani liloba ya sekele? »).",
+"Bansango na yo ebombami na sekele na esaleli. LocaSuivi ekangaka yango moko sima ya miniti 5 ozali te; bouton 🔒 Kanga esalaka yango mbala moko.",
+"Na Mibongiseli → Konti na ngai: bongola liloba ya sekele, longola konti, to fungola konti mosusu (mpo na moninga to agence mosusu) na esaleli moko."
 ]
 ],
 [
@@ -1311,7 +1492,16 @@ window.LOCA_LANGUES = {
 "Activer": "Kubulula",
 "Calendrier": "Kalandriye",
 "Guide": "Mukanda wa dilongesha",
-"Espèces": "Makuta mu tshianza"
+"Espèces": "Makuta mu tshianza",
+"Connexion": "Kubuela",
+"Se connecter": "Kubuela",
+"Mot de passe": "Dîyi dia musokoko",
+"Nom d'utilisateur": "Dina dia musadidi",
+"Verrouiller": "Kukanga",
+"Mon compte": "Kônte wanyi",
+"Annuler": "Kulekela",
+"Continuer": "Kutungunuka",
+"Retour": "Kupingana"
 },
 "relance": {
 "retard": "Moyo {nom},\nDifuta dia nzubu {logement} kadiena dikumbane: {mois}.\nDibanza didi dishale: {montant}.\nNdi nkulomba bua kufuta lukasa anyi umbikile bua tuyukile.\n{bailleur} {tel}",
@@ -1385,7 +1575,16 @@ window.LOCA_LANGUES = {
 "Activer": "Kuzibula",
 "Calendrier": "Kalandrie",
 "Guide": "Nkanda ya kulonga",
-"Espèces": "Mbongo na diboko"
+"Espèces": "Mbongo na diboko",
+"Connexion": "Kukota",
+"Se connecter": "Kukota",
+"Mot de passe": "Mpova ya kinsweki",
+"Nom d'utilisateur": "Zina ya musadi",
+"Verrouiller": "Kukanga",
+"Mon compte": "Konti na mono",
+"Annuler": "Kubikisa",
+"Continuer": "Kulanda",
+"Retour": "Kuvutuka"
 },
 "relance": {
 "retard": "Mbote {nom},\nMbongo ya nzo {logement} me futama ntete ve: {mois}.\nMfuka me bikala: {montant}.\nBeto ke lomba nge na kufuta nswalu to kubinga mono sambu na kutubila yo.\n{bailleur} {tel}",

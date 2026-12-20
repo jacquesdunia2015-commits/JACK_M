@@ -1,6 +1,6 @@
 // Service worker de LocaSuivi : rend l'application installable et utilisable HORS LIGNE.
 // Les données restent dans le navigateur (localStorage), jamais dans ce cache.
-const CACHE = "locasuivi-v1";
+const CACHE = "locasuivi-v2";
 const FICHIERS = ["./", "./index.html", "./app.js", "./langues.js", "./abonnement.js", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./logo-apsa.png", "./logo-embleme.png",
   "./guide/Guide-LocaSuivi-fr.pdf", "./guide/Guide-LocaSuivi-en.pdf", "./guide/Guide-LocaSuivi-sw.pdf", "./guide/Guide-LocaSuivi-ln.pdf"];
 self.addEventListener("install", e => {

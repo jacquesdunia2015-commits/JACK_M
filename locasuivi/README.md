@@ -2,7 +2,7 @@
 
 Application installable (PWA) pour les bailleurs et les agences en RDC : logements, locataires, baux,
 paiements (avances et paiements partiels), reçus, retards, calendrier de 60 jours, rapports, rappels
-WhatsApp ou SMS, sauvegarde, code PIN, abonnement avec code d'activation APSA.
+WhatsApp ou SMS, sauvegarde, comptes avec mot de passe, abonnement avec code d'activation APSA.
 
 - **Hors ligne** : tout marche sans internet après la première ouverture. Les données restent sur l'appareil
   (localStorage). Sauvegarde/restauration par fichier (Réglages → Sauvegarde), aussi pour changer d'appareil.
@@ -10,6 +10,10 @@ WhatsApp ou SMS, sauvegarde, code PIN, abonnement avec code d'activation APSA.
   Windows, Mac, Linux (Chrome ou Edge → icône d'installation dans la barre d'adresse).
 - **Langues** : français, English, Kiswahili, Lingála (complètes) ; Tshiluba et Kikongo (partielles, le reste en
   français). Les traductions africaines sont automatiques : à faire relire par des locuteurs natifs (marque ✎).
+- **Comptes (comme Kibo)** : nom d'utilisateur (3 à 30 caractères) et mot de passe d'au moins 8 caractères avec un
+  chiffre et un signe (* # @ ! …). Les données de chaque compte sont chiffrées sur l'appareil (AES-GCM, clé protégée par
+  PBKDF2 210 000 tours). Code de secours donné à la création (« Mot de passe oublié ? »). Verrouillage après 5 minutes
+  d'absence, bouton 🔒. Plusieurs comptes possibles sur un même appareil ; l'essai gratuit ne recommence pas.
 - **Rappels** : LocaSuivi prépare le message dans la langue du locataire ; il part par WhatsApp ou SMS **depuis le
   téléphone du bailleur**. Aucun SMS automatique (pas de Twilio ni d'Africa's Talking dans cette version).
 
@@ -54,8 +58,8 @@ Google demande sa facturation (Play Billing) ; le paiement Mobile Money + code r
 - `app/` : l'application (index.html, app.js, langues.js, abonnement.js, sw.js, manifeste, icônes, guides).
 - `outils/` : `langues.py` (génère langues.js depuis les fichiers de traduction), `guide.py` (guides Word + PDF,
   LibreOffice), `icone.py`, `extraire.js` (liste les textes à traduire).
-- `tests/` : `test.js` (29 vérifications : vues, 6 langues, calcul des loyers, reçu, rappel, abonnement, code signé,
-  installation) et `test-espace-apsa.js`. Lancer avec Node 22 et jsdom :
+- `tests/` : `test.js` (63 vérifications : vues, 6 langues, calcul des loyers, reçu, rappel, formulaires, comptes et
+  mots de passe, code de secours, chiffrement, abonnement, code signé, installation) et `test-espace-apsa.js`. Lancer avec Node 22 et jsdom :
   `npm i jsdom@24` dans un dossier à part, puis `NODE_PATH=<dossier>/node_modules node tests/test.js`.
 
 APSA — Actions pour la Promotion de la Santé en Afrique · Avenue Mulige n° 29, Kasika, Karisimbi, Goma ·

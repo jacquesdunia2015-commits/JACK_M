@@ -40,8 +40,38 @@ const fmtTotaux = o => Object.keys(o).length ? Object.entries(o).map(([d, v]) =>
 /* ---------------- Données ---------------- */
 const VIDE = () => ({ v: 1, reglages: { bailleur: "", tel: "", adresse: "", devise: "USD", jour: 5, theme: "", pin: "", licence: "", essaiDebut: "", jourVu: "" }, biens: [], locataires: [], baux: [], paiements: [], depenses: [], relances: [], journal: [] });
 let D = VIDE();
-function charger() { try { const x = JSON.parse(localStorage.getItem(CLE) || "null"); if (x && x.v) D = Object.assign(VIDE(), x, { reglages: Object.assign(VIDE().reglages, x.reglages || {}) }); } catch (e) { } }
-function sauver() { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { toast(T("Impossible d'enregistrer : la mémoire du navigateur est pleine. Faites une sauvegarde.")); } }
+const fusion = x => Object.assign(VIDE(), x, { reglages: Object.assign(VIDE().reglages, (x && x.reglages) || {}) });
+function charger() { try { const x = JSON.parse(localStorage.getItem(CLE) || "null"); if (x && x.v) D = fusion(x); } catch (e) { } }
+
+/* ---------------- Comptes (comme Kibo) ----------------
+   Nom d'utilisateur + mot de passe. Les données de chaque compte sont chiffrées (AES-GCM) sur l'appareil ;
+   la clé des données est protégée par le mot de passe (PBKDF2, 210 000 tours) et par un code de secours. */
+const CLE_COMPTES = "locasuivi.comptes", DPRE = "locasuivi.donnees-", CLE_ESSAI = "locasuivi.essai", IT = 210000;
+const CRY = !!(window.crypto && crypto.subtle && window.isSecureContext !== false);
+let ACCS = { list: [], last: "" }; try { ACCS = Object.assign(ACCS, JSON.parse(localStorage.getItem(CLE_COMPTES)) || {}); } catch (e) { }
+let ACC = null, DK = null, encQ = Promise.resolve();
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = u => { let r = ""; for (const x of new Uint8Array(u)) r += String.fromCharCode(x); return btoa(r); };
+const ub = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+async function kek(secret, salt, it) { const k = await crypto.subtle.importKey("raw", te.encode(secret), "PBKDF2", false, ["deriveKey"]); return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: it, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["wrapKey", "unwrapKey"]); }
+async function wrapK(dk, secret, it) { const sa = rnd(16), iv = rnd(12); const w = await crypto.subtle.wrapKey("raw", dk, await kek(secret, sa, it), { name: "AES-GCM", iv }); return { s: b64(sa), iv: b64(iv), w: b64(w) }; }
+async function unwrapK(o, secret, it) { return crypto.subtle.unwrapKey("raw", ub(o.w), await kek(secret, ub(o.s), it), { name: "AES-GCM", iv: ub(o.iv) }, { name: "AES-GCM" }, true, ["encrypt", "decrypt"]); }
+async function encS(txt) { const iv = rnd(12); const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, DK, te.encode(txt)); return { iv: b64(iv), ct: b64(ct) }; }
+async function decS(o) { return td.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub(o.iv) }, DK, ub(o.ct))); }
+const saveAccs = () => { try { localStorage.setItem(CLE_COMPTES, JSON.stringify(ACCS)); } catch (e) { } };
+const findAcc = u => ACCS.list.find(a => a.user.trim().toLowerCase() === String(u).trim().toLowerCase());
+const rcNorm = c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, "");
+const newRC = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return [...rnd(16)].map(x => A[x % 32]).join("").match(/.{4}/g).join("-"); };
+const verrouille = () => ACCS.list.length > 0 && !ACC;
+const essaiAppareil = () => { try { return localStorage.getItem(CLE_ESSAI) || ""; } catch (e) { return ""; } };
+function noterEssai() { const e = D.reglages.essaiDebut, v = essaiAppareil(); if (e && (!v || e < v)) try { localStorage.setItem(CLE_ESSAI, e); } catch (x) { } }
+function sauver() {
+  if (verrouille()) return;
+  noterEssai();
+  if (ACC && DK) { const id = ACC.id, txt = JSON.stringify(D); encQ = encQ.then(async () => { const o = await encS(txt); if (ACC && ACC.id === id) localStorage.setItem(DPRE + id, JSON.stringify(o)); }).catch(() => toast(T("Impossible d'enregistrer : la mémoire du navigateur est pleine. Faites une sauvegarde."))); }
+  else if (!ACCS.list.length) { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { toast(T("Impossible d'enregistrer : la mémoire du navigateur est pleine. Faites une sauvegarde.")); } }
+}
 function noter(action) { D.journal.unshift({ quand: maintenant(), action }); if (D.journal.length > 500) D.journal.length = 500; }
 const bien = id => D.biens.find(x => x.id === id), locat = id => D.locataires.find(x => x.id === id), bail = id => D.baux.find(x => x.id === id);
 const bauxActifs = () => D.baux.filter(b => !b.clos);
@@ -113,7 +143,7 @@ async function verifierLicence() {
   rendre();
 }
 function etatAbo() {
-  const j = jourFiable(), finEssai = plusJours(D.reglages.essaiDebut || j, ABO.essaiJours - 1);
+  const j = jourFiable(), deb = [D.reglages.essaiDebut, essaiAppareil()].filter(Boolean).sort()[0] || j, finEssai = plusJours(deb, ABO.essaiJours - 1);
   const licOk = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.bailleur) && LIC.d >= j;
   const graceLic = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.bailleur) && LIC.d < j && ecart(LIC.d, j) <= ABO.graceJours;
   const r = { jour: j, finEssai, essai: j <= finEssai, nb: D.biens.length };
@@ -172,6 +202,8 @@ function rendreMenu() {
 function rendre() {
   if (!$("#vue")) return;
   rendreMenu();
+  $("#btnVerrou").hidden = !ACC; $("#txtVerrou").textContent = T("Verrouiller");
+  if (verrouille()) { $("#vue").innerHTML = ""; return; }
   if (!D.reglages.bailleur) return vueBienvenue();
   const f = { tableau: vueTableau, paiements: vuePaiements, baux: vueBaux, biens: vueBiens, locataires: vueLocataires, calendrier: vueCalendrier, rapports: vueRapports, reglages: vueReglages, aide: vueAide, bail: vueBail, recu: vueRecu, abonnement: () => { vue = "tableau"; vueTableau(); ouvrirAbonnement(); } }[vue] || vueTableau;
   f();
@@ -194,13 +226,14 @@ function vueBienvenue() {
   $("#fBienvenue").addEventListener("submit", e => {
     e.preventDefault(); const f = new FormData(e.target), n = String(f.get("bailleur") || "").trim(); if (!n) return;
     Object.assign(D.reglages, { bailleur: n, tel: String(f.get("tel") || "").trim(), devise: f.get("devise") || "USD" });
-    if (!D.reglages.essaiDebut) D.reglages.essaiDebut = aujourdhui();
-    noter("Compte créé"); sauver(); location.hash = "#/tableau"; rendre();
+    if (!D.reglages.essaiDebut) D.reglages.essaiDebut = essaiAppareil() || aujourdhui();
+    noter("Bailleur enregistré"); sauver(); location.hash = "#/tableau"; rendre();
+    if (CRY && !ACC) setTimeout(() => openLk("create", { intro: true }), 60);
   });
 }
 function chargerDemo() {
   const j = aujourdhui(), d = new Date(), m = k => { const x = new Date(d.getFullYear(), d.getMonth() + k, 1); return iso(x); };
-  D = VIDE(); Object.assign(D.reglages, { bailleur: "Exemple — Maison Kalinda", tel: "+243 810 000 000", devise: "USD", essaiDebut: j });
+  D = VIDE(); Object.assign(D.reglages, { bailleur: "Exemple — Maison Kalinda", tel: "+243 810 000 000", devise: "USD", essaiDebut: essaiAppareil() || j });
   const b = [["Appartement A1", "Av. Mulige 12, Karisimbi, Goma", 150], ["Appartement A2", "Av. Mulige 12, Karisimbi, Goma", 150], ["Maison Himbi", "Q. Himbi, Goma", 300], ["Studio Katindo", "Q. Katindo, Goma", 80]].map(([nom, adresse, loyer]) => ({ id: uid(), nom, adresse, type: "Appartement", loyer, devise: "USD", notes: "" }));
   const l = [["Amani Bahati", "+243 820 000 001", "sw"], ["Jeanne Mbuyi", "+243 820 000 002", "lua"], ["Patrick Lukusa", "+243 820 000 003", "fr"]].map(([nom, tel, langue]) => ({ id: uid(), nom, tel, langue, piece: "", profession: "", garant: "", garantTel: "", listeNoire: false, notes: "" }));
   D.biens = b; D.locataires = l;
@@ -549,15 +582,19 @@ function vueReglages() {
    <p>${a.type === "essai" ? T("Essai gratuit complet jusqu'au {d}.", { d: fmtD(a.fin) }) : a.type === "abonne" ? T("Formule {f} jusqu'au {d} ({n} logements).", { f: esc(a.formule || ""), d: fmtD(a.fin), n: a.limite }) : T("Formule gratuite {f} : {n} logements au plus.", { f: T(ABO.gratuit.nom), n: ABO.gratuit.logements })}</p>
    <p class="muted">${T("Vous suivez {n} logement(s).", { n: D.biens.length })}</p>
    <button class="pri" data-act="abonnement">${T("S'abonner ou entrer un code")}</button></div>
-  <div class="card"><h3>🔒 ${T("Code PIN")}</h3><p class="muted">${T("Demander un code à l'ouverture de LocaSuivi sur cet appareil.")}</p>
-   <div class="bar"><button data-act="pin">${r.pin ? T("Changer le code") : T("Choisir un code")}</button>${r.pin ? `<button class="dan" data-act="pinRetirer">${T("Retirer le code")}</button>` : ""}</div></div>
+  <div class="card"><h3>🔒 ${T("Mon compte")}</h3>
+   ${ACC ? `<p><b>${esc(T("Connecté : {u}", { u: ACC.user }))}</b></p><p class="muted">${T("Verrouillage automatique après 5 minutes d'absence.")}</p>
+   <div class="bar"><button data-act="verrouiller">${T("Verrouiller")}</button><button data-act="motDePasse">${T("Changer le mot de passe")}</button><button class="dan" data-act="supprimerCompte">${T("Supprimer ce compte")}</button></div>
+   <div class="bar" style="margin-top:8px"><button class="sm" data-act="autreCompte">${T("Créer un nouveau compte")}</button></div>`
+   : CRY ? `<p class="muted">${T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir LocaSuivi. Vos données sont chiffrées sur cet appareil.")}</p><button class="pri" data-act="creerCompte">${T("Créer mon compte")}</button>`
+   : `<p class="muted">${T("Votre navigateur ne permet pas le chiffrement : ouvrez LocaSuivi en https ou installez l'application.")}</p>`}</div>
   <div class="card"><h3>💾 ${T("Sauvegarde")}</h3><p class="muted">${T("Vos données sont seulement sur cet appareil. Faites une sauvegarde chaque semaine et gardez le fichier ailleurs (WhatsApp à vous-même, clé USB, Google Drive). Le fichier sert aussi à passer sur un autre téléphone ou ordinateur.")}</p>
    <div class="bar"><button class="pri" data-act="sauvegarder">⬇ ${T("Télécharger une sauvegarde")}</button><label class="btn" style="margin:0;color:var(--ink)">⬆ ${T("Restaurer")}<input type="file" id="fichierRest" accept=".json,application/json" hidden></label></div>
    ${r.derniereSauvegarde ? `<p class="muted">${T("Dernière sauvegarde : {d}", { d: esc(r.derniereSauvegarde) })}</p>` : ""}</div>
   <div class="card"><h3>📲 ${T("Installer sur un autre appareil")}</h3>${aideInstall()}</div>
   <div class="card"><h3>${T("À propos")}</h3><img src="logo-apsa.png" alt="APSA" style="height:54px;width:auto;background:#fff;border-radius:8px;padding:4px"><p>${T("LocaSuivi est une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique.")}</p><p class="muted">${esc(ABO.adresse)}<br>WhatsApp : ${esc(ABO.telephone)} · ${esc(ABO.email)}<br><a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a></p>
    <details><summary>${T("Journal des actions")}</summary><div class="tw" style="max-height:260px;overflow:auto"><table><tbody>${D.journal.slice(0, 100).map(x => `<tr><td class="muted" style="white-space:nowrap">${esc(x.quand)}</td><td>${esc(x.action)}</td></tr>`).join("")}</tbody></table></div></details>
-   <div class="bar" style="margin-top:10px"><button class="sm dan" data-act="toutEffacer">${T("Tout effacer sur cet appareil")}</button></div></div>
+   ${ACC ? "" : `<div class="bar" style="margin-top:10px"><button class="sm dan" data-act="toutEffacer">${T("Tout effacer sur cet appareil")}</button></div>`}</div>
   </div>`);
   $("#fReg").addEventListener("submit", e => {
     e.preventDefault(); const f = new FormData(e.target), n = String(f.get("bailleur")).trim(); if (!n) return;
@@ -569,26 +606,11 @@ function vueReglages() {
     const f = e.target.files[0]; if (!f) return;
     try { const x = JSON.parse(await f.text()); if (!x || x.v !== 1 || !Array.isArray(x.baux)) throw 0;
       if (!confirm(T("Remplacer les données de cet appareil par celles de la sauvegarde du {d} ?", { d: x.sauvegardeLe || "?" }))) return;
-      const essai = D.reglages.essaiDebut; D = Object.assign(VIDE(), x, { reglages: Object.assign(VIDE().reglages, x.reglages || {}) });
+      const essai = D.reglages.essaiDebut; D = fusion(x);
       if (essai && (!D.reglages.essaiDebut || essai < D.reglages.essaiDebut)) D.reglages.essaiDebut = essai;
       noter("Sauvegarde restaurée"); sauver(); licVue = null; verifierLicence(); toast(T("Sauvegarde restaurée.")); rendre();
     } catch (er) { toast(T("Ce fichier n'est pas une sauvegarde LocaSuivi.")); }
   });
-}
-async function hacher(t) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("locasuivi:" + t)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""); }
-function formPin() {
-  ouvrir(`<h3>🔒 ${T("Code PIN")}</h3>${champ("p1", "Nouveau code (4 à 8 chiffres)", "", 'type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password"')}${champ("p2", "Répétez le code", "", 'type="password" inputmode="numeric" required autocomplete="new-password"')}<p class="muted">${T("Si vous oubliez le code, il faudra tout effacer et restaurer une sauvegarde.")}</p>${pied()}`, f => {
-    const a = String(f.get("p1")), b = String(f.get("p2"));
-    if (!/^\d{4,8}$/.test(a)) { erreur(T("Le code doit avoir 4 à 8 chiffres.")); return false; }
-    if (a !== b) { erreur(T("Les deux codes sont différents.")); return false; }
-    hacher(a).then(h => { D.reglages.pin = h; sauver(); toast(T("Code enregistré.")); rendre(); }); return undefined;
-  });
-}
-function ecranPin() {
-  const e = document.createElement("div"); e.className = "ecran-pin";
-  e.innerHTML = `<div class="card"><img src="logo-apsa.png" alt="APSA" style="height:50px;width:auto;background:#fff;border-radius:8px;padding:4px"><h2>LocaSuivi</h2><form><label><span>${T("Code PIN")}</span><input type="password" inputmode="numeric" autocomplete="current-password" required></label><p class="err" hidden></p><button class="pri" type="submit">${T("Ouvrir")}</button></form></div>`;
-  document.body.appendChild(e); const i = $("input", e); i.focus();
-  $("form", e).addEventListener("submit", async ev => { ev.preventDefault(); if (await hacher(i.value) === D.reglages.pin) e.remove(); else { const z = $(".err", e); z.textContent = T("Code incorrect."); z.hidden = false; i.value = ""; } });
 }
 function appliquerTheme() { if (D.reglages.theme) document.documentElement.dataset.theme = D.reglages.theme; else delete document.documentElement.dataset.theme; }
 
@@ -656,8 +678,8 @@ document.addEventListener("click", e => {
     nouveauLocataire: () => formLocataire(), modifierLocataire: () => formLocataire(locat(id)),
     nouveauBail: () => formBail(null, t.dataset.bien), modifierBail: () => formBail(bail(id)),
     nouveauPaiement: () => formPaiement(null, id), modifierPaiement: () => formPaiement(D.paiements.find(x => x.id === id)),
-    nouvelleDepense: formDepense, relancer: () => relancer(bail(id)), pin: formPin,
-    pinRetirer: () => { if (confirm(T("Retirer le code PIN ?"))) { D.reglages.pin = ""; sauver(); rendre(); } },
+    nouvelleDepense: formDepense, relancer: () => relancer(bail(id)),
+    verrouiller: () => verrouillerMaintenant(), motDePasse: () => openLk("change"), supprimerCompte: () => openLk("del"), creerCompte: () => openLk("create"), autreCompte: () => openLk("create"),
     supprimerBien: () => { if (D.baux.some(b => b.bienId === id)) return erreur(T("Ce logement a des baux : supprimez-les d'abord.")); if (confirm(T("Supprimer ce logement ?"))) { D.biens = D.biens.filter(x => x.id !== id); noter("Logement supprimé"); sauver(); fermer(); rendre(); } },
     supprimerLocataire: () => { if (D.baux.some(b => b.locId === id)) return erreur(T("Ce locataire a des baux : supprimez-les d'abord.")); if (confirm(T("Supprimer ce locataire ?"))) { D.locataires = D.locataires.filter(x => x.id !== id); noter("Locataire supprimé"); sauver(); fermer(); rendre(); } },
     supprimerBail: () => { const n = D.paiements.filter(p => p.bailId === id).length; if (confirm(n ? T("Supprimer ce bail et ses {n} paiement(s) ? Pour garder l'historique, utilisez plutôt « Terminer le bail ».", { n }) : T("Supprimer ce bail ?"))) { D.baux = D.baux.filter(x => x.id !== id); D.paiements = D.paiements.filter(p => p.bailId !== id); noter("Bail supprimé"); sauver(); fermer(); location.hash = "#/baux"; } },
@@ -696,14 +718,90 @@ const estInstallee = () => matchMedia("(display-mode: standalone)").matches || n
 if (!estInstallee() && /iphone|ipad|ipod|macintosh/i.test(navigator.userAgent) && "ontouchend" in document) $("#btnInstaller").hidden = false;
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => { });
 
+/* --- Écrans des comptes (mêmes écrans que Kibo) --- */
+let LKM = "login", LKO = {};
+const LKF = ["lkUL", "lkOL", "lkRL", "lkWL", "lkCL"];
+const PWR = { n: w => [...w].length >= 8, d: w => /\p{Nd}/u.test(w), s: w => /[^\p{L}\p{N}\s]/u.test(w) };
+function pwHint() { const w = $("#lkW").value; $$("#lkHint i").forEach(i => { i.textContent = T({ n: "8 caractères minimum", d: "un chiffre", s: "un signe (* # @ ! …)" }[i.dataset.r]); i.classList.toggle("ok", PWR[i.dataset.r](w)); }); }
+function pwOk() { const w = $("#lkW").value; if (!PWR.n(w)) return T("Le mot de passe doit contenir au moins 8 caractères."); if (!PWR.d(w)) return T("Le mot de passe doit contenir au moins un chiffre."); if (!PWR.s(w)) return T("Le mot de passe doit contenir au moins un signe, par exemple * # @ ou !."); if (w !== $("#lkC").value) return T("Les deux mots de passe ne sont pas identiques."); return ""; }
+function openLk(m, o = {}) {
+  LKM = m; LKO = o; const Dl = $("#lock");
+  $("#lkE").textContent = ""; ["#lkU", "#lkO", "#lkR", "#lkW", "#lkC"].forEach(k => $(k).value = ""); $("#lkS").checked = false; ["#lkO", "#lkW", "#lkC"].forEach(k => $(k).type = "password");
+  const show = { login: ["lkUL", "lkWL"], create: ["lkUL", "lkWL", "lkCL"], forgot: ["lkUL", "lkRL", "lkWL", "lkCL"], change: ["lkOL", "lkWL", "lkCL"], del: ["lkOL"] }[m];
+  LKF.forEach(k => $("#" + k).hidden = !show.includes(k));
+  $("#lkH").textContent = T({ login: "Connexion", create: o.intro ? "Protégez vos loyers" : "Créer un nouveau compte", forgot: "Mot de passe oublié ?", change: "Changer le mot de passe", del: "Supprimer ce compte" }[m]);
+  $("#lkP").textContent = m === "create" ? T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir LocaSuivi. Vos données sont chiffrées sur cet appareil.") : m === "del" ? T("Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.") : "";
+  $("#lkUT").textContent = T("Nom d'utilisateur"); $("#lkOT").textContent = T("Mot de passe actuel"); $("#lkRT").textContent = T("Code de secours"); $("#lkCT").textContent = T("Confirmer le mot de passe"); $("#lkST").textContent = T("Afficher");
+  $("#lkWT").textContent = T(m === "login" || m === "create" ? "Mot de passe" : "Nouveau mot de passe");
+  $("#lkW").autocomplete = m === "login" ? "current-password" : "new-password"; $("#lkHint").hidden = m === "login" || m === "del"; pwHint();
+  $("#lkGo").textContent = T({ login: "Se connecter", create: "Créer le compte", forgot: "Changer le mot de passe", change: "Changer le mot de passe", del: "Supprimer ce compte" }[m]);
+  $("#lkGo").classList.toggle("dan", m === "del");
+  const bloque = verrouille();
+  $("#lkX").hidden = bloque; $("#lkX").textContent = T(o.intro || m === "create" ? "Plus tard" : "Annuler");
+  $("#lkForgot").textContent = T("Mot de passe oublié ?"); $("#lkNew").textContent = T("Créer un nouveau compte"); $("#lkBack").textContent = T("Retour");
+  $("#lkForgot").hidden = m !== "login"; $("#lkNew").hidden = m !== "login"; $("#lkBack").hidden = !(bloque && m !== "login");
+  Dl.classList.toggle("full", bloque);
+  if (m === "login" || m === "forgot") { const a = ACCS.list.find(x => x.id === ACCS.last) || ACCS.list[0]; if (a) $("#lkU").value = a.user; }
+  if (!CRY) $("#lkE").textContent = T("Votre navigateur ne permet pas le chiffrement : ouvrez LocaSuivi en https ou installez l'application.");
+  if (dlg.open) fermer();
+  if (!Dl.open) Dl.showModal();
+  setTimeout(() => { const f = [...Dl.querySelectorAll("label:not([hidden]) input:not([type=checkbox])")].find(i => !i.value); (f || $("#lkGo")).focus(); }, 30);
+}
+$("#lock").addEventListener("cancel", e => { if (verrouille()) e.preventDefault(); });
+$("#lkX").addEventListener("click", () => $("#lock").close());
+$("#lkForgot").addEventListener("click", () => openLk("forgot")); $("#lkNew").addEventListener("click", () => openLk("create")); $("#lkBack").addEventListener("click", () => openLk("login"));
+$("#lkS").addEventListener("change", e => ["#lkO", "#lkW", "#lkC"].forEach(k => $(k).type = e.target.checked ? "text" : "password"));
+$("#lkW").addEventListener("input", pwHint);
+async function entrer(a) {
+  ACC = a; const raw = localStorage.getItem(DPRE + a.id);
+  D = raw ? fusion(JSON.parse(await decS(JSON.parse(raw)))) : VIDE();
+  if (D.reglages.bailleur && !D.reglages.essaiDebut) D.reglages.essaiDebut = essaiAppareil() || aujourdhui();
+  ACCS.last = a.id; saveAccs(); demarrerDonnees(); licVue = null; rendre(); verifierLicence();
+}
+function montrerCode(rc) { return new Promise(res => { const Dl = $("#codeD");
+  $("#cdH").textContent = T("Notez votre code de secours"); $("#cdP").textContent = T("Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.");
+  $("#cdV").textContent = rc; $("#cdCopy").textContent = T("Copier"); $("#cdOkT").textContent = T("J'ai noté ce code dans un endroit sûr"); $("#cdGo").textContent = T("Continuer");
+  $("#cdOk").checked = false; $("#cdGo").disabled = true; Dl.showModal(); $("#cdGo").onclick = () => { Dl.close(); res(); }; }); }
+$("#codeD").addEventListener("cancel", e => e.preventDefault());
+$("#cdOk").addEventListener("change", e => $("#cdGo").disabled = !e.target.checked);
+$("#cdCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#cdV").textContent); $("#cdCopy").textContent = T("Copié."); } catch (e) { } });
+function direBonjour(u) { return new Promise(res => { const Dl = $("#hiD");
+  $("#hiT").innerHTML = esc(T("Bienvenue {u} dans l'application LocaSuivi !", { u: "\u0001" })).replace("\u0001", "<b>" + esc(u) + "</b>");
+  $("#hiP").textContent = T("Votre compte est prêt. Suivez vos loyers, vos locataires et vos paiements en toute tranquillité.");
+  $("#hiGo").textContent = T("Commencer"); Dl.showModal(); const fini = () => { Dl.close(); res(); }; $("#hiGo").onclick = fini; Dl.oncancel = e => { e.preventDefault(); fini(); }; }); }
+$("#lkF").addEventListener("submit", async e => {
+  e.preventDefault(); if (!CRY) return; const E = $("#lkE"), G = $("#lkGo"), lab = G.textContent; E.textContent = ""; G.disabled = true; G.textContent = T("Patientez…");
+  try {
+    if (LKM === "login") { const a = findAcc($("#lkU").value); let dk = null; if (a) { try { dk = await unwrapK(a.p, $("#lkW").value, a.it); } catch (x) { } }
+      if (!dk) { E.textContent = T("Nom d'utilisateur ou mot de passe incorrect."); return; } DK = dk; $("#lock").close(); await entrer(a); toast(T("Bon retour, {u} !", { u: a.user })); }
+    else if (LKM === "create") { const u = $("#lkU").value.trim(); if ([...u].length < 3 || [...u].length > 30) { E.textContent = T("Le nom d'utilisateur doit contenir de 3 à 30 caractères."); return; }
+      if (findAcc(u)) { E.textContent = T("Ce nom d'utilisateur existe déjà sur cet appareil."); return; } const er = pwOk(); if (er) { E.textContent = er; return; }
+      const migrer = !ACC && !ACCS.list.length, dk = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]), rc = newRC();
+      const a = { id: uid(), user: u, it: IT, p: await wrapK(dk, $("#lkW").value, IT), r: await wrapK(dk, rcNorm(rc), IT), cree: maintenant() };
+      ACCS.list.push(a); ACCS.last = a.id; saveAccs(); $("#lock").close(); DK = dk; ACC = a;
+      if (!migrer) { D = VIDE(); location.hash = "#/tableau"; }
+      noter("Compte créé : " + u); sauver(); await encQ; if (migrer) { try { localStorage.removeItem(CLE); } catch (x) { } }
+      rendre(); await montrerCode(rc); await direBonjour(u); toast(T("Compte créé. Vos données sont protégées.")); }
+    else if (LKM === "forgot") { const a = findAcc($("#lkU").value); let dk = null; if (a) { try { dk = await unwrapK(a.r, rcNorm($("#lkR").value), a.it); } catch (x) { } }
+      if (!dk) { E.textContent = T("Code de secours incorrect."); return; } const er = pwOk(); if (er) { E.textContent = er; return; }
+      a.p = await wrapK(dk, $("#lkW").value, a.it); saveAccs(); DK = dk; $("#lock").close(); await entrer(a); toast(T("Mot de passe modifié.")); }
+    else if (LKM === "change") { let ok = false; try { await unwrapK(ACC.p, $("#lkO").value, ACC.it); ok = true; } catch (x) { }
+      if (!ok) { E.textContent = T("Nom d'utilisateur ou mot de passe incorrect."); return; } const er = pwOk(); if (er) { E.textContent = er; return; }
+      ACC.p = await wrapK(DK, $("#lkW").value, ACC.it); saveAccs(); $("#lock").close(); toast(T("Mot de passe modifié.")); }
+    else if (LKM === "del") { let ok = false; try { await unwrapK(ACC.p, $("#lkO").value, ACC.it); ok = true; } catch (x) { }
+      if (!ok) { E.textContent = T("Nom d'utilisateur ou mot de passe incorrect."); return; }
+      try { localStorage.removeItem(DPRE + ACC.id); } catch (x) { } ACCS.list = ACCS.list.filter(x => x.id !== ACC.id); if (ACCS.last === ACC.id) ACCS.last = ""; saveAccs(); location.reload(); }
+  } catch (x) { E.textContent = String(x && x.message || x); } finally { G.disabled = false; if (G.textContent === T("Patientez…")) G.textContent = lab; }
+});
+const verrouillerMaintenant = () => { if (ACC) location.reload(); };
+$("#btnVerrou").addEventListener("click", verrouillerMaintenant);
+let cacheA = 0; document.addEventListener("visibilitychange", () => { if (document.hidden) cacheA = Date.now(); else if (ACC && cacheA && Date.now() - cacheA > 5 * 60e3) verrouillerMaintenant(); });
+
 /* --- Démarrage --- */
-charger();
-if (D.reglages.bailleur && !D.reglages.essaiDebut) D.reglages.essaiDebut = aujourdhui();
-const jv = jourFiable(); if (D.reglages.jourVu < jv) { D.reglages.jourVu = jv; sauver(); }
-appliquerTheme();
+function demarrerDonnees() { const jv = jourFiable(); if (D.reglages.jourVu < jv) { D.reglages.jourVu = jv; sauver(); } appliquerTheme(); }
+if (!ACCS.list.length) { charger(); if (D.reglages.bailleur && !D.reglages.essaiDebut) D.reglages.essaiDebut = essaiAppareil() || aujourdhui(); demarrerDonnees(); }
 window.addEventListener("hashchange", route);
 route();
-verifierLicence();
-if (D.reglages.pin) ecranPin();
-window.LocaSuivi = { calculBail, etatAbo, lireCode, moisCouverts, get D() { return D; }, set D(x) { D = x; }, T };
+if (ACCS.list.length) openLk("login"); else verifierLicence();
+window.LocaSuivi = { calculBail, etatAbo, lireCode, moisCouverts, get D() { return D; }, set D(x) { D = x; }, T, get compte() { return ACC; }, attendre: () => encQ };
 })();

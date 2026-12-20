@@ -91,6 +91,16 @@ dialog form{padding:16px;display:block}
 footer.credit{max-width:1180px;margin:0 auto;padding:10px max(3vw,12px) 30px;color:var(--mute);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 footer.credit img{height:28px;width:auto;background:#fff;border-radius:6px;padding:2px 4px}
 .ecran-pin{position:fixed;inset:0;background:var(--bg);z-index:60;display:grid;place-items:center;padding:20px}
+dialog.lk{width:min(440px,94vw)}
+dialog.lk.full::backdrop{background:var(--bg)}
+.lk-brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;margin-bottom:6px}.lk-brand img{border-radius:10px}
+.lk-err{color:var(--rouge);min-height:1.3em;margin:0 0 8px;font-weight:700;font-size:15px}
+.lk-show{display:flex!important;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.lk-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+button.lien{background:none;border:0;color:var(--pri);padding:6px 0;min-height:36px;font-weight:600;text-decoration:underline;cursor:pointer}
+.lk-hint{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:6px}.lk-hint i{font-style:normal}.lk-hint i::before{content:"○ "}.lk-hint i.ok{color:var(--vert)}.lk-hint i.ok::before{content:"✓ "}
+.code-secours{display:block;font:700 20px ui-monospace,Consolas,monospace;letter-spacing:1px;background:var(--soft);border-radius:10px;padding:12px;text-align:center;margin:10px 0;word-break:break-all}
+.hi-in{text-align:center}.hi-in h2{font-size:24px}
 .ecran-pin .card{width:min(380px,100%);text-align:center}
 .recu{max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
 .recu h2{margin:0}
@@ -109,6 +119,7 @@ footer.credit img{height:28px;width:auto;background:#fff;border-radius:6px;paddi
   <div class="logo"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></div>
   <div class="titre"><b>LocaSuivi</b><small id="sousTitre">Suivi des loyers</small></div>
   <div class="outils">
+   <button type="button" id="btnVerrou" hidden title="Verrouiller">🔒 <span id="txtVerrou">Verrouiller</span></button>
    <button type="button" id="btnInstaller" hidden>⬇ <span id="txtInstaller">Installer</span></button>
    <select id="choixLangue" aria-label="Langue"></select>
   </div>
@@ -117,6 +128,21 @@ footer.credit img{height:28px;width:auto;background:#fff;border-radius:6px;paddi
 </header>
 <main id="vue" tabindex="-1"></main>
 <footer class="credit noprint" id="credit"></footer>
+<dialog id="lock" class="lk"><form method="dialog" id="lkF" novalidate style="padding:18px">
+ <div class="lk-brand"><img src="icone-192.png" width="40" height="40" alt="">LocaSuivi</div>
+ <h2 id="lkH" style="margin:6px 0"></h2><p class="muted" id="lkP"></p>
+ <label id="lkUL"><span id="lkUT">Nom d'utilisateur</span><input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
+ <label id="lkOL"><span id="lkOT">Mot de passe actuel</span><input id="lkO" type="password" autocomplete="current-password"></label>
+ <label id="lkRL"><span id="lkRT">Code de secours</span><input id="lkR" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+ <label id="lkWL"><span id="lkWT">Mot de passe</span><input id="lkW" type="password" autocomplete="current-password"><small class="lk-hint" id="lkHint"><i data-r="n"></i><i data-r="d"></i><i data-r="s"></i></small></label>
+ <label id="lkCL"><span id="lkCT">Confirmer le mot de passe</span><input id="lkC" type="password" autocomplete="new-password"></label>
+ <label class="lk-show"><input type="checkbox" id="lkS"> <span id="lkST">Afficher</span></label>
+ <p class="lk-err" id="lkE" role="alert"></p>
+ <div class="bar"><button id="lkGo" type="submit" class="pri"></button><button type="button" id="lkX"></button></div>
+ <div class="lk-links"><button type="button" class="lien" id="lkForgot"></button><button type="button" class="lien" id="lkNew"></button><button type="button" class="lien" id="lkBack"></button></div>
+</form></dialog>
+<dialog id="codeD" class="lk"><div style="padding:18px"><h2 id="cdH"></h2><p id="cdP"></p><output class="code-secours" id="cdV"></output><div class="bar"><button type="button" id="cdCopy"></button></div><label class="lk-show" style="margin-top:10px"><input type="checkbox" id="cdOk"> <span id="cdOkT"></span></label><div class="bar" style="margin-top:8px"><button type="button" id="cdGo" class="pri" disabled></button></div></div></dialog>
+<dialog id="hiD" class="lk"><div class="hi-in" style="padding:22px"><img src="icone-192.png" alt="" width="64" height="64" style="border-radius:14px"><h2 id="hiT"></h2><p id="hiP"></p><div class="bar" style="justify-content:center"><button type="button" id="hiGo" class="pri"></button></div></div></dialog>
 <dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
 <script src="abonnement.js"></script>
 <script src="langues.js"></script>

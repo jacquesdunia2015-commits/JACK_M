@@ -17,6 +17,8 @@ for k, (nom, loc, rel) in META.items():
         else:
             for l in open(f"{k}.txt", encoding="utf8").read().strip().split("\n"):
                 i, s = l.split("|", 1); t[fr[int(i)]] = s
+        nv = json.load(open("nouveaux.json", encoding="utf8")).get(k, {})
+        t.update(nv)
         for a, b in t.items():
             if ph(a) != ph(b): print("PLACEHOLDER", k, repr(a), repr(b)); sys.exit(1)
         L["t"] = t
