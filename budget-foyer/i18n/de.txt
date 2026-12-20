@@ -625,7 +625,7 @@
 624|Senden Sie den Abo-Betrag an eine dieser Nummern, mit Ihrem Namen als Verwendungszweck.
 625|Senden Sie dann den Zahlungsnachweis per WhatsApp an APSA. APSA antwortet mit einem Aktivierungscode, den Sie unten einfügen.
 626|Nachweis per WhatsApp senden
-627|Bald verfügbar: Visa- und Mastercard-Karten, PayPal.
+627|Weitere Zahlungsarten (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal und andere) folgen später. Die Abonnenten werden durch eine Mitteilung informiert.
 628|Betrag: {p} pro Monat
 629|Kontoname: {n}
 630|Nummer kopieren

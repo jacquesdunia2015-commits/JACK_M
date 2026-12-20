@@ -625,7 +625,7 @@
 624|Invia l'importo dell'abbonamento a uno di questi numeri, con il tuo nome come causale.
 625|Poi invia la prova del pagamento ad APSA su WhatsApp. APSA risponde con un codice di attivazione da incollare qui sotto.
 626|Invia la prova su WhatsApp
-627|Presto disponibili: carte Visa e Mastercard, PayPal.
+627|Gli altri metodi di pagamento (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal e altri) saranno disponibili più avanti. Un comunicato informerà gli abbonati.
 628|Importo: {p} al mese
 629|Nome del conto: {n}
 630|Copia il numero

@@ -625,7 +625,7 @@
 624|Stuur het abonnementsbedrag naar een van deze nummers, met uw naam als omschrijving.
 625|Stuur daarna het betaalbewijs naar APSA via WhatsApp. APSA antwoordt met een activeringscode om hieronder te plakken.
 626|Bewijs sturen via WhatsApp
-627|Binnenkort beschikbaar: Visa- en Mastercard-kaarten, PayPal.
+627|Andere betaalmiddelen (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal en andere) komen later beschikbaar. Abonnees worden met een bericht op de hoogte gebracht.
 628|Bedrag: {p} per maand
 629|Naam van de rekening: {n}
 630|Nummer kopiëren

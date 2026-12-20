@@ -625,7 +625,7 @@
 624|Neldu kaalis abonmaa oo e limoore e ndee limooje, winndu innde maa ko sabaabu.
 625|Caggal ɗuum neldu APSA seedantaagal yoɓre e WhatsApp. APSA jaabotoo-maa kod uddital ngo ɓaccata les ɗoo.
 626|Neldu seedantaagal e WhatsApp
-627|Ina wara ko ɓooyaani: karte Visa e Mastercard, PayPal.
+627|Mbaydiiji yoɓre goɗɗe (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal e goɗɗe) ndañoyte caggal. Jeyɓe abonmaa kabaraynte e kabaaru.
 628|Foti kaalis: {p} e lewru
 629|Innde konte: {n}
 630|Natto limoore

@@ -625,7 +625,7 @@
 624|Wyślij kwotę subskrypcji na jeden z tych numerów, z imieniem i nazwiskiem w tytule.
 625|Następnie wyślij potwierdzenie płatności do APSA na WhatsAppie. APSA odpowie kodem aktywacyjnym do wklejenia poniżej.
 626|Wyślij potwierdzenie na WhatsAppie
-627|Wkrótce: karty Visa i Mastercard, PayPal.
+627|Inne sposoby płatności (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal i inne) będą dostępne później. Subskrybenci zostaną poinformowani komunikatem.
 628|Kwota: {p} miesięcznie
 629|Nazwa konta: {n}
 630|Kopiuj numer

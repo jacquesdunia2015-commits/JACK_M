@@ -625,7 +625,7 @@
 624|Abonelik tutarını bu numaralardan birine gönderin, açıklamaya adınızı yazın.
 625|Ardından ödeme kanıtını WhatsApp'tan APSA'ya gönderin. APSA, aşağıya yapıştıracağınız bir etkinleştirme koduyla yanıt verir.
 626|Kanıtı WhatsApp'tan gönder
-627|Yakında: Visa ve Mastercard kartları, PayPal.
+627|Diğer ödeme yöntemleri (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal ve diğerleri) daha sonra kullanılabilecek. Aboneler bir duyuruyla bilgilendirilecek.
 628|Tutar: aylık {p}
 629|Hesap adı: {n}
 630|Numarayı kopyala

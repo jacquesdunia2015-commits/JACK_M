@@ -625,7 +625,7 @@
 624|Envíe el importe de la suscripción a uno de estos números, con su nombre como concepto.
 625|Luego envíe el comprobante de pago a APSA por WhatsApp. APSA le responde con un código de activación para pegar abajo.
 626|Enviar el comprobante por WhatsApp
-627|Próximamente: tarjetas Visa y Mastercard, PayPal.
+627|Los demás medios de pago (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal y otros) estarán disponibles más adelante. Un comunicado informará a los suscriptores.
 628|Importe: {p} al mes
 629|Nombre de la cuenta: {n}
 630|Copiar el número

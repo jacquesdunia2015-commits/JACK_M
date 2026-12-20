@@ -625,7 +625,7 @@
 624|Yónneel xaalisu abonmaa bi ci benn ci nimeróo yii, bind sa tur ni ngir lan.
 625|Ginnaaw loolu yónneel APSA firnde fey bi ci WhatsApp. APSA dina la yónnee kodu ubbi ngir nga taafal ko ci suuf.
 626|Yónnee firnde bi ci WhatsApp
-627|Dina ñëw ci kanam: kàrtu Visa ak Mastercard, PayPal.
+627|Yeneen anam yu fey (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal ak yeneen) dinañu am ci kanam. Dinañu yégle ñi abone.
 628|Xaalis bi: {p} ci weer wi
 629|Turu kont bi: {n}
 630|Fotokopi nimeró bi

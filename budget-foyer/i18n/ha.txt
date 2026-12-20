@@ -625,7 +625,7 @@
 624|Aika kuɗin rajista zuwa ɗaya daga cikin waɗannan lambobi, ka rubuta sunanka a matsayin dalili.
 625|Sannan ka aika wa APSA shaidar biya a WhatsApp. APSA za ta amsa da lambar kunnawa da za ka liƙa a ƙasa.
 626|Aika shaida a WhatsApp
-627|Nan ba da jimawa ba: katin Visa da Mastercard, PayPal.
+627|Sauran hanyoyin biya (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal da sauransu) za su samu nan gaba. Za a sanar da masu rajista ta hanyar sanarwa.
 628|Kuɗi: {p} a wata
 629|Sunan asusu: {n}
 630|Kwafi lambar

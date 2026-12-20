@@ -625,7 +625,7 @@
 624|Rungika amafaranga y'ifatabuguzi kuri imwe muri izi nomero, wandike izina ryawe nk'imvo.
 625|Hanyuma rungikira APSA icemezo co kuriha kuri WhatsApp. APSA izokwishura ikurungikira kode yo gufungura ushira ng'aha hepfo.
 626|Rungika icemezo kuri WhatsApp
-627|Biraza vuba: amakarata ya Visa na Mastercard, PayPal.
+627|Ubundi buryo bwo kuriha (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal n'ubundi) buzoboneka hanyuma. Abafatabuguzi bazomenyeshwa biciye mu itangazo.
 628|Amafaranga: {p} ku kwezi
 629|Izina rya konti: {n}
 630|Kopa inomero

@@ -625,7 +625,7 @@
 624|Send abonnementsbeløpet til ett av disse numrene, med navnet ditt som melding.
 625|Send deretter betalingsbeviset til APSA på WhatsApp. APSA svarer med en aktiveringskode du limer inn nedenfor.
 626|Send beviset på WhatsApp
-627|Kommer snart: Visa- og Mastercard-kort, PayPal.
+627|Andre betalingsmåter (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal og flere) blir tilgjengelige senere. Abonnentene får beskjed i en kunngjøring.
 628|Beløp: {p} per måned
 629|Kontonavn: {n}
 630|Kopier nummeret

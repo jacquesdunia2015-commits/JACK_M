@@ -625,7 +625,7 @@
 624|Tuma kiasi cha usajili kwa mojawapo ya namba hizi, na jina lako kama maelezo.
 625|Kisha tuma uthibitisho wa malipo kwa APSA kwenye WhatsApp. APSA atakujibu kwa msimbo wa kuwezesha wa kubandika hapa chini.
 626|Tuma uthibitisho kwa WhatsApp
-627|Vinakuja hivi karibuni: kadi za Visa na Mastercard, PayPal.
+627|Njia nyingine za malipo (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal na nyinginezo) zitapatikana baadaye. Wasajili watajulishwa kwa tangazo.
 628|Kiasi: {p} kwa mwezi
 629|Jina la akaunti: {n}
 630|Nakili namba
