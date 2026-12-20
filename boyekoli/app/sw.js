@@ -1,6 +1,6 @@
 // Service worker de Boyekoli : application installable et utilisable HORS LIGNE.
 // Les demandes au serveur (/api/ : comptes, fichiers des cours, salle en direct) ne passent jamais par ce cache.
-const CACHE = "boyekoli-v2";
+const CACHE = "boyekoli-v3";
 const FICHIERS = ["./", "./index.html", "./config.js", "./lecons.js", "./app.js", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./logo-apsa.png", "./logo-embleme.png", "./guide/Guide-utilisation-Boyekoli.pdf", "./lecons/Lecon-01-Maths-fractions-pourcentages.pdf", "./lecons/Lecon-02-Francais-homophones.pdf", "./lecons/Lecon-03-Sciences-digestion.pdf", "./lecons/Lecon-04-Geographie-RDC.pdf", "./lecons/S01-Culture-generale-institutions-RDC.pdf", "./lecons/S02-Biologie-genetique-Mendel.pdf", "./lecons/S03-Mathematiques-derivees.pdf", "./lecons/S04-Commerciale-bilan-comptable.pdf", "./lecons/S05-Pedagogie-methodes-pedagogues.pdf", "./lecons/S06-Litteraire-mouvements-litteraires.pdf", "./lecons/S07-Sociale-droits-de-l-enfant.pdf", "./lecons/S08-Technique-electricite-loi-d-Ohm.pdf"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FICHIERS.map(f => c.add(f)))).then(() => self.skipWaiting()));
