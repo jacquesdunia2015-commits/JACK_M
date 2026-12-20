@@ -23,7 +23,12 @@ function zip(fichiers) {
 }
 function telecharger(blob, nom) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 const nomFichier = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "LocaSuivi";
-async function logo() { try { const r = await fetch("logo-apsa.png"); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); } catch (e) { return null; } }
+async function logo() {
+  try { const r = await fetch("logo-apsa.png"); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); }
+  catch (e) { // page d'essai : le logo est déjà dans la page
+    const i = document.querySelector('img[src^="data:image/png;base64,"]'); if (!i) return null;
+    try { return Uint8Array.from(atob(i.getAttribute("src").split(",")[1]), c => c.charCodeAt(0)); } catch (x) { return null; } }
+}
 const tailleImage = u => { try { const v = new DataView(u.buffer, u.byteOffset); return { l: v.getUint32(16), h: v.getUint32(20) }; } catch (e) { return { l: 640, h: 245 }; } };
 
 /* --- Excel (.xlsx) --- */
