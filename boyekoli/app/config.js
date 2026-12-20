@@ -48,6 +48,10 @@ window.BOY_CONFIG = {
     { titre: "M-Pesa (Vodacom)", numero: "", nom: "" },
     { titre: "Orange Money", numero: "", nom: "" },
   ],
+  /* Moyens de paiement À VENIR : montrés en gris sous « Bientôt disponibles », avec l'annonce d'un
+     communiqué aux abonnés. Noms seulement, pas de logos tant qu'APSA n'a pas de contrat avec ces services.
+     Quand un moyen est ouvert, retirez-le d'ici et mettez son numéro dans mobileMoney. */
+  bientot: ["Visa", "M-Pesa", "Orange Money", "Mastercard", "PayPal", "MTN Mobile Money"],
   /* Paiement automatique (agrégateur Mobile Money) : adresse du serveur quand il existera */
   serveurPaiement: "",
 
