@@ -292,7 +292,9 @@ function rendre() {
   const h = (location.hash || "#accueil").slice(1), [ecran, arg] = h.split("/");
   const liens = [["accueil", T("nav_accueil")], ["consult", T("nav_consult")], ["dossiers", T("nav_dossiers")], ["biblio", pro() ? "Bibliothèque" : T("nav_biblio")], ["reglages", T("nav_reglages")]];
   nav.innerHTML = liens.map(([k, n]) => `<a href="#${k}" class="${ecran === k ? "actif" : ""}">${esc(n)}</a>`).join("") + (ANONYME ? `<span class="badge non">Mode anonyme</span>` : `<a href="#" onclick="App.verrouiller();return false">🔒 ${esc(T("verrouiller"))}</a>`);
-  const E = { valider: ecranValider, accueil: ecranAccueil, consult: ecranConsult, dossiers: ecranDossiers, profil: ecranProfil, voir: ecranVoir, biblio: ecranBiblio, maladie: ecranMaladie, reglages: ecranReglages, imprimer: ecranImprimer };
+  MG_ABO_DEMARRER();
+  if ((ecran === "consult" || ecran === "valider") && !MG_ABO_ETAT().ouvert) { m.innerHTML = MG_ABO_BLOQUE() + modaleAvertissement(); window.scrollTo(0, 0); return; }
+  const E = { abonnement: MG_ABO_ECRAN, valider: ecranValider, accueil: ecranAccueil, consult: ecranConsult, dossiers: ecranDossiers, profil: ecranProfil, voir: ecranVoir, biblio: ecranBiblio, maladie: ecranMaladie, reglages: ecranReglages, imprimer: ecranImprimer };
   m.innerHTML = (E[ecran] || ecranAccueil)(arg) + modaleAvertissement();
   window.scrollTo(0, 0);
 }
@@ -303,6 +305,7 @@ function ecranAccueil() {
   const enCours = S.consultations.find(c => c.statut === "en cours");
   const suivis = S.consultations.filter(c => c.suivi && c.statut === "terminée" && !c.suiviFait && new Date(c.suivi) <= new Date(Date.now() + 86400000));
   return `<h1>${pro() ? "Espace soignant" : "Bonjour"}</h1>
+  ${MG_ABO_BANDEAU()}
   <div class="carte ${pro() ? "bleue" : "verte"}">
     <b>${pro() ? "Version soignants" : "Version patients"}</b>
     <p class="petit">${pro() ? "Aide à la décision : hypothèses, examens, traitement et posologie à accepter ou refuser, ordonnance et lettre de référence. La décision reste la vôtre." : "Monganga vous aide à savoir s'il faut consulter, où et quand, et vous explique les pistes possibles. Elle ne donne pas d'ordonnance : seul un soignant peut prescrire."}</p>
@@ -315,6 +318,7 @@ function ecranAccueil() {
     <a class="tuile" href="#dossiers"><b>Dossiers</b><span>${S.profils.length} personne(s), ${S.consultations.filter(c => c.statut === "terminée").length} consultation(s)</span></a>
     <a class="tuile" href="#biblio"><b>${pro() ? "Bibliothèque médicale" : "Comprendre les maladies"}</b><span>${B.MAL.length} fiches</span></a>
     ${pro() ? `<a class="tuile" href="#valider"><b>Téléconsultations</b><span>Valider les demandes d'ordonnance des patients</span></a>` : ""}
+    <a class="tuile" href="#abonnement"><b>Abonnement</b><span>${(a => a.abonne ? "Abonné jusqu'au " + dateCourte(a.fin + "T12:00:00") : a.essai ? "Essai gratuit : " + a.reste + " jour(s)" : "Essai terminé")(MG_ABO_ETAT())}</span></a>
     <a class="tuile" href="#reglages"><b>Changer de version</b><span>${pro() ? "Passer à la version patients" : "Je suis un soignant"}</span></a>
   </div>`;
 }
@@ -1119,6 +1123,7 @@ function ecranReglages() {
     <label>Numéro d'urgence de votre ville (vérifié par vous)</label><input id="r_urgence" value="${esc(r.urgence)}">
     <button class="btn" onclick="App.enregistrerReglages()">Enregistrer</button></div>
   ${ANONYME ? "" : `<div class="carte"><h2>Sécurité</h2><button class="btn second" onclick="App.changerCode()">Changer le code secret</button> <button class="btn second" onclick="App.verrouiller()">Verrouiller maintenant</button></div>`}
+  <div class="carte"><h2>Abonnement</h2><p class="petit">30 jours d'essai gratuit, puis abonnement mensuel payé par Airtel Money.</p><a class="btn second" href="#abonnement">Voir mon abonnement</a></div>
   <div class="carte"><h2>Mes données</h2><p class="petit">Rien n'est envoyé sur internet. Vous pouvez tout effacer à tout moment.</p><button class="btn rouge" onclick="App.effacerTout(false)">Effacer toutes mes données</button></div>
   <div class="carte"><h2>À propos</h2><p>Monganga (« médecin » en lingala) · ${esc(B.version)}</p><p class="petit">${esc(B.statut)} Références de rédaction : OMS (PCIME, paludisme, HEARTS, PEN, AWaRe, mhGAP), programmes nationaux de la RD Congo.</p>
     <p class="petit">Application créée par APSA, Actions pour la Promotion de la Santé en Afrique · Tél. et WhatsApp : +243 999 870 833 · contact@apsasante.com</p>
@@ -1145,6 +1150,7 @@ async function effacerTout(depuisCode) {
 
 /* ---------- Actions exposées ---------- */
 window.App = {
+  ...window.MG_ABO_ACTIONS,
   rendre, verrouiller, aller, zone, enregistrerZone, retirerZone, validerDangers, validerCorps, repondre, chrono, validerMesures, photo, retirerPhoto,
   voix, voixParler, voixComprendre, voixRelire, voixConfirmer, picto, dire,
   voixFermer() { if (RECO) { try { RECO.stop(); } catch (e) { } } const m = $("#modaleVoix"); if (m) m.remove(); },
