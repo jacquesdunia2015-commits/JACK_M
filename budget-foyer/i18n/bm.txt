@@ -621,3 +621,14 @@
 620|Kalo 1
 621|I ni ce APSA, n b'a fɛ ka Kibo daɲɛgafe kode sɔrɔ.
 622|Sarali bɛ dafali makɔnɔ…
+623|Sara ni Mobile Money ye
+624|Abonman wari ci nin nimɔrɔ dɔ ma, ka i tɔgɔ sɛbɛn kun na.
+625|O kɔ, sarali seereya ci APSA ma WhatsApp kan. APSA bɛ daɲɛgafe kode ci i ma, i b'o bila duguma yan.
+626|Seereya ci WhatsApp kan
+627|A bɛna sɔrɔ sɔɔni: Visa ni Mastercard kartiw, PayPal.
+628|Wari hakɛ: {p} kalo o kalo
+629|Kɔnti tɔgɔ: {n}
+630|Nimɔrɔ kopi
+631|Nimɔrɔ kopilen don.
+632|A ma se ka kopi: nimɔrɔ sɛbɛn ni bolo ye.
+633|I ni ce APSA, n ye Kibo abonman sara ni Mobile Money ye. Sarali seereya ni n tɔgɔ filɛ nin ye:

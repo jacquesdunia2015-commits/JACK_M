@@ -621,3 +621,14 @@
 620|1 månad
 621|Hej APSA, jag vill ha en aktiveringskod för Kibo.
 622|Betalningen väntar på bekräftelse…
+623|Betala med mobila pengar
+624|Skicka abonnemangsbeloppet till ett av dessa nummer, med ditt namn som meddelande.
+625|Skicka sedan betalningsbeviset till APSA på WhatsApp. APSA svarar med en aktiveringskod som du klistrar in nedan.
+626|Skicka beviset på WhatsApp
+627|Kommer snart: Visa- och Mastercard-kort, PayPal.
+628|Belopp: {p} per månad
+629|Kontonamn: {n}
+630|Kopiera numret
+631|Numret är kopierat.
+632|Det gick inte att kopiera: skriv ner numret för hand.
+633|Hej APSA, jag har betalat Kibo-abonnemanget med mobila pengar. Här är betalningsbeviset och mitt namn:

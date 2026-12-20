@@ -330,6 +330,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 @media print{body.rp-printing>*{display:none!important}body.rp-printing>#rpPrintBox{display:block!important;color:#000;background:#fff}#rpPrintBox .rp th{background:#eee}@page{margin:14mm}}
 .hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
 .apsa-top{background:#fff;border-bottom:1px solid #d6d2cb;text-align:center;padding:6px 10px}.apsa-top img{height:46px;width:auto;display:inline-block;vertical-align:middle}
+.mmL{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.mmL li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.mmL b{font-size:17px}.mmL .num{font:700 18px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
 #cIn{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;min-height:5em}.paystep{margin-top:14px}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
@@ -679,6 +680,16 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <div class="bar"><button id="pGo" type="button">Payer maintenant</button></div>
 </div>
 <p class="note" id="pMsg" aria-live="polite"></p>
+</div>
+<div class="plan paystep" id="mmW" hidden>
+<h3 style="margin:0">Payer par Mobile Money</h3>
+<p class="note">Envoyez le montant de l'abonnement à l'un de ces numéros, avec votre nom comme motif.</p>
+<p class="state" id="mmAmt"></p>
+<ul class="mmL" id="mmL"></ul>
+<p class="note">Envoyez ensuite la preuve du paiement à APSA sur WhatsApp. APSA vous répond avec un code d'activation à coller ci-dessous.</p>
+<div class="bar"><a class="btn" id="mmWa" href="https://wa.me/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500">Envoyer la preuve sur WhatsApp</a></div>
+<p class="note" id="mmMsg" aria-live="polite"></p>
+<p class="note" id="mmSoon">Bientôt disponibles : cartes Visa et Mastercard, PayPal.</p>
 </div>
 <div class="plan paystep" id="codeW">
 <h3 style="margin:0">J'ai un code d'activation</h3>
@@ -1647,6 +1658,8 @@ function rAbo(){
   else{$('aState').textContent=T('Essai terminé');$('aState').className='state ko';$('aDetail').textContent=T('Vos données restent visibles ; l\'abonnement permet de continuer à les modifier.');$('aBuy').hidden=false}
   $('aTrial').textContent=ABO.essaiJours%7?T('{n} jours d\'essai gratuit, puis {p}.',{n:ABO.essaiJours,p:prixM()}):T('{n} semaines d\'essai gratuit, puis {p}.',{n:ABO.essaiJours/7,p:prixM()});
   const wa=String((window.KIBO&&KIBO.apsa&&KIBO.apsa.whatsapp)||'').replace(/\D/g,'');$('waW').hidden=!wa;if(wa)$('waL').href='https://wa.me/'+wa+'?text='+encodeURIComponent(T('Bonjour APSA, je souhaite un code d\'activation pour Kibo.'));
+  if(wa)$('mmWa').href='https://wa.me/'+wa+'?text='+encodeURIComponent(T('Bonjour APSA, j\'ai payé l\'abonnement Kibo par Mobile Money. Voici la preuve du paiement et mon nom :'));$('mmWa').hidden=!wa;
+  if(typeof rMM==='function')try{rMM()}catch(e){}
   const b=!actif()&&j<=7;$('banner').hidden=!b;
   if(b)$('bannerT').textContent=j>0?T(j>1?'Essai gratuit : plus que {n} jours.':'Essai gratuit : plus qu\'1 jour.',{n:j}):T('Essai gratuit terminé : vos données sont en lecture seule.');
 }
@@ -1676,7 +1689,7 @@ function initStore(){
 $('aBuy').onclick=async()=>{
   $('aMsg').textContent='';
   if(store){const p=store.get(ABO.produit);const o=p&&p.getOffer();if(!o){$('aMsg').textContent=T('Produit introuvable dans la boutique. Vérifiez la connexion et réessayez.');return}const err=await o.order();if(err)$('aMsg').textContent=T('Achat non abouti : {e}.',{e:err.message||T('annulé')});return}
-  if(!window.Capacitor){$('payW').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const x=$('payOn').hidden?$('cIn'):$('pNom');try{x.focus({preventScroll:true})}catch(e){}},400);return}
+  if(!window.Capacitor){(!$('payW').hidden?$('payW'):!$('mmW').hidden?$('mmW'):$('codeW')).scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const x=$('payW').hidden||$('payOn').hidden?$('cIn'):$('pNom');try{x.focus({preventScroll:true})}catch(e){}},400);return}
   $('aMsg').textContent=T('L\'abonnement se prend dans l\'application installée depuis Google Play ou l\'App Store.');
 };
 $('aRestore').onclick=async()=>{if(store){await store.restorePurchases();$('aMsg').textContent=T('Vérification faite auprès de la boutique.');rAbo()}else $('aMsg').textContent=T('La restauration se fait depuis l\'application installée via Google Play ou l\'App Store.')};
@@ -1719,7 +1732,19 @@ $('cGo').onclick=async()=>{
   try{const fin=await activer(v);$('cMsg').textContent=T('Abonnement activé jusqu\'au {d}. Merci !',{d:dfmt(new Date(fin))});$('cIn').value=''}
   catch(e){$('cMsg').textContent=String(e&&e.message||e)}
 };
-function sansPaiement(){$('payOn').hidden=true;pMsg(T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."))}
+function sansPaiement(){$('payOn').hidden=true;if(MM().length){$('payW').hidden=true;pMsg('')}else pMsg(T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."))}
+/* Paiement Mobile Money à la main : numéros réglés dans config.js (KIBO.mobileMoney). Un numéro vide n'est pas affiché. */
+const MM=()=>(Array.isArray(KC.mobileMoney)?KC.mobileMoney:[]).filter(m=>m&&String(m.numero||'').replace(/\D/g,'').length>=8);
+function rMM(){
+  const L=MM();$('mmW').hidden=!L.length||!!window.Capacitor;if($('mmW').hidden)return;
+  let px;try{px=Number(FORM[0].prix).toLocaleString(NUMLOC(),{style:'currency',currency:'USD'})}catch(e){px=FORM[0].prix+' $'}
+  $('mmAmt').textContent=T('Montant : {p} par mois',{p:px});
+  $('mmL').innerHTML=L.map((m,i)=>`<li><span><b>${esc(m.titre||'Mobile Money')}</b>${m.nom?`<br><small class="note">${esc(T('Nom du compte : {n}',{n:m.nom}))}</small>`:''}</span><span class="num">${esc(m.numero)}</span><button type="button" class="ghost" data-mm="${i}">${esc(T('Copier le numéro'))}</button></li>`).join('');
+  $('mmSoon').hidden=KC.bientot===false;
+}
+$('mmL').onclick=async e=>{const b=e.target.closest('button[data-mm]');if(!b)return;const m=MM()[+b.dataset.mm];if(!m)return;
+  try{await navigator.clipboard.writeText(String(m.numero).replace(/\s+/g,''));$('mmMsg').textContent=T('Numéro copié.')}catch(x){$('mmMsg').textContent=T('Copie impossible : notez le numéro à la main.')}};
+rMM();
 function remplirPaiement(moyens){
   $('pF').innerHTML=FORM.map((f,i)=>{let px;try{px=Number(f.prix).toLocaleString(NUMLOC(),{style:'currency',currency:'USD'})}catch(e){px=f.prix+' $'}return `<option value="${i}">${esc(T(f.nom))} · ${esc(px)}</option>`}).join('');
   $('pM').innerHTML=moyens.map(m=>`<option value="${esc(m)}">${esc(m==='stripe'?T('Carte bancaire'):(MLAB[m]||m))}</option>`).join('');

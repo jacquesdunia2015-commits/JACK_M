@@ -621,3 +621,14 @@
 620|Mwezi 1
 621|Habari APSA, naomba msimbo wa kuwezesha Kibo.
 622|Malipo yanasubiri uthibitisho…
+623|Lipa kwa pesa kwa simu
+624|Tuma kiasi cha usajili kwa mojawapo ya namba hizi, na jina lako kama maelezo.
+625|Kisha tuma uthibitisho wa malipo kwa APSA kwenye WhatsApp. APSA atakujibu kwa msimbo wa kuwezesha wa kubandika hapa chini.
+626|Tuma uthibitisho kwa WhatsApp
+627|Vinakuja hivi karibuni: kadi za Visa na Mastercard, PayPal.
+628|Kiasi: {p} kwa mwezi
+629|Jina la akaunti: {n}
+630|Nakili namba
+631|Namba imenakiliwa.
+632|Imeshindikana kunakili: andika namba kwa mkono.
+633|Habari APSA, nimelipia usajili wa Kibo kwa pesa kwa simu. Huu ni uthibitisho wa malipo na jina langu:

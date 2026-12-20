@@ -621,3 +621,14 @@
 620|1 weer
 621|Salaam aleekum APSA, bëgg naa kodu ubbi ngir Kibo.
 622|Fey bi mu ngi xaar ñu wóor ko…
+623|Fey ak Mobile Money
+624|Yónneel xaalisu abonmaa bi ci benn ci nimeróo yii, bind sa tur ni ngir lan.
+625|Ginnaaw loolu yónneel APSA firnde fey bi ci WhatsApp. APSA dina la yónnee kodu ubbi ngir nga taafal ko ci suuf.
+626|Yónnee firnde bi ci WhatsApp
+627|Dina ñëw ci kanam: kàrtu Visa ak Mastercard, PayPal.
+628|Xaalis bi: {p} ci weer wi
+629|Turu kont bi: {n}
+630|Fotokopi nimeró bi
+631|Nimeró bi fotokopiwees na.
+632|Manul a fotokopi: bindal nimeró bi ak sa loxo.
+633|Salaam aleekum APSA, fey naa abonmaa Kibo ak Mobile Money. Firnde fey bi ak sama tur a ngi:

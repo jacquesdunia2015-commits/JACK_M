@@ -621,3 +621,14 @@
 620|Wata 1
 621|Sannu APSA, ina son lambar kunna Kibo.
 622|Biya yana jiran tabbaci…
+623|Biya da kuɗin waya
+624|Aika kuɗin rajista zuwa ɗaya daga cikin waɗannan lambobi, ka rubuta sunanka a matsayin dalili.
+625|Sannan ka aika wa APSA shaidar biya a WhatsApp. APSA za ta amsa da lambar kunnawa da za ka liƙa a ƙasa.
+626|Aika shaida a WhatsApp
+627|Nan ba da jimawa ba: katin Visa da Mastercard, PayPal.
+628|Kuɗi: {p} a wata
+629|Sunan asusu: {n}
+630|Kwafi lambar
+631|An kwafi lambar.
+632|Ba a iya kwafa ba: rubuta lambar da hannu.
+633|Sannu APSA, na biya rajistar Kibo da kuɗin waya. Ga shaidar biya da sunana:

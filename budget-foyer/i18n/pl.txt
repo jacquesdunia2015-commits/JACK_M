@@ -621,3 +621,14 @@
 620|1 miesiąc
 621|Dzień dobry APSA, chciałbym/chciałabym otrzymać kod aktywacyjny do Kibo.
 622|Płatność czeka na potwierdzenie…
+623|Zapłać pieniędzmi mobilnymi
+624|Wyślij kwotę subskrypcji na jeden z tych numerów, z imieniem i nazwiskiem w tytule.
+625|Następnie wyślij potwierdzenie płatności do APSA na WhatsAppie. APSA odpowie kodem aktywacyjnym do wklejenia poniżej.
+626|Wyślij potwierdzenie na WhatsAppie
+627|Wkrótce: karty Visa i Mastercard, PayPal.
+628|Kwota: {p} miesięcznie
+629|Nazwa konta: {n}
+630|Kopiuj numer
+631|Numer skopiowany.
+632|Nie można skopiować: zapisz numer ręcznie.
+633|Dzień dobry APSA, zapłaciłem/zapłaciłam za subskrypcję Kibo pieniędzmi mobilnymi. Oto potwierdzenie płatności i moje imię i nazwisko:

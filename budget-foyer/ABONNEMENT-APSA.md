@@ -15,8 +15,9 @@ Kibo est publiée par **APSA (Actions pour la Promotion de la Santé en Afrique)
    - Mobile money (Airtel Money, M-Pesa, Orange Money, Afrimoney, via FlexPay) : une demande arrive sur le téléphone du client, il confirme avec son code secret.
    - Carte (Visa, Mastercard via FlexPay, ou Stripe) : la page de paiement s'ouvre dans un nouvel onglet.
 3. Kibo interroge le programme de paiement toutes les 4 secondes. Dès que le paiement est confirmé, il reçoit un **code d'activation signé par APSA** (préfixe `KB1`) et s'active tout seul, avec la date de fin. Le code reste valable sans internet.
-4. **Paiement reçu autrement** (WhatsApp, espèces, mobile money hors FlexPay) : APSA vérifie le paiement, puis crée le code dans **Gestion APSA > Créer un code d'activation** et l'envoie par WhatsApp. Le client le colle dans **J'ai un code d'activation** > **Activer**.
-5. Renouvellement : même chemin ; la nouvelle période commence à la fin de l'ancienne.
+4. **Payer par Mobile Money** (à la main) : l'onglet Abonnement affiche les numéros réglés dans `app/config.js` (`mobileMoney`) : Airtel Money +243 999 870 833, et MTN Mobile Money dès que son numéro y est écrit (une ligne sans numéro n'est pas affichée). Le client envoie le montant avec son nom comme motif, puis la preuve à APSA sur WhatsApp (bouton prêt). Une ligne « Bientôt disponibles : cartes Visa et Mastercard, PayPal. » est affichée (`bientot: false` pour la cacher). Aucun nom de prestataire ni logo n'est affiché tant qu'aucun contrat n'est signé.
+5. **Paiement reçu autrement** (WhatsApp, espèces, mobile money hors FlexPay) : APSA vérifie le paiement, puis crée le code dans **Gestion APSA > Créer un code d'activation** et l'envoie par WhatsApp. Le client le colle dans **J'ai un code d'activation** > **Activer**.
+6. Renouvellement : même chemin ; la nouvelle période commence à la fin de l'ancienne.
 
 Dans l'application installée depuis **Google Play** ou l'**App Store**, le paiement en ligne APSA est caché : la règle des boutiques impose leur propre système d'abonnement (déjà prévu, voir PUBLICATION.md). Le champ du code reste visible.
 

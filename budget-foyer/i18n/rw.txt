@@ -621,3 +621,14 @@
 620|Ukwezi 1
 621|Muraho APSA, ndifuza kode yo gufungura Kibo.
 622|Kwishyura birategereje kwemezwa…
+623|Kwishyura ukoresheje Mobile Money
+624|Ohereza amafaranga y'ifatabuguzi kuri imwe muri izi nimero, wandike izina ryawe nk'impamvu.
+625|Hanyuma wohereze icyemezo cyo kwishyura kuri APSA kuri WhatsApp. APSA izagusubiza ikoherereza kode yo gufungura ushyira hano hepfo.
+626|Ohereza icyemezo kuri WhatsApp
+627|Biraza vuba: amakarita ya Visa na Mastercard, PayPal.
+628|Amafaranga: {p} ku kwezi
+629|Izina rya konti: {n}
+630|Koporora nimero
+631|Nimero yakoporowe.
+632|Ntibyashobotse gukoporora: andika nimero n'intoki.
+633|Muraho APSA, nishyuye ifatabuguzi rya Kibo nkoresheje Mobile Money. Dore icyemezo cyo kwishyura n'izina ryanjye:

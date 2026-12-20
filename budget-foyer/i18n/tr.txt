@@ -621,3 +621,14 @@
 620|1 ay
 621|Merhaba APSA, Kibo için bir etkinleştirme kodu istiyorum.
 622|Ödeme onay bekliyor…
+623|Mobil para ile öde
+624|Abonelik tutarını bu numaralardan birine gönderin, açıklamaya adınızı yazın.
+625|Ardından ödeme kanıtını WhatsApp'tan APSA'ya gönderin. APSA, aşağıya yapıştıracağınız bir etkinleştirme koduyla yanıt verir.
+626|Kanıtı WhatsApp'tan gönder
+627|Yakında: Visa ve Mastercard kartları, PayPal.
+628|Tutar: aylık {p}
+629|Hesap adı: {n}
+630|Numarayı kopyala
+631|Numara kopyalandı.
+632|Kopyalanamadı: numarayı elle not edin.
+633|Merhaba APSA, Kibo aboneliğini mobil para ile ödedim. Ödeme kanıtı ve adım:

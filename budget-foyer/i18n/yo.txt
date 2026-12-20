@@ -621,3 +621,14 @@
 620|Oṣù 1
 621|Ẹ n lẹ́ APSA, mo fẹ́ kóòdù ìmúṣiṣẹ́ fún Kibo.
 622|Ìsanwó ń dúró de ìfìdímúlẹ̀…
+623|Sanwó pẹ̀lú owó alágbèéká
+624|Fi iye owó ìforúkọsílẹ̀ ránṣẹ́ sí ọ̀kan nínú àwọn nọ́mbà yìí, kọ orúkọ rẹ gẹ́gẹ́ bí àlàyé.
+625|Lẹ́yìn náà fi ẹ̀rí ìsanwó ránṣẹ́ sí APSA lórí WhatsApp. APSA máa fèsì pẹ̀lú kóòdù ìmúṣiṣẹ́ tí o máa lẹ̀ sísàlẹ̀.
+626|Fi ẹ̀rí ránṣẹ́ lórí WhatsApp
+627|Ń bọ̀ láìpẹ́: káàdì Visa àti Mastercard, PayPal.
+628|Iye owó: {p} lóṣù
+629|Orúkọ àkáǹtì: {n}
+630|Da nọ́mbà kọ
+631|A ti da nọ́mbà náà kọ.
+632|Kò ṣeé dà kọ: kọ nọ́mbà náà sílẹ̀ pẹ̀lú ọwọ́.
+633|Ẹ n lẹ́ APSA, mo ti san owó ìforúkọsílẹ̀ Kibo pẹ̀lú owó alágbèéká. Ẹ̀rí ìsanwó àti orúkọ mi nìyí:

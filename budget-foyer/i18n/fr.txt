@@ -621,3 +621,14 @@
 620|1 mois
 621|Bonjour APSA, je souhaite un code d'activation pour Kibo.
 622|Paiement en attente de confirmation…
+623|Payer par Mobile Money
+624|Envoyez le montant de l'abonnement à l'un de ces numéros, avec votre nom comme motif.
+625|Envoyez ensuite la preuve du paiement à APSA sur WhatsApp. APSA vous répond avec un code d'activation à coller ci-dessous.
+626|Envoyer la preuve sur WhatsApp
+627|Bientôt disponibles : cartes Visa et Mastercard, PayPal.
+628|Montant : {p} par mois
+629|Nom du compte : {n}
+630|Copier le numéro
+631|Numéro copié.
+632|Copie impossible : notez le numéro à la main.
+633|Bonjour APSA, j'ai payé l'abonnement Kibo par Mobile Money. Voici la preuve du paiement et mon nom :

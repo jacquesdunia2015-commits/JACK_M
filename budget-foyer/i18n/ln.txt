@@ -621,3 +621,14 @@
 620|Sanza 1
 621|Mbote APSA, nasengi kode ya kofungola Kibo.
 622|Kofuta ezali kozela ndimisa…
+623|Kofuta na Mobile Money
+624|Tindá mbongo ya abonema na moko ya banimero oyo, komá nkombo na yo lokola ntina.
+625|Sima, tindelá APSA elembo ya kofuta na WhatsApp. APSA ekozongisa kode ya kofungola oyo okotya awa na nse.
+626|Tindá elembo na WhatsApp
+627|Ekoya noki: kalati Visa mpe Mastercard, PayPal.
+628|Motuya: {p} na sanza
+629|Nkombo ya kɔ́ntɛ: {n}
+630|Kopi nimero
+631|Nimero ekopiami.
+632|Ekoki kokopiama te: komá nimero na lobɔ́kɔ.
+633|Mbote APSA, nafutí abonema ya Kibo na Mobile Money. Elembo ya kofuta mpe nkombo na ngai ezali oyo:
