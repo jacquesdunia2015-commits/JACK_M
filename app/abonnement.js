@@ -72,6 +72,12 @@ window.STOCK_ABONNEMENT = {
     { titre: "Stripe", lien: "", pays: "" },
   ],
 
+  /* Moyens de paiement À VENIR, montrés en gris sous « Bientôt disponibles » avec l'annonce
+     d'un communiqué aux abonnés. Noms seulement : pas de logos tant qu'APSA n'a pas de contrat
+     avec ces services (Visa et Mastercard réservent leurs logos aux commerçants qui les acceptent).
+     Quand un moyen est ouvert, retirez-le d'ici et remplissez son numéro ou son lien plus haut. */
+  bientot: ["Visa", "M-Pesa", "Orange Money", "Mastercard", "PayPal", "MTN Mobile Money"],
+
   mtn: { code: "", nom: "", ussd: "" },      // MTN n'existe pas en RDC : laisser vide
   airtel: { numero: "", nom: "", ussd: "" }, // (ancien réglage, utilisez plutôt mobileMoney ci-dessus)
   carte: {                  // Visa / Mastercard : lien de paiement (Flutterwave, Stripe Payment Link…)
