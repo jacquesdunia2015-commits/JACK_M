@@ -632,3 +632,7 @@
 631|Numara kopyalandı.
 632|Kopyalanamadı: numarayı elle not edin.
 633|Merhaba APSA, Kibo aboneliğini mobil para ile ödedim. Ödeme kanıtı ve adım:
+634|iPhone'da Kibo'yu Safari'de açın, Paylaş'a ve ardından “Ana Ekrana Ekle”ye dokunun.
+635|Tarayıcı menüsünü (⋮) açın, ardından “Uygulamayı yükle” veya “Ana ekrana ekle”yi seçin.
+636|Bilgisayarda Kibo'yu Chrome veya Edge'de açın, ardından adres çubuğundaki yükleme simgesine tıklayın. Safari'li Mac'te: Dosya menüsü, ardından “Dock'a Ekle”.
+637|Kibo'yu yükleyin: ekranınızda bir simge, tek dokunuşla açılır, internet olmadan da çalışır.

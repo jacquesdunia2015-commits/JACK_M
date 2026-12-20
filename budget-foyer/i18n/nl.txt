@@ -632,3 +632,7 @@
 631|Nummer gekopieerd.
 632|Kopiëren lukt niet: schrijf het nummer met de hand op.
 633|Hallo APSA, ik heb het Kibo-abonnement met mobiel geld betaald. Hier is het betaalbewijs en mijn naam:
+634|Open Kibo op de iPhone in Safari, tik op Deel en dan op ‘Zet op beginscherm’.
+635|Open het browsermenu (⋮) en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.
+636|Open Kibo op de computer in Chrome of Edge en klik op het installatiepictogram in de adresbalk. Op een Mac met Safari: menu Archief, dan ‘Voeg toe aan Dock’.
+637|Installeer Kibo: een pictogram op uw scherm, opent met één tik, ook zonder internet.

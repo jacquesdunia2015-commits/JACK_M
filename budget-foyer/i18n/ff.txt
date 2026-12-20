@@ -632,3 +632,7 @@
 631|Limoore nattaama.
 632|Waawaa nattaade: winndu limoore ndee e junngo.
 633|On jaraama APSA, mi yoɓii abonmaa Kibo e Mobile Money. Ɗoo ko seedantaagal yoɓre e innde am:
+634|E iPhone, uddit Kibo e Safari, ñoƴƴu Lollin, caggal ɗuum « Ɓeydu e hello fuɗɗorde ».
+635|Uddit menu ndaartirde ndee (⋮), caggal ɗuum « Aaf jaaɓnirgal » walla « Ɓeydu e hello fuɗɗorde ».
+636|E ordinateer, uddit Kibo e Chrome walla Edge, caggal ɗuum ñoƴƴu maandel aafgol e palal ñiiɓirde. E Mac e Safari: menu Fiyee, caggal ɗuum « Ɓeydu e Dock ».
+637|Aaf Kibo: maandel e hello maa, ina udditoo e ñoƴƴugol gootol, hay so enternet alaa.

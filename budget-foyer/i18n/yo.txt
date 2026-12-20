@@ -632,3 +632,7 @@
 631|A ti da nọ́mbà náà kọ.
 632|Kò ṣeé dà kọ: kọ nọ́mbà náà sílẹ̀ pẹ̀lú ọwọ́.
 633|Ẹ n lẹ́ APSA, mo ti san owó ìforúkọsílẹ̀ Kibo pẹ̀lú owó alágbèéká. Ẹ̀rí ìsanwó àti orúkọ mi nìyí:
+634|Lórí iPhone, ṣí Kibo nínú Safari, lẹ́yìn náà tẹ Pín àti « Fi kún Ojú-ìbojú Ilé ».
+635|Ṣí àkójọ aṣàwákiri (⋮), lẹ́yìn náà « Fi áàpù sí i » tàbí « Fi kún ojú-ìbojú ilé ».
+636|Lórí kọ̀ǹpútà, ṣí Kibo nínú Chrome tàbí Edge, lẹ́yìn náà tẹ àmì ìfisí nínú ọ̀pá àdírẹ́sì. Lórí Mac pẹ̀lú Safari: àkójọ Fáìlì, lẹ́yìn náà « Fi kún Dock ».
+637|Fi Kibo sí i: àmì kan lórí ojú-ìbojú rẹ, ó ń ṣí pẹ̀lú ìfọwọ́kàn kan, kódà láìsí ayélujára.

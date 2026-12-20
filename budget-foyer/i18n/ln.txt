@@ -632,3 +632,7 @@
 631|Nimero ekopiami.
 632|Ekoki kokopiama te: komá nimero na lobɔ́kɔ.
 633|Mbote APSA, nafutí abonema ya Kibo na Mobile Money. Elembo ya kofuta mpe nkombo na ngai ezali oyo:
+634|Na iPhone, fungolá Kibo na Safari, bɛtá Kokabola mpe « Kobakisa na ekrá ya ebandeli ».
+635|Fungolá menu ya navigatere (⋮), sima « Kotya aplikasyo » to « Kobakisa na ekrá ya ebandeli ».
+636|Na ordinatere, fungolá Kibo na Chrome to Edge, sima bɛtá elembo ya kotya na esika ya adresi. Na Mac na Safari: menu Fisyé, sima « Kobakisa na Dock ».
+637|Tyá Kibo: elembo na ekrá na yo, efungwamaka na mbala moko, ata soki Internet ezali te.

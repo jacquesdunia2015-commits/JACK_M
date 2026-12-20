@@ -632,3 +632,7 @@
 631|Namba imenakiliwa.
 632|Imeshindikana kunakili: andika namba kwa mkono.
 633|Habari APSA, nimelipia usajili wa Kibo kwa pesa kwa simu. Huu ni uthibitisho wa malipo na jina langu:
+634|Kwenye iPhone, fungua Kibo kwenye Safari, kisha gusa Shiriki na « Ongeza kwenye Skrini ya Mwanzo ».
+635|Fungua menyu ya kivinjari (⋮), kisha « Sakinisha programu » au « Ongeza kwenye skrini ya mwanzo ».
+636|Kwenye kompyuta, fungua Kibo kwenye Chrome au Edge, kisha bofya aikoni ya kusakinisha kwenye upau wa anwani. Kwenye Mac yenye Safari: menyu ya Faili, kisha « Ongeza kwenye Dock ».
+637|Sakinisha Kibo: aikoni kwenye skrini yako, inafunguka kwa mguso mmoja, hata bila intaneti.

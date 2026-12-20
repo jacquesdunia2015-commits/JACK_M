@@ -632,3 +632,7 @@
 631|Número copiado.
 632|Não foi possível copiar: anote o número à mão.
 633|Olá APSA, paguei a assinatura do Kibo com dinheiro móvel. Aqui está o comprovativo de pagamento e o meu nome:
+634|No iPhone, abra o Kibo no Safari, depois toque em Partilhar e «Adicionar ao ecrã principal».
+635|Abra o menu do navegador (⋮) e depois «Instalar aplicação» ou «Adicionar ao ecrã principal».
+636|No computador, abra o Kibo no Chrome ou no Edge e clique no ícone de instalação na barra de endereço. No Mac com Safari: menu Ficheiro e depois «Adicionar à Dock».
+637|Instale o Kibo: um ícone no seu ecrã, abre com um toque, mesmo sem internet.

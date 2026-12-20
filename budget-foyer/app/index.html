@@ -341,7 +341,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <header class="band brandbar">
 <div class="wrap">
 <h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small class="kibo-w kibo-bf">Budget du foyer</small></h1>
-<div class="gtop"><a class="gbtn" id="guideTop" href="guide.html">📘 <span>Guide d'utilisation</span></a><a class="gbtn alt" id="guidePdf" href="Guide-Budget-du-foyer.pdf" download>PDF</a></div>
+<div class="gtop"><button type="button" class="gbtn" id="instTop" hidden style="background:#ffcd00;color:#0a3161;border:0">⬇ <span>Installer en un clic</span></button><a class="gbtn" id="guideTop" href="guide.html">📘 <span>Guide d'utilisation</span></a><a class="gbtn alt" id="guidePdf" href="Guide-Budget-du-foyer.pdf" download>PDF</a></div>
 </div>
 </header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
@@ -721,7 +721,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <dialog id="welcome"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Bienvenue sur Kibo</h2><p>Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.</p><label class="wl">Langue <select id="wLang"></select></label><label class="wl">Monnaie locale <select id="wCur"></select></label><p class="note" id="wDet"></p><div class="bar"><button id="wGo">Commencer</button></div></div></dialog>
 <dialog id="lock"><form class="in" id="lkF" novalidate><span class="w-strip" aria-hidden="true"></span>
 <div class="lk-brand"><img src="icons/icon.svg" width="40" height="40" alt="">Kibo</div>
-<p class="lk-guide"><a class="gbtn" id="guideLk" href="guide.html">📘 <span>Guide d'utilisation</span></a></p>
+<p class="lk-guide" style="display:flex;flex-wrap:wrap;gap:8px"><a class="gbtn" id="guideLk" href="guide.html">📘 <span>Guide d'utilisation</span></a><button type="button" class="gbtn" id="instLk" hidden style="background:#ffcd00;color:#0a3161;border:0">⬇ <span>Installer en un clic</span></button></p><p class="note" id="instLkT" hidden></p>
 <h2 id="lkH"></h2><p class="note" id="lkP"></p>
 <label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
 <label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
@@ -1800,17 +1800,34 @@ document.addEventListener('deviceready',initStore,false);
 if(!initStore())setTimeout(initStore,1500);
 rAbo();setInterval(rAbo,36e5);
 
-/* ---- installation (PWA) ---- */
+/* ---- installation (PWA) ----
+   Dès l'ouverture : bouton « Installer en un clic » en haut, sur l'écran de connexion et en bas de l'écran.
+   Android et ordinateur (Chrome, Edge, Samsung Internet) : la fenêtre d'installation du navigateur s'ouvre en un clic.
+   iPhone, iPad et navigateurs sans installation automatique : les étapes courtes s'affichent à la place. */
 let ip=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone||!!window.Capacitor;
-if(standalone())$('installed').hidden=false;
+const UA=navigator.userAgent,IOS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),IOS_SAFARI=IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA),ANDROID=/android/i.test(UA);
+const IKX='budget-foyer-install-ferme';
+const etapes=()=>IOS_SAFARI?T("Dans Safari : touchez Partager, puis « Sur l'écran d'accueil »."):IOS?T("Sur iPhone, ouvrez Kibo dans Safari, puis touchez Partager et « Sur l'écran d'accueil »."):ANDROID?T("Ouvrez le menu du navigateur (⋮), puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."):T("Sur ordinateur, ouvrez Kibo dans Chrome ou Edge, puis cliquez sur l'icône d'installation dans la barre d'adresse. Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock ».");
+function rInst(){const non=standalone();for(const i of ['instTop','instLk','install'])$(i).hidden=non;$('installed').hidden=!non;if(non){$('instFab').hidden=true;$('instLkT').hidden=true}}
+function montrerFab(){if(standalone())return;$('instT').textContent=ip?T('Installez Kibo : une icône sur votre écran, ouverture en un clic, même sans internet.'):etapes();$('instGo').hidden=!ip;$('instFab').hidden=false}
+async function installer(ou){
+  if(standalone())return;
+  if(ip){const e=ip;ip=null;$('instFab').hidden=true;try{e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted'){rInst();return}}catch(x){}return}
+  if(ou==='lk'){$('instLkT').textContent=etapes();$('instLkT').hidden=false}else montrerFab();
+}
+rInst();
+const ferme=()=>{try{return Date.now()-(+localStorage.getItem(IKX)||0)<3*864e5}catch(e){return false}};
 const WANT=/[?&]installer\b/.test(location.search);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('install').hidden=false;if(WANT){$('instT').textContent='';$('instGo').hidden=false;$('instFab').hidden=false}});
-if(WANT&&!standalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$('instT').textContent=T("Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».");$('instGo').hidden=true;$('instFab').hidden=false}
-$('instX').onclick=()=>$('instFab').hidden=true;
-$('instGo').onclick=async()=>{$('instFab').hidden=true;if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
-window.addEventListener('appinstalled',()=>{$('instFab').hidden=true;$('install').hidden=true;$('installed').hidden=false;ip=null});
-$('install').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;rInst();if(WANT||!ferme())montrerFab()});
+// navigateurs sans fenêtre d'installation (iPhone, Firefox…) : les étapes s'affichent après quelques secondes
+setTimeout(()=>{if(!ip&&!standalone()&&(WANT||!ferme()))montrerFab()},WANT?300:4000);
+$('instX').onclick=()=>{$('instFab').hidden=true;try{localStorage.setItem(IKX,String(Date.now()))}catch(e){}};
+$('instGo').onclick=()=>installer('fab');
+$('instTop').onclick=()=>installer('top');
+$('instLk').onclick=()=>installer('lk');
+$('install').onclick=()=>installer('compte');
+window.addEventListener('appinstalled',()=>{ip=null;rInst()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>

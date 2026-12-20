@@ -632,3 +632,7 @@
 631|Nimeró bi fotokopiwees na.
 632|Manul a fotokopi: bindal nimeró bi ak sa loxo.
 633|Salaam aleekum APSA, fey naa abonmaa Kibo ak Mobile Money. Firnde fey bi ak sama tur a ngi:
+634|Ci iPhone, ubbil Kibo ci Safari, bës Séddoo, ba noppi « Yokk ci ekraŋ bu njëkk bi ».
+635|Ubbil menu navigatëer bi (⋮), ba noppi « Samp aplikasioŋ bi » walla « Yokk ci ekraŋ bu njëkk bi ».
+636|Ci ordinatëer, ubbil Kibo ci Chrome walla Edge, ba noppi bës ci màndarga sampkat bi ci barru adrees bi. Ci Mac ak Safari: menu Fisiye, ba noppi « Yokk ci Dock ».
+637|Sampal Kibo: màndarga ci sa ekraŋ, ubbiku ci benn bës, du yem ci internet.

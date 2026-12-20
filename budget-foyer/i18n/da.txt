@@ -632,3 +632,7 @@
 631|Nummeret er kopieret.
 632|Kunne ikke kopiere: skriv nummeret ned i hånden.
 633|Hej APSA, jeg har betalt Kibo-abonnementet med mobilpenge. Her er betalingsbeviset og mit navn:
+634|På iPhone åbner du Kibo i Safari, trykker på Del og derefter »Føj til hjemmeskærm«.
+635|Åbn browserens menu (⋮), og vælg »Installer app« eller »Føj til startskærm«.
+636|På computeren åbner du Kibo i Chrome eller Edge og klikker på installationsikonet i adresselinjen. På Mac med Safari: menuen Arkiv, derefter »Føj til Dock«.
+637|Installer Kibo: et ikon på skærmen, åbner med ét tryk, også uden internet.

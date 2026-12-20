@@ -632,3 +632,7 @@
 631|Nimɔrɔ kopilen don.
 632|A ma se ka kopi: nimɔrɔ sɛbɛn ni bolo ye.
 633|I ni ce APSA, n ye Kibo abonman sara ni Mobile Money ye. Sarali seereya ni n tɔgɔ filɛ nin ye:
+634|iPhone kan, Kibo yɛlɛ Safari kɔnɔ, ka Tila digi, o kɔ « Fara so ɲɛ kan ».
+635|Navigatɛri menu (⋮) yɛlɛ, o kɔ « Porogaramu don » walima « Fara so ɲɛ kan ».
+636|Ɔridinatɛri kan, Kibo yɛlɛ Chrome walima Edge kɔnɔ, o kɔ adɛrɛsi bara kan donni taamasiyɛn digi. Mac ni Safari kan: Fisiye menu, o kɔ « Fara Dock kan ».
+637|Kibo don: taamasiyɛn i ka ɛkran kan, a bɛ yɛlɛ ni digi kelen ye, hali ɛntɛrinɛti tɛ yen.

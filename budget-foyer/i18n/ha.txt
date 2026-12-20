@@ -632,3 +632,7 @@
 631|An kwafi lambar.
 632|Ba a iya kwafa ba: rubuta lambar da hannu.
 633|Sannu APSA, na biya rajistar Kibo da kuɗin waya. Ga shaidar biya da sunana:
+634|A iPhone, buɗe Kibo a Safari, sannan ka taɓa Raba da « Ƙara zuwa Allon Gida ».
+635|Buɗe menu na burauza (⋮), sannan « Shigar da manhaja » ko « Ƙara zuwa allon gida ».
+636|A kwamfuta, buɗe Kibo a Chrome ko Edge, sannan danna alamar shigarwa a sandar adireshi. A Mac mai Safari: menu na Fayil, sannan « Ƙara zuwa Dock ».
+637|Shigar da Kibo: alama a allonka, tana buɗewa da taɓawa ɗaya, ko babu intanet.

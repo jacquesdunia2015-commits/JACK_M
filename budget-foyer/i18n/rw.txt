@@ -632,3 +632,7 @@
 631|Nimero yakoporowe.
 632|Ntibyashobotse gukoporora: andika nimero n'intoki.
 633|Muraho APSA, nishyuye ifatabuguzi rya Kibo nkoresheje Mobile Money. Dore icyemezo cyo kwishyura n'izina ryanjye:
+634|Kuri iPhone, fungura Kibo muri Safari, ukande Sangiza hanyuma « Shyira kuri ecran y'ibanze ».
+635|Fungura menu ya mushakisha (⋮), hanyuma « Shyiramo porogaramu » cyangwa « Shyira kuri ecran y'ibanze ».
+636|Kuri mudasobwa, fungura Kibo muri Chrome cyangwa Edge, hanyuma ukande ku kimenyetso cyo gushyiramo kiri mu mwanya wa aderesi. Kuri Mac ifite Safari: menu Dosiye, hanyuma « Shyira kuri Dock ».
+637|Shyiramo Kibo: ikimenyetso kuri ecran yawe, ifunguka ukanze rimwe, no idafite interineti.
