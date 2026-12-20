@@ -35,6 +35,8 @@ window.KIBO = {
   ],
   // Ligne « autres moyens de paiement disponibles plus tard » (noms en texte, sans logos de marques) ; false = ne pas l'afficher.
   bientot: true,
+  // Bouton « Partager » : adresse publique de Kibo envoyée sur WhatsApp, Facebook, X, etc.
+  partage: { url: 'https://apsasante.jacquesdunia2015.workers.dev/kibo/' },
   // Programme de paiement APSA (site apsasante, dossier paiement/). Adresse relative à l'application.
   // Vide = pas de paiement en ligne : seuls les codes envoyés par APSA sont proposés.
   api: '../api/',

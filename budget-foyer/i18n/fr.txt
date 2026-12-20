@@ -636,3 +636,12 @@
 635|Ouvrez le menu du navigateur (⋮), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».
 636|Sur ordinateur, ouvrez Kibo dans Chrome ou Edge, puis cliquez sur l'icône d'installation dans la barre d'adresse. Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock ».
 637|Installez Kibo : une icône sur votre écran, ouverture en un clic, même sans internet.
+638|Partager
+639|Partager Kibo
+640|Kibo, budget du foyer : une application APSA pour gérer l'argent de la famille. 30 jours gratuits.
+641|Plus d'options
+642|Copier le lien
+643|Lien copié.
+644|Pour TikTok, YouTube, Instagram et les autres applications, touchez « Plus d'options » ou copiez le lien et collez-le dans l'application.
+645|Fermer
+646|E-mail

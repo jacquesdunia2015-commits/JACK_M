@@ -636,3 +636,12 @@
 635|Fungua menyu ya kivinjari (⋮), kisha « Sakinisha programu » au « Ongeza kwenye skrini ya mwanzo ».
 636|Kwenye kompyuta, fungua Kibo kwenye Chrome au Edge, kisha bofya aikoni ya kusakinisha kwenye upau wa anwani. Kwenye Mac yenye Safari: menyu ya Faili, kisha « Ongeza kwenye Dock ».
 637|Sakinisha Kibo: aikoni kwenye skrini yako, inafunguka kwa mguso mmoja, hata bila intaneti.
+638|Shiriki
+639|Shiriki Kibo
+640|Kibo, bajeti ya nyumbani: programu ya APSA ya kusimamia pesa za familia. Siku 30 bure.
+641|Chaguo zaidi
+642|Nakili kiungo
+643|Kiungo kimenakiliwa.
+644|Kwa TikTok, YouTube, Instagram na programu nyingine, gusa « Chaguo zaidi » au nakili kiungo kisha ukibandike kwenye programu.
+645|Funga
+646|Barua pepe

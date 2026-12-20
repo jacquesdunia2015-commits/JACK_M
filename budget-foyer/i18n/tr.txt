@@ -636,3 +636,12 @@
 635|Tarayıcı menüsünü (⋮) açın, ardından “Uygulamayı yükle” veya “Ana ekrana ekle”yi seçin.
 636|Bilgisayarda Kibo'yu Chrome veya Edge'de açın, ardından adres çubuğundaki yükleme simgesine tıklayın. Safari'li Mac'te: Dosya menüsü, ardından “Dock'a Ekle”.
 637|Kibo'yu yükleyin: ekranınızda bir simge, tek dokunuşla açılır, internet olmadan da çalışır.
+638|Paylaş
+639|Kibo'yu paylaş
+640|Kibo, ev bütçesi: ailenin parasını yönetmek için bir APSA uygulaması. 30 gün ücretsiz.
+641|Diğer seçenekler
+642|Bağlantıyı kopyala
+643|Bağlantı kopyalandı.
+644|TikTok, YouTube, Instagram ve diğer uygulamalar için “Diğer seçenekler”e dokunun ya da bağlantıyı kopyalayıp uygulamaya yapıştırın.
+645|Kapat
+646|E-posta

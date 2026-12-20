@@ -636,3 +636,12 @@
 635|Fungura menu ya mushakisha (⋮), hanyuma « Shyiramo porogaramu » cyangwa « Shyira kuri ecran y'ibanze ».
 636|Kuri mudasobwa, fungura Kibo muri Chrome cyangwa Edge, hanyuma ukande ku kimenyetso cyo gushyiramo kiri mu mwanya wa aderesi. Kuri Mac ifite Safari: menu Dosiye, hanyuma « Shyira kuri Dock ».
 637|Shyiramo Kibo: ikimenyetso kuri ecran yawe, ifunguka ukanze rimwe, no idafite interineti.
+638|Sangiza
+639|Sangiza Kibo
+640|Kibo, ingengo y'imari y'urugo: porogaramu ya APSA yo gucunga amafaranga y'umuryango. Iminsi 30 ku buntu.
+641|Ibindi
+642|Koporora umurongo
+643|Umurongo wakoporowe.
+644|Kuri TikTok, YouTube, Instagram n'izindi porogaramu, kanda « Ibindi » cyangwa ukoporore umurongo uwushyire muri porogaramu.
+645|Funga
+646|Imeyili

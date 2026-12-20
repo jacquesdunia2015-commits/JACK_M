@@ -636,3 +636,12 @@
 635|Åbn browserens menu (⋮), og vælg »Installer app« eller »Føj til startskærm«.
 636|På computeren åbner du Kibo i Chrome eller Edge og klikker på installationsikonet i adresselinjen. På Mac med Safari: menuen Arkiv, derefter »Føj til Dock«.
 637|Installer Kibo: et ikon på skærmen, åbner med ét tryk, også uden internet.
+638|Del
+639|Del Kibo
+640|Kibo, husholdningsbudget: en app fra APSA til at styre familiens penge. 30 dage gratis.
+641|Flere muligheder
+642|Kopiér linket
+643|Linket er kopieret.
+644|Til TikTok, YouTube, Instagram og andre apps trykker du på »Flere muligheder«, eller kopierer linket og indsætter det i appen.
+645|Luk
+646|E-mail

@@ -636,3 +636,12 @@
 635|Open het browsermenu (⋮) en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.
 636|Open Kibo op de computer in Chrome of Edge en klik op het installatiepictogram in de adresbalk. Op een Mac met Safari: menu Archief, dan ‘Voeg toe aan Dock’.
 637|Installeer Kibo: een pictogram op uw scherm, opent met één tik, ook zonder internet.
+638|Delen
+639|Kibo delen
+640|Kibo, huishoudbudget: een app van APSA om het geld van het gezin te beheren. 30 dagen gratis.
+641|Meer opties
+642|Link kopiëren
+643|Link gekopieerd.
+644|Voor TikTok, YouTube, Instagram en andere apps tikt u op ‘Meer opties’, of kopieert u de link en plakt u hem in de app.
+645|Sluiten
+646|E-mail

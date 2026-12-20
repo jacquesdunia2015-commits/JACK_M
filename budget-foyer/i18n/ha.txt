@@ -636,3 +636,12 @@
 635|Buɗe menu na burauza (⋮), sannan « Shigar da manhaja » ko « Ƙara zuwa allon gida ».
 636|A kwamfuta, buɗe Kibo a Chrome ko Edge, sannan danna alamar shigarwa a sandar adireshi. A Mac mai Safari: menu na Fayil, sannan « Ƙara zuwa Dock ».
 637|Shigar da Kibo: alama a allonka, tana buɗewa da taɓawa ɗaya, ko babu intanet.
+638|Raba
+639|Raba Kibo
+640|Kibo, kasafin kuɗin gida: manhajar APSA don sarrafa kuɗin iyali. Kwanaki 30 kyauta.
+641|Ƙarin zaɓuɓɓuka
+642|Kwafi mahaɗin
+643|An kwafi mahaɗin.
+644|Don TikTok, YouTube, Instagram da sauran manhajoji, taɓa « Ƙarin zaɓuɓɓuka » ko ka kwafi mahaɗin ka liƙa shi a manhajar.
+645|Rufe
+646|Imel

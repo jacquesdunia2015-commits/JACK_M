@@ -636,3 +636,12 @@
 635|Fungolá menu ya navigatere (⋮), sima « Kotya aplikasyo » to « Kobakisa na ekrá ya ebandeli ».
 636|Na ordinatere, fungolá Kibo na Chrome to Edge, sima bɛtá elembo ya kotya na esika ya adresi. Na Mac na Safari: menu Fisyé, sima « Kobakisa na Dock ».
 637|Tyá Kibo: elembo na ekrá na yo, efungwamaka na mbala moko, ata soki Internet ezali te.
+638|Kokabola
+639|Kokabola Kibo
+640|Kibo, mbongo ya ndako: aplikasyo ya APSA mpo na kobatela mbongo ya libota. Mikolo 30 ofele.
+641|Makambo mosusu
+642|Kokopia lyɛ́ŋi
+643|Lyɛ́ŋi ekopiami.
+644|Mpo na TikTok, YouTube, Instagram mpe aplikasyo mosusu, bɛtá « Makambo mosusu » to kopiá lyɛ́ŋi mpe kotyá yango na aplikasyo.
+645|Kokanga
+646|Imeli
