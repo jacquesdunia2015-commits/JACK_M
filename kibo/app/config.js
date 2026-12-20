@@ -27,6 +27,14 @@ window.KIBO = {
     email: 'contact@apsasante.com',
     site: 'https://apsasante.jacquesdunia2015.workers.dev'
   },
+  // Paiement Mobile Money à la main : le client envoie l'argent à un de ces numéros, puis la preuve à APSA sur WhatsApp,
+  // et APSA lui envoie un code d'activation (créé dans /apsa/gestion.html). Laissez numero vide : la ligne n'est pas affichée.
+  mobileMoney: [
+    { titre: 'Airtel Money', numero: '+243 999 870 833', nom: 'APSA' },
+    { titre: 'MTN Mobile Money', numero: '', nom: 'APSA' }   // numéro MTN à écrire ici
+  ],
+  // Ligne « Bientôt disponibles : cartes Visa et Mastercard, PayPal. » ; false = ne pas l'afficher.
+  bientot: true,
   // Programme de paiement APSA (site apsasante, dossier paiement/). Adresse relative à l'application.
   // Vide = pas de paiement en ligne : seuls les codes envoyés par APSA sont proposés.
   api: '../api/',
