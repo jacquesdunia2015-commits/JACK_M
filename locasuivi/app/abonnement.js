@@ -27,6 +27,10 @@ window.LOCA_ABONNEMENT = {
     { id: "B", nom: "Bailleur", logements: 15, prixMois: 5,  lancement: 3 },
     { id: "A", nom: "Agence",   logements: 60, prixMois: 10, lancement: 5 },
   ],
+  /* Locataires (espace Annonces) : 1 mois gratuit, puis à partir de 2 $ par mois (prix fixé par APSA le 20 décembre 2026). */
+  locataire: { nom: "Locataire", prixMois: 2 },
+  /* Adresse de LocaSuivi en ligne, utilisée par le bouton « Partager ». À changer si l'adresse change (ex. : locasuivi.apsasante.com). */
+  lienApp: "https://locasuivi.jacquesdunia2015.workers.dev",
   lancementMois: 6,   // durée du tarif de lancement, comptée après les 30 jours gratuits
   joursParMois: 31,   // durée donnée par un code d'activation d'un mois
 

@@ -1,8 +1,21 @@
 {
-  // LocaSuivi sur Cloudflare Workers : application statique (dossier app), sans serveur ni base de données.
+  // LocaSuivi sur Cloudflare Workers : l'application (dossier app) + le serveur des annonces (src/worker.js).
   // Dans Cloudflare : Workers et Pages > Créer > Importer un dépôt > JACK_M,
   // branche claude/locasuivi, répertoire racine : locasuivi.
   "name": "locasuivi",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app", "not_found_handling": "single-page-application" }
+  "assets": {
+    "directory": "./app",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Base de données des annonces. Si Cloudflare demande un identifiant :
+  // Stockage et bases de données > D1 > Créer « locasuivi », puis coller son identifiant ici dans "database_id".
+  "d1_databases": [{ "binding": "DB", "database_name": "locasuivi" }]
+  // Pour des vidéos plus lourdes (50 Mo au lieu de 20 Mo), créer un compartiment R2 « locasuivi-medias » et ajouter :
+  // ,"r2_buckets": [{ "binding": "MEDIAS", "bucket_name": "locasuivi-medias" }]
+  // Réglage secret à ajouter dans Cloudflare (Paramètres > Variables et secrets) : CODE_INSTALLATION
+  // (un code que vous choisissez, utilisé une seule fois pour créer votre compte administrateur).
 }

@@ -17,4 +17,9 @@ w.document.querySelector("#btnCreer").click(); await new Promise(r=>setTimeout(r
 const code=w.document.querySelector("#code").textContent; console.log("erreur:",w.document.querySelector("#erreur").textContent, "code:",code.slice(0,12));
 const [,p,s]=code.split("."); const ok=await webcrypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},await webcrypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:jwk.x,y:jwk.y},{name:"ECDSA",namedCurve:"P-256"},false,["verify"]),Buffer.from(s,"base64url"),new TextEncoder().encode(p));
 console.log("signature ok:",ok, JSON.parse(Buffer.from(p,"base64url")));
+// Code locataire (espace Annonces)
+w.document.querySelector("#clinique").value="Amani Bisimwa"; w.document.querySelector("#plan").value="L|1|2|2"; w.document.querySelector("#plan").dispatchEvent(new w.Event("input"));
+w.document.querySelector("#btnCreer").click(); await new Promise(r=>setTimeout(r,100));
+const c2=w.document.querySelector("#code").textContent, p2=JSON.parse(Buffer.from(c2.split(".")[1],"base64url"));
+console.log("code locataire :", p2.t==="L" && /^Locataire/.test(p2.f) ? "ok" : "ÉCHEC", p2.f);
 })();

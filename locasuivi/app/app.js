@@ -134,6 +134,7 @@ async function lireCode(code) {
   let ok = false; try { ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64d(m[2]), new TextEncoder().encode(m[1])); } catch (e) { }
   if (!ok) throw T("Ce code n'est pas valide (signature incorrecte). Demandez un nouveau code à APSA.");
   const p = JSON.parse(new TextDecoder().decode(b64d(m[1])));
+  if (p && p.t === "L") throw T("Ce code est un code locataire : entrez-le dans l'espace Annonces (🏡), onglet S'abonner.");
   if (!p || p.a !== "LS" || !/^\d{4}-\d{2}-\d{2}$/.test(p.d || "") || !p.c || !(+p.n > 0)) throw T("Ce code n'est pas valide.");
   return p;
 }
@@ -176,7 +177,7 @@ function banniereAbo() {
 /* ---------------- Interface ---------------- */
 const VUES = [
   ["tableau", "Tableau de bord", "🏠"], ["paiements", "Paiements", "💵"], ["baux", "Baux", "📄"], ["biens", "Logements", "🏘"],
-  ["locataires", "Locataires", "👥"], ["calendrier", "Calendrier", "📅"], ["rapports", "Rapports", "📊"], ["reglages", "Réglages", "⚙"], ["aide", "Guide", "📘"],
+  ["locataires", "Locataires", "👥"], ["calendrier", "Calendrier", "📅"], ["rapports", "Rapports", "📊"], ["annonces", "Annonces", "🏡"], ["reglages", "Réglages", "⚙"], ["aide", "Guide", "📘"],
 ];
 let vue = "tableau", param = "";
 const dlg = $("#dlg"), dlgForm = $("#dlgForm");
@@ -203,7 +204,7 @@ function rendreMenu() {
   $("#onglets").innerHTML = VUES.map(([id, t, ic]) => `<a href="#/${id}"${vue === id ? ' aria-current="page"' : ""}>${ic} ${esc(T(t))}</a>`).join("");
   $("#choixLangue").innerHTML = Object.entries(LANGUES).map(([k, l]) => opt(k, l.nom + (l.relire ? " ✎" : ""), LANGUE)).join("");
   $("#sousTitre").textContent = D.reglages.bailleur ? D.reglages.bailleur : T("Suivi des loyers");
-  $("#txtInstaller").textContent = T("Installer");
+  $("#txtInstaller").textContent = T("Installer"); $("#txtPartager").textContent = T("Partager");
   document.documentElement.lang = LANGUE;
   $("#credit").innerHTML = `<img src="logo-apsa.png" alt="">${esc(T("Une application APSA, Actions pour la Promotion de la Santé en Afrique"))} · WhatsApp ${esc(ABO.telephone)} · ${esc(ABO.email)}`;
 }
@@ -212,6 +213,7 @@ function rendre() {
   rendreMenu();
   $("#btnVerrou").hidden = !ACC; $("#txtVerrou").textContent = T("Verrouiller");
   if (verrouille()) { $("#vue").innerHTML = ""; return; }
+  if (vue === "annonces") return window.LocaAnnonces ? window.LocaAnnonces.vue(param) : ($("#vue").innerHTML = "");
   if (!D.reglages.bailleur) return vueBienvenue();
   const f = { tableau: vueTableau, paiements: vuePaiements, baux: vueBaux, biens: vueBiens, locataires: vueLocataires, calendrier: vueCalendrier, rapports: vueRapports, reglages: vueReglages, aide: vueAide, bail: vueBail, recu: vueRecu, abonnement: () => { vue = "tableau"; vueTableau(); ouvrirAbonnement(); } }[vue] || vueTableau;
   f();
@@ -230,7 +232,8 @@ function vueBienvenue() {
    ${champ("tel", "Votre téléphone (WhatsApp)", "", 'inputmode="tel" autocomplete="tel"')}
    <label><span>${T("Monnaie habituelle des loyers")}</span><select name="devise">${opt("USD", T("Dollar américain ($)"), "USD")}${opt("CDF", T("Franc congolais (FC)"))}</select></label>
    <div class="bar"><button class="pri" type="submit">${T("Commencer")}</button><button type="button" data-act="demo">${T("Essayer avec un exemple")}</button></div>
-  </form></div>`;
+  </form>
+  <div class="info" style="margin-top:14px">🏡 <b>${T("Vous cherchez une maison à louer ?")}</b> ${T("Pas besoin de remplir ce formulaire.")} <a class="btn sm" href="#/annonces">${T("Voir les annonces")}</a></div></div>`;
   $("#fBienvenue").addEventListener("submit", e => {
     e.preventDefault(); const f = new FormData(e.target), n = String(f.get("bailleur") || "").trim(); if (!n) return;
     Object.assign(D.reglages, { bailleur: n, tel: String(f.get("tel") || "").trim(), devise: f.get("devise") || "USD" });
@@ -453,7 +456,7 @@ function vuePaiements() {
   poser(`<h1>${T("Paiements")}</h1>
   <div class="bar noprint" style="margin-bottom:12px"><button class="pri" data-act="nouveauPaiement">💵 ${T("Enregistrer un paiement")}</button>
   <select id="selMois" style="max-width:200px" aria-label="${esc(T("Mois"))}">${moisDispo.map(k => opt(k, fmtMois(k), kSel)).join("")}</select>
-  <button data-act="exportPaiements">⬇ ${T("Excel (CSV)")}</button></div>
+  <button data-act="exportPaiements">⬇ ${T("Exporter (Excel, Word, PDF)")}</button></div>
   <p><b>${T("Total du mois")} : ${esc(fmtTotaux(tot))}</b> · ${T("{n} paiement(s)", { n: L.length })}</p>
   ${L.length ? `<div class="card tw"><table><thead><tr><th>${T("Date")}</th><th>${T("Locataire")}</th><th>${T("Logement")}</th><th class="n">${T("Montant")}</th><th>${T("Moyen")}</th><th class="noprint"></th></tr></thead><tbody>
   ${L.map(p => { const b = bail(p.bailId) || {}; return `<tr><td>${fmtD(p.date)}</td><td><a href="#/bail/${b.id}">${esc(locat(b.locId)?.nom || "?")}</a></td><td>${esc(bien(b.bienId)?.nom || "?")}</td><td class="n"><b>${esc(fmtM(p.montant, b.devise))}</b></td><td>${esc(T(p.moyen))}</td><td class="noprint"><a class="btn sm" href="#/recu/${p.id}">🧾</a></td></tr>`; }).join("")}</tbody></table></div>` : `<div class="card vide">${T("Aucun paiement ce mois-ci.")}</div>`}`);
@@ -547,7 +550,7 @@ function vueRapports() {
   const somme = cle => lignes.reduce((o, l) => { for (const [d, v] of Object.entries(l[cle])) o[d] = (o[d] || 0) + v; return o; }, {});
   const ans = [...new Set([new Date().getFullYear(), ...D.paiements.map(p => +p.date.slice(0, 4))])].sort().reverse();
   poser(`<h1>${T("Rapports")}</h1>
-  <div class="bar noprint" style="margin-bottom:12px"><select id="selAn" style="max-width:140px">${ans.map(a => opt(String(a), String(a), String(an))).join("")}</select><button data-act="imprimer">🖨 ${T("Imprimer ou PDF")}</button><button data-act="exportRapport" data-id="${an}">⬇ ${T("Excel (CSV)")}</button><button data-act="nouvelleDepense">+ ${T("Dépense (réparation, taxe…)")}</button></div>
+  <div class="bar noprint" style="margin-bottom:12px"><select id="selAn" style="max-width:140px">${ans.map(a => opt(String(a), String(a), String(an))).join("")}</select><button data-act="imprimer">🖨 ${T("Imprimer ou PDF")}</button><button data-act="exportRapport" data-id="${an}">⬇ ${T("Exporter (Excel, Word, PDF)")}</button><button data-act="nouvelleDepense">+ ${T("Dépense (réparation, taxe…)")}</button></div>
   <div class="only-print"><b>${esc(D.reglages.bailleur)}</b> · ${T("Rapport annuel {a}", { a: an })} · ${maintenant()}</div>
   <div class="card tw"><table><thead><tr><th>${T("Mois")}</th><th class="n">${T("Attendu")}</th><th class="n">${T("Encaissé")}</th><th class="n">${T("Dépenses")}</th></tr></thead><tbody>
   ${lignes.map(l => `<tr><td>${esc(fmtMois(l.k))}</td><td class="n">${esc(fmtTotaux(l.att))}</td><td class="n">${esc(fmtTotaux(l.enc))}</td><td class="n">${esc(fmtTotaux(l.dep))}</td></tr>`).join("")}
@@ -566,6 +569,15 @@ function formDepense() {
     if (!o.objet || !(o.montant > 0)) { erreur(T("Écrivez l'objet et le montant.")); return false; }
     D.depenses.push(o); noter("Dépense : " + o.objet); sauver();
   });
+}
+let EXPORT_EN_COURS = null;
+function choisirExport(titre, colonnes, lignes) {
+  EXPORT_EN_COURS = { titre, colonnes, lignes, feuille: titre, fichier: "LocaSuivi " + titre, sousTitre: D.reglages.bailleur + (D.reglages.tel ? " · " + D.reglages.tel : ""),
+    entete: `APSA, Actions pour la Promotion de la Santé en Afrique · WhatsApp ${ABO.telephone} · ${ABO.email}`, pied: T("Exporté depuis LocaSuivi le {d}.", { d: maintenant() }), vide: T("Rien pour l'instant.") };
+  const b = (f, t) => `<button type="button" data-act="exporter" data-f="${f}">${t}</button>`;
+  ouvrir(`<h3>⬇ ${esc(titre)}</h3><p class="muted">${T("{n} ligne(s). Choisissez le format :", { n: lignes.length })}</p>
+  <div class="bar">${b("xlsx", "📗 Excel")}${b("docx", "📘 Word")}${b("pdf", "📕 PDF")}${b("imprimer", "🖨 " + T("Imprimer"))}${b("csv", "CSV")}</div>
+  <div class="pied"><button type="button" data-act="fermer">${T("Fermer")}</button></div>`, null);
 }
 function csv(nom, L) {
   const q = v => /[";\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
@@ -600,6 +612,7 @@ function vueReglages() {
    <div class="bar"><button class="pri" data-act="sauvegarder">⬇ ${T("Télécharger une sauvegarde")}</button><label class="btn" style="margin:0;color:var(--ink)">⬆ ${T("Restaurer")}<input type="file" id="fichierRest" accept=".json,application/json" hidden></label></div>
    ${r.derniereSauvegarde ? `<p class="muted">${T("Dernière sauvegarde : {d}", { d: esc(r.derniereSauvegarde) })}</p>` : ""}</div>
   <div class="card"><h3>📲 ${T("Installer sur un autre appareil")}</h3>${aideInstall()}</div>
+  <div class="card"><h3>🔗 ${T("Partager LocaSuivi")}</h3><p class="muted">${T("Envoyez le lien de LocaSuivi à vos amis et collègues : WhatsApp, Facebook, X, TikTok et les autres réseaux.")}</p><button class="pri" data-act="partager">🔗 ${T("Partager")}</button></div>
   <div class="card"><h3>${T("À propos")}</h3><img src="logo-apsa.png" alt="APSA" style="height:54px;width:auto;background:#fff;border-radius:8px;padding:4px"><p>${T("LocaSuivi est une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique.")}</p><p class="muted">${esc(ABO.adresse)}<br>WhatsApp : ${esc(ABO.telephone)} · ${esc(ABO.email)}<br><a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a></p>
    <details><summary>${T("Journal des actions")}</summary><div class="tw" style="max-height:260px;overflow:auto"><table><tbody>${D.journal.slice(0, 100).map(x => `<tr><td class="muted" style="white-space:nowrap">${esc(x.quand)}</td><td>${esc(x.action)}</td></tr>`).join("")}</tbody></table></div></details>
    ${ACC ? "" : `<div class="bar" style="margin-top:10px"><button class="sm dan" data-act="toutEffacer">${T("Tout effacer sur cet appareil")}</button></div>`}</div>
@@ -686,7 +699,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if (!t) return;
   const a = t.dataset.act, id = t.dataset.id;
   const A = {
-    fermer, demo: chargerDemo, imprimer: () => window.print(), abonnement: () => ouvrirAbonnement(),
+    fermer, demo: chargerDemo, partager: () => window.LocaAnnonces ? window.LocaAnnonces.partager() : null, imprimer: () => window.print(), abonnement: () => ouvrirAbonnement(),
     nouveauBien: () => formBien(), modifierBien: () => formBien(bien(id)),
     nouveauLocataire: () => formLocataire(), modifierLocataire: () => formLocataire(locat(id)),
     nouveauBail: () => formBail(null, t.dataset.bien), modifierBail: () => formBail(bail(id)),
@@ -706,8 +719,9 @@ document.addEventListener("click", e => {
       const msg = `Bonjour APSA, je souhaite activer LocaSuivi.\nNom (exactement comme dans l'application) : ${D.reglages.bailleur}\nFormule : ${f ? f.nom : ""} · 1 mois · ${p} $\nN° de transaction : ${tr}\nLogements suivis : ${D.biens.length}\nDébut de l'essai gratuit : ${debutEssai()}`;
       window.open(`https://wa.me/${ABO.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); },
     sauvegarder: () => { D.reglages.derniereSauvegarde = maintenant(); sauver(); const x = Object.assign({}, D, { sauvegardeLe: maintenant() }); const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([JSON.stringify(x, null, 1)], { type: "application/json" })); a2.download = `LocaSuivi-sauvegarde-${aujourdhui()}.json`; document.body.appendChild(a2); a2.click(); a2.remove(); rendre(); },
-    exportPaiements: () => csv(`LocaSuivi-paiements-${aujourdhui()}.csv`, [["Date", "Heure", "Reçu", "Locataire", "Logement", "Montant", "Monnaie", "Moyen", "Transaction", "Note"], ...D.paiements.map(p => { const b = bail(p.bailId) || {}; return [p.date, p.heure || "", `LS-${String(p.numero || 0).padStart(5, "0")}`, locat(b.locId)?.nom || "", bien(b.bienId)?.nom || "", p.montant, b.devise, p.moyen, p.ref, p.note]; })]),
-    exportRapport: () => { const an = id; const L = [["Locataire", "Logement", "Mois", "Dû", "Payé", "Reste", "Monnaie", "État"]]; for (const b of D.baux) for (const m of calculBail(b).mois) if (m.k.startsWith(an)) L.push([locat(b.locId)?.nom || "", bien(b.bienId)?.nom || "", m.k, m.du, m.paye, m.reste, b.devise, m.etat]); csv(`LocaSuivi-rapport-${an}.csv`, L); },
+    exportPaiements: () => choisirExport(T("Paiements des loyers"), [T("Date"), T("Heure"), T("Reçu"), T("Locataire"), T("Logement"), T("Montant"), T("Monnaie"), T("Moyen"), T("Transaction"), T("Note")], D.paiements.slice().sort((a, b) => (b.date + (b.heure || "")).localeCompare(a.date + (a.heure || ""))).map(p => { const b = bail(p.bailId) || {}; return [fmtD(p.date), p.heure || "", `LS-${String(p.numero || 0).padStart(5, "0")}`, locat(b.locId)?.nom || "", bien(b.bienId)?.nom || "", p.montant, b.devise, T(p.moyen || ""), p.ref || "", p.note || ""]; })),
+    exportRapport: () => { const an = id; const L = []; for (const b of D.baux) for (const m of calculBail(b).mois) if (m.k.startsWith(an)) L.push([locat(b.locId)?.nom || "", bien(b.bienId)?.nom || "", fmtMois(m.k), m.du, m.paye, m.reste, b.devise, T(m.etat || "")]); choisirExport(T("Rapport des loyers {a}", { a: an }), [T("Locataire"), T("Logement"), T("Mois"), T("Dû"), T("Payé"), T("Reste"), T("Monnaie"), T("État")], L); },
+    exporter: () => { const x = EXPORT_EN_COURS; fermer(); if (!x) return; if (t.dataset.f === "csv") return csv(`LocaSuivi-${aujourdhui()}.csv`, [x.colonnes, ...x.lignes]); window.LocaExports.exporter(t.dataset.f, x).catch(er => toast(T("Export impossible sur cet appareil."))); },
     toutEffacer: () => { if (confirm(T("Tout effacer sur cet appareil ? Faites d'abord une sauvegarde.")) && confirm(T("Vraiment tout effacer ?"))) { const e2 = D.reglages.essaiDebut; D = VIDE(); D.reglages.essaiDebut = e2; sauver(); location.hash = "#/tableau"; rendre(); } },
   };
   if (A[a]) { e.preventDefault(); A[a](); }
@@ -813,8 +827,8 @@ let cacheA = 0; document.addEventListener("visibilitychange", () => { if (docume
 /* --- Démarrage --- */
 function demarrerDonnees() { const jv = jourFiable(); if (D.reglages.jourVu < jv) { D.reglages.jourVu = jv; sauver(); } appliquerTheme(); }
 if (!ACCS.list.length) { charger(); if (D.reglages.bailleur && !D.reglages.essaiDebut) D.reglages.essaiDebut = essaiAppareil() || aujourdhui(); demarrerDonnees(); }
+window.LocaSuivi = { ui: { T, esc, fmtD, fmtM, fmtN, toast, ouvrir, fermer, erreur, ABO, sansAccent, locale: LOCALE, bailleur: () => D.reglages.bailleur || "", devise: () => D.reglages.devise || "USD", licence: () => D.reglages.licence || "", rendre }, calculBail, etatAbo, finLancement, enLancement, lireCode, moisCouverts, get D() { return D; }, set D(x) { D = x; }, T, get compte() { return ACC; }, attendre: () => encQ };
 window.addEventListener("hashchange", route);
 route();
 if (ACCS.list.length) openLk("login"); else verifierLicence();
-window.LocaSuivi = { calculBail, etatAbo, finLancement, enLancement, lireCode, moisCouverts, get D() { return D; }, set D(x) { D = x; }, T, get compte() { return ACC; }, attendre: () => encQ };
 })();

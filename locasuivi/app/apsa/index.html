@@ -41,8 +41,8 @@ ol li{margin:4px 0}
 <section class="card">
   <h2>2. Créer un code d'activation (après avoir reçu le paiement)</h2>
   <div class="f2">
-    <label><span>Nom du bailleur ou de l'agence (exactement comme dans Réglages de LocaSuivi) *</span><input id="clinique" list="listeClients" placeholder="ex. Maison Kalinda"><datalist id="listeClients"></datalist></label>
-    <label><span>Formule</span><select id="plan"><option value="B|15|5|3">Bailleur · 15 logements · 3 $ puis 5 $/mois</option><option value="A|60|10|5">Agence · 60 logements · 5 $ puis 10 $/mois</option><option value="X|0|0|0">Agence, autre nombre de logements (ci-contre)</option></select></label>
+    <label><span>Nom du bailleur, de l'agence ou du locataire (exactement comme dans LocaSuivi) *</span><input id="clinique" list="listeClients" placeholder="ex. Maison Kalinda"><datalist id="listeClients"></datalist></label>
+    <label><span>Formule</span><select id="plan"><option value="B|15|5|3">Bailleur · 15 logements · 3 $ puis 5 $/mois</option><option value="A|60|10|5">Agence · 60 logements · 5 $ puis 10 $/mois</option><option value="X|0|0|0">Agence, autre nombre de logements (ci-contre)</option><option value="L|1|2|2">Locataire (espace Annonces) · 2 $/mois</option></select></label>
     <label><span>Logements permis (autre nombre seulement)</span><input id="nbLog" type="number" min="1" placeholder="ex. 100"></label>
     <label><span>Téléphone / WhatsApp du client</span><input id="telClient" placeholder="243812345678"></label>
     <label><span>Durée</span><select id="formule"><option value="31" selected>1 mois</option><option value="0">Autre date de fin…</option></select></label>
@@ -56,7 +56,7 @@ ol li{margin:4px 0}
   <div class="bar"><button class="pri" id="btnCreer">Créer le code</button></div>
   <p id="erreur" class="err" hidden></p>
   <div id="resultat" hidden>
-    <p class="ok">Code créé. Envoyez-le au client ; il le colle dans LocaSuivi : <i>Réglages → S'abonner ou entrer un code</i>.</p>
+    <p class="ok">Code créé. Envoyez-le au client ; il le colle dans LocaSuivi : <i>Réglages → S'abonner ou entrer un code</i> (bailleur) ou <i>Annonces → S'abonner</i> (locataire).</p>
     <div class="code" id="code"></div>
     <div class="bar" style="margin-top:8px"><button id="btnCopier">📋 Copier le code</button><button id="btnWa">💬 Envoyer par WhatsApp</button></div>
   </div>
@@ -113,17 +113,19 @@ $("#fichierCle").addEventListener("change", async e => {
 $("#garderCle").addEventListener("change", e => { if (!e.target.checked) localStorage.removeItem(CLE_PRIV); });
 try { const k = localStorage.getItem(CLE_PRIV); if (k) { $("#garderCle").checked = true; chargerCle(JSON.parse(k)); } } catch (e) { }
 
+const cleClient = n => ($("#plan").value[0] === "L" ? "L:" : "") + norm(n);
 function majFin() {
-  const c = clients()[norm($("#clinique").value)], j = +$("#formule").value;
+  const c = clients()[cleClient($("#clinique").value)], j = +$("#formule").value;
   const base = c && c.fin >= auj() ? c.fin : null;
   if (j) $("#fin").value = base ? plus(base, j) : plus(auj(), j - 1);
   $("#infoFin").textContent = base ? `Renouvellement : l'abonnement actuel finit le ${fr(base)} ; la nouvelle période commence après.` : (c ? `Abonnement précédent terminé le ${fr(c.fin)} : la nouvelle période commence aujourd'hui.` : "Nouveau client : la période commence aujourd'hui.");
   if (c && c.tel && !$("#telClient").value) $("#telClient").value = c.tel;
 }
 function majPrix() { const [pid, , pm, pl] = $("#plan").value.split("|");
+  if (pid === "L") { $("#prixAuto").textContent = "Locataire : 1 mois gratuit à l'inscription, puis 2 $ par mois. Le client entre ce code dans LocaSuivi : Annonces → S'abonner."; return; }
   $("#prixAuto").textContent = pid !== "X" ? `Prix d'un mois : ${pl} $ pendant les 6 premiers mois du client, puis ${pm} $.` : "Prix à convenir avec le client."; }
 for (const id of ["#clinique", "#formule"]) $(id).addEventListener("input", majFin);
-for (const id of ["#plan", "#formule"]) $(id).addEventListener("input", majPrix); majPrix();
+for (const id of ["#plan", "#formule"]) $(id).addEventListener("input", majPrix); majPrix(); $("#plan").addEventListener("input", majFin);
 
 $("#btnCreer").addEventListener("click", async () => {
   const er = m => { $("#erreur").textContent = m; $("#erreur").hidden = !m; };
@@ -136,23 +138,25 @@ $("#btnCreer").addEventListener("click", async () => {
   const sel = $("#formule"), formule = +sel.value ? sel.options[sel.selectedIndex].text : `jusqu'au ${fr(fin)}`;
   const [pid, pn] = $("#plan").value.split("|"), n = pid === "X" ? +$("#nbLog").value : +pn;
   if (!(n > 0)) return er("Écrivez le nombre de logements permis.");
-  const nomPlan = pid === "B" ? "Bailleur" : "Agence", formuleTxt = `${nomPlan} ${n} logements · ${formule}`;
+  const nomPlan = pid === "B" ? "Bailleur" : pid === "L" ? "Locataire" : "Agence", formuleTxt = pid === "L" ? `Locataire · ${formule}` : `${nomPlan} ${n} logements · ${formule}`;
   const charge = { v: 1, a: "LS", c: cl, d: fin, f: formuleTxt, n, e: auj(), i: b64u(crypto.getRandomValues(new Uint8Array(6))) };
+  if (pid === "L") charge.t = "L"; // code locataire : marche seulement dans l'espace Annonces
   const p = b64u(new TextEncoder().encode(JSON.stringify(charge)));
   const sig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, PRIV, new TextEncoder().encode(p)));
   const code = `LS1.${p}.${b64u(sig)}`;
-  const tous = clients(), k = norm(cl), c = tous[k] || { nom: cl, codes: [] };
+  const tous = clients(), k = cleClient(cl), c = tous[k] || { nom: cl, codes: [] };
+  c.role = pid === "L" ? "locataire" : "bailleur";
   c.nom = cl; c.tel = $("#telClient").value.trim() || c.tel || ""; if (!c.fin || fin > c.fin) c.fin = fin;
   c.codes.push({ date: auj(), fin, formule: formuleTxt, moyen: $("#moyen").value, montant: $("#montant").value.trim(), transaction: $("#transaction").value.trim(), code });
   tous[k] = c; garder(tous);
-  dernier = { code, cl, fin, tel: c.tel };
+  dernier = { code, cl, fin, tel: c.tel, loc: pid === "L" };
   $("#code").textContent = code; $("#resultat").hidden = false;
   for (const id of ["#clinique", "#telClient", "#montant", "#transaction"]) $(id).value = "";
   liste(); majFin();
 });
 $("#btnCopier").addEventListener("click", async () => { try { await navigator.clipboard.writeText(dernier.code); $("#btnCopier").textContent = "✓ Copié"; setTimeout(() => $("#btnCopier").textContent = "📋 Copier le code", 1500); } catch (e) { alert(dernier.code); } });
 $("#btnWa").addEventListener("click", () => {
-  const msg = `Bonjour, merci pour votre paiement.\nVoici votre code d'activation LocaSuivi pour ${dernier.cl}, valable jusqu'au ${fr(dernier.fin)} :\n\n${dernier.code}\n\nDans LocaSuivi : Réglages → S'abonner ou entrer un code, collez le code puis touchez « Activer ».\nAPSA, +243 999 870 833`;
+  const msg = `Bonjour, merci pour votre paiement.\nVoici votre code d'activation LocaSuivi pour ${dernier.cl}, valable jusqu'au ${fr(dernier.fin)} :\n\n${dernier.code}\n\n${dernier.loc ? "Dans LocaSuivi : Annonces → S'abonner, collez le code puis touchez « Activer »." : "Dans LocaSuivi : Réglages → S'abonner ou entrer un code, collez le code puis touchez « Activer »."}\nAPSA, +243 999 870 833`;
   window.open(`https://wa.me/${String(dernier.tel || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 
@@ -162,11 +166,11 @@ function liste() {
   $("#tClients").innerHTML = t.length ? t.map(c => {
     const j = Math.round((dl(c.fin) - dl(auj())) / 864e5), dp = c.codes[c.codes.length - 1] || {};
     const p = j < 0 ? `<span class="pill r">terminé</span>` : j < 14 ? `<span class="pill o">${j + 1} j restants</span>` : `<span class="pill g">actif</span>`;
-    return `<tr><td><b>${esc(c.nom)}</b><div class="muted">${esc(c.tel)}</div></td><td>${fr(c.fin)}</td><td>${p}</td><td>${fr(dp.date)} · ${esc(dp.moyen)} ${esc(dp.montant)}<div class="muted">${esc(dp.transaction)}</div></td><td>${c.codes.length}</td>
-    <td><button class="sm" data-renouv="${esc(c.nom)}">Renouveler</button></td></tr>`;
+    return `<tr><td><b>${esc(c.nom)}</b>${c.role === "locataire" ? ` <span class="pill o">locataire</span>` : ""}<div class="muted">${esc(c.tel)}</div></td><td>${fr(c.fin)}</td><td>${p}</td><td>${fr(dp.date)} · ${esc(dp.moyen)} ${esc(dp.montant)}<div class="muted">${esc(dp.transaction)}</div></td><td>${c.codes.length}</td>
+    <td><button class="sm" data-renouv="${esc(c.nom)}" data-role="${esc(c.role || "")}">Renouveler</button></td></tr>`;
   }).join("") : `<tr><td colspan="6" class="muted">Aucun client pour l'instant.</td></tr>`;
 }
-$("#tClients").addEventListener("click", e => { const b = e.target.closest("[data-renouv]"); if (!b) return; $("#clinique").value = b.dataset.renouv; $("#telClient").value = ""; majFin(); $("#clinique").scrollIntoView({ behavior: "smooth", block: "center" }); });
+$("#tClients").addEventListener("click", e => { const b = e.target.closest("[data-renouv]"); if (!b) return; $("#clinique").value = b.dataset.renouv; $("#telClient").value = ""; if (b.dataset.role === "locataire") $("#plan").value = "L|1|2|2"; else if ($("#plan").value[0] === "L") $("#plan").value = "B|15|5|3"; majPrix(); majFin(); $("#clinique").scrollIntoView({ behavior: "smooth", block: "center" }); });
 $("#btnCsv").addEventListener("click", () => {
   const q = v => /[";\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
   const L = [["Bailleur", "Téléphone", "Date", "Formule", "Fin", "Moyen", "Montant", "Transaction"]];

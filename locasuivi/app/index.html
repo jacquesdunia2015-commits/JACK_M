@@ -114,6 +114,19 @@ button.lien{background:none;border:0;color:var(--pri);padding:6px 0;min-height:3
  .only-print{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Espace Annonces */
+.p-bleu{background:var(--soft);color:var(--pri)}
+.f3{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+label.case{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}label.case input{width:auto;min-height:0;margin-top:4px}label.case span{display:inline;margin:0}
+fieldset.roles{border:0;padding:0;margin:0 0 8px}.jours{display:flex;flex-wrap:wrap;gap:4px 14px}
+.an-tete{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+nav.sous{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}nav.sous a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}nav.sous a[aria-current=page]{background:var(--pri-bg);color:#fff;border-color:var(--pri-bg)}
+.an-liste{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.an-carte{display:flex;flex-direction:column;gap:8px}.an-carte>img,.an-vide{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft)}.an-vide{display:grid;place-items:center;font-size:48px}
+.an-carte h3{margin:0 0 4px}.an-carte p{margin:4px 0}.an-bailleur{margin:-6px 4px 6px;font-size:13px}
+.an-galerie{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin:8px 0}.an-galerie>div{position:relative}.an-galerie img,.an-galerie video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#000}.an-galerie>div button{position:absolute;top:4px;right:4px;min-height:32px;padding:2px 8px}
+.an-prog{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;font-size:13px;margin:4px 0}.an-prog progress{width:100%}
+.an-demande{margin-bottom:10px}.an-demande h4{margin:6px 0}.export{margin:4px 0 8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -123,6 +136,7 @@ button.lien{background:none;border:0;color:var(--pri);padding:6px 0;min-height:3
   <div class="titre"><b>LocaSuivi</b><small id="sousTitre">Suivi des loyers</small></div>
   <div class="outils">
    <button type="button" id="btnVerrou" hidden title="Verrouiller">🔒 <span id="txtVerrou">Verrouiller</span></button>
+   <button type="button" id="btnPartager" data-act="partager" title="Partager">🔗 <span id="txtPartager">Partager</span></button>
    <button type="button" id="btnInstaller" hidden>⬇ <span id="txtInstaller">Installer</span></button>
    <select id="choixLangue" aria-label="Langue"></select>
   </div>
@@ -149,6 +163,10 @@ button.lien{background:none;border:0;color:var(--pri);padding:6px 0;min-height:3
 <dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
 <script src="abonnement.js"></script>
 <script src="langues.js"></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="exports.js"></script>
+<script src="partage.js"></script>
+<script src="annonces.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
