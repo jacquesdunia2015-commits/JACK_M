@@ -315,9 +315,10 @@ Ce guide explique pas à pas comment utiliser APSA Clinique. Lisez une partie à
 3. Payer plusieurs mois coûte moins cher : 3 mois 27 $, 6 mois 48 $, 12 mois 84 $, 2 ans 156 $, 4 ans 288 $, 5 ans 300 $.
 4. Touchez « S'abonner » et choisissez la durée.
 5. Payez par Airtel Money au +243 999 870 833.
-6. Envoyez sur WhatsApp le numéro de transaction reçu par SMS. Vous recevez un code.
-7. Écrivez ce code dans « Code d'activation », puis touchez « Activer ». Le code marche sans internet.
-8. Si l'abonnement finit, vos données restent. Vous pouvez toujours les voir et les sauvegarder.
+6. Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money et autres) seront disponibles ultérieurement. Un communiqué sera adressé aux abonnés.
+7. Envoyez sur WhatsApp le numéro de transaction reçu par SMS. Vous recevez un code.
+8. Écrivez ce code dans « Code d'activation », puis touchez « Activer ». Le code marche sans internet.
+9. Si l'abonnement finit, vos données restent. Vous pouvez toujours les voir et les sauvegarder.
 
 ### 30. En cas de problème
 
@@ -608,9 +609,10 @@ This guide explains, step by step, how to use APSA Clinique. Read one part at a 
 3. Paying for several months costs less: 3 months 27 $, 6 months 48 $, 12 months 84 $, 2 years 156 $, 4 years 288 $, 5 years 300 $.
 4. Tap “Subscribe” and choose the length.
 5. Pay by Airtel Money to +243 999 870 833.
-6. Send on WhatsApp the transaction number you received by SMS. You receive a code.
-7. Type this code in “Activation code”, then tap “Activate”. The code works without internet.
-8. If the subscription ends, your data stays. You can still see it and back it up.
+6. Other payment methods (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money and others) will be available later. An announcement will be sent to subscribers.
+7. Send on WhatsApp the transaction number you received by SMS. You receive a code.
+8. Type this code in “Activation code”, then tap “Activate”. The code works without internet.
+9. If the subscription ends, your data stays. You can still see it and back it up.
 
 ### 30. If there is a problem
 
@@ -901,9 +903,10 @@ Siku 30 za majaribio bure. Baadaye, usajili wa mwezi 1 ni 5 $ kwa miezi 6 ya kwa
 3. Kulipa miezi mingi ni nafuu zaidi: miezi 3 27 $, miezi 6 48 $, miezi 12 84 $, miaka 2 156 $, miaka 4 288 $, miaka 5 300 $.
 4. Gusa « Jisajili » na uchague muda.
 5. Lipa kwa Airtel Money kwa +243 999 870 833.
-6. Tuma kwa WhatsApp namba ya muamala uliyopokea kwa SMS. Utapokea msimbo.
-7. Andika msimbo huo kwenye « Msimbo wa kuwezesha », kisha gusa « Wezesha ». Msimbo unafanya kazi bila intaneti.
-8. Usajili ukiisha, data zako zinabaki. Bado unaweza kuziona na kuzihifadhi.
+6. Njia nyingine za malipo (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money na nyinginezo) zitapatikana baadaye. Tangazo litatumwa kwa waliojisajili.
+7. Tuma kwa WhatsApp namba ya muamala uliyopokea kwa SMS. Utapokea msimbo.
+8. Andika msimbo huo kwenye « Msimbo wa kuwezesha », kisha gusa « Wezesha ». Msimbo unafanya kazi bila intaneti.
+9. Usajili ukiisha, data zako zinabaki. Bado unaweza kuziona na kuzihifadhi.
 
 ### 30. Ukipata tatizo
 
@@ -1194,9 +1197,10 @@ Mikolo 30 ya komeka ofele. Sima, abonnement ya sanza 1 ezali 5 $ mpo na sanza 6 
 3. Kofuta sanza ebele ezali na ntalo ya moke: sanza 3 27 $, sanza 6 48 $, sanza 12 84 $, mibu 2 156 $, mibu 4 288 $, mibu 5 300 $.
 4. Fina « Kozwa abonnement » mpe pona ntango.
 5. Futa na Airtel Money na +243 999 870 833.
-6. Tinda na WhatsApp numéro ya transaction oyo ozwi na SMS. Okozwa code.
-7. Koma code yango na « Code d'activation », sima fina « Pelisa ». Code esalaka ata internet ezali te.
-8. Soki abonnement esili, ba données na yo etikalaka. Okoki kaka kotala yango mpe kosala sauvegarde.
+6. Banzela mosusu ya kofuta (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money mpe mosusu) ekobima nsima. Tokotinda liyebisi (communiqué) epai ya bato nyonso oyo bazwi abonnement.
+7. Tinda na WhatsApp numéro ya transaction oyo ozwi na SMS. Okozwa code.
+8. Koma code yango na « Code d'activation », sima fina « Pelisa ». Code esalaka ata internet ezali te.
+9. Soki abonnement esili, ba données na yo etikalaka. Okoki kaka kotala yango mpe kosala sauvegarde.
 
 ### 30. Soki likambo moko ezali
 
@@ -1487,9 +1491,10 @@ Matuku 30 a diteta dia patupu. Pashishe, abonnement wa ngondo 1 udi 5 $ mu ngond
 3. Kufuta ngondo ya bungi kudi ne mushinga mukese: ngondo 3 27 $, ngondo 6 48 $, ngondo 12 84 $, bidimu 2 156 $, bidimu 4 288 $, bidimu 5 300 $.
 4. Lengayi pa « Angata abonnement » ne sungulayi tshikondo.
 5. Futayi ku Airtel Money ku +243 999 870 833.
-6. Tumayi ku WhatsApp nomba wa transaction unudi nupeta ku SMS. Nenupete code.
-7. Fundayi code eu mu « Code d'activation », pashishe lengayi pa « Tuadija ». Code udi wenza mudimu nansha kakuyi internet.
-8. Biampa abonnement ujika, ma données enu adi ashala. Nudi mua kuatangila ne kuenza sauvegarde.
+6. Mishindu mikuabu ya kufuta (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ne mikuabu) neyikaleku pashishe. Netutumine bantu bonso badi ne abonnement mukenji (communiqué).
+7. Tumayi ku WhatsApp nomba wa transaction unudi nupeta ku SMS. Nenupete code.
+8. Fundayi code eu mu « Code d'activation », pashishe lengayi pa « Tuadija ». Code udi wenza mudimu nansha kakuyi internet.
+9. Biampa abonnement ujika, ma données enu adi ashala. Nudi mua kuatangila ne kuenza sauvegarde.
 
 ### 30. Biampa kudi lutatu
 
@@ -1780,9 +1785,10 @@ Bilumbu 30 ya kumeka ya pamba. Na nima, abonnement ya ngonda 1 kele 5 $ na ngond
 3. Kufuta ngonda mingi ke kulumusa ntalu: ngonda 3 27 $, ngonda 6 48 $, ngonda 12 84 $, bamvula 2 156 $, bamvula 4 288 $, bamvula 5 300 $.
 4. Simba « Baka abonnement » mpi sola ntangu.
 5. Futa na Airtel Money na +243 999 870 833.
-6. Tinda na WhatsApp numéro ya transaction yina nge me baka na SMS. Nge ta baka code.
-7. Sonika code yango na « Code d'activation », na nima simba « Bandisa ». Code ke sala ata internet kele ve.
-8. Kana abonnement me mana, ba données na nge ke bikala. Nge lenda kaka kutala yo mpi kusala sauvegarde.
+6. Banzila ya nkaka ya kufuta (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ti ya nkaka) ta vanda na nima. Beto ta tinda nsangu (communiqué) na bantu yonso ke na abonnement.
+7. Tinda na WhatsApp numéro ya transaction yina nge me baka na SMS. Nge ta baka code.
+8. Sonika code yango na « Code d'activation », na nima simba « Bandisa ». Code ke sala ata internet kele ve.
+9. Kana abonnement me mana, ba données na nge ke bikala. Nge lenda kaka kutala yo mpi kusala sauvegarde.
 
 ### 30. Kana mpasi mosi kele
 
@@ -2073,9 +2079,10 @@ Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada ve
 3. Pagar varios meses cuesta menos: 3 meses 27 $, 6 meses 48 $, 12 meses 84 $, 2 años 156 $, 4 años 288 $, 5 años 300 $.
 4. Toque « Suscribirse » y elija la duración.
 5. Pague por Airtel Money al +243 999 870 833.
-6. Envíe por WhatsApp el número de transacción recibido por SMS. Recibirá un código.
-7. Escriba este código en « Código de activación » y toque « Activar ». El código funciona sin internet.
-8. Si la suscripción termina, sus datos se quedan. Puede seguir viéndolos y guardándolos.
+6. Los demás medios de pago (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money y otros) estarán disponibles más adelante. Se enviará un comunicado a los suscriptores.
+7. Envíe por WhatsApp el número de transacción recibido por SMS. Recibirá un código.
+8. Escriba este código en « Código de activación » y toque « Activar ». El código funciona sin internet.
+9. Si la suscripción termina, sus datos se quedan. Puede seguir viéndolos y guardándolos.
 
 ### 30. Si hay un problema
 
@@ -2366,9 +2373,10 @@ Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada ve
 3. कई महीने एक साथ देने पर कम लगता है: 3 महीने 27 $, 6 महीने 48 $, 12 महीने 84 $, 2 साल 156 $, 4 साल 288 $, 5 साल 300 $।
 4. “सदस्यता लें” दबाएँ और अवधि चुनें।
 5. Airtel Money से +243 999 870 833 पर भुगतान करें।
-6. SMS से मिला लेन-देन नंबर WhatsApp पर भेजें। आपको एक कोड मिलेगा।
-7. यह कोड “एक्टिवेशन कोड” में लिखें, फिर “एक्टिवेट करें” दबाएँ। कोड बिना इंटरनेट के भी चलता है।
-8. अगर सदस्यता खत्म हो जाए, तो आपका डेटा रहता है। आप उसे देख और बचा सकते हैं।
+6. भुगतान के अन्य तरीके (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money और अन्य) बाद में उपलब्ध होंगे। सदस्यों को एक सूचना भेजी जाएगी।
+7. SMS से मिला लेन-देन नंबर WhatsApp पर भेजें। आपको एक कोड मिलेगा।
+8. यह कोड “एक्टिवेशन कोड” में लिखें, फिर “एक्टिवेट करें” दबाएँ। कोड बिना इंटरनेट के भी चलता है।
+9. अगर सदस्यता खत्म हो जाए, तो आपका डेटा रहता है। आप उसे देख और बचा सकते हैं।
 
 ### 30. कोई समस्या हो तो
 
@@ -2659,9 +2667,10 @@ Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada ve
 3. 一次付几个月更便宜：3 个月 27 $，6 个月 48 $，12 个月 84 $，2 年 156 $，4 年 288 $，5 年 300 $。
 4. 点“立即订阅”并选择时长。
 5. 用 Airtel Money 付款到 +243 999 870 833。
-6. 把短信收到的交易号用 WhatsApp 发过去。您会收到一个代码。
-7. 把代码输入“激活码”，然后点“激活”。没有网络也能用。
-8. 订阅结束后，您的数据仍然保留。您仍然可以查看和备份。
+6. 其他付款方式（Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money 等）将于稍后开通。届时将向订阅用户发布通知。
+7. 把短信收到的交易号用 WhatsApp 发过去。您会收到一个代码。
+8. 把代码输入“激活码”，然后点“激活”。没有网络也能用。
+9. 订阅结束后，您的数据仍然保留。您仍然可以查看和备份。
 
 ### 30. 遇到问题时
 
@@ -2952,9 +2961,10 @@ Tile 30 lajɛli fu. O kɔ, kalo 1 abonnement ye 5 $ ye kalo 6 fɔlɔw kɔnɔ (da
 3. Ni i ye kalo caman sara ɲɔgɔn fɛ, a sɔngɔ ka dɔgɔ: kalo 3 27 $, kalo 6 48 $, kalo 12 84 $, san 2 156 $, san 4 288 $, san 5 300 $.
 4. « Abonnement ta » digi ka waati sugandi.
 5. A sara Airtel Money fɛ +243 999 870 833 kan.
-6. I ye transaction nimɔrɔ min sɔrɔ SMS fɛ, o ci WhatsApp fɛ. I bɛ code dɔ sɔrɔ.
-7. O code sɛbɛn « Code d'activation » kɔnɔ, o kɔ « A daminɛ » digi. Code bɛ baara kɛ hali internet tɛ yen.
-8. Ni abonnement banna, i ka données bɛ to. I bɛ se ka u filɛ ka sauvegarde kɛ.
+6. Sara cogo wɛrɛw (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ani dɔ wɛrɛw) bɛna sɔrɔ kɔfɛ. Kunnafoni bɛna ci abonnement tabagaw ma.
+7. I ye transaction nimɔrɔ min sɔrɔ SMS fɛ, o ci WhatsApp fɛ. I bɛ code dɔ sɔrɔ.
+8. O code sɛbɛn « Code d'activation » kɔnɔ, o kɔ « A daminɛ » digi. Code bɛ baara kɛ hali internet tɛ yen.
+9. Ni abonnement banna, i ka données bɛ to. I bɛ se ka u filɛ ka sauvegarde kɛ.
 
 ### 30. Ni gɛlɛya dɔ bɛ yen
 
@@ -3245,9 +3255,10 @@ Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo APSA Clinique. Jàng
 3. Fey ay weer yu bare dafa gën a yomb: 3 weer 27 $, 6 weer 48 $, 12 weer 84 $, 2 at 156 $, 4 at 288 $, 5 at 300 $.
 4. Bësal « Jël abonnement » te tànn diir bi.
 5. Feyal ak Airtel Money ci +243 999 870 833.
-6. Yónnee ci WhatsApp nimerowu transaction bi nga jot ci SMS. Dinga jot benn code.
-7. Bindal code boobu ci « Code d'activation », ba noppi bësal « Doxal ». Code bi dafay dox doonte amul internet.
-8. Su abonnement bi jeexee, say données dañuy des. Mën nga leen xool ak def sauvegarde.
+6. Yeneeni anam yu fey (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ak yeneen) dinañu am ci kanam. Dinañu yónne xibaar ñi am abonnement.
+7. Yónnee ci WhatsApp nimerowu transaction bi nga jot ci SMS. Dinga jot benn code.
+8. Bindal code boobu ci « Code d'activation », ba noppi bësal « Doxal ». Code bi dafay dox doonte amul internet.
+9. Su abonnement bi jeexee, say données dañuy des. Mën nga leen xool ak def sauvegarde.
 
 ### 30. Su am jafe-jafe
 
@@ -3538,9 +3549,10 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 3. Kwishyura amezi menshi bihendutse: amezi 3 ni 27 $, amezi 6 ni 48 $, amezi 12 ni 84 $, imyaka 2 ni 156 $, imyaka 4 ni 288 $, imyaka 5 ni 300 $.
 4. Kanda « Kwiyandikisha » uhitemo igihe.
 5. Ishyura ukoresheje Airtel Money kuri +243 999 870 833.
-6. Ohereza kuri WhatsApp nimero y'igikorwa (transaction) wakiriye muri SMS. Uhabwa kode.
-7. Andika iyo kode muri « Kode yo gufungura », hanyuma ukande « Fungura ». Kode ikora nta interineti.
-8. Ifatabuguzi niryarangira, amakuru yawe aguma. Ushobora buri gihe kuyareba no kuyabika.
+6. Ubundi buryo bwo kwishyura (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money n'ubundi) buzaboneka nyuma. Abafatabuguzi bazamenyeshwa binyuze mu itangazo.
+7. Ohereza kuri WhatsApp nimero y'igikorwa (transaction) wakiriye muri SMS. Uhabwa kode.
+8. Andika iyo kode muri « Kode yo gufungura », hanyuma ukande « Fungura ». Kode ikora nta interineti.
+9. Ifatabuguzi niryarangira, amakuru yawe aguma. Ushobora buri gihe kuyareba no kuyabika.
 
 ### 30. Iyo hari ikibazo
 
@@ -3831,9 +3843,10 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 3. دفع عدة أشهر معًا أرخص: 3 أشهر 27 $، 6 أشهر 48 $، 12 شهرًا 84 $، سنتان 156 $، 4 سنوات 288 $، 5 سنوات 300 $.
 4. المس « اشترك » واختر المدة.
 5. ادفع عبر Airtel Money إلى الرقم +243 999 870 833.
-6. أرسل على WhatsApp رقم العملية الذي وصلك في رسالة SMS. ستحصل على رمز.
-7. اكتب هذا الرمز في « رمز التفعيل »، ثم المس « تفعيل ». يعمل الرمز بدون إنترنت.
-8. إذا انتهى الاشتراك، تبقى بياناتك. يمكنك دائمًا رؤيتها وحفظها.
+6. ستتوفر طرق الدفع الأخرى (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money وغيرها) لاحقًا. سيتم إرسال بلاغ إلى المشتركين.
+7. أرسل على WhatsApp رقم العملية الذي وصلك في رسالة SMS. ستحصل على رمز.
+8. اكتب هذا الرمز في « رمز التفعيل »، ثم المس « تفعيل ». يعمل الرمز بدون إنترنت.
+9. إذا انتهى الاشتراك، تبقى بياناتك. يمكنك دائمًا رؤيتها وحفظها.
 
 ### 30. عند حدوث مشكلة
 
@@ -4124,9 +4137,10 @@ Este guia explica passo a passo como usar o APSA Clinique. Leia uma parte de cad
 3. Pagar vários meses de uma vez sai mais barato: 3 meses 27 $, 6 meses 48 $, 12 meses 84 $, 2 anos 156 $, 4 anos 288 $, 5 anos 300 $.
 4. Toque em « Assinar » e escolha a duração.
 5. Pague por Airtel Money para o +243 999 870 833.
-6. Envie pelo WhatsApp o número da transação recebido por SMS. Você recebe um código.
-7. Escreva esse código em « Código de ativação » e depois toque em « Ativar ». O código funciona sem internet.
-8. Se a assinatura terminar, seus dados continuam lá. Você ainda pode vê-los e fazer cópia de segurança.
+6. Os outros meios de pagamento (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money e outros) estarão disponíveis mais tarde. Será enviado um comunicado aos assinantes.
+7. Envie pelo WhatsApp o número da transação recebido por SMS. Você recebe um código.
+8. Escreva esse código em « Código de ativação » e depois toque em « Ativar ». O código funciona sem internet.
+9. Se a assinatura terminar, seus dados continuam lá. Você ainda pode vê-los e fazer cópia de segurança.
 
 ### 30. Em caso de problema
 
@@ -4417,9 +4431,10 @@ Diese Anleitung erklärt Schritt für Schritt, wie Sie APSA Clinique benutzen. L
 3. Mehrere Monate auf einmal zu bezahlen ist günstiger: 3 Monate 27 $, 6 Monate 48 $, 12 Monate 84 $, 2 Jahre 156 $, 4 Jahre 288 $, 5 Jahre 300 $.
 4. Tippen Sie auf „Abonnieren“ und wählen Sie die Dauer.
 5. Bezahlen Sie mit Airtel Money an +243 999 870 833.
-6. Senden Sie per WhatsApp die Transaktionsnummer aus der SMS. Sie bekommen einen Code.
-7. Schreiben Sie diesen Code in „Aktivierungscode“ und tippen Sie dann auf „Aktivieren“. Der Code funktioniert ohne Internet.
-8. Wenn das Abonnement endet, bleiben Ihre Daten erhalten. Sie können sie weiterhin ansehen und sichern.
+6. Weitere Zahlungsarten (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money und andere) folgen später. Die Abonnenten werden per Mitteilung informiert.
+7. Senden Sie per WhatsApp die Transaktionsnummer aus der SMS. Sie bekommen einen Code.
+8. Schreiben Sie diesen Code in „Aktivierungscode“ und tippen Sie dann auf „Aktivieren“. Der Code funktioniert ohne Internet.
+9. Wenn das Abonnement endet, bleiben Ihre Daten erhalten. Sie können sie weiterhin ansehen und sichern.
 
 ### 30. Bei Problemen
 
@@ -4710,9 +4725,10 @@ Questa guida spiega passo dopo passo come usare APSA Clinique. Leggete una parte
 3. Pagare più mesi insieme costa meno: 3 mesi 27 $, 6 mesi 48 $, 12 mesi 84 $, 2 anni 156 $, 4 anni 288 $, 5 anni 300 $.
 4. Toccate « Abbonati » e scegliete la durata.
 5. Pagate con Airtel Money al +243 999 870 833.
-6. Inviate su WhatsApp il numero di transazione ricevuto via SMS. Riceverete un codice.
-7. Scrivete questo codice in « Codice di attivazione », poi toccate « Attiva ». Il codice funziona senza internet.
-8. Se l'abbonamento finisce, i vostri dati restano. Potete sempre vederli e farne il backup.
+6. Gli altri metodi di pagamento (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money e altri) saranno disponibili in seguito. Gli abbonati riceveranno un comunicato.
+7. Inviate su WhatsApp il numero di transazione ricevuto via SMS. Riceverete un codice.
+8. Scrivete questo codice in « Codice di attivazione », poi toccate « Attiva ». Il codice funziona senza internet.
+9. Se l'abbonamento finisce, i vostri dati restano. Potete sempre vederli e farne il backup.
 
 ### 30. In caso di problemi
 
@@ -5003,9 +5019,10 @@ Gwaji kyauta na kwana 30. Bayan haka, kuɗin amfani na wata 1 5 $ ne na watanni 
 3. Biyan watanni da yawa yana da rahusa: watanni 3: 27 $, watanni 6: 48 $, watanni 12: 84 $, shekaru 2: 156 $, shekaru 4: 288 $, shekaru 5: 300 $.
 4. Taɓa “Biya kuɗin amfani” ku zaɓi tsawon lokaci.
 5. Biya ta Airtel Money zuwa +243 999 870 833.
-6. Aika ta WhatsApp lambar ciniki da kuka karɓa ta SMS. Za ku karɓi lamba.
-7. Rubuta wannan lambar a “Lambar kunnawa”, sannan taɓa “Kunna”. Lambar tana aiki ba tare da intanet ba.
-8. Idan kuɗin amfani ya ƙare, bayananku suna nan. Kuna iya ci gaba da ganinsu da yin kwafin ajiya.
+6. Sauran hanyoyin biya (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money da sauransu) za su samu nan gaba. Za a aika da sanarwa ga masu biyan kuɗin rajista.
+7. Aika ta WhatsApp lambar ciniki da kuka karɓa ta SMS. Za ku karɓi lamba.
+8. Rubuta wannan lambar a “Lambar kunnawa”, sannan taɓa “Kunna”. Lambar tana aiki ba tare da intanet ba.
+9. Idan kuɗin amfani ya ƙare, bayananku suna nan. Kuna iya ci gaba da ganinsu da yin kwafin ajiya.
 
 ### 30. Idan akwai matsala
 
@@ -5296,9 +5313,10 @@ Fóònù àti WhatsApp : +243 999 870 833 · Ojú-ìwé ayélujára : apsasante.
 3. Sísan fún oṣù púpọ̀ dín owó kù: oṣù 3 27 $, oṣù 6 48 $, oṣù 12 84 $, ọdún 2 156 $, ọdún 4 288 $, ọdún 5 300 $.
 4. Ẹ fọwọ́ kan “Ṣe àsansílẹ̀” kí ẹ sì yan àkókò.
 5. Ẹ sanwó pẹ̀lú Airtel Money sí +243 999 870 833.
-6. Ẹ fi nọ́ńbà ìsanwó tí ẹ gbà nínú SMS ránṣẹ́ lórí WhatsApp. Ẹ ó gba kóòdù kan.
-7. Ẹ kọ kóòdù yìí sínú “Kóòdù ìmúṣiṣẹ́”, lẹ́yìn náà ẹ fọwọ́ kan “Mú ṣiṣẹ́”. Kóòdù náà ń ṣiṣẹ́ láìsí ayélujára.
-8. Tí àsansílẹ̀ bá parí, dátà yín ṣì wà. Ẹ ṣì lè máa wò ó kí ẹ sì ṣe ẹ̀dà ìpamọ́ rẹ̀.
+6. Àwọn ọ̀nà ìsanwó mìíràn (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money àti àwọn mìíràn) yóò wà lẹ́yìn náà. A ó fi ìkéde ránṣẹ́ sí àwọn alábàápín.
+7. Ẹ fi nọ́ńbà ìsanwó tí ẹ gbà nínú SMS ránṣẹ́ lórí WhatsApp. Ẹ ó gba kóòdù kan.
+8. Ẹ kọ kóòdù yìí sínú “Kóòdù ìmúṣiṣẹ́”, lẹ́yìn náà ẹ fọwọ́ kan “Mú ṣiṣẹ́”. Kóòdù náà ń ṣiṣẹ́ láìsí ayélujára.
+9. Tí àsansílẹ̀ bá parí, dátà yín ṣì wà. Ẹ ṣì lè máa wò ó kí ẹ sì ṣe ẹ̀dà ìpamọ́ rẹ̀.
 
 ### 30. Tí ìṣòro bá wà
 
@@ -5589,9 +5607,10 @@ Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji APSA Clini
 3. Ịkwụ ụgwọ ọtụtụ ọnwa na-adị ọnụ ala: ọnwa 3 27 $, ọnwa 6 48 $, ọnwa 12 84 $, afọ 2 156 $, afọ 4 288 $, afọ 5 300 $.
 4. Pịa “Debanye aha” ma họrọ ogologo oge.
 5. Jiri Airtel Money kwụọ ụgwọ na +243 999 870 833.
-6. Ziga na WhatsApp nọmba azụmahịa ị natara n'SMS. Ị ga-enweta koodu.
-7. Dee koodu a na “Koodu mmeghe”, wee pịa “Mepee”. Koodu ahụ na-arụ ọrụ na-enweghị ịntanetị.
-8. Ọ bụrụ na ndebanye aha agwụ, data gị na-anọ. Ị ka nwere ike ịhụ ya ma chekwaa ya.
+6. Ụzọ ịkwụ ụgwọ ndị ọzọ (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money na ndị ọzọ) ga-adị n'oge na-adịghị anya. A ga-ezigara ndị debanyere aha ọkwa.
+7. Ziga na WhatsApp nọmba azụmahịa ị natara n'SMS. Ị ga-enweta koodu.
+8. Dee koodu a na “Koodu mmeghe”, wee pịa “Mepee”. Koodu ahụ na-arụ ọrụ na-enweghị ịntanetị.
+9. Ọ bụrụ na ndebanye aha agwụ, data gị na-anọ. Ị ka nwere ike ịhụ ya ma chekwaa ya.
 
 ### 30. Ọ bụrụ na nsogbu dị
 
@@ -5882,9 +5901,10 @@ Ngal gaydal ina firta, daawal e daawal, no huutoretee APSA Clinique. Jaŋngu ta�
 3. Yoɓude lebbi keewɗi ina ɓuri hoyde : lebbi 3 27 $, lebbi 6 48 $, lebbi 12 84 $, duuɓi 2 156 $, duuɓi 4 288 $, duuɓi 5 300 $.
 4. Ñoƴƴu « Winndito » suɓaa mudda.
 5. Yoɓ e Airtel Money e +243 999 870 833.
-6. Neldu e WhatsApp limoore transaksiyoŋ nde heɓ-ɗaa e SMS. Maa a heɓ kod.
-7. Winndu ndee kod e « Kod hurminirgol », refti ñoƴƴu « Hurmin ». Ndee kod ina gollira tawi alaa enternet.
-8. So abonmaa gasii, keɓe maa ina heddoo. A waawan sahaa kala yiyde ɗe e danndude ɗe.
+6. Laabi yoɓgol goɗɗi (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money e goɗɗi) ina ngara caggal ɗuum. Kabaaru maa neldee ɓe njogii abonnement.
+7. Neldu e WhatsApp limoore transaksiyoŋ nde heɓ-ɗaa e SMS. Maa a heɓ kod.
+8. Winndu ndee kod e « Kod hurminirgol », refti ñoƴƴu « Hurmin ». Ndee kod ina gollira tawi alaa enternet.
+9. So abonmaa gasii, keɓe maa ina heddoo. A waawan sahaa kala yiyde ɗe e danndude ɗe.
 
 ### 30. So caɗeele ngoodii
 
@@ -6175,9 +6195,10 @@ Nna 30 sɔhwɛ kwa. Ɛno akyi, bosome 1 subscription yɛ 5 $ abosome 6 a ɛdi ka
 3. Sɛ wotua abosome pii prɛko a, ɛyɛ mmerɛ: abosome 3 27 $, abosome 6 48 $, abosome 12 84 $, mfeɛ 2 156 $, mfeɛ 4 288 $, mfeɛ 5 300 $.
 4. Mia “Tua subscription” na paw bere tenten no.
 5. Fa Airtel Money tua kɔ +243 999 870 833 so.
-6. Fa transaction nɔma a wonyaeɛ wɔ SMS mu no soma wɔ WhatsApp so. Wobɛnya code bi.
-7. Kyerɛw saa code no wɔ “Activation code” mu, na mia “Hyɛ aseɛ (Activate)”. Code no yɛ adwuma a intanɛt nni hɔ.
-8. Sɛ subscription no ba awieeɛ a, wo nsɛm tena hɔ. Wobɛtumi ahwɛ na woayɛ backup bere biara.
+6. Akwan foforo a wɔfa so tua ka (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ne afoforo) bɛba akyiri yi. Wɔde dawubɔ bɛkɔma wɔn a wɔatua abonnement.
+7. Fa transaction nɔma a wonyaeɛ wɔ SMS mu no soma wɔ WhatsApp so. Wobɛnya code bi.
+8. Kyerɛw saa code no wɔ “Activation code” mu, na mia “Hyɛ aseɛ (Activate)”. Code no yɛ adwuma a intanɛt nni hɔ.
+9. Sɛ subscription no ba awieeɛ a, wo nsɛm tena hɔ. Wobɛtumi ahwɛ na woayɛ backup bere biara.
 
 ### 30. Sɛ ɔhaw bi ba a
 
@@ -6468,9 +6489,10 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alaf
 3. Peye plizyè mwa koute mwens chè: 3 mwa 27 $, 6 mwa 48 $, 12 mwa 84 $, 2 an 156 $, 4 an 288 $, 5 an 300 $.
 4. Touche « Abòne » epi chwazi dire a.
 5. Peye pa Airtel Money nan +243 999 870 833.
-6. Voye sou WhatsApp nimewo tranzaksyon ou resevwa pa SMS la. Ou resevwa yon kòd.
-7. Ekri kòd sa a nan « Kòd aktivasyon », epi touche « Aktive ». Kòd la mache san entènèt.
-8. Si abònman an fini, done ou yo rete. Ou ka toujou gade yo epi fè sovgad yo.
+6. Lòt mwayen peman yo (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ak lòt ankò) ap disponib pita. Y ap voye yon kominike bay abone yo.
+7. Voye sou WhatsApp nimewo tranzaksyon ou resevwa pa SMS la. Ou resevwa yon kòd.
+8. Ekri kòd sa a nan « Kòd aktivasyon », epi touche « Aktive ». Kòd la mache san entènèt.
+9. Si abònman an fini, done ou yo rete. Ou ka toujou gade yo epi fè sovgad yo.
 
 ### 30. Si gen pwoblèm
 
@@ -6761,9 +6783,10 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alaf
 3. 何か月分かまとめて払うと安くなります：3か月 27 $、6か月 48 $、12か月 84 $、2年 156 $、4年 288 $、5年 300 $。
 4. 「申し込む」をタッチし、期間を選びます。
 5. Airtel Money で +243 999 870 833 に支払います。
-6. SMS で受け取った取引番号を WhatsApp で送ります。コードが届きます。
-7. このコードを「有効化コード」に入力し、「有効にする」をタッチします。コードはインターネットなしで使えます。
-8. サブスクリプションが終わっても、データは残ります。いつでも見たり、バックアップしたりできます。
+6. その他の支払い方法（Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money など）は後日ご利用いただけます。契約者の皆さまにはお知らせでご案内します。
+7. SMS で受け取った取引番号を WhatsApp で送ります。コードが届きます。
+8. このコードを「有効化コード」に入力し、「有効にする」をタッチします。コードはインターネットなしで使えます。
+9. サブスクリプションが終わっても、データは残ります。いつでも見たり、バックアップしたりできます。
 
 ### 30. 困ったときは
 
@@ -7054,9 +7077,10 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alaf
 3. 여러 달을 한 번에 내면 더 쌉니다: 3개월 27 $, 6개월 48 $, 12개월 84 $, 2년 156 $, 4년 288 $, 5년 300 $.
 4. “구독하기” 버튼을 누르고 기간을 고르세요.
 5. Airtel Money로 +243 999 870 833 번호에 결제하세요.
-6. SMS로 받은 거래 번호를 WhatsApp으로 보내세요. 코드를 받게 됩니다.
-7. 이 코드를 “활성화 코드” 칸에 적고 “활성화” 버튼을 누르세요. 코드는 인터넷 없이도 작동합니다.
-8. 구독이 끝나도 데이터는 남아 있습니다. 언제든지 보고 백업할 수 있습니다.
+6. 다른 결제 수단(Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money 등)은 추후 이용할 수 있습니다. 구독자에게 공지로 안내해 드립니다.
+7. SMS로 받은 거래 번호를 WhatsApp으로 보내세요. 코드를 받게 됩니다.
+8. 이 코드를 “활성화 코드” 칸에 적고 “활성화” 버튼을 누르세요. 코드는 인터넷 없이도 작동합니다.
+9. 구독이 끝나도 데이터는 남아 있습니다. 언제든지 보고 백업할 수 있습니다.
 
 ### 30. 문제가 생겼을 때
 
@@ -7347,9 +7371,10 @@ Uji coba gratis 30 hari. Setelah itu, langganan 1 bulan seharga 5 $ selama 6 bul
 3. Membayar beberapa bulan sekaligus lebih murah: 3 bulan 27 $, 6 bulan 48 $, 12 bulan 84 $, 2 tahun 156 $, 4 tahun 288 $, 5 tahun 300 $.
 4. Sentuh “Berlangganan” dan pilih lamanya.
 5. Bayar lewat Airtel Money ke +243 999 870 833.
-6. Kirim lewat WhatsApp nomor transaksi yang Anda terima lewat SMS. Anda akan menerima kode.
-7. Tulis kode ini di “Kode aktivasi”, lalu sentuh “Aktifkan”. Kode ini berjalan tanpa internet.
-8. Jika langganan berakhir, data Anda tetap ada. Anda tetap bisa melihat dan mencadangkannya.
+6. Metode pembayaran lainnya (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money, dan lainnya) akan tersedia nanti. Pengumuman akan dikirim kepada pelanggan.
+7. Kirim lewat WhatsApp nomor transaksi yang Anda terima lewat SMS. Anda akan menerima kode.
+8. Tulis kode ini di “Kode aktivasi”, lalu sentuh “Aktifkan”. Kode ini berjalan tanpa internet.
+9. Jika langganan berakhir, data Anda tetap ada. Anda tetap bisa melihat dan mencadangkannya.
 
 ### 30. Jika ada masalah
 
@@ -7640,9 +7665,10 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 3. Trả nhiều tháng một lần thì rẻ hơn: 3 tháng 27 $, 6 tháng 48 $, 12 tháng 84 $, 2 năm 156 $, 4 năm 288 $, 5 năm 300 $.
 4. Chạm “Đăng ký thuê bao” và chọn thời hạn.
 5. Thanh toán bằng Airtel Money đến số +243 999 870 833.
-6. Gửi qua WhatsApp mã giao dịch nhận được bằng SMS. Bạn sẽ nhận được một mã.
-7. Gõ mã này vào “Mã kích hoạt”, rồi chạm “Kích hoạt”. Mã dùng được không cần internet.
-8. Nếu thuê bao hết hạn, dữ liệu của bạn vẫn còn. Bạn vẫn có thể xem và sao lưu.
+6. Các phương thức thanh toán khác (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money và các phương thức khác) sẽ có sau. Người đăng ký sẽ nhận được thông báo.
+7. Gửi qua WhatsApp mã giao dịch nhận được bằng SMS. Bạn sẽ nhận được một mã.
+8. Gõ mã này vào “Mã kích hoạt”, rồi chạm “Kích hoạt”. Mã dùng được không cần internet.
+9. Nếu thuê bao hết hạn, dữ liệu của bạn vẫn còn. Bạn vẫn có thể xem và sao lưu.
 
 ### 30. Khi gặp sự cố
 
@@ -7933,9 +7959,10 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 3. จ่ายหลายเดือนครั้งเดียวจะถูกกว่า: 3 เดือน 27 $, 6 เดือน 48 $, 12 เดือน 84 $, 2 ปี 156 $, 4 ปี 288 $, 5 ปี 300 $
 4. แตะ “สมัครใช้งาน” แล้วเลือกระยะเวลา
 5. จ่ายด้วย Airtel Money ไปที่หมายเลข +243 999 870 833
-6. ส่งเลขที่รายการที่ได้รับทาง SMS ผ่าน WhatsApp แล้วคุณจะได้รับรหัส
-7. เขียนรหัสนี้ใน “รหัสเปิดใช้งาน” แล้วแตะ “เปิดใช้งาน” รหัสใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต
-8. ถ้าการสมัครใช้งานสิ้นสุด ข้อมูลของคุณยังอยู่ คุณยังดูและสำรองข้อมูลได้เสมอ
+6. ช่องทางชำระเงินอื่น ๆ (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money และอื่น ๆ) จะเปิดให้ใช้ในภายหลัง ผู้สมัครสมาชิกจะได้รับประกาศแจ้ง
+7. ส่งเลขที่รายการที่ได้รับทาง SMS ผ่าน WhatsApp แล้วคุณจะได้รับรหัส
+8. เขียนรหัสนี้ใน “รหัสเปิดใช้งาน” แล้วแตะ “เปิดใช้งาน” รหัสใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต
+9. ถ้าการสมัครใช้งานสิ้นสุด ข้อมูลของคุณยังอยู่ คุณยังดูและสำรองข้อมูลได้เสมอ
 
 ### 30. เมื่อมีปัญหา
 
@@ -8226,9 +8253,10 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 3. কয়েক মাসের টাকা একসাথে দিলে খরচ কম: 3 মাস 27 $, 6 মাস 48 $, 12 মাস 84 $, 2 বছর 156 $, 4 বছর 288 $, 5 বছর 300 $।
 4. “সাবস্ক্রাইব করুন” চাপুন এবং সময়কাল বেছে নিন।
 5. Airtel Money দিয়ে +243 999 870 833 নম্বরে টাকা পাঠান।
-6. SMS-এ পাওয়া লেনদেন নম্বরটি WhatsApp-এ পাঠান। আপনি একটি কোড পাবেন।
-7. এই কোডটি “অ্যাক্টিভেশন কোড”-এ লিখুন, তারপর “চালু করুন” চাপুন। কোডটি ইন্টারনেট ছাড়াই কাজ করে।
-8. সাবস্ক্রিপশন শেষ হলেও আপনার ডেটা থেকে যায়। আপনি সবসময় সেগুলো দেখতে ও ব্যাকআপ নিতে পারবেন।
+6. অন্যান্য পেমেন্ট পদ্ধতি (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money ও অন্যান্য) পরে চালু হবে। গ্রাহকদের একটি বিজ্ঞপ্তি পাঠানো হবে।
+7. SMS-এ পাওয়া লেনদেন নম্বরটি WhatsApp-এ পাঠান। আপনি একটি কোড পাবেন।
+8. এই কোডটি “অ্যাক্টিভেশন কোড”-এ লিখুন, তারপর “চালু করুন” চাপুন। কোডটি ইন্টারনেট ছাড়াই কাজ করে।
+9. সাবস্ক্রিপশন শেষ হলেও আপনার ডেটা থেকে যায়। আপনি সবসময় সেগুলো দেখতে ও ব্যাকআপ নিতে পারবেন।
 
 ### 30. সমস্যা হলে
 
@@ -8519,9 +8547,10 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 3. کئی مہینوں کی ایک ساتھ ادائیگی سستی ہے: 3 ماہ 27 $، 6 ماہ 48 $، 12 ماہ 84 $، 2 سال 156 $، 4 سال 288 $، 5 سال 300 $۔
 4. « سبسکرائب کریں » دبائیں اور مدت منتخب کریں۔
 5. Airtel Money سے +243 999 870 833 پر ادائیگی کریں۔
-6. SMS سے ملا ہوا ٹرانزیکشن نمبر WhatsApp پر بھیجیں۔ آپ کو ایک کوڈ ملے گا۔
-7. یہ کوڈ « ایکٹیویشن کوڈ » میں لکھیں، پھر « فعال کریں » دبائیں۔ کوڈ انٹرنیٹ کے بغیر چلتا ہے۔
-8. اگر سبسکرپشن ختم ہو جائے تو آپ کا ڈیٹا باقی رہتا ہے۔ آپ اسے ہمیشہ دیکھ اور بیک اپ کر سکتے ہیں۔
+6. ادائیگی کے دیگر طریقے (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money اور دیگر) بعد میں دستیاب ہوں گے۔ صارفین کو ایک اعلان بھیجا جائے گا۔
+7. SMS سے ملا ہوا ٹرانزیکشن نمبر WhatsApp پر بھیجیں۔ آپ کو ایک کوڈ ملے گا۔
+8. یہ کوڈ « ایکٹیویشن کوڈ » میں لکھیں، پھر « فعال کریں » دبائیں۔ کوڈ انٹرنیٹ کے بغیر چلتا ہے۔
+9. اگر سبسکرپشن ختم ہو جائے تو آپ کا ڈیٹا باقی رہتا ہے۔ آپ اسے ہمیشہ دیکھ اور بیک اپ کر سکتے ہیں۔
 
 ### 30. مسئلہ ہو تو
 
