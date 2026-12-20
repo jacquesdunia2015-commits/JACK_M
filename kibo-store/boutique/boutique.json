@@ -1,0 +1,5 @@
+{
+  "_aide": "paiement : \"code\" = la version boutique ne vend rien (le client active Kibo avec un code APSA acheté hors de l'application). \"play\" = abonnement vendu dans l'application par Google Play Billing (produit budget_foyer_mensuel). Voir GUIDE dans /mnt/project-files/kibo/store.",
+  "paiement": "code",
+  "version": "1.0.0"
+}
