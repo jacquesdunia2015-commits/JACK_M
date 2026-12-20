@@ -332,6 +332,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 .apsa-top{background:#fff;border-bottom:1px solid #d6d2cb;text-align:center;padding:6px 10px}.apsa-top img{height:46px;width:auto;display:inline-block;vertical-align:middle}
 .mmL{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.mmL li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.mmL b{font-size:17px}.mmL .num{font:700 18px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
 #cIn{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;min-height:5em}.paystep{margin-top:14px}
+.brandbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.gtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;background:#0a3161;color:#fff;font-weight:700;text-decoration:none;font-size:16px}.gbtn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8px 14px}.gbtn:focus-visible{outline:3px solid #ffb400;outline-offset:2px}.lk-guide{margin:0 0 6px}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
 </head>
@@ -340,6 +341,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <header class="band brandbar">
 <div class="wrap">
 <h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small class="kibo-w kibo-bf">Budget du foyer</small></h1>
+<div class="gtop"><a class="gbtn" id="guideTop" href="guide.html">📘 <span>Guide d'utilisation</span></a><a class="gbtn alt" id="guidePdf" href="Guide-Budget-du-foyer.pdf" download>PDF</a></div>
 </div>
 </header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
@@ -719,6 +721,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <dialog id="welcome"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Bienvenue sur Kibo</h2><p>Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.</p><label class="wl">Langue <select id="wLang"></select></label><label class="wl">Monnaie locale <select id="wCur"></select></label><p class="note" id="wDet"></p><div class="bar"><button id="wGo">Commencer</button></div></div></dialog>
 <dialog id="lock"><form class="in" id="lkF" novalidate><span class="w-strip" aria-hidden="true"></span>
 <div class="lk-brand"><img src="icons/icon.svg" width="40" height="40" alt="">Kibo</div>
+<p class="lk-guide"><a class="gbtn" id="guideLk" href="guide.html">📘 <span>Guide d'utilisation</span></a></p>
 <h2 id="lkH"></h2><p class="note" id="lkP"></p>
 <label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
 <label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
@@ -1336,7 +1339,7 @@ function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
   document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title='Kibo · '+T('Budget du foyer');
-  $('guideLink').href=GUIDES.includes(LANG)?'guide-'+LANG+'.html':LANG==='fr'||FBL[LANG]==='fr'?'guide.html':'guide-en.html';
+  {const g=GUIDES.includes(LANG)?LANG:'fr',h=g==='fr'?'guide.html':'guide-'+g+'.html';for(const i of ['guideLink','guideTop','guideLk'])$(i).href=h;$('guidePdf').href=g==='fr'?'Guide-Budget-du-foyer.pdf':'Guide-Budget-du-foyer-'+g+'.pdf'}
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){
