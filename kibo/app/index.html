@@ -330,7 +330,10 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 @media print{body.rp-printing>*{display:none!important}body.rp-printing>#rpPrintBox{display:block!important;color:#000;background:#fff}#rpPrintBox .rp th{background:#eee}@page{margin:14mm}}
 .hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
 .apsa-top{background:#fff;border-bottom:1px solid #d6d2cb;text-align:center;padding:6px 10px}.apsa-top img{height:46px;width:auto;display:inline-block;vertical-align:middle}
+.soonP{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.soonP span{font-size:13px;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:3px 10px}
+.mmL{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.mmL li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.mmL b{font-size:17px}.mmL .num{font:700 18px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
 #cIn{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;min-height:5em}.paystep{margin-top:14px}
+.brandbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.gtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;background:#0a3161;color:#fff;font-weight:700;text-decoration:none;font-size:16px}.gbtn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8px 14px}.gbtn:focus-visible{outline:3px solid #ffb400;outline-offset:2px}.lk-guide{margin:0 0 6px}.shL{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;margin:14px 0}.shB{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:13px;text-align:center;min-height:44px}.shI{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%}.shI svg{width:24px;height:24px}.shB:focus-visible{outline:3px solid #ffb400;outline-offset:2px;border-radius:8px}.shNat{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}.shU{display:flex;gap:8px;align-items:center}.shU input{flex:1;min-width:0}.shIc{vertical-align:-3px}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
 </style>
 </head>
@@ -339,6 +342,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <header class="band brandbar">
 <div class="wrap">
 <h1 class="brand"><span class="logo3d" aria-hidden="true"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span class="globe" id="globe" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i><b class="g-sh"></b></span><span class="kibo-w">Kibo</span> <small class="kibo-w kibo-bf">Budget du foyer</small></h1>
+<div class="gtop"><button type="button" class="gbtn" id="instTop" hidden style="background:#ffcd00;color:#0a3161;border:0">⬇ <span>Installer en un clic</span></button><a class="gbtn" id="guideTop" href="guide.html">📘 <span>Guide d'utilisation</span></a><a class="gbtn alt" id="guidePdf" href="Guide-Budget-du-foyer.pdf" download>PDF</a><button type="button" class="gbtn alt" id="shareTop"><svg class="shIc" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.8-3.4a3 3 0 0 0 0-1.6l6.8-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 1 0 0 3.6l6.8 3.4A3 3 0 1 0 18 16z"/></svg> <span>Partager</span></button></div>
 </div>
 </header>
 <div class="ticker" role="region" aria-label="Taux du jour"><span class="tk-l"><i id="tkDot"></i>Taux du jour</span><div class="tk-w"><div class="tk" id="tk"></div></div></div>
@@ -680,6 +684,16 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 </div>
 <p class="note" id="pMsg" aria-live="polite"></p>
 </div>
+<div class="plan paystep" id="mmW" hidden>
+<h3 style="margin:0">Payer par Mobile Money</h3>
+<p class="note">Envoyez le montant de l'abonnement à l'un de ces numéros, avec votre nom comme motif.</p>
+<p class="state" id="mmAmt"></p>
+<ul class="mmL" id="mmL"></ul>
+<p class="note">Envoyez ensuite la preuve du paiement à APSA sur WhatsApp. APSA vous répond avec un code d'activation à coller ci-dessous.</p>
+<div class="bar"><a class="btn" id="mmWa" href="https://wa.me/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500">Envoyer la preuve sur WhatsApp</a></div>
+<p class="note" id="mmMsg" aria-live="polite"></p>
+<div id="mmSoonW"><div class="soonP" aria-hidden="true"><span>Visa</span><span>Mastercard</span><span>M-Pesa</span><span>Orange Money</span><span>MTN Mobile Money</span><span>PayPal</span></div><p class="note" id="mmSoon">Les autres moyens de paiement (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal et d'autres) seront disponibles plus tard. Un communiqué informera les abonnés.</p></div>
+</div>
 <div class="plan paystep" id="codeW">
 <h3 style="margin:0">J'ai un code d'activation</h3>
 <p class="note">Collez ici le code reçu d'APSA après votre paiement.</p>
@@ -708,6 +722,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <dialog id="welcome"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Bienvenue sur Kibo</h2><p>Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.</p><label class="wl">Langue <select id="wLang"></select></label><label class="wl">Monnaie locale <select id="wCur"></select></label><p class="note" id="wDet"></p><div class="bar"><button id="wGo">Commencer</button></div></div></dialog>
 <dialog id="lock"><form class="in" id="lkF" novalidate><span class="w-strip" aria-hidden="true"></span>
 <div class="lk-brand"><img src="icons/icon.svg" width="40" height="40" alt="">Kibo</div>
+<p class="lk-guide" style="display:flex;flex-wrap:wrap;gap:8px"><a class="gbtn" id="guideLk" href="guide.html">📘 <span>Guide d'utilisation</span></a><button type="button" class="gbtn" id="instLk" hidden style="background:#ffcd00;color:#0a3161;border:0">⬇ <span>Installer en un clic</span></button><button type="button" class="gbtn alt" id="shareLk"><svg class="shIc" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.8-3.4a3 3 0 0 0 0-1.6l6.8-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 1 0 0 3.6l6.8 3.4A3 3 0 1 0 18 16z"/></svg> <span>Partager</span></button></p><p class="note" id="instLkT" hidden></p>
 <h2 id="lkH"></h2><p class="note" id="lkP"></p>
 <label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
 <label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
@@ -721,6 +736,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 </form></dialog>
 <dialog id="codeD"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Notez votre code de secours</h2><p>Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.</p><output class="code" id="cdV"></output><div class="bar"><button class="ghost" id="cdCopy" type="button">Copier</button></div><label class="lk-show"><input type="checkbox" id="cdOk"> J'ai noté ce code dans un endroit sûr</label><div class="bar"><button id="cdGo" type="button" disabled>Continuer</button></div></div></dialog>
 <dialog id="hiD"><div class="in hi-in"><span class="w-strip" aria-hidden="true"></span><img class="hi-ic" src="icons/icon.svg" alt="" width="64" height="64"><h2 id="hiT"></h2><p id="hiP"></p><div class="bar"><button id="hiGo" type="button">Commencer</button></div></div></dialog>
+<dialog id="shareD"><div class="in"><span class="w-strip" aria-hidden="true"></span><h2>Partager Kibo</h2><button type="button" id="shNat" class="shNat" hidden><svg class="shIc" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.8-3.4a3 3 0 0 0 0-1.6l6.8-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 1 0 0 3.6l6.8 3.4A3 3 0 1 0 18 16z"/></svg> <span>Plus d'options</span></button><div class="shL" id="shL"></div><div class="shU"><input id="shU" readonly aria-label="Lien"><button type="button" class="ghost" id="shCopy">Copier le lien</button></div><p class="note" id="shMsg" role="status"></p><p class="note">Pour TikTok, YouTube, Instagram et les autres applications, touchez « Plus d'options » ou copiez le lien et collez-le dans l'application.</p><div class="bar"><button type="button" class="ghost" id="shClose">Fermer</button></div></div></dialog>
 <dialog id="pay"><div class="in"><h2>Votre essai gratuit est terminé</h2><p>Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.</p><div class="bar"><button id="payGo">Voir l'abonnement</button><button class="ghost" id="payClose">Plus tard</button></div></div></dialog>
 <div class="instfab" id="instFab" hidden><span id="instT"></span><button id="instGo">Installer Kibo sur cet appareil</button><button class="ghost" id="instX" aria-label="Fermer">✕</button></div>
 <div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Annuler</button></div>
@@ -1325,7 +1341,7 @@ function applyStatic(){
   for(const [n,v] of ORIG){const k=v.trim();const tr=T(k);n.nodeValue=tr===k?v:v.replace(k,tr)}
   for(const [el,a,v] of ORIGA)el.setAttribute(a,T(v));
   document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr';document.title='Kibo · '+T('Budget du foyer');
-  $('guideLink').href=GUIDES.includes(LANG)?'guide-'+LANG+'.html':LANG==='fr'||FBL[LANG]==='fr'?'guide.html':'guide-en.html';
+  {const g=GUIDES.includes(LANG)?LANG:'fr',h=g==='fr'?'guide.html':'guide-'+g+'.html';for(const i of ['guideLink','guideTop','guideLk'])$(i).href=h;$('guidePdf').href=g==='fr'?'Guide-Budget-du-foyer.pdf':'Guide-Budget-du-foyer-'+g+'.pdf'}
   $('jCat').innerHTML=opts(CAT,$('jCat').value);
 }
 function setLang(l){
@@ -1647,6 +1663,8 @@ function rAbo(){
   else{$('aState').textContent=T('Essai terminé');$('aState').className='state ko';$('aDetail').textContent=T('Vos données restent visibles ; l\'abonnement permet de continuer à les modifier.');$('aBuy').hidden=false}
   $('aTrial').textContent=ABO.essaiJours%7?T('{n} jours d\'essai gratuit, puis {p}.',{n:ABO.essaiJours,p:prixM()}):T('{n} semaines d\'essai gratuit, puis {p}.',{n:ABO.essaiJours/7,p:prixM()});
   const wa=String((window.KIBO&&KIBO.apsa&&KIBO.apsa.whatsapp)||'').replace(/\D/g,'');$('waW').hidden=!wa;if(wa)$('waL').href='https://wa.me/'+wa+'?text='+encodeURIComponent(T('Bonjour APSA, je souhaite un code d\'activation pour Kibo.'));
+  if(wa)$('mmWa').href='https://wa.me/'+wa+'?text='+encodeURIComponent(T('Bonjour APSA, j\'ai payé l\'abonnement Kibo par Mobile Money. Voici la preuve du paiement et mon nom :'));$('mmWa').hidden=!wa;
+  if(typeof rMM==='function')try{rMM()}catch(e){}
   const b=!actif()&&j<=7;$('banner').hidden=!b;
   if(b)$('bannerT').textContent=j>0?T(j>1?'Essai gratuit : plus que {n} jours.':'Essai gratuit : plus qu\'1 jour.',{n:j}):T('Essai gratuit terminé : vos données sont en lecture seule.');
 }
@@ -1676,7 +1694,7 @@ function initStore(){
 $('aBuy').onclick=async()=>{
   $('aMsg').textContent='';
   if(store){const p=store.get(ABO.produit);const o=p&&p.getOffer();if(!o){$('aMsg').textContent=T('Produit introuvable dans la boutique. Vérifiez la connexion et réessayez.');return}const err=await o.order();if(err)$('aMsg').textContent=T('Achat non abouti : {e}.',{e:err.message||T('annulé')});return}
-  if(!window.Capacitor){$('payW').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const x=$('payOn').hidden?$('cIn'):$('pNom');try{x.focus({preventScroll:true})}catch(e){}},400);return}
+  if(!window.Capacitor){(!$('payW').hidden?$('payW'):!$('mmW').hidden?$('mmW'):$('codeW')).scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const x=$('payW').hidden||$('payOn').hidden?$('cIn'):$('pNom');try{x.focus({preventScroll:true})}catch(e){}},400);return}
   $('aMsg').textContent=T('L\'abonnement se prend dans l\'application installée depuis Google Play ou l\'App Store.');
 };
 $('aRestore').onclick=async()=>{if(store){await store.restorePurchases();$('aMsg').textContent=T('Vérification faite auprès de la boutique.');rAbo()}else $('aMsg').textContent=T('La restauration se fait depuis l\'application installée via Google Play ou l\'App Store.')};
@@ -1719,7 +1737,19 @@ $('cGo').onclick=async()=>{
   try{const fin=await activer(v);$('cMsg').textContent=T('Abonnement activé jusqu\'au {d}. Merci !',{d:dfmt(new Date(fin))});$('cIn').value=''}
   catch(e){$('cMsg').textContent=String(e&&e.message||e)}
 };
-function sansPaiement(){$('payOn').hidden=true;pMsg(T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."))}
+function sansPaiement(){$('payOn').hidden=true;if(MM().length){$('payW').hidden=true;pMsg('')}else pMsg(T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."))}
+/* Paiement Mobile Money à la main : numéros réglés dans config.js (KIBO.mobileMoney). Un numéro vide n'est pas affiché. */
+const MM=()=>(Array.isArray(KC.mobileMoney)?KC.mobileMoney:[]).filter(m=>m&&String(m.numero||'').replace(/\D/g,'').length>=8);
+function rMM(){
+  const L=MM();$('mmW').hidden=!L.length||!!window.Capacitor;if($('mmW').hidden)return;
+  let px;try{px=Number(FORM[0].prix).toLocaleString(NUMLOC(),{style:'currency',currency:'USD'})}catch(e){px=FORM[0].prix+' $'}
+  $('mmAmt').textContent=T('Montant : {p} par mois',{p:px});
+  $('mmL').innerHTML=L.map((m,i)=>`<li><span><b>${esc(m.titre||'Mobile Money')}</b>${m.nom?`<br><small class="note">${esc(T('Nom du compte : {n}',{n:m.nom}))}</small>`:''}</span><span class="num">${esc(m.numero)}</span><button type="button" class="ghost" data-mm="${i}">${esc(T('Copier le numéro'))}</button></li>`).join('');
+  $('mmSoonW').hidden=KC.bientot===false;
+}
+$('mmL').onclick=async e=>{const b=e.target.closest('button[data-mm]');if(!b)return;const m=MM()[+b.dataset.mm];if(!m)return;
+  try{await navigator.clipboard.writeText(String(m.numero).replace(/\s+/g,''));$('mmMsg').textContent=T('Numéro copié.')}catch(x){$('mmMsg').textContent=T('Copie impossible : notez le numéro à la main.')}};
+rMM();
 function remplirPaiement(moyens){
   $('pF').innerHTML=FORM.map((f,i)=>{let px;try{px=Number(f.prix).toLocaleString(NUMLOC(),{style:'currency',currency:'USD'})}catch(e){px=f.prix+' $'}return `<option value="${i}">${esc(T(f.nom))} · ${esc(px)}</option>`}).join('');
   $('pM').innerHTML=moyens.map(m=>`<option value="${esc(m)}">${esc(m==='stripe'?T('Carte bancaire'):(MLAB[m]||m))}</option>`).join('');
@@ -1772,17 +1802,58 @@ document.addEventListener('deviceready',initStore,false);
 if(!initStore())setTimeout(initStore,1500);
 rAbo();setInterval(rAbo,36e5);
 
-/* ---- installation (PWA) ---- */
+/* ---- installation (PWA) ----
+   Dès l'ouverture : bouton « Installer en un clic » en haut, sur l'écran de connexion et en bas de l'écran.
+   Android et ordinateur (Chrome, Edge, Samsung Internet) : la fenêtre d'installation du navigateur s'ouvre en un clic.
+   iPhone, iPad et navigateurs sans installation automatique : les étapes courtes s'affichent à la place. */
 let ip=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone||!!window.Capacitor;
-if(standalone())$('installed').hidden=false;
+const UA=navigator.userAgent,IOS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),IOS_SAFARI=IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA),ANDROID=/android/i.test(UA);
+const IKX='budget-foyer-install-ferme';
+const etapes=()=>IOS_SAFARI?T("Dans Safari : touchez Partager, puis « Sur l'écran d'accueil »."):IOS?T("Sur iPhone, ouvrez Kibo dans Safari, puis touchez Partager et « Sur l'écran d'accueil »."):ANDROID?T("Ouvrez le menu du navigateur (⋮), puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."):T("Sur ordinateur, ouvrez Kibo dans Chrome ou Edge, puis cliquez sur l'icône d'installation dans la barre d'adresse. Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock ».");
+function rInst(){const non=standalone();for(const i of ['instTop','instLk','install'])$(i).hidden=non;$('installed').hidden=!non;if(non){$('instFab').hidden=true;$('instLkT').hidden=true}}
+function montrerFab(){if(standalone())return;$('instT').textContent=ip?T('Installez Kibo : une icône sur votre écran, ouverture en un clic, même sans internet.'):etapes();$('instGo').hidden=!ip;$('instFab').hidden=false}
+async function installer(ou){
+  if(standalone())return;
+  if(ip){const e=ip;ip=null;$('instFab').hidden=true;try{e.prompt();const c=await e.userChoice;if(c&&c.outcome==='accepted'){rInst();return}}catch(x){}return}
+  if(ou==='lk'){$('instLkT').textContent=etapes();$('instLkT').hidden=false}else montrerFab();
+}
+rInst();
+const ferme=()=>{try{return Date.now()-(+localStorage.getItem(IKX)||0)<3*864e5}catch(e){return false}};
 const WANT=/[?&]installer\b/.test(location.search);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('install').hidden=false;if(WANT){$('instT').textContent='';$('instGo').hidden=false;$('instFab').hidden=false}});
-if(WANT&&!standalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$('instT').textContent=T("Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».");$('instGo').hidden=true;$('instFab').hidden=false}
-$('instX').onclick=()=>$('instFab').hidden=true;
-$('instGo').onclick=async()=>{$('instFab').hidden=true;if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
-window.addEventListener('appinstalled',()=>{$('instFab').hidden=true;$('install').hidden=true;$('installed').hidden=false;ip=null});
-$('install').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;rInst();if(WANT||!ferme())montrerFab()});
+// navigateurs sans fenêtre d'installation (iPhone, Firefox…) : les étapes s'affichent après quelques secondes
+setTimeout(()=>{if(!ip&&!standalone()&&(WANT||!ferme()))montrerFab()},WANT?300:4000);
+$('instX').onclick=()=>{$('instFab').hidden=true;try{localStorage.setItem(IKX,String(Date.now()))}catch(e){}};
+$('instGo').onclick=()=>installer('fab');
+$('instTop').onclick=()=>installer('top');
+$('instLk').onclick=()=>installer('lk');
+/* ---------- Partager ---------- */
+const SH_ICO={"wa": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "fb": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z", "tg": "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z", "li": "M18 16a3 3 0 0 0-2.4 1.2l-6.8-3.4a3 3 0 0 0 0-1.6l6.8-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 1 0 0 3.6l6.8 3.4A3 3 0 1 0 18 16z", "mail": "M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z", "sms": "M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2zm3 6v2h2V9H7zm4 0v2h2V9h-2zm4 0v2h2V9h-2z"};
+function partage(){const url=(KC.partage&&KC.partage.url)||location.href;return{url,txt:T("Kibo, budget du foyer : une application APSA pour gérer l'argent de la famille. 30 jours gratuits.")}}
+function ouvrirPartage(){
+  const {url,txt}=partage(),e=encodeURIComponent;
+  const L=[['wa','WhatsApp','#25D366','https://wa.me/?text='+e(txt+' '+url)],
+    ['fb','Facebook','#0866FF','https://www.facebook.com/sharer/sharer.php?u='+e(url)],
+    ['x','X','#000000','https://x.com/intent/tweet?text='+e(txt)+'&url='+e(url)],
+    ['tg','Telegram','#26A5E4','https://t.me/share/url?url='+e(url)+'&text='+e(txt)],
+    ['li','LinkedIn','#0A66C2','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],
+    ['mail',T('E-mail'),'#5b6470','mailto:?subject='+e('Kibo')+'&body='+e(txt+'\n'+url)],
+    ['sms','SMS','#5b6470','sms:?&body='+e(txt+' '+url)]];
+  const box=$('shL');box.textContent='';
+  for(const [k,n,c,h] of L){const a=document.createElement('a');a.className='shB';a.href=h;a.dataset.res=k;
+    if(/^https:/.test(h)){a.target='_blank';a.rel='noopener'}
+    a.innerHTML='<span class="shI" style="background:'+c+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="'+SH_ICO[k]+'"/></svg></span>';
+    const s=document.createElement('span');s.textContent=n;a.append(s);box.append(a)}
+  $('shNat').hidden=!navigator.share;$('shU').value=url;$('shMsg').textContent='';
+  const d=$('shareD');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+$('shareTop').onclick=ouvrirPartage;$('shareLk').onclick=ouvrirPartage;
+$('shClose').onclick=()=>$('shareD').close();
+$('shNat').onclick=async()=>{const {url,txt}=partage();try{await navigator.share({title:'Kibo',text:txt,url})}catch(x){}};
+$('shCopy').onclick=async()=>{const u=$('shU').value;try{await navigator.clipboard.writeText(u);$('shMsg').textContent=T('Lien copié.')}catch(x){$('shU').select();$('shMsg').textContent=T('Texte sélectionné : copiez-le avec Ctrl+C.')}};
+
+$('install').onclick=()=>installer('compte');
+window.addEventListener('appinstalled',()=>{ip=null;rInst()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
