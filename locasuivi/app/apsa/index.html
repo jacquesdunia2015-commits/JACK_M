@@ -42,16 +42,16 @@ ol li{margin:4px 0}
   <h2>2. Créer un code d'activation (après avoir reçu le paiement)</h2>
   <div class="f2">
     <label><span>Nom du bailleur ou de l'agence (exactement comme dans Réglages de LocaSuivi) *</span><input id="clinique" list="listeClients" placeholder="ex. Maison Kalinda"><datalist id="listeClients"></datalist></label>
-    <label><span>Formule</span><select id="plan"><option value="B|15|5">Bailleur · 15 logements · 5 $/mois</option><option value="A|60|20">Agence · 60 logements · 20 $/mois</option><option value="X|0|0">Agence sur devis (nombre de logements ci-contre)</option></select></label>
-    <label><span>Logements permis (sur devis seulement)</span><input id="nbLog" type="number" min="1" placeholder="ex. 100"></label>
+    <label><span>Formule</span><select id="plan"><option value="B|15|5|3">Bailleur · 15 logements · 3 $ puis 5 $/mois</option><option value="A|60|10|5">Agence · 60 logements · 5 $ puis 10 $/mois</option><option value="X|0|0|0">Agence, autre nombre de logements (ci-contre)</option></select></label>
+    <label><span>Logements permis (autre nombre seulement)</span><input id="nbLog" type="number" min="1" placeholder="ex. 100"></label>
     <label><span>Téléphone / WhatsApp du client</span><input id="telClient" placeholder="243812345678"></label>
-    <label><span>Durée</span><select id="formule"><option value="31" selected>1 mois</option><option value="92">3 mois (−10 %)</option><option value="183">6 mois (−20 %)</option><option value="366">12 mois (−30 %)</option><option value="0">Autre date de fin…</option></select></label>
+    <label><span>Durée</span><select id="formule"><option value="31" selected>1 mois</option><option value="0">Autre date de fin…</option></select></label>
     <label><span>Fin de l'abonnement *</span><input id="fin" type="date"></label>
     <label><span>Moyen de paiement</span><select id="moyen"><option>Airtel Money</option><option>M-Pesa</option><option>Orange Money</option><option>Carte Visa / Mastercard</option><option>Virement</option><option>Espèces</option><option>Gratuit / offert</option></select></label>
     <label><span>Montant reçu</span><input id="montant" inputmode="decimal" placeholder="ex. 10 USD"></label>
     <label><span>N° de transaction</span><input id="transaction"></label>
   </div>
-  <p class="muted">Prix proposés : <b>Bailleur</b> 5 $ (1 mois), 13,50 $ (3 mois), 24 $ (6 mois), 42 $ (12 mois). <b>Agence</b> 20 $, 54 $, 96 $, 168 $. Au-delà de 60 logements : 0,30 $ par logement et par mois, sur devis. Gratuit sans code jusqu'à 2 logements. Vérifiez que le montant reçu correspond.</p><p class="muted" id="prixAuto"></p>
+  <p class="muted">Prix (fixés par APSA le 20/12/2026) : 30 jours gratuits dès l'ouverture du compte. <b>Bailleur</b> (jusqu'à 15 logements) : <b>3 $</b> par mois pendant les 6 premiers mois après l'essai, puis <b>5 $</b>. <b>Agence</b> (jusqu'à 60 logements) : <b>5 $</b> par mois pendant les 6 premiers mois, puis <b>10 $</b>. Le message WhatsApp du client donne la date de début de son essai : le tarif de lancement court jusqu'à 6 mois après la fin de l'essai. Vérifiez que le montant reçu correspond.</p><p class="muted" id="prixAuto"></p>
   <p class="muted" id="infoFin"></p>
   <div class="bar"><button class="pri" id="btnCreer">Créer le code</button></div>
   <p id="erreur" class="err" hidden></p>
@@ -120,8 +120,8 @@ function majFin() {
   $("#infoFin").textContent = base ? `Renouvellement : l'abonnement actuel finit le ${fr(base)} ; la nouvelle période commence après.` : (c ? `Abonnement précédent terminé le ${fr(c.fin)} : la nouvelle période commence aujourd'hui.` : "Nouveau client : la période commence aujourd'hui.");
   if (c && c.tel && !$("#telClient").value) $("#telClient").value = c.tel;
 }
-function majPrix() { const [pid, , pm] = $("#plan").value.split("|"), j = +$("#formule").value, mois = { 31: 1, 92: 3, 183: 6, 366: 12 }[j], rem = { 1: 0, 3: 10, 6: 20, 12: 30 }[mois];
-  $("#prixAuto").textContent = pid !== "X" && mois ? `Prix de cette formule : ${Math.round(pm * mois * (100 - rem)) / 100} $` : ""; }
+function majPrix() { const [pid, , pm, pl] = $("#plan").value.split("|");
+  $("#prixAuto").textContent = pid !== "X" ? `Prix d'un mois : ${pl} $ pendant les 6 premiers mois du client, puis ${pm} $.` : "Prix à convenir avec le client."; }
 for (const id of ["#clinique", "#formule"]) $(id).addEventListener("input", majFin);
 for (const id of ["#plan", "#formule"]) $(id).addEventListener("input", majPrix); majPrix();
 

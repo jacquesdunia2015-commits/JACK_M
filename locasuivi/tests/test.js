@@ -104,8 +104,10 @@ const $$hint = w => [...w.document.querySelectorAll("#lkHint i")].filter(i => i.
   const vieux = JSON.parse(JSON.stringify(stock)); vieux.reglages.essaiDebut = "2026-01-01";
   ({ w, erreurs, $ } = await demarrer({ "locasuivi.v1": JSON.stringify(vieux) }, w2 => { w2.LOCA_ABONNEMENT.clePublique = { kty: pub.kty, crv: pub.crv, x: pub.x, y: pub.y }; }));
   let a = w.LocaSuivi.etatAbo();
-  t("après l'essai, sans code : formule gratuite, 2 logements", a.type === "gratuit" && a.limite === 2);
-  t("4 logements > 2 : lecture seule", a.lectureSeule === true && /lecture seule/.test($("#vue").textContent));
+  t("après l'essai et 7 jours, sans code : lecture seule", a.type === "expire" && a.lectureSeule === true && /lecture seule/.test($("#vue").textContent));
+  t("lecture seule : ajouter un logement ouvre l'abonnement", (() => { w.document.body.insertAdjacentHTML("beforeend", '<button id="bNb" data-act="nouveauBien"></button>'); $("#bNb").click(); return /Abonnement LocaSuivi/.test($("#dlgForm").textContent); })());
+  t("tarif de lancement passé : 5 $ et 10 $ par mois", /5 \$ par mois/.test($("#dlgForm").textContent) && /10 \$ par mois/.test($("#dlgForm").textContent) && !/3 \$ par mois/.test($("#dlgForm").textContent));
+  w.document.querySelector('#dlgForm [data-act="fermer"]').click();
   const fin = new Date(); fin.setMonth(fin.getMonth() + 3); const finS = fin.toISOString().slice(0, 10);
   const bon = await signer({ v: 1, a: "LS", c: "Exemple — Maison Kalinda", d: finS, f: "Bailleur · 3 mois", n: 15, e: "2026-12-19", i: "abc" });
   const autreNom = await signer({ v: 1, a: "LS", c: "Autre bailleur", d: finS, f: "Bailleur", n: 15 });
@@ -120,6 +122,25 @@ const $$hint = w => [...w.document.querySelectorAll("#lkHint i")].filter(i => i.
   a = w.LocaSuivi.etatAbo();
   t("abonnement activé : 15 logements, plus de lecture seule", a.type === "abonne" && a.limite === 15 && !a.lectureSeule);
   t("pas d'erreur côté abonnement", !erreurs.length); if (erreurs.length) console.log(erreurs);
+  w.close();
+
+  // 7b. Prix pendant l'essai (tarif de lancement) et 7 jours après l'essai
+  ({ w, erreurs, $ } = await demarrer());
+  $("#fBienvenue [name=bailleur]").value = "Bailleur Neuf"; $("#fBienvenue").dispatchEvent(new w.Event("submit", { cancelable: true })); await attendre(120);
+  if ($("#lock").open) $("#lkX").click();
+  a = w.LocaSuivi.etatAbo();
+  t("30 jours gratuits dès l'ouverture du compte, sans limite", a.type === "essai" && a.reste === 29 && a.limite === Infinity);
+  w.document.body.insertAdjacentHTML("beforeend", '<button id="bAb" data-act="abonnement"></button>'); $("#bAb").click(); await attendre(5);
+  const txtAb = $("#dlgForm").textContent;
+  t("Bailleur : 3 $ puis 5 $ ; Agence : 5 $ puis 10 $", /3 \$ par mois/.test(txtAb) && /5 \$ par mois/.test(txtAb) && /puis 5 \$ par mois/.test(txtAb) && /puis 10 \$ par mois/.test(txtAb));
+  const fl = w.LocaSuivi.finLancement(), dEss = new Date(); dEss.setDate(dEss.getDate() + 30); dEss.setMonth(dEss.getMonth() + 6); dEss.setDate(dEss.getDate() - 1);
+  t("lancement jusqu'à 6 mois après l'essai", fl === `${dEss.getFullYear()}-${String(dEss.getMonth() + 1).padStart(2, "0")}-${String(dEss.getDate()).padStart(2, "0")}`);
+  w.close();
+  const ilya = n => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const v2 = JSON.parse(JSON.stringify(stock)); v2.reglages.essaiDebut = ilya(33);
+  ({ w, erreurs, $ } = await demarrer({ "locasuivi.v1": JSON.stringify(v2), "locasuivi.essai": ilya(33) }));
+  a = w.LocaSuivi.etatAbo();
+  t("essai fini depuis 3 jours : on peut encore travailler, avec un avertissement", a.type === "graceEssai" && !a.lectureSeule && /encore travailler/.test($("#vue").textContent));
   w.close();
 
   // 8. Saisie par les formulaires : logement, locataire (depuis le bail), bail, fin de bail, dépense, réglages

@@ -17,18 +17,21 @@ WhatsApp ou SMS, sauvegarde, comptes avec mot de passe, abonnement avec code d'a
 - **Rappels** : LocaSuivi prépare le message dans la langue du locataire ; il part par WhatsApp ou SMS **depuis le
   téléphone du bailleur**. Aucun SMS automatique (pas de Twilio ni d'Africa's Talking dans cette version).
 
-## Abonnement (prix proposés, à confirmer par APSA)
+## Abonnement (prix fixés par APSA le 20 décembre 2026)
 
 | Formule | Logements | Prix |
 |---|---|---|
-| Essai | sans limite | 30 jours gratuits |
-| Découverte | 2 | gratuit pour toujours |
-| Bailleur | 15 | 5 $/mois · 13,50 $ (3 mois, −10 %) · 24 $ (6 mois, −20 %) · 42 $ (12 mois, −30 %) |
-| Agence | 60 | 20 $/mois · 54 $ · 96 $ · 168 $ ; au-delà, 0,30 $ par logement (sur devis) |
+| Essai | sans limite | 30 jours gratuits dès l'ouverture du compte |
+| Bailleur | 15 | 3 $/mois pendant les 6 premiers mois, puis 5 $/mois |
+| Agence (grandes agences) | 60 | 5 $/mois pendant les 6 premiers mois, puis 10 $/mois |
+
+Les « 6 premiers mois » comptent à partir de la fin des 30 jours gratuits. Le nombre de logements de chaque formule
+(15 et 60) se change dans `app/abonnement.js`. Un code d'activation donne 1 mois (31 jours) ; l'Espace APSA permet
+aussi une autre date de fin ou un autre nombre de logements.
 
 Les prix et le numéro Airtel Money se changent dans `app/abonnement.js`.
-Quand le nombre de logements dépasse la formule, LocaSuivi passe en **lecture seule** (consulter, imprimer,
-sauvegarder) ; rien n'est effacé.
+À la fin de l'essai ou de l'abonnement, 7 jours de plus, puis **lecture seule** (consulter, imprimer, sauvegarder) ;
+de même si le nombre de logements dépasse la formule. Rien n'est effacé.
 
 **Codes d'activation** : `LS1.<données>.<signature>`, signés avec la **clé privée APSA** (la même que pour
 APSA Clinique, fichier `CLE-PRIVEE-FOURNISSEUR-stock-clinique.json`). L'application vérifie la signature
@@ -58,7 +61,7 @@ Google demande sa facturation (Play Billing) ; le paiement Mobile Money + code r
 - `app/` : l'application (index.html, app.js, langues.js, abonnement.js, sw.js, manifeste, icônes, guides).
 - `outils/` : `langues.py` (génère langues.js depuis les fichiers de traduction), `guide.py` (guides Word + PDF,
   LibreOffice), `icone.py`, `extraire.js` (liste les textes à traduire).
-- `tests/` : `test.js` (63 vérifications : vues, 6 langues, calcul des loyers, reçu, rappel, formulaires, comptes et
+- `tests/` : `test.js` (68 vérifications : vues, 6 langues, calcul des loyers, reçu, rappel, formulaires, prix, comptes et
   mots de passe, code de secours, chiffrement, abonnement, code signé, installation) et `test-espace-apsa.js`. Lancer avec Node 22 et jsdom :
   `npm i jsdom@24` dans un dossier à part, puis `NODE_PATH=<dossier>/node_modules node tests/test.js`.
 

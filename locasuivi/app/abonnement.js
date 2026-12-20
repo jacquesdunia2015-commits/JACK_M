@@ -13,24 +13,22 @@ window.LOCA_ABONNEMENT = {
   telephone: "+243 999 870 833",
   email: "contact@apsasante.com",
 
-  essaiJours: 30,     // essai gratuit complet (sans limite de logements)
+  essaiJours: 30,     // essai gratuit dès l'ouverture du compte, sans limite de logements
   rappelJours: 7,     // bandeau « pensez à renouveler » X jours avant la fin
-  graceJours: 7,      // jours encore permis après la fin
+  graceJours: 7,      // jours encore permis après la fin (essai ou abonnement), puis lecture seule
   devise: "USD",
 
-  /* Formules PROPOSÉES (à confirmer par APSA).
+  /* Prix fixés par APSA (20 décembre 2026) :
+     - tout le monde a 30 jours gratuits dès l'ouverture du compte ;
+     - Bailleur : 3 $ par mois pendant les 6 premiers mois (tarif de lancement), puis 5 $ par mois ;
+     - Agence (grandes agences) : 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois.
      logements = nombre maximum de logements suivis avec cette formule. */
-  gratuit: { nom: "Découverte", logements: 2 },
   formules: [
-    { id: "B", nom: "Bailleur", logements: 15, prixMois: 5 },
-    { id: "A", nom: "Agence",   logements: 60, prixMois: 20, auDela: "0,30 $ par logement au-delà de 60 (sur devis)" },
+    { id: "B", nom: "Bailleur", logements: 15, prixMois: 5,  lancement: 3 },
+    { id: "A", nom: "Agence",   logements: 60, prixMois: 10, lancement: 5 },
   ],
-  durees: [
-    { mois: 1,  jours: 31,  remise: 0 },
-    { mois: 3,  jours: 92,  remise: 10 },
-    { mois: 6,  jours: 183, remise: 20 },
-    { mois: 12, jours: 366, remise: 30 },
-  ],
+  lancementMois: 6,   // durée du tarif de lancement, comptée après les 30 jours gratuits
+  joursParMois: 31,   // durée donnée par un code d'activation d'un mois
 
   /* Mobile Money en RDC : numéro (ou code marchand) par opérateur. Vide = non affiché. */
   mobileMoney: [

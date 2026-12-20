@@ -4,7 +4,7 @@
 "use strict";
 (function () {
 const CLE = "locasuivi.v1", CLE_JOUR = "locasuivi.jourVu", CLE_LANGUE = "locasuivi.langue";
-const ABO = Object.assign({ essaiJours: 30, rappelJours: 7, graceJours: 7, devise: "USD", gratuit: { nom: "Découverte", logements: 2 }, formules: [], durees: [], mobileMoney: [], carte: {} }, window.LOCA_ABONNEMENT || {});
+const ABO = Object.assign({ essaiJours: 30, rappelJours: 7, graceJours: 7, devise: "USD", formules: [], lancementMois: 6, joursParMois: 31, mobileMoney: [], carte: {} }, window.LOCA_ABONNEMENT || {});
 const LANGUES = window.LOCA_LANGUES || { fr: { nom: "Français" } };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -142,26 +142,34 @@ async function verifierLicence() {
   if (code) try { LIC = await lireCode(code); } catch (e) { LIC = null; }
   rendre();
 }
+function debutEssai() { return [D.reglages.essaiDebut, essaiAppareil()].filter(Boolean).sort()[0] || jourFiable(); }
+/* Tarif de lancement : les 6 premiers mois après les 30 jours gratuits. */
+function finLancement() { const d = dl(plusJours(debutEssai(), ABO.essaiJours)); d.setMonth(d.getMonth() + (ABO.lancementMois || 0)); d.setDate(d.getDate() - 1); return iso(d); }
+const enLancement = () => (ABO.lancementMois || 0) > 0 && jourFiable() <= finLancement();
+const prixActuel = f => enLancement() && f.lancement ? f.lancement : f.prixMois;
 function etatAbo() {
-  const j = jourFiable(), deb = [D.reglages.essaiDebut, essaiAppareil()].filter(Boolean).sort()[0] || j, finEssai = plusJours(deb, ABO.essaiJours - 1);
-  const licOk = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.bailleur) && LIC.d >= j;
-  const graceLic = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.bailleur) && LIC.d < j && ecart(LIC.d, j) <= ABO.graceJours;
-  const r = { jour: j, finEssai, essai: j <= finEssai, nb: D.biens.length };
-  if (r.essai) Object.assign(r, { type: "essai", limite: Infinity, fin: finEssai, reste: ecart(j, finEssai) });
-  else if (licOk || graceLic) Object.assign(r, { type: "abonne", limite: +LIC.n, fin: LIC.d, reste: ecart(j, LIC.d), formule: LIC.f, grace: !!graceLic });
-  else Object.assign(r, { type: "gratuit", limite: ABO.gratuit.logements, fin: "", reste: 0 });
-  r.autreNom = LIC && nomNormal(LIC.c) !== nomNormal(D.reglages.bailleur) ? LIC.c : "";
-  r.lectureSeule = r.nb > r.limite;
+  const j = jourFiable(), finEssai = plusJours(debutEssai(), ABO.essaiJours - 1);
+  const memeNom = LIC && nomNormal(LIC.c) === nomNormal(D.reglages.bailleur);
+  const r = { jour: j, finEssai, nb: D.biens.length, autreNom: LIC && !memeNom ? LIC.c : "" };
+  if (j <= finEssai) Object.assign(r, { type: "essai", limite: Infinity, fin: finEssai, reste: ecart(j, finEssai) });
+  else if (memeNom && ecart(LIC.d, j) <= ABO.graceJours) Object.assign(r, { type: "abonne", limite: +LIC.n, fin: LIC.d, reste: ecart(j, LIC.d), formule: LIC.f, grace: LIC.d < j });
+  else if (ecart(finEssai, j) <= ABO.graceJours) Object.assign(r, { type: "graceEssai", limite: Infinity, fin: finEssai, reste: ecart(j, finEssai) });
+  else Object.assign(r, { type: "expire", limite: 0, fin: memeNom ? LIC.d : finEssai, reste: ecart(j, memeNom ? LIC.d : finEssai) });
+  r.finGrace = plusJours(r.fin, ABO.graceJours);
+  r.lectureSeule = r.type === "expire" || r.nb > r.limite;
   return r;
 }
 const lectureSeule = () => etatAbo().lectureSeule;
-const peutAjouterBien = () => { const a = etatAbo(); return D.biens.length < a.limite; };
+const peutAjouterBien = () => { const a = etatAbo(); return a.type === "expire" ? false : D.biens.length < a.limite; };
 function banniereAbo() {
   const a = etatAbo(), btn = `<button class="sm pri" data-act="abonnement">${T("S'abonner")}</button>`;
-  if (a.type === "essai") return a.reste < ABO.rappelJours ? `<div class="abo-ban warn" role="status"><span>${esc(T("Essai gratuit : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fmtD(a.fin) }))}</span>${btn}</div>` : `<div class="abo-ban info" role="status"><span>${esc(T("Essai gratuit complet : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fmtD(a.fin) }))}</span>${btn}</div>`;
-  if (a.lectureSeule) return `<div class="abo-ban dan" role="alert"><span>${esc(T("Vous suivez {n} logements, plus que votre formule ({l}). LocaSuivi est en lecture seule : vous pouvez consulter, imprimer et sauvegarder. Abonnez-vous pour continuer. Rien n'est effacé.", { n: a.nb, l: a.limite }))}</span>${btn}</div>`;
-  if (a.type === "abonne" && a.grace) return `<div class="abo-ban warn" role="status"><span>${esc(T("Abonnement terminé le {d}. Renouvelez-le pour continuer.", { d: fmtD(a.fin) }))}</span>${btn}</div>`;
-  if (a.type === "abonne" && a.reste < ABO.rappelJours) return `<div class="abo-ban warn" role="status"><span>${esc(T("Votre abonnement se termine le {d}. Pensez à le renouveler.", { d: fmtD(a.fin) }))}</span>${btn}</div>`;
+  const ban = (cl, txt) => `<div class="abo-ban ${cl}" role="${cl === "dan" ? "alert" : "status"}"><span>${esc(txt)}</span>${btn}</div>`;
+  if (a.type === "essai") return ban(a.reste < ABO.rappelJours ? "warn" : "info", T(a.reste < ABO.rappelJours ? "Essai gratuit : encore {n} jour(s), jusqu'au {d}." : "Essai gratuit complet : encore {n} jour(s), jusqu'au {d}.", { n: a.reste + 1, d: fmtD(a.fin) }));
+  if (a.type === "graceEssai") return ban("warn", T("Essai gratuit terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis LocaSuivi passera en lecture seule.", { d: fmtD(a.fin), g: fmtD(a.finGrace) }));
+  if (a.type === "expire") return ban("dan", T("Essai gratuit ou abonnement terminé. LocaSuivi est en lecture seule : vous pouvez consulter, imprimer et sauvegarder. Abonnez-vous pour continuer. Rien n'est effacé."));
+  if (a.lectureSeule) return ban("dan", T("Vous suivez {n} logements, plus que votre formule ({l}). LocaSuivi est en lecture seule : vous pouvez consulter, imprimer et sauvegarder. Abonnez-vous pour continuer. Rien n'est effacé.", { n: a.nb, l: a.limite }));
+  if (a.type === "abonne" && a.grace) return ban("warn", T("Abonnement terminé le {d}. Renouvelez-le pour continuer.", { d: fmtD(a.fin) }));
+  if (a.type === "abonne" && a.reste < ABO.rappelJours) return ban("warn", T("Votre abonnement se termine le {d}. Pensez à le renouveler.", { d: fmtD(a.fin) }));
   return "";
 }
 
@@ -579,7 +587,7 @@ function vueReglages() {
    <label><span>${T("Apparence")}</span><select name="theme">${opt("", T("Comme l'appareil"), r.theme)}${opt("light", T("Clair"), r.theme)}${opt("dark", T("Sombre"), r.theme)}</select></label>
    <button class="pri" type="submit">${T("Enregistrer")}</button></form></div>
   <div class="card"><h3>💳 ${T("Abonnement")}</h3>
-   <p>${a.type === "essai" ? T("Essai gratuit complet jusqu'au {d}.", { d: fmtD(a.fin) }) : a.type === "abonne" ? T("Formule {f} jusqu'au {d} ({n} logements).", { f: esc(a.formule || ""), d: fmtD(a.fin), n: a.limite }) : T("Formule gratuite {f} : {n} logements au plus.", { f: T(ABO.gratuit.nom), n: ABO.gratuit.logements })}</p>
+   <p>${a.type === "essai" ? T("Essai gratuit complet jusqu'au {d}.", { d: fmtD(a.fin) }) : a.type === "abonne" ? T("Formule {f} jusqu'au {d} ({n} logements).", { f: esc(a.formule || ""), d: fmtD(a.fin), n: a.limite }) : T("Essai gratuit terminé le {d}.", { d: fmtD(a.finEssai) })}</p>
    <p class="muted">${T("Vous suivez {n} logement(s).", { n: D.biens.length })}</p>
    <button class="pri" data-act="abonnement">${T("S'abonner ou entrer un code")}</button></div>
   <div class="card"><h3>🔒 ${T("Mon compte")}</h3>
@@ -615,18 +623,22 @@ function vueReglages() {
 function appliquerTheme() { if (D.reglages.theme) document.documentElement.dataset.theme = D.reglages.theme; else delete document.documentElement.dataset.theme; }
 
 /* --- Abonnement (fenêtre) --- */
-function prixDuree(f, d) { const brut = f.prixMois * d.mois; return { brut, prix: Math.round(brut * (100 - d.remise)) / 100 }; }
+function ligneFormule(f, i) {
+  const p = prixActuel(f), lanc = enLancement() && f.lancement && f.lancement !== f.prixMois;
+  return `<label class="formule"><input type="radio" name="choix" value="${esc(f.id)}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}</b> <small class="muted">${T("jusqu'à {n} logements", { n: f.logements })}</small>
+   <strong>${T("{p} $ par mois", { p: fmtN(p) })}${lanc ? ` <em class="remise">${T("Lancement")}</em>` : ""}</strong>
+   <small class="muted">${lanc ? T("Tarif de lancement jusqu'au {d}, puis {p} $ par mois", { d: fmtD(finLancement()), p: fmtN(f.prixMois) }) : T("Paiement chaque mois")}</small></span></label>`;
+}
 function ouvrirAbonnement(motif) {
   const a = etatAbo(), nom = D.reglages.bailleur;
-  const lignes = ABO.formules.map(f => `<div class="moyen"><b>${esc(T(f.nom))}</b> · ${T("jusqu'à {n} logements", { n: f.logements })}${f.auDela ? `<div class="muted">${esc(f.auDela)}</div>` : ""}
-   <div class="formules" style="margin-top:6px">${ABO.durees.map(d => { const p = prixDuree(f, d); return `<label class="formule"><input type="radio" name="choix" value="${f.id}-${d.mois}"${f.id === ABO.formules[0].id && d.mois === 1 ? " checked" : ""}><span><b>${d.mois === 1 ? T("1 mois") : T("{n} mois", { n: d.mois })}${d.remise ? ` <em class="remise">−${d.remise} %</em>` : ""}</b><strong>${fmtN(p.prix)} $</strong>${d.remise ? `<small class="muted">${T("au lieu de {p} $", { p: fmtN(p.brut) })}</small>` : ""}</span></label>`; }).join("")}</div></div>`).join("");
   const momo = (ABO.mobileMoney || []).filter(m => m.numero).map(m => `<div class="moyen"><b>${esc(m.titre)}</b> : <b>${esc(m.numero)}</b>${m.nom ? ` (${esc(m.nom)})` : ""} <button type="button" class="sm" data-act="copier" data-id="${esc(m.numero)}">📋 ${T("Copier")}</button></div>`).join("");
+  const etat = a.type === "essai" ? T("essai gratuit jusqu'au {d}", { d: fmtD(a.fin) }) : a.type === "abonne" ? T("abonné jusqu'au {d}", { d: fmtD(a.fin) }) : T("essai gratuit terminé le {d}", { d: fmtD(a.finEssai) });
   ouvrir(`<h3>💳 ${T("Abonnement LocaSuivi")}</h3>
   ${motif ? `<div class="info dan">${esc(motif)}</div>` : ""}
-  <p style="margin-top:0"><b>${esc(nom)}</b> — ${a.type === "essai" ? T("essai gratuit jusqu'au {d}", { d: fmtD(a.fin) }) : a.type === "abonne" ? T("abonné jusqu'au {d}", { d: fmtD(a.fin) }) : T("formule gratuite ({n} logements)", { n: ABO.gratuit.logements })}. ${T("Vous suivez {n} logement(s).", { n: D.biens.length })}</p>
+  <p style="margin-top:0"><b>${esc(nom)}</b> — ${etat}. ${T("Vous suivez {n} logement(s).", { n: D.biens.length })}</p>
   ${a.autreNom ? `<div class="info warn">${esc(T("Le code enregistré est pour « {n} ». Le nom dans Réglages doit être exactement le même.", { n: a.autreNom }))}</div>` : ""}
-  <p class="muted">${T("Gratuit pour toujours jusqu'à {n} logements. Au-delà, choisissez une formule :", { n: ABO.gratuit.logements })}</p>
-  <h4>1. ${T("Choisissez la formule")}</h4>${lignes}
+  <p class="muted">${T("30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :")}</p>
+  <h4>1. ${T("Choisissez la formule")}</h4><div class="formules">${ABO.formules.map(ligneFormule).join("")}</div>
   <h4>2. ${T("Payez")}</h4>${momo || `<p class="muted">${T("Contactez APSA pour payer.")}</p>`}
   ${/^https:\/\//.test(ABO.carte?.lien || "") ? `<div class="moyen"><a class="btn" href="${esc(ABO.carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div>` : ""}
   <p class="muted">${T("Motif du paiement : LocaSuivi {n}", { n: esc(nom) })}</p>
@@ -689,8 +701,8 @@ document.addEventListener("click", e => {
     envoyerWa: () => { const b = bail(id), l = locat(b.locId) || {}; window.open(lienWa(l.tel, $("#txtRel").value), "_blank", "noopener"); D.relances.push({ id: uid(), bailId: id, date: maintenant(), canal: "WhatsApp" }); noter("Rappel WhatsApp : " + (l.nom || "")); sauver(); fermer(); },
     envoyerSms: () => { const b = bail(id), l = locat(b.locId) || {}; location.href = lienSms(l.tel, $("#txtRel").value); D.relances.push({ id: uid(), bailId: id, date: maintenant(), canal: "SMS" }); noter("Rappel SMS : " + (l.nom || "")); sauver(); fermer(); },
     copier: async () => { try { await navigator.clipboard.writeText(id); toast(T("Copié.")); } catch (er) { prompt("", id); } },
-    aboWhatsapp: () => { const tr = (dlgForm.elements.trans?.value || "").trim(), ch = (dlgForm.querySelector("[name=choix]:checked")?.value || "").split("-"), f = ABO.formules.find(x => x.id === ch[0]), d = ABO.durees.find(x => String(x.mois) === ch[1]); const p = f && d ? prixDuree(f, d).prix : "";
-      const msg = `Bonjour APSA, je souhaite activer LocaSuivi.\nNom (exactement comme dans l'application) : ${D.reglages.bailleur}\nFormule : ${f ? f.nom : ""} · ${d ? d.mois + " mois" : ""} · ${p} $\nN° de transaction : ${tr}\nLogements suivis : ${D.biens.length}`;
+    aboWhatsapp: () => { const tr = (dlgForm.elements.trans?.value || "").trim(), ch = dlgForm.querySelector("[name=choix]:checked")?.value || "", f = ABO.formules.find(x => x.id === ch); const p = f ? prixActuel(f) : "";
+      const msg = `Bonjour APSA, je souhaite activer LocaSuivi.\nNom (exactement comme dans l'application) : ${D.reglages.bailleur}\nFormule : ${f ? f.nom : ""} · 1 mois · ${p} $\nN° de transaction : ${tr}\nLogements suivis : ${D.biens.length}\nDébut de l'essai gratuit : ${debutEssai()}`;
       window.open(`https://wa.me/${ABO.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); },
     sauvegarder: () => { D.reglages.derniereSauvegarde = maintenant(); sauver(); const x = Object.assign({}, D, { sauvegardeLe: maintenant() }); const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([JSON.stringify(x, null, 1)], { type: "application/json" })); a2.download = `LocaSuivi-sauvegarde-${aujourdhui()}.json`; document.body.appendChild(a2); a2.click(); a2.remove(); rendre(); },
     exportPaiements: () => csv(`LocaSuivi-paiements-${aujourdhui()}.csv`, [["Date", "Heure", "Reçu", "Locataire", "Logement", "Montant", "Monnaie", "Moyen", "Transaction", "Note"], ...D.paiements.map(p => { const b = bail(p.bailId) || {}; return [p.date, p.heure || "", `LS-${String(p.numero || 0).padStart(5, "0")}`, locat(b.locId)?.nom || "", bien(b.bienId)?.nom || "", p.montant, b.devise, p.moyen, p.ref, p.note]; })]),
@@ -803,5 +815,5 @@ if (!ACCS.list.length) { charger(); if (D.reglages.bailleur && !D.reglages.essai
 window.addEventListener("hashchange", route);
 route();
 if (ACCS.list.length) openLk("login"); else verifierLicence();
-window.LocaSuivi = { calculBail, etatAbo, lireCode, moisCouverts, get D() { return D; }, set D(x) { D = x; }, T, get compte() { return ACC; }, attendre: () => encQ };
+window.LocaSuivi = { calculBail, etatAbo, finLancement, enLancement, lireCode, moisCouverts, get D() { return D; }, set D(x) { D = x; }, T, get compte() { return ACC; }, attendre: () => encQ };
 })();

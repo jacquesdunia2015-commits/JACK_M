@@ -46,7 +46,16 @@
   "Annuler": "Undo",
   "8 caractères minimum": "At least 8 characters",
   "un chiffre": "a number",
-  "un signe (* # @ ! …)": "a symbol (* # @ ! …)"
+  "un signe (* # @ ! …)": "a symbol (* # @ ! …)",
+  "Essai gratuit terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis LocaSuivi passera en lecture seule.": "Free trial ended on {d}. You can keep working until {g}, then LocaSuivi becomes read-only.",
+  "Essai gratuit ou abonnement terminé. LocaSuivi est en lecture seule : vous pouvez consulter, imprimer et sauvegarder. Abonnez-vous pour continuer. Rien n'est effacé.": "Free trial or subscription ended. LocaSuivi is read-only: you can view, print and back up. Subscribe to continue. Nothing is deleted.",
+  "Essai gratuit terminé le {d}.": "Free trial ended on {d}.",
+  "{p} $ par mois": "${p} per month",
+  "Lancement": "Launch",
+  "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Launch price until {d}, then ${p} per month",
+  "Paiement chaque mois": "Paid every month",
+  "essai gratuit terminé le {d}": "free trial ended on {d}",
+  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "30 days free from the moment you open your account. Then choose your plan:"
  },
  "sw": {
   "Verrouiller": "Funga",
@@ -95,7 +104,16 @@
   "Annuler": "Tendua",
   "8 caractères minimum": "Angalau herufi 8",
   "un chiffre": "tarakimu moja",
-  "un signe (* # @ ! …)": "alama moja (* # @ ! …)"
+  "un signe (* # @ ! …)": "alama moja (* # @ ! …)",
+  "Essai gratuit terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis LocaSuivi passera en lecture seule.": "Majaribio ya bure yaliisha tarehe {d}. Unaweza kuendelea kufanya kazi hadi {g}, kisha LocaSuivi itakuwa ya kusoma tu.",
+  "Essai gratuit ou abonnement terminé. LocaSuivi est en lecture seule : vous pouvez consulter, imprimer et sauvegarder. Abonnez-vous pour continuer. Rien n'est effacé.": "Majaribio ya bure au usajili umeisha. LocaSuivi iko katika hali ya kusoma tu: unaweza kuangalia, kuchapisha na kuhifadhi. Jiandikishe ili kuendelea. Hakuna kinachofutwa.",
+  "Essai gratuit terminé le {d}.": "Majaribio ya bure yaliisha tarehe {d}.",
+  "{p} $ par mois": "{p} $ kwa mwezi",
+  "Lancement": "Uzinduzi",
+  "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Bei ya uzinduzi hadi {d}, kisha {p} $ kwa mwezi",
+  "Paiement chaque mois": "Malipo kila mwezi",
+  "essai gratuit terminé le {d}": "majaribio ya bure yaliisha tarehe {d}",
+  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Siku 30 bure tangu kufungua akaunti. Kisha chagua mpango wako:"
  },
  "ln": {
   "Verrouiller": "Kanga",
@@ -144,7 +162,16 @@
   "Annuler": "Zongisa",
   "8 caractères minimum": "Ata bilembo 8",
   "un chiffre": "motango moko",
-  "un signe (* # @ ! …)": "elembo moko (* # @ ! …)"
+  "un signe (* # @ ! …)": "elembo moko (* # @ ! …)",
+  "Essai gratuit terminé le {d}. Vous pouvez encore travailler jusqu'au {g}, puis LocaSuivi passera en lecture seule.": "Komeka ofele esilaki na {d}. Okoki kokoba kosala kino {g}, sima LocaSuivi ekozala kaka mpo na kotanga.",
+  "Essai gratuit ou abonnement terminé. LocaSuivi est en lecture seule : vous pouvez consulter, imprimer et sauvegarder. Abonnez-vous pour continuer. Rien n'est effacé.": "Komeka ofele to abonnement esili. LocaSuivi ezali kaka mpo na kotanga: okoki kotala, kobimisa mpe kobomba. Mikomisa mpo na kokoba. Eloko moko te ekolimwa.",
+  "Essai gratuit terminé le {d}.": "Komeka ofele esilaki na {d}.",
+  "{p} $ par mois": "{p} $ na sanza",
+  "Lancement": "Ebandeli",
+  "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Ntalo ya ebandeli kino {d}, sima {p} $ na sanza",
+  "Paiement chaque mois": "Kofuta sanza nyonso",
+  "essai gratuit terminé le {d}": "komeka ofele esilaki na {d}",
+  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Mikolo 30 ofele banda ofungoli konti. Sima, pona formule na yo:"
  },
  "lua": {
   "Connexion": "Kubuela",
