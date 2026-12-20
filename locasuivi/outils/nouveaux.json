@@ -55,7 +55,9 @@
   "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Launch price until {d}, then ${p} per month",
   "Paiement chaque mois": "Paid every month",
   "essai gratuit terminé le {d}": "free trial ended on {d}",
-  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "30 days free from the moment you open your account. Then choose your plan:"
+  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "30 days free from the moment you open your account. Then choose your plan:",
+  "Bientôt disponibles": "Coming soon",
+  "Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.": "Other payment methods (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN and others) will be available later. Subscribers will receive an announcement."
  },
  "sw": {
   "Verrouiller": "Funga",
@@ -113,7 +115,9 @@
   "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Bei ya uzinduzi hadi {d}, kisha {p} $ kwa mwezi",
   "Paiement chaque mois": "Malipo kila mwezi",
   "essai gratuit terminé le {d}": "majaribio ya bure yaliisha tarehe {d}",
-  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Siku 30 bure tangu kufungua akaunti. Kisha chagua mpango wako:"
+  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Siku 30 bure tangu kufungua akaunti. Kisha chagua mpango wako:",
+  "Bientôt disponibles": "Zinakuja hivi karibuni",
+  "Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.": "Njia nyingine za malipo (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN na nyinginezo) zitapatikana baadaye. Wanaojiandikisha watapokea tangazo."
  },
  "ln": {
   "Verrouiller": "Kanga",
@@ -171,7 +175,9 @@
   "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Ntalo ya ebandeli kino {d}, sima {p} $ na sanza",
   "Paiement chaque mois": "Kofuta sanza nyonso",
   "essai gratuit terminé le {d}": "komeka ofele esilaki na {d}",
-  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Mikolo 30 ofele banda ofungoli konti. Sima, pona formule na yo:"
+  "30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Mikolo 30 ofele banda ofungoli konti. Sima, pona formule na yo:",
+  "Bientôt disponibles": "Ekoya kala te",
+  "Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.": "Banzela mosusu ya kofuta (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN mpe mosusu) ekozala sima. Bato bamikomisi bakozwa liyebisi."
  },
  "lua": {
   "Connexion": "Kubuela",
@@ -182,7 +188,8 @@
   "Mon compte": "Kônte wanyi",
   "Annuler": "Kulekela",
   "Continuer": "Kutungunuka",
-  "Retour": "Kupingana"
+  "Retour": "Kupingana",
+  "Bientôt disponibles": "Bidi bilua"
  },
  "kg": {
   "Connexion": "Kukota",
@@ -193,6 +200,7 @@
   "Mon compte": "Konti na mono",
   "Annuler": "Kubikisa",
   "Continuer": "Kulanda",
-  "Retour": "Kuvutuka"
+  "Retour": "Kuvutuka",
+  "Bientôt disponibles": "Ke kwisa"
  }
 }

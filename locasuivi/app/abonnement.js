@@ -36,7 +36,10 @@ window.LOCA_ABONNEMENT = {
     { titre: "M-Pesa (Vodacom)", numero: "", nom: "" },
     { titre: "Orange Money",     numero: "", nom: "" },
   ],
-  carte: { lien: "" },   // lien de paiement par carte (https://…), quand il existera
+  carte: { lien: "" },
+  /* Moyens de paiement annoncés pour plus tard (affichés en gris sous « Bientôt disponibles »).
+     Pas de logos : Visa et Mastercard réservent leurs logos aux marchands qui les acceptent déjà. */
+  bientot: ["Visa", "Mastercard", "M-Pesa", "Orange Money", "MTN Mobile Money", "PayPal"],   // lien de paiement par carte (https://…), quand il existera
 
   /* Clé publique APSA : la même que pour APSA Clinique. Les codes LocaSuivi (LS1.…)
      sont signés avec la clé privée d'APSA dans l'Espace APSA (dossier apsa/). */

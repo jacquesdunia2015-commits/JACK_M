@@ -29,7 +29,10 @@ Les « 6 premiers mois » comptent à partir de la fin des 30 jours gratuits. Le
 (15 et 60) se change dans `app/abonnement.js`. Un code d'activation donne 1 mois (31 jours) ; l'Espace APSA permet
 aussi une autre date de fin ou un autre nombre de logements.
 
-Les prix et le numéro Airtel Money se changent dans `app/abonnement.js`.
+Les prix et le numéro Airtel Money se changent dans `app/abonnement.js`. Sous Airtel Money, l'écran d'abonnement et le
+guide annoncent les autres moyens (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal) sous « Bientôt
+disponibles », en noms grisés, sans logos : Mastercard réserve ses marques aux marchands qui l'acceptent et Visa aux
+partenaires et marchands approuvés. Les logos officiels s'ajouteront quand un contrat de paiement sera signé.
 À la fin de l'essai ou de l'abonnement, 7 jours de plus, puis **lecture seule** (consulter, imprimer, sauvegarder) ;
 de même si le nombre de logements dépasse la formule. Rien n'est effacé.
 
@@ -61,7 +64,7 @@ Google demande sa facturation (Play Billing) ; le paiement Mobile Money + code r
 - `app/` : l'application (index.html, app.js, langues.js, abonnement.js, sw.js, manifeste, icônes, guides).
 - `outils/` : `langues.py` (génère langues.js depuis les fichiers de traduction), `guide.py` (guides Word + PDF,
   LibreOffice), `icone.py`, `extraire.js` (liste les textes à traduire).
-- `tests/` : `test.js` (68 vérifications : vues, 6 langues, calcul des loyers, reçu, rappel, formulaires, prix, comptes et
+- `tests/` : `test.js` (69 vérifications : vues, 6 langues, calcul des loyers, reçu, rappel, formulaires, prix, comptes et
   mots de passe, code de secours, chiffrement, abonnement, code signé, installation) et `test-espace-apsa.js`. Lancer avec Node 22 et jsdom :
   `npm i jsdom@24` dans un dossier à part, puis `NODE_PATH=<dossier>/node_modules node tests/test.js`.
 

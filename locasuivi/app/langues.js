@@ -82,6 +82,7 @@ window.LOCA_LANGUES = {
 "Formule Bailleur (jusqu'à 15 logements) : 3 $ par mois pendant les 6 premiers mois, puis 5 $ par mois.",
 "Formule Agence, pour les grandes agences (jusqu'à 60 logements) : 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois.",
 "Pour payer : Réglages → « S'abonner ou entrer un code ». Payez par Airtel Money au +243 999 870 833 (APSA), envoyez le numéro de transaction par WhatsApp, puis collez le code d'activation reçu (il commence par LS1.).",
+"Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.",
 "Le code est lié au nom du bailleur écrit dans Réglages : gardez exactement le même nom.",
 "À la fin de l'essai ou de l'abonnement, vous avez encore 7 jours, puis LocaSuivi passe en lecture seule : vous pouvez consulter, imprimer et sauvegarder. C'est la même chose si vous suivez plus de logements que votre formule. Rien n'est effacé."
 ]
@@ -455,7 +456,9 @@ window.LOCA_LANGUES = {
 "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Launch price until {d}, then ${p} per month",
 "Paiement chaque mois": "Paid every month",
 "essai gratuit terminé le {d}": "free trial ended on {d}",
-"30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "30 days free from the moment you open your account. Then choose your plan:"
+"30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "30 days free from the moment you open your account. Then choose your plan:",
+"Bientôt disponibles": "Coming soon",
+"Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.": "Other payment methods (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN and others) will be available later. Subscribers will receive an announcement."
 },
 "relance": {
 "retard": "Hello {nom},\nYour rent for {logement} is not yet paid: {mois}.\nBalance due: {montant}.\nPlease pay as soon as possible or call me to discuss it.\n{bailleur} {tel}",
@@ -535,6 +538,7 @@ window.LOCA_LANGUES = {
 "Landlord plan (up to 15 properties): $3 per month for the first 6 months, then $5 per month.",
 "Agency plan, for large agencies (up to 60 properties): $5 per month for the first 6 months, then $10 per month.",
 "To pay: Settings → “Subscribe or enter a code”. Pay by Airtel Money to +243 999 870 833 (APSA), send the transaction number by WhatsApp, then paste the activation code you receive (it starts with LS1.).",
+"Other payment methods (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN and others) will be available later. Subscribers will receive an announcement.",
 "The code is tied to the landlord name in Settings: keep exactly the same name.",
 "When the trial or subscription ends, you have 7 more days, then LocaSuivi becomes read-only: you can view, print and back up. The same happens if you track more properties than your plan allows. Nothing is deleted."
 ]
@@ -908,7 +912,9 @@ window.LOCA_LANGUES = {
 "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Bei ya uzinduzi hadi {d}, kisha {p} $ kwa mwezi",
 "Paiement chaque mois": "Malipo kila mwezi",
 "essai gratuit terminé le {d}": "majaribio ya bure yaliisha tarehe {d}",
-"30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Siku 30 bure tangu kufungua akaunti. Kisha chagua mpango wako:"
+"30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Siku 30 bure tangu kufungua akaunti. Kisha chagua mpango wako:",
+"Bientôt disponibles": "Zinakuja hivi karibuni",
+"Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.": "Njia nyingine za malipo (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN na nyinginezo) zitapatikana baadaye. Wanaojiandikisha watapokea tangazo."
 },
 "relance": {
 "retard": "Habari {nom},\nKodi yako ya {logement} bado haijalipwa: {mois}.\nDeni lililobaki: {montant}.\nTafadhali lipa haraka iwezekanavyo au unipigie simu tuzungumze.\n{bailleur} {tel}",
@@ -988,6 +994,7 @@ window.LOCA_LANGUES = {
 "Mpango wa Mwenye nyumba (hadi nyumba 15): $3 kwa mwezi kwa miezi 6 ya kwanza, kisha $5 kwa mwezi.",
 "Mpango wa Wakala, kwa mawakala wakubwa (hadi nyumba 60): $5 kwa mwezi kwa miezi 6 ya kwanza, kisha $10 kwa mwezi.",
 "Kulipa: Mipangilio → « Jiandikishe au weka msimbo ». Lipa kwa Airtel Money kwa +243 999 870 833 (APSA), tuma namba ya muamala kwa WhatsApp, kisha bandika msimbo wa kuwezesha utakaopokea (unaanza na LS1.).",
+"Njia nyingine za malipo (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN na nyinginezo) zitapatikana baadaye. Wanaojiandikisha watapokea tangazo.",
 "Msimbo umeunganishwa na jina la mwenye nyumba lililo kwenye Mipangilio: usilibadilishe.",
 "Majaribio au usajili ukiisha, una siku 7 zaidi, kisha LocaSuivi inakuwa ya kusoma tu: unaweza kuangalia, kuchapisha na kuhifadhi. Ni hivyo hivyo ukifuatilia nyumba nyingi kuliko mpango wako. Hakuna kinachofutwa."
 ]
@@ -1362,7 +1369,9 @@ window.LOCA_LANGUES = {
 "Tarif de lancement jusqu'au {d}, puis {p} $ par mois": "Ntalo ya ebandeli kino {d}, sima {p} $ na sanza",
 "Paiement chaque mois": "Kofuta sanza nyonso",
 "essai gratuit terminé le {d}": "komeka ofele esilaki na {d}",
-"30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Mikolo 30 ofele banda ofungoli konti. Sima, pona formule na yo:"
+"30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :": "Mikolo 30 ofele banda ofungoli konti. Sima, pona formule na yo:",
+"Bientôt disponibles": "Ekoya kala te",
+"Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.": "Banzela mosusu ya kofuta (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN mpe mosusu) ekozala sima. Bato bamikomisi bakozwa liyebisi."
 },
 "relance": {
 "retard": "Mbote {nom},\nLifuti ya ndako {logement} naino efutami te: {mois}.\nNyongo etikali: {montant}.\nNalingi ofuta noki to obenga ngai tosolola.\n{bailleur} {tel}",
@@ -1442,6 +1451,7 @@ window.LOCA_LANGUES = {
 "Formule Nkolo-ndako (kino bandako 15): 3 $ na sanza mpo na sanza 6 ya liboso, sima 5 $ na sanza.",
 "Formule Agence, mpo na ba agence minene (kino bandako 60): 5 $ na sanza mpo na sanza 6 ya liboso, sima 10 $ na sanza.",
 "Mpo na kofuta: Mibongiseli → « Komikomisa to kokotisa code ». Futa na Airtel Money na +243 999 870 833 (APSA), tinda nimero ya transaction na WhatsApp, sima tia code ya kofungola oyo okozwa (ebandaka na LS1.).",
+"Banzela mosusu ya kofuta (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN mpe mosusu) ekozala sima. Bato bamikomisi bakozwa liyebisi.",
 "Code ekangami na nkombo ya nkolo-ndako oyo ekomami na Mibongiseli: bongola yango te.",
 "Soki komeka to abonnement esili, ozali na mikolo 7 lisusu, sima LocaSuivi ekozala kaka mpo na kotanga: okoki kotala, kobimisa mpe kobomba. Ezali bongo mpe soki olandi bandako koleka formule na yo. Eloko moko te ekolimwa."
 ]
@@ -1532,7 +1542,8 @@ window.LOCA_LANGUES = {
 "Mon compte": "Kônte wanyi",
 "Annuler": "Kulekela",
 "Continuer": "Kutungunuka",
-"Retour": "Kupingana"
+"Retour": "Kupingana",
+"Bientôt disponibles": "Bidi bilua"
 },
 "relance": {
 "retard": "Moyo {nom},\nDifuta dia nzubu {logement} kadiena dikumbane: {mois}.\nDibanza didi dishale: {montant}.\nNdi nkulomba bua kufuta lukasa anyi umbikile bua tuyukile.\n{bailleur} {tel}",
@@ -1615,7 +1626,8 @@ window.LOCA_LANGUES = {
 "Mon compte": "Konti na mono",
 "Annuler": "Kubikisa",
 "Continuer": "Kulanda",
-"Retour": "Kuvutuka"
+"Retour": "Kuvutuka",
+"Bientôt disponibles": "Ke kwisa"
 },
 "relance": {
 "retard": "Mbote {nom},\nMbongo ya nzo {logement} me futama ntete ve: {mois}.\nMfuka me bikala: {montant}.\nBeto ke lomba nge na kufuta nswalu to kubinga mono sambu na kutubila yo.\n{bailleur} {tel}",

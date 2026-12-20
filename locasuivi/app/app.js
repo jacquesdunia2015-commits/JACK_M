@@ -640,6 +640,7 @@ function ouvrirAbonnement(motif) {
   <p class="muted">${T("30 jours gratuits dès l'ouverture du compte. Ensuite, choisissez votre formule :")}</p>
   <h4>1. ${T("Choisissez la formule")}</h4><div class="formules">${ABO.formules.map(ligneFormule).join("")}</div>
   <h4>2. ${T("Payez")}</h4>${momo || `<p class="muted">${T("Contactez APSA pour payer.")}</p>`}
+  ${(ABO.bientot || []).length ? `<div class="bientot"><b>${T("Bientôt disponibles")}</b><div class="pills">${ABO.bientot.map(m => `<span>${esc(m)}</span>`).join("")}</div><p class="muted" style="margin:0">${T("Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN et autres) seront disponibles plus tard. Un communiqué sera envoyé aux abonnés.")}</p></div>` : ""}
   ${/^https:\/\//.test(ABO.carte?.lien || "") ? `<div class="moyen"><a class="btn" href="${esc(ABO.carte.lien)}" target="_blank" rel="noopener">💳 ${T("Payer par carte")}</a></div>` : ""}
   <p class="muted">${T("Motif du paiement : LocaSuivi {n}", { n: esc(nom) })}</p>
   <h4>3. ${T("Envoyez la preuve à APSA")}</h4>

@@ -133,6 +133,7 @@ const $$hint = w => [...w.document.querySelectorAll("#lkHint i")].filter(i => i.
   w.document.body.insertAdjacentHTML("beforeend", '<button id="bAb" data-act="abonnement"></button>'); $("#bAb").click(); await attendre(5);
   const txtAb = $("#dlgForm").textContent;
   t("Bailleur : 3 $ puis 5 $ ; Agence : 5 $ puis 10 $", /3 \$ par mois/.test(txtAb) && /5 \$ par mois/.test(txtAb) && /puis 5 \$ par mois/.test(txtAb) && /puis 10 \$ par mois/.test(txtAb));
+  t("Airtel Money affiché, autres moyens « Bientôt disponibles »", /\+243 999 870 833/.test(txtAb) && /Bientôt disponibles/.test(txtAb) && /PayPal/.test(txtAb) && /communiqué/.test(txtAb));
   const fl = w.LocaSuivi.finLancement(), dEss = new Date(); dEss.setDate(dEss.getDate() + 30); dEss.setMonth(dEss.getMonth() + 6); dEss.setDate(dEss.getDate() - 1);
   t("lancement jusqu'à 6 mois après l'essai", fl === `${dEss.getFullYear()}-${String(dEss.getMonth() + 1).padStart(2, "0")}-${String(dEss.getDate()).padStart(2, "0")}`);
   w.close();
