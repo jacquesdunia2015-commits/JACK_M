@@ -330,6 +330,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 @media print{body.rp-printing>*{display:none!important}body.rp-printing>#rpPrintBox{display:block!important;color:#000;background:#fff}#rpPrintBox .rp th{background:#eee}@page{margin:14mm}}
 .hi-in{text-align:center;justify-items:center}.hi-in .bar{justify-content:center}.hi-ic{width:64px;height:64px;border-radius:16px;animation:khue 9s linear infinite}#hiT{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:4px 0 0;text-wrap:balance}#hiT b{color:var(--fblue,#0a3161)}
 .apsa-top{background:#fff;border-bottom:1px solid #d6d2cb;text-align:center;padding:6px 10px}.apsa-top img{height:46px;width:auto;display:inline-block;vertical-align:middle}
+.soonP{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.soonP span{font-size:13px;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:3px 10px}
 .mmL{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.mmL li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.mmL b{font-size:17px}.mmL .num{font:700 18px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
 #cIn{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;min-height:5em}.paystep{margin-top:14px}
 .brandbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.gtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;background:#0a3161;color:#fff;font-weight:700;text-decoration:none;font-size:16px}.gbtn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8px 14px}.gbtn:focus-visible{outline:3px solid #ffb400;outline-offset:2px}.lk-guide{margin:0 0 6px}
@@ -691,7 +692,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <p class="note">Envoyez ensuite la preuve du paiement à APSA sur WhatsApp. APSA vous répond avec un code d'activation à coller ci-dessous.</p>
 <div class="bar"><a class="btn" id="mmWa" href="https://wa.me/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500">Envoyer la preuve sur WhatsApp</a></div>
 <p class="note" id="mmMsg" aria-live="polite"></p>
-<p class="note" id="mmSoon">Bientôt disponibles : cartes Visa et Mastercard, PayPal.</p>
+<div id="mmSoonW"><div class="soonP" aria-hidden="true"><span>Visa</span><span>Mastercard</span><span>M-Pesa</span><span>Orange Money</span><span>MTN Mobile Money</span><span>PayPal</span></div><p class="note" id="mmSoon">Les autres moyens de paiement (Visa, Mastercard, M-Pesa, Orange Money, MTN Mobile Money, PayPal et d'autres) seront disponibles plus tard. Un communiqué informera les abonnés.</p></div>
 </div>
 <div class="plan paystep" id="codeW">
 <h3 style="margin:0">J'ai un code d'activation</h3>
@@ -1743,7 +1744,7 @@ function rMM(){
   let px;try{px=Number(FORM[0].prix).toLocaleString(NUMLOC(),{style:'currency',currency:'USD'})}catch(e){px=FORM[0].prix+' $'}
   $('mmAmt').textContent=T('Montant : {p} par mois',{p:px});
   $('mmL').innerHTML=L.map((m,i)=>`<li><span><b>${esc(m.titre||'Mobile Money')}</b>${m.nom?`<br><small class="note">${esc(T('Nom du compte : {n}',{n:m.nom}))}</small>`:''}</span><span class="num">${esc(m.numero)}</span><button type="button" class="ghost" data-mm="${i}">${esc(T('Copier le numéro'))}</button></li>`).join('');
-  $('mmSoon').hidden=KC.bientot===false;
+  $('mmSoonW').hidden=KC.bientot===false;
 }
 $('mmL').onclick=async e=>{const b=e.target.closest('button[data-mm]');if(!b)return;const m=MM()[+b.dataset.mm];if(!m)return;
   try{await navigator.clipboard.writeText(String(m.numero).replace(/\s+/g,''));$('mmMsg').textContent=T('Numéro copié.')}catch(x){$('mmMsg').textContent=T('Copie impossible : notez le numéro à la main.')}};
