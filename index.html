@@ -106,6 +106,7 @@ section{padding:72px 0}
 .plan .save{position:absolute;top:18px;right:18px;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
 .plan ul{padding-left:18px;margin:16px 0 0;font-size:15px}
 .pay{margin-top:24px;color:#c3d7ee;font-size:15px}
+.soon{margin-top:14px;border:1px dashed rgba(195,215,238,.45);border-radius:12px;padding:10px 14px;color:#aebccb;font-size:14px}.soon b{color:#c3d7ee}.soonm{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.soonm span{border:1px solid rgba(195,215,238,.4);border-radius:999px;padding:2px 10px;font-size:13px;color:#aebccb;background:rgba(255,255,255,.05)}.soon p{margin:0}
 .faq{max-width:820px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font:600 18px Outfit,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
@@ -200,7 +201,7 @@ footer b{color:#fff}
     <div class="steps">
       <div class="step"><h3 data-i="st1">Ouvrez l'application</h3><p data-i="sp1">Sur un ordinateur ou un téléphone, dans le navigateur, et installez-la en un geste. Ajoutez vos services, vos articles et votre stock de départ.</p></div>
       <div class="step"><h3 data-i="st2">Utilisez-la 30 jours gratuitement</h3><p data-i="sp2">Toutes les fonctions sont ouvertes. Vous voyez par vous-même ce qu'elle change dans votre travail.</p></div>
-      <div class="step"><h3 data-i="st3">Activez votre abonnement</h3><p data-i="sp3">Payez par Airtel Money, puis recevez votre code d'activation sur WhatsApp. Vos données restent en place.</p></div>
+      <div class="step"><h3 data-i="st3">Activez votre abonnement</h3><p data-i="sp3">Payez par Airtel Money, puis recevez votre code d'activation sur WhatsApp. Vos données restent en place. D'autres moyens de paiement arrivent bientôt.</p></div>
     </div>
   </div>
 </section>
@@ -257,6 +258,7 @@ footer b{color:#fff}
       </div>
     </div>
     <p class="pay" data-i="pay">Les formules de 3 mois à 5 ans s'appliquent au tarif standard de 10 $ par mois. Paiement par Airtel Money au +243 999 870 833 ; le code d'activation est envoyé par WhatsApp.</p>
+    <div class="soon"><b data-i="soonh">⏳ Bientôt disponibles</b><div class="soonm"><span>Visa</span><span>M-Pesa</span><span>Orange Money</span><span>Mastercard</span><span>PayPal</span><span>MTN Mobile Money</span></div><p data-i="soon">Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money et autres) seront disponibles ultérieurement. Un communiqué sera adressé aux abonnés.</p></div>
   </div>
 </section>
 
@@ -354,7 +356,7 @@ const faq = [
   {fr:['Plusieurs personnes peuvent-elles l\'utiliser ?','Oui. Activez le partage : chaque téléphone voit le même stock, et chaque personne a son rôle et son mot de passe.'],en:['Can several people use it?','Yes. Turn on sharing: each phone sees the same stock, and each person has their own role and password.']},
   {fr:['Où sont gardées mes données ?','Sur votre appareil. Si vous activez le partage, une copie passe par notre serveur pour synchroniser les téléphones ; les dossiers patients y restent chiffrés. Vous pouvez aussi faire une sauvegarde et exporter vers Excel.'],en:['Where is my data kept?','On your device. If you turn on sharing, a copy goes through our server to keep the phones in sync; patient records stay encrypted there. You can also make a backup and export to Excel.']},
   {fr:['Est-ce adapté à ma structure ?','Oui, que vous soyez une pharmacie, une clinique, un hôpital, un centre de santé, un laboratoire ou un dépôt. Vous utilisez seulement les onglets dont vous avez besoin.'],en:['Does it fit my facility?','Yes, whether you run a pharmacy, clinic, hospital, health centre, laboratory or medical store. You only use the tabs you need.']},
-  {fr:['Comment payer l\'abonnement ?','Par Airtel Money. Après le paiement, vous recevez sur WhatsApp un code d\'activation à saisir dans l\'application.'],en:['How do I pay?','With Airtel Money. After payment, you receive an activation code on WhatsApp to enter in the app.']},
+  {fr:['Comment payer l\'abonnement ?','Par Airtel Money au +243 999 870 833. Après le paiement, vous recevez sur WhatsApp un code d\'activation à saisir dans l\'application. Les autres moyens de paiement (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money et autres) seront disponibles ultérieurement. Un communiqué sera adressé aux abonnés.'],en:['How do I pay?','With Airtel Money at +243 999 870 833. After payment, you receive an activation code on WhatsApp to enter in the app. Other payment methods (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money and others) will be available later. An announcement will be sent to subscribers.']},
   {fr:['Que se passe-t-il après les 30 jours gratuits ?','Vous choisissez votre formule : 5 $ par mois pendant les 6 premiers mois, puis 10 $ par mois, ou une formule longue : 27 $ pour 3 mois, 48 $ pour 6 mois, 84 $ pour 12 mois, 156 $ pour 2 ans, 288 $ pour 4 ans ou 300 $ pour 5 ans.'],en:['What happens after the 30 free days?','You choose your plan: $5 a month for the first 6 months, then $10 a month, or a longer plan: $27 for 3 months, $48 for 6 months, $84 for 12 months, $156 for 2 years, $288 for 4 years or $300 for 5 years.']},
   {fr:['Qui a créé APSA Clinique ?','L\'association APSA, Actions pour la Promotion de la Santé en Afrique, basée à Goma. APSA crée des applications pour innover dans la santé et le bien-être en Afrique.'],en:['Who made APSA Clinique?','The APSA association, Actions for Health Promotion in Africa, based in Goma. APSA creates apps to bring innovation to health and well-being in Africa.']}
 ];
@@ -373,7 +375,7 @@ const en = {
   hh:'Start in a few minutes',
   st1:'Open the app',sp1:'On a computer or phone, in the browser, and install it in one tap. Add your departments, items and opening stock.',
   st2:'Use it free for 30 days',sp2:'Every feature is open, so you can see for yourself what it changes in your work.',
-  st3:'Activate your subscription',sp3:'Pay with Airtel Money, then receive your activation code on WhatsApp. Your data stays in place.',
+  st3:'Activate your subscription',sp3:'Pay with Airtel Money, then receive your activation code on WhatsApp. Your data stays in place. More payment methods are coming soon.',
   ph:'Simple pricing, in dollars',pi:'One price for every health facility, whatever its size.',
   t1:'1st month',t1b:'Free',t2:'First 6 months',t2b:'$5 a month',t3:'After that',t3b:'$10 a month, or less with longer plans',
   p1:'Monthly',p1p:'per month',p1a:'Every feature',p1a2:'Every feature',p1a3:'Every feature',p1b:'No commitment',
@@ -383,6 +385,7 @@ const en = {
   p2:'6 months',p2p:'instead of $60, that is $8 a month',p2b:'One payment for 6 months',
   p3:'12 months',p3p:'instead of $120, that is $7 a month',p3b:'The best saving over the year',
   pay:'Plans from 3 months to 5 years apply to the standard $10 monthly price. Pay with Airtel Money at +243 999 870 833; the activation code is sent on WhatsApp.',
+  soonh:'⏳ Coming soon',soon:'Other payment methods (Visa, M-Pesa, Orange Money, Mastercard, PayPal, MTN Mobile Money and others) will be available later. An announcement will be sent to subscribers.',
   qh:'Frequently asked questions',
   ch:'Let\'s talk about your health facility',cp:'A question, a demo, or ready to start the trial? Message us on WhatsApp and we will get back to you quickly.',
   wa2:'Message us on WhatsApp',try2:'Try it free',
@@ -410,5 +413,6 @@ btn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; render
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
 </script>
+<script src="partage-apsa.js"></script>
 </body>
 </html>

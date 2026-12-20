@@ -2321,6 +2321,12 @@ function detailFormule(f) {
   if (f.remise && f.sansRemise) return T("au lieu de {a} {u} : {r} % de réduction, soit {m} {u} par mois", { a: fmtN(f.sansRemise), u: ABO.devise, r: f.remise, m: fmtArgent(parMois) });
   return f.prix && f.jours <= 40 ? T("Paiement chaque mois") : "";
 }
+/* Moyens de paiement à venir : noms en gris (pas de logos), avec l'annonce d'un communiqué aux abonnés */
+function blocBientot() {
+  const L = (ABO.bientot || []).filter(Boolean); if (!L.length) return "";
+  return `<div class="bientot"><b>⏳ ${T("Bientôt disponibles")}</b><div class="marques notr">${L.map(n => `<span>${esc(n)}</span>`).join("")}</div>
+  <p class="muted">${esc(T("Les autres moyens de paiement ({b} et autres) seront disponibles ultérieurement. Un communiqué sera adressé aux abonnés.", { b: L.join(", ") }))}</p></div>`;
+}
 function ouvrirAbonnement(motif) {
   const a = etatAbo(), cl = D.reglages.clinique || CLINIQUE_DEFAUT, F = formulesActuelles();
   const mtn = ABO.mtn || {}, air = ABO.airtel || {}, carte = ABO.carte || {};
@@ -2359,6 +2365,7 @@ function ouvrirAbonnement(motif) {
     <p class="muted" style="margin:6px 0 0">${T("Une demande de paiement arrive sur ce téléphone : tapez votre code secret MoMo pour confirmer. L'abonnement s'active tout seul, sans code à recopier.")}</p></div>
     ${moyens.length ? `<p style="margin:12px 0 6px"><b>${T("Ou payez vous-même, puis envoyez la preuve (étape 3) :")}</b></p>` : ""}` : ""}
   ${moyens.length ? `${choixPays}<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (M-Pesa, Orange Money, Airtel Money, carte). Contactez-le.")}</p>`}
+  ${blocBientot()}
   <h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
   ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
