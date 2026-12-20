@@ -20,6 +20,12 @@ for f in ['langues.js', 'langues-ln.js', 'guide.js', 'langues-plus.js', 'langues
     if f == 'guide.js':
         js += '\nwindow.GUIDE_FICHIERS = ' + json.dumps(guide) + ';'
     s = s.replace(a, '<script>\n' + js + '\n</script>')
+# Bouton « Partager » : le script garde ses réglages (data-cible, data-url…)
+import re
+_m = re.search(r'<script src="partage-apsa.js"([^>]*)></script>', s)
+assert _m, 'partage-apsa.js'
+_js = open('partage-apsa.js', encoding='utf-8').read().replace('</script', '<\\/script')
+s = s[:_m.start()] + '<script' + _m.group(1) + '>\n' + _js + '\n</script>' + s[_m.end():]
 for f in ['logo.png', 'logo-embleme.png', 'logo-apsa.png', 'logo-apsa-complet.png']:
     s = s.replace('"' + f + '"', '"data:image/png;base64,' + b64(f) + '"')
 open('StockClinique.html', 'w', encoding='utf-8').write(s)
