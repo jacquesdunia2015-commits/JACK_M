@@ -1,0 +1,18 @@
+/* Version boutiques (Google Play, Galaxy Store, AppGallery) de Kibo.
+   Ajouté au moment de la fabrication de l'application Android, sans modifier kibo/app.
+   Règle Google Play : aucun bouton, lien ni numéro qui mène à un paiement hors de Google Play. */
+html.boutique #payW,
+html.boutique #mmW,
+html.boutique #mmWa,
+html.boutique #waW,
+html.boutique #instLk,
+html.boutique #instLkT,
+html.boutique .panel:has(#install) { display: none !important; }
+
+/* Mode "code" : rien n'est vendu dans l'application. */
+html.boutique-code #aBuy,
+html.boutique-code #aRestore,
+html.boutique-code #aPrice,
+html.boutique-code #aMsg + p.note { display: none !important; }
+
+.boutique-info { margin-top: 10px; }
