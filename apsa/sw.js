@@ -1,6 +1,6 @@
-/* Site de l'APSA sans internet : après une première visite, la page, les formulaires et les documents restent disponibles. */
-const CACHE = "apsa-site-75840c1d36";
-const BASE = ["./", "docs/Statuts-APSA.pdf", "docs/Reglement-interieur-APSA.pdf", "docs/Code-de-conduite-APSA.pdf", "docs/organigramme-apercu.png", "icone-192.png"];
+/* Site de l'APSA sans internet : après une première visite, la page et les formulaires restent disponibles. */
+const CACHE = "apsa-site-0a7a15c28f";
+const BASE = ["./", "icone-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("apsa-site-") && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 /* Une autre application servie à la même adresse peut vider les copies : on remet ce qui manque à chaque visite. */

@@ -10,6 +10,8 @@
  *   POST …/api/demande         demande d'adhésion ou de documents envoyée par le site
  *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
  *   POST …/api/code            code d'activation créé à la main après un paiement reçu hors du site (mot de passe administrateur)
+ *   GET  …/api/docs            liste des documents confidentiels (statuts, ROI, code, organigramme…) (mot de passe administrateur)
+ *   GET, PUT, DELETE …/api/docs/<nom>  lire, déposer ou supprimer un document confidentiel (mot de passe administrateur)
  *
  * Aucun numéro de carte ni code secret ne passe ici. Un moyen de paiement n'apparaît sur le site
  * que si ses clés sont enregistrées. Les clés sont des « secrets » Cloudflare, jamais dans ce fichier. */
@@ -109,7 +111,8 @@ export class Caisse extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS ventes(ref TEXT PRIMARY KEY, cree TEXT, app TEXT, structure TEXT, cle TEXT, nom TEXT, telephone TEXT, idx INTEGER, formule TEXT, jours INTEGER, montant REAL, moyen TEXT,
       prestataire TEXT DEFAULT '', idExterne TEXT DEFAULT '', statut TEXT DEFAULT 'attente', paye TEXT DEFAULT '', fin TEXT DEFAULT '', recu TEXT DEFAULT '', code TEXT DEFAULT '', verifie INTEGER DEFAULT 0);
       CREATE INDEX IF NOT EXISTS parCle ON ventes(app, cle, statut); CREATE TABLE IF NOT EXISTS essais(cle TEXT, t INTEGER);
-      CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);`);
+      CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);
+      CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);`);
   }
   un(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
   trop(cle, max, minutes) {
@@ -161,6 +164,34 @@ export class Caisse extends DurableObject {
   demandes() { return this.sql.exec("SELECT * FROM demandes ORDER BY cree DESC LIMIT 5000").toArray(); }
   effacer(id) { this.sql.exec("DELETE FROM demandes WHERE id=?", id); }
   journal() { return this.sql.exec("SELECT recu,paye,app,structure,nom,telephone,formule,montant,moyen,prestataire,idExterne,statut,cree,ref FROM ventes ORDER BY cree").toArray(); }
+  /* Documents confidentiels : gardés ici, jamais dans le dépôt GitHub, lisibles seulement avec le mot de passe administrateur. */
+  docListe() { return this.sql.exec("SELECT nom, taille, maj FROM docs ORDER BY nom").toArray(); }
+  docLire(nom) { return this.sql.exec("SELECT data FROM docs WHERE nom=?", nom).toArray()[0]?.data ?? null; }
+  docEcrire(nom, data) {
+    if (this.un("SELECT COUNT(*) n FROM docs WHERE nom<>?", nom).n >= 60) return false;
+    this.sql.exec("INSERT OR REPLACE INTO docs VALUES(?,?,?,?)", nom, data.byteLength, new Date().toISOString(), data); return true;
+  }
+  docEffacer(nom) { this.sql.exec("DELETE FROM docs WHERE nom=?", nom); }
+}
+const TYPES_DOC = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", txt: "text/plain; charset=utf-8" };
+const MAX_DOC = 1900000;                                                                          // limite d'une ligne Durable Object : 2 Mo
+async function routeDocs(req, env, nom) {
+  const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
+  const non = await refus(env, caisse, req); if (non) return non;
+  if (!nom) return req.method === "GET" ? rep({ documents: await caisse.docListe(), max: MAX_DOC }) : rep({ erreur: "Introuvable." }, 404);
+  const ext = (/\.([a-z0-9]+)$/i.exec(nom)?.[1] || "").toLowerCase();
+  if (!/^[A-Za-z0-9][\w.-]{0,79}$/.test(nom) || !TYPES_DOC[ext]) return rep({ erreur: "Nom de fichier non accepté (PDF, Word, Excel, PowerPoint, image ou texte)." }, 400);
+  if (req.method === "GET") {
+    const d = await caisse.docLire(nom); if (!d) return rep({ erreur: "Document introuvable." }, 404);
+    return new Response(d, { headers: { "Content-Type": TYPES_DOC[ext], "Content-Disposition": `attachment; filename="${nom}"`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" } });
+  }
+  if (req.method === "PUT") {
+    const d = await req.arrayBuffer(); if (!d.byteLength) return rep({ erreur: "Fichier vide." }, 400);
+    if (d.byteLength > MAX_DOC) return rep({ erreur: "Fichier trop lourd : 1,9 Mo au plus." }, 413);
+    return (await caisse.docEcrire(nom, d)) ? rep({ depose: nom }) : rep({ erreur: "Trop de documents : supprimez-en d’abord." }, 507);
+  }
+  if (req.method === "DELETE") { await caisse.docEffacer(nom); return rep({ efface: nom }); }
+  return rep({ erreur: "Introuvable." }, 404);
 }
 
 /* ---------- Adresses ---------- */
@@ -189,7 +220,9 @@ async function refus(env, caisse, req) {                                        
 export default {
   async fetch(req, env) {
     const partage = await routePartage(req, env); if (partage) return partage;
-    const url = new URL(req.url), m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
+    const url = new URL(req.url), md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
+    if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
+    const m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
     if (!m) return env.ASSETS.fetch(req);
     const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
     try {
