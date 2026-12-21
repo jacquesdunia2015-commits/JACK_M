@@ -47,7 +47,7 @@ jobs:
           MODE=$(node -p "require('./boutique/boutique.json').paiement")
           echo "MODE=$MODE" >> "$GITHUB_ENV"
           echo "KIBO_VERSION_NAME=$(node -p "require('./boutique/boutique.json').version")" >> "$GITHUB_ENV"
-          if [ "$MODE" = "play" ]; then npm install --no-audit --no-fund cordova-plugin-purchase@13; fi
+          if [ "$MODE" = "play" ] || [ "$MODE" = "les-deux" ]; then npm install --no-audit --no-fund cordova-plugin-purchase@13; fi
       - name: Copie de l'application web dans le projet Android
         run: |
           node outils/preparer-web.mjs "$GITHUB_WORKSPACE/kibo-src/kibo/app"
