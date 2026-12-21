@@ -8,16 +8,14 @@ Même principe que APSA Clinique et Kibo.
 4. Sous le numéro : « Bientôt disponibles : Visa · M-Pesa · Orange Money · Mastercard · PayPal · MTN Mobile Money » en gris, sans logos, et la phrase sur le communiqué.
 5. **Code d'activation** : APSA vérifie le paiement, crée le code dans **Gestion APSA > Créer un code d'activation**, l'envoie par WhatsApp. Le client le colle dans **J'ai un code d'activation** > Activer.
 
-## Prix (proposés, à confirmer par Jacques)
-
-Repris du plan marketing APSA du 19 décembre 2026 :
+## Prix (choisis par Jacques le 21 décembre 2026)
 
 | Formule | Prix proposé |
 |---|---|
-| Monganga Patient | 1 $ par mois |
-| Monganga Pro (soignants, structures) | 5 $ par mois, ouvre aussi la version patients |
+| Monganga Patient | 2 $ par mois |
+| Monganga Pro (soignants, structures) | 2 $ par mois, ouvre aussi la version patients |
 
-Les prix sont dans `app/abonnement.js` (`MG_ABO.formules`). Mettre `prixAConfirmer: false` une fois les prix décidés.
+Les prix sont dans `app/abonnement.js` (`MG_ABO.formules`). La mention « prix à confirmer » est retirée (`prixAConfirmer: false`).
 
 ## Codes
 
@@ -27,11 +25,11 @@ Les prix sont dans `app/abonnement.js` (`MG_ABO.formules`). Mettre `prixAConfirm
 
 ## À ajouter au programme de paiement (branche `site-apsasante`, `paiement/worker.js`)
 
-Pour que **Gestion APSA** puisse créer les codes Monganga, la liste `APPS` doit contenir (prix à confirmer) :
+Pour que **Gestion APSA** puisse créer les codes Monganga, la liste `APPS` doit contenir :
 
 ```js
-  "monganga-patient": { nom: "Monganga Patient", prefixe: "MG1", formules: [["1 mois", 31, 1]] },
-  "monganga-pro": { nom: "Monganga Pro (soignants)", prefixe: "MG1", formules: [["1 mois", 31, 5]] },
+  "monganga-patient": { nom: "Monganga Patient", prefixe: "MG1", formules: [["1 mois", 31, 2]] },
+  "monganga-pro": { nom: "Monganga Pro (soignants)", prefixe: "MG1", formules: [["1 mois", 31, 2]] },
 ```
 
 Ce changement n'est pas encore fait : il touche le site APSA en ligne.

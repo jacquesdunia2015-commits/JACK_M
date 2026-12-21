@@ -52,7 +52,7 @@ S = [
    "4. Il vous renvoie un code de réponse : collez-le dans Monganga et appuyez sur « Ouvrir la réponse ». L'ordonnance s'affiche avec une explication simple pour chaque médicament.",
    "5. Si quelqu'un a changé une dose dans le code, Monganga le refuse. En cas d'urgence, n'attendez pas : allez au centre de santé."]),
  ("Abonnement", ["Monganga est gratuite pendant 30 jours à partir du premier jour d'utilisation. Ensuite, un abonnement mensuel est nécessaire pour faire de nouvelles consultations. Vos dossiers restent toujours consultables, et le conseil d'urgence reste affiché.",
-   "Prix proposés, à confirmer par APSA : Monganga Patient 1 $ par mois, Monganga Pro (soignants) 5 $ par mois. Un abonnement Pro ouvre aussi la version patients.",
+   "Prix : 2 $ par mois pour Monganga Patient comme pour Monganga Pro (soignants). Un abonnement Pro ouvre aussi la version patients.",
    "1. Ouvrez « Abonnement » sur l'accueil et écrivez le nom du titulaire (votre nom ou celui de la structure).",
    "2. Envoyez le montant par Airtel Money au +243 999 870 833 (bouton « Copier le numéro »), avec votre nom comme motif.",
    "3. Appuyez sur « Envoyer la preuve sur WhatsApp » : le message est prêt, ajoutez la capture du paiement.",

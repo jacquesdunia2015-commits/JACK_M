@@ -5,15 +5,15 @@
    - Le code (préfixe MG1) est signé avec la clé privée APSA ; Monganga le vérifie avec la clé publique ci-dessous.
      Sa charge : { v, a: "monganga-patient" | "monganga-pro", c: titulaire, d: date de fin AAAA-MM-JJ, f, e, i }.
      Un code Pro ouvre aussi la version patients. Un code d'une autre application APSA ne marche pas ici.
-   PRIX PROPOSÉS, À CONFIRMER PAR APSA : ceux du plan marketing APSA du 19 décembre 2026
-   (Monganga Patient 1 $ par mois, Monganga Pro 5 $ par mois). Ils doivent être les mêmes que dans
+   PRIX CHOISIS PAR JACQUES LE 21 DÉCEMBRE 2026 : 2 $ par mois pour Monganga Patient et pour Monganga Pro.
+   Ils doivent être les mêmes que dans
    la liste APPS du programme de paiement (paiement/worker.js, branche site-apsasante). */
 window.MG_ABO = {
   essaiJours: 30,
-  prixAConfirmer: true,
+  prixAConfirmer: false,
   formules: {
-    patient: { app: "monganga-patient", nom: "Monganga Patient", prix: 1, duree: "1 mois", jours: 31 },
-    pro: { app: "monganga-pro", nom: "Monganga Pro (soignants)", prix: 5, duree: "1 mois", jours: 31 }
+    patient: { app: "monganga-patient", nom: "Monganga Patient", prix: 2, duree: "1 mois", jours: 31 },
+    pro: { app: "monganga-pro", nom: "Monganga Pro (soignants)", prix: 2, duree: "1 mois", jours: 31 }
   },
   airtel: "+243 999 870 833",
   whatsapp: "243999870833",
@@ -105,7 +105,7 @@ window.MG_ABO = {
     <div class="carte"><h2>${e(F.nom)}</h2>
       <p class="prix"><b>${F.prix} $</b> par mois</p>
       ${A.prixAConfirmer ? `<p class="petit">Prix proposé pour le prototype, à confirmer par APSA.</p>` : ""}
-      <p class="petit">${s.version === "pro" ? "Pour les soignants et les structures de santé : consultations complètes, ordonnances, téléconsultations. Un abonnement Pro ouvre aussi la version patients." : "Pour les familles : consultations, dossiers, demandes d'ordonnance à un médecin. Version soignants : " + A.formules.pro.prix + " $ par mois."}</p>
+      <p class="petit">${s.version === "pro" ? "Pour les soignants et les structures de santé : consultations complètes, ordonnances, téléconsultations. Un abonnement Pro ouvre aussi la version patients." : "Pour les familles : consultations, dossiers, demandes d'ordonnance à un médecin. La version soignants coûte aussi " + A.formules.pro.prix + " $ par mois."}</p>
       <label>Nom du titulaire (personne ou structure)</label><input id="abo_tit" value="${e(tit)}" placeholder="Nom écrit sur votre code" onchange="App.aboTitulaire(this.value)">
       <p class="petit">Le code d'activation sera fait à ce nom. Écrivez-le de la même façon ici et dans votre message à APSA.</p></div>
     <div class="carte"><h2>Payer par Airtel Money</h2>
