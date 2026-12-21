@@ -101,22 +101,16 @@
     if (p.startsWith("numeros/") || p.startsWith("verif/") || p === "voix/jeton") throw new Refus("Cette fonction arrive bientôt : APSA doit d'abord ouvrir un compte chez un fournisseur télécom.", 503);
     throw new Refus("Adresse inconnue.", 404);
   }
-  const vraiFetch = window.fetch.bind(window);
-  window.fetch = async (url, o) => {
-    const u = String(url);
-    if (!u.startsWith("/api/")) return vraiFetch(url, o);
+  async function apiDemo(chemin, corps) {
     await new Promise(r => setTimeout(r, 120));
-    try { const corps = o && o.body ? JSON.parse(o.body) : {}; const j = api(u.slice(5), (o && o.method) || "GET", corps); return new Response(JSON.stringify(j), { status: 200, headers: { "Content-Type": "application/json" } }); }
-    catch (x) { return new Response(JSON.stringify({ erreur: x.message || "Erreur" }), { status: x.s || 500, headers: { "Content-Type": "application/json" } }); }
-  };
-
-  /* La page d'aperçu refuse confirm et prompt : on les remplace pour la démonstration */
-  window.confirm = () => true; window.alert = m => console.log(m); window.prompt = (m, d) => d != null ? d : (/montant/i.test(m) ? "5" : "Démo");
+    try { return { ok: true, status: 200, json: api(chemin, corps === undefined ? "GET" : "POST", corps || {}) }; }
+    catch (x) { return { ok: false, status: x.s || 500, json: { erreur: x.message || "Erreur" } }; }
+  }
   /* Faux serveur d'appels (WebSocket) */
   const WS = { prise: null, pousser(m) { const p = WS.prise; if (p && p.onmessage) setTimeout(() => p.onmessage({ data: JSON.stringify(m) }), 50); } };
   const appelsEnCours = {};
   function journalAppel(id, champs) { let a = D.appels.find(x => x.id === id); if (!a) { a = { id, type: "app", ligne: "", cree: n(), duree: 0, cout: 0 }; D.appels.push(a); } Object.assign(a, champs); sauver(); }
-  window.WebSocket = class {
+  class FauxWS {
     constructor() { this.readyState = 0; WS.prise = this; setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 200); }
     send(t) {
       const m = JSON.parse(t), me = moi();
@@ -137,12 +131,10 @@
       }
     }
     close() { this.readyState = 3; }
-  };
+  }
   /* Faux micro et fausse connexion audio (la page d'aperçu ne permet pas le micro) */
   const fauxMicro = async () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(); return c.createMediaStreamDestination().stream; } catch (x) { return { getTracks: () => [], getAudioTracks: () => [] }; } };
-  if (navigator.mediaDevices) { try { navigator.mediaDevices.getUserMedia = fauxMicro; } catch (x) { } }
-  if (!navigator.mediaDevices || navigator.mediaDevices.getUserMedia !== fauxMicro) { try { Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: fauxMicro } }); } catch (x) { } }
-  window.RTCPeerConnection = class {
+  class FauxPC {
     constructor() { this.iceGatheringState = "complete"; this.connectionState = "new"; this.remoteDescription = null; this.localDescription = null; }
     addTrack() { } addEventListener() { } addIceCandidate() { return Promise.resolve(); }
     async createOffer() { return { type: "offer", sdp: "demo" }; } async createAnswer() { return { type: "answer", sdp: "demo" }; }
@@ -150,7 +142,10 @@
     async setRemoteDescription(d) { this.remoteDescription = d; if (d.type === "answer") this.connecter(); }
     connecter() { setTimeout(() => { this.connectionState = "connected"; this.onconnectionstatechange && this.onconnectionstatechange(); }, 600); }
     close() { this.connectionState = "closed"; }
-  };
+  }
+  /* Le point d'entrée que app.js utilise : rien n'est remplacé dans le navigateur */
+  window.LISOLO_DEMO = { api: apiDemo, WebSocket: FauxWS, RTCPeerConnection: FauxPC, micro: fauxMicro,
+    confirmer: () => true, saisir: (m, d) => d != null ? d : (/montant/i.test(m) ? "5" : "Démo") };
   /* Bandeau de démonstration avec appel entrant simulé */
   function bandeau() {
     if (document.getElementById("demoBandeau")) return;
@@ -161,12 +156,12 @@
       '<button id="demoRaz" style="border:1px solid #b86200;background:#fff;color:#b86200;border-radius:999px;padding:5px 10px;cursor:pointer">Recommencer à zéro</button>';
     document.body.insertBefore(d, document.querySelector("main"));
     d.querySelector("#demoAppel").onclick = () => {
-      if (!moi()) return alert("Créez d'abord un compte de démonstration.");
+      if (!moi()) return;
       const id = uid("d"); journalAppel(id, { sens: "entrant", numero: "12345678", statut: "sonne" });
       WS.pousser({ t: "appel", id, de: { numero: "12345678", nom: "Ana (démo)" }, offre: { type: "offer", sdp: "demo" } });
       appelsEnCours[id + "f"] = setTimeout(() => { const a = D.appels.find(x => x.id === id); if (a && a.statut === "sonne") { journalAppel(id, { statut: "manque" }); WS.pousser({ t: "annuler", id }); } }, 30000);
     };
-    d.querySelector("#demoRaz").onclick = () => { if (confirm("Effacer les données de démonstration ?")) { try { localStorage.removeItem(CLE); } catch (x) { } D = neuf(); D.sessions = null; location.hash = ""; try { location.reload(); } catch (x) { } } };
+    d.querySelector("#demoRaz").onclick = () => { { try { localStorage.removeItem(CLE); } catch (x) { } D = neuf(); D.sessions = null; location.hash = ""; try { location.reload(); } catch (x) { } } };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bandeau); else bandeau();
 })();

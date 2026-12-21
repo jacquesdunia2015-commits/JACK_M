@@ -9,6 +9,9 @@ let LANGUE = lire("lisolo-langue") || ((navigator.language || "fr").startsWith("
 const T = s => (LANGUE === "en" && window.TEXTES_EN && window.TEXTES_EN[s]) || s;
 const S = { moi: null, F: {}, prix: {}, vapid: "", ws: null, wsOk: false, nonLus: 0, appel: null, numeros: [], contacts: [], twilio: null };
 const $ = s => document.querySelector(s);
+const DEMO = window.LISOLO_DEMO || null;   // page d'essai : faux serveur et faux appels (demo.js), sinon null
+const confirmer = m => DEMO ? DEMO.confirmer(m) : window.confirm(m);
+const saisir = (m, d) => DEMO ? DEMO.saisir(m, d) : window.prompt(m, d);
 const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const z = n => String(n).padStart(2, "0");
 const date = t => { const d = new Date(t); return z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear(); };
@@ -25,8 +28,9 @@ function nomDe(num) { const k = S.contacts.find(c => c.numero === String(num).re
 async function api(chemin, corps) {
   const o = { credentials: "same-origin", headers: {} };
   if (corps !== undefined) { o.method = "POST"; o.headers["Content-Type"] = "application/json"; o.headers["X-Lisolo"] = "1"; o.body = JSON.stringify(corps); }
-  let r; try { r = await fetch("/api/" + chemin, o); } catch (x) { throw new Error(T("Pas de connexion internet. Réessayez.")); }
-  const j = await r.json().catch(() => ({}));
+  let r, j;
+  if (DEMO) { r = await DEMO.api(chemin, corps); j = r.json; }
+  else { try { r = await fetch("/api/" + chemin, o); } catch (x) { throw new Error(T("Pas de connexion internet. Réessayez.")); } j = await r.json().catch(() => ({})); }
   if (r.status === 401 && chemin !== "connexion" && chemin !== "inscription") { S.moi = null; afficher(); }
   if (!r.ok) throw new Error(T(j.erreur || "Erreur. Réessayez."));
   return j;
@@ -191,7 +195,7 @@ ECRANS.contacts = async v => {
   $("#kok").onclick = ok(async () => { await api("contacts", { id: modif ? modif.id : undefined, nom: $("#kn").value, numero: $("#kp").value }); toast(T("Contact enregistré")); location.hash = "#contacts"; ECRANS.contacts(v); });
   v.querySelectorAll("[data-a]").forEach(b => b.onclick = ok(() => composer(b.dataset.a, "lisolo")));
   v.querySelectorAll("[data-b]").forEach(b => b.onclick = ok(async () => { await api("contacts/bloquer", { numero: b.dataset.b, bloque: b.dataset.v === "1" }); ECRANS.contacts(v); }));
-  v.querySelectorAll("[data-s]").forEach(b => b.onclick = ok(async () => { if (!confirm(T("Supprimer ce contact ?"))) return; await api("contacts/supprimer", { id: b.dataset.s }); ECRANS.contacts(v); }));
+  v.querySelectorAll("[data-s]").forEach(b => b.onclick = ok(async () => { if (!confirmer(T("Supprimer ce contact ?"))) return; await api("contacts/supprimer", { id: b.dataset.s }); ECRANS.contacts(v); }));
 };
 
 ECRANS.plus = v => {
@@ -218,7 +222,7 @@ ECRANS.compte = v => {
    <label>${T("Mot de passe")}</label><input id="m3" type="password" autocomplete="current-password"><button class="btn rouge" id="sup">${T("Supprimer mon compte")}</button></div>`;
   $("#pok").onclick = ok(async () => { S.moi = (await api("profil", { nom: $("#pn").value, langue: LANGUE })).moi; toast(T("Enregistré")); });
   $("#mok").onclick = ok(async () => { await api("mdp", { ancien: $("#m1").value, nouveau: $("#m2").value }); toast(T("Mot de passe changé. Vos autres appareils sont déconnectés.")); });
-  $("#sup").onclick = ok(async () => { if (!confirm(T("Supprimer votre compte Lisolo ?"))) return; await api("compte/supprimer", { mdp: $("#m3").value }); S.moi = null; toast(T("Compte supprimé. Vous pouvez le récupérer pendant 30 jours.")); afficher(); });
+  $("#sup").onclick = ok(async () => { if (!confirmer(T("Supprimer votre compte Lisolo ?"))) return; await api("compte/supprimer", { mdp: $("#m3").value }); S.moi = null; toast(T("Compte supprimé. Vous pouvez le récupérer pendant 30 jours.")); afficher(); });
 };
 
 ECRANS.abonnement = v => {
@@ -271,14 +275,14 @@ ECRANS.numeros = async v => {
    <button class="btn" id="chercher">${T("Chercher des numéros")}</button><div id="dispo"></div>
    <p class="petit">${T("Certaines banques et applications refusent les numéros virtuels pour leurs codes. Le numéro est un droit d'usage, pas une propriété : s'il n'est pas renouvelé, il est libéré après 30 jours de pause.")}</p></div>` : ""}`;
   v.querySelectorAll("[data-act]").forEach(b => b.onclick = ok(async () => { await api("numeros/activer", { id: b.dataset.act }); await rafraichirMoi(); ECRANS.numeros(v); }));
-  v.querySelectorAll("[data-ren]").forEach(b => b.onclick = ok(async () => { const a = prompt(T("Nom de ce numéro (exemple : Travail)")); if (a == null) return; await api("numeros/modifier", { id: b.dataset.ren, alias: a }); ECRANS.numeros(v); }));
-  v.querySelectorAll("[data-sup]").forEach(b => b.onclick = ok(async () => { if (!confirm(T("Supprimer ce numéro pour toujours ? Ses SMS seront effacés et il ne pourra pas être récupéré."))) return; await api("numeros/supprimer", { id: b.dataset.sup }); ECRANS.numeros(v); }));
+  v.querySelectorAll("[data-ren]").forEach(b => b.onclick = ok(async () => { const a = saisir(T("Nom de ce numéro (exemple : Travail)")); if (a == null) return; await api("numeros/modifier", { id: b.dataset.ren, alias: a }); ECRANS.numeros(v); }));
+  v.querySelectorAll("[data-sup]").forEach(b => b.onclick = ok(async () => { if (!confirmer(T("Supprimer ce numéro pour toujours ? Ses SMS seront effacés et il ne pourra pas être récupéré."))) return; await api("numeros/supprimer", { id: b.dataset.sup }); ECRANS.numeros(v); }));
   const ch = $("#chercher");
   if (ch) ch.onclick = ok(async () => {
     const pays = $("#pays").value, d = await api("numeros/disponibles?pays=" + pays + "&indicatif=" + encodeURIComponent($("#ind").value));
     $("#dispo").innerHTML = d.numeros.length ? `<div class="liste">${d.numeros.map(x => `<div class="ligne"><div class="txt"><b>${e(x.e164)}</b><span class="petit">${e(x.lieu)} · ${x.voix ? T("appels") : ""} ${x.sms ? "· SMS" : ""}</span></div><button class="btn petit" data-ach="${e(x.e164)}">${T("Choisir")}</button></div>`).join("")}</div>` : `<p class="petit">${T("Aucun numéro trouvé. Essayez un autre indicatif.")}</p>`;
     $("#dispo").querySelectorAll("[data-ach]").forEach(b => b.onclick = ok(async () => {
-      if (!confirm(T("Prendre ce numéro ?") + " " + b.dataset.ach + " · " + dollars(r.prixMois) + " " + T("par mois, payé avec le solde."))) return;
+      if (!confirmer(T("Prendre ce numéro ?") + " " + b.dataset.ach + " · " + dollars(r.prixMois) + " " + T("par mois, payé avec le solde."))) return;
       await api("numeros/acheter", { e164: b.dataset.ach, pays }); toast(T("Numéro ajouté")); await rafraichirMoi(); ECRANS.numeros(v); demarrerTwilio();
     }));
   });
@@ -320,7 +324,7 @@ ECRANS.appareils = async v => {
   v.innerHTML = `${retour()}<h1>${T("Mes appareils")}</h1><div class="carte liste">${r.sessions.map(s => `<div class="ligne"><div class="txt"><b>${e(appareil(s.appareil))}${s.actuelle ? " · " + T("cet appareil") : ""}</b><span class="petit">${T("Dernière activité")} : ${dateHeure(s.vu)}</span></div>${s.actuelle ? "" : `<button class="btn petit second" data-r="${e(s.id)}">${T("Déconnecter")}</button>`}</div>`).join("")}</div>
   <button class="btn second" id="tous">${T("Déconnecter tous les appareils")}</button>`;
   v.querySelectorAll("[data-r]").forEach(b => b.onclick = ok(async () => { await api("sessions/revoquer", { id: b.dataset.r }); ECRANS.appareils(v); }));
-  $("#tous").onclick = ok(async () => { if (!confirm(T("Déconnecter tous les appareils, y compris celui-ci ?"))) return; await api("deconnexion", { tous: true }); S.moi = null; afficher(); });
+  $("#tous").onclick = ok(async () => { if (!confirmer(T("Déconnecter tous les appareils, y compris celui-ci ?"))) return; await api("deconnexion", { tous: true }); S.moi = null; afficher(); });
 };
 function appareil(ua) { ua = ua || ""; const os = /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iPhone / iPad" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : T("Appareil"); const nav = /Edg/.test(ua) ? "Edge" : /Chrome/.test(ua) ? "Chrome" : /Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : ""; return os + (nav ? " · " + nav : ""); }
 
@@ -372,9 +376,9 @@ ECRANS.admin = async v => {
       <button class="btn petit ${c.statut === "suspendu" ? "" : "rouge"}" data-st="${e(c.id)}" data-v="${c.statut === "suspendu" ? "actif" : "suspendu"}">${c.statut === "suspendu" ? T("Réactiver") : T("Suspendre")}</button></div>`).join("")}`;
     v.innerHTML = h;
     $("#aqok").onclick = () => location.hash = "#admin?o=comptes&q=" + encodeURIComponent($("#aq").value);
-    v.querySelectorAll("[data-cr]").forEach(b => b.onclick = ok(async () => { const m = prompt(T("Montant en dollars à ajouter (négatif pour retirer)")); if (!m) return; const mo = prompt(T("Motif"), T("Recharge Airtel Money")); await api("admin/crediter", { id: b.dataset.cr, montant: Number(m.replace(",", ".")), motif: mo }); toast(T("Solde mis à jour")); ECRANS.admin(v); }));
-    v.querySelectorAll("[data-ab]").forEach(b => b.onclick = ok(async () => { const j = prompt(T("Nombre de jours à ajouter (31 = 1 mois, 365 = 1 an)"), "31"); if (!j) return; await api("admin/abonnement", { id: b.dataset.ab, jours: parseInt(j, 10) }); toast(T("Abonnement prolongé")); ECRANS.admin(v); }));
-    v.querySelectorAll("[data-st]").forEach(b => b.onclick = ok(async () => { if (!confirm(T("Confirmer ?"))) return; await api("admin/statut", { id: b.dataset.st, statut: b.dataset.v }); ECRANS.admin(v); }));
+    v.querySelectorAll("[data-cr]").forEach(b => b.onclick = ok(async () => { const m = saisir(T("Montant en dollars à ajouter (négatif pour retirer)")); if (!m) return; const mo = saisir(T("Motif"), T("Recharge Airtel Money")); await api("admin/crediter", { id: b.dataset.cr, montant: Number(m.replace(",", ".")), motif: mo }); toast(T("Solde mis à jour")); ECRANS.admin(v); }));
+    v.querySelectorAll("[data-ab]").forEach(b => b.onclick = ok(async () => { const j = saisir(T("Nombre de jours à ajouter (31 = 1 mois, 365 = 1 an)"), "31"); if (!j) return; await api("admin/abonnement", { id: b.dataset.ab, jours: parseInt(j, 10) }); toast(T("Abonnement prolongé")); ECRANS.admin(v); }));
+    v.querySelectorAll("[data-st]").forEach(b => b.onclick = ok(async () => { if (!confirmer(T("Confirmer ?"))) return; await api("admin/statut", { id: b.dataset.st, statut: b.dataset.v }); ECRANS.admin(v); }));
     return;
   }
   if (o === "cadeaux") {
@@ -443,7 +447,7 @@ function arreterSon() { if (sonnerie) clearInterval(sonnerie); sonnerie = null; 
 /* ---------------- Appels entre utilisateurs (WebRTC) ---------------- */
 function connecterWS() {
   if (!S.moi || (S.ws && S.ws.readyState <= 1)) return;
-  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/ws");
+  const ws = new (DEMO ? DEMO.WebSocket : WebSocket)((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/ws");
   S.ws = ws;
   ws.onopen = () => { S.wsOk = true; S.essaisWS = 0; if (location.hash.startsWith("#clavier") || !location.hash) afficher(); };
   ws.onclose = () => { S.wsOk = false; if (S.ws === ws) S.ws = null; if (S.moi) setTimeout(connecterWS, Math.min(30000, 1000 * Math.pow(2, S.essaisWS = (S.essaisWS || 0) + 1))); };
@@ -457,12 +461,13 @@ async function ice() { try { return (await api("ice")).iceServers; } catch (x) {
 /* Attendre la fin de la collecte des candidats (au plus 2,5 s) : l'offre part complète, même si l'autre est hors ligne */
 function collecte(pc) { return new Promise(r => { if (pc.iceGatheringState === "complete") return r(); const t = setTimeout(r, 2500); pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(t); r(); } }); }); }
 async function micro() {
+  if (DEMO) return DEMO.micro();
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error(T("Ce navigateur ne permet pas les appels. Ouvrez Lisolo dans Chrome ou Safari, depuis son adresse https."));
   try { return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
   catch (x) { throw new Error(T("Autorisez le micro pour Lisolo, puis réessayez.")); }
 }
 function nouveauPC(iceServers, A) {
-  const pc = new RTCPeerConnection({ iceServers });
+  const pc = new (DEMO ? DEMO.RTCPeerConnection : RTCPeerConnection)({ iceServers });
   pc.ontrack = ev => { const a = $("#sonDistant"); a.srcObject = ev.streams[0]; a.play().catch(() => { }); };
   pc.onicecandidate = ev => { if (ev.candidate && A.offreEnvoyee) envoyerWS({ t: "ice", id: A.id, candidat: ev.candidate }); };
   pc.onconnectionstatechange = () => {
@@ -615,6 +620,9 @@ async function activerPush(demander) {
 }
 
 /* ---------------- Démarrage ---------------- */
+function erreurVisible(m) { const v = document.getElementById("vue"); if (v && /Chargement/.test(v.textContent)) v.innerHTML = `<div class="carte rouge"><b>Lisolo n'a pas pu démarrer.</b><p class="petit">${e(m)}</p><button class="btn" onclick="location.reload()">Réessayer</button></div>`; }
+window.addEventListener("error", ev => erreurVisible((ev.message || "Erreur") + (ev.filename ? " (" + ev.filename.split("/").pop() + ":" + ev.lineno + ")" : "")));
+window.addEventListener("unhandledrejection", ev => erreurVisible(String((ev.reason && ev.reason.message) || ev.reason || "Erreur")));
 async function rafraichirMoi() { const r = await api("moi"); S.moi = r.moi; S.F = r.fournisseur; S.prix = r.prix; S.vapid = r.vapid; return r; }
 async function demarrer() {
   await rafraichirMoi();
@@ -626,4 +634,4 @@ async function demarrer() {
   afficher();
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
-demarrer().catch(() => { S.moi = null; afficher(); });
+demarrer().catch(() => { S.moi = null; afficher().catch(x => erreurVisible(x.message)); });
