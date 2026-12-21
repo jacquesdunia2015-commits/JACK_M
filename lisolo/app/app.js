@@ -1,6 +1,7 @@
 /* Lisolo : application (navigateur, installable). Créée par APSA.
    Appels entre utilisateurs : WebRTC audio, signalisation par WebSocket (/api/ws).
    Appels vers téléphones, numéros virtuels et SMS : seulement quand APSA a branché un fournisseur. */
+(function () {
 "use strict";
 const APSA = { tel: "+243 999 870 833", wa: "243999870833", mail: "contact@apsasante.com", site: "apsasante.jacquesdunia2015.workers.dev" };
 const BIENTOT = ["Visa", "M-Pesa", "Orange Money", "Mastercard", "PayPal", "MTN Mobile Money"];
@@ -635,3 +636,5 @@ async function demarrer() {
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
 demarrer().catch(() => { S.moi = null; afficher().catch(x => erreurVisible(x.message)); });
+
+})();
