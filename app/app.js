@@ -13,7 +13,9 @@
 /* ------------------------------------------------------------------ */
 const CLE = "stockCliniqueRDC.v1";
 const CLE_PARTAGE = "stockCliniqueRDC.partage"; /* partage entre téléphones : code, état de synchronisation */
-const VERSION_APP = "18 décembre 2026 (RDC v2, base v16)";
+const VERSION_APP = "21 décembre 2026 (RDC v2 et internationale, base v16)";
+/* Édition choisie par l'adresse (edition.js) : « rdc » (…/app/) ou « international » (…/international/app/) */
+const INTERNATIONAL = window.APSA_EDITION === "international";
 const CLINIQUE_DEFAUT = "APSA Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
 // Anciens noms par défaut : remplacés par le nouveau nom à l'ouverture (les données restent).
 const ANCIENS_NOMS = ["Ma clinique", "Stock Clinique", "Stock Clinique RDC"];
@@ -338,7 +340,7 @@ function nav() {
   $("#nomClinique").textContent = T(D.reglages.clinique || "APSA Clinique");
   majLogoEtab();
   for (const [i, k] of [["#btnAbo", "💳 Abonnement"], ["#btnGuide", "📘 Guide"]]) { const b = $(i); if (b) b.textContent = T(k); }
-  $("#dateJour").textContent = dateLongue(new Date()) + " · RDC v2";
+  $("#dateJour").textContent = dateLongue(new Date()) + (INTERNATIONAL ? " · International" : " · RDC v2");
   $("#dateJour").title = "Version " + VERSION_APP;
   const sl = $("#langue"); if (sl && sl.value !== LANGUE) sl.value = LANGUE;
   majBoutonInstall();
@@ -504,7 +506,7 @@ function propositionAuto() {
   return { pret: true, mois, n: L.filter(x => x.q > 0).length, per: `${M[0].lib} – ${M[2].lib}` };
 }
 function carteRapportMensuel() {
-  const j = +aujourdhui().slice(8, 10); if (j > 10 || !D.articles.length) return "";
+  const j = +aujourdhui().slice(8, 10); if (INTERNATIONAL || j > 10 || !D.articles.length) return ""; /* rapport du ministère de la RDC : édition RDC seulement */
   return `<div class="card propAuto" style="margin-top:14px"><h3 style="margin-top:0">🏛 ${esc(T("Rapport mensuel au ministère"))}</h3>
   <p style="margin-top:0">${esc(T("Le rapport du mois de {m} est prêt. Il est à remettre au BCZS au plus tard le 5.", { m: periode("m", -1).lib }))}</p>
   <div class="bar noprint" style="margin:0"><button class="pri" data-act="rapAller" data-id="sigl">${esc(T("Voir le rapport"))}</button></div></div>`;
@@ -1503,7 +1505,7 @@ function pdfReq(m) {
    Les périmés, pertes et retours sont comptés à part. */
 const CONSO = new Set(["vente", "interne"]);
 const PERIODES = [["s", "Semaine"], ["m", "Mois"], ["t", "Trimestre"], ["a", "Année"]];
-const TYPES_RAP = [["conso", "📉 Consommation"], ["entrees", "📥 Entrées reçues"], ["bilan", "⚖️ Entrées et sorties"], ["prop", "📝 Réquisition mensuelle proposée"], ["sigl", "🏛 Rapport mensuel (ministère)"]];
+const TYPES_RAP = [["conso", "📉 Consommation"], ["entrees", "📥 Entrées reçues"], ["bilan", "⚖️ Entrées et sorties"], ["prop", "📝 Réquisition mensuelle proposée"], ["sigl", "🏛 Rapport mensuel (ministère)"]].filter(([k]) => !(INTERNATIONAL && k === "sigl")); /* le rapport SIGL est celui du ministère de la Santé de la RDC */
 const isoJ = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 function nomMois(d) {
   if (LANGUE === "rw") return `${RW_MOIS[d.getMonth()]} ${d.getFullYear()}`;
@@ -1603,6 +1605,7 @@ function rapProp(sv, couv) {
   return { M, L: L.sort((x, y) => parNom(x.a.nom, y.a.nom)) };
 }
 function etatRap() {
+  if (INTERNATIONAL && filtres.rapT === "sigl") filtres.rapT = "conso";
   return { t: filtres.rapT || "conso", k: filtres.rapK || "m", o: +filtres.rapO || 0, sv: filtres.rapSv || "", fo: filtres.rapF || "", psv: filtres.rapPSv || "", couv: num(filtres.rapCouv) || 1 };
 }
 /* Un même modèle sert à l'écran, au Word, au PDF, à l'impression et à Excel */
@@ -1946,7 +1949,7 @@ document.addEventListener("click", ev => {
     invImprimer: () => imprimerModele(modeleInventaire((D.inventaires || []).find(h => h.id === id))),
     invPdf: () => { let m; const pdf = pourPdf(() => { m = modeleInventaire((D.inventaires || []).find(h => h.id === id)); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Compte rendu téléchargé en PDF."); },
     invWord: () => { const m = modeleInventaire((D.inventaires || []).find(h => h.id === id)); telecharger(m.fichier + ".docx", docxReq(m), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Compte rendu téléchargé en Word (modifiable)."); },
-    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(), aboAuto: () => payerAuto(),
+    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(), aboAuto: () => payerAuto(), aboPaddle: () => payerPaddle(),
     aboCopier: () => { const ok = () => toast(T("Numéro copié : {n}", { n: id })); navigator.clipboard?.writeText(id).then(ok, () => toast(id)) ?? toast(id); },
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
     nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
@@ -2102,8 +2105,9 @@ window.addEventListener("storage", e => { if (e.key === CLE) { D = charger(); re
 /* ------------------------------------------------------------------ */
 /* Adresse publique (https) d'où l'application s'installe ; les navigateurs
    refusent d'installer une page ouverte depuis un fichier ou dans Claude. */
-const ADRESSE_INSTALL = "https://apsasante.jacquesdunia2015.workers.dev/app/";
-const QR_INSTALL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr" role="img" aria-label="QR"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#14161a" d="M2 2.5h7M10 2.5h1M12 2.5h1M14 2.5h1M16 2.5h4M25 2.5h1M28 2.5h7M2 3.5h1M8 3.5h1M14 3.5h1M18 3.5h2M21 3.5h1M24 3.5h1M28 3.5h1M34 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M14 4.5h2M17 4.5h2M21 4.5h1M23 4.5h1M28 4.5h1M30 4.5h3M34 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M12 5.5h1M14 5.5h1M16 5.5h1M19 5.5h2M25 5.5h1M28 5.5h1M30 5.5h3M34 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M10 6.5h1M13 6.5h4M20 6.5h3M24 6.5h2M28 6.5h1M30 6.5h3M34 6.5h1M2 7.5h1M8 7.5h1M10 7.5h2M14 7.5h3M18 7.5h1M20 7.5h3M26 7.5h1M28 7.5h1M34 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h7M10 9.5h2M13 9.5h2M16 9.5h5M23 9.5h1M25 9.5h2M2 10.5h1M6 10.5h1M8 10.5h3M12 10.5h3M16 10.5h1M19 10.5h1M21 10.5h4M27 10.5h5M34 10.5h1M2 11.5h6M10 11.5h2M14 11.5h2M17 11.5h2M25 11.5h1M27 11.5h1M31 11.5h2M2 12.5h2M5 12.5h8M17 12.5h3M22 12.5h1M25 12.5h2M28 12.5h1M31 12.5h1M2 13.5h1M4 13.5h1M7 13.5h1M9 13.5h1M14 13.5h1M16 13.5h1M19 13.5h2M23 13.5h3M27 13.5h2M33 13.5h1M5 14.5h4M11 14.5h3M15 14.5h3M20 14.5h4M26 14.5h1M28 14.5h1M30 14.5h2M33 14.5h2M5 15.5h2M13 15.5h3M18 15.5h1M21 15.5h3M25 15.5h1M27 15.5h1M29 15.5h1M31 15.5h2M2 16.5h2M6 16.5h3M10 16.5h1M18 16.5h3M22 16.5h1M25 16.5h1M27 16.5h3M33 16.5h1M3 17.5h2M6 17.5h2M10 17.5h1M16 17.5h1M19 17.5h6M26 17.5h6M5 18.5h1M8 18.5h1M11 18.5h1M13 18.5h3M17 18.5h1M19 18.5h1M22 18.5h5M28 18.5h1M30 18.5h1M33 18.5h1M2 19.5h5M10 19.5h11M23 19.5h3M27 19.5h1M31 19.5h2M2 20.5h1M4 20.5h1M6 20.5h4M13 20.5h3M17 20.5h1M20 20.5h1M25 20.5h3M29 20.5h1M31 20.5h1M2 21.5h1M4 21.5h1M6 21.5h2M10 21.5h1M14 21.5h1M16 21.5h2M21 21.5h1M23 21.5h1M27 21.5h1M29 21.5h1M2 22.5h1M4 22.5h2M8 22.5h1M12 22.5h2M15 22.5h2M18 22.5h1M22 22.5h3M26 22.5h1M28 22.5h4M33 22.5h2M2 23.5h1M4 23.5h1M11 23.5h4M20 23.5h1M22 23.5h1M25 23.5h2M29 23.5h1M31 23.5h1M33 23.5h1M5 24.5h1M8 24.5h2M12 24.5h2M17 24.5h1M19 24.5h2M23 24.5h1M25 24.5h2M31 24.5h3M9 25.5h1M11 25.5h1M13 25.5h1M16 25.5h5M23 25.5h2M27 25.5h1M33 25.5h2M2 26.5h2M7 26.5h2M10 26.5h1M14 26.5h2M18 26.5h2M21 26.5h4M26 26.5h6M33 26.5h2M10 27.5h1M12 27.5h1M14 27.5h2M17 27.5h2M25 27.5h2M30 27.5h1M32 27.5h1M2 28.5h7M10 28.5h2M13 28.5h1M16 28.5h4M23 28.5h2M26 28.5h1M28 28.5h1M30 28.5h2M2 29.5h1M8 29.5h1M11 29.5h1M17 29.5h1M19 29.5h5M26 29.5h1M30 29.5h1M34 29.5h1M2 30.5h1M4 30.5h3M8 30.5h1M10 30.5h1M13 30.5h3M20 30.5h1M23 30.5h2M26 30.5h6M33 30.5h2M2 31.5h1M4 31.5h3M8 31.5h1M11 31.5h1M16 31.5h1M18 31.5h1M24 31.5h1M26 31.5h1M28 31.5h5M2 32.5h1M4 32.5h3M8 32.5h1M12 32.5h1M14 32.5h1M16 32.5h1M18 32.5h1M23 32.5h1M25 32.5h1M27 32.5h4M32 32.5h1M2 33.5h1M8 33.5h1M12 33.5h2M15 33.5h2M19 33.5h2M23 33.5h1M26 33.5h1M2 34.5h7M10 34.5h1M13 34.5h2M17 34.5h1M19 34.5h1M21 34.5h3M25 34.5h3M34 34.5h1"/></svg>';
+const ADRESSE_INSTALL = INTERNATIONAL ? "https://apsasante.jacquesdunia2015.workers.dev/international/app/" : "https://apsasante.jacquesdunia2015.workers.dev/app/";
+const QR_INSTALL_INTERNATIONAL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr" role="img" aria-label="QR"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#14161a" d="M2 2.5h7M12 2.5h1M14 2.5h2M18 2.5h1M20 2.5h3M25 2.5h1M28 2.5h7M2 3.5h1M8 3.5h1M10 3.5h1M12 3.5h1M16 3.5h3M24 3.5h1M28 3.5h1M34 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M14 4.5h1M17 4.5h1M20 4.5h4M28 4.5h1M30 4.5h3M34 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h3M14 5.5h2M17 5.5h1M19 5.5h1M21 5.5h1M24 5.5h1M28 5.5h1M30 5.5h3M34 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M11 6.5h1M15 6.5h1M18 6.5h1M20 6.5h2M25 6.5h1M28 6.5h1M30 6.5h3M34 6.5h1M2 7.5h1M8 7.5h1M10 7.5h2M13 7.5h5M22 7.5h2M26 7.5h1M28 7.5h1M34 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h7M11 9.5h3M16 9.5h1M18 9.5h1M21 9.5h1M23 9.5h2M2 10.5h5M8 10.5h4M13 10.5h1M15 10.5h2M19 10.5h1M22 10.5h1M24 10.5h1M26 10.5h2M29 10.5h1M31 10.5h1M33 10.5h1M2 11.5h1M6 11.5h2M9 11.5h1M12 11.5h1M14 11.5h1M18 11.5h1M21 11.5h3M25 11.5h1M27 11.5h2M32 11.5h3M2 12.5h4M8 12.5h2M12 12.5h1M17 12.5h3M23 12.5h1M27 12.5h1M29 12.5h3M33 12.5h1M3 13.5h2M6 13.5h1M14 13.5h1M16 13.5h1M18 13.5h1M20 13.5h2M23 13.5h4M30 13.5h1M32 13.5h1M2 14.5h1M6 14.5h7M14 14.5h3M19 14.5h2M22 14.5h1M27 14.5h1M29 14.5h3M3 15.5h4M10 15.5h2M16 15.5h1M18 15.5h8M28 15.5h1M33 15.5h2M4 16.5h2M8 16.5h1M11 16.5h4M17 16.5h3M22 16.5h1M27 16.5h1M33 16.5h1M2 17.5h1M4 17.5h1M6 17.5h1M10 17.5h1M13 17.5h1M17 17.5h1M22 17.5h2M27 17.5h1M29 17.5h1M32 17.5h1M2 18.5h1M5 18.5h1M7 18.5h2M12 18.5h2M15 18.5h2M19 18.5h1M26 18.5h1M29 18.5h2M33 18.5h1M5 19.5h2M9 19.5h1M12 19.5h1M14 19.5h1M16 19.5h1M18 19.5h8M28 19.5h1M31 19.5h1M33 19.5h2M3 20.5h1M5 20.5h2M8 20.5h1M11 20.5h1M17 20.5h1M20 20.5h1M22 20.5h2M27 20.5h2M30 20.5h2M33 20.5h1M6 21.5h2M9 21.5h1M12 21.5h1M14 21.5h1M17 21.5h2M21 21.5h1M23 21.5h1M28 21.5h2M32 21.5h1M2 22.5h2M5 22.5h1M8 22.5h1M10 22.5h2M14 22.5h2M17 22.5h3M21 22.5h1M27 22.5h1M30 22.5h1M33 22.5h1M2 23.5h4M7 23.5h1M15 23.5h1M18 23.5h8M28 23.5h1M31 23.5h1M33 23.5h2M2 24.5h1M5 24.5h5M11 24.5h1M13 24.5h7M23 24.5h1M28 24.5h1M31 24.5h1M33 24.5h1M2 25.5h1M4 25.5h1M7 25.5h1M13 25.5h1M16 25.5h2M20 25.5h2M23 25.5h2M26 25.5h1M28 25.5h2M31 25.5h2M2 26.5h1M4 26.5h5M10 26.5h2M13 26.5h1M17 26.5h1M19 26.5h1M22 26.5h1M26 26.5h5M34 26.5h1M10 27.5h1M14 27.5h2M18 27.5h1M21 27.5h6M30 27.5h1M32 27.5h1M34 27.5h1M2 28.5h7M10 28.5h2M15 28.5h3M22 28.5h5M28 28.5h1M30 28.5h4M2 29.5h1M8 29.5h1M14 29.5h2M18 29.5h1M20 29.5h7M30 29.5h4M2 30.5h1M4 30.5h3M8 30.5h1M10 30.5h1M12 30.5h1M14 30.5h1M16 30.5h1M19 30.5h1M21 30.5h1M26 30.5h6M2 31.5h1M4 31.5h3M8 31.5h1M10 31.5h2M18 31.5h1M20 31.5h3M25 31.5h1M27 31.5h1M29 31.5h2M32 31.5h1M2 32.5h1M4 32.5h3M8 32.5h1M10 32.5h1M13 32.5h2M17 32.5h1M22 32.5h1M24 32.5h1M26 32.5h1M28 32.5h1M32 32.5h2M2 33.5h1M8 33.5h1M10 33.5h4M16 33.5h1M21 33.5h3M30 33.5h3M2 34.5h7M10 34.5h1M13 34.5h1M17 34.5h3M22 34.5h1M24 34.5h4M29 34.5h1M31 34.5h1M33 34.5h1"/></svg>';
+const QR_INSTALL = INTERNATIONAL ? QR_INSTALL_INTERNATIONAL : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr" role="img" aria-label="QR"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#14161a" d="M2 2.5h7M10 2.5h1M12 2.5h1M14 2.5h1M16 2.5h4M25 2.5h1M28 2.5h7M2 3.5h1M8 3.5h1M14 3.5h1M18 3.5h2M21 3.5h1M24 3.5h1M28 3.5h1M34 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M14 4.5h2M17 4.5h2M21 4.5h1M23 4.5h1M28 4.5h1M30 4.5h3M34 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M10 5.5h1M12 5.5h1M14 5.5h1M16 5.5h1M19 5.5h2M25 5.5h1M28 5.5h1M30 5.5h3M34 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M10 6.5h1M13 6.5h4M20 6.5h3M24 6.5h2M28 6.5h1M30 6.5h3M34 6.5h1M2 7.5h1M8 7.5h1M10 7.5h2M14 7.5h3M18 7.5h1M20 7.5h3M26 7.5h1M28 7.5h1M34 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h7M10 9.5h2M13 9.5h2M16 9.5h5M23 9.5h1M25 9.5h2M2 10.5h1M6 10.5h1M8 10.5h3M12 10.5h3M16 10.5h1M19 10.5h1M21 10.5h4M27 10.5h5M34 10.5h1M2 11.5h6M10 11.5h2M14 11.5h2M17 11.5h2M25 11.5h1M27 11.5h1M31 11.5h2M2 12.5h2M5 12.5h8M17 12.5h3M22 12.5h1M25 12.5h2M28 12.5h1M31 12.5h1M2 13.5h1M4 13.5h1M7 13.5h1M9 13.5h1M14 13.5h1M16 13.5h1M19 13.5h2M23 13.5h3M27 13.5h2M33 13.5h1M5 14.5h4M11 14.5h3M15 14.5h3M20 14.5h4M26 14.5h1M28 14.5h1M30 14.5h2M33 14.5h2M5 15.5h2M13 15.5h3M18 15.5h1M21 15.5h3M25 15.5h1M27 15.5h1M29 15.5h1M31 15.5h2M2 16.5h2M6 16.5h3M10 16.5h1M18 16.5h3M22 16.5h1M25 16.5h1M27 16.5h3M33 16.5h1M3 17.5h2M6 17.5h2M10 17.5h1M16 17.5h1M19 17.5h6M26 17.5h6M5 18.5h1M8 18.5h1M11 18.5h1M13 18.5h3M17 18.5h1M19 18.5h1M22 18.5h5M28 18.5h1M30 18.5h1M33 18.5h1M2 19.5h5M10 19.5h11M23 19.5h3M27 19.5h1M31 19.5h2M2 20.5h1M4 20.5h1M6 20.5h4M13 20.5h3M17 20.5h1M20 20.5h1M25 20.5h3M29 20.5h1M31 20.5h1M2 21.5h1M4 21.5h1M6 21.5h2M10 21.5h1M14 21.5h1M16 21.5h2M21 21.5h1M23 21.5h1M27 21.5h1M29 21.5h1M2 22.5h1M4 22.5h2M8 22.5h1M12 22.5h2M15 22.5h2M18 22.5h1M22 22.5h3M26 22.5h1M28 22.5h4M33 22.5h2M2 23.5h1M4 23.5h1M11 23.5h4M20 23.5h1M22 23.5h1M25 23.5h2M29 23.5h1M31 23.5h1M33 23.5h1M5 24.5h1M8 24.5h2M12 24.5h2M17 24.5h1M19 24.5h2M23 24.5h1M25 24.5h2M31 24.5h3M9 25.5h1M11 25.5h1M13 25.5h1M16 25.5h5M23 25.5h2M27 25.5h1M33 25.5h2M2 26.5h2M7 26.5h2M10 26.5h1M14 26.5h2M18 26.5h2M21 26.5h4M26 26.5h6M33 26.5h2M10 27.5h1M12 27.5h1M14 27.5h2M17 27.5h2M25 27.5h2M30 27.5h1M32 27.5h1M2 28.5h7M10 28.5h2M13 28.5h1M16 28.5h4M23 28.5h2M26 28.5h1M28 28.5h1M30 28.5h2M2 29.5h1M8 29.5h1M11 29.5h1M17 29.5h1M19 29.5h5M26 29.5h1M30 29.5h1M34 29.5h1M2 30.5h1M4 30.5h3M8 30.5h1M10 30.5h1M13 30.5h3M20 30.5h1M23 30.5h2M26 30.5h6M33 30.5h2M2 31.5h1M4 31.5h3M8 31.5h1M11 31.5h1M16 31.5h1M18 31.5h1M24 31.5h1M26 31.5h1M28 31.5h5M2 32.5h1M4 32.5h3M8 32.5h1M12 32.5h1M14 32.5h1M16 32.5h1M18 32.5h1M23 32.5h1M25 32.5h1M27 32.5h4M32 32.5h1M2 33.5h1M8 33.5h1M12 33.5h2M15 33.5h2M19 33.5h2M23 33.5h1M26 33.5h1M2 34.5h7M10 34.5h1M13 34.5h2M17 34.5h1M19 34.5h1M21 34.5h3M25 34.5h3M34 34.5h1"/></svg>';
 let installEvt = null;
 const estInstallee = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
 const estIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -2271,6 +2275,12 @@ function initAbo() {
   const j = jourFiable(); if (!D.reglages.jourVu || D.reglages.jourVu < j) { D.reglages.jourVu = j; change = true; }
   if (change) sauver();
   verifierLicenceEnregistree();
+  /* Retour de la page de paiement Paddle : …/international/app/?paiement=<référence> */
+  const q = /[?&]paiement=([0-9a-f-]{36})(?:&|$)/.exec(location.search);
+  if (q) {
+    if (!D.reglages.paiementEnCours || D.reglages.paiementEnCours.ref !== q[1]) { D.reglages.paiementEnCours = { ref: q[1], depuis: new Date().toISOString(), local: true }; sauver(); }
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { }
+  }
   setTimeout(reprendrePaiement, 1500);
 }
 function etatAbo() {
@@ -2358,19 +2368,20 @@ function ouvrirAbonnement(motif) {
   <h4>${T("1. Choisissez la formule")}</h4>
   <div class="formules">${F.map((f, i) => `<label class="formule${f.remise ? " promo" : ""}"><input type="radio" name="formule" value="${i}"${i === 0 ? " checked" : ""}><span><b>${esc(T(f.nom))}${f.remise ? ` <em class="remise">−${f.remise} %</em>` : ""}${f.lancement ? ` <em class="remise">${T("Lancement")}</em>` : ""}</b><strong>${esc(prixFormule(f))}</strong><small>${esc(detailFormule(f))}</small></span></label>`).join("") || `<p class="muted">${T("Formules : à demander au fournisseur.")}</p>`}</div>
   <h4>${T("2. Payez")}</h4>
+  ${ABO.paddle ? blocPaddle() : ""}
   ${urlServeur() ? `<div class="moyen auto"><b>⚡ ${T("Paiement automatique (MTN MoMo)")}</b>
     <label style="margin:6px 0"><span>${T("Votre numéro MTN Mobile Money")}</span><input id="aboTel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" value="${esc(D.reglages.telMomo || "")}"></label>
     <button type="button" class="pri" id="btnAuto" data-act="aboAuto">⚡ ${T("Payer et activer automatiquement")}</button>
     <div class="info" id="aboAutoEtat" role="status" aria-live="polite" ${D.reglages.paiementEnCours ? "" : "hidden"}>${D.reglages.paiementEnCours ? esc(T("Un paiement est en cours de vérification…")) : ""}</div>
     <p class="muted" style="margin:6px 0 0">${T("Une demande de paiement arrive sur ce téléphone : tapez votre code secret MoMo pour confirmer. L'abonnement s'active tout seul, sans code à recopier.")}</p></div>
     ${moyens.length ? `<p style="margin:12px 0 6px"><b>${T("Ou payez vous-même, puis envoyez la preuve (étape 3) :")}</b></p>` : ""}` : ""}
-  ${moyens.length ? `${choixPays}<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (M-Pesa, Orange Money, Airtel Money, carte). Contactez-le.")}</p>`}
+  ${moyens.length ? `${choixPays}<div class="moyens">${moyens.join("")}</div>${mtn.ussd || air.ussd || (ABO.mobileMoney || []).some(m => m && m.numero && m.ussd) ? `<p class="muted">${esc(T("Sur téléphone, « Payer maintenant » ouvre l'appel avec le code Mobile Money déjà écrit (numéro et montant) : appuyez sur Appeler, vérifiez le nom du bénéficiaire, puis confirmez avec votre code secret. Sur ordinateur, envoyez l'argent depuis votre téléphone au numéro indiqué."))}</p>` : ""}<p class="muted">${esc(T("Mettez comme référence ou motif du paiement : {c}", { c: cl }))}</p>` : ABO.paddle ? "" : `<p class="muted">${T("Le fournisseur n'a pas encore indiqué ses moyens de paiement (M-Pesa, Orange Money, Airtel Money, carte). Contactez-le.")}</p>`}
   ${blocBientot()}
-  <h4>${T("3. Envoyez la preuve de paiement")}</h4>
+  ${ABO.paddle ? "" : `<h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
-  ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}
+  ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}`}
   ${contact ? `<p>${T("Fournisseur")} ${ABO.fournisseur ? `<b>${esc(ABO.fournisseur)}</b>` : ""} : ${contact}</p>` : ""}
-  <h4>${T("4. Entrez le code d'activation")}</h4>
+  <h4>${ABO.paddle ? T("3. Code d'activation (si vous l'avez reçu autrement)") : T("4. Entrez le code d'activation")}</h4>
   <label><span>${T("Code d'activation")}</span><textarea name="code" rows="3" autocomplete="off" spellcheck="false" placeholder="SC1.…"></textarea></label>`, () => {
     const code = dlgForm.elements.code.value;
     const err = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
@@ -2380,7 +2391,8 @@ function ouvrirAbonnement(motif) {
   });
   pied(`<button type="button" data-act="annuler">Fermer</button><button type="submit" class="pri">${T("Activer")}</button>`);
   dlg.classList.add("large");
-  if (D.reglages.paiementEnCours && urlServeur()) suivrePaiement(D.reglages.paiementEnCours.ref);
+  if (D.reglages.paiementEnCours && (urlServeur() || D.reglages.paiementEnCours.local)) suivrePaiement(D.reglages.paiementEnCours.ref);
+  if (ABO.paddle) verifierPaddle();
 }
 /* Enregistre un code d'activation vérifié (saisi à la main ou reçu du serveur de paiement) */
 async function activerCode(code) {
@@ -2419,11 +2431,13 @@ let refSuivie = null;
 function suivrePaiement(ref) {
   if (refSuivie === ref) return;
   clearTimeout(suiviPaiement); refSuivie = ref;
+  /* Paiement Paddle (édition internationale) : le programme de paiement est sur le même site (…/api/) */
+  const api = D.reglages.paiementEnCours && D.reglages.paiementEnCours.local ? "api" : urlServeur() + "/api";
   const debut = Date.now(), dire = montrer;
   const tour = async () => {
     if (refSuivie !== ref) return;
     let j = { statut: "attente" };
-    try { const r = await fetch(urlServeur() + "/api/statut/" + ref); if (r.ok || r.status === 404) j = await r.json(); if (r.status === 404) j.statut = "echec"; } catch (e) { }
+    try { const r = await fetch(api + "/statut/" + ref, { cache: "no-store" }); if (r.ok || r.status === 404) j = await r.json(); if (r.status === 404) j.statut = "echec"; } catch (e) { }
     if (j.statut !== "attente") refSuivie = null;
     if (j.statut === "paye") {
       delete D.reglages.paiementEnCours; sauver();
@@ -2440,9 +2454,49 @@ function suivrePaiement(ref) {
 /* À l'ouverture : un paiement confirmé pendant que l'application était fermée est récupéré */
 function reprendrePaiement() {
   const p = D.reglages.paiementEnCours;
-  if (!p || !urlServeur()) return;
+  if (!p || !(urlServeur() || p.local)) return;
   if (Date.now() - Date.parse(p.depuis) > 3 * 86400e3) { delete D.reglages.paiementEnCours; sauver(); return; }
   suivrePaiement(p.ref);
+}
+/* --- Paiement en ligne par Paddle (édition internationale) ---
+   Le programme de paiement du site crée la commande, Paddle encaisse (carte, PayPal, Apple Pay, Google Pay
+   selon le pays), puis le site renvoie le code d'activation signé par APSA : l'abonnement s'active tout seul. */
+let paddleEnService = null;      // null : pas encore vérifié ; true / false : réponse du site
+function blocPaddle() {
+  return `<div class="moyen auto paddle"><b>💳 ${T("Paiement en ligne sécurisé")}</b>
+    <p class="muted" style="margin:4px 0 8px">${T("Carte bancaire (Visa, Mastercard…), PayPal, Apple Pay ou Google Pay, selon votre pays. Le paiement est encaissé par Paddle, revendeur agréé des applications APSA.")}</p>
+    <label style="margin:6px 0"><span>${T("Nom du titulaire de l'abonnement")}</span><input id="aboNom" autocomplete="name" value="${esc(D.reglages.nomTitulaire || "")}"></label>
+    <button type="button" class="pri" id="btnAuto" data-act="aboPaddle"${paddleEnService === false ? " disabled" : ""}>💳 ${T("Payer et activer automatiquement")}</button>
+    <div class="info" id="aboAutoEtat" role="status" aria-live="polite" ${D.reglages.paiementEnCours || paddleEnService === false ? "" : "hidden"}>${D.reglages.paiementEnCours ? esc(T("Un paiement est en cours de vérification…")) : paddleEnService === false ? esc(T("Le paiement en ligne n'est pas encore ouvert. Contactez APSA pour recevoir un code d'activation.")) : ""}</div>
+    <p class="muted" style="margin:6px 0 0">${T("Après le paiement, revenez dans l'application : l'abonnement s'active tout seul, sans code à recopier.")}</p></div>`;
+}
+async function verifierPaddle() {
+  if (paddleEnService !== null) return paddleEnService;
+  try {
+    const r = await fetch("api/moyens?app=stock", { cache: "no-store" });
+    const j = /json/.test(r.headers.get("content-type") || "") ? await r.json() : {};
+    paddleEnService = Array.isArray(j.moyens) && j.moyens.includes("paddle");
+  } catch (e) { return null; }      // hors ligne : on réessaiera à la prochaine ouverture
+  if (!paddleEnService && dlg.open && $("#btnAuto")?.dataset.act === "aboPaddle") {
+    $("#btnAuto").disabled = true;
+    if (!D.reglages.paiementEnCours) montrer(T("Le paiement en ligne n'est pas encore ouvert. Contactez APSA pour recevoir un code d'activation."));
+  }
+  return paddleEnService;
+}
+async function payerPaddle() {
+  const nom = ($("#aboNom")?.value || "").trim(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0);
+  if (nomNormal(D.reglages.clinique || "") === nomNormal(CLINIQUE_DEFAUT)) return montrer(T("Écrivez d'abord le vrai nom de votre clinique dans Réglages : le code d'activation est lié à ce nom."), true);
+  if (!nom) return montrer(T("Écrivez le nom du titulaire de l'abonnement."), true);
+  D.reglages.nomTitulaire = nom; sauver();
+  const b = $("#btnAuto"); if (b) b.disabled = true;
+  montrer(T("Ouverture de la page de paiement sécurisée…"));
+  try {
+    const r = await fetch("api/payer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ app: "stock", formule: i, moyen: "paddle", structure: D.reglages.clinique, nom, telephone: "" }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ref || !/^https:\/\//.test(j.url || "")) { if (b) b.disabled = false; return montrer(T(j.erreur || "Le service de paiement ne répond pas. Réessayez plus tard."), true); }
+    D.reglages.paiementEnCours = { ref: j.ref, depuis: new Date().toISOString(), local: true }; sauver();
+    location.href = j.url;          // page de paiement Paddle ; retour ici avec ?paiement=<référence>
+  } catch (e) { if (b) b.disabled = false; montrer(T("Pas de connexion au service de paiement. Vérifiez internet."), true); }
 }
 function whatsappAbo() {
   const F = formulesActuelles(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
@@ -2457,7 +2511,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */

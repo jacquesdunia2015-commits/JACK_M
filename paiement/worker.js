@@ -6,12 +6,16 @@
  *   GET  …/api/statut/<ref>    attente | paye (avec le code d'activation) | echec
  *   POST …/api/stripe          avis de paiement envoyé par Stripe (signature vérifiée)
  *   POST …/api/flexpay         avis de paiement envoyé par FlexPay (toujours revérifié auprès de FlexPay)
+ *   POST …/api/paddle          avis de paiement envoyé par Paddle (signature vérifiée, puis revérifié auprès de Paddle)
+ *   GET  …/api/retour/<txn_…>  adresse de retour dans l'application après la page de paiement Paddle (/payer/)
  *   GET  …/api/journal         liste des ventes en CSV, pour la comptabilité (mot de passe administrateur)
  *   POST …/api/demande         demande d'adhésion ou de documents envoyée par le site
  *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
  *   POST …/api/code            code d'activation créé à la main après un paiement reçu hors du site (mot de passe administrateur)
  *   GET  …/api/docs            liste des documents confidentiels (statuts, ROI, code, organigramme…) (mot de passe administrateur)
  *   GET, PUT, DELETE …/api/docs/<nom>  lire, déposer ou supprimer un document confidentiel (mot de passe administrateur)
+ *
+ * Édition internationale de APSA Clinique : /international/app/… sert les mêmes fichiers que /app/ (voir servirInternational).
  *
  * Aucun numéro de carte ni code secret ne passe ici. Un moyen de paiement n'apparaît sur le site
  * que si ses clés sont enregistrées. Les clés sont des « secrets » Cloudflare, jamais dans ce fichier. */
@@ -57,7 +61,18 @@ async function signerCode(env, prefixe, charge) {
 
 /* ---------- Prestataires ---------- */
 const aFlex = e => !!(e.FLEXPAY_MARCHAND && e.FLEXPAY_JETON), aStripe = e => !!e.STRIPE_SECRET_KEY;
-const moyens = e => !e.CLE_PRIVEE_JWK ? [] : [...(aFlex(e) ? [...MOBILE, ...CARTE] : []), ...(aStripe(e) ? ["stripe", ...(aFlex(e) ? [] : CARTE)] : [])];
+/* Paddle (revendeur, « merchant of record ») : édition internationale. Un produit Paddle par application,
+   dans la variable PADDLE_PRODUIT_<APP> (ex. PADDLE_PRODUIT_STOCK = pro_…). Le prix vient d'ici (liste APPS). */
+const aPaddle = e => !!(e.PADDLE_API_KEY && e.PADDLE_CLIENT_TOKEN), produitPaddle = (e, app) => /^pro_[a-z0-9]{10,40}$/.test(e["PADDLE_PRODUIT_" + String(app).toUpperCase()] || "") ? e["PADDLE_PRODUIT_" + String(app).toUpperCase()] : "";
+/* Moyens en service. « paddle » n'est proposé que pour une application précise qui a son produit Paddle
+   (les pages qui ne donnent pas d'application ne voient pas Paddle). */
+const moyens = (e, app) => !e.CLE_PRIVEE_JWK ? [] : [...(aFlex(e) ? [...MOBILE, ...CARTE] : []), ...(aStripe(e) ? ["stripe", ...(aFlex(e) ? [] : CARTE)] : []), ...(app && Object.hasOwn(APPS, app) && aPaddle(e) && produitPaddle(e, app) ? ["paddle"] : [])];
+const PA = e => e.PADDLE_API || (e.PADDLE_SANDBOX === "1" ? "https://sandbox-api.paddle.com" : "https://api.paddle.com");
+async function paddle(e, methode, chemin, corps) {
+  const r = await fetch(PA(e) + chemin, { method: methode, headers: { Authorization: "Bearer " + e.PADDLE_API_KEY, "Content-Type": "application/json", "Paddle-Version": "1" }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error("Paddle " + r.status);
+  return r.json();
+}
 async function flex(e, methode, url, corps) {
   const r = await fetch(url, { method: methode, headers: { Accept: "application/json", "Content-Type": "application/json", Authorization: "Bearer " + e.FLEXPAY_JETON.replace(/^Bearer\s+/i, "") }, body: corps ? JSON.stringify({ merchant: e.FLEXPAY_MARCHAND, ...corps }) : undefined, signal: AbortSignal.timeout(25000) });
   if (!r.ok) throw new Error("FlexPay " + r.status);
@@ -72,6 +87,15 @@ async function stripe(e, methode, chemin, champs) {
 /* Démarre le paiement. Renvoie { prestataire, idExterne, url? } */
 async function demarrer(e, v, base) {
   const retour = `${base}/?paiement=${v.ref}`, annule = `${base}/#abonnement`;
+  if (v.moyen === "paddle") {
+    const nom = `${APPS[v.app].nom}, ${v.formule}`, t = await paddle(e, "POST", "/transactions", {
+      items: [{ quantity: 1, price: { name: nom, description: nom, product_id: produitPaddle(e, v.app), unit_price: { amount: String(Math.round(v.montant * 100)), currency_code: DEVISE }, quantity: { minimum: 1, maximum: 1 } } }],
+      currency_code: DEVISE, collection_mode: "automatic", custom_data: { ref: v.ref, app: v.app },
+      checkout: { url: `${new URL(base).origin}/payer/` },          // page du site qui ouvre le paiement Paddle (domaine approuvé par Paddle)
+    }), d = t.data || {};
+    if (!/^txn_/.test(d.id || "") || !/^https:\/\//.test(d.checkout?.url || "")) throw new Error("Paddle : page de paiement absente");
+    return { prestataire: "paddle", idExterne: d.id, url: d.checkout.url, retour: new URL(retour).pathname + new URL(retour).search };
+  }
   if (aFlex(e) && v.moyen !== "stripe") {
     const commun = { amount: v.montant, currency: DEVISE, reference: v.ref, callback_url: `${base}/api/flexpay` };
     const r = MOBILE.includes(v.moyen)
@@ -99,6 +123,14 @@ async function verifier(e, v) {
     if (String(t.status) !== "0") return "attente";
     return t.reference === v.ref && t.currency === DEVISE && Number(t.amount) >= v.montant ? "paye" : "anomalie";
   }
+  if (v.prestataire === "paddle") {
+    const d = (await paddle(e, "GET", "/transactions/" + encodeURIComponent(v.idExterne))).data || {};
+    if (d.status === "paid" || d.status === "completed") {
+      const t = d.details?.totals || {};                          // total = sous-total − remise + taxe (Paddle ajoute ou inclut la taxe selon le pays)
+      return d.custom_data?.ref === v.ref && d.currency_code === DEVISE && Number(t.total || 0) + Number(t.discount || 0) >= Math.round(v.montant * 100) ? "paye" : "anomalie";
+    }
+    return d.status === "canceled" ? "echec" : "attente";
+  }
   const s = await stripe(e, "GET", "/v1/checkout/sessions/" + encodeURIComponent(v.idExterne));
   if (s.payment_status === "paid") return s.client_reference_id === v.ref && s.currency === "usd" && s.amount_total >= Math.round(v.montant * 100) ? "paye" : "anomalie";
   return s.status === "expired" ? "echec" : "attente";
@@ -113,6 +145,7 @@ export class Caisse extends DurableObject {
       CREATE INDEX IF NOT EXISTS parCle ON ventes(app, cle, statut); CREATE TABLE IF NOT EXISTS essais(cle TEXT, t INTEGER);
       CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);
       CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);`);
+    if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "retour")) this.sql.exec("ALTER TABLE ventes ADD COLUMN retour TEXT DEFAULT ''");
   }
   un(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
   trop(cle, max, minutes) {
@@ -135,7 +168,7 @@ export class Caisse extends DurableObject {
     return this.accorder(ref);
   }
   parExterne(id) { return this.un("SELECT * FROM ventes WHERE idExterne=? AND idExterne<>''", id) || null; }
-  relier(ref, x) { this.sql.exec("UPDATE ventes SET prestataire=?, idExterne=? WHERE ref=?", x.prestataire, x.idExterne, ref); }
+  relier(ref, x) { this.sql.exec("UPDATE ventes SET prestataire=?, idExterne=?, retour=? WHERE ref=?", x.prestataire, x.idExterne, x.retour || "", ref); }
   etat(ref, s) { this.sql.exec("UPDATE ventes SET statut=? WHERE ref=? AND statut<>'paye'", s, ref); }
   peutVerifier(ref) {                                                                             // au plus une vérification toutes les 2 secondes
     const t = Date.now(), v = this.un("SELECT verifie FROM ventes WHERE ref=?", ref); if (!v || t - v.verifie < 2000) return false;
@@ -210,6 +243,44 @@ async function signatureStripe(env, req, texte) {
   const bon = [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(`${t}.${texte}`)))].map(b => b.toString(16).padStart(2, "0")).join("");
   return (h.v1 || []).some(x => memeTexte(bon, x));
 }
+/* En-tête Paddle-Signature : « ts=…;h1=… » ; signature = HMAC-SHA256(ts + ":" + corps) avec la clé secrète de l'avis */
+async function signaturePaddle(env, req, texte) {
+  const h = Object.create(null); for (const x of (req.headers.get("paddle-signature") || "").split(";")) { const i = x.indexOf("="); if (i > 0) (h[x.slice(0, i).trim()] ??= []).push(x.slice(i + 1).trim()); }
+  const t = +h.ts?.[0]; if (!env.PADDLE_WEBHOOK_SECRET || !t || Math.abs(Date.now() / 1000 - t) > 300) return false;
+  const k = await crypto.subtle.importKey("raw", enc.encode(env.PADDLE_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const bon = [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(`${t}:${texte}`)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  return (h.h1 || []).some(x => memeTexte(bon, x));
+}
+/* ---------- Édition internationale de APSA Clinique ----------
+   /international/app/… sert les fichiers de /app/ (même code). L'application choisit ses couleurs et son paiement
+   d'après l'adresse (app/edition.js). Seuls le manifeste (nom, identifiant d'installation) et le lien de partage changent. */
+const INTL = "/international";
+async function servirInternational(req, env, url) {
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response("Méthode non permise", { status: 405 });
+  if (url.pathname === INTL + "/app") return Response.redirect(url.origin + INTL + "/app/" + url.search, 301);
+  let chemin = url.pathname.slice(INTL.length);
+  if (chemin === "/app/index.html") chemin = "/app/";
+  const r = await env.ASSETS.fetch(new Request(new URL(chemin + url.search, url.origin), req));
+  if (r.status >= 300 && r.status < 400) {                                    // redirection des fichiers : rester dans /international/
+    const l = r.headers.get("location"), u = l ? new URL(l, url.origin) : null;
+    if (!u || u.origin !== url.origin || !u.pathname.startsWith("/app")) return r;
+    const h = new Headers(r.headers); h.set("location", INTL + u.pathname + u.search); return new Response(null, { status: r.status, headers: h });
+  }
+  if (!r.ok) return r;
+  if (chemin === "/app/manifest.webmanifest") {
+    const m = await r.json();
+    Object.assign(m, { id: "./apsa-clinique-international", name: "APSA Clinique — Stock management", short_name: "APSA Clinique",
+      description: "Stock management for clinics, pharmacies and laboratories: stock in and out, batches, expiry dates, equipment. App by APSA (Actions pour la Promotion de la Santé en Afrique).",
+      background_color: "#0b7a4b", theme_color: "#0b7a4b" });
+    return new Response(JSON.stringify(m, null, 2), { headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "no-cache" } });
+  }
+  if (chemin === "/app/") {
+    const t = (await r.text()).replace(/(data-url="https:\/\/[^"/]+)\/app\/"/, `$1${INTL}/app/"`).replace('<meta name="theme-color" content="#0057b8">', '<meta name="theme-color" content="#0b7a4b">');
+    const h = new Headers(r.headers); h.delete("content-length"); h.delete("etag"); h.set("Cache-Control", "no-cache");
+    return new Response(req.method === "HEAD" ? null : t, { status: 200, headers: h });
+  }
+  return r;
+}
 async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
   const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
   if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
@@ -222,11 +293,11 @@ export default {
     const partage = await routePartage(req, env); if (partage) return partage;
     const url = new URL(req.url), md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
-    const m = /^((?:\/[\w-]+)?)\/api\/(moyens|payer|statut|stripe|flexpay|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
-    if (!m) return env.ASSETS.fetch(req);
+    const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
+    if (!m) return url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/") ? servirInternational(req, env, url) : env.ASSETS.fetch(req);
     const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
     try {
-      if (quoi === "moyens" && req.method === "GET") return rep({ moyens: moyens(env), demandes: true });
+      if (quoi === "moyens" && req.method === "GET") return rep({ moyens: moyens(env, url.searchParams.get("app")), demandes: true, ...(aPaddle(env) ? { paddle: { token: env.PADDLE_CLIENT_TOKEN, sandbox: env.PADDLE_SANDBOX === "1" } } : {}) });
       if (quoi === "applications" && req.method === "GET") return rep({ applications: Object.entries(APPS).map(([id, a]) => ({ id, nom: a.nom, formules: a.formules.map(([nom, jours, prix]) => ({ nom, jours, prix })) })), signature: !!env.CLE_PRIVEE_JWK });
       if (quoi === "code" && req.method === "POST") {                                              // l'administrateur crée un code après un paiement reçu hors du site
         const non = await refus(env, caisse, req); if (non) return non;
@@ -247,7 +318,7 @@ export default {
         const a = Object.hasOwn(APPS, b.app) ? APPS[b.app] : null, idx = b.formule, structure = propre(b.structure, 120), nom = propre(b.nom, 100);
         if (!a || !Number.isInteger(idx) || !a.formules[idx]) return rep({ erreur: "Choisissez une formule." }, 400);
         if (!structure || !nom) return rep({ erreur: "Indiquez le nom de la structure et votre nom." }, 400);
-        if (!moyens(env).includes(b.moyen)) return rep({ erreur: "Ce moyen de paiement n’est pas encore en service." }, 400);
+        if (!moyens(env, b.app).includes(b.moyen)) return rep({ erreur: "Ce moyen de paiement n’est pas encore en service." }, 400);
         const mobile = MOBILE.includes(b.moyen), tel = mobile ? numeroRDC(b.telephone) : propre(b.telephone, 30);
         if (mobile && !tel) return rep({ erreur: "Ce numéro Mobile Money n’est pas valide. Exemple : +243 990 000 000." }, 400);
         const ip = req.headers.get("cf-connecting-ip") || "local";
@@ -266,6 +337,15 @@ export default {
         const t = await req.text(); if (!(await signatureStripe(env, req, t))) return rep({ erreur: "Signature refusée." }, 400);
         const ev = JSON.parse(t), s = ev.data?.object; if (/^checkout\.session\./.test(ev.type) && s?.id) { const v = await caisse.parExterne(s.id); if (v) await controler(env, caisse, v); }
         return rep({ recu: true });
+      }
+      if (quoi === "paddle" && req.method === "POST") {
+        const t = await req.text(); if (!(await signaturePaddle(env, req, t))) return rep({ erreur: "Signature refusée." }, 400);
+        const ev = JSON.parse(t), d = ev.data; if (/^transaction\./.test(ev.event_type || "") && /^txn_/.test(d?.id || "")) { const v = await caisse.parExterne(d.id); if (v) await controler(env, caisse, v); }
+        return rep({ recu: true });
+      }
+      if (quoi === "retour" && req.method === "GET" && /^txn_/.test(ref || "")) {
+        const v = await caisse.parExterne(ref);
+        return v && v.retour ? rep({ retour: v.retour }) : rep({ erreur: "Paiement inconnu." }, 404);
       }
       if (quoi === "flexpay" && req.method === "POST") {
         let b = {}; try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch { /* corps illisible */ }

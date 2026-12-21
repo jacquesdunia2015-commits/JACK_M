@@ -94,3 +94,24 @@ window.STOCK_ABONNEMENT = {
      créez une nouvelle paire de clés. */
   clePublique: {"kty":"EC","crv":"P-256","x":"KPeUUVGvWf29-EGXF6vOyy_Kn0ax2msN4MEXhNxn0LY","y":"Dw0fymUOuEYRbrDoUK1ObOM-TvsJoqO382ZFoGfU1rw"},
 };
+
+/* ================================================================
+   ÉDITION INTERNATIONALE (adresse …/international/app/)
+   ----------------------------------------------------------------
+   Même application, payée par Paddle (carte bancaire, PayPal, Apple Pay,
+   Google Pay selon le pays du client). Pas de Mobile Money RDC ni d'adresse
+   en RDC : Paddle n'accepte pas les vendeurs qui opèrent depuis la RDC.
+   Le bouton Paddle n'apparaît que si le programme de paiement du site
+   répond que Paddle est en service (clés enregistrées dans Cloudflare).
+   ================================================================ */
+if (window.APSA_EDITION === "international") Object.assign(window.STOCK_ABONNEMENT, {
+  adresse: "",
+  mobileMoney: [],
+  liensPaiement: [],
+  bientot: [],
+  mtn: { code: "", nom: "", ussd: "" },
+  airtel: { numero: "", nom: "", ussd: "" },
+  carte: { lien: "" },
+  serveur: "",
+  paddle: true,             // paiement en ligne par le programme du site (…/api/payer, moyen « paddle »)
+});

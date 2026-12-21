@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paiement sécurisé — APSA</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7f5;color:#1b2430}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px;text-align:center}
+.logo{display:block;margin:0 auto 6px;width:220px;max-width:70%;height:auto}
+.contacts{font-size:13px;color:#4b5a55;margin:0 0 18px}
+.carte{background:#fff;border:1px solid #d8e2dd;border-top:6px solid #0b7a4b;border-radius:14px;padding:18px 16px}
+h1{font-size:1.25rem;margin:0 0 6px;color:#0b5d3a}
+.etat{margin:10px 0;color:#33443d}
+button,a.btn{display:inline-block;margin:6px 4px 0;padding:11px 18px;border-radius:10px;border:1px solid #0b7a4b;background:#0b7a4b;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button.sec,a.sec{background:#fff;color:#0b7a4b}
+.muted{font-size:13px;color:#5b6a64}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="220" height="85">
+  <p class="contacts">APSA — Actions pour la Promotion de la Santé en Afrique<br>WhatsApp +243 999 870 833 · apsasante.jacquesdunia2015.workers.dev</p>
+  <div class="carte">
+    <h1>Paiement sécurisé · Secure payment</h1>
+    <p class="etat" id="etat" role="status" aria-live="polite">Ouverture du paiement… · Opening the payment…</p>
+    <button type="button" id="ouvrir" hidden>Ouvrir le paiement · Open the payment</button>
+    <a class="btn sec" id="retour" href="/" hidden>Retour à l'application · Back to the app</a>
+    <p class="muted">Le paiement est encaissé par Paddle.com, revendeur agréé des applications APSA. APSA ne voit jamais votre numéro de carte.<br>Payment is processed by Paddle.com, authorised reseller of APSA apps. APSA never sees your card number.</p>
+  </div>
+</main>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+/* Page de paiement par défaut déclarée chez Paddle (« Default payment link ») : https://<site>/payer/
+   Le programme de paiement crée la commande et envoie le client ici avec ?_ptxn=txn_… ;
+   Paddle.js ouvre alors le paiement. Une fois payé, retour à l'application, qui s'active seule. */
+(function () {
+  "use strict";
+  var etat = document.getElementById("etat"), btnO = document.getElementById("ouvrir"), lienR = document.getElementById("retour");
+  var txn = (/[?&]_ptxn=(txn_[a-z0-9]{10,40})(?:&|$)/.exec(location.search) || [])[1];
+  function dire(t) { etat.textContent = t; }
+  function langue() {                                                      // langues acceptées par la page de paiement Paddle
+    var l = (navigator.language || "fr").slice(0, 2).toLowerCase();
+    return l === "zh" ? "zh-Hans" : ["en", "fr", "es", "pt", "de", "it", "nl", "ar", "ja", "ko", "ru", "tr", "pl", "sv", "da", "no"].indexOf(l) >= 0 ? l : "en";
+  }
+  function retour(apresPaiement) {
+    if (!txn) return;
+    fetch("/api/retour/" + txn, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      var r = String(j.retour || "");
+      if (!/^\/(?!\/)[\w\-\/]*(\?[\w=&\-]*)?$/.test(r)) return;              // adresse du même site seulement
+      lienR.href = r; lienR.hidden = false;
+      if (apresPaiement) location.replace(r);
+    }).catch(function () { });
+  }
+  if (!txn) { dire("Aucun paiement à ouvrir. Retournez dans l'application. · No payment to open. Go back to the app."); lienR.hidden = false; return; }
+  retour(false);
+  fetch("/api/moyens", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.paddle || !j.paddle.token || !window.Paddle) throw new Error("paddle");
+    if (j.paddle.sandbox) Paddle.Environment.set("sandbox");
+    Paddle.Initialize({
+      token: j.paddle.token,
+      checkout: { settings: { displayMode: "overlay", locale: langue() } },
+      eventCallback: function (ev) {
+        if (ev.name === "checkout.completed") { dire("Paiement reçu. Retour à l'application… · Payment received. Going back to the app…"); setTimeout(function () { retour(true); }, 1500); }
+        else if (ev.name === "checkout.closed") { dire("Paiement fermé. Vous pouvez le rouvrir ou revenir à l'application. · Payment closed. You can open it again or go back to the app."); btnO.hidden = false; }
+      },
+    });
+    dire("Remplissez le paiement dans la fenêtre Paddle. · Complete the payment in the Paddle window.");
+    btnO.onclick = function () { btnO.hidden = true; Paddle.Checkout.open({ transactionId: txn }); };
+    setTimeout(function () { btnO.hidden = false; }, 6000);                 // si la fenêtre ne s'est pas ouverte seule
+  }).catch(function () {
+    dire("Le paiement en ligne n'est pas disponible pour le moment. Contactez APSA par WhatsApp. · Online payment is not available right now. Contact APSA on WhatsApp.");
+  });
+})();
+</script>
+</body>
+</html>
