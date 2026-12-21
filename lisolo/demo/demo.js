@@ -166,7 +166,7 @@
       WS.pousser({ t: "appel", id, de: { numero: "12345678", nom: "Ana (démo)" }, offre: { type: "offer", sdp: "demo" } });
       appelsEnCours[id + "f"] = setTimeout(() => { const a = D.appels.find(x => x.id === id); if (a && a.statut === "sonne") { journalAppel(id, { statut: "manque" }); WS.pousser({ t: "annuler", id }); } }, 30000);
     };
-    d.querySelector("#demoRaz").onclick = () => { if (confirm("Effacer les données de démonstration ?")) { localStorage.removeItem(CLE); location.hash = ""; location.reload(); } };
+    d.querySelector("#demoRaz").onclick = () => { if (confirm("Effacer les données de démonstration ?")) { try { localStorage.removeItem(CLE); } catch (x) { } D = neuf(); D.sessions = null; location.hash = ""; try { location.reload(); } catch (x) { } } };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bandeau); else bandeau();
 })();

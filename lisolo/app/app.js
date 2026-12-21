@@ -4,7 +4,8 @@
 "use strict";
 const APSA = { tel: "+243 999 870 833", wa: "243999870833", mail: "contact@apsasante.com", site: "apsasante.jacquesdunia2015.workers.dev" };
 const BIENTOT = ["Visa", "M-Pesa", "Orange Money", "Mastercard", "PayPal", "MTN Mobile Money"];
-let LANGUE = localStorage.getItem("lisolo-langue") || ((navigator.language || "fr").startsWith("en") ? "en" : "fr");
+const lire = k => { try { return localStorage.getItem(k); } catch (x) { return null; } }, ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch (x) { } };
+let LANGUE = lire("lisolo-langue") || ((navigator.language || "fr").startsWith("en") ? "en" : "fr");
 const T = s => (LANGUE === "en" && window.TEXTES_EN && window.TEXTES_EN[s]) || s;
 const S = { moi: null, F: {}, prix: {}, vapid: "", ws: null, wsOk: false, nonLus: 0, appel: null, numeros: [], contacts: [], twilio: null };
 const $ = s => document.querySelector(s);
@@ -50,7 +51,7 @@ async function afficher() {
   try { await f(v); } catch (x) { v.innerHTML = `<div class="carte rouge">${e(x.message)}</div>`; }
 }
 window.addEventListener("hashchange", afficher);
-$("#langue").addEventListener("change", ok(async ev => { LANGUE = ev.target.value; localStorage.setItem("lisolo-langue", LANGUE); if (S.moi) await api("profil", { nom: S.moi.nom, langue: LANGUE }); afficher(); }));
+$("#langue").addEventListener("change", ok(async ev => { LANGUE = ev.target.value; ecrire("lisolo-langue", LANGUE); if (S.moi) await api("profil", { nom: S.moi.nom, langue: LANGUE }); afficher(); }));
 
 function bandeauAbo() {
   const a = S.moi.abo;
@@ -617,7 +618,7 @@ async function activerPush(demander) {
 async function rafraichirMoi() { const r = await api("moi"); S.moi = r.moi; S.F = r.fournisseur; S.prix = r.prix; S.vapid = r.vapid; return r; }
 async function demarrer() {
   await rafraichirMoi();
-  if (S.moi.langue && S.moi.langue !== LANGUE && !localStorage.getItem("lisolo-langue")) LANGUE = S.moi.langue;
+  if (S.moi.langue && S.moi.langue !== LANGUE && !lire("lisolo-langue")) LANGUE = S.moi.langue;
   await chargerContacts();
   try { S.numeros = (await api("numeros")).numeros; } catch (x) { }
   try { const c = await api("conversations"); S.nonLus = c.conversations.reduce((a, x) => a + x.nonLus, 0); } catch (x) { }
