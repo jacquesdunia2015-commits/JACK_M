@@ -21,14 +21,24 @@
     if (p) p.style.display = 'none';
   }
 
+  var TXT2 = {
+    fr: "Vous avez déjà un abonnement Kibo ? Collez ici votre code d'activation.",
+    en: "Already have a Kibo subscription? Paste your activation code here.",
+    sw: "Tayari una usajili wa Kibo? Bandika msimbo wako wa kuwezesha hapa.",
+    ln: "Ozali na bofuti ya Kibo? Tia code na yo awa.",
+    es: "¿Ya tiene una suscripción a Kibo? Pegue aquí su código de activación.",
+    pt: "Já tem uma assinatura do Kibo? Cole aqui o seu código de ativação."
+  };
+
   function infoCode() {
-    if (R.paiement !== 'code') return;
+    if (R.paiement === 'play') return;
+    var T2 = R.paiement === 'les-deux' ? TXT2 : TXT;
     var w = document.getElementById('codeW');
     if (!w || w.querySelector('.boutique-info')) return;
     var l = (html.lang || navigator.language || 'fr').slice(0, 2).toLowerCase();
     var p = document.createElement('p');
     p.className = 'note boutique-info';
-    p.textContent = TXT[l] || TXT.en;
+    p.textContent = T2[l] || T2.en;
     var h = w.querySelector('h3');
     if (h && h.nextSibling) w.insertBefore(p, h.nextSibling); else w.appendChild(p);
   }

@@ -14,8 +14,8 @@ if (!existsSync(join(source, 'index.html'))) {
   console.error(`Application web introuvable : ${source}/index.html`);
   process.exit(1);
 }
-if (!['code', 'play'].includes(reglage.paiement)) {
-  console.error('boutique.json : "paiement" doit valoir "code" ou "play".');
+if (!['code', 'play', 'les-deux'].includes(reglage.paiement)) {
+  console.error('boutique.json : "paiement" doit valoir "code", "play" ou "les-deux".');
   process.exit(1);
 }
 

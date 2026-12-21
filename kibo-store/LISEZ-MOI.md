@@ -9,7 +9,8 @@ Application Android de **Kibo, budget du foyer**, publiée par **APSA (Actions p
 - `boutique/` : réglages propres aux boutiques, ajoutés par `outils/preparer-web.mjs` :
   le paiement APSA (mobile money, WhatsApp, lien de paiement) et le bouton « Installer » sont cachés,
   car Google Play interdit dans l'application tout chemin vers un paiement hors Google Play.
-- `boutique/boutique.json`, champ `paiement` :
+- `boutique/boutique.json`, champ `paiement` (réglé sur `"les-deux"`, choix de Jacques le 20 décembre 2026) :
+  - `"les-deux"` : abonnement vendu dans l'application par Google Play Billing (produit `budget_foyer_mensuel`), et champ pour coller un code d'activation APSA déjà acheté, avec un texte neutre sans lien ni numéro.
   - `"code"` : la version Play ne vend rien ; après les 30 jours d'essai, le client colle un code d'activation APSA acheté hors de l'application. Aucune commission Google.
   - `"play"` : l'abonnement est vendu dans l'application par Google Play Billing (produit `budget_foyer_mensuel`, déjà prévu dans Kibo). Commission Google sur chaque paiement ; en RDC, Google Play n'accepte que les cartes bancaires.
 - Cible Android : API 37 (Google Play exige au moins API 36 depuis le 31 août 2026).
