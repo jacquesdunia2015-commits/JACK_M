@@ -301,9 +301,21 @@ function rendre() {
 window.addEventListener("hashchange", rendre);
 
 /* ---------- Accueil ---------- */
+/* Choix de la version avec une image pour chaque choix (illustrations originales APSA, en SVG, légères et hors ligne) */
+function choixVersion() {
+  const m = S.reglages.mode === "pro" ? "pro" : "patient", vu = !!S.reglages.versionChoisie;
+  const carte = (v, img, titre, texte, alt) => `<button class="choix-version ${vu && m === v ? "actif" : ""}" onclick="App.choisirVersion('${v}')" aria-pressed="${vu && m === v}">
+    <img src="img/${img}.svg" alt="${alt}" width="320" height="220">
+    <b>${titre}</b><span>${texte}</span>${vu && m === v ? `<em>Version choisie</em>` : ""}</button>`;
+  return `<div class="choix-versions">
+    ${carte("patient", "patients", "Je suis un patient", "Pour moi ou ma famille : savoir s'il faut consulter, où et quand.", "Une femme, un homme et un enfant fatigués assis sur un banc devant la salle de consultation")}
+    ${carte("pro", "soignant", "Je suis un soignant", "Médecin, infirmier, dentiste, sage-femme et autres professionnels de santé.", "Un soignant en blouse blanche assis à son bureau, un stéthoscope autour du cou")}
+  </div>`;
+}
 function ecranAccueil() {
   const enCours = S.consultations.find(c => c.statut === "en cours");
   const suivis = S.consultations.filter(c => c.suivi && c.statut === "terminée" && !c.suiviFait && new Date(c.suivi) <= new Date(Date.now() + 86400000));
+  if (!S.reglages.versionChoisie && !S.consultations.length && !S.profils.length) return `<h1>Bienvenue dans Monganga</h1><p>Qui êtes-vous ? Choisissez votre version. Vous pourrez la changer plus tard dans Réglages.</p>${choixVersion()}`;
   return `<h1>${pro() ? "Espace soignant" : "Bonjour"}</h1>
   ${MG_ABO_BANDEAU()}
   <div class="carte ${pro() ? "bleue" : "verte"}">
@@ -1109,8 +1121,7 @@ function ecranReglages() {
   const r = S.reglages;
   return `<h1>Réglages</h1>
   <div class="carte"><h2>Version</h2>
-    <label class="case grande"><input type="radio" name="mode" value="patient" ${r.mode !== "pro" ? "checked" : ""} onchange="App.mode('patient')"> Version patients</label>
-    <label class="case grande"><input type="radio" name="mode" value="pro" ${r.mode === "pro" ? "checked" : ""} onchange="App.mode('pro')"> Version soignants (infirmiers, médecins)</label>
+    ${choixVersion()}
     <p class="petit">La version soignants affiche les traitements et les doses. Elle est réservée aux professionnels de santé.</p></div>
   <div class="carte"><h2>Soignant et structure</h2>
     <label>Nom du soignant</label><input id="r_soignant" value="${esc(r.soignant)}">
@@ -1131,7 +1142,7 @@ function ecranReglages() {
 }
 async function mode(m) {
   if (m === "pro" && !S.reglages.declarePro) {
-    if (!(await demander("La version soignants est réservée aux professionnels de santé (infirmiers, médecins, sages-femmes). Confirmez-vous être un professionnel de santé ?", { ok: "Oui, je suis soignant" }))) return rendre();
+    if (!(await demander("La version soignants est réservée aux professionnels de santé (médecins, infirmiers, dentistes, sages-femmes et autres). Confirmez-vous être un professionnel de santé ?", { ok: "Oui, je suis soignant" }))) return rendre();
     S.reglages.declarePro = true;
   }
   S.reglages.mode = m; sauver(); toast(m === "pro" ? "Version soignants" : "Version patients"); rendre();
@@ -1151,6 +1162,7 @@ async function effacerTout(depuisCode) {
 /* ---------- Actions exposées ---------- */
 window.App = {
   ...window.MG_ABO_ACTIONS,
+  async choisirVersion(v) { await mode(v); if (S.reglages.mode === v) { S.reglages.versionChoisie = true; sauver(); rendre(); } },
   rendre, verrouiller, aller, zone, enregistrerZone, retirerZone, validerDangers, validerCorps, repondre, chrono, validerMesures, photo, retirerPhoto,
   voix, voixParler, voixComprendre, voixRelire, voixConfirmer, picto, dire,
   voixFermer() { if (RECO) { try { RECO.stop(); } catch (e) { } } const m = $("#modaleVoix"); if (m) m.remove(); },
