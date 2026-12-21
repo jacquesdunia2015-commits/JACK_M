@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lisolo · appels et second numéro (APSA)</title>
+<meta name="description" content="Lisolo : appels et messages par internet, gratuits entre utilisateurs, et second numéro. Application créée par APSA (Actions pour la Promotion de la Santé en Afrique).">
+<meta name="theme-color" content="#0c7a4e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--v:#0c7a4e;--v2:#e7f4ee;--b:#122e5a;--r:#b3261e;--o:#b86200;--g:#5b6570;--f:#f5f7f9;--l:#dde3ea}
+*{box-sizing:border-box}html,body{margin:0;background:var(--f);color:#1b2430;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--l);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+header img{height:38px}header .nom{font-weight:700;color:var(--v);font-size:20px;flex:1}header select{font-size:13px;padding:4px;border-radius:8px;border:1px solid var(--l)}
+#partage{display:flex}#partage button{font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--v);background:#fff;color:var(--v);cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:12px 12px 90px}
+h1{font-size:21px;margin:6px 0 12px;color:var(--b)}h2{font-size:17px;margin:0 0 8px;color:var(--b)}
+.carte{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px;margin:0 0 12px}
+.carte.verte{background:var(--v2);border-color:#b7dcc9}.carte.orange{background:#fff4e5;border-color:#f3c98b}.carte.rouge{background:#fdecea;border-color:#f2b8b5}.carte.grise{background:#f0f2f4}
+.petit{font-size:13px;color:var(--g)}.centre{text-align:center}.gros{font-size:28px;font-weight:700;letter-spacing:1px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9cfd5;border-radius:10px;font:inherit;background:#fff}textarea{min-height:80px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:var(--v);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:8px 6px 0 0}
+.btn.second{background:#fff;color:var(--v);border:1px solid var(--v)}.btn.rouge{background:var(--r)}.btn.petit{padding:6px 10px;font-size:13px}.btn.large{width:100%;margin-right:0}
+.btn:disabled{opacity:.5}
+nav.bas{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);display:flex;justify-content:space-around;padding:4px 0 calc(4px + env(safe-area-inset-bottom));z-index:20}
+nav.bas a{flex:1;text-align:center;text-decoration:none;color:var(--g);font-size:12px;padding:4px 0}nav.bas a b{display:block;font-size:22px;line-height:26px}nav.bas a.actif{color:var(--v);font-weight:700}
+.pastille{background:var(--r);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
+.clavier{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:10px auto}
+.clavier button{height:62px;border-radius:999px;border:1px solid var(--l);background:#fff;font-size:24px;cursor:pointer}.clavier button small{display:block;font-size:10px;color:var(--g)}
+.composer{font-size:26px;text-align:center;border:0;border-bottom:2px solid var(--l);border-radius:0;background:transparent;letter-spacing:1px}
+.appeler{display:block;margin:14px auto 0;width:72px;height:72px;border-radius:999px;border:0;background:var(--v);color:#fff;font-size:30px;cursor:pointer}
+.liste .ligne{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f4}.liste .ligne:last-child{border-bottom:0}
+.liste .ligne .txt{flex:1;min-width:0}.liste .ligne .txt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rond{width:40px;height:40px;border-radius:999px;background:var(--v2);color:var(--v);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.icone{border:0;background:none;font-size:22px;cursor:pointer;padding:6px}
+.bulles{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto;padding:4px}
+.bulle{max-width:80%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--l);white-space:pre-wrap;word-wrap:break-word}.bulle.moi{align-self:flex-end;background:var(--v2);border-color:#b7dcc9}.bulle small{display:block;font-size:11px;color:var(--g);margin-top:2px}
+#ecranAppel{position:fixed;inset:0;background:linear-gradient(#0c7a4e,#0a4f35);color:#fff;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#ecranAppel .qui{font-size:28px;font-weight:700}#ecranAppel .num{opacity:.85;margin:4px 0 8px}#ecranAppel .etat{opacity:.9;min-height:24px}
+#ecranAppel .boutons{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap;justify-content:center}#ecranAppel .boutons button{width:70px;height:70px;border-radius:999px;border:0;font-size:28px;cursor:pointer;color:#fff;background:rgba(255,255,255,.2)}
+#ecranAppel .boutons .rouge{background:#d93025}#ecranAppel .boutons .vert{background:#1e9e5a}#ecranAppel .boutons .on{background:#fff;color:#0c7a4e}#ecranAppel .boutons span{display:block;font-size:12px;margin-top:4px}
+#ecranAppel img{height:56px;background:#fff;border-radius:12px;padding:4px;margin-bottom:24px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1b2430;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;max-width:90%;font-size:14px}
+.bientot{color:#8a939c;font-size:13px}.bientot span{white-space:nowrap}
+.tableau{width:100%;border-collapse:collapse;font-size:14px}.tableau td,.tableau th{border-bottom:1px solid #eef1f4;padding:6px 4px;text-align:left}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.onglets a{padding:6px 10px;border-radius:999px;border:1px solid var(--l);text-decoration:none;color:var(--b);font-size:14px;background:#fff}.onglets a.actif{background:var(--v);color:#fff;border-color:var(--v)}
+.accueil-logo{display:block;margin:10px auto;max-width:280px;width:80%}
+.coords{font-size:12px;color:var(--g);text-align:center;margin-top:4px}
+@media print{header,nav.bas{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-apsa.png" alt="APSA">
+  <span class="nom">Lisolo</span>
+  <a href="#guide" id="btnGuide" style="font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--v);color:var(--v);text-decoration:none;white-space:nowrap">📘 Guide</a>
+  <span id="partage"></span>
+  <select id="langue" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option></select>
+</header>
+<main id="vue"><p class="petit centre">Chargement…</p></main>
+<nav class="bas" id="nav" hidden></nav>
+<div id="ecranAppel"></div>
+<audio id="sonDistant" autoplay playsinline></audio>
+<script src="guide-texte.js"></script>
+<script src="textes-en.js"></script>
+<script src="app.js"></script>
+<script src="partage-apsa.js" data-cible="#partage" data-classe="btn-partage"></script>
+</body>
+</html>

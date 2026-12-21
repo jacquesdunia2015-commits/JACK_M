@@ -1,0 +1,17 @@
+{
+  "id": "./lisolo",
+  "name": "Lisolo — appels et second numéro (APSA)",
+  "short_name": "Lisolo",
+  "description": "Appels et messages par internet, gratuits entre utilisateurs, et second numéro. Application créée par APSA (Actions pour la Promotion de la Santé en Afrique).",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0c7a4e",
+  "categories": ["communication", "social"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
