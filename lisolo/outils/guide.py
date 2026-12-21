@@ -104,6 +104,9 @@ TXT = {
    "Need help: More > Help and troubleshooting > WhatsApp APSA +243 999 870 833 · contact@apsasante.com"]),
  ]),
 }
+import json
+with open(os.path.join(OUT, "..", "guide-texte.js"), "w") as f:
+    f.write("/* Lisolo : texte du guide d'utilisation, affiché dans l'application (écran Guide). Généré par outils/guide.py. */\nwindow.LISOLO_GUIDE = " + json.dumps({k: {"sous": v["sous"], "alerte": v["alerte"], "S": v["S"]} for k, v in TXT.items()}, ensure_ascii=False) + ";\n")
 for lang, t in TXT.items():
     d = Document(); s = d.sections[0]; s.left_margin = s.right_margin = Cm(2); s.top_margin = Cm(1.5)
     st = d.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11)

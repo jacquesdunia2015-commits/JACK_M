@@ -1,6 +1,6 @@
 // Service worker de Lisolo : application installable, écrans gardés hors ligne, notifications d'appels et de messages.
-const CACHE = "lisolo-v1";
-const FICHIERS = ["./", "./index.html", "./app.js", "./textes-en.js", "./partage-apsa.js", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./logo-apsa.png", "./logo-embleme.png",
+const CACHE = "lisolo-v2";
+const FICHIERS = ["./", "./index.html", "./app.js", "./textes-en.js", "./guide-texte.js", "./partage-apsa.js", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./logo-apsa.png", "./logo-embleme.png",
   "./guide/Guide-utilisation-Lisolo.pdf", "./guide/Lisolo-User-Guide.pdf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FICHIERS.map(f => c.add(f)))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

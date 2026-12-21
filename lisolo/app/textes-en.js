@@ -1,5 +1,8 @@
 /* Lisolo : textes anglais (traduits par l'IA, à faire relire). Clé = texte français. */
 window.TEXTES_EN = {
+"Télécharger le guide (PDF)": "Download the guide (PDF)",
+"Version Word": "Word version",
+"Le guide n'a pas pu être chargé.": "The guide could not be loaded.",
 "30 jours d'essai gratuit, puis abonnement.": "30-day free trial, then subscription.",
 "8 caractères au moins": "At least 8 characters",
 "APSA active votre abonnement ou vous envoie un code d'activation (LI1…) à coller plus bas.": "APSA activates your subscription or sends you an activation code (LI1…) to paste below.",

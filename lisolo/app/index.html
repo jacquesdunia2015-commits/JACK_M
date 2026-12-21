@@ -56,6 +56,7 @@ nav.bas a{flex:1;text-align:center;text-decoration:none;color:var(--g);font-size
 <header>
   <img src="logo-apsa.png" alt="APSA">
   <span class="nom">Lisolo</span>
+  <a href="#guide" id="btnGuide" style="font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--v);color:var(--v);text-decoration:none;white-space:nowrap">📘 Guide</a>
   <span id="partage"></span>
   <select id="langue" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option></select>
 </header>
@@ -63,6 +64,7 @@ nav.bas a{flex:1;text-align:center;text-decoration:none;color:var(--g);font-size
 <nav class="bas" id="nav" hidden></nav>
 <div id="ecranAppel"></div>
 <audio id="sonDistant" autoplay playsinline></audio>
+<script src="guide-texte.js"></script>
 <script src="textes-en.js"></script>
 <script src="app.js"></script>
 <script src="partage-apsa.js" data-cible="#partage" data-classe="btn-partage"></script>

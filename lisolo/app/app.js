@@ -49,6 +49,7 @@ function params() { return new URLSearchParams(location.hash.split("?")[1] || ""
 async function afficher() {
   document.documentElement.lang = LANGUE; $("#langue").value = LANGUE;
   const v = $("#vue");
+  if ((location.hash.slice(1).split("?")[0]) === "guide") { $("#nav").hidden = !S.moi; if (S.moi) nav(); return ECRANS.guide(v); }
   if (!S.moi) { $("#nav").hidden = true; return ECRANS.accueil(v); }
   $("#nav").hidden = false; nav();
   const h = (location.hash.slice(1).split("?")[0]) || "clavier";
@@ -66,13 +67,25 @@ function bandeauAbo() {
   return `<div class="carte rouge"><b>${T("Votre essai gratuit est terminé.")}</b> ${T("Vous recevez toujours les appels et les messages. Pour appeler et écrire, abonnez-vous.")} <a class="btn petit" href="#abonnement">${T("S'abonner")}</a></div>`;
 }
 
+ECRANS.guide = v => {
+  const G = (window.LISOLO_GUIDE || {})[LANGUE] || (window.LISOLO_GUIDE || {}).fr;
+  const fich = LANGUE === "en" ? "Lisolo-User-Guide" : "Guide-utilisation-Lisolo";
+  v.innerHTML = `<p><a href="${S.moi ? "#plus" : "#connexion"}">← ${S.moi ? T("Plus") : T("Se connecter")}</a></p>
+  <div class="carte centre"><img src="logo-apsa.png" alt="APSA" style="max-width:260px;width:70%">
+   <p class="coords">${LANGUE === "en" ? "Phone and WhatsApp" : "Tél. et WhatsApp"} : ${APSA.tel} · ${APSA.mail}<br>${LANGUE === "en" ? "Websites" : "Sites"} : ${APSA.site} · apsasante.com</p>
+   <h1 style="color:var(--v);font-size:28px;margin:8px 0 2px">Lisolo</h1><p>${e(G ? G.sous : T("Guide d'utilisation"))}</p>
+   ${G ? `<p style="color:var(--r);font-weight:600">${e(G.alerte)}</p>` : ""}
+   <a class="btn" href="guide/${fich}.pdf" target="_blank" rel="noopener">📄 ${T("Télécharger le guide (PDF)")}</a><a class="btn second" href="guide/${fich}.docx" target="_blank" rel="noopener">📝 ${T("Version Word")}</a></div>
+  ${G ? G.S.map(([titre, lignes]) => `<div class="carte"><h2>${e(titre)}</h2>${lignes.map(l => `<p>${e(l)}</p>`).join("")}</div>`).join("") : `<div class="carte">${T("Le guide n'a pas pu être chargé.")}</div>`}`;
+};
+
 ECRANS.accueil = v => {
   const inscr = location.hash === "#inscription";
   v.innerHTML = `<img class="accueil-logo" src="logo-apsa.png" alt="APSA">
   <div class="carte verte"><h1 style="margin-top:0">Lisolo</h1>
    <p>${T("Lisolo (« conversation » en lingala) vous permet d'appeler et d'écrire par internet, gratuitement entre utilisateurs Lisolo, avec votre propre numéro Lisolo à 8 chiffres.")}</p>
    <p class="petit">${T("Bientôt : un second numéro de téléphone (États-Unis, Royaume-Uni…), les SMS et les appels vers tous les téléphones, payés avec votre solde.")}</p>
-   <p class="petit">${T("30 jours d'essai gratuit, puis abonnement.")} <a href="guide/Guide-utilisation-Lisolo.pdf" target="_blank">📘 ${T("Guide d'utilisation")}</a> · <a href="guide/Lisolo-User-Guide.pdf" target="_blank">English guide</a></p></div>
+   <p class="petit">${T("30 jours d'essai gratuit, puis abonnement.")} <a href="#guide">📘 ${T("Guide d'utilisation")}</a></p></div>
   <div class="onglets"><a href="#connexion" class="${inscr ? "" : "actif"}">${T("Se connecter")}</a><a href="#inscription" class="${inscr ? "actif" : ""}">${T("Créer un compte")}</a></div>
   <div class="carte">
    ${inscr ? `<label>${T("Votre nom")}</label><input id="nom" autocomplete="name">` : ""}
@@ -205,7 +218,7 @@ ECRANS.plus = v => {
     ["tarifs", "🌍", "Tarifs des appels"], ["aide", "❓", "Aide et dépannage"]];
   if (S.moi.role === "admin") L.push(["admin", "🛠", "Gestion APSA"]);
   v.innerHTML = `<h1>${T("Plus")}</h1>${bandeauAbo()}<div class="carte liste">${L.map(([k, i, t]) => `<a class="ligne" style="text-decoration:none;color:inherit" href="#${k}"><div class="rond">${i}</div><div class="txt"><b>${T(t)}</b></div><span>›</span></a>`).join("")}
-   <a class="ligne" style="text-decoration:none;color:inherit" href="guide/${LANGUE === "en" ? "Lisolo-User-Guide.pdf" : "Guide-utilisation-Lisolo.pdf"}" target="_blank"><div class="rond">📘</div><div class="txt"><b>${T("Guide d'utilisation")}</b></div><span>›</span></a></div>
+   <a class="ligne" style="text-decoration:none;color:inherit" href="#guide"><div class="rond">📘</div><div class="txt"><b>${T("Guide d'utilisation")}</b></div><span>›</span></a></div>
   <button class="btn second" id="deco">${T("Se déconnecter")}</button>
   <p class="coords"><img src="logo-apsa.png" alt="APSA" style="height:34px"><br>${T("Lisolo est une application d'APSA (Actions pour la Promotion de la Santé en Afrique).")}<br>${APSA.tel} (WhatsApp) · ${APSA.mail} · ${APSA.site}</p>`;
   $("#deco").onclick = ok(async () => { await api("deconnexion", {}); S.moi = null; if (S.ws) S.ws.close(); location.hash = "#connexion"; afficher(); });
