@@ -107,8 +107,8 @@ window.STOCK_ABONNEMENT = {
    ================================================================ */
 if (window.APSA_EDITION === "international") Object.assign(window.STOCK_ABONNEMENT, {
   adresse: "",
-  whatsapp: "250789437134",        // numéro rwandais de Jacques, comme sur les pages Paddle
-  telephone: "+250 789 437 134",
+  whatsapp: "",   // pas de numéro sur l'édition internationale (décision de Jacques, 22 déc. 2026) : contact par e-mail
+  telephone: "",
   mobileMoney: [],
   liensPaiement: [],
   bientot: [],

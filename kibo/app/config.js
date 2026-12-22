@@ -22,8 +22,8 @@ window.KIBO = {
   // ---- APSA : éditeur de Kibo (coordonnées affichées dans l'application et les guides) ----
   apsa: {
     nom: 'APSA, Actions pour la Promotion de la Santé en Afrique',
-    whatsapp: '243999870833',          // assistance et demande de code (format international, chiffres seuls)
-    telephone: '+243 999 870 833',
+    whatsapp: '',   // pas de numéro sur Kibo (application internationale) : contact par e-mail (décision de Jacques, 22 déc. 2026)
+    telephone: '',
     email: 'contact@apsasante.com',
     site: 'https://apsasante.com'
   },
