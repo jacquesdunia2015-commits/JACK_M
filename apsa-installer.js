@@ -3,7 +3,7 @@
  *  - Android, ordinateur (Chrome, Edge, Opera, Samsung Internet…) : la fenêtre d'installation du navigateur s'ouvre directement ;
  *  - iPhone, iPad, Safari sur Mac, Firefox, navigateurs intégrés à WhatsApp ou Facebook : de courtes étapes illustrées s'affichent.
  * Le bouton se cache quand le site est déjà ouvert comme une application installée.
- * Utilisation : <script src="/apsa-installer.js" defer></script>, puis un ou plusieurs emplacements <span data-apsa-installer></span>.
+ * Utilisation : <script src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/f37f2c808883dff80331cad2f18112aaf7f956cc/apsa-installer.js" defer></script>, puis un ou plusieurs emplacements <span data-apsa-installer></span>.
  * Réglages facultatifs sur la balise script :
  *   data-nom : nom affiché (« APSA » par défaut) ;
  *   data-app : adresse de l'application à installer quand elle n'est pas cette page (ex. /app/) : le bouton y mène,
