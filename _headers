@@ -1,3 +1,11 @@
+# En-têtes de sécurité pour tout le site (Cloudflare les ajoute à chaque fichier servi).
+# HSTS : le navigateur n'ouvre plus le site qu'en https. Caméra : seulement pour le scanner de APSA Clinique.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
 /apsa/docs/*
   X-Robots-Tag: noindex
 /apsa/gestion*
