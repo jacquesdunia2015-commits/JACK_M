@@ -391,7 +391,7 @@ function htmlCredit() {
   const wa = ABO.whatsapp ? `<a href="https://wa.me/${esc(String(ABO.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${tel}</a>` : tel;
   const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a>` : "";
   const mail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ABO.email || "") ? ` · <a href="mailto:${esc(ABO.email)}">${esc(ABO.email)}</a>` : "";
-  return `<img class="logoApsa" src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77"><div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${mail}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}`;
+  return `<a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><img class="logoApsa" src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77"></a><div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${mail}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}<div data-qr-apsa></div>`;
 }
 function rendre() {
   { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
@@ -411,7 +411,8 @@ function rendre() {
 const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
-  <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
+  <a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span></a>
+  <div data-qr-apsa></div>
   ${pubAccroche()}
   ${boutonGuideDebutant()}
   ${pubUtilite()}
@@ -424,7 +425,8 @@ VUES.creerCompte = () => `<div class="card connexion">
   <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p>
   ${pubFonctions()}</div>`;
 VUES.connexion = () => `<div class="card connexion">
-  <span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span>
+  <a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span></a>
+  <div data-qr-apsa></div>
   ${pubAccroche()}
   ${boutonGuideDebutant()}
   ${pubUtilite()}

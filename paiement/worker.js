@@ -283,6 +283,23 @@ async function servirInternational(req, env, url) {
   }
   return r;
 }
+/* ---------- Site de l'APSA ----------
+   Depuis le 22 décembre 2026, le site de l'association est à la racine (apsasante.com). L'ancienne adresse /apsa/…
+   sert toujours les mêmes fichiers (sans redirection), pour que les liens déjà envoyés et les copies hors ligne marchent. */
+const APSA = "/apsa";
+async function servirApsa(req, env, url) {
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response("Méthode non permise", { status: 405 });
+  if (url.pathname === APSA) return Response.redirect(url.origin + APSA + "/" + url.search, 301);
+  let chemin = url.pathname.slice(APSA.length);
+  if (chemin === "/index.html") chemin = "/";
+  const r = await env.ASSETS.fetch(new Request(new URL(chemin + url.search, url.origin), req));
+  if (r.status >= 300 && r.status < 400) {
+    const l = r.headers.get("location"), u = l ? new URL(l, url.origin) : null;
+    if (!u || u.origin !== url.origin) return r;
+    const h = new Headers(r.headers); h.set("location", APSA + u.pathname + u.search); return new Response(null, { status: r.status, headers: h });
+  }
+  return r;
+}
 async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
   const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
   if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
@@ -301,7 +318,11 @@ export default {
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
-    if (!m) return url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/") ? servirInternational(req, env, url) : env.ASSETS.fetch(req);
+    if (!m) {
+      if (url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/")) return servirInternational(req, env, url);
+      if (url.pathname === APSA || url.pathname.startsWith(APSA + "/")) return servirApsa(req, env, url);
+      return env.ASSETS.fetch(req);
+    }
     const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
     try {
       if (quoi === "moyens" && req.method === "GET") return rep({ moyens: moyens(env, url.searchParams.get("app")), demandes: true, ...(aPaddle(env) ? { paddle: { token: env.PADDLE_CLIENT_TOKEN, sandbox: env.PADDLE_SANDBOX === "1" } } : {}) });

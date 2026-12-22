@@ -28,7 +28,7 @@ window.KIBO = {
     site: 'https://apsasante.com'
   },
   // Paiement Mobile Money à la main : le client envoie l'argent à un de ces numéros, puis la preuve à APSA sur WhatsApp,
-  // et APSA lui envoie un code d'activation (créé dans /apsa/gestion.html). Laissez numero vide : la ligne n'est pas affichée.
+  // et APSA lui envoie un code d'activation (créé dans /gestion.html). Laissez numero vide : la ligne n'est pas affichée.
   mobileMoney: [
     { titre: 'Airtel Money', numero: '+243 999 870 833', nom: 'APSA' },
     { titre: 'MTN Mobile Money', numero: '', nom: 'APSA' }   // numéro MTN à écrire ici

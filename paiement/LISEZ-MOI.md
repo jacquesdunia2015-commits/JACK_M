@@ -1,6 +1,6 @@
 # Paiement des abonnements de l'APSA
 
-Le site vend les abonnements à l'adresse `/apsa/#abonnement`. Tant qu'aucune clé n'est enregistrée,
+Le site vend les abonnements à l'adresse `/#abonnement` (ancienne adresse `/apsa/#abonnement`). Tant qu'aucune clé n'est enregistrée,
 seul le paiement manuel par Airtel Money est proposé. Chaque moyen s'ouvre tout seul dès que ses clés sont en place.
 
 ## Moyens de paiement
@@ -23,7 +23,7 @@ Ne jamais écrire une clé dans ce dépôt, qui est public.
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Clés Stripe ; adresse des avis : `https://apsasante.com/apsa/api/stripe`, événement `checkout.session.completed` |
 | `PADDLE_API_KEY` | Clé d'API Paddle (Developer tools > Authentication), droits : transactions (lecture et écriture) |
 | `PADDLE_WEBHOOK_SECRET` | Clé secrète de l'avis Paddle (Developer tools > Notifications). Adresse de l'avis : `https://apsasante.com/api/paddle`, événements `transaction.completed` et `transaction.paid` |
-| `JETON_ADMIN` | Un mot de passe long (24 caractères ou plus) pour ouvrir la page de gestion `/apsa/gestion.html` : demandes d'adhésion, demandes de documents et ventes |
+| `JETON_ADMIN` | Un mot de passe long (24 caractères ou plus) pour ouvrir la page de gestion `/gestion.html` (ancienne adresse `/apsa/gestion.html`) : demandes d'adhésion, demandes de documents et ventes |
 
 ### Réglages Paddle qui ne sont pas secrets (type « Text »)
 
