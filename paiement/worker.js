@@ -11,7 +11,7 @@
  * QualiCode (logiciel d'analyse qualitative, servi par GitHub Pages) s'achète sur /qualicode/ : sa clé de licence
  * est au format QC2 de l'application (signée avec le secret QUALICODE_CLE_PRIVEE_JWK, verrouillée sur le code appareil).
  *   GET  …/api/journal         liste des ventes en CSV, pour la comptabilité (mot de passe administrateur)
- *   POST …/api/demande         demande d'adhésion ou de documents envoyée par le site
+ *   POST …/api/demande         demande d'adhésion, de partenariat ou message envoyé par le site (et contact Kibo) ; avis par e-mail à l'APSA
  *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
  *   POST …/api/code            code d'activation créé à la main après un paiement reçu hors du site (mot de passe administrateur)
  *   GET  …/api/docs            liste des documents confidentiels (statuts, ROI, code, organigramme…) (mot de passe administrateur)
@@ -31,6 +31,7 @@ import { DurableObject } from "cloudflare:workers";
 import { routePartage } from "../partage/partage.js";
 export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (APSA Clinique)
 import { courrielEntrant } from "../courriel/accuse.js";
+import { envoyerAvis } from "../courriel/notification.js";   // avis par e-mail pour chaque formulaire reçu
 export { Accuses } from "../courriel/accuse.js";   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
@@ -225,7 +226,8 @@ export class Caisse extends DurableObject {
   }
   demande(d) {                                                                                    // le même identifiant n'est enregistré qu'une fois
     if (this.un("SELECT count(*) n FROM demandes").n >= 20000) return false;
-    this.sql.exec("INSERT OR IGNORE INTO demandes VALUES(?,?,?,?,?,?,?,?)", d.id, new Date().toISOString(), d.type, d.objet, d.nom, d.telephone, d.courriel, d.texte); return true;
+    const c = this.sql.exec("INSERT OR IGNORE INTO demandes VALUES(?,?,?,?,?,?,?,?)", d.id, new Date().toISOString(), d.type, d.objet, d.nom, d.telephone, d.courriel, d.texte);
+    return c.rowsWritten ? "nouveau" : "deja";                                                  // "deja" : la même demande renvoyée (connexion revenue)
   }
   demandes() { return this.sql.exec("SELECT * FROM demandes ORDER BY cree DESC LIMIT 5000").toArray(); }
   effacer(id) { this.sql.exec("DELETE FROM demandes WHERE id=?", id); }
@@ -318,7 +320,7 @@ async function turnstileOk(env, jeton, ip) {                                    
   const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(jeton).slice(0, 2048), remoteip: ip }) });
   return !!(await r.json().catch(() => ({}))).success;
 }
-async function routeAnnuaire(req, env, url, quoi) {
+async function routeAnnuaire(req, env, url, quoi, ctx) {
   const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa")), ip = req.headers.get("cf-connecting-ip") || "local";
   if (!quoi && req.method === "GET")
     return rep({ specialistes: (await caisse.anListe("publie")).map(anPublique), ...(env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? { turnstile: env.TURNSTILE_SITEKEY } : {}) });
@@ -336,6 +338,7 @@ async function routeAnnuaire(req, env, url, quoi) {
     const r = await caisse.anCreer(c.f);
     if (r === "double") return rep({ erreur: "Une inscription existe déjà avec cette adresse e-mail. Pour la modifier, écrivez à contact@apsasante.com." }, 409);
     if (r === "plein") return rep({ erreur: "L’annuaire est complet pour le moment." }, 503);
+    plusTard(ctx, avisAnnuaire(env, caisse, c.f));
     return rep({ recu: true });
   }
   const mc = /^([0-9a-f-]{36})\/contact$/.exec(quoi);
@@ -433,6 +436,32 @@ async function servirApsa(req, env, url) {
   }
   return r;
 }
+/* ---------- Avis par e-mail des formulaires (courriel/notification.js) ---------- */
+const plusTard = (ctx, p) => { if (ctx?.waitUntil) ctx.waitUntil(p); };                          // l'avis part après la réponse au visiteur
+function avisDemande(env, caisse, d) {
+  const quoi = d.type === "adhesion" ? "Nouvelle adhésion"
+    : /^annuaire\s*:/i.test(d.objet) ? "Message pour un spécialiste de l’annuaire"
+    : /^\[kibo\]/i.test(d.objet) ? "Kibo, formulaire de contact" : (d.objet || "Nouveau message");
+  return envoyerAvis(env, caisse, {
+    sujet: `[APSA] ${quoi} – ${d.nom}`,
+    titre: d.type === "adhesion" ? "Nouvelle demande d’adhésion reçue sur le site" : "Nouveau message reçu sur le site",
+    lignes: [["Formulaire", d.type === "adhesion" ? "Adhésion" : "Message"], ["Objet", d.objet], ["Nom", d.nom], ["Téléphone", d.telephone], ["E-mail", d.courriel]],
+    texte: d.texte, repondreA: d.courriel,
+  });
+}
+function avisAnnuaire(env, caisse, f) {
+  const nom = [f.titre, f.prenom, f.postnom, f.nom].filter(Boolean).join(" ");
+  return envoyerAvis(env, caisse, {
+    sujet: `[APSA] Annuaire : nouvelle inscription à valider – ${nom}`,
+    titre: "Nouvelle inscription dans l’annuaire, en attente de votre validation",
+    lignes: [["Nom", nom], ["Pays", f.pays], ["Lieu", [...(f.lieu || []).map(l => l.n), f.ville].filter(Boolean).join(", ")],
+      ["Diplôme", [f.diplome && f.diplome[0].toUpperCase() + f.diplome.slice(1), f.intitule].filter(Boolean).join(", ")], ["Université", [f.universite, f.paysUniv, f.annee || ""].filter(Boolean).join(", ")],
+      ["Fonction", [f.fonction, f.institution].filter(Boolean).join(", ")], ["Domaines", f.domaines], ["Langues", f.langues], ["Page professionnelle", f.profil],
+      ["E-mail", f.courriel], ["Téléphone", f.telephone], ["Coordonnées publiques", f.afficherContacts ? "Oui" : "Non"]],
+    repondreA: f.courriel,
+    piedDePage: `Pour la publier ou la refuser : https://apsasante.com/gestion.html, rubrique Annuaire.`,
+  });
+}
 async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
   const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
   if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
@@ -442,7 +471,7 @@ async function refus(env, caisse, req) {                                        
 }
 export default {
   email: courrielEntrant,
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const partage = await routePartage(req, env); if (partage) return partage;
     const url = new URL(req.url);
     /* L'ancienne adresse …workers.dev reste ouverte (les données des applications déjà installées y sont gardées),
@@ -452,7 +481,7 @@ export default {
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact)?|gestion))?\/?$/.exec(url.pathname);
-    if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || ""); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
+    if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || "", ctx); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
     if (!m) {
       if (url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/")) return servirInternational(req, env, url);
@@ -532,9 +561,13 @@ export default {
         const t = await req.text(); if (t.length > 20000) return rep({ erreur: "Demande trop longue." }, 413);
         let b; try { b = JSON.parse(t); } catch { return rep({ erreur: "Demande non valide." }, 400); }
         const d = { id: String(b?.id ?? ""), type: b?.type === "adhesion" ? "adhesion" : "message", objet: propre(b?.objet, 120), nom: propre(b?.nom, 160), telephone: propre(b?.telephone, 40), courriel: propre(b?.courriel, 140), texte: String(b?.texte ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").slice(0, 8000).trim() };
+        if (b?.site) return rep({ recu: true });                                                   // champ piège rempli : un robot (rien n'est gardé)
+        if (b?.t0 && Date.now() - Number(b.t0) < 3000) return rep({ recu: true });                  // formulaire envoyé en moins de 3 secondes : un robot
         if (!/^[0-9a-f-]{36}$/.test(d.id) || !d.nom || !(d.telephone || d.courriel) || !d.texte) return rep({ erreur: "Il manque des informations." }, 400);
         if (await caisse.trop("dem:" + (req.headers.get("cf-connecting-ip") || "local"), 10, 10)) return rep({ erreur: "Trop de demandes. Réessayez dans dix minutes." }, 429);
-        return (await caisse.demande(d)) ? rep({ recu: true }) : rep({ erreur: "Le registre est plein." }, 503);
+        const r = await caisse.demande(d); if (!r) return rep({ erreur: "Le registre est plein." }, 503);
+        if (r === "nouveau") plusTard(ctx, avisDemande(env, caisse, d));                             // un seul avis par demande
+        return rep({ recu: true });
       }
       if (quoi === "demandes") {
         const non = await refus(env, caisse, req); if (non) return non;

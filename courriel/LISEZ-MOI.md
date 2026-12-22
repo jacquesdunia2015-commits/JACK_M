@@ -16,3 +16,23 @@ Pas d'accusé (le message est quand même transféré) pour les réponses automa
 Pour revenir en arrière : remettre l'action de la règle sur « Envoyer à une adresse e-mail » (l'adresse Gmail).
 
 Le texte de l'accusé est dans `accuse.js` (constantes `TEXTE` et `HTML`).
+
+## Avis par e-mail des formulaires du site (`notification.js`)
+
+Chaque formulaire envoyé sur le site arrive aussi par e-mail dans la boîte de l'APSA (les mêmes adresses que `ADRESSE_RECEPTION`), en plus d'être gardé dans `/gestion.html` :
+
+| Formulaire | Où | Objet de l'e-mail |
+|---|---|---|
+| Demande d'adhésion | apsasante.com, rubrique Adhérer | `[APSA] Nouvelle adhésion – Nom` |
+| Partenariat, demande de documents, message | apsasante.com, rubrique Écrire | `[APSA] <objet choisi> – Nom` |
+| Message pour un spécialiste | /annuaire/ | `[APSA] Message pour un spécialiste de l'annuaire – Nom` |
+| Inscription dans l'annuaire | /annuaire/ | `[APSA] Annuaire : nouvelle inscription à valider – Nom` |
+| Contact | /kibo/ | `[APSA] Kibo, formulaire de contact – Nom` |
+
+- Envoyé par Cloudflare (liaison `send_email` nommée `NOTIFICATION` dans `wrangler.jsonc`), depuis `formulaires@apsasante.com`. Cloudflare n'envoie qu'aux adresses « Vérifiées » dans Email Routing > Adresses de destination.
+- « Répondre » dans la messagerie écrit directement à la personne (en-tête Reply-To), quand elle a donné son e-mail.
+- Un seul avis par demande (une demande renvoyée au retour de la connexion n'en refait pas), au plus 120 avis par heure.
+- Anti-robots : champ piège caché et délai minimum de 3 secondes (adhésion, partenariat, Kibo, annuaire), limite de 10 demandes par connexion et par 10 minutes.
+- Si l'avis échoue (secret absent, adresse non vérifiée), la demande est quand même gardée dans `/gestion.html`.
+
+Rien de plus à régler que pour l'accusé de réception : le secret `ADRESSE_RECEPTION` sert aux deux.

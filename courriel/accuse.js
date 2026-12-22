@@ -118,14 +118,14 @@ Site web / Website : ${lienSite}<br>E-mail : ${lienMail}</p>
 </div></body></html>`;
 
 /* ---------- Construction du message MIME (sans bibliothèque externe) ---------- */
-function base64Utf8(texte) {
+export function base64Utf8(texte) {
   const octets = new TextEncoder().encode(texte);
   let binaire = ""; for (let i = 0; i < octets.length; i += 0x8000) binaire += String.fromCharCode(...octets.subarray(i, i + 0x8000));
   return btoa(binaire);
 }
-const plier = b64 => b64.replace(/.{1,76}/g, "$&\r\n");
-const motEncode = t => /^[\x20-\x7e]*$/.test(t) ? t : `=?UTF-8?B?${base64Utf8(t)}?=`;
-const sansSautDeLigne = t => String(t || "").replace(/[\r\n]+\s*/g, " ").trim();
+export const plier = b64 => b64.replace(/.{1,76}/g, "$&\r\n");
+export const motEncode = t => /^[\x20-\x7e]*$/.test(t) ? t : `=?UTF-8?B?${base64Utf8(t)}?=`;
+export const sansSautDeLigne = t => String(t || "").replace(/[\r\n]+\s*/g, " ").trim();
 
 export function construireAccuse({ expediteur, messageId, sujet, maintenant = new Date(), id = crypto.randomUUID() }) {
   const s = sansSautDeLigne(sujet).slice(0, 300);
