@@ -272,10 +272,24 @@
       .then(function (j) { return j.t || {}; }).catch(function (e) { delete CACHE[l]; throw e; }));
   }
 
+  /* Dictionnaires en plus, pour une page ou une rubrique qui a ses propres textes (ex. l'annuaire) :
+     un élément porte data-i18n-sup="/annuaire/langues/" et le programme lit aussi /annuaire/langues/<langue>.json.
+     Le dictionnaire principal reste prioritaire ; un dictionnaire en plus manquant ne bloque rien. */
+  var CSUP = {};
+  function chargerSup(l) {
+    if (l === "fr") return Promise.resolve({});
+    var L = []; D.querySelectorAll("[data-i18n-sup]").forEach(function (e) { var u = e.getAttribute("data-i18n-sup"); if (/^\/[\w\/-]+\/$/.test(u) && L.indexOf(u) < 0) L.push(u); });
+    return Promise.all(L.map(function (u) {
+      var k = u + l; if (!CSUP[k]) CSUP[k] = fetch(u + l + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return j.t || {}; }).catch(function () { delete CSUP[k]; return {}; });
+      return CSUP[k];
+    })).then(function (r) { var o = {}; r.forEach(function (t) { for (var h in t) o[h] = t[h]; }); return o; });
+  }
+
   function choisir(l, garder) {
     if (!INFO[l]) l = "fr";
     if (garder) try { localStorage.setItem(CLE, l); } catch (e) { }
-    return Promise.all([charger(l), l === "fr" ? null : chargerModeles()]).then(function (r) { var d = r[0];
+    return Promise.all([charger(l), l === "fr" ? null : chargerModeles(), chargerSup(l)]).then(function (r) { var d = r[0], sup = r[2];
+      if (sup && Object.keys(sup).length) { var m = {}, h; for (h in sup) m[h] = sup[h]; for (h in d) m[h] = d[h]; d = m; }
       DICO = d; langue = l;
       H.lang = l === "nl" ? "nl-BE" : l; H.dir = l === "ar" ? "rtl" : "ltr";
       traduire();

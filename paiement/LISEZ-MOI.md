@@ -25,6 +25,7 @@ Ne jamais écrire une clé dans ce dépôt, qui est public.
 | `PADDLE_WEBHOOK_SECRET` | Clé secrète de l'avis Paddle (Developer tools > Notifications). Adresse de l'avis : `https://apsasante.com/api/paddle`, événements `transaction.completed` et `transaction.paid` |
 | `QUALICODE_CLE_PRIVEE_JWK` | Le contenu du fichier `CLE-PRIVEE-VENDEUR-QUALICODE.json` créé dans la page vendeur de QualiCode (`tools/vendeur.html` du dépôt, branche main). Signe les clés de licence QualiCode (format QC2). C'est une clé différente de `CLE_PRIVEE_JWK` |
 | `JETON_ADMIN` | Un mot de passe long (24 caractères ou plus) pour ouvrir la page de gestion `/gestion.html` (ancienne adresse `/apsa/gestion.html`) : demandes d'adhésion, demandes de documents et ventes |
+| `TURNSTILE_SECRET` | Facultatif. Clé secrète Cloudflare Turnstile (anti-robot du formulaire de l'annuaire). Avec `TURNSTILE_SITEKEY` (type « Text », clé publique du même widget) |
 
 ### Réglages Paddle qui ne sont pas secrets (type « Text »)
 
