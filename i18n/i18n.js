@@ -124,7 +124,7 @@
       for (var i = 0; i < MODS.length; i++) {
         var mm = MODS[i][0].exec(cle);
         if (!mm) continue;
-        var tm = DICO[MODS[i][1]];
+        var tm = DICO[MODS[i][1]]; if (tm == null && VIRG.indexOf(MODS[i][2]) >= 0) tm = MODS[i][2];
         if (tm == null) continue;
         return tm.replace(/\{(\d+)\}/g, function (x, j) { var v = mm[+j + 1]; if (v == null) return x; var tv = /[A-Za-zÀ-ÿ]/.test(v) ? DICO[emp(norm(v))] : null; return tv != null ? tv : v; });
       }
@@ -132,13 +132,15 @@
     return null;
   }
   var MODS = null;
+  var VIRG = ["{0}, {1}", "{0}, {1}, {2}", "{0}, {1}, {2}, {3}"];   /* « province, République démocratique du Congo » : chaque morceau traduit à part */
   function modeles(liste) {                   /* liste des phrases françaises à trous, depuis /i18n/modeles.json */
     MODS = [];
+    liste = (liste || []).concat(VIRG);
     (liste || []).forEach(function (m) {
       if (!/\{\d+\}/.test(m)) return;
       var parts = m.split(/\{\d+\}/), re = "^";
       parts.forEach(function (p, i) { re += p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (i < parts.length - 1 ? "(.+?)" : ""); });
-      try { MODS.push([new RegExp(re + "$"), emp(m)]); } catch (e) { }
+      try { MODS.push([new RegExp(re + "$"), emp(m), m]); } catch (e) { }
     });
     MODS.sort(function (a, b) { return b[0].source.length - a[0].source.length; });
   }
