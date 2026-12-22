@@ -10,7 +10,7 @@
 <!-- Empreinte de la version publiée. Remplacée automatiquement au déploiement
      par le commit et la date : c'est ce qui permet de savoir, en ouvrant le
      site, si l'on voit bien la dernière version et non une page en cache. -->
-<meta name="qc-version" content="6a5a1ad · fichier unique · 22/12/2026">
+<meta name="qc-version" content="3d19757 · fichier unique · 22/12/2026">
 <meta name="qc-org-nom" content="APSA">
 <meta name="qc-org-drapeau" content="cd"><!-- cd = RD Congo, rw = Rwanda, bj = Bénin, vide = aucun -->
 <!-- Logo officiel de l'organisation : déposez le fichier dans
@@ -1667,6 +1667,8 @@ const translations = {
     lic_device_copied: "Code appareil copié.",
     lic_wrong_device: "Cette clé a été délivrée pour un AUTRE appareil. Envoyez au vendeur le code affiché ci-dessus pour obtenir la vôtre.",
     lic_invalid: "Clé invalide. Vérifiez la copie (la clé commence par QC2.).",
+    pay_boutique_title: "Licence déjà achetée",
+    pay_boutique: "Les licences QualiCode sont vendues par APSA, hors de cette application. Si vous en avez une, collez la clé ci-dessus.",
     pay_online: "Carte, PayPal, Apple Pay ou Google Pay (Paddle)",
     pay_online_link: "Acheter en ligne : la clé arrive tout de suite",
     lic_old_key: "Cette clé est d'un ancien modèle qui n'est plus accepté. Écrivez au vendeur : il vous envoie gratuitement une nouvelle clé.",
@@ -1994,6 +1996,8 @@ const translations = {
     lic_device_copied: "Device code copied.",
     lic_wrong_device: "This key was issued for ANOTHER device. Send the vendor the code shown above to get yours.",
     lic_invalid: "Invalid key. Check the copy (keys start with QC2.).",
+    pay_boutique_title: "Licence already purchased",
+    pay_boutique: "QualiCode licences are sold by APSA, outside this app. If you have one, paste the key above.",
     pay_online: "Card, PayPal, Apple Pay or Google Pay (Paddle)",
     pay_online_link: "Buy online: your key arrives right away",
     lic_old_key: "This key uses an old format that is no longer accepted. Write to the vendor: they will send you a new key free of charge.",
@@ -3335,8 +3339,19 @@ function buildPricingHtml() {
   return h;
 }
 
+/**
+ * Version boutiques (Google Play…) : window.QC_BOUTIQUE est posé par qualicode-store/boutique/boutique.js.
+ * Google Play interdit dans l'application tout prix, lien ou numéro menant à un paiement hors de Google Play :
+ * on n'affiche alors qu'un texte neutre, et le champ de la clé reste utilisable.
+ */
+const enBoutique = () => !!(typeof window !== "undefined" && window.QC_BOUTIQUE);
+
+/** Titre de la partie « achat » de la fenêtre Abonnement. */
+function titreAchat() { return t(enBoutique() ? "pay_boutique_title" : "lic_buy_title"); }
+
 /** Liste HTML des canaux de paiement configurés + marche à suivre. */
 function buildPaymentsHtml({ appareil = "", enLigne = false } = {}) {
+  if (enBoutique()) return `<p class="hint">${t("pay_boutique")}</p>`;
   const c = PAY_CONFIG;
   const li = [];
   if (enLigne && c.achatEnLigne) {
@@ -3366,7 +3381,7 @@ function buildPaymentsHtml({ appareil = "", enLigne = false } = {}) {
     ${channels}`;
 }
 
-return { buildPricingHtml, buildPaymentsHtml, PRICING, PAY_CONFIG };
+return { buildPricingHtml, titreAchat, buildPaymentsHtml, PRICING, PAY_CONFIG, enBoutique };
 })();
 
 __QC["license"] = (function () {
@@ -3395,7 +3410,7 @@ __QC["license"] = (function () {
 // une reçoit une nouvelle clé QC2 du vendeur.
 
 const { t } = __QC["i18n"];
-const { buildPaymentsHtml } = __QC["payments"];
+const { buildPaymentsHtml, titreAchat } = __QC["payments"];
 
 /**
  * CLÉS PUBLIQUES DU VENDEUR (format JWK, courbe P-256).
@@ -3670,7 +3685,7 @@ async function licenseGate(onExport) {
           <button type="submit" class="btn primary">${t("lic_activate")}</button>
         </form>
         <p class="lock-msg" hidden></p>
-        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
+        <details class="lic-pay"><summary>${titreAchat()}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
         <button type="button" class="btn lic-export">📦 ${t("lic_export_btn")}</button>
       </div>`;
     document.body.appendChild(el);
@@ -6867,6 +6882,7 @@ function snooze() {
  */
 function initInstallBanner(onInstall) {
   const build = () => {
+    if (window.QC_BOUTIQUE) return; // application Android des boutiques : déjà installée
     if (isInstalled() || snoozed() || document.getElementById("installBanner")) return;
     if (!installPrompt && !isIosSafari()) return; // rien à proposer (Firefox, Safari macOS…)
     const el = document.createElement("div");
@@ -7115,7 +7131,7 @@ const { isEncryptedEnvelope, encryptProjectJson, decryptProjectEnvelope } = __QC
 const { hasAppLock, setAppLock, removeAppLock, verifyAppLock, applockGate, showLockScreen } = __QC["applock"];
 const { licenseStatus, licenseGate, activateKey, licenseBadge, PLAN_LABELS, deviceCode,
   accesLibreActif, joursAccesLibre, finAccesLibreTexte } = __QC["license"];
-const { buildPaymentsHtml } = __QC["payments"];
+const { buildPaymentsHtml, titreAchat } = __QC["payments"];
 const { downloadGuidePdf, downloadManuelPdf } = __QC["helpdocs"];
 const { initMobile, isMobileLayout, focusTextPanel, showMobilePanel, registerServiceWorker,
          promptInstall, isInstalled, isIosSafari, canInstallNatively,
@@ -10425,7 +10441,7 @@ async function openLicenseModal() {
         <input type="text" id="licKey" placeholder="QC2.…" spellcheck="false"></div>
       <p class="lock-msg" id="licMsg" hidden></p>
       <hr>
-      <h3>${esc(t("lic_buy_title"))}</h3>
+      <h3>${esc(titreAchat())}</h3>
       ${st.state === "libre" ? `<p class="hint">${esc(t("lic_free_no_pay"))}</p>` : ""}
       ${buildPaymentsHtml({ appareil: deviceCode(), enLigne: st.state !== "libre" })}`,
     footer: [

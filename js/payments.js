@@ -76,8 +76,19 @@ export function buildPricingHtml() {
   return h;
 }
 
+/**
+ * Version boutiques (Google Play…) : window.QC_BOUTIQUE est posé par qualicode-store/boutique/boutique.js.
+ * Google Play interdit dans l'application tout prix, lien ou numéro menant à un paiement hors de Google Play :
+ * on n'affiche alors qu'un texte neutre, et le champ de la clé reste utilisable.
+ */
+export const enBoutique = () => !!(typeof window !== "undefined" && window.QC_BOUTIQUE);
+
+/** Titre de la partie « achat » de la fenêtre Abonnement. */
+export function titreAchat() { return t(enBoutique() ? "pay_boutique_title" : "lic_buy_title"); }
+
 /** Liste HTML des canaux de paiement configurés + marche à suivre. */
 export function buildPaymentsHtml({ appareil = "", enLigne = false } = {}) {
+  if (enBoutique()) return `<p class="hint">${t("pay_boutique")}</p>`;
   const c = PAY_CONFIG;
   const li = [];
   if (enLigne && c.achatEnLigne) {

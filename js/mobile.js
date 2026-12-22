@@ -273,6 +273,7 @@ function snooze() {
  */
 export function initInstallBanner(onInstall) {
   const build = () => {
+    if (window.QC_BOUTIQUE) return; // application Android des boutiques : déjà installée
     if (isInstalled() || snoozed() || document.getElementById("installBanner")) return;
     if (!installPrompt && !isIosSafari()) return; // rien à proposer (Firefox, Safari macOS…)
     const el = document.createElement("div");

@@ -41,7 +41,7 @@ import { isEncryptedEnvelope, encryptProjectJson, decryptProjectEnvelope } from 
 import { hasAppLock, setAppLock, removeAppLock, verifyAppLock, applockGate, showLockScreen } from "./applock.js";
 import { licenseStatus, licenseGate, activateKey, licenseBadge, PLAN_LABELS, deviceCode,
   accesLibreActif, joursAccesLibre, finAccesLibreTexte } from "./license.js";
-import { buildPaymentsHtml } from "./payments.js";
+import { buildPaymentsHtml, titreAchat } from "./payments.js";
 import { downloadGuidePdf, downloadManuelPdf } from "./helpdocs.js";
 import { initMobile, isMobileLayout, focusTextPanel, showMobilePanel, registerServiceWorker,
          promptInstall, isInstalled, isIosSafari, canInstallNatively,
@@ -3351,7 +3351,7 @@ async function openLicenseModal() {
         <input type="text" id="licKey" placeholder="QC2.…" spellcheck="false"></div>
       <p class="lock-msg" id="licMsg" hidden></p>
       <hr>
-      <h3>${esc(t("lic_buy_title"))}</h3>
+      <h3>${esc(titreAchat())}</h3>
       ${st.state === "libre" ? `<p class="hint">${esc(t("lic_free_no_pay"))}</p>` : ""}
       ${buildPaymentsHtml({ appareil: deviceCode(), enLigne: st.state !== "libre" })}`,
     footer: [
