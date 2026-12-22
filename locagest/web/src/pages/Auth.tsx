@@ -13,6 +13,7 @@ function Shell({ title, children }: { title: string; children: ReactNode }) {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 to-slate-100 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-6 flex flex-col items-center text-center">
+          <img src="/apsa-logo.svg" alt="APSA, Actions pour la Promotion de la Santé en Afrique" className="mb-4 w-52 rounded-lg bg-white px-2 py-1" />
           <img src="/favicon.svg" alt="" className="h-14 w-14" />
           <h1 className="mt-3 text-2xl font-semibold text-slate-900">LocaGest</h1>
           <p className="text-sm text-slate-500">{t('auth.tagline')}</p>
