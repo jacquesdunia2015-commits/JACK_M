@@ -36,5 +36,10 @@ writeFileSync(join(www, 'boutique-reglage.js'),
 
 const p = join(www, 'index.html');
 const ajout = '<link rel="stylesheet" href="boutique.css"><script src="boutique-reglage.js"></script><script src="boutique.js"></script>';
-writeFileSync(p, readFileSync(p, 'utf8').replace(/<head[^>]*>/i, m => m + ajout));
+// Version Google Play pour le monde entier : pas de drapeau RDC par défaut (chacun peut choisir le sien dans l'application).
+const html = readFileSync(p, 'utf8')
+  .replace(/(<meta name="qc-org-drapeau" content=")[^"]*(")/, '$1$2')
+  .replace(/<head[^>]*>/i, m => m + ajout);
+if (/<meta name="qc-org-drapeau" content="[^"]+"/.test(html)) throw new Error('Le drapeau par défaut est resté dans www/index.html');
+writeFileSync(p, html);
 console.log(`www/ prêt depuis ${source} : mode de paiement « ${reglage.paiement} ».`);
