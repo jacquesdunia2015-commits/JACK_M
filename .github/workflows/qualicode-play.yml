@@ -1,0 +1,78 @@
+# Fabrique l'application Android de QualiCode pour Google Play (dossier qualicode-store/).
+# Le contenu de l'application est l'application web QualiCode de ce dépôt (racine), complétée par
+# qualicode-store/boutique (règles des boutiques : rien n'est vendu dans l'application).
+#
+# Résultats (onglet Actions > ce workflow > Artifacts) :
+#   QualiCode-play-aab : fichier .aab à envoyer dans Google Play Console
+#                        (signé si les 4 secrets QC_* existent, sinon non signé : refusé par Google Play)
+#   QualiCode-test-apk : fichier .apk à installer directement sur un téléphone pour essayer
+#
+# Secrets à créer une fois (Settings > Secrets and variables > Actions) : voir le guide de publication.
+name: QualiCode – Google Play (AAB)
+
+on:
+  push:
+    branches: [main, claude/qualicode-play]
+    paths: ['qualicode-store/**', '.github/workflows/qualicode-play.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: qualicode-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Dépendances
+        run: npm ci
+      - name: Version (boutique.json)
+        run: echo "QC_VERSION_NAME=$(node -p "require('./boutique/boutique.json').version")" >> "$GITHUB_ENV"
+      - name: Copie de l'application web dans le projet Android
+        run: |
+          node outils/preparer-web.mjs "$GITHUB_WORKSPACE"
+          npx cap sync android
+      - name: Clé de signature (si les secrets existent)
+        env:
+          KS: ${{ secrets.QC_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/qualicode-envoi.jks"
+            echo "QC_KEYSTORE_FILE=$RUNNER_TEMP/qualicode-envoi.jks" >> "$GITHUB_ENV"
+            echo "Clé trouvée : le fichier .aab sera signé."
+          else
+            echo "::warning::Pas de secret QC_KEYSTORE_BASE64 : le fichier .aab n'est pas signé (Google Play le refusera)."
+          fi
+      - name: Compilation
+        working-directory: qualicode-store/android
+        env:
+          QC_VERSION_CODE: ${{ github.run_number }}
+          QC_KEYSTORE_PASSWORD: ${{ secrets.QC_KEYSTORE_PASSWORD }}
+          QC_KEY_ALIAS: ${{ secrets.QC_KEY_ALIAS }}
+          QC_KEY_PASSWORD: ${{ secrets.QC_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/sortie"
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/sortie/QualiCode-${QC_VERSION_NAME}-${QC_VERSION_CODE}.aab"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/sortie/QualiCode-test-${QC_VERSION_CODE}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QualiCode-play-aab
+          path: sortie/*.aab
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QualiCode-test-apk
+          path: sortie/*.apk
+          retention-days: 30

@@ -22,7 +22,7 @@
 // une reçoit une nouvelle clé QC2 du vendeur.
 
 import { t } from "./i18n.js";
-import { buildPaymentsHtml } from "./payments.js";
+import { buildPaymentsHtml, titreAchat } from "./payments.js";
 
 /**
  * CLÉS PUBLIQUES DU VENDEUR (format JWK, courbe P-256).
@@ -297,7 +297,7 @@ export async function licenseGate(onExport) {
           <button type="submit" class="btn primary">${t("lic_activate")}</button>
         </form>
         <p class="lock-msg" hidden></p>
-        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
+        <details class="lic-pay"><summary>${titreAchat()}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
         <button type="button" class="btn lic-export">📦 ${t("lic_export_btn")}</button>
       </div>`;
     document.body.appendChild(el);
