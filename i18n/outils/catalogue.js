@@ -167,6 +167,7 @@ const NOMS = (() => {
 function carteLibelles(emp) {
   const a = JSON.parse(fs.readFileSync(path.join(RACINE, "carte/AFR.json"), "utf8"));
   for (const t of a.ty) ajoute(t, "carte", emp);
+  ajoute("{0} villes et villages repérés", "carte", emp); ajoute("{0} localité repérée", "carte", emp);
   for (const v of Object.values(a.i)) for (const l of v[2] || []) { ajoute(l[0], "carte", emp); ajoute(l[1], "carte", emp); ajoute("{0} " + l[0], "carte", emp); ajoute("{0} " + l[1], "carte", emp); }
 }
 /* textes utilisés par /i18n/i18n.js lui-même, hors de la page */
