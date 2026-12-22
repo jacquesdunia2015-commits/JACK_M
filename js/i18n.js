@@ -20,6 +20,13 @@ export const LANGS = [
 
 export const translations = {
   fr: {
+    start_here: "Commencer ici", start_title: "Commencer ici : les 3 premières étapes",
+    start_s1_t: "1. Importez un entretien.", start_s1: "Onglet « Importer » : fichier Word, PDF, texte, audio ou vidéo, discussion WhatsApp.",
+    start_s2_t: "2. Codez.", start_s2: "Ouvrez le document, sélectionnez un passage, puis choisissez ou créez un code.",
+    start_s3_t: "3. Retrouvez et analysez.", start_s3: "Activez vos codes (✅) : les extraits apparaissent dans « Segments ». Puis Analyse, Visualisation et Rapports.",
+    start_sample: "Pour découvrir sans vos données, ouvrez le projet exemple : une étude déjà codée.",
+    start_apsa: "QualiCode est une application de l'APSA. Toutes ses applications :",
+    start_go: "Importer mon premier entretien", start_demo: "Ouvrir le projet exemple",
     tab_home: "Accueil", tab_import: "Importer", tab_codes: "Codes", tab_memos: "Mémos",
     tab_variables: "Variables", tab_analysis: "Analyse", tab_visual: "Visualisation", tab_reports: "Rapports",
     my_projects: "Mes projets", my_projects_title: "Mes projets (sur cet ordinateur)",
@@ -349,6 +356,13 @@ export const translations = {
     close: "Fermer",
   },
   en: {
+    start_here: "Start here", start_title: "Start here: the first 3 steps",
+    start_s1_t: "1. Import an interview.", start_s1: "“Import” tab: Word, PDF, text, audio or video file, WhatsApp chat.",
+    start_s2_t: "2. Code.", start_s2: "Open the document, select a passage, then choose or create a code.",
+    start_s3_t: "3. Retrieve and analyse.", start_s3: "Activate your codes (✅): the segments appear under “Segments”. Then Analysis, Visualisation and Reports.",
+    start_sample: "To explore without your own data, open the sample project: a study already coded.",
+    start_apsa: "QualiCode is an APSA app. All APSA apps:",
+    start_go: "Import my first interview", start_demo: "Open the sample project",
     tab_home: "Home", tab_import: "Import", tab_codes: "Codes", tab_memos: "Memos",
     tab_variables: "Variables", tab_analysis: "Analysis", tab_visual: "Visualization", tab_reports: "Reports",
     my_projects: "My projects", my_projects_title: "My projects (on this computer)",

@@ -18,6 +18,7 @@ import {
 } from "./analysis.js";
 import { exportProject, exportSegmentsCsv, exportCodeSystem, exportMatrixCsv, exportReportDocx, openPrintableReport, downloadBlob } from "./export.js";
 import { buildSampleProject } from "./sample.js";
+import { commencerIciHtml } from "./apsa.js";
 import { extractDocxText } from "./docx.js";
 import { extractPdfText } from "./pdf.js";
 import { buildRefiQdpx, importRefiQdpx } from "./refi.js";
@@ -303,6 +304,22 @@ function bindRibbon() {
     state.ui.theme = state.ui.theme === "dark" ? "light" : "dark";
     document.body.classList.toggle("dark", state.ui.theme === "dark");
     savePrefs();
+  };
+
+  // --- Commencer ici (toujours visible en haut) ---
+  $("#btnStartHere").onclick = () => {
+    openModal({
+      title: t("start_title"),
+      bodyHtml: commencerIciHtml(t, esc),
+      footer: [
+        { label: t("start_demo"), onClick: (o, close) => { close(); $("#btnSampleProject").click(); } },
+        { label: t("start_go"), primary: true, onClick: (o, close) => {
+          close();
+          document.querySelector('#ribbonTabs [data-tab="import"]').click();
+          $("#btnImportFiles").click();
+        } },
+      ],
+    });
   };
 
   // --- Accueil ---

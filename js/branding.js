@@ -177,6 +177,25 @@ export function appliquerLogoEntete() {
   poserImage(marque, "orgLogo", "org-logo" + (vrai ? "" : " is-badge"), srcLogo,
     nom || "Organisation");
 
+  // Le logo par défaut (celui de l'organisation annoncée dans index.html, l'APSA)
+  // renvoie vers son site. Un logo choisi par l'utilisateur ne renvoie nulle part.
+  const logoEl = document.getElementById("orgLogo");
+  const site = meta("qc-org-site");
+  if (logoEl) {
+    const lien = !!(site && /^https:\/\//.test(site) && nom && nom === meta("qc-org-nom"));
+    logoEl.classList.toggle("is-link", lien);
+    if (lien) {
+      logoEl.title = nom + " · " + site.replace(/^https:\/\//, "").replace(/\/$/, "");
+      logoEl.setAttribute("role", "link");
+      logoEl.tabIndex = 0;
+      logoEl.onclick = () => window.open(site, "_blank", "noopener");
+      logoEl.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoEl.onclick(); } };
+    } else {
+      logoEl.removeAttribute("role"); logoEl.removeAttribute("tabindex");
+      logoEl.onclick = null; logoEl.onkeydown = null;
+    }
+  }
+
   // Drapeau national, toujours en dernier
   const dr = sourceDrapeau();
   poserImage(marque, "orgFlag", "org-flag", dr.src, dr.nom);
@@ -221,6 +240,21 @@ export function enteteRapportHtml() {
 const meta = nom => document.querySelector(`meta[name="${nom}"]`)?.content || "";
 
 /**
+ * Version internationale : les appareils qui avaient reçu automatiquement le
+ * drapeau de la RDC (ancien réglage par défaut, avec l'APSA) le perdent une
+ * seule fois. Un drapeau choisi ensuite par l'utilisateur reste en place.
+ */
+function retirerDrapeauRdcParDefaut() {
+  try {
+    if (meta("qc-org-drapeau") || localStorage.getItem("qualicode.orgFlagIntl")) return;
+    localStorage.setItem("qualicode.orgFlagIntl", "1");
+    if (localStorage.getItem(CLE_DRAPEAU) === "cd" && localStorage.getItem(CLE_NOM) === (meta("qc-org-nom") || "APSA")) {
+      localStorage.removeItem(CLE_DRAPEAU);
+    }
+  } catch { /* ignore */ }
+}
+
+/**
  * Au tout premier lancement sur un appareil, adopte le co-marquage livré avec
  * l'application : nom de l'organisation, drapeau, et fichier de logo s'il est
  * fourni. Tout se règle dans les balises <meta> de index.html :
@@ -233,6 +267,7 @@ const meta = nom => document.querySelector(`meta[name="${nom}"]`)?.content || ""
  * ne touche plus à rien.
  */
 export async function chargerLogoParDefaut(nomParDefaut = "") {
+  retirerDrapeauRdcParDefaut();
   let dejaChoisi = false;
   try { dejaChoisi = !!localStorage.getItem(CLE_ESSAI); } catch { /* ignore */ }
   if (dejaChoisi) return false;

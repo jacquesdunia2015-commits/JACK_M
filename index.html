@@ -12,7 +12,8 @@
      site, si l'on voit bien la dernière version et non une page en cache. -->
 <meta name="qc-version" content="dev">
 <meta name="qc-org-nom" content="APSA">
-<meta name="qc-org-drapeau" content="cd"><!-- cd = RD Congo, rw = Rwanda, bj = Bénin, vide = aucun -->
+<meta name="qc-org-drapeau" content=""><!-- vide = aucun (version internationale) ; cd = RD Congo, rw = Rwanda, bj = Bénin -->
+<meta name="qc-org-site" content="https://apsasante.com/"><!-- le logo de l'organisation par défaut renvoie vers ce site -->
 <!-- Logo officiel de l'organisation : déposez le fichier dans
      assets/logo/organisation.png. Sans ce fichier, une vignette portant les
      initiales est affichée. -->
@@ -44,6 +45,7 @@
       <button data-tab="reports" data-i18n="tab_reports">Rapports</button>
     </nav>
     <div class="ribbon-right">
+      <button id="btnStartHere" class="start-btn" data-i18n-title="start_title" title="Commencer ici">▶ <span data-i18n="start_here">Commencer ici</span></button>
       <span id="projectName" class="project-name" title=""></span>
       <button id="btnLang" class="icon-btn" title="Français / English">🌐 <span id="langLabel">FR</span></button>
       <button id="btnInstallTop" class="icon-btn" data-i18n-title="m_install" title="Installer l'application">📲</button>

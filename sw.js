@@ -19,7 +19,7 @@ const SHELL = [
   "./js/conceptmap.js", "./js/audio.js", "./js/social.js", "./js/ai.js",
   "./js/sync.js", "./js/imagecode.js", "./js/ocr.js", "./js/biblio.js",
   "./js/stats.js", "./js/realtime.js", "./js/mobile.js",
-  "./js/branding.js", "./js/app.js",
+  "./js/branding.js", "./js/apsa.js", "./js/app.js",
 ];
 
 self.addEventListener("install", event => {
