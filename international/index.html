@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>try{localStorage.setItem("apsa-langue",(location.search.match(/lg=(\w+)/)||[])[1]||"fr")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>APSA Clinique · Stock management for clinics, pharmacies and laboratories</title>
 <meta name="description" content="APSA Clinique: stock, batches and expiry dates, cash desk and invoices, purchase orders, patient files, laboratory and accounts. Works offline on phone and computer. 30-day free trial.">
 <meta name="theme-color" content="#0b7a4b">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="APSA">
-<link rel="icon" href="/app/icone-192.png">
+<link rel="manifest" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/manifest.webmanifest"><link rel="apple-touch-icon" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="APSA">
+<link rel="icon" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/app/icone-192.png">
 <style>
 :root{color-scheme:light;--vert:#0b7a4b;--vert-f:#0b5d3a;--orange:#f49b23;--ink:#17241e;--muted:#4f5f58;--line:#d8e2dd;--soft:#f2f7f4}
 *{box-sizing:border-box}
@@ -31,12 +31,12 @@ table{border-collapse:collapse;width:100%;max-width:640px}td,th{border-bottom:1p
 footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
 [hidden]{display:none!important}
 </style>
-<script src="/i18n/i18n.js"></script>
+<script src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/i18n/i18n.js"></script>
 </head>
 <body>
 <div class="band"></div>
 <header>
-  <img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="260" height="100">
+  <img class="logo" src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="260" height="100">
   <p class="contacts">apsasante.com · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p>
   <div style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center"><span data-apsa-langue></span><span data-apsa-installer></span></div><div class="langues" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fr" aria-pressed="false">Français</button></div>
 </header>
@@ -44,7 +44,7 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
 <main lang="en" data-l="en">
   <h1>APSA Clinique</h1>
   <p class="intro">Stock management for clinics, pharmacies, health centres and laboratories. Know what you have, what expires soon and what to order, on your phone or computer, even without internet.</p>
-  <div class="actions"><a href="app/">Open the app</a><a class="sec" href="/app/guide/GUIDE-UTILISATION-en.pdf">User guide (PDF)</a></div>
+  <div class="actions"><a href="app/">Open the app</a><a class="sec" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/app/guide/GUIDE-UTILISATION-en.pdf">User guide (PDF)</a></div>
   <h2>What it does</h2>
   <div class="grille">
     <div class="c"><b>Stock, batches, expiry dates</b>Stock in and out, batch numbers, alerts before expiry, barcode and QR scanner.</div>
@@ -63,7 +63,7 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
 <main lang="fr" data-l="fr" hidden>
   <h1>APSA Clinique</h1>
   <p class="intro">Gestion des stocks pour cliniques, pharmacies, centres de santé et laboratoires. Sachez ce que vous avez, ce qui va bientôt périmer et ce qu'il faut commander, sur téléphone ou ordinateur, même sans internet.</p>
-  <div class="actions"><a href="app/">Ouvrir l'application</a><a class="sec" href="/app/guide/GUIDE-UTILISATION-fr.pdf">Guide d'utilisation (PDF)</a></div>
+  <div class="actions"><a href="app/">Ouvrir l'application</a><a class="sec" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/app/guide/GUIDE-UTILISATION-fr.pdf">Guide d'utilisation (PDF)</a></div>
   <h2>Ce qu'elle fait</h2>
   <div class="grille">
     <div class="c"><b>Stock, lots, péremptions</b>Entrées et sorties, numéros de lot, alertes avant péremption, scanner de codes-barres et QR.</div>
@@ -91,13 +91,13 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
   for (var k = 0; k < b.length; k++) b[k].onclick = function () { choisir(this.dataset.l); };
   var l0 = ""; try { l0 = localStorage.getItem("apsaIntlLangue") || ""; } catch (e) { }
   choisir(l0 || ((navigator.language || "").slice(0, 2) === "fr" ? "fr" : "en"));
-  /* Avec le choix de langue de tout le site (/i18n/i18n.js) : anglais = la version anglaise ci-dessus ; toute autre langue = la version française, traduite. */
+  /* Avec le choix de langue de tout le site (https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/i18n/i18n.js) : anglais = la version anglaise ci-dessus ; toute autre langue = la version française, traduite. */
   if (window.APSA_I18N) {
     var g = document.querySelector(".langues"); if (g) g.hidden = true;
     addEventListener("apsa:langue", function (e) { var l = e.detail.langue; choisir(l === "en" ? "en" : "fr"); document.documentElement.lang = l === "nl" ? "nl-BE" : l; });
   }
 })();
 </script>
-<script src="/apsa-installer.js" data-app="/international/app/" data-nom="APSA Clinique"></script>
+<script src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/apsa-installer.js" data-app="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres4/international/app/" data-nom="APSA Clinique"></script>
 </body>
 </html>
