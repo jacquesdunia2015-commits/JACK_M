@@ -119,6 +119,23 @@ jobs:
       - name: Retrait de LocaGest
         run: rm -rf locagest
 
+      # Ardoise est en pause (décision de Jacques, 22 déc. 2026) : ses sources
+      # restent dans le dépôt, mais l'adresse publique ne la sert plus. Une page
+      # « en construction » remplace l'application ; sans sw.js, les navigateurs
+      # qui l'avaient installée abandonnent l'ancienne version au prochain contrôle.
+      - name: Retrait d'Ardoise (en pause)
+        run: |
+          rm -rf ardoise
+          mkdir -p ardoise
+          cat > ardoise/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+          <title>Ardoise : en construction</title>
+          <style>body{font-family:system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 18px;color:#14161a;text-align:center}a{color:#0b7a4b;font-weight:700}</style></head>
+          <body><h1>Ardoise est en construction</h1><p>Cette application n'est pas encore ouverte au public.</p>
+          <p>Les applications de l'association APSA : <a href="https://apsasante.com/">apsasante.com</a> · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p></body></html>
+          HTML
+
       - name: Publication sur la branche gh-pages
         run: |
           git config user.name "github-actions[bot]"
