@@ -15,6 +15,7 @@ const LETTRE = /[A-Za-zÀ-ÖØ-öø-ÿŒœ]/;
 function ajoute(cle, page, emp) {
   cle = cle.replace(/\s+/g, " ").trim();
   if (!cle || !LETTRE.test(cle)) return;
+  if (NOMS.has(cle) && !/programme|noms de pays/.test(page)) return;
   const h = emp(cle);
   if (CAT.has(h) && CAT.get(h) !== cle) throw new Error("Deux textes ont la même empreinte : " + cle);
   CAT.set(h, cle); if (!ORIG.has(h)) ORIG.set(h, new Set()); ORIG.get(h).add(page);
@@ -137,7 +138,7 @@ async function page(p) {
   ajoute(d.title, p, A.empreinte);
   const md = d.querySelector('meta[name="description"]'); if (md) ajoute(md.getAttribute("content"), p, A.empreinte);
   /* ouvrir chaque fenêtre de la page (domaines, applications, organes, formations, carte) */
-  const ancres = [...new Set([...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href")).filter(h => h.length > 1))];
+  const ancres = [...new Set([...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href")).filter(h => h.length > 1)), ...(p === "index.html" ? ["#afrique-COD-17", "#afrique-COD-20", "#afrique-COD-17-3", "#afrique-COD-8", "#afrique-COD-s0", "#afrique-COD-17-3-plan"] : [])];
   for (const h of ancres) { w.location.hash = h.slice(1); w.dispatchEvent(new w.HashChangeEvent("hashchange")); await new Promise(r => setTimeout(r, 15)); releve(); }
   /* textes écrits dans les programmes */
   let js = "";
@@ -154,6 +155,20 @@ async function page(p) {
   return erreurs;
 }
 
+/* noms des découpages et des types de lieux de la carte de l'Afrique (carte/AFR.json), avec leurs nombres */
+/* noms de lieux (provinces, territoires, villes, villages, quartiers) : des noms propres, jamais traduits */
+const NOMS = (() => {
+  const n = new Set(), dir = path.join(RACINE, "carte");
+  const vu = o => { if (Array.isArray(o)) o.forEach(vu); else if (o && typeof o === "object") { if (typeof o.n === "string") n.add(o.n); if (Array.isArray(o.e)) for (const e of o.e) { if (typeof e[1] === "string") n.add(e[1]); if (Array.isArray(e[2])) e[2].forEach(q => typeof q === "string" && n.add(q)); } if (Array.isArray(o.p)) for (const q of o.p) if (Array.isArray(q) && typeof q[0] === "string") n.add(q[0]); for (const v of Object.values(o)) if (v && typeof v === "object") vu(v); } };
+  for (const f of fs.readdirSync(dir)) if (f.endsWith(".json") && f !== "AFR.json") { try { vu(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))); } catch { } }
+  const a = JSON.parse(fs.readFileSync(path.join(dir, "AFR.json"), "utf8")); for (const v of Object.values(a.i)) if (v[1]) n.add(v[1]);
+  return n;
+})();
+function carteLibelles(emp) {
+  const a = JSON.parse(fs.readFileSync(path.join(RACINE, "carte/AFR.json"), "utf8"));
+  for (const t of a.ty) ajoute(t, "carte", emp);
+  for (const v of Object.values(a.i)) for (const l of v[2] || []) { ajoute(l[0], "carte", emp); ajoute(l[1], "carte", emp); ajoute("{0} " + l[0], "carte", emp); ajoute("{0} " + l[1], "carte", emp); }
+}
 /* textes utilisés par /i18n/i18n.js lui-même, hors de la page */
 const EXTRAS = ["Langue", "Traduction automatique, en cours de relecture."];
 (async () => {
@@ -161,7 +176,7 @@ const EXTRAS = ["Langue", "Traduction automatique, en cours de relecture."];
     const e = await page(p);
     console.error(p, "→", CAT.size, "textes", e.length ? "(erreurs de page : " + e.length + ") " + e.slice(0, 3).join(" | ") : "");
   }
-  { const w = new JSDOM("<!doctype html><body></body>", { runScripts: "outside-only", url: "https://apsasante.com/" }).window; w.localStorage.setItem("apsa-langue", "fr"); w.eval(SRC); await new Promise(r => setTimeout(r, 100)); const A = w.apsaLangue; if (A) EXTRAS.forEach(x => ajoute(x, "i18n.js", A.empreinte)); else throw new Error("i18n.js ne démarre pas"); }
+  { const w = new JSDOM("<!doctype html><body></body>", { runScripts: "outside-only", url: "https://apsasante.com/" }).window; w.localStorage.setItem("apsa-langue", "fr"); w.eval(SRC); await new Promise(r => setTimeout(r, 100)); const A = w.apsaLangue; if (A) { EXTRAS.forEach(x => ajoute(x, "i18n.js", A.empreinte)); carteLibelles(A.empreinte); } else throw new Error("i18n.js ne démarre pas"); }
   const t = {}; [...CAT.entries()].sort((a, b) => a[1].localeCompare(b[1], "fr")).forEach(([h, s]) => t[h] = s);
   const o = {}; ORIG.forEach((v, k) => o[k] = [...v]);
   fs.writeFileSync(path.join(RACINE, "i18n/fr.json"), JSON.stringify({ v: 1, langue: "fr", t }, null, 0));
