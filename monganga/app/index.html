@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monganga — aide à la consultation médicale (APSA)</title>
+<meta name="claude:search" content="Application d'aide à la consultation médicale, prototype : on touche une silhouette du corps pour montrer où ça fait mal, on dit sa plainte à voix haute ou avec des images, on répond à des questions, puis l'application donne un niveau d'urgence, des pistes de diagnostic, des examens et une conduite à tenir. Versions patients et soignants, interface verte et bleu marine avec un logo d'association. Aussi appelée vérificateur de symptômes ou aide au diagnostic.">
+<meta name="description" content="Monganga : application d'aide à la consultation médicale, versions patients et soignants. Prototype créé par APSA (Actions pour la Promotion de la Santé en Afrique).">
+<meta name="theme-color" content="#0c7a4e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--vert:#0c7a4e;--vert2:#e8f3ec;--bleu:#122e5a;--bleu2:#eaf1fb;--orange:#e88f1c;--orange2:#fff4e0;--gris:#5b6470;--fond:#f6f8f7;--bord:#d9e1dc;--rouge:#b3261e;--rouge2:#fde8e7}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:#1d2329;font-size:16px;line-height:1.45}
+.bandeau{background:var(--rouge);color:#fff;font-size:12.5px;text-align:center;padding:4px 8px}
+header.haut{background:#fff;border-bottom:3px solid var(--vert);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header.haut img.logo{height:44px;width:auto}
+header.haut .nomapp{margin-left:auto;text-align:right}
+header.haut .nomapp b{display:block;color:var(--vert);font-size:21px;letter-spacing:.3px}
+header.haut .nomapp small{color:var(--gris);font-size:12px}
+header.haut select{width:auto;padding:4px 6px;font-size:13px}
+nav#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--bleu);align-items:center}
+nav#nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:16px;white-space:nowrap;font-size:14px}
+nav#nav a.actif{background:var(--vert)}
+main{max-width:860px;margin:0 auto;padding:12px}
+h1{font-size:22px;color:var(--bleu);margin:8px 0 10px}h2{font-size:18px;color:var(--vert);margin:18px 0 8px}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:14px;margin:10px 0}
+.carte.verte{background:var(--vert2);border-color:#b9dcc6}.carte.bleue{background:var(--bleu2);border-color:#c3d4ee}
+.carte.orange{background:var(--orange2);border-color:#f1d29e}.carte.rouge{background:var(--rouge2);border-color:#f3b8b4}
+.carte.rouge-clair{background:#fff6f5;border-color:#f3c9c6}.carte.urgence{background:var(--rouge);color:#fff;border:0}.carte.urgence h2{color:#fff}
+.carte.lien{display:block;color:inherit;text-decoration:none}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tuile{display:block;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:12px;color:inherit;text-decoration:none}.tuile span{display:block;font-size:13px;color:var(--gris)}
+.choix{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:12px;text-align:left;font-size:15px;cursor:pointer}
+.btn{display:inline-block;background:var(--vert);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+.btn.second{background:#fff;color:var(--vert);border:1px solid var(--vert)}.btn.bleu{background:var(--bleu)}.btn.rouge{background:var(--rouge)}.btn.petit{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.45}
+.btn.micro{background:var(--orange);font-size:17px;padding:12px 16px}
+label{display:block;font-size:14px;color:var(--gris);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bord);border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+input[type=checkbox],input[type=radio]{width:auto;margin-right:6px}input[type=range]{padding:0}
+textarea{min-height:80px}
+label.case{display:flex;align-items:flex-start;gap:4px;color:#1d2329;font-size:15px;margin:6px 0}
+label.case.grande{font-size:16px;padding:6px 0;border-bottom:1px solid var(--bord)}
+.cases{display:flex;flex-wrap:wrap;gap:6px 14px}
+label.case.puce{border:1px solid var(--bord);border-radius:18px;padding:6px 10px;background:#fff;margin:0}label.case.puce.on{background:var(--vert2);border-color:var(--vert)}
+.motifs label.case.puce{font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trois{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.ligne{display:flex;gap:6px;align-items:center}.ligne input{flex:1}.unite{white-space:nowrap;color:var(--gris)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#eef1f4;color:var(--gris);margin:2px 4px 2px 0}
+.badge.ok{background:var(--vert2);color:var(--vert)}.badge.non{background:var(--rouge2);color:var(--rouge)}
+.petit{font-size:13px;color:var(--gris)}.rouge-t{color:var(--rouge)}
+.etapes{display:flex;gap:4px;overflow-x:auto;padding:4px 0 8px}.etapes span{white-space:nowrap;font-size:12px;padding:4px 8px;border-radius:12px;background:#eef1f4;color:var(--gris);cursor:default}
+.etapes span.fait{background:var(--vert2);color:var(--vert);cursor:pointer}.etapes span.ici{background:var(--bleu);color:#fff}
+.enpatient{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:8px 12px;font-size:14px}
+.question{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:10px;margin:8px 0}
+.rep{border:1px solid var(--bord);background:#fff;border-radius:8px;padding:9px 4px;font-size:15px;cursor:pointer}
+.rep.on.oui{background:var(--vert);color:#fff;border-color:var(--vert)}.rep.on.non{background:var(--bleu);color:#fff;border-color:var(--bleu)}.rep.on.nsp{background:#888;color:#fff}
+.corps-boite{text-align:center;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:10px}
+svg.corps{width:100%;height:auto}svg.corps .zone{cursor:pointer}svg.corps .zone:hover{stroke:#0c7a4e;stroke-width:2.5}
+.vues{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.legende{font-size:12px;color:var(--gris);margin-top:6px}.legende span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 3px 0 8px;vertical-align:middle}
+.douleur{padding:8px 0;border-bottom:1px solid var(--bord)}.douleur:last-child{border:0}
+.pastille{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.voile{position:fixed;inset:0;background:rgba(10,20,30,.55);z-index:30;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 10px}
+.modale{background:#fff;border-radius:14px;padding:16px;max-width:560px;width:100%}
+.niveau .niv{font-weight:700;font-size:18px}
+.hyp.npm{border-color:#f3b8b4}.hyp-t{margin-bottom:4px}
+.barre{height:10px;background:#eef1f4;border-radius:5px;overflow:hidden;margin:6px 0}.barre>div{height:100%}
+.decision{margin-top:6px}
+table.tab{width:100%;border-collapse:collapse;font-size:14px;background:#fff}table.tab th,table.tab td{border:1px solid var(--bord);padding:6px;text-align:left;vertical-align:top}table.tab th{background:var(--bleu);color:#fff}
+.exam{padding:10px 0;border-bottom:1px solid var(--bord)}.exam:last-child{border:0}
+.interp{margin-top:6px;padding:6px 8px;border-radius:8px;font-size:14px}.interp.ok{background:var(--vert2)}.interp.attente{background:var(--orange2)}.interp.non{background:var(--rouge2)}
+.alerte{padding:9px 12px;border-radius:10px;margin:6px 0;font-size:15px}.alerte.rouge{background:var(--rouge2);border:1px solid #f3b8b4}.alerte.jaune{background:#fff8db;border:1px solid #f0dc8a}.alerte.vert{background:var(--vert2)}
+.trt .dose{margin:6px 0;padding:8px;background:var(--bleu2);border-radius:8px;font-weight:600}.trt .dose.bloque{background:var(--rouge2);color:var(--rouge)}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.photos img{max-width:140px;max-height:140px;border-radius:8px;display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bleu);color:#fff;padding:10px 16px;border-radius:10px;z-index:40;max-width:90%}
+.compris{background:var(--vert2);border:1px solid #b9dcc6;border-radius:10px;padding:10px;margin:8px 0}
+.picto{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}.picto button{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:8px 4px;font-size:13px;cursor:pointer}.picto button span{display:block;font-size:30px}.picto button.on{background:var(--vert2);border-color:var(--vert)}
+footer.bas{text-align:center;color:var(--gris);font-size:12px;padding:20px 10px 40px}footer.bas img{height:34px}
+.document{background:#fff;border:1px solid var(--bord);border-radius:8px;padding:18px;position:relative;overflow:hidden}
+.doc-entete{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--vert);padding-bottom:8px}.doc-entete img{height:50px}
+.doc-titre{text-align:center;margin:14px 0}.doc-corps{display:flex;gap:10px;justify-content:center}.doc-corps svg{max-width:120px}
+.filigrane{position:absolute;top:45%;left:-10%;width:120%;text-align:center;transform:rotate(-24deg);font-size:26px;font-weight:700;color:rgba(179,38,30,.13);pointer-events:none}
+.signature{margin-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+ol.ordo li{margin:8px 0}
+@media(max-width:560px){.deux{grid-template-columns:1fr}}
+@media print{.no-print,header,nav,footer,.bandeau{display:none!important}body{background:#fff}main{max-width:none;padding:0}.document{border:0}}
+.code{font-family:monospace;font-size:12px;min-height:70px;word-break:break-all}.ligne-ordo{padding:10px;margin:8px 0}.ligne-patient{padding:8px 0;border-bottom:1px solid var(--bord)}.ordo-ed .deux{gap:8px}
+.ordo-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:8px}.ordo-tete h2{margin:4px 0;letter-spacing:1px}.qr svg{width:120px;height:120px}.ordo-cadres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ordo-cadres>div{border:1px solid var(--bord);border-radius:8px;padding:8px;font-size:14px}.ordo-fin{font-style:italic;margin-top:10px}.barre{height:60px;border:1px solid #999;background:repeating-linear-gradient(135deg,transparent 0 10px,#bbb 10px 11px);margin:6px 0 10px}.cachet{width:220px;height:110px;border:1px dashed #888;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;color:#555;padding:4px}
+.ordo-pied{font-size:10px;color:#888;text-align:right;margin-top:14px}
+.prix{font-size:26px;margin:4px 0;color:var(--vert)}.numero{font-size:20px;margin:8px 0}.bientot{color:#9aa0a6;font-size:13px;margin:6px 0 2px}.bientot span{color:#9aa0a6}.btn.vert{background:#25a244}
+.choix-versions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:520px){.choix-versions{grid-template-columns:1fr}}.choix-version{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;padding:8px;border:2px solid var(--bord);border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:inherit}.choix-version img{width:100%;height:auto;border-radius:10px;display:block}.choix-version b{font-size:17px;margin-top:4px}.choix-version span{font-size:14px;color:var(--gris)}.choix-version em{font-style:normal;font-size:13px;color:var(--vert);font-weight:700}.choix-version.actif{border-color:var(--vert);box-shadow:0 0 0 3px rgba(12,122,78,.15)}
+</style>
+</head>
+<body>
+<div class="bandeau" id="bandeau">PROTOTYPE non autorisé · ne remplace pas un médecin · en cas d'urgence, allez au centre de santé ou à l'hôpital</div>
+<header class="haut">
+  <img class="logo" src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique">
+  <div class="nomapp"><b>Monganga</b><small id="soustitre">Aide à la consultation médicale</small><br><select id="langue" aria-label="Langue" onchange="App.langue(this.value)"></select></div>
+</header>
+<nav id="nav"></nav>
+<main id="contenu"></main>
+<footer class="bas">
+  <img src="logo-apsa.png" alt="APSA"><br>
+  Monganga, une application d'APSA, Actions pour la Promotion de la Santé en Afrique<br>
+  Tél. et WhatsApp : +243 999 870 833 · contact@apsasante.com · apsasante.jacquesdunia2015.workers.dev<br>
+  Avenue Mulige n° 29, quartier Kasika, commune de Karisimbi, Goma, Nord-Kivu, RD Congo
+</footer>
+<script src="vendor/qrcode.js"></script>
+<script src="base.js"></script>
+<script src="langues/langues.js"></script>
+<script src="langues/en.js"></script>
+<script src="langues/sw.js"></script>
+<script src="langues/ln.js"></script>
+<script src="langues/lua.js"></script>
+<script src="langues/kg.js"></script>
+<script src="abonnement.js"></script>
+<script src="app.js"></script>
+<script src="partage-apsa.js" data-cible="header.haut" data-classe="btn second"></script>
+</body>
+</html>
