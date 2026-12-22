@@ -1,4 +1,0 @@
-/* QualiCode, version boutiques. L'application est déjà installée : les boutons « Installer » n'ont plus de sens. */
-html.boutique #btnInstallTop,
-html.boutique #btnInstall,
-html.boutique #installBanner { display: none !important; }
