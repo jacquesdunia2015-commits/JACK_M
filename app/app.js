@@ -4034,7 +4034,17 @@ demarrerNuage();
 if (PT) planifierPartage(800);
 const COMMENCER_URL = /[?&]commencer=1\b/.test(location.search);
 const cibleCommencer = () => ouvert ? "" : (lireCompte() || avecUtilisateurs() ? "connexion" : "creer");
-if (COMMENCER_URL) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { } commencerIci(cibleCommencer()); }
+/* ?installer=1 : arrivée depuis le bouton « Installer » du site de l'APSA. La fenêtre d'installation s'ouvre tout de suite
+   (un toucher sur « Installer » suffit : le navigateur exige ce geste avant d'ouvrir sa propre fenêtre). */
+const INSTALLER_URL = /[?&]installer=1\b/.test(location.search);
+if (INSTALLER_URL && !COMMENCER_URL && !estInstallee()) {
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { }
+  setTimeout(() => {
+    if (installEvt) { ouvrir(`<h3>${esc(T("📲 Installer l'application"))}</h3>`, () => { installer(); return true; }); pied(`<button type="submit" class="pri">${esc(T("📲 Installer"))}</button>`); }
+    else installer();
+  }, 1200);
+}
+else if (COMMENCER_URL) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { } commencerIci(cibleCommencer()); }
 else try { if (!localStorage.getItem(CLE_ACCUEIL)) ouvrirAccueil(); } catch (e) { }
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
