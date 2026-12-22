@@ -25,6 +25,9 @@ mkdirSync(www, { recursive: true });
 for (const f of ['index.html', 'manifest.webmanifest', 'css', 'js', 'assets', 'docs']) {
   if (existsSync(join(source, f))) cpSync(join(source, f), join(www, f), { recursive: true });
 }
+// Manuels PDF de la version Play (sans prix ni moyen de paiement) : boutique/docs, fabriqués par outils/manuels_boutique.py.
+const docsBoutique = join(ici, 'boutique', 'docs');
+if (existsSync(docsBoutique)) cpSync(docsBoutique, join(www, 'docs'), { recursive: true });
 // Dans l'application Android, les fichiers sont déjà sur le téléphone : pas de service worker (cache hors ligne du site).
 writeFileSync(join(www, 'sw.js'), '/* Version Android : rien à mettre en cache, les fichiers sont dans l\'application. */\nself.addEventListener("install", () => self.skipWaiting());\n');
 for (const f of ['boutique.js', 'boutique.css']) cpSync(join(ici, 'boutique', f), join(www, f));
