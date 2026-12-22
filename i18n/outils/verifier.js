@@ -47,13 +47,13 @@ async function page(p) {
     const A = w.apsaLangue;
     A.parcourir(d.body, seg => {
       const t = (seg.riche ? seg.n.textContent : seg.n.data).replace(/\s+/g, " ").trim();
-      const pose = L === "test" ? t.includes("¤") : !FRSET.has(t) || DICO[A.empreinte(t)] === t;
+      const h = A.empreinte(t), pose = L === "test" ? t.includes("¤") : !FRSET.has(t) || DICO[h] === t;
       if (!pose && /[A-Za-zÀ-ÿ]{3}/.test(t)) restes.set(t, (restes.get(t) || 0) + 1);
-    }, el => { for (const a of ["title", "aria-label", "placeholder", "alt"]) { const v = el.getAttribute(a); if (v && FRSET.has(v.trim()) && (L === "test" ? !v.includes("¤") : true) && /[A-Za-zÀ-ÿ]{3}/.test(v)) restes.set("[" + a + "] " + v, 1); } });
+    }, el => { for (const a of ["title", "aria-label", "placeholder", "alt"]) { const v = el.getAttribute(a); if (v && FRSET.has(v.trim()) && (L === "test" ? !v.includes("¤") : DICO[A.empreinte(v.trim())] !== v.trim()) && /[A-Za-zÀ-ÿ]{3}/.test(v)) restes.set("[" + a + "] " + v, 1); } });
   };
   releve();
   const ancres = [...new Set([...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href")).filter(h => h.length > 1))];
-  for (const h of ancres) { w.location.hash = h.slice(1); w.dispatchEvent(new w.HashChangeEvent("hashchange")); await new Promise(r => setTimeout(r, 60)); releve(); }
+  for (const h of ancres) { w.location.hash = h.slice(1); w.dispatchEvent(new w.HashChangeEvent("hashchange")); await new Promise(r => setTimeout(r, h === "#afrique" ? 600 : 60)); releve(); }
   const info = { lang: d.documentElement.lang, dir: d.documentElement.dir, titre: d.title, bouton: (d.querySelector(".apsa-lg span") || {}).textContent };
   w.close();
   return { restes, info };

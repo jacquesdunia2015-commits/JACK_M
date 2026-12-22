@@ -386,7 +386,7 @@
     css(); bouton(); fenetre(); observer();
     choisir(l0, false).then(function () {
       montrer();
-      if (!dep[1]) ouvrir();                 /* premier passage : on propose toutes les langues */
+      if (!dep[1] && !/^\/payer(\/|$)/.test(location.pathname)) ouvrir();   /* premier passage : on propose toutes les langues (pas sur la page de paiement) */
     });
     W.apsaLangue = { choisir: function (l) { return choisir(l, true); }, langue: function () { return langue; }, langues: LANGUES, ouvrir: ouvrir, empreinte: emp, parcourir: parcourir, serie: serie };
   }
