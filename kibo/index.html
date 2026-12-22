@@ -171,6 +171,11 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 @media(max-width:600px){.logo3d,.logo3d img{width:44px;height:44px}.globe{width:66px;height:66px}.globe i{background-size:99px 100%}@keyframes groll{to{background-position:-99px 0}}}
 @media(prefers-reduced-motion:reduce){.logo3d,.logo3d img,.logo3d::after,.globe,.globe i{animation:none}}
 .kibo-w{-webkit-text-fill-color:currentColor;color:#0a3161;transition:color .25s;text-shadow:0 0 1px #0006,0 1px 6px #0003;font-weight:800}
+
+/* Petits écrans : le logo, le globe et le nom « Kibo » tiennent sur la ligne sans se chevaucher */
+@media(max-width:600px){header .wrap{gap:8px;padding-inline:12px}.logo{gap:6px;flex:0 1 auto;min-width:0}.kibo-w{white-space:nowrap}}
+@media(max-width:480px){.logo3d,.logo3d img{width:34px;height:34px}.globe{width:42px;height:42px}.globe i{background-size:63px 100%}@keyframes groll{to{background-position:-63px 0}}.logo{font-size:1.15rem}}
+@media(max-width:350px){.globe{display:none}}
 </style>
 </head>
 <body>
