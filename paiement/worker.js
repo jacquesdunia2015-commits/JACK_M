@@ -277,7 +277,7 @@ async function routeDocs(req, env, nom) {
 
 /* ---------- Annuaire des spécialistes en promotion de la santé ----------
    Seules les inscriptions volontaires y entrent. Chaque fiche attend la validation de l'administrateur (gestion.html).
-   L'annuaire public ne montre que les fiches publiées de personnes qui exercent dans un pays d'Afrique.
+   L'annuaire public montre les fiches publiées, de tous les pays (choix de Jacques, 22 déc. 2026).
    Le téléphone et l'e-mail ne sont jamais dans la liste publique : ils s'affichent un par un, au clic,
    et seulement si la personne a coché la case qui l'accepte. */
 const AFRIQUE = new Set("DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH RE YT SH".split(" "));
@@ -291,7 +291,9 @@ function anChamps(b) {                                                          
     diplome: DIPLOMES.includes(b?.diplome) ? b.diplome : "", intitule: t("intitule", 160), universite: t("universite", 160),
     paysUniv: String(b?.paysUniv || "").toUpperCase(), annee: Number.parseInt(b?.annee, 10) || 0,
     fonction: t("fonction", 120), institution: t("institution", 160), domaines: t("domaines", 300), langues: t("langues", 120),
-    profil: t("profil", 200), courriel: t("courriel", 140), telephone: t("telephone", 30), afficherContacts: b?.afficherContacts === true
+    profil: t("profil", 200), courriel: t("courriel", 140), telephone: t("telephone", 30), afficherContacts: b?.afficherContacts === true,
+    /* lieu choisi dans les listes (province, district…), du plus large au plus fin : [{ t: nom du niveau, n: nom du lieu }] */
+    lieu: Array.isArray(b?.lieu) ? b.lieu.slice(0, 6).map(x => ({ t: propre(x?.t, 60), n: propre(x?.n, 100) })).filter(x => x.n) : []
   };
   if (!/^[A-Z]{2}$/.test(f.paysUniv)) f.paysUniv = "";
   if (f.annee && (f.annee < 1950 || f.annee > an)) f.annee = 0;
@@ -303,7 +305,8 @@ function anChamps(b) {                                                          
   if ((f.telephone.match(/\d/g) || []).length < 8 || !/^\+?[\d\s().-]+$/.test(f.telephone)) return { erreur: "Indiquez votre numéro de téléphone avec l’indicatif du pays, par exemple +243 …" };
   return { f };
 }
-const anPublique = x => ({ id: x.id, titre: x.titre, nom: x.nom, postnom: x.postnom, prenom: x.prenom, pays: x.pays, ville: x.ville, diplome: x.diplome, intitule: x.intitule,
+/* En public : le pays et les deux premiers niveaux du lieu seulement ; la précision libre n'est montrée que si aucun niveau n'a été choisi. */
+const anPublique = x => ({ id: x.id, titre: x.titre, nom: x.nom, postnom: x.postnom, prenom: x.prenom, pays: x.pays, lieu: (x.lieu || []).slice(0, 2).map(l => l.n), ville: (x.lieu || []).length ? "" : x.ville, diplome: x.diplome, intitule: x.intitule,
   universite: x.universite, paysUniv: x.paysUniv, annee: x.annee || "", fonction: x.fonction, institution: x.institution, domaines: x.domaines, langues: x.langues, profil: x.profil, contacts: !!x.afficherContacts });
 async function turnstileOk(env, jeton, ip) {                                                       // seulement si les clés Turnstile sont enregistrées
   if (!env.TURNSTILE_SECRET) return true;
@@ -314,7 +317,7 @@ async function turnstileOk(env, jeton, ip) {                                    
 async function routeAnnuaire(req, env, url, quoi) {
   const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa")), ip = req.headers.get("cf-connecting-ip") || "local";
   if (!quoi && req.method === "GET")
-    return rep({ specialistes: (await caisse.anListe("publie")).filter(x => AFRIQUE.has(x.pays)).map(anPublique), ...(env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? { turnstile: env.TURNSTILE_SITEKEY } : {}) });
+    return rep({ specialistes: (await caisse.anListe("publie")).map(anPublique), ...(env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? { turnstile: env.TURNSTILE_SITEKEY } : {}) });
   if (!quoi && req.method === "POST") {
     if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
     const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
@@ -335,7 +338,7 @@ async function routeAnnuaire(req, env, url, quoi) {
   if (mc && req.method === "GET") {
     if (await caisse.trop("anc:" + ip, 40, 60)) return rep({ erreur: "Trop de demandes. Réessayez plus tard." }, 429);
     const x = await caisse.anLire(mc[1]);
-    if (!x || x.statut !== "publie" || !AFRIQUE.has(x.pays) || !x.afficherContacts) return rep({ erreur: "Coordonnées non disponibles." }, 404);
+    if (!x || x.statut !== "publie" || !x.afficherContacts) return rep({ erreur: "Coordonnées non disponibles." }, 404);
     return rep({ courriel: x.courriel, telephone: x.telephone });
   }
   const non = await refus(env, caisse, req); if (non) return non;                                  // tout le reste : administrateur
