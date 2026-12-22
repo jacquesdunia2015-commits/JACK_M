@@ -36,7 +36,7 @@ export const PAY_CONFIG = {
   whatsapp: "+250 789 437 134", // numéro APSA affiché sur les pages de paiement Paddle
   // Achat en ligne (carte, PayPal, Apple Pay, Google Pay par Paddle) sur le site de l'APSA. La page reçoit le
   // code appareil et rend la clé QC2 dès le paiement confirmé. Le lien n'est montré qu'après l'accès libre.
-  achatEnLigne: "https://apsasante.jacquesdunia2015.workers.dev/qualicode/",
+  achatEnLigne: "https://apsasante.com/qualicode/",
   stripeLink: "", // À CONFIGURER : lien « Payment Link » créé sur stripe.com (Visa, Mastercard)
   paypalLink: "", // À CONFIGURER : ex. https://paypal.me/VotreNom
   aggregatorLink: "", // À CONFIGURER : page de paiement CinetPay / Flutterwave / PawaPay (mobile money + cartes)
