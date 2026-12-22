@@ -16,6 +16,10 @@
  *   POST …/api/code            code d'activation créé à la main après un paiement reçu hors du site (mot de passe administrateur)
  *   GET  …/api/docs            liste des documents confidentiels (statuts, ROI, code, organigramme…) (mot de passe administrateur)
  *   GET, PUT, DELETE …/api/docs/<nom>  lire, déposer ou supprimer un document confidentiel (mot de passe administrateur)
+ *   GET  …/api/annuaire        annuaire public des spécialistes en promotion de la santé (fiches publiées, exerçant en Afrique)
+ *   POST …/api/annuaire        inscription dans l'annuaire (en attente jusqu'à la validation par l'administrateur)
+ *   GET  …/api/annuaire/<id>/contact  téléphone et e-mail d'une fiche publiée, si son titulaire a accepté de les afficher
+ *   GET  …/api/annuaire/gestion, PUT et DELETE …/api/annuaire/<id>  validation, modification, suppression (mot de passe administrateur)
  *
  * Édition internationale de APSA Clinique : /international/app/… sert les mêmes fichiers que /app/ (voir servirInternational).
  *
@@ -165,7 +169,8 @@ export class Caisse extends DurableObject {
       prestataire TEXT DEFAULT '', idExterne TEXT DEFAULT '', statut TEXT DEFAULT 'attente', paye TEXT DEFAULT '', fin TEXT DEFAULT '', recu TEXT DEFAULT '', code TEXT DEFAULT '', verifie INTEGER DEFAULT 0);
       CREATE INDEX IF NOT EXISTS parCle ON ventes(app, cle, statut); CREATE TABLE IF NOT EXISTS essais(cle TEXT, t INTEGER);
       CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);
-      CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);`);
+      CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);
+      CREATE TABLE IF NOT EXISTS annuaire(id TEXT PRIMARY KEY, cree TEXT, maj TEXT, statut TEXT DEFAULT 'attente', courriel TEXT UNIQUE, donnees TEXT);`);
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "retour")) this.sql.exec("ALTER TABLE ventes ADD COLUMN retour TEXT DEFAULT ''");
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "appareil")) this.sql.exec("ALTER TABLE ventes ADD COLUMN appareil TEXT DEFAULT ''");
   }
@@ -229,6 +234,25 @@ export class Caisse extends DurableObject {
     this.sql.exec("INSERT OR REPLACE INTO docs VALUES(?,?,?,?)", nom, data.byteLength, new Date().toISOString(), data); return true;
   }
   docEffacer(nom) { this.sql.exec("DELETE FROM docs WHERE nom=?", nom); }
+  /* Annuaire des spécialistes : une fiche par adresse e-mail ; statut attente, publie ou refuse. */
+  anCreer(f) {
+    if (this.un("SELECT count(*) n FROM annuaire WHERE courriel=?", f.courriel.toLowerCase()).n) return "double";
+    if (this.un("SELECT count(*) n FROM annuaire").n >= 20000) return "plein";
+    const id = crypto.randomUUID(), t = new Date().toISOString();
+    this.sql.exec("INSERT INTO annuaire VALUES(?,?,?,?,?,?)", id, t, t, "attente", f.courriel.toLowerCase(), JSON.stringify(f)); return id;
+  }
+  anListe(statut) {
+    return this.sql.exec(statut ? "SELECT * FROM annuaire WHERE statut=? ORDER BY cree" : "SELECT * FROM annuaire ORDER BY cree DESC", ...(statut ? [statut] : [])).toArray()
+      .map(r => ({ id: r.id, cree: r.cree, maj: r.maj, statut: r.statut, ...JSON.parse(r.donnees) }));
+  }
+  anLire(id) { const r = this.un("SELECT * FROM annuaire WHERE id=?", id); return r ? { id: r.id, statut: r.statut, ...JSON.parse(r.donnees) } : null; }
+  anMaj(id, statut, f) {
+    const r = this.un("SELECT * FROM annuaire WHERE id=?", id); if (!r) return "absent";
+    const d = f || JSON.parse(r.donnees);
+    if (f && this.un("SELECT count(*) n FROM annuaire WHERE courriel=? AND id<>?", d.courriel.toLowerCase(), id).n) return "double";
+    this.sql.exec("UPDATE annuaire SET statut=?, maj=?, courriel=?, donnees=? WHERE id=?", statut || r.statut, new Date().toISOString(), d.courriel.toLowerCase(), JSON.stringify(d), id); return "ok";
+  }
+  anEffacer(id) { this.sql.exec("DELETE FROM annuaire WHERE id=?", id); }
 }
 const TYPES_DOC = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", txt: "text/plain; charset=utf-8" };
 const MAX_DOC = 1900000;                                                                          // limite d'une ligne Durable Object : 2 Mo
@@ -248,6 +272,86 @@ async function routeDocs(req, env, nom) {
     return (await caisse.docEcrire(nom, d)) ? rep({ depose: nom }) : rep({ erreur: "Trop de documents : supprimez-en d’abord." }, 507);
   }
   if (req.method === "DELETE") { await caisse.docEffacer(nom); return rep({ efface: nom }); }
+  return rep({ erreur: "Introuvable." }, 404);
+}
+
+/* ---------- Annuaire des spécialistes en promotion de la santé ----------
+   Seules les inscriptions volontaires y entrent. Chaque fiche attend la validation de l'administrateur (gestion.html).
+   L'annuaire public ne montre que les fiches publiées de personnes qui exercent dans un pays d'Afrique.
+   Le téléphone et l'e-mail ne sont jamais dans la liste publique : ils s'affichent un par un, au clic,
+   et seulement si la personne a coché la case qui l'accepte. */
+const AFRIQUE = new Set("DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH RE YT SH".split(" "));
+const DIPLOMES = ["doctorat", "master", "autre"], TITRES = ["", "Pr", "Dr"];
+const COURRIEL = /^[^\s@<>"]{1,64}@[^\s@<>"]+\.[A-Za-z]{2,}$/;
+function anChamps(b) {                                                                             // → { f } ou { erreur }
+  const t = (k, n) => propre(b?.[k], n), an = new Date().getUTCFullYear();
+  const f = {
+    titre: TITRES.includes(b?.titre) ? b.titre : "", nom: t("nom", 80), postnom: t("postnom", 80), prenom: t("prenom", 80),
+    pays: String(b?.pays || "").toUpperCase(), ville: t("ville", 80),
+    diplome: DIPLOMES.includes(b?.diplome) ? b.diplome : "", intitule: t("intitule", 160), universite: t("universite", 160),
+    paysUniv: String(b?.paysUniv || "").toUpperCase(), annee: Number.parseInt(b?.annee, 10) || 0,
+    fonction: t("fonction", 120), institution: t("institution", 160), domaines: t("domaines", 300), langues: t("langues", 120),
+    profil: t("profil", 200), courriel: t("courriel", 140), telephone: t("telephone", 30), afficherContacts: b?.afficherContacts === true
+  };
+  if (!/^[A-Z]{2}$/.test(f.paysUniv)) f.paysUniv = "";
+  if (f.annee && (f.annee < 1950 || f.annee > an)) f.annee = 0;
+  if (f.profil && !/^https:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(f.profil)) return { erreur: "Le lien de la page professionnelle doit commencer par https://" };
+  if (!f.nom || !f.prenom) return { erreur: "Indiquez votre nom et votre prénom." };
+  if (!/^[A-Z]{2}$/.test(f.pays)) return { erreur: "Choisissez le pays où vous exercez." };
+  if (!f.diplome || !f.intitule || !f.universite) return { erreur: "Indiquez votre diplôme, son intitulé et l’université." };
+  if (!COURRIEL.test(f.courriel)) return { erreur: "Cette adresse e-mail n’est pas valide." };
+  if ((f.telephone.match(/\d/g) || []).length < 8 || !/^\+?[\d\s().-]+$/.test(f.telephone)) return { erreur: "Indiquez votre numéro de téléphone avec l’indicatif du pays, par exemple +243 …" };
+  return { f };
+}
+const anPublique = x => ({ id: x.id, titre: x.titre, nom: x.nom, postnom: x.postnom, prenom: x.prenom, pays: x.pays, ville: x.ville, diplome: x.diplome, intitule: x.intitule,
+  universite: x.universite, paysUniv: x.paysUniv, annee: x.annee || "", fonction: x.fonction, institution: x.institution, domaines: x.domaines, langues: x.langues, profil: x.profil, contacts: !!x.afficherContacts });
+async function turnstileOk(env, jeton, ip) {                                                       // seulement si les clés Turnstile sont enregistrées
+  if (!env.TURNSTILE_SECRET) return true;
+  if (!jeton) return false;
+  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(jeton).slice(0, 2048), remoteip: ip }) });
+  return !!(await r.json().catch(() => ({}))).success;
+}
+async function routeAnnuaire(req, env, url, quoi) {
+  const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa")), ip = req.headers.get("cf-connecting-ip") || "local";
+  if (!quoi && req.method === "GET")
+    return rep({ specialistes: (await caisse.anListe("publie")).filter(x => AFRIQUE.has(x.pays)).map(anPublique), ...(env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? { turnstile: env.TURNSTILE_SITEKEY } : {}) });
+  if (!quoi && req.method === "POST") {
+    if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
+    const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
+    const t = await req.text(); if (t.length > 8000) return rep({ erreur: "Demande trop longue." }, 413);
+    let b; try { b = JSON.parse(t); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+    if (b?.site) return rep({ recu: true });                                                       // champ piège rempli : un robot
+    if (b?.consentement !== true) return rep({ erreur: "Cochez la case qui accepte l’usage de vos informations." }, 400);
+    if (!(Date.now() - Number(b?.t0) > 4000)) return rep({ erreur: "Vérifiez le formulaire, puis envoyez-le de nouveau." }, 400);
+    const c = anChamps(b); if (c.erreur) return rep({ erreur: c.erreur }, 400);
+    if (await caisse.trop("an:" + ip, 5, 60)) return rep({ erreur: "Trop d’inscriptions depuis cette connexion. Réessayez plus tard." }, 429);
+    if (!(await turnstileOk(env, b?.turnstile, ip))) return rep({ erreur: "La vérification anti-robot a échoué. Rechargez la page et réessayez." }, 400);
+    const r = await caisse.anCreer(c.f);
+    if (r === "double") return rep({ erreur: "Une inscription existe déjà avec cette adresse e-mail. Pour la modifier, écrivez à contact@apsasante.com." }, 409);
+    if (r === "plein") return rep({ erreur: "L’annuaire est complet pour le moment." }, 503);
+    return rep({ recu: true });
+  }
+  const mc = /^([0-9a-f-]{36})\/contact$/.exec(quoi);
+  if (mc && req.method === "GET") {
+    if (await caisse.trop("anc:" + ip, 40, 60)) return rep({ erreur: "Trop de demandes. Réessayez plus tard." }, 429);
+    const x = await caisse.anLire(mc[1]);
+    if (!x || x.statut !== "publie" || !AFRIQUE.has(x.pays) || !x.afficherContacts) return rep({ erreur: "Coordonnées non disponibles." }, 404);
+    return rep({ courriel: x.courriel, telephone: x.telephone });
+  }
+  const non = await refus(env, caisse, req); if (non) return non;                                  // tout le reste : administrateur
+  if (quoi === "gestion" && req.method === "GET") return rep({ fiches: (await caisse.anListe("")).map(x => ({ ...x, afrique: AFRIQUE.has(x.pays) })) });
+  if (/^[0-9a-f-]{36}$/.test(quoi)) {
+    if (req.method === "DELETE") { await caisse.anEffacer(quoi); return rep({ efface: true }); }
+    if (req.method === "PUT") {
+      let b; try { b = JSON.parse((await req.text()).slice(0, 8000)); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+      const statut = ["attente", "publie", "refuse"].includes(b?.statut) ? b.statut : "";
+      let f = null; if (b?.fiche) { const c = anChamps(b.fiche); if (c.erreur) return rep({ erreur: c.erreur }, 400); f = c.f; }
+      const r = await caisse.anMaj(quoi, statut, f);
+      if (r === "absent") return rep({ erreur: "Fiche introuvable." }, 404);
+      if (r === "double") return rep({ erreur: "Une autre fiche a déjà cette adresse e-mail." }, 409);
+      const x = await caisse.anLire(quoi); return rep({ fiche: { ...x, afrique: AFRIQUE.has(x.pays) } });
+    }
+  }
   return rep({ erreur: "Introuvable." }, 404);
 }
 
@@ -339,6 +443,8 @@ export default {
       return Response.redirect(SITE(env) + url.pathname + url.search, 301);
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
+    const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact)?|gestion))?\/?$/.exec(url.pathname);
+    if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || ""); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
     if (!m) {
       if (url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/")) return servirInternational(req, env, url);
