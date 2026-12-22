@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Essai écrans</title>
+<style>body{margin:0;font:12px system-ui;background:#888}div{display:inline-block;vertical-align:top;margin:4px;background:#fff}iframe{border:0;display:block;background:#fff}b{display:block;padding:2px 4px}</style>
+<script>
+var q=new URLSearchParams(location.search),p=(q.get("p")||"index.html").split(","),w=(q.get("w")||"360").split(","),h=q.get("h")||"640",lg=q.get("lg")||"fr",y=q.get("y")||"0";
+p.forEach(function(pg){w.forEach(function(x){var d=document.createElement("div"),f=document.createElement("iframe");f.width=x;f.height=h;f.src=pg+(pg.indexOf("?")<0?"?":"&")+"lg="+lg;
+if(+y)f.onload=function(){try{f.contentWindow.scrollTo(0,+y)}catch(e){}};d.innerHTML="<b>"+pg+" — "+x+"px</b>";d.appendChild(f);document.body.appendChild(d)})});
+</script>
