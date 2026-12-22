@@ -62,6 +62,7 @@ export function Layout() {
 
   const footer = (
     <div className="space-y-2 border-t border-slate-200 pt-4 text-sm">
+      <img src="/apsa-logo.svg" alt="APSA, Actions pour la Promotion de la Santé en Afrique" className="mx-3 w-40" />
       <LanguagePicker className="px-3" onChange={saveLocale} />
       <NavLink to="/compte" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 hover:bg-slate-100">
         <p className="font-medium text-slate-800">{user.fullName}</p>
