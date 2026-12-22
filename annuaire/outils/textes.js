@@ -4,7 +4,7 @@
       (plus les textes du programme, dans window.ANNUAIRE_TEXTES, et les liens « Annuaire » de la page d'accueil).
    2. Écrit annuaire/langues/fr.json, puis annuaire/langues/<langue>.json à partir de annuaire/outils/traductions.json
       (forme : { "texte français": { "en": "…", "es": "…" } }). Un texte sans traduction reste en français.
-   Ces dictionnaires sont lus par /i18n/i18n.js grâce à l'attribut data-i18n-sup="/annuaire/langues/". */
+   Ces dictionnaires sont lus par /i18n/i18n.js grâce à l'attribut data-i18n-sup="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/annuaire/langues/". */
 "use strict";
 const fs = require("fs"), path = require("path");
 const RACINE = path.resolve(process.argv[2] || "."), { JSDOM } = require(process.argv[3] || "jsdom");

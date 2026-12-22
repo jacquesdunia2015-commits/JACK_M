@@ -14,13 +14,13 @@
   "theme_color": "#0B7A4B",
   "categories": ["health", "medical", "education"],
   "icons": [
-    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Adhérer", "url": "/#adherer", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] },
-    { "name": "Applications", "url": "/#applications", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] },
-    { "name": "Annuaire", "url": "/annuaire/", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] }
+    { "name": "Adhérer", "url": "/#adherer", "icons": [{ "src": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Applications", "url": "/#applications", "icons": [{ "src": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Annuaire", "url": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/annuaire/", "icons": [{ "src": "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/icone-192.png", "sizes": "192x192" }] }
   ]
 }

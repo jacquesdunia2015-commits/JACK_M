@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var D = document, H = D.documentElement, W = window;
-  var BASE = (D.currentScript && D.currentScript.src) ? D.currentScript.src.replace(/[^\/]*$/, "") : "/i18n/";
+  var BASE = (D.currentScript && D.currentScript.src) ? D.currentScript.src.replace(/[^\/]*$/, "") : "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/i18n/";
   var CLE = "apsa-langue";
   W.APSA_I18N = true;                                       /* les pages qui avaient leur propre choix fr/en le laissent à ce programme */
 
@@ -275,7 +275,7 @@
   }
 
   /* Dictionnaires en plus, pour une page ou une rubrique qui a ses propres textes (ex. l'annuaire) :
-     un élément porte data-i18n-sup="/annuaire/langues/" et le programme lit aussi /annuaire/langues/<langue>.json.
+     un élément porte data-i18n-sup="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/annuaire/langues/" et le programme lit aussi /annuaire/langues/<langue>.json.
      Le dictionnaire principal reste prioritaire ; un dictionnaire en plus manquant ne bloque rien. */
   var CSUP = {};
   function chargerSup(l) {

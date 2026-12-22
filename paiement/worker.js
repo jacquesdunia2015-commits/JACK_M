@@ -7,7 +7,7 @@
  *   POST …/api/stripe          avis de paiement envoyé par Stripe (signature vérifiée)
  *   POST …/api/flexpay         avis de paiement envoyé par FlexPay (toujours revérifié auprès de FlexPay)
  *   POST …/api/paddle          avis de paiement envoyé par Paddle (signature vérifiée, puis revérifié auprès de Paddle)
- *   GET  …/api/retour/<txn_…>  adresse de retour dans l'application après la page de paiement Paddle (/payer/)
+ *   GET  …/api/retour/<txn_…>  adresse de retour dans l'application après la page de paiement Paddle (https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/payer/)
  * QualiCode (logiciel d'analyse qualitative, servi par GitHub Pages) s'achète sur /qualicode/ : sa clé de licence
  * est au format QC2 de l'application (signée avec le secret QUALICODE_CLE_PRIVEE_JWK, verrouillée sur le code appareil).
  *   GET  …/api/journal         liste des ventes en CSV, pour la comptabilité (mot de passe administrateur)
@@ -382,27 +382,27 @@ async function signaturePaddle(env, req, texte) {
 /* ---------- Édition internationale de APSA Clinique ----------
    /international/app/… sert les fichiers de /app/ (même code). L'application choisit ses couleurs et son paiement
    d'après l'adresse (app/edition.js). Seuls le manifeste (nom, identifiant d'installation) et le lien de partage changent. */
-const INTL = "/international";
+const INTL = "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/international";
 async function servirInternational(req, env, url) {
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Méthode non permise", { status: 405 });
-  if (url.pathname === INTL + "/app") return Response.redirect(url.origin + INTL + "/app/" + url.search, 301);
+  if (url.pathname === INTL + "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app") return Response.redirect(url.origin + INTL + "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app/" + url.search, 301);
   let chemin = url.pathname.slice(INTL.length);
-  if (chemin === "/app/index.html") chemin = "/app/";
+  if (chemin === "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app/index.html") chemin = "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app/";
   const r = await env.ASSETS.fetch(new Request(new URL(chemin + url.search, url.origin), req));
   if (r.status >= 300 && r.status < 400) {                                    // redirection des fichiers : rester dans /international/
     const l = r.headers.get("location"), u = l ? new URL(l, url.origin) : null;
-    if (!u || u.origin !== url.origin || !u.pathname.startsWith("/app")) return r;
+    if (!u || u.origin !== url.origin || !u.pathname.startsWith("https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app")) return r;
     const h = new Headers(r.headers); h.set("location", INTL + u.pathname + u.search); return new Response(null, { status: r.status, headers: h });
   }
   if (!r.ok) return r;
-  if (chemin === "/app/manifest.webmanifest") {
+  if (chemin === "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app/manifest.webmanifest") {
     const m = await r.json();
     Object.assign(m, { id: "./apsa-clinique-international", name: "APSA Clinique — Stock management", short_name: "APSA Clinique",
       description: "Stock management for clinics, pharmacies and laboratories: stock in and out, batches, expiry dates, equipment. App by APSA (Actions pour la Promotion de la Santé en Afrique).",
       background_color: "#0b7a4b", theme_color: "#0b7a4b" });
     return new Response(JSON.stringify(m, null, 2), { headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "no-cache" } });
   }
-  if (chemin === "/app/") {
+  if (chemin === "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app/") {
     const t = (await r.text()).replace(/(data-url="https:\/\/[^"/]+)\/app\/"/, `$1${INTL}/app/"`).replace('<meta name="theme-color" content="#0057b8">', '<meta name="theme-color" content="#0b7a4b">');
     const h = new Headers(r.headers); h.delete("content-length"); h.delete("etag"); h.set("Cache-Control", "no-cache");
     return new Response(req.method === "HEAD" ? null : t, { status: 200, headers: h });
@@ -447,7 +447,7 @@ export default {
     if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || ""); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
     if (!m) {
-      if (url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/")) return servirInternational(req, env, url);
+      if (url.pathname === INTL + "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app" || url.pathname.startsWith(INTL + "https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-apres3/app/")) return servirInternational(req, env, url);
       if (url.pathname === APSA || url.pathname.startsWith(APSA + "/")) return servirApsa(req, env, url);
       return env.ASSETS.fetch(req);
     }
