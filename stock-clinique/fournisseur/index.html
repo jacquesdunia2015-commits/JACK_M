@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stock Clinique — Outil du fournisseur (abonnements)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#0d1416);--card:light-dark(#fff,#152024);--ink:light-dark(#14161a,#e8eeef);--mute:light-dark(#5b6670,#9fb0b5);--line:light-dark(#dfe5e7,#24343a);--pri:light-dark(#1450a3,#6fa3f0);--soft:light-dark(#e8f0fb,#18283c);--rouge:#d93025;--vert:#1e8e3e;--orange:#d97706}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--pri);color:#fff;padding:14px max(4vw,14px)}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}label>span{display:block;margin-bottom:3px}
+input,select,textarea{font:16px system-ui,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+button{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.f2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--vert);font-weight:600}.err{color:var(--rouge);font-weight:600}.muted{color:var(--mute);font-size:14px}
+.code{word-break:break-all;background:var(--soft);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-size:13px}
+.tw{overflow-x:auto}.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:13px;font-weight:600}.pill.g{background:#e3f4e8;color:var(--vert)}.pill.o{background:#fff1dc;color:var(--orange)}.pill.r{background:#fde6e4;color:var(--rouge)}
+ol li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>Stock Clinique — Outil du fournisseur</h1><p>Créer les codes d'activation des abonnements. Cette page est pour vous seul : ne la donnez pas aux clients.</p></header>
+<main>
+
+<section class="card" id="zoneCle">
+  <h2>1. Votre clé privée</h2>
+  <p class="muted" style="margin-top:0">Ouvrez le fichier <b>CLE-PRIVEE-FOURNISSEUR-stock-clinique.json</b>. La clé reste dans ce navigateur, elle n'est envoyée nulle part.
+  Gardez une copie de ce fichier en lieu sûr (clé USB) : sans elle, vous ne pouvez plus créer de codes ; si quelqu'un la vole, il peut en créer.</p>
+  <div class="bar"><input type="file" id="fichierCle" accept=".json,application/json" style="max-width:420px">
+  <label style="margin:0;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="garderCle" style="width:20px;min-height:0"> Se souvenir de la clé sur cet ordinateur</label></div>
+  <p id="etatCle" class="muted">Aucune clé chargée.</p>
+</section>
+
+<section class="card">
+  <h2>2. Créer un code d'activation (après avoir reçu le paiement)</h2>
+  <div class="f2">
+    <label><span>Nom de la clinique (exactement comme dans l'application) *</span><input id="clinique" list="listeClients" placeholder="CLINIQUE LA MEDICALE / NGOMA BRANCH"><datalist id="listeClients"></datalist></label>
+    <label><span>Téléphone / WhatsApp du client</span><input id="telClient" placeholder="250788123456"></label>
+    <label><span>Formule</span><select id="formule"><option value="31">1 mois</option><option value="92">3 mois</option><option value="183">6 mois</option><option value="366" selected>12 mois</option><option value="0">Autre date de fin…</option></select></label>
+    <label><span>Fin de l'abonnement *</span><input id="fin" type="date"></label>
+    <label><span>Moyen de paiement</span><select id="moyen"><option>MTN Mobile Money</option><option>Airtel Money</option><option>Carte Visa / Mastercard</option><option>Virement</option><option>Espèces</option><option>Gratuit / offert</option></select></label>
+    <label><span>Montant reçu</span><input id="montant" inputmode="decimal" placeholder="ex. 150000 RWF"></label>
+    <label><span>N° de transaction</span><input id="transaction"></label>
+  </div>
+  <p class="muted" id="infoFin"></p>
+  <div class="bar"><button class="pri" id="btnCreer">Créer le code</button></div>
+  <p id="erreur" class="err" hidden></p>
+  <div id="resultat" hidden>
+    <p class="ok">Code créé. Envoyez-le au client ; il le colle dans l'application : <i>Réglages → Abonnement → Entrer un code d'activation</i>.</p>
+    <div class="code" id="code"></div>
+    <div class="bar" style="margin-top:8px"><button id="btnCopier">📋 Copier le code</button><button id="btnWa">💬 Envoyer par WhatsApp</button></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Vos clients et abonnements</h2>
+  <div class="bar" style="margin-bottom:8px"><button class="sm" id="btnCsv">Exporter (Excel)</button><span class="muted">Ces informations restent dans ce navigateur. Exportez-les régulièrement.</span></div>
+  <div class="tw"><table><thead><tr><th>Clinique</th><th>Fin</th><th>État</th><th>Dernier paiement</th><th>Codes</th><th></th></tr></thead><tbody id="tClients"></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Vérifier un code</h2>
+  <label><span>Collez un code pour voir à quelle clinique et jusqu'à quelle date il correspond</span><textarea id="aVerifier" rows="2"></textarea></label>
+  <button class="sm" id="btnVerifier">Vérifier</button> <span id="resVerif"></span>
+</section>
+
+<section class="card">
+  <h2>Avancé : nouvelle paire de clés</h2>
+  <p class="muted" style="margin-top:0">Seulement si votre clé privée est perdue ou volée. Après cela, il faut remplacer la clé publique dans <b>abonnement.js</b>, republier l'application,
+  et redonner un code à chaque client (les anciens codes ne marcheront plus).</p>
+  <button class="sm" id="btnNouvelles">Créer une nouvelle paire de clés</button>
+  <div id="nouvelles" hidden><p>Clé publique à mettre dans <b>abonnement.js</b> (clePublique) :</p><div class="code" id="nouvPub"></div></div>
+</section>
+</main>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const CLE_CLIENTS = "fournisseurStock.clients", CLE_PRIV = "fournisseurStock.cle";
+let PRIV = null, PUB = null, dernier = null;
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const auj = () => { const d = new Date(); return iso(d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dl = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const plus = (s, n) => { const d = dl(s); d.setDate(d.getDate() + n); return iso(d); };
+const fr = s => s ? dl(s).toLocaleDateString("fr-FR") : "—";
+const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+const b64u = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const deb64u = t => { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return Uint8Array.from(atob(t), c => c.charCodeAt(0)); };
+const clients = () => { try { return JSON.parse(localStorage.getItem(CLE_CLIENTS)) || {}; } catch (e) { return {}; } };
+const garder = c => localStorage.setItem(CLE_CLIENTS, JSON.stringify(c));
+
+async function chargerCle(jwk) {
+  if (!jwk || jwk.kty !== "EC" || !jwk.d) throw new Error("Ce fichier n'est pas une clé privée Stock Clinique.");
+  PRIV = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y, d: jwk.d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  PUB = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y }, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  $("#etatCle").innerHTML = '<span class="ok">✓ Clé chargée : vous pouvez créer des codes.</span>';
+  if ($("#garderCle").checked) localStorage.setItem(CLE_PRIV, JSON.stringify(jwk));
+}
+$("#fichierCle").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { await chargerCle(JSON.parse(await f.text())); } catch (er) { $("#etatCle").innerHTML = `<span class="err">${esc(er.message || "Fichier illisible.")}</span>`; }
+});
+$("#garderCle").addEventListener("change", e => { if (!e.target.checked) localStorage.removeItem(CLE_PRIV); });
+try { const k = localStorage.getItem(CLE_PRIV); if (k) { $("#garderCle").checked = true; chargerCle(JSON.parse(k)); } } catch (e) { }
+
+function majFin() {
+  const c = clients()[norm($("#clinique").value)], j = +$("#formule").value;
+  const base = c && c.fin >= auj() ? c.fin : null;
+  if (j) $("#fin").value = base ? plus(base, j) : plus(auj(), j - 1);
+  $("#infoFin").textContent = base ? `Renouvellement : l'abonnement actuel finit le ${fr(base)} ; la nouvelle période commence après.` : (c ? `Abonnement précédent terminé le ${fr(c.fin)} : la nouvelle période commence aujourd'hui.` : "Nouveau client : la période commence aujourd'hui.");
+  if (c && c.tel && !$("#telClient").value) $("#telClient").value = c.tel;
+}
+for (const id of ["#clinique", "#formule"]) $(id).addEventListener("input", majFin);
+
+$("#btnCreer").addEventListener("click", async () => {
+  const er = m => { $("#erreur").textContent = m; $("#erreur").hidden = !m; };
+  er(""); $("#resultat").hidden = true;
+  const cl = $("#clinique").value.replace(/\s+/g, " ").trim(), fin = $("#fin").value;
+  if (!PRIV) return er("Chargez d'abord votre clé privée (étape 1).");
+  if (!cl) return er("Écrivez le nom de la clinique.");
+  if (!fin) return er("Choisissez la date de fin.");
+  if (fin < auj()) return er("La date de fin est déjà passée.");
+  const sel = $("#formule"), formule = +sel.value ? sel.options[sel.selectedIndex].text : `jusqu'au ${fr(fin)}`;
+  const charge = { v: 1, c: cl, d: fin, f: formule, e: auj(), i: b64u(crypto.getRandomValues(new Uint8Array(6))) };
+  const p = b64u(new TextEncoder().encode(JSON.stringify(charge)));
+  const sig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, PRIV, new TextEncoder().encode(p)));
+  const code = `SC1.${p}.${b64u(sig)}`;
+  const tous = clients(), k = norm(cl), c = tous[k] || { nom: cl, codes: [] };
+  c.nom = cl; c.tel = $("#telClient").value.trim() || c.tel || ""; if (!c.fin || fin > c.fin) c.fin = fin;
+  c.codes.push({ date: auj(), fin, formule, moyen: $("#moyen").value, montant: $("#montant").value.trim(), transaction: $("#transaction").value.trim(), code });
+  tous[k] = c; garder(tous);
+  dernier = { code, cl, fin, tel: c.tel };
+  $("#code").textContent = code; $("#resultat").hidden = false;
+  for (const id of ["#clinique", "#telClient", "#montant", "#transaction"]) $(id).value = "";
+  liste(); majFin();
+});
+$("#btnCopier").addEventListener("click", async () => { try { await navigator.clipboard.writeText(dernier.code); $("#btnCopier").textContent = "✓ Copié"; setTimeout(() => $("#btnCopier").textContent = "📋 Copier le code", 1500); } catch (e) { alert(dernier.code); } });
+$("#btnWa").addEventListener("click", () => {
+  const msg = `Bonjour, merci pour votre paiement.\nVoici votre code d'activation Stock Clinique pour ${dernier.cl}, valable jusqu'au ${fr(dernier.fin)} :\n\n${dernier.code}\n\nDans l'application : Réglages → Abonnement → Entrer un code d'activation, collez le code puis touchez « Activer ».`;
+  window.open(`https://wa.me/${String(dernier.tel || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+function liste() {
+  const t = Object.values(clients()).sort((a, b) => (a.fin || "").localeCompare(b.fin || ""));
+  $("#listeClients").innerHTML = t.map(c => `<option value="${esc(c.nom)}">`).join("");
+  $("#tClients").innerHTML = t.length ? t.map(c => {
+    const j = Math.round((dl(c.fin) - dl(auj())) / 864e5), dp = c.codes[c.codes.length - 1] || {};
+    const p = j < 0 ? `<span class="pill r">terminé</span>` : j < 14 ? `<span class="pill o">${j + 1} j restants</span>` : `<span class="pill g">actif</span>`;
+    return `<tr><td><b>${esc(c.nom)}</b><div class="muted">${esc(c.tel)}</div></td><td>${fr(c.fin)}</td><td>${p}</td><td>${fr(dp.date)} · ${esc(dp.moyen)} ${esc(dp.montant)}<div class="muted">${esc(dp.transaction)}</div></td><td>${c.codes.length}</td>
+    <td><button class="sm" data-renouv="${esc(c.nom)}">Renouveler</button></td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="muted">Aucun client pour l'instant.</td></tr>`;
+}
+$("#tClients").addEventListener("click", e => { const b = e.target.closest("[data-renouv]"); if (!b) return; $("#clinique").value = b.dataset.renouv; $("#telClient").value = ""; majFin(); $("#clinique").scrollIntoView({ behavior: "smooth", block: "center" }); });
+$("#btnCsv").addEventListener("click", () => {
+  const q = v => /[";\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+  const L = [["Clinique", "Téléphone", "Date", "Formule", "Fin", "Moyen", "Montant", "Transaction"]];
+  for (const c of Object.values(clients())) for (const x of c.codes) L.push([c.nom, c.tel, x.date, x.formule, x.fin, x.moyen, x.montant, x.transaction]);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + L.map(l => l.map(q).join(";")).join("\r\n")], { type: "text/csv" }));
+  a.download = `abonnements-stock-clinique_${auj()}.csv`; a.click();
+});
+$("#btnVerifier").addEventListener("click", async () => {
+  const r = $("#resVerif"), m = /^SC1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec($("#aVerifier").value.replace(/\s+/g, ""));
+  if (!m) return r.innerHTML = '<span class="err">Format incorrect.</span>';
+  try {
+    const p = JSON.parse(new TextDecoder().decode(deb64u(m[1])));
+    const sig = PUB ? await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, PUB, deb64u(m[2]), new TextEncoder().encode(m[1])) : null;
+    r.innerHTML = `${esc(p.c)} · jusqu'au <b>${fr(p.d)}</b> · créé le ${fr(p.e)} — ` + (sig === null ? '<span class="muted">chargez la clé pour vérifier la signature</span>' : sig ? '<span class="ok">signature valide</span>' : '<span class="err">signature NON valide</span>');
+  } catch (e) { r.innerHTML = '<span class="err">Code illisible.</span>'; }
+});
+$("#btnNouvelles").addEventListener("click", async () => {
+  if (!confirm("Créer une nouvelle paire de clés ? Les codes déjà donnés ne marcheront plus quand vous aurez changé la clé publique de l'application.")) return;
+  const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const pv = await crypto.subtle.exportKey("jwk", k.privateKey), pb = await crypto.subtle.exportKey("jwk", k.publicKey);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ usage: "Stock Clinique - cle privee du fournisseur. NE JAMAIS PARTAGER.", kty: pv.kty, crv: pv.crv, x: pv.x, y: pv.y, d: pv.d }, null, 1)], { type: "application/json" }));
+  a.download = "CLE-PRIVEE-FOURNISSEUR-stock-clinique.json"; a.click();
+  $("#nouvPub").textContent = JSON.stringify({ kty: pb.kty, crv: pb.crv, x: pb.x, y: pb.y }); $("#nouvelles").hidden = false;
+});
+liste(); majFin();
+</script>
+</body>
+</html>
