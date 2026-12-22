@@ -21,6 +21,8 @@
  *   GET  …/api/annuaire/<id>/contact  téléphone et e-mail d'une fiche publiée, si son titulaire a accepté de les afficher
  *   GET  …/api/annuaire/gestion, PUT et DELETE …/api/annuaire/<id>  validation, modification, suppression (mot de passe administrateur)
  *
+ * Courriels : email() reçoit ce qui arrive sur contact@apsasante.com, le transfère et envoie l'accusé de réception (voir courriel/accuse.js).
+ *
  * Édition internationale de APSA Clinique : /international/app/… sert les mêmes fichiers que /app/ (voir servirInternational).
  *
  * Aucun numéro de carte ni code secret ne passe ici. Un moyen de paiement n'apparaît sur le site
@@ -28,6 +30,8 @@
 import { DurableObject } from "cloudflare:workers";
 import { routePartage } from "../partage/partage.js";
 export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (APSA Clinique)
+import { courrielEntrant } from "../courriel/accuse.js";
+export { Accuses } from "../courriel/accuse.js";   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
 /* Mêmes formules, dans le même ordre, que sur le site. Les prix d'ici font foi. */
@@ -434,6 +438,7 @@ async function refus(env, caisse, req) {                                        
   await caisse.trop(ip, 0, 10); return rep({ erreur: "Mot de passe refusé." }, 401);
 }
 export default {
+  email: courrielEntrant,
   async fetch(req, env) {
     const partage = await routePartage(req, env); if (partage) return partage;
     const url = new URL(req.url);

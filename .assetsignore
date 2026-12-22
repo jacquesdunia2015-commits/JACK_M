@@ -7,6 +7,7 @@ paiement
 .dev.vars
 node_modules
 partage
+courriel
 kibo/LISEZ-MOI.md
 i18n/outils
 i18n/fr.json
