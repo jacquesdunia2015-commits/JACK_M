@@ -44,7 +44,7 @@ nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
 nav a:hover{color:var(--ink)}
 .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer}
 .lang:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-@media(max-width:860px){nav{display:none}.bar .lang{margin-left:auto}}
+@media(max-width:860px){nav{display:none}.bar .lang,.bar .lang-apsa{margin-left:auto}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.main{background:var(--yellow);color:#0b1f33}
 .btn.main:hover{filter:brightness(1.05)}
@@ -124,6 +124,7 @@ footer b{color:#fff}
 .apsa-top{border-left:0;padding-left:0;padding-right:14px;border-right:1px solid var(--line)}
 .cta.center{justify-content:center;margin-top:36px}
 </style>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <div class="flag"></div>
@@ -138,7 +139,7 @@ footer b{color:#fff}
       <a href="#questions" data-i="n3">Questions</a>
       <a href="#contact" data-i="n4">Contact</a>
     </nav>
-    <button class="lang" id="lang" type="button" aria-label="Change language">English</button>
+    <button class="lang" id="lang" type="button" aria-label="Change language">English</button><span class="lang-apsa" data-apsa-langue></span>
   </div>
 </header>
 <main id="top">
@@ -409,6 +410,8 @@ function render(l){
 }
 let lang = 'fr';
 try { lang = localStorage.getItem('sc-site-lang') || 'fr'; } catch (_) {}
+/* Le choix de langue de tout le site (/i18n/i18n.js) traduit la page depuis le français : on garde donc le texte français. */
+if (window.APSA_I18N) { lang = 'fr'; btn.hidden = true; }
 render(lang);
 btn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; render(lang); });
 document.getElementById('yr').textContent = new Date().getFullYear();

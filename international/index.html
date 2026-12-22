@@ -30,13 +30,14 @@ table{border-collapse:collapse;width:100%;max-width:640px}td,th{border-bottom:1p
 footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
 [hidden]{display:none!important}
 </style>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <div class="band"></div>
 <header>
   <img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="260" height="100">
   <p class="contacts">apsasante.com · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p>
-  <div class="langues" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fr" aria-pressed="false">Français</button></div>
+  <div data-apsa-langue style="margin:10px 0 0"></div><div class="langues" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fr" aria-pressed="false">Français</button></div>
 </header>
 
 <main lang="en" data-l="en">
@@ -89,6 +90,11 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
   for (var k = 0; k < b.length; k++) b[k].onclick = function () { choisir(this.dataset.l); };
   var l0 = ""; try { l0 = localStorage.getItem("apsaIntlLangue") || ""; } catch (e) { }
   choisir(l0 || ((navigator.language || "").slice(0, 2) === "fr" ? "fr" : "en"));
+  /* Avec le choix de langue de tout le site (/i18n/i18n.js) : anglais = la version anglaise ci-dessus ; toute autre langue = la version française, traduite. */
+  if (window.APSA_I18N) {
+    var g = document.querySelector(".langues"); if (g) g.hidden = true;
+    addEventListener("apsa:langue", function (e) { var l = e.detail.langue; choisir(l === "en" ? "en" : "fr"); document.documentElement.lang = l === "nl" ? "nl-BE" : l; });
+  }
 })();
 </script>
 </body>
