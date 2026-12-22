@@ -37,7 +37,7 @@
 <a id="fr"></a>
 ## Guide simple (Français)
 
-Téléphone et WhatsApp : +243 999 870 833 · Site web : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Téléphone et WhatsApp : +243 999 870 833 · Site web : apsasante.com · E-mail : contact@apsasante.com
 
 Application créée par APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -330,7 +330,7 @@ Ce guide explique pas à pas comment utiliser APSA Clinique. Lisez une partie à
 <a id="en"></a>
 ## Simple guide (English)
 
-Phone and WhatsApp : +243 999 870 833 · Website : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Email : contact@apsasante.com
+Phone and WhatsApp : +243 999 870 833 · Website : apsasante.com · Email : contact@apsasante.com
 
 App made by APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DRC
 
@@ -623,7 +623,7 @@ This guide explains, step by step, how to use APSA Clinique. Read one part at a 
 <a id="sw"></a>
 ## Mwongozo rahisi (Kiswahili)
 
-Simu na WhatsApp : +243 999 870 833 · Tovuti : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Barua pepe : contact@apsasante.com
+Simu na WhatsApp : +243 999 870 833 · Tovuti : apsasante.com · Barua pepe : contact@apsasante.com
 
 Programu imetengenezwa na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DRC
 
@@ -916,7 +916,7 @@ Siku 30 za majaribio bure. Baadaye, usajili wa mwezi 1 ni 5 $ kwa miezi 6 ya kwa
 <a id="ln"></a>
 ## Guide ya pete (Lingála)
 
-Telefone mpe WhatsApp : +243 999 870 833 · Site internet : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefone mpe WhatsApp : +243 999 870 833 · Site internet : apsasante.com · E-mail : contact@apsasante.com
 
 Application esalemi na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -1209,7 +1209,7 @@ Mikolo 30 ya komeka ofele. Sima, abonnement ya sanza 1 ezali 5 $ mpo na sanza 6 
 <a id="lua"></a>
 ## Mukanda wa dilonga wa bupele (Tshiluba)
 
-Telefone ne WhatsApp : +243 999 870 833 · Site internet : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefone ne WhatsApp : +243 999 870 833 · Site internet : apsasante.com · E-mail : contact@apsasante.com
 
 Application mienzibue kudi APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -1502,7 +1502,7 @@ Matuku 30 a diteta dia patupu. Pashishe, abonnement wa ngondo 1 udi 5 $ mu ngond
 <a id="kg"></a>
 ## Nzila ya pete ya kusadila (Kikongo)
 
-Telefone mpi WhatsApp : +243 999 870 833 · Site internet : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefone mpi WhatsApp : +243 999 870 833 · Site internet : apsasante.com · E-mail : contact@apsasante.com
 
 Application me salama na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -1795,7 +1795,7 @@ Bilumbu 30 ya kumeka ya pamba. Na nima, abonnement ya ngonda 1 kele 5 $ na ngond
 <a id="es"></a>
 ## Guía sencilla (Español)
 
-Teléfono y WhatsApp : +243 999 870 833 · Sitio web : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Correo : contact@apsasante.com
+Teléfono y WhatsApp : +243 999 870 833 · Sitio web : apsasante.com · Correo : contact@apsasante.com
 
 Aplicación creada por APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -2088,7 +2088,7 @@ Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada ve
 <a id="hi"></a>
 ## आसान गाइड (हिन्दी)
 
-फ़ोन और WhatsApp : +243 999 870 833 · वेबसाइट : apsasante.jacquesdunia2015.workers.dev · apsasante.com · ईमेल : contact@apsasante.com
+फ़ोन और WhatsApp : +243 999 870 833 · वेबसाइट : apsasante.com · ईमेल : contact@apsasante.com
 
 ऐप APSA द्वारा बनाया गया — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -2381,7 +2381,7 @@ Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada ve
 <a id="zh"></a>
 ## 简明使用指南 (中文)
 
-电话和 WhatsApp : +243 999 870 833 · 网站 : apsasante.jacquesdunia2015.workers.dev · apsasante.com · 电子邮件 : contact@apsasante.com
+电话和 WhatsApp : +243 999 870 833 · 网站 : apsasante.com · 电子邮件 : contact@apsasante.com
 
 应用由 APSA 开发 — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -2674,7 +2674,7 @@ Esta guía explica, paso a paso, cómo usar APSA Clinique. Lea una parte cada ve
 <a id="bm"></a>
 ## Ɲɛfɔli nɔgɔman (Bamanankan)
 
-Telefɔni ni WhatsApp : +243 999 870 833 · Ɛntɛrinɛti siti : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefɔni ni WhatsApp : +243 999 870 833 · Ɛntɛrinɛti siti : apsasante.com · E-mail : contact@apsasante.com
 
 Application dilanna APSA fɛ — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -2967,7 +2967,7 @@ Tile 30 lajɛli fu. O kɔ, kalo 1 abonnement ye 5 $ ye kalo 6 fɔlɔw kɔnɔ (da
 <a id="wo"></a>
 ## Guide bu yomb (Wolof)
 
-Telefon ak WhatsApp : +243 999 870 833 · Site web : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefon ak WhatsApp : +243 999 870 833 · Site web : apsasante.com · E-mail : contact@apsasante.com
 
 Application bi APSA moo ko def — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -3260,7 +3260,7 @@ Guide bii dafay won, ci tànk ak tànk, ni ñuy jëfandikoo APSA Clinique. Jàng
 <a id="rw"></a>
 ## Imfashanyigisho yoroshye (Kinyarwanda)
 
-Telefoni na WhatsApp : +243 999 870 833 · Urubuga : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Imeyili : contact@apsasante.com
+Telefoni na WhatsApp : +243 999 870 833 · Urubuga : apsasante.com · Imeyili : contact@apsasante.com
 
 Porogaramu yakozwe na APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC (ubusemuzi bwa AI, buzasubirwamo)
 
@@ -3553,7 +3553,7 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 <a id="ar"></a>
 ## دليل مبسّط (العربية)
 
-الهاتف وWhatsApp : +243 999 870 833 · الموقع الإلكتروني : apsasante.jacquesdunia2015.workers.dev · apsasante.com · البريد الإلكتروني : contact@apsasante.com
+الهاتف وWhatsApp : +243 999 870 833 · الموقع الإلكتروني : apsasante.com · البريد الإلكتروني : contact@apsasante.com
 
 تطبيق من إنشاء APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma، جمهورية الكونغو الديمقراطية
 
@@ -3846,7 +3846,7 @@ Iminsi 30 yo kugerageza ku buntu. Nyuma yaho, ifatabuguzi ry'ukwezi 1 ni 5 $ mu 
 <a id="pt"></a>
 ## Guia simples (Português)
 
-Telefone e WhatsApp : +243 999 870 833 · Site : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefone e WhatsApp : +243 999 870 833 · Site : apsasante.com · E-mail : contact@apsasante.com
 
 Aplicativo criado pela APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -4139,7 +4139,7 @@ Este guia explica passo a passo como usar o APSA Clinique. Leia uma parte de cad
 <a id="de"></a>
 ## Einfache Anleitung (Deutsch)
 
-Telefon und WhatsApp : +243 999 870 833 · Website : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-Mail : contact@apsasante.com
+Telefon und WhatsApp : +243 999 870 833 · Website : apsasante.com · E-Mail : contact@apsasante.com
 
 App erstellt von APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, DR Kongo
 
@@ -4432,7 +4432,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie Sie APSA Clinique benutzen. L
 <a id="it"></a>
 ## Guida semplice (Italiano)
 
-Telefono e WhatsApp : +243 999 870 833 · Sito web : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telefono e WhatsApp : +243 999 870 833 · Sito web : apsasante.com · E-mail : contact@apsasante.com
 
 Applicazione creata da APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RDC
 
@@ -4725,7 +4725,7 @@ Questa guida spiega passo dopo passo come usare APSA Clinique. Leggete una parte
 <a id="ha"></a>
 ## Jagora mai sauƙi (Hausa)
 
-Waya da WhatsApp : +243 999 870 833 · Shafin yanar gizo : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Imel : contact@apsasante.com
+Waya da WhatsApp : +243 999 870 833 · Shafin yanar gizo : apsasante.com · Imel : contact@apsasante.com
 
 Manhajar da APSA — Actions pour la Promotion de la Santé en Afrique ta ƙirƙira · WhatsApp +243 999 870 833 · Goma, DR Kongo
 
@@ -5018,7 +5018,7 @@ Gwaji kyauta na kwana 30. Bayan haka, kuɗin amfani na wata 1 5 $ ne na watanni 
 <a id="yo"></a>
 ## Ìtọ́sọ́nà tó rọrùn (Yorùbá)
 
-Fóònù àti WhatsApp : +243 999 870 833 · Ojú-ìwé ayélujára : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Fóònù àti WhatsApp : +243 999 870 833 · Ojú-ìwé ayélujára : apsasante.com · E-mail : contact@apsasante.com
 
 Áàpù tí APSA — Actions pour la Promotion de la Santé en Afrique ṣẹ̀dá · WhatsApp +243 999 870 833 · Goma, DR Kóńgò
 
@@ -5311,7 +5311,7 @@ Fóònù àti WhatsApp : +243 999 870 833 · Ojú-ìwé ayélujára : apsasante.
 <a id="ig"></a>
 ## Ntuziaka dị mfe (Igbo)
 
-Ekwentị na WhatsApp : +243 999 870 833 · Weebụsaịtị : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Email : contact@apsasante.com
+Ekwentị na WhatsApp : +243 999 870 833 · Weebụsaịtị : apsasante.com · Email : contact@apsasante.com
 
 APSA — Actions pour la Promotion de la Santé en Afrique mepụtara app a · WhatsApp +243 999 870 833 · Goma, DR Congo
 
@@ -5604,7 +5604,7 @@ Ntuziaka a na-akọwa nzọụkwụ site na nzọụkwụ otu esi eji APSA Clini
 <a id="ff"></a>
 ## Gaydal ganndal (Pulaar)
 
-Telefon e WhatsApp : +243 999 870 833 · Lowre geese : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Iimeel : contact@apsasante.com
+Telefon e WhatsApp : +243 999 870 833 · Lowre geese : apsasante.com · Iimeel : contact@apsasante.com
 
 Jaaɓnirgal tafaama ko APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RD Kongo
 
@@ -5897,7 +5897,7 @@ Ngal gaydal ina firta, daawal e daawal, no huutoretee APSA Clinique. Jaŋngu ta�
 <a id="tw"></a>
 ## Akwankyerɛ a ɛyɛ mmerɛ (Twi)
 
-Fon ne WhatsApp : +243 999 870 833 · Website : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Fon ne WhatsApp : +243 999 870 833 · Website : apsasante.com · E-mail : contact@apsasante.com
 
 App a APSA — Actions pour la Promotion de la Santé en Afrique na ɛyɛeɛ · WhatsApp +243 999 870 833 · Goma, DR Congo
 
@@ -6190,7 +6190,7 @@ Nna 30 sɔhwɛ kwa. Ɛno akyi, bosome 1 subscription yɛ 5 $ abosome 6 a ɛdi ka
 <a id="ht"></a>
 ## Gid senp (Kreyòl ayisyen)
 
-Telefòn ak WhatsApp : +243 999 870 833 · Sit entènèt : apsasante.jacquesdunia2015.workers.dev · apsasante.com · Imèl : contact@apsasante.com
+Telefòn ak WhatsApp : +243 999 870 833 · Sit entènèt : apsasante.com · Imèl : contact@apsasante.com
 
 Aplikasyon APSA — Actions pour la Promotion de la Santé en Afrique kreye · WhatsApp +243 999 870 833 · Goma, RDK
 
@@ -6483,7 +6483,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alaf
 <a id="ja"></a>
 ## かんたんガイド (日本語)
 
-電話と WhatsApp : +243 999 870 833 · ウェブサイト : apsasante.jacquesdunia2015.workers.dev · apsasante.com · メール : contact@apsasante.com
+電話と WhatsApp : +243 999 870 833 · ウェブサイト : apsasante.com · メール : contact@apsasante.com
 
 アプリ制作：APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma、コンゴ民主共和国
 
@@ -6776,7 +6776,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alaf
 <a id="ko"></a>
 ## 쉬운 안내서 (한국어)
 
-전화 및 WhatsApp : +243 999 870 833 · 웹사이트 : apsasante.jacquesdunia2015.workers.dev · apsasante.com · 이메일 : contact@apsasante.com
+전화 및 WhatsApp : +243 999 870 833 · 웹사이트 : apsasante.com · 이메일 : contact@apsasante.com
 
 앱 제작: APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, 콩고민주공화국
 
@@ -7069,7 +7069,7 @@ Gid sa a esplike etap pa etap kijan pou sèvi ak APSA Clinique. Li yon pati alaf
 <a id="id"></a>
 ## Panduan sederhana (Bahasa Indonesia)
 
-Telepon dan WhatsApp : +243 999 870 833 · Situs web : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Telepon dan WhatsApp : +243 999 870 833 · Situs web : apsasante.com · E-mail : contact@apsasante.com
 
 Aplikasi dibuat oleh APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, RD Kongo
 
@@ -7362,7 +7362,7 @@ Uji coba gratis 30 hari. Setelah itu, langganan 1 bulan seharga 5 $ selama 6 bul
 <a id="vi"></a>
 ## Hướng dẫn đơn giản (Tiếng Việt)
 
-Điện thoại và WhatsApp : +243 999 870 833 · Trang web : apsasante.jacquesdunia2015.workers.dev · apsasante.com · E-mail : contact@apsasante.com
+Điện thoại và WhatsApp : +243 999 870 833 · Trang web : apsasante.com · E-mail : contact@apsasante.com
 
 Ứng dụng do APSA — Actions pour la Promotion de la Santé en Afrique tạo ra · WhatsApp +243 999 870 833 · Goma, CHDC Congo
 
@@ -7655,7 +7655,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 <a id="th"></a>
 ## คู่มือฉบับง่าย (ไทย)
 
-โทรศัพท์และ WhatsApp : +243 999 870 833 · เว็บไซต์ : apsasante.jacquesdunia2015.workers.dev · apsasante.com · อีเมล : contact@apsasante.com
+โทรศัพท์และ WhatsApp : +243 999 870 833 · เว็บไซต์ : apsasante.com · อีเมล : contact@apsasante.com
 
 แอปสร้างโดย APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, สาธารณรัฐประชาธิปไตยคองโก
 
@@ -7948,7 +7948,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 <a id="bn"></a>
 ## সহজ গাইড (বাংলা)
 
-ফোন ও WhatsApp : +243 999 870 833 · ওয়েবসাইট : apsasante.jacquesdunia2015.workers.dev · apsasante.com · ই-মেইল : contact@apsasante.com
+ফোন ও WhatsApp : +243 999 870 833 · ওয়েবসাইট : apsasante.com · ই-মেইল : contact@apsasante.com
 
 অ্যাপটি তৈরি করেছে APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma, ডিআর কঙ্গো
 
@@ -8241,7 +8241,7 @@ Dùng thử miễn phí 30 ngày. Sau đó, thuê bao 1 tháng giá 5 $ trong 6 
 <a id="ur"></a>
 ## آسان گائیڈ (اردو)
 
-فون اور WhatsApp : +243 999 870 833 · ویب سائٹ : apsasante.jacquesdunia2015.workers.dev · apsasante.com · ای میل : contact@apsasante.com
+فون اور WhatsApp : +243 999 870 833 · ویب سائٹ : apsasante.com · ای میل : contact@apsasante.com
 
 ایپ بنانے والے: APSA — Actions pour la Promotion de la Santé en Afrique · WhatsApp +243 999 870 833 · Goma، جمہوری جمہوریہ کانگو
 
