@@ -53,7 +53,7 @@ async function page(p) {
   };
   releve();
   const ancres = [...new Set([...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href")).filter(h => h.length > 1))];
-  for (const h of ancres) { w.location.hash = h.slice(1); w.dispatchEvent(new w.HashChangeEvent("hashchange")); await new Promise(r => setTimeout(r, h === "#afrique" ? 600 : 60)); releve(); }
+  for (const h of ancres) { w.location.hash = h.slice(1); w.dispatchEvent(new w.HashChangeEvent("hashchange")); await new Promise(r => setTimeout(r, h === "#afrique" ? 800 : 200)); releve(); }
   const info = { lang: d.documentElement.lang, dir: d.documentElement.dir, titre: d.title, bouton: (d.querySelector(".apsa-lg span") || {}).textContent };
   w.close();
   return { restes, info };
