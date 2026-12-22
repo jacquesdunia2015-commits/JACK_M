@@ -1,0 +1,300 @@
+Ekoki kobomba te: esika ya kobomba na navigateur etondi. Sala sauvegarde.
+Azali na nsima: {m}
+Ndambo
+Afuti nyonso
+Oyo ezali code ya LocaSuivi te. Ebandaka na LS1. Tala soki ozwi yango mobimba.
+Navigateur oyo ekoki kotala code te. Fungola LocaSuivi na adresse na yango ya https.
+Code oyo ezali malamu te (signature ya mabe). Senga code ya sika epai ya APSA.
+Code oyo ezali malamu te.
+Komikomisa
+Komeka ofele: etikali mikolo {n}, kino {d}.
+Komeka ofele mobimba: etikali mikolo {n}, kino {d}.
+Ozali kolanda bandako {n}, koleka formule na yo ({l}). LocaSuivi ezali sikoyo kaka mpo na kotanga: okoki kotala, kobimisa na papier mpe kobomba. Mikomisa mpo na kokoba. Eloko moko te ekolimwa.
+Abonnement esilaki na {d}. Zongisa yango mpo na kokoba.
+Abonnement na yo ekosila na {d}. Kobosana te kozongisa yango.
+Kokanga
+LocaSuivi ezali kaka mpo na kotanga. Mikomisa mpo na kobakisa to kobongola.
+Kolanda lifuti ya bandako
+Kotia na telefone
+Programme ya APSA, Actions pour la Promotion de la Santé en Afrique
+Boyei malamu na LocaSuivi
+LocaSuivi esalisaka yo kolanda lifuti ya bandako: nani afuti, nani azali na nsima, mbongo boni ozali kozela sanza oyo. Ebombaka reçu mpo na lifuti nyonso mpe ebongisaka maloba ya kokundwela na WhatsApp to SMS mpo na bafandi ya bandako na yo.
+Mikolo 30 ya komeka ofele, kozanga ndelo. Ba donnée na yo etikalaka kaka na appareil oyo: kobosana te kosala ba sauvegarde.
+Mbongo oyo bafutelaka mingi
+Dolare ya Amerika ($)
+Falanga ya Kongo (FC)
+Kobanda
+Komeka na ndakisa
+Etando ya makambo
+Bazali kozela sanza oyo ({m})
+Bazwi sanza oyo
+Banyongo kino lelo
+Bandako ezali na bato
+{o} na kati ya {n}
+Kokoma lifuti
+Contrat ya sika
+Kobakisa ndako
+Bazali na nsima
+Mofandi
+Ndako
+Nyongo etikali
+Nsima
+mikolo {n}
+Kokundwela
+Moto moko te azali na nsima.
+Ba contrat oyo ekosila noki
+esili
+na mikolo {n}
+Contrat moko te ekosila na mikolo 60 oyo ezali koya.
+Banda na kobakisa bandako na yo, sima bafandi mpe ba contrat na bango.
+Bandako
+bandako {n}
+Adresse
+Lifuti
+Afandi
+Ezali pamba
+Kopesa na lifuti
+Ndako moko te naino.
+Formule na yo endimi bandako {n}. Pona formule monene mpo na kobakisa.
+Kobongola ndako
+Lolenge
+Mbongo
+Makomi
+Kolongola
+Koma nkombo mpe lifuti.
+Ebombami.
+Bafandi
+Kobakisa mofandi
+Luka nkombo to nimero ya telefone
+Nkombo
+Telefone
+Ezalela
+Liste ya moindo
+Mofandi moko te.
+Kobongola mofandi
+Lokota ya kokundwela
+Kotia na liste na ngai ya moindo (kopesa moto oyo ndako lisusu te)
+Koma nkombo.
+Keba: nimero oyo ezali ya « {n} », na liste na yo ya moindo. Kokoba?
+Ba contrat
+Afuti kino
+Esilaki na {d}
+Contrat moko te.
+Bakisa ndako liboso.
+Kobongola contrat
+Ndako *
+Mofandi *
+Mofandi ya sika…
+Garantie ezwami
+Lifuti oyo bafuti liboso ekomamaka lokola lifuti: LocaSuivi ekabolaka yango yango moko na sanza oyo elandi.
+Makomi mpe mibeko
+Pona ndako mpe mofandi, mokolo ya kobanda mpe lifuti.
+Nsuka ya contrat ezali liboso ya ebandeli.
+« {n} » azali na liste na yo ya moindo. Kokoba?
+Mbongo ya liboso naino ekabolami te: {m}
+mokolo ya {j} ya sanza nyonso
+Oyo ezali koya: {m} na {d}
+Contrat
+kozanga mokolo ya nsuka
+Garantie
+ezwami te
+Kokundwela mofandi
+Kobongola
+Kosilisa contrat
+Kobimisa na papier
+Sanza na sanza
+Mokolo ya kofuta: {d}
+Afuti
+Afuti liboso
+Etikali {m}
+Afuti te
+Ezali koya
+Contrat ebandi naino te.
+Lifuti oyo ezwami
+Mokolo
+Motuya
+Lolenge ya kofuta
+Reçu
+Lifuti moko te ekomami.
+Moto ayanoli
+Sala contrat liboso.
+Kobongola lifuti
+Contrat (mofandi · ndako) *
+Lolenge ya kofuta
+Pona contrat, motuya mpe mokolo.
+Lifuti ekomami. Reçu oyo.
+Nyongo kino lelo: {m}
+Afuti nyonso. Lifuti oyo ezali koya: {m} na {d}
+Lifuti
+Sanza
+Excel (CSV)
+Motango ya sanza
+lifuti {n}
+Lifuti moko te sanza oyo.
+Reçu {num} — {b}\nEzwami epai ya {l}: {m} ({moyen}) na {d}.\nNdako: {x}.\nSanza: {mois}.\nNyongo etikali: {r}.\nMatondi.
+ndambo
+Reçu ya lifuti
+Ezwami epai ya
+mbongo ya
+Sanza oyo afuti
+Mokolo ya kofuta
+Nyongo kino lelo
+Signature ya nkolo-ndako
+Ebimisami na {d}
+Reçu esalemi na LocaSuivi, programme ya APSA
+Kobimisa to PDF
+Kotinda na WhatsApp
+Kokundwela {n}
+Lokota ya maloba
+Maloba (okoki kobongola yango)
+Mofandi oyo azali na nimero te: bakisa yango na fiche na ye.
+Maloba ekobima na telefone na yo, na WhatsApp to SMS. LocaSuivi etindaka eloko te yango moko.
+{n} · {l}: {m} efutami te ({mois})
+{n} · {l}: lifuti {m}
+asili kofuta {m}
+Nsuka ya contrat: {n} · {l}
+Manaka ya mikolo 60 oyo ezali koya
+Poso oyo: lifuti {n} ezali kozelama.
+Eloko moko te.
+Ba rapport
+Mbongo ebimi (kobongisa, mpako…)
+Rapport ya mobu {a}
+Ezelami
+Ezwami
+Mbongo ebimi
+Motango
+Banyongo ya mofandi na mofandi
+Nyongo moko te.
+Mbongo ebimi
+Koma ntina mpe motuya.
+Mibongiseli
+Nkolo-ndako
+Code ya kofungola ekangami na nkombo oyo: bongola yango te.
+Mbongo oyo osalelaka mingi
+Lolenge ya kotala
+Lokola appareil
+Pole
+Molili
+Kobomba
+Abonnement
+Komeka ofele mobimba kino {d}.
+Formule {f} kino {d} (bandako {n}).
+Formule ya ofele {f}: bandako {n} kaka.
+Ozali kolanda bandako {n}.
+Komikomisa to kokotisa code
+Code PIN
+Senga code ntango LocaSuivi efungwami na appareil oyo.
+Kobongola code
+Kopona code
+Kolongola code
+Sauvegarde
+Ba donnée na yo ezali kaka na appareil oyo. Sala sauvegarde poso nyonso mpe bomba fichier na esika mosusu (WhatsApp epai na yo moko, clé USB, Google Drive). Fichier yango esalisaka mpe kokende na telefone to ordinateur mosusu.
+Kokita sauvegarde
+Kozongisa
+Sauvegarde ya nsuka: {d}
+Kotia na appareil mosusu
+Mpo na biso
+LocaSuivi ezali programme ya association APSA, Actions pour la Promotion de la Santé en Afrique.
+Buku ya misala
+Kolongola nyonso na appareil oyo
+Code na yo ya kofungola ekangami na « {n} ». Soki obongoli nkombo, ekosala lisusu te. Kokoba?
+Kotia na esika ya ba donnée ya appareil oyo sauvegarde ya {d}?
+Sauvegarde ezongisami.
+Fichier oyo ezali sauvegarde ya LocaSuivi te.
+Soki obosani code, okolongola nyonso mpe okozongisa sauvegarde.
+Code esengeli kozala na bitalaka 4 kino 8.
+Ba code mibale ekokani te.
+Code ebombami.
+Kofungola
+Code ya mabe.
+kino bandako {n}
+Sanza 1
+Sanza {n}
+na esika ya {p} $
+Kozwa copie
+Abonnement ya LocaSuivi
+komeka ofele kino {d}
+amikomisi kino {d}
+formule ya ofele (bandako {n})
+Code oyo ebombami ezali ya « {n} ». Nkombo na Mibongiseli esengeli kozala ndenge moko.
+Ofele libela kino bandako {n}. Koleka wana, pona formule:
+Pona formule
+Futa
+Benga APSA mpo na kofuta.
+Kofuta na carte
+Ntina ya lifuti: LocaSuivi {n}
+Tindela APSA elembo ya lifuti
+Kotindela APSA na WhatsApp
+APSA etalaka lifuti mpe ezongiselaka yo code ya kofungola.
+Kotia code ya kofungola
+Code ya kofungola (ebandaka na LS1.)
+Kofungola
+Tia code oyo ozwi epai ya APSA.
+Code oyo ezali ya « {n} ». Nkombo na Mibongiseli esengeli kozala ndenge moko.
+Code oyo esilaki na {d}.
+Abonnement efungwami kino {d}. Matondi!
+fungola LocaSuivi na Chrome, finá « Kotia na telefone » likolo, to menu ⋮ sima « Installer l'application ».
+fungola LocaSuivi na Safari, finá Partager ⬆ sima « Sur l'écran d'accueil ».
+na Chrome to Edge, finá elembo ya installation na barre ya adresse, to menu ⋮ sima « Installer LocaSuivi ».
+Sima ya kotia yango, LocaSuivi efungwamaka lokola programme mpe esalaka kozanga internet.
+Libongoli ya masini, esengeli moto oyo aloba lokota oyo atanga yango.
+Kolongola code PIN?
+Ndako oyo ezali na ba contrat: longola yango liboso.
+Kolongola ndako oyo?
+Mofandi oyo azali na ba contrat: longola yango liboso.
+Kolongola mofandi oyo?
+Kolongola contrat oyo mpe lifuti na yango {n}? Mpo na kobomba lisolo, salela « Kosilisa contrat ».
+Kolongola contrat oyo?
+Kolongola lifuti oyo?
+Ndako ekozala lisusu pamba. Lisolo ya lifuti ebombami.
+Copie esalemi.
+Kolongola nyonso na appareil oyo? Sala liboso sauvegarde.
+Solo kolongola nyonso?
+LocaSuivi etiami.
+Kotia LocaSuivi
+Nkombo na yo to nkombo ya agence na yo *
+Telefone na yo (WhatsApp)
+Nkombo ya ndako *
+Adresse (balabala, nimero, quartier, commune, engumba)
+Lifuti ya sanza *
+Nkombo mobimba *
+Telefone (WhatsApp)
+Carte d'identité (lolenge mpe nimero)
+Mosala / mopesi-mosala
+Moto ayanoli (nkombo)
+Telefone ya moto ayanoli
+Ebandeli ya contrat *
+Nsuka ya contrat
+Mokolo ya kofuta na sanza
+Garantie (motuya)
+Motuya ezwami *
+Mokolo *
+Nimero ya transaction (Mobile Money, banque)
+Makomi
+Ntina *
+Motuya *
+Adresse (na ba reçu)
+Mokolo ya kofuta oyo eyebani
+Code ya sika (bitalaka 4 kino 8)
+Zongela code
+Nimero ya transaction (SMS ozwi sima ya kofuta)
+Mokolo mofandi abimi
+Manaka
+Litambwisi
+Apartement
+Ndako
+Studio
+Shambre
+Magazini
+Biro
+Depo
+Lopango
+Mosusu
+Mbongo na loboko
+Banque
+Nyonso
+Banyongo
+Lifuti oyo ezali koya
+Nsuka ya ba contrat
+Komeka
+Agence
