@@ -1,38 +1,25 @@
-# Déploiement de LocaGest sur Render (https://render.com) en un clic :
-#   https://render.com/deploy?repo=https://github.com/jacquesdunia2015-commits/JACK_M
-# Render crée la base PostgreSQL et le service web, puis demande l'email et le
-# mot de passe du compte administrateur. Voir locagest/DEPLOIEMENT.md.
-databases:
-  - name: locagest-db
-    databaseName: locagest
-    user: locagest
-    plan: free
-
+# Hébergement en ligne de l'application de la clinique (dossier ivuriro/) sur Render.
+# Le registre est gardé sur un disque permanent : sans lui, toutes les données
+# seraient perdues à chaque redémarrage. Le disque exige une offre payante.
 services:
   - type: web
-    name: locagest
+    name: clinique-recettes
     runtime: node
-    plan: free
-    rootDir: locagest
-    buildCommand: npm ci && npm run build
-    startCommand: npm start
-    healthCheckPath: /api/health
-    autoDeploy: true
+    rootDir: ivuriro
+    region: frankfurt          # la région Render la plus proche du Rwanda
+    plan: starter
+    buildCommand: node --test tests/*.test.mjs   # rien à installer ; on refuse de déployer si un test échoue
+    startCommand: node serveur.mjs
+    healthCheckPath: /api/sante
+    numInstances: 1            # une seule instance : le registre est un fichier sur un disque
+    disk:
+      name: registre
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: locagest-db
-          property: connectionString
-      - key: JWT_SECRET
-        generateValue: true
-      - key: ADMIN_EMAIL
-        sync: false
-      - key: ADMIN_PASSWORD
-        sync: false
-      - key: APP_TIMEZONE
-        value: Africa/Kinshasa
-      - key: UPLOAD_DIR
-        value: uploads
-      # Emails : non configurés au départ (simulés, visibles dans les journaux).
-      # Ajouter ensuite SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS et MAIL_FROM
-      # dans Render > locagest > Environment (Brevo, SendGrid…).
+      - key: NODE_VERSION
+        value: "22"
+      - key: CLINIQUE_DONNEES
+        value: /var/data
+      - key: CLINIQUE_CODE_INSTALLATION
+        sync: false            # demandé au déploiement : protège la création du compte de la direction
