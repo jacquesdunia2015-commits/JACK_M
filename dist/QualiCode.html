@@ -10,9 +10,10 @@
 <!-- Empreinte de la version publiée. Remplacée automatiquement au déploiement
      par le commit et la date : c'est ce qui permet de savoir, en ouvrant le
      site, si l'on voit bien la dernière version et non une page en cache. -->
-<meta name="qc-version" content="3d19757 · fichier unique · 22/12/2026">
+<meta name="qc-version" content="29a76c6 · fichier unique · 22/12/2026">
 <meta name="qc-org-nom" content="APSA">
-<meta name="qc-org-drapeau" content="cd"><!-- cd = RD Congo, rw = Rwanda, bj = Bénin, vide = aucun -->
+<meta name="qc-org-drapeau" content=""><!-- vide = aucun (version internationale) ; cd = RD Congo, rw = Rwanda, bj = Bénin -->
+<meta name="qc-org-site" content="https://apsasante.com/"><!-- le logo de l'organisation par défaut renvoie vers ce site -->
 <!-- Logo officiel de l'organisation : déposez le fichier dans
      assets/logo/organisation.png. Sans ce fichier, une vignette portant les
      initiales est affichée. -->
@@ -94,6 +95,16 @@ button { font-family: inherit; color: inherit; }
 .project-name { font-size: 12.5px; color: var(--text-soft); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .icon-btn { border: 1px solid var(--border); background: var(--bg-panel); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 13px; }
 .icon-btn:hover { background: var(--bg-hover); }
+/* « Commencer ici » : bouton toujours visible, en couleur */
+.start-btn { border: 0; background: #0b7a4b; color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.start-btn:hover { filter: brightness(1.1); }
+body.mobile .start-btn { padding: 6px 10px; font-size: 12.5px; }
+.start-steps { padding-left: 20px; margin: 4px 0 10px; } .start-steps li { margin: 6px 0; }
+.start-apsa { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.start-logo { height: 54px; background: #fff; border-radius: 8px; padding: 4px; }
+.start-qr svg { display: block; border-radius: 6px; }
+.start-apsa-txt { font-size: 13px; flex: 1 1 180px; }
+.org-logo.is-link { cursor: pointer; }
 
 .ribbon-content { background: var(--bg-panel); padding: 6px 10px; min-height: 74px; }
 .ribbon-pane { display: none; gap: 14px; }
@@ -726,6 +737,7 @@ body.dark .diag-block { background: #3a2f1e; }
       <button data-tab="reports" data-i18n="tab_reports">Rapports</button>
     </nav>
     <div class="ribbon-right">
+      <button id="btnStartHere" class="start-btn" data-i18n-title="start_title" title="Commencer ici">▶ <span data-i18n="start_here">Commencer ici</span></button>
       <span id="projectName" class="project-name" title=""></span>
       <button id="btnLang" class="icon-btn" title="Français / English">🌐 <span id="langLabel">FR</span></button>
       <button id="btnInstallTop" class="icon-btn" data-i18n-title="m_install" title="Installer l'application">📲</button>
@@ -1449,6 +1461,13 @@ const LANGS = [
 
 const translations = {
   fr: {
+    start_here: "Commencer ici", start_title: "Commencer ici : les 3 premières étapes",
+    start_s1_t: "1. Importez un entretien.", start_s1: "Onglet « Importer » : fichier Word, PDF, texte, audio ou vidéo, discussion WhatsApp.",
+    start_s2_t: "2. Codez.", start_s2: "Ouvrez le document, sélectionnez un passage, puis choisissez ou créez un code.",
+    start_s3_t: "3. Retrouvez et analysez.", start_s3: "Activez vos codes (✅) : les extraits apparaissent dans « Segments ». Puis Analyse, Visualisation et Rapports.",
+    start_sample: "Pour découvrir sans vos données, ouvrez le projet exemple : une étude déjà codée.",
+    start_apsa: "QualiCode est une application de l'APSA. Toutes ses applications :",
+    start_go: "Importer mon premier entretien", start_demo: "Ouvrir le projet exemple",
     tab_home: "Accueil", tab_import: "Importer", tab_codes: "Codes", tab_memos: "Mémos",
     tab_variables: "Variables", tab_analysis: "Analyse", tab_visual: "Visualisation", tab_reports: "Rapports",
     my_projects: "Mes projets", my_projects_title: "Mes projets (sur cet ordinateur)",
@@ -1778,6 +1797,13 @@ const translations = {
     close: "Fermer",
   },
   en: {
+    start_here: "Start here", start_title: "Start here: the first 3 steps",
+    start_s1_t: "1. Import an interview.", start_s1: "“Import” tab: Word, PDF, text, audio or video file, WhatsApp chat.",
+    start_s2_t: "2. Code.", start_s2: "Open the document, select a passage, then choose or create a code.",
+    start_s3_t: "3. Retrieve and analyse.", start_s3: "Activate your codes (✅): the segments appear under “Segments”. Then Analysis, Visualisation and Reports.",
+    start_sample: "To explore without your own data, open the sample project: a study already coded.",
+    start_apsa: "QualiCode is an APSA app. All APSA apps:",
+    start_go: "Import my first interview", start_demo: "Open the sample project",
     tab_home: "Home", tab_import: "Import", tab_codes: "Codes", tab_memos: "Memos",
     tab_variables: "Variables", tab_analysis: "Analysis", tab_visual: "Visualization", tab_reports: "Reports",
     my_projects: "My projects", my_projects_title: "My projects (on this computer)",
@@ -4302,6 +4328,25 @@ function appliquerLogoEntete() {
   poserImage(marque, "orgLogo", "org-logo" + (vrai ? "" : " is-badge"), srcLogo,
     nom || "Organisation");
 
+  // Le logo par défaut (celui de l'organisation annoncée dans index.html, l'APSA)
+  // renvoie vers son site. Un logo choisi par l'utilisateur ne renvoie nulle part.
+  const logoEl = document.getElementById("orgLogo");
+  const site = meta("qc-org-site");
+  if (logoEl) {
+    const lien = !!(site && /^https:\/\//.test(site) && nom && nom === meta("qc-org-nom"));
+    logoEl.classList.toggle("is-link", lien);
+    if (lien) {
+      logoEl.title = nom + " · " + site.replace(/^https:\/\//, "").replace(/\/$/, "");
+      logoEl.setAttribute("role", "link");
+      logoEl.tabIndex = 0;
+      logoEl.onclick = () => window.open(site, "_blank", "noopener");
+      logoEl.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoEl.onclick(); } };
+    } else {
+      logoEl.removeAttribute("role"); logoEl.removeAttribute("tabindex");
+      logoEl.onclick = null; logoEl.onkeydown = null;
+    }
+  }
+
   // Drapeau national, toujours en dernier
   const dr = sourceDrapeau();
   poserImage(marque, "orgFlag", "org-flag", dr.src, dr.nom);
@@ -4346,6 +4391,21 @@ function enteteRapportHtml() {
 const meta = nom => document.querySelector(`meta[name="${nom}"]`)?.content || "";
 
 /**
+ * Version internationale : les appareils qui avaient reçu automatiquement le
+ * drapeau de la RDC (ancien réglage par défaut, avec l'APSA) le perdent une
+ * seule fois. Un drapeau choisi ensuite par l'utilisateur reste en place.
+ */
+function retirerDrapeauRdcParDefaut() {
+  try {
+    if (meta("qc-org-drapeau") || localStorage.getItem("qualicode.orgFlagIntl")) return;
+    localStorage.setItem("qualicode.orgFlagIntl", "1");
+    if (localStorage.getItem(CLE_DRAPEAU) === "cd" && localStorage.getItem(CLE_NOM) === (meta("qc-org-nom") || "APSA")) {
+      localStorage.removeItem(CLE_DRAPEAU);
+    }
+  } catch { /* ignore */ }
+}
+
+/**
  * Au tout premier lancement sur un appareil, adopte le co-marquage livré avec
  * l'application : nom de l'organisation, drapeau, et fichier de logo s'il est
  * fourni. Tout se règle dans les balises <meta> de index.html :
@@ -4358,6 +4418,7 @@ const meta = nom => document.querySelector(`meta[name="${nom}"]`)?.content || ""
  * ne touche plus à rien.
  */
 async function chargerLogoParDefaut(nomParDefaut = "") {
+  retirerDrapeauRdcParDefaut();
   let dejaChoisi = false;
   try { dejaChoisi = !!localStorage.getItem(CLE_ESSAI); } catch { /* ignore */ }
   if (dejaChoisi) return false;
@@ -7108,6 +7169,7 @@ const {
 } = __QC["analysis"];
 const { exportProject, exportSegmentsCsv, exportCodeSystem, exportMatrixCsv, exportReportDocx, openPrintableReport, downloadBlob } = __QC["export"];
 const { buildSampleProject } = __QC["sample"];
+const { commencerIciHtml } = __QC["apsa"];
 const { extractDocxText } = __QC["docx"];
 const { extractPdfText } = __QC["pdf"];
 const { buildRefiQdpx, importRefiQdpx } = __QC["refi"];
@@ -7393,6 +7455,22 @@ function bindRibbon() {
     state.ui.theme = state.ui.theme === "dark" ? "light" : "dark";
     document.body.classList.toggle("dark", state.ui.theme === "dark");
     savePrefs();
+  };
+
+  // --- Commencer ici (toujours visible en haut) ---
+  $("#btnStartHere").onclick = () => {
+    openModal({
+      title: t("start_title"),
+      bodyHtml: commencerIciHtml(t, esc),
+      footer: [
+        { label: t("start_demo"), onClick: (o, close) => { close(); $("#btnSampleProject").click(); } },
+        { label: t("start_go"), primary: true, onClick: (o, close) => {
+          close();
+          document.querySelector('#ribbonTabs [data-tab="import"]').click();
+          $("#btnImportFiles").click();
+        } },
+      ],
+    });
   };
 
   // --- Accueil ---

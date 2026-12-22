@@ -68,6 +68,16 @@ button { font-family: inherit; color: inherit; }
 .project-name { font-size: 12.5px; color: var(--text-soft); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .icon-btn { border: 1px solid var(--border); background: var(--bg-panel); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 13px; }
 .icon-btn:hover { background: var(--bg-hover); }
+/* « Commencer ici » : bouton toujours visible, en couleur */
+.start-btn { border: 0; background: #0b7a4b; color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.start-btn:hover { filter: brightness(1.1); }
+body.mobile .start-btn { padding: 6px 10px; font-size: 12.5px; }
+.start-steps { padding-left: 20px; margin: 4px 0 10px; } .start-steps li { margin: 6px 0; }
+.start-apsa { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.start-logo { height: 54px; background: #fff; border-radius: 8px; padding: 4px; }
+.start-qr svg { display: block; border-radius: 6px; }
+.start-apsa-txt { font-size: 13px; flex: 1 1 180px; }
+.org-logo.is-link { cursor: pointer; }
 
 .ribbon-content { background: var(--bg-panel); padding: 6px 10px; min-height: 74px; }
 .ribbon-pane { display: none; gap: 14px; }
