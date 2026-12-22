@@ -66,28 +66,39 @@ Logique de la grille :
 ## 3. Fonctionnement technique des licences
 
 - Essai gratuit **5 jours** : démarre au premier lancement (stocké localement).
-- Ensuite : écran bloquant demandant une **clé de licence** `QC1-…`
+- Ensuite : écran bloquant demandant une **clé de licence** `QC2.…`
   (l'export des données reste toujours possible — on ne prend jamais les
   données d'un client en otage : c'est aussi un argument de vente).
-- Les clés sont signées **HMAC-SHA256** et vérifiées **hors ligne**. Elles
-  encodent la formule, la date d'expiration et le nom/e-mail du client.
-- Génération (vendeur uniquement) :
-  `python3 tools/generer_cle.py month "client@email.com"`
-- ⚠️ **Avant toute vente** : changez `LICENSE_SECRET` dans `js/license.js` ET
-  `tools/generer_cle.py` (même valeur), puis reconstruisez
-  (`python3 tools/build_standalone.py`). Ne publiez jamais le dépôt contenant
-  votre secret réel.
-- Honnêteté technique : une application 100 % locale ne peut pas avoir de DRM
-  inviolable (un informaticien qui lit le code peut fabriquer une clé). C'est
-  une protection dissuasive, comme Sublime Text ou WinRAR — largement
-  suffisante pour la cible (chercheurs, étudiants), et le vrai levier
-  anti-piratage est le prix bas + le support + les mises à jour.
+- Les clés sont signées **ECDSA P-256** (format QC2) et vérifiées **hors
+  ligne**. Elles encodent la formule, la date d'expiration, le nom/e-mail du
+  client et, si fourni, son code appareil.
+- **Aucun secret dans le code** : l'application ne contient que la **clé
+  publique** du vendeur (liste `CLES_PUBLIQUES_VENDEUR` dans `js/license.js`).
+  Elle sait vérifier une clé, pas en fabriquer. Le dépôt peut donc rester
+  public.
+- La **clé privée** (fichier `CLE-PRIVEE-VENDEUR-QUALICODE.json`) reste chez
+  le vendeur : clé USB + dossier privé. Elle ne va jamais dans le dépôt
+  (`.gitignore` et l'action de publication la refusent), ni dans un message.
+- Création de la clé et fabrication des licences, sans aucune commande :
+  page **`tools/vendeur.html`** (en ligne :
+  https://jacquesdunia2015-commits.github.io/JACK_M/tools/vendeur.html).
+  En ligne de commande :
+  `node tools/generer_cle.mjs month "client@email.com" --cle CLE-PRIVEE-VENDEUR-QUALICODE.json`
+- **Ancien format QC1 abandonné (décembre 2026)** : il reposait sur un secret
+  écrit dans le code public, donc n'importe qui pouvait fabriquer une clé QC1.
+  L'application les refuse désormais avec le message « clé d'un ancien
+  modèle ». Si une clé QC1 a été remise à quelqu'un, envoyez-lui une clé QC2.
+- Honnêteté technique : une application 100 % locale reste modifiable par un
+  informaticien (il peut retirer le contrôle du code). La signature empêche
+  de **fabriquer** des clés ; elle n'empêche pas de **pirater** le programme.
+  Le vrai levier anti-piratage reste le prix bas + le support + les mises à
+  jour.
 
 ## 4. Encaissement : le circuit manuel (à lancer dès demain, 0 frais fixes)
 
 1. Le client paie (voir canaux ci-dessous).
 2. Vous recevez la notification (SMS opérateur / e-mail Stripe-PayPal).
-3. Vous générez la clé : `python3 tools/generer_cle.py month "client@email.com"`.
+3. Vous fabriquez la clé dans `tools/vendeur.html` (ou `node tools/generer_cle.mjs month "client@email.com" --cle …`).
 4. Vous envoyez la clé par e-mail/WhatsApp → le client l'active dans
    « 💳 Abonnement ». Délai réaliste : < 1 h en journée.
 
@@ -116,7 +127,7 @@ PayPal pour la diaspora et Stripe quand vous aurez une structure juridique
 Un petit serveur (extension du modèle `server/sync-server.mjs`, ou une simple
 fonction serverless) qui :
 1. reçoit le **webhook** « paiement confirmé » de CinetPay/Stripe/PayPal ;
-2. exécute la même logique HMAC que `tools/generer_cle.py` ;
+2. signe la clé QC2 avec la clé privée gardée dans un **secret** du serveur (jamais dans le code) — même logique que `tools/generer_cle.mjs` ;
 3. envoie la clé par e-mail automatiquement.
 
 ≈ 100 lignes de code, hébergement $5/mois. À ce stade, ajouter aussi la

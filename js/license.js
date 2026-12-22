@@ -2,22 +2,49 @@
 //
 // Fonctionnement 100 % hors ligne :
 //  - essai gratuit de 5 jours au premier lancement (date stockée localement) ;
-//  - ensuite, une clé de licence signée HMAC-SHA256 active l'application pour
-//    la durée payée : jour, semaine, mois, an ou à vie ;
-//  - les clés sont générées par le vendeur avec tools/generer_cle.py et
-//    vérifiées ici sans aucun serveur.
+//  - ensuite, une clé de licence signée active l'application pour la durée
+//    payée : jour, semaine, mois, an ou à vie ;
+//  - les clés sont signées par le vendeur (tools/vendeur.html, ou
+//    tools/generer_cle.mjs, ou le serveur de paiement) et vérifiées ici sans
+//    aucun serveur.
 //
-// Honnêteté technique : le secret de signature est embarqué dans l'application
-// (obligatoire pour vérifier hors ligne). Un utilisateur technique qui lit le
-// code source peut donc fabriquer une clé. C'est une protection « honnête
-// dissuasive » (comme les licences de WinRAR ou Sublime Text), pas un DRM
-// inviolable — aucun logiciel local n'en a. Changez LICENSE_SECRET (ici ET
-// dans tools/generer_cle.py) avant toute distribution commerciale.
+// Sécurité (format QC2, décembre 2026) : signature ECDSA P-256 / SHA-256.
+// L'application ne contient que la CLÉ PUBLIQUE du vendeur : elle sait
+// VÉRIFIER une clé de licence, mais pas en FABRIQUER. La clé privée, qui seule
+// permet de signer, reste chez le vendeur (fichier CLE-PRIVEE-VENDEUR-
+// QUALICODE.json, jamais dans le dépôt) et, plus tard, dans un secret
+// Cloudflare pour le paiement en ligne. Le code source peut donc être public
+// sans que personne puisse fabriquer de clé.
+//
+// L'ancien format QC1 reposait sur un secret écrit dans ce fichier, visible
+// dans le dépôt public : n'importe qui pouvait fabriquer une clé QC1. Les
+// clés QC1 sont donc refusées (raison « ancienne ») : un client qui en aurait
+// une reçoit une nouvelle clé QC2 du vendeur.
 
 import { t } from "./i18n.js";
 import { buildPaymentsHtml } from "./payments.js";
 
-const LICENSE_SECRET = "QualiCode-2026-CHANGEZ-MOI-avant-vente";
+/**
+ * CLÉS PUBLIQUES DU VENDEUR (format JWK, courbe P-256).
+ *
+ * Une ligne par clé, copiée depuis tools/vendeur.html (« Créer ma clé de
+ * vendeur »). Plusieurs clés peuvent coexister : utile pour changer de clé
+ * sans invalider les licences déjà vendues. Une clé publique n'est PAS un
+ * secret : elle peut être lue par tout le monde sans risque.
+ *
+ * Tant que cette liste est vide, aucune clé QC2 n'est acceptée — ce qui ne
+ * gêne personne pendant l'accès libre (jusqu'au 31 décembre 2027).
+ *
+ * Ne jamais coller ici le contenu du fichier de clé PRIVÉE (il contient un
+ * champ "d") : les vérifications automatiques refusent alors la publication.
+ */
+export const CLES_PUBLIQUES_VENDEUR = [
+  // {"kty":"EC","crv":"P-256","x":"…","y":"…"},
+];
+let clesActives = CLES_PUBLIQUES_VENDEUR;
+
+/** Réservé aux vérifications automatiques : remplace la liste des clés publiques. */
+export function _utiliserClesPubliques(liste) { clesActives = liste; clesImportees = null; }
 const STORE_KEY = "qualicode.license";
 const TRIAL_DAYS = 5;
 const DAY_MS = 86400000;
@@ -73,18 +100,56 @@ export const PLAN_LABELS = { day: "lic_plan_day", week: "lic_plan_week", month: 
 
 const enc2 = new TextEncoder();
 
-function b64u(s) {
+function b64uTexte(s) {
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function fromB64u(s) {
+function texteB64u(s) {
   return decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
 }
 
-async function hmacHex(payload) {
-  const key = await crypto.subtle.importKey("raw", enc2.encode(LICENSE_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, enc2.encode(payload));
-  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 20);
+function octetsB64u(s) {
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(bin, c => c.charCodeAt(0));
+}
+
+let clesImportees = null;
+async function clesVerification() {
+  if (clesImportees) return clesImportees;
+  const res = [];
+  for (const j of clesActives) {
+    try {
+      res.push(await crypto.subtle.importKey("jwk", { kty: j.kty, crv: j.crv, x: j.x, y: j.y },
+        { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]));
+    } catch { /* clé mal copiée : ignorée, les autres restent utilisables */ }
+  }
+  clesImportees = res;
+  return res;
+}
+
+async function signatureValide(corps, sig) {
+  const octets = octetsB64u(sig);
+  for (const cle of await clesVerification()) {
+    if (await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, octets, enc2.encode(corps))) return true;
+  }
+  return false;
+}
+
+/** Charge utile d'une clé : texte « formule|expiration|licencié|appareil ». */
+export function chargeCle(plan, expIso, licensee = "", device = "") {
+  return `${plan}|${expIso}|${licensee || ""}|${device || ""}`;
+}
+
+/**
+ * Assemble une clé QC2 à partir d'une clé privée CryptoKey (ECDSA P-256).
+ * Utilisé par les vérifications automatiques et par les outils du vendeur ;
+ * l'application elle-même ne possède aucune clé privée.
+ */
+export async function signerCle(clePrivee, plan, expIso, licensee = "", device = "") {
+  const corps = b64uTexte(chargeCle(plan, expIso, licensee, device));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, clePrivee, enc2.encode(corps));
+  const b = String.fromCharCode(...new Uint8Array(sig));
+  return `QC2.${corps}.${btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
 }
 
 /**
@@ -114,20 +179,15 @@ export function deviceCode() {
   return code;
 }
 
-/** Fabrique une clé (utilisé par les tests ; le vendeur utilise tools/generer_cle.py). */
-export async function makeKey(plan, expIso, licensee, device = "") {
-  const payload = `${plan}|${expIso}|${licensee || ""}|${device}`;
-  return `QC1-${b64u(payload)}-${await hmacHex(payload)}`;
-}
-
 /** Vérifie une clé ; retourne { ok, plan, exp, licensee, device } ou { ok:false, reason }. */
 export async function verifyKey(key) {
   try {
-    const m = /^QC1-([A-Za-z0-9_-]+)-([0-9a-f]{20})$/.exec((key || "").trim());
+    const k = (key || "").trim().replace(/\s+/g, "");
+    if (/^QC1-/.test(k)) return { ok: false, reason: "ancienne" };
+    const m = /^QC2\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]{80,90})$/.exec(k);
     if (!m) return { ok: false, reason: "format" };
-    const payload = fromB64u(m[1]);
-    if ((await hmacHex(payload)) !== m[2]) return { ok: false, reason: "signature" };
-    const [plan, exp, licensee, device] = payload.split("|");
+    if (!(await signatureValide(m[1], m[2]))) return { ok: false, reason: "signature" };
+    const [plan, exp, licensee, device] = texteB64u(m[1]).split("|");
     if (!PLAN_LABELS[plan] || !/^\d{4}-\d{2}-\d{2}$/.test(exp)) return { ok: false, reason: "format" };
     // Clé verrouillée sur un appareil : refusée ailleurs
     if (device && device !== deviceCode()) return { ok: false, reason: "device" };
@@ -151,7 +211,7 @@ export async function activateKey(key) {
   if (!v.ok) return v;
   if (endOfDay(v.exp) < Date.now()) return { ok: false, reason: "expired" };
   const rec = readStore();
-  rec.key = key.trim();
+  rec.key = key.trim().replace(/\s+/g, "");
   writeStore(rec);
   return v;
 }
@@ -233,11 +293,11 @@ export async function licenseGate(onExport) {
         <h1>QualiCode</h1>
         <p><b>${t(st.reason === "clock" ? "lic_clock_msg" : "lic_expired_msg")}</b></p>
         <form class="lock-form">
-          <input type="text" id="licKeyIn" placeholder="QC1-…" spellcheck="false">
+          <input type="text" id="licKeyIn" placeholder="QC2.…" spellcheck="false">
           <button type="submit" class="btn primary">${t("lic_activate")}</button>
         </form>
         <p class="lock-msg" hidden></p>
-        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml()}</details>
+        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
         <button type="button" class="btn lic-export">📦 ${t("lic_export_btn")}</button>
       </div>`;
     document.body.appendChild(el);
@@ -250,7 +310,7 @@ export async function licenseGate(onExport) {
       const r = await activateKey(input.value);
       if (r.ok) { el.remove(); resolve(await licenseStatus()); }
       else {
-        msg.textContent = t(r.reason === "expired" ? "lic_key_expired" : "lic_invalid");
+        msg.textContent = t(r.reason === "expired" ? "lic_key_expired" : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid");
         msg.hidden = false;
       }
     });

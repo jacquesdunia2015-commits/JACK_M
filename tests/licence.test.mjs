@@ -24,6 +24,15 @@ globalThis.document = { documentElement: { lang: "fr" } };
 import { verifier, egal, titre, bilan } from "./aide.mjs";
 const lic = await import("../js/license.js");
 
+// Paire de clés de TEST, créée à chaque exécution : la vraie clé privée du
+// vendeur n'est jamais dans le dépôt. L'application ne reçoit que la clé
+// publique, exactement comme en production.
+const paire = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+const pubJwk = await crypto.subtle.exportKey("jwk", paire.publicKey);
+lic._utiliserClesPubliques([{ kty: pubJwk.kty, crv: pubJwk.crv, x: pubJwk.x, y: pubJwk.y }]);
+const makeKey = (plan, exp, qui, appareil) => lic.signerCle(paire.privateKey, plan, exp, qui, appareil);
+const intrus = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+
 const FIN_LIBRE = lic.ACCES_LIBRE_JUSQU_AU;
 const jour = iso => new Date(iso + "T12:00:00").getTime();
 const JOUR_MS = 86400000;
@@ -79,34 +88,52 @@ titre("Clés d'abonnement : signature et validité");
 boutique.clear();
 figer(jour(PENDANT));
 const expiration = decale(FIN_LIBRE, 60);
-const cle = await lic.makeKey("month", expiration, "Client Test", "");
-verifier("la clé a la forme attendue", /^QC1-[A-Za-z0-9_-]+-[0-9a-f]{20}$/.test(cle), cle);
+const cle = await makeKey("month", expiration, "Client Test", "");
+verifier("la clé a la forme attendue (QC2)", /^QC2\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{86}$/.test(cle), cle);
 
 const v = await lic.verifyKey(cle);
 verifier("la clé est reconnue valide", v.ok);
 egal("le plan est restitué", v.plan, "month");
 egal("l'échéance est restituée", v.exp, expiration);
 egal("le titulaire est restitué", v.licensee, "Client Test");
+verifier("une clé collée avec un retour à la ligne est acceptée",
+  (await lic.verifyKey(cle.slice(0, 40) + "\n" + cle.slice(40))).ok);
 
 // Une clé modifiée d'un seul caractère doit être refusée : sans cela, un
 // utilisateur pourrait s'attribuer une échéance lointaine en éditant le texte.
-const [, charge, signature] = cle.split("-");
-const falsifiee = await lic.verifyKey(`QC1-${charge}-${signature.replace(/.$/, c => (c === "0" ? "1" : "0"))}`);
-verifier("une signature retouchée est refusée", !falsifiee.ok);
-const chargeFalsifiee = await lic.makeKey("life", "2099-12-31", "Pirate", "");
-const recollee = `QC1-${chargeFalsifiee.split("-")[1]}-${signature}`;
+const [, charge, signature] = cle.split(".");
+const retouche = signature.slice(0, 10) + (signature[10] === "A" ? "B" : "A") + signature.slice(11);
+verifier("une signature retouchée est refusée", !(await lic.verifyKey(`QC2.${charge}.${retouche}`)).ok);
+const chargeFalsifiee = await makeKey("life", "2099-12-31", "Pirate", "");
+const recollee = `QC2.${chargeFalsifiee.split(".")[1]}.${signature}`;
 verifier("une charge utile recollée sur une autre signature est refusée",
   !(await lic.verifyKey(recollee)).ok);
-verifier("une clé inventée est refusée", !(await lic.verifyKey("QC1-nimportequoi-0123456789abcdef0123")).ok);
+const pirate = await lic.signerCle(intrus.privateKey, "life", "2099-12-31", "Pirate", "");
+egal("une clé signée par une AUTRE clé privée est refusée", (await lic.verifyKey(pirate)).reason, "signature");
+verifier("une clé inventée est refusée", !(await lic.verifyKey("QC2.nimportequoi." + "A".repeat(86))).ok);
 verifier("un texte quelconque est refusé", !(await lic.verifyKey("bonjour")).ok);
 verifier("une clé vide est refusée", !(await lic.verifyKey("")).ok);
+
+titre("Ancien format QC1 (secret compromis)");
+// Les clés QC1 étaient signées avec un secret visible dans le dépôt public :
+// n'importe qui pouvait en fabriquer. Elles doivent être refusées, avec une
+// raison claire pour que le client demande une nouvelle clé.
+const ancienne = "QC1-" + Buffer.from("life|2099-12-31|X|").toString("base64url") + "-0123456789abcdef0123";
+egal("une clé QC1 est refusée comme « ancienne »", (await lic.verifyKey(ancienne)).reason, "ancienne");
+egal("elle ne peut pas être activée", (await lic.activateKey(ancienne)).ok, false);
+
+titre("Sans clé publique, aucune licence n'est acceptée");
+lic._utiliserClesPubliques([]);
+egal("liste vide : la clé est refusée", (await lic.verifyKey(cle)).reason, "signature");
+lic._utiliserClesPubliques([{ kty: "EC", crv: "P-256", x: "abimee", y: "abimee" }, { kty: pubJwk.kty, crv: pubJwk.crv, x: pubJwk.x, y: pubJwk.y }]);
+verifier("une clé publique mal copiée n'empêche pas les autres de servir", (await lic.verifyKey(cle)).ok);
 
 titre("Verrouillage sur un appareil");
 const monAppareil = lic.deviceCode();
 verifier("l'appareil possède un code lisible", /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(monAppareil), monAppareil);
 egal("le code est stable d'un appel à l'autre", lic.deviceCode(), monAppareil);
 
-const cleVerrouillee = await lic.makeKey("year", expiration, "Client", monAppareil);
+const cleVerrouillee = await makeKey("year", expiration, "Client", monAppareil);
 verifier("la clé verrouillée fonctionne sur le bon appareil", (await lic.verifyKey(cleVerrouillee)).ok);
 boutique.set("qualicode.device", "AAAA-BBBB"); // on change d'appareil
 verifier("elle est refusée sur un autre appareil", !(await lic.verifyKey(cleVerrouillee)).ok);
@@ -117,7 +144,7 @@ verifier("une clé sans verrou fonctionne partout", (await lic.verifyKey(cle)).o
 titre("Activation et expiration");
 boutique.clear();
 figer(jour(decale(FIN_LIBRE, 10))); // hors période libre : la licence seule compte
-const cleCourte = await lic.makeKey("week", decale(FIN_LIBRE, 20), "Abonné", "");
+const cleCourte = await makeKey("week", decale(FIN_LIBRE, 20), "Abonné", "");
 await lic.activateKey(cleCourte);
 st = await lic.licenseStatus();
 egal("l'abonnement actif est reconnu", st.state, "active");
@@ -134,7 +161,7 @@ titre("Recul de l'horloge de l'appareil");
 // la session en cours.
 boutique.clear();
 figer(jour(decale(FIN_LIBRE, 10)));
-await lic.activateKey(await lic.makeKey("year", decale(FIN_LIBRE, 300), "Abonné", ""));
+await lic.activateKey(await makeKey("year", decale(FIN_LIBRE, 300), "Abonné", ""));
 egal("l'abonnement est actif à la date normale", (await lic.licenseStatus()).state, "active");
 figer(jour(decale(FIN_LIBRE, 5))); // cinq jours en arrière
 st = await lic.licenseStatus();

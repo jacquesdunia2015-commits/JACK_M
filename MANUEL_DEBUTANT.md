@@ -353,7 +353,7 @@ Transférez le projet dans les deux sens avec 💾 Enregistrer (.projx) et
 3. Payez par le canal indiqué (mobile money Orange/MTN/Airtel, carte
    Visa/Mastercard, Stripe, PayPal ou crypto) et envoyez la preuve au contact
    affiché.
-4. Vous recevez une clé `QC1-…` → collez-la dans « 💳 Abonnement » → Activer.
+4. Vous recevez une clé `QC2.…` → collez-la dans « 💳 Abonnement » → Activer.
    L'activation fonctionne **hors ligne**.
 
 **Important — le code de votre appareil.** Dans « 💳 Abonnement », un code

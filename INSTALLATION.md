@@ -80,8 +80,9 @@ Avant de publier, l'action vérifie désormais que :
   worker, icônes, feuille de style, `js/app.js`, page 404) ;
 - l'arborescence ne contient **que** QualiCode — une publication qui
   emporterait `medistat/` est refusée ;
-- les outils réservés au vendeur (`tools/generer_cle.py`,
-  `tools/gestion_clients.py`) ne partent pas sur le site public.
+- les outils réservés au vendeur (`tools/generer_cle.mjs`,
+  `tools/gestion_clients.py`) ne partent pas sur le site public, et un fichier
+  de clé privée oublié dans le dépôt bloque la publication.
 
 Elle inscrit enfin **l'empreinte de la version** dans la page. Elle s'affiche en
 bas de l'application (`⟳ 0981fc9 · 16/09/2026 07:30 UTC`) et figure dans le

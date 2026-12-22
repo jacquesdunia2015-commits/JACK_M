@@ -10,7 +10,7 @@
 <!-- Empreinte de la version publiée. Remplacée automatiquement au déploiement
      par le commit et la date : c'est ce qui permet de savoir, en ouvrant le
      site, si l'on voit bien la dernière version et non une page en cache. -->
-<meta name="qc-version" content="58af8cf · fichier unique · 18/12/2026">
+<meta name="qc-version" content="6a5a1ad · fichier unique · 22/12/2026">
 <meta name="qc-org-nom" content="APSA">
 <meta name="qc-org-drapeau" content="cd"><!-- cd = RD Congo, rw = Rwanda, bj = Bénin, vide = aucun -->
 <!-- Logo officiel de l'organisation : déposez le fichier dans
@@ -1666,7 +1666,10 @@ const translations = {
     lic_device_hint: "Communiquez ce code au vendeur lors de l'achat : votre clé sera verrouillée sur cet appareil (elle ne fonctionnera nulle part ailleurs).",
     lic_device_copied: "Code appareil copié.",
     lic_wrong_device: "Cette clé a été délivrée pour un AUTRE appareil. Envoyez au vendeur le code affiché ci-dessus pour obtenir la vôtre.",
-    lic_invalid: "Clé invalide. Vérifiez la copie (la clé commence par QC1-).",
+    lic_invalid: "Clé invalide. Vérifiez la copie (la clé commence par QC2.).",
+    pay_online: "Carte, PayPal, Apple Pay ou Google Pay (Paddle)",
+    pay_online_link: "Acheter en ligne : la clé arrive tout de suite",
+    lic_old_key: "Cette clé est d'un ancien modèle qui n'est plus accepté. Écrivez au vendeur : il vous envoie gratuitement une nouvelle clé.",
     lic_key_expired: "Cette clé est déjà expirée. Contactez le vendeur.",
     lic_activated: "Licence activée. Merci !",
     lic_expired_msg: "Votre essai gratuit de 5 jours (ou votre abonnement) est terminé. Entrez une clé de licence pour continuer.",
@@ -1678,7 +1681,7 @@ const translations = {
     pay_how_title: "Comment payer et activer",
     pay_step1: "Payez la formule choisie par l'un des canaux ci-dessous (mobile money, carte Visa/Mastercard, Stripe, PayPal ou cryptomonnaie).",
     pay_step2: "Envoyez la preuve de paiement (capture ou référence de transaction) à",
-    pay_step3: "Vous recevez votre clé de licence (QC1-…) — collez-la dans « 💳 Abonnement » : l'application s'active immédiatement, même hors ligne.",
+    pay_step3: "Vous recevez votre clé de licence (QC2.…) — collez-la dans « 💳 Abonnement » : l'application s'active immédiatement, même hors ligne.",
     pay_not_configured: "Canaux de paiement en cours de configuration — contactez le vendeur par e-mail pour payer.",
     undo: "Annuler", redo: "Rétablir", grp_edit: "Édition",
     undo_done: "Action annulée", redo_done: "Action rétablie",
@@ -1990,7 +1993,10 @@ const translations = {
     lic_device_hint: "Give this code to the vendor when buying: your key will be locked to this device (it will not work anywhere else).",
     lic_device_copied: "Device code copied.",
     lic_wrong_device: "This key was issued for ANOTHER device. Send the vendor the code shown above to get yours.",
-    lic_invalid: "Invalid key. Check the copy (keys start with QC1-).",
+    lic_invalid: "Invalid key. Check the copy (keys start with QC2.).",
+    pay_online: "Card, PayPal, Apple Pay or Google Pay (Paddle)",
+    pay_online_link: "Buy online: your key arrives right away",
+    lic_old_key: "This key uses an old format that is no longer accepted. Write to the vendor: they will send you a new key free of charge.",
     lic_key_expired: "This key has already expired. Contact the vendor.",
     lic_activated: "License activated. Thank you!",
     lic_expired_msg: "Your 5-day free trial (or your subscription) has ended. Enter a license key to continue.",
@@ -2002,7 +2008,7 @@ const translations = {
     pay_how_title: "How to pay and activate",
     pay_step1: "Pay for your plan through one of the channels below (mobile money, Visa/Mastercard, Stripe, PayPal or cryptocurrency).",
     pay_step2: "Send the payment proof (screenshot or transaction reference) to",
-    pay_step3: "You receive your license key (QC1-…) — paste it into “💳 Subscription”: the app activates immediately, even offline.",
+    pay_step3: "You receive your license key (QC2.…) — paste it into “💳 Subscription”: the app activates immediately, even offline.",
     pay_not_configured: "Payment channels are being set up — contact the vendor by e-mail to pay.",
     undo: "Undo", redo: "Redo", grp_edit: "Edit",
     undo_done: "Action undone", redo_done: "Action redone",
@@ -3259,7 +3265,8 @@ __QC["payments"] = (function () {
 //      mobile money, virement, crypto…) ;
 //   2. le vendeur reçoit la notification de paiement (e-mail / SMS de
 //      l'opérateur ou du prestataire) ;
-//   3. le vendeur génère une clé de licence avec tools/generer_cle.py et
+//   (ou, plus simple : achat en ligne sur PAY_CONFIG.achatEnLigne, la clé arrive toute seule)
+//   3. le vendeur fabrique une clé de licence QC2 (tools/vendeur.html) et
 //      l'envoie au client (e-mail ou WhatsApp) ;
 //   4. le client colle la clé dans « 💳 Abonnement » → l'application s'active,
 //      même hors ligne.
@@ -3284,8 +3291,11 @@ const PRICING = {
 
 /** Canaux de paiement affichés au client. À remplacer par vos comptes réels. */
 const PAY_CONFIG = {
-  contactEmail: "jacquesdunia2015@gmail.com",
-  whatsapp: "+257 00 00 00 00", // À CONFIGURER : votre numéro WhatsApp Business
+  contactEmail: "contact@apsasante.com",
+  whatsapp: "", // version internationale : pas de numéro de téléphone, seulement contact@apsasante.com
+  // Achat en ligne (carte, PayPal, Apple Pay, Google Pay par Paddle) sur le site de l'APSA. La page reçoit le
+  // code appareil et rend la clé QC2 dès le paiement confirmé. Le lien n'est montré qu'après l'accès libre.
+  achatEnLigne: "https://apsasante.com/qualicode/",
   stripeLink: "", // À CONFIGURER : lien « Payment Link » créé sur stripe.com (Visa, Mastercard)
   paypalLink: "", // À CONFIGURER : ex. https://paypal.me/VotreNom
   aggregatorLink: "", // À CONFIGURER : page de paiement CinetPay / Flutterwave / PawaPay (mobile money + cartes)
@@ -3326,9 +3336,13 @@ function buildPricingHtml() {
 }
 
 /** Liste HTML des canaux de paiement configurés + marche à suivre. */
-function buildPaymentsHtml() {
+function buildPaymentsHtml({ appareil = "", enLigne = false } = {}) {
   const c = PAY_CONFIG;
   const li = [];
+  if (enLigne && c.achatEnLigne) {
+    const url = c.achatEnLigne + (appareil ? "?appareil=" + encodeURIComponent(appareil) : "");
+    li.push(`<li>🌍 <b>${t("pay_online")}</b> : <a href="${url}" target="_blank" rel="noopener">${t("pay_online_link")}</a></li>`);
+  }
   if (c.aggregatorLink) li.push(`<li>📱 <b>Mobile money</b> (Orange, MTN, Airtel) &amp; cartes : <a href="${c.aggregatorLink}" target="_blank" rel="noopener">${c.aggregatorLink}</a></li>`);
   for (const m of c.mobileMoney) {
     if (m.number && !/CONFIGURER/.test(m.number)) li.push(`<li>📱 <b>${m.op}</b> : ${m.number} (${m.name})</li>`);
@@ -3361,22 +3375,49 @@ __QC["license"] = (function () {
 //
 // Fonctionnement 100 % hors ligne :
 //  - essai gratuit de 5 jours au premier lancement (date stockée localement) ;
-//  - ensuite, une clé de licence signée HMAC-SHA256 active l'application pour
-//    la durée payée : jour, semaine, mois, an ou à vie ;
-//  - les clés sont générées par le vendeur avec tools/generer_cle.py et
-//    vérifiées ici sans aucun serveur.
+//  - ensuite, une clé de licence signée active l'application pour la durée
+//    payée : jour, semaine, mois, an ou à vie ;
+//  - les clés sont signées par le vendeur (tools/vendeur.html, ou
+//    tools/generer_cle.mjs, ou le serveur de paiement) et vérifiées ici sans
+//    aucun serveur.
 //
-// Honnêteté technique : le secret de signature est embarqué dans l'application
-// (obligatoire pour vérifier hors ligne). Un utilisateur technique qui lit le
-// code source peut donc fabriquer une clé. C'est une protection « honnête
-// dissuasive » (comme les licences de WinRAR ou Sublime Text), pas un DRM
-// inviolable — aucun logiciel local n'en a. Changez LICENSE_SECRET (ici ET
-// dans tools/generer_cle.py) avant toute distribution commerciale.
+// Sécurité (format QC2, décembre 2026) : signature ECDSA P-256 / SHA-256.
+// L'application ne contient que la CLÉ PUBLIQUE du vendeur : elle sait
+// VÉRIFIER une clé de licence, mais pas en FABRIQUER. La clé privée, qui seule
+// permet de signer, reste chez le vendeur (fichier CLE-PRIVEE-VENDEUR-
+// QUALICODE.json, jamais dans le dépôt) et, plus tard, dans un secret
+// Cloudflare pour le paiement en ligne. Le code source peut donc être public
+// sans que personne puisse fabriquer de clé.
+//
+// L'ancien format QC1 reposait sur un secret écrit dans ce fichier, visible
+// dans le dépôt public : n'importe qui pouvait fabriquer une clé QC1. Les
+// clés QC1 sont donc refusées (raison « ancienne ») : un client qui en aurait
+// une reçoit une nouvelle clé QC2 du vendeur.
 
 const { t } = __QC["i18n"];
 const { buildPaymentsHtml } = __QC["payments"];
 
-const LICENSE_SECRET = "QualiCode-2026-CHANGEZ-MOI-avant-vente";
+/**
+ * CLÉS PUBLIQUES DU VENDEUR (format JWK, courbe P-256).
+ *
+ * Une ligne par clé, copiée depuis tools/vendeur.html (« Créer ma clé de
+ * vendeur »). Plusieurs clés peuvent coexister : utile pour changer de clé
+ * sans invalider les licences déjà vendues. Une clé publique n'est PAS un
+ * secret : elle peut être lue par tout le monde sans risque.
+ *
+ * Tant que cette liste est vide, aucune clé QC2 n'est acceptée — ce qui ne
+ * gêne personne pendant l'accès libre (jusqu'au 31 décembre 2027).
+ *
+ * Ne jamais coller ici le contenu du fichier de clé PRIVÉE (il contient un
+ * champ "d") : les vérifications automatiques refusent alors la publication.
+ */
+const CLES_PUBLIQUES_VENDEUR = [
+  // {"kty":"EC","crv":"P-256","x":"…","y":"…"},
+];
+let clesActives = CLES_PUBLIQUES_VENDEUR;
+
+/** Réservé aux vérifications automatiques : remplace la liste des clés publiques. */
+function _utiliserClesPubliques(liste) { clesActives = liste; clesImportees = null; }
 const STORE_KEY = "qualicode.license";
 const TRIAL_DAYS = 5;
 const DAY_MS = 86400000;
@@ -3432,18 +3473,56 @@ const PLAN_LABELS = { day: "lic_plan_day", week: "lic_plan_week", month: "lic_pl
 
 const enc2 = new TextEncoder();
 
-function b64u(s) {
+function b64uTexte(s) {
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function fromB64u(s) {
+function texteB64u(s) {
   return decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
 }
 
-async function hmacHex(payload) {
-  const key = await crypto.subtle.importKey("raw", enc2.encode(LICENSE_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, enc2.encode(payload));
-  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 20);
+function octetsB64u(s) {
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(bin, c => c.charCodeAt(0));
+}
+
+let clesImportees = null;
+async function clesVerification() {
+  if (clesImportees) return clesImportees;
+  const res = [];
+  for (const j of clesActives) {
+    try {
+      res.push(await crypto.subtle.importKey("jwk", { kty: j.kty, crv: j.crv, x: j.x, y: j.y },
+        { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]));
+    } catch { /* clé mal copiée : ignorée, les autres restent utilisables */ }
+  }
+  clesImportees = res;
+  return res;
+}
+
+async function signatureValide(corps, sig) {
+  const octets = octetsB64u(sig);
+  for (const cle of await clesVerification()) {
+    if (await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, octets, enc2.encode(corps))) return true;
+  }
+  return false;
+}
+
+/** Charge utile d'une clé : texte « formule|expiration|licencié|appareil ». */
+function chargeCle(plan, expIso, licensee = "", device = "") {
+  return `${plan}|${expIso}|${licensee || ""}|${device || ""}`;
+}
+
+/**
+ * Assemble une clé QC2 à partir d'une clé privée CryptoKey (ECDSA P-256).
+ * Utilisé par les vérifications automatiques et par les outils du vendeur ;
+ * l'application elle-même ne possède aucune clé privée.
+ */
+async function signerCle(clePrivee, plan, expIso, licensee = "", device = "") {
+  const corps = b64uTexte(chargeCle(plan, expIso, licensee, device));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, clePrivee, enc2.encode(corps));
+  const b = String.fromCharCode(...new Uint8Array(sig));
+  return `QC2.${corps}.${btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
 }
 
 /**
@@ -3473,20 +3552,15 @@ function deviceCode() {
   return code;
 }
 
-/** Fabrique une clé (utilisé par les tests ; le vendeur utilise tools/generer_cle.py). */
-async function makeKey(plan, expIso, licensee, device = "") {
-  const payload = `${plan}|${expIso}|${licensee || ""}|${device}`;
-  return `QC1-${b64u(payload)}-${await hmacHex(payload)}`;
-}
-
 /** Vérifie une clé ; retourne { ok, plan, exp, licensee, device } ou { ok:false, reason }. */
 async function verifyKey(key) {
   try {
-    const m = /^QC1-([A-Za-z0-9_-]+)-([0-9a-f]{20})$/.exec((key || "").trim());
+    const k = (key || "").trim().replace(/\s+/g, "");
+    if (/^QC1-/.test(k)) return { ok: false, reason: "ancienne" };
+    const m = /^QC2\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]{80,90})$/.exec(k);
     if (!m) return { ok: false, reason: "format" };
-    const payload = fromB64u(m[1]);
-    if ((await hmacHex(payload)) !== m[2]) return { ok: false, reason: "signature" };
-    const [plan, exp, licensee, device] = payload.split("|");
+    if (!(await signatureValide(m[1], m[2]))) return { ok: false, reason: "signature" };
+    const [plan, exp, licensee, device] = texteB64u(m[1]).split("|");
     if (!PLAN_LABELS[plan] || !/^\d{4}-\d{2}-\d{2}$/.test(exp)) return { ok: false, reason: "format" };
     // Clé verrouillée sur un appareil : refusée ailleurs
     if (device && device !== deviceCode()) return { ok: false, reason: "device" };
@@ -3510,7 +3584,7 @@ async function activateKey(key) {
   if (!v.ok) return v;
   if (endOfDay(v.exp) < Date.now()) return { ok: false, reason: "expired" };
   const rec = readStore();
-  rec.key = key.trim();
+  rec.key = key.trim().replace(/\s+/g, "");
   writeStore(rec);
   return v;
 }
@@ -3592,11 +3666,11 @@ async function licenseGate(onExport) {
         <h1>QualiCode</h1>
         <p><b>${t(st.reason === "clock" ? "lic_clock_msg" : "lic_expired_msg")}</b></p>
         <form class="lock-form">
-          <input type="text" id="licKeyIn" placeholder="QC1-…" spellcheck="false">
+          <input type="text" id="licKeyIn" placeholder="QC2.…" spellcheck="false">
           <button type="submit" class="btn primary">${t("lic_activate")}</button>
         </form>
         <p class="lock-msg" hidden></p>
-        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml()}</details>
+        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
         <button type="button" class="btn lic-export">📦 ${t("lic_export_btn")}</button>
       </div>`;
     document.body.appendChild(el);
@@ -3609,14 +3683,14 @@ async function licenseGate(onExport) {
       const r = await activateKey(input.value);
       if (r.ok) { el.remove(); resolve(await licenseStatus()); }
       else {
-        msg.textContent = t(r.reason === "expired" ? "lic_key_expired" : "lic_invalid");
+        msg.textContent = t(r.reason === "expired" ? "lic_key_expired" : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid");
         msg.hidden = false;
       }
     });
   });
 }
 
-return { accesLibreActif, joursAccesLibre, finAccesLibreTexte, deviceCode, makeKey, verifyKey, activateKey, licenseStatus, licenseBadge, licenseGate, ACCES_LIBRE_JUSQU_AU, PLAN_LABELS };
+return { _utiliserClesPubliques, accesLibreActif, joursAccesLibre, finAccesLibreTexte, chargeCle, signerCle, deviceCode, verifyKey, activateKey, licenseStatus, licenseBadge, licenseGate, CLES_PUBLIQUES_VENDEUR, ACCES_LIBRE_JUSQU_AU, PLAN_LABELS };
 })();
 
 __QC["merge"] = (function () {
@@ -7107,6 +7181,8 @@ async function init() {
     remplacerProjet(buildSampleProject());
     persistNow();
   }
+  // Clé reçue par la page d'achat en ligne : …/#cle=QC2.… (le fragment n'est jamais envoyé au serveur).
+  await activerCleDuLien();
   // Abonnement : essai 5 jours puis clé de licence ; l'export reste possible
   await licenseGate(() => exportProject());
   // Déplie les racines par défaut
@@ -7193,6 +7269,17 @@ function renderAll() {
 // `duree` permet de laisser un message important à l'écran plus longtemps :
 // 2,6 s suffisent pour « enregistré », pas pour un avertissement que
 // l'utilisateur doit lire et comprendre.
+/** Active la clé passée dans l'adresse (#cle=QC2.…) par la page d'achat, puis retire la clé de l'adresse. */
+async function activerCleDuLien() {
+  const m = /^#cle=(.+)$/.exec(location.hash || "");
+  if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  let cle = ""; try { cle = decodeURIComponent(m[1]); } catch { return; }
+  const r = await activateKey(cle);
+  setTimeout(() => toast(r.ok ? "✅ " + t("lic_activated") : "⚠️ " + t(r.reason === "expired" ? "lic_key_expired"
+    : r.reason === "device" ? "lic_wrong_device" : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid"), 6000), 800);
+}
+
 function toast(msg, duree = 2600) {
   const el = $("#toast");
   el.textContent = msg;
@@ -10335,12 +10422,12 @@ async function openLicenseModal() {
         <p class="hint">${esc(t("lic_device_hint"))}</p>
       </div>
       <div class="form-row"><label>${esc(t("lic_key_label"))}</label>
-        <input type="text" id="licKey" placeholder="QC1-…" spellcheck="false"></div>
+        <input type="text" id="licKey" placeholder="QC2.…" spellcheck="false"></div>
       <p class="lock-msg" id="licMsg" hidden></p>
       <hr>
       <h3>${esc(t("lic_buy_title"))}</h3>
       ${st.state === "libre" ? `<p class="hint">${esc(t("lic_free_no_pay"))}</p>` : ""}
-      ${buildPaymentsHtml()}`,
+      ${buildPaymentsHtml({ appareil: deviceCode(), enLigne: st.state !== "libre" })}`,
     footer: [
       { label: t("close"), onClick: (o, close) => close() },
       {
@@ -10351,7 +10438,8 @@ async function openLicenseModal() {
           if (r.ok) { close(); toast("✅ " + t("lic_activated")); renderStatus(); }
           else {
             msg.textContent = t(r.reason === "expired" ? "lic_key_expired"
-              : r.reason === "device" ? "lic_wrong_device" : "lic_invalid");
+              : r.reason === "device" ? "lic_wrong_device"
+              : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid");
             msg.hidden = false;
           }
         },
