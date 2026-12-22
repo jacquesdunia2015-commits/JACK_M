@@ -58,6 +58,17 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 .apsaBadge .apsaRond{position:absolute;left:15%;top:15%;display:grid;place-items:center;width:70%;height:70%;border-radius:50%;padding:5%;box-sizing:border-box;background:conic-gradient(#007fff 0.0% 33.33%,#f7d618 33.33% 66.67%,#ce1021 66.67% 100.0%);animation:logoTourne 6s linear infinite,couleursAfrique 28s step-end infinite;backface-visibility:visible}
 .apsaRond img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:contain;padding:7%;box-sizing:border-box}
 .connexion .apsaBadge{display:block;margin:0 auto 12px}
+.btnCommencer{width:100%;min-height:58px;font-size:20px;font-weight:900;background:#0b7a4b;color:#fff;border:2px solid #064d2f;border-radius:14px;box-shadow:0 3px 0 #064d2f;animation:commencerPulse 2.2s ease-in-out infinite;cursor:pointer}
+.btnCommencer.petit{width:auto;min-height:40px;font-size:16px;padding:6px 14px;animation:none}
+.btnCommencer:focus-visible{outline:3px solid #f49b23;outline-offset:3px}
+@keyframes commencerPulse{0%,100%{box-shadow:0 3px 0 #064d2f,0 0 0 0 rgba(11,122,75,.45)}50%{box-shadow:0 3px 0 #064d2f,0 0 0 10px rgba(11,122,75,0)}}
+@media (prefers-reduced-motion:reduce){.btnCommencer{animation:none}}
+.commencerIci{margin:10px 0 14px;text-align:center}.commencerIci small{display:block;margin-top:6px}
+.accueilGuide .btnCommencer{margin:4px 0 8px}
+.parcours{margin-bottom:14px;border:2px solid #0b7a4b}.parcours h3{margin:0 0 4px}.parcours ol{margin:8px 0;padding-left:22px}
+.parcours li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line,#ddd)}
+.parcours li.fait span{text-decoration:line-through;opacity:.7}.parcours li.suivante span{font-weight:800}.parcours .ok{color:#0b7a4b}
+.eclaire{animation:eclaire 1.6s ease-out 2}@keyframes eclaire{0%{box-shadow:0 0 0 0 rgba(244,155,35,.9)}100%{box-shadow:0 0 0 14px rgba(244,155,35,0)}}
 .grandGuide{width:100%;min-height:52px;font-size:18px;font-weight:800;background:#f7d618;border:2px solid #13325b;color:#13325b;border-radius:12px;box-shadow:0 2px 0 #13325b}
 .grandGuide:hover,.grandGuide:focus-visible{background:#ffe54a}
 .guideDebutant{text-align:center;margin:0 0 14px}.guideDebutant small{display:block;margin-top:6px;opacity:.8}
