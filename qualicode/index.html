@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QualiCode · Analyse qualitative de données · Qualitative data analysis</title>
+<meta name="description" content="QualiCode : logiciel d'analyse qualitative pour mémoires, thèses et études. Entretiens Word, PDF, audio, WhatsApp ; codage, matrices, statistiques, rapport Word, échange avec NVivo et MAXQDA. Hors ligne, 12 langues.">
+<meta name="theme-color" content="#1f4e79">
+<style>
+:root{color-scheme:light;--bleu:#1f4e79;--vert:#0b7a4b;--ink:#17241e;--muted:#4f5f58;--line:#d8e2dd;--soft:#f2f6f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+.band{height:6px;background:linear-gradient(90deg,var(--vert) 0 50%,var(--bleu) 50%)}
+header,main,footer{max-width:1000px;margin:0 auto;padding:0 18px}
+header{text-align:center;padding-top:18px}
+.logo{width:260px;max-width:80%;height:auto}
+.contacts{font-size:13px;color:var(--muted);margin:4px 0 0}
+.langues{margin:10px 0 0}.langues button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;margin:0 2px;cursor:pointer;font:inherit;font-size:14px}
+.langues button[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:22px 0 10px;color:var(--bleu)}
+h2{font-size:clamp(21px,3vw,28px);margin:32px 0 10px;color:var(--bleu)}
+.intro{font-size:18px;color:var(--muted);max-width:760px}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.c{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}.c b{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;max-width:560px}td{border-bottom:1px solid var(--line);padding:8px 6px}td.p{font-weight:700;color:var(--bleu);white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+.libre{border-left:5px solid var(--vert);background:#eef8f2;padding:10px 14px;border-radius:10px;margin:16px 0}
+.btn{display:inline-block;margin:8px 8px 0 0;padding:12px 20px;border-radius:12px;background:var(--bleu);color:#fff;font:700 16px system-ui,sans-serif;border:0;text-decoration:none;cursor:pointer}
+.btn.sec{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+form label{display:block;font-weight:600;margin:12px 0 4px}
+form input,form select{width:100%;max-width:420px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+#cle{width:100%;font:13px ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line)}
+.msg{padding:10px 12px;border-radius:10px;margin-top:10px;background:#eef3f8}.msg.err{background:#fdeaea;color:#8a1c1c}
+footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header>
+  <img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="260" height="100">
+  <p class="contacts"><a href="https://apsasante.com/">apsasante.com</a> · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p>
+  <div class="langues"><button type="button" data-l="fr">Français</button><button type="button" data-l="en">English</button></div>
+</header>
+
+<main data-l="fr">
+  <h1>QualiCode</h1>
+  <p class="intro">Le logiciel d'analyse qualitative pour vos mémoires, thèses et études de terrain. Il fonctionne sans internet, sur ordinateur et téléphone, en 12 langues. Vos données restent sur votre appareil.</p>
+  <p><a class="btn" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Ouvrir QualiCode</a></p>
+  <h2>Ce qu'il fait</h2>
+  <div class="grille">
+    <div class="c"><b>Importer</b>Entretiens Word, PDF, texte, audio et vidéo, discussions WhatsApp, enquêtes CSV, images.</div>
+    <div class="c"><b>Coder</b>Codes et sous-codes, codage à la souris ou au doigt, codage automatique, mémos et commentaires.</div>
+    <div class="c"><b>Analyser</b>Matrices, co-occurrences, comparaison de groupes, fréquences de mots, khi-deux, corrélations, accord inter-codeurs.</div>
+    <div class="c"><b>Rendre</b>Rapport Word, exports Excel, échange avec NVivo, MAXQDA et ATLAS.ti (REFI-QDA), export vers R et SPSS.</div>
+  </div>
+  <h2>Prix en dollars américains</h2>
+  <div class="libre"><b>QualiCode est gratuit pour tout le monde jusqu'au 31 décembre 2027.</b> Toutes les fonctions sont ouvertes, sans clé ni paiement. Ensuite, 5 jours d'essai gratuit, puis :</div>
+  <table><tr><td>1 jour</td><td class="p">4 $</td></tr><tr><td>1 semaine</td><td class="p">15 $</td></tr><tr><td>1 mois</td><td class="p">29 $</td></tr><tr><td>1 an</td><td class="p">199 $</td></tr><tr><td>À vie</td><td class="p">399 $</td></tr></table>
+  <p class="note">Chaque licence est liée au code appareil que QualiCode affiche dans « 💳 Abonnement ». Le paiement en ligne est encaissé par Paddle.com, revendeur agréé des applications APSA : carte, PayPal, Apple Pay ou Google Pay selon votre pays. APSA ne voit jamais votre numéro de carte.</p>
+  <h2>Remboursement</h2>
+  <p>Vous pouvez demander le remboursement complet dans les 14 jours qui suivent l'achat, sans avoir à vous justifier. Après 14 jours, votre licence reste valable jusqu'à la fin de la période payée ; il n'y a pas de remboursement partiel. Demande : par e-mail à contact@apsasante.com, ou auprès de Paddle avec le reçu reçu par e-mail.</p>
+  <h2>Confidentialité</h2>
+  <p>Vos projets, entretiens et analyses restent sur votre appareil : QualiCode ne les envoie à personne. Pour un achat, APSA garde votre nom, la formule et le code appareil ; Paddle traite le paiement et votre adresse e-mail selon sa propre politique de confidentialité.</p>
+</main>
+
+<main data-l="en" lang="en" hidden>
+  <h1>QualiCode</h1>
+  <p class="intro">Qualitative data analysis software for theses, dissertations and field studies. Works offline on computer and phone, in 12 languages. Your data stays on your device.</p>
+  <p><a class="btn" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Open QualiCode</a></p>
+  <h2>What it does</h2>
+  <div class="grille">
+    <div class="c"><b>Import</b>Word, PDF and text interviews, audio and video, WhatsApp chats, CSV surveys, images.</div>
+    <div class="c"><b>Code</b>Codes and sub-codes, coding with mouse or finger, automatic coding, memos and comments.</div>
+    <div class="c"><b>Analyse</b>Matrices, co-occurrences, group comparison, word frequencies, chi-square, correlations, inter-coder agreement.</div>
+    <div class="c"><b>Report</b>Word report, Excel exports, exchange with NVivo, MAXQDA and ATLAS.ti (REFI-QDA), export to R and SPSS.</div>
+  </div>
+  <h2>Price in US dollars</h2>
+  <div class="libre"><b>QualiCode is free for everyone until 31 December 2027.</b> All features are open, no key or payment. After that, a 5-day free trial, then:</div>
+  <table><tr><td>1 day</td><td class="p">$4</td></tr><tr><td>1 week</td><td class="p">$15</td></tr><tr><td>1 month</td><td class="p">$29</td></tr><tr><td>1 year</td><td class="p">$199</td></tr><tr><td>Lifetime</td><td class="p">$399</td></tr></table>
+  <p class="note">Each licence is tied to the device code shown by QualiCode under “💳 Subscription”. Online payments are processed by Paddle.com, authorised reseller of APSA apps: card, PayPal, Apple Pay or Google Pay depending on your country. APSA never sees your card number.</p>
+  <h2>Refunds</h2>
+  <p>You can ask for a full refund within 14 days of purchase, no questions asked. After 14 days, your licence stays valid until the end of the paid period; there are no partial refunds. Ask by e-mail at contact@apsasante.com, or through Paddle using the receipt sent by e-mail.</p>
+  <h2>Privacy</h2>
+  <p>Your projects, interviews and analyses stay on your device: QualiCode sends them to no one. For a purchase, APSA keeps your name, the plan and the device code; Paddle handles the payment and your e-mail address under its own privacy policy.</p>
+</main>
+
+<main>
+  <section id="achat" hidden>
+    <h2 data-t="achat">Acheter une licence</h2>
+    <form id="f">
+      <label for="formule" data-t="formule">Formule</label>
+      <select id="formule"></select>
+      <label for="nom" data-t="nom">Votre nom (il figure dans la licence)</label>
+      <input id="nom" maxlength="100" autocomplete="name" required>
+      <label for="appareil" data-t="appareil">Code appareil (QualiCode → 💳 Abonnement)</label>
+      <input id="appareil" maxlength="9" placeholder="K7QP-3M2X" autocapitalize="characters" required>
+      <button class="btn" type="submit" data-t="payer">Payer en ligne</button>
+    </form>
+  </section>
+  <section id="retour" hidden>
+    <h2 data-t="retourT">Votre licence QualiCode</h2>
+    <p id="etat" class="msg" role="status" aria-live="polite"></p>
+    <div id="pret" hidden>
+      <textarea id="cle" rows="3" readonly></textarea>
+      <a class="btn" id="activer" href="#" data-t="activer">Ouvrir QualiCode et activer</a>
+      <button class="btn sec" type="button" id="copier" data-t="copier">Copier la clé</button>
+      <p class="note" data-t="garder">Gardez cette clé : elle vous resservira si vous réinstallez QualiCode sur le même appareil.</p>
+    </div>
+  </section>
+  <div id="msg"></div>
+</main>
+
+<footer>QualiCode est une application de l'APSA, Actions pour la Promotion de la Santé en Afrique. · QualiCode is an app by APSA.</footer>
+
+<script>
+(function () {
+  "use strict";
+  var APPLI = "https://jacquesdunia2015-commits.github.io/JACK_M/";
+  /* Pas de vente pendant l'accès libre : le formulaire n'apparaît qu'à partir du 1er janvier 2028,
+     ou avec ?essai=1 (pour l'essai en bac à sable Paddle). Il faut aussi que le paiement soit en service
+     (produit Paddle PADDLE_PRODUIT_QUALICODE et secret QUALICODE_CLE_PRIVEE_JWK enregistrés dans Cloudflare). */
+  var FIN_LIBRE = "2027-12-31";
+  var T = {
+    fr: { achat: "Acheter une licence", formule: "Formule", nom: "Votre nom (il figure dans la licence)", appareil: "Code appareil (QualiCode → 💳 Abonnement)", payer: "Payer en ligne", retourT: "Votre licence QualiCode", activer: "Ouvrir QualiCode et activer", copier: "Copier la clé", garder: "Gardez cette clé : elle vous resservira si vous réinstallez QualiCode sur le même appareil.",
+      attente: "Paiement en cours de confirmation…", paye: "Paiement reçu. Voici votre clé de licence.", echec: "Le paiement n'a pas abouti. Vous n'avez pas été débité. Vous pouvez réessayer.", lent: "La confirmation tarde. Gardez cette page ouverte, ou écrivez-nous à contact@apsasante.com avec l'heure de votre paiement.", code: "Le code appareil a la forme K7QP-3M2X.", envoi: "Ouverture du paiement…", panne: "Le service de paiement ne répond pas. Réessayez plus tard.", copie: "Clé copiée." },
+    en: { achat: "Buy a licence", formule: "Plan", nom: "Your name (it appears in the licence)", appareil: "Device code (QualiCode → 💳 Subscription)", payer: "Pay online", retourT: "Your QualiCode licence", activer: "Open QualiCode and activate", copier: "Copy the key", garder: "Keep this key: you will need it again if you reinstall QualiCode on the same device.",
+      attente: "Confirming your payment…", paye: "Payment received. Here is your licence key.", echec: "The payment did not go through. You were not charged. You can try again.", lent: "Confirmation is taking a while. Keep this page open, or write to us at contact@apsasante.com with the time of your payment.", code: "The device code looks like K7QP-3M2X.", envoi: "Opening the payment…", panne: "The payment service is not responding. Please try again later.", copie: "Key copied." }
+  };
+  var lang = "fr", $ = function (i) { return document.getElementById(i); };
+  function t(k) { return (T[lang] || T.fr)[k] || T.fr[k]; }
+  function dire(el, txt, err) { el.textContent = txt; el.className = "msg" + (err ? " err" : ""); el.hidden = !txt; }
+  var b = document.querySelectorAll(".langues button"), m = document.querySelectorAll("main[data-l]");
+  function choisir(l) {
+    lang = l;
+    for (var i = 0; i < m.length; i++) m[i].hidden = m[i].dataset.l !== l;
+    for (var j = 0; j < b.length; j++) b[j].setAttribute("aria-pressed", String(b[j].dataset.l === l));
+    var d = document.querySelectorAll("[data-t]"); for (var k = 0; k < d.length; k++) d[k].textContent = t(d[k].dataset.t);
+    document.documentElement.lang = l; try { localStorage.setItem("qcSiteLangue", l); } catch (e) { }
+  }
+  for (var k = 0; k < b.length; k++) b[k].onclick = function () { choisir(this.dataset.l); };
+  var l0 = ""; try { l0 = localStorage.getItem("qcSiteLangue") || ""; } catch (e) { }
+  choisir(l0 || ((navigator.language || "").slice(0, 2) === "fr" ? "fr" : "en"));
+
+  var q = new URLSearchParams(location.search);
+  var app = (q.get("appareil") || "").toUpperCase();
+  if (/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(app)) $("appareil").value = app;
+
+  /* Retour de la page de paiement : /qualicode/?paiement=<ref> */
+  var ref = q.get("paiement") || "";
+  if (/^[0-9a-f-]{36}$/.test(ref)) {
+    $("retour").hidden = false; dire($("etat"), t("attente"));
+    var essais = 0;
+    (function suivre() {
+      fetch("/qualicode/api/statut/" + ref, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.statut === "paye" && /^QC2\./.test(j.code || "")) {
+          dire($("etat"), t("paye")); $("cle").value = j.code; $("pret").hidden = false;
+          $("activer").href = APPLI + "#cle=" + encodeURIComponent(j.code);
+          return;
+        }
+        if (j.statut === "echec") { dire($("etat"), t("echec"), true); return; }
+        if (++essais === 60) dire($("etat"), t("lent"));
+        setTimeout(suivre, essais < 60 ? 3000 : 10000);
+      }).catch(function () { setTimeout(suivre, 5000); });
+    })();
+    $("copier").onclick = function () { var c = $("cle"); c.select(); (navigator.clipboard ? navigator.clipboard.writeText(c.value) : Promise.reject()).catch(function () { document.execCommand("copy"); }); dire($("msg"), t("copie")); };
+  }
+
+  var ouvert = new Date().toISOString().slice(0, 10) > FIN_LIBRE || q.get("essai") === "1";
+  if (!ouvert || ref) return;
+  fetch("/qualicode/api/moyens?app=qualicode", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (mo) {
+    if ((mo.moyens || []).indexOf("paddle") < 0) return;
+    return fetch("/qualicode/api/applications", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var a = (j.applications || []).filter(function (x) { return x.id === "qualicode"; })[0]; if (!a) return;
+      var s = $("formule");
+      a.formules.forEach(function (f, i) { var o = document.createElement("option"); o.value = i; o.textContent = f.nom + " · " + f.prix + " $"; s.appendChild(o); });
+      s.value = "2"; $("achat").hidden = false;
+    });
+  }).catch(function () { });
+
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ap = $("appareil").value.trim().toUpperCase();
+    if (!/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(ap)) return dire($("msg"), t("code"), true);
+    var nom = $("nom").value.trim();
+    dire($("msg"), t("envoi"));
+    fetch("/qualicode/api/payer", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ app: "qualicode", formule: Number($("formule").value), moyen: "paddle", structure: nom, nom: nom, appareil: ap }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (j.url && /^https:\/\//.test(j.url)) { location.href = j.url; return; }
+        dire($("msg"), j.erreur || t("panne"), true);
+      }).catch(function () { dire($("msg"), t("panne"), true); });
+  });
+})();
+</script>
+</body>
+</html>
