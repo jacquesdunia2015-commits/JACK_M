@@ -107,6 +107,8 @@ async function init() {
     remplacerProjet(buildSampleProject());
     persistNow();
   }
+  // Clé reçue par la page d'achat en ligne : …/#cle=QC2.… (le fragment n'est jamais envoyé au serveur).
+  await activerCleDuLien();
   // Abonnement : essai 5 jours puis clé de licence ; l'export reste possible
   await licenseGate(() => exportProject());
   // Déplie les racines par défaut
@@ -193,6 +195,17 @@ function renderAll() {
 // `duree` permet de laisser un message important à l'écran plus longtemps :
 // 2,6 s suffisent pour « enregistré », pas pour un avertissement que
 // l'utilisateur doit lire et comprendre.
+/** Active la clé passée dans l'adresse (#cle=QC2.…) par la page d'achat, puis retire la clé de l'adresse. */
+async function activerCleDuLien() {
+  const m = /^#cle=(.+)$/.exec(location.hash || "");
+  if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  let cle = ""; try { cle = decodeURIComponent(m[1]); } catch { return; }
+  const r = await activateKey(cle);
+  setTimeout(() => toast(r.ok ? "✅ " + t("lic_activated") : "⚠️ " + t(r.reason === "expired" ? "lic_key_expired"
+    : r.reason === "device" ? "lic_wrong_device" : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid"), 6000), 800);
+}
+
 function toast(msg, duree = 2600) {
   const el = $("#toast");
   el.textContent = msg;
@@ -3340,7 +3353,7 @@ async function openLicenseModal() {
       <hr>
       <h3>${esc(t("lic_buy_title"))}</h3>
       ${st.state === "libre" ? `<p class="hint">${esc(t("lic_free_no_pay"))}</p>` : ""}
-      ${buildPaymentsHtml()}`,
+      ${buildPaymentsHtml({ appareil: deviceCode(), enLigne: st.state !== "libre" })}`,
     footer: [
       { label: t("close"), onClick: (o, close) => close() },
       {

@@ -10,7 +10,7 @@
 <!-- Empreinte de la version publiée. Remplacée automatiquement au déploiement
      par le commit et la date : c'est ce qui permet de savoir, en ouvrant le
      site, si l'on voit bien la dernière version et non une page en cache. -->
-<meta name="qc-version" content="5d1d32f · fichier unique · 22/12/2026">
+<meta name="qc-version" content="a5bdfbc · fichier unique · 22/12/2026">
 <meta name="qc-org-nom" content="APSA">
 <meta name="qc-org-drapeau" content="cd"><!-- cd = RD Congo, rw = Rwanda, bj = Bénin, vide = aucun -->
 <!-- Logo officiel de l'organisation : déposez le fichier dans
@@ -1667,6 +1667,8 @@ const translations = {
     lic_device_copied: "Code appareil copié.",
     lic_wrong_device: "Cette clé a été délivrée pour un AUTRE appareil. Envoyez au vendeur le code affiché ci-dessus pour obtenir la vôtre.",
     lic_invalid: "Clé invalide. Vérifiez la copie (la clé commence par QC2.).",
+    pay_online: "Carte, PayPal, Apple Pay ou Google Pay (Paddle)",
+    pay_online_link: "Acheter en ligne : la clé arrive tout de suite",
     lic_old_key: "Cette clé est d'un ancien modèle qui n'est plus accepté. Écrivez au vendeur : il vous envoie gratuitement une nouvelle clé.",
     lic_key_expired: "Cette clé est déjà expirée. Contactez le vendeur.",
     lic_activated: "Licence activée. Merci !",
@@ -1992,6 +1994,8 @@ const translations = {
     lic_device_copied: "Device code copied.",
     lic_wrong_device: "This key was issued for ANOTHER device. Send the vendor the code shown above to get yours.",
     lic_invalid: "Invalid key. Check the copy (keys start with QC2.).",
+    pay_online: "Card, PayPal, Apple Pay or Google Pay (Paddle)",
+    pay_online_link: "Buy online: your key arrives right away",
     lic_old_key: "This key uses an old format that is no longer accepted. Write to the vendor: they will send you a new key free of charge.",
     lic_key_expired: "This key has already expired. Contact the vendor.",
     lic_activated: "License activated. Thank you!",
@@ -3261,6 +3265,7 @@ __QC["payments"] = (function () {
 //      mobile money, virement, crypto…) ;
 //   2. le vendeur reçoit la notification de paiement (e-mail / SMS de
 //      l'opérateur ou du prestataire) ;
+//   (ou, plus simple : achat en ligne sur PAY_CONFIG.achatEnLigne, la clé arrive toute seule)
 //   3. le vendeur fabrique une clé de licence QC2 (tools/vendeur.html) et
 //      l'envoie au client (e-mail ou WhatsApp) ;
 //   4. le client colle la clé dans « 💳 Abonnement » → l'application s'active,
@@ -3287,7 +3292,10 @@ const PRICING = {
 /** Canaux de paiement affichés au client. À remplacer par vos comptes réels. */
 const PAY_CONFIG = {
   contactEmail: "jacquesdunia2015@gmail.com",
-  whatsapp: "+257 00 00 00 00", // À CONFIGURER : votre numéro WhatsApp Business
+  whatsapp: "+250 789 437 134", // numéro APSA affiché sur les pages de paiement Paddle
+  // Achat en ligne (carte, PayPal, Apple Pay, Google Pay par Paddle) sur le site de l'APSA. La page reçoit le
+  // code appareil et rend la clé QC2 dès le paiement confirmé. Le lien n'est montré qu'après l'accès libre.
+  achatEnLigne: "https://apsasante.jacquesdunia2015.workers.dev/qualicode/",
   stripeLink: "", // À CONFIGURER : lien « Payment Link » créé sur stripe.com (Visa, Mastercard)
   paypalLink: "", // À CONFIGURER : ex. https://paypal.me/VotreNom
   aggregatorLink: "", // À CONFIGURER : page de paiement CinetPay / Flutterwave / PawaPay (mobile money + cartes)
@@ -3328,9 +3336,13 @@ function buildPricingHtml() {
 }
 
 /** Liste HTML des canaux de paiement configurés + marche à suivre. */
-function buildPaymentsHtml() {
+function buildPaymentsHtml({ appareil = "", enLigne = false } = {}) {
   const c = PAY_CONFIG;
   const li = [];
+  if (enLigne && c.achatEnLigne) {
+    const url = c.achatEnLigne + (appareil ? "?appareil=" + encodeURIComponent(appareil) : "");
+    li.push(`<li>🌍 <b>${t("pay_online")}</b> : <a href="${url}" target="_blank" rel="noopener">${t("pay_online_link")}</a></li>`);
+  }
   if (c.aggregatorLink) li.push(`<li>📱 <b>Mobile money</b> (Orange, MTN, Airtel) &amp; cartes : <a href="${c.aggregatorLink}" target="_blank" rel="noopener">${c.aggregatorLink}</a></li>`);
   for (const m of c.mobileMoney) {
     if (m.number && !/CONFIGURER/.test(m.number)) li.push(`<li>📱 <b>${m.op}</b> : ${m.number} (${m.name})</li>`);
@@ -3658,7 +3670,7 @@ async function licenseGate(onExport) {
           <button type="submit" class="btn primary">${t("lic_activate")}</button>
         </form>
         <p class="lock-msg" hidden></p>
-        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml()}</details>
+        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
         <button type="button" class="btn lic-export">📦 ${t("lic_export_btn")}</button>
       </div>`;
     document.body.appendChild(el);
@@ -7169,6 +7181,8 @@ async function init() {
     remplacerProjet(buildSampleProject());
     persistNow();
   }
+  // Clé reçue par la page d'achat en ligne : …/#cle=QC2.… (le fragment n'est jamais envoyé au serveur).
+  await activerCleDuLien();
   // Abonnement : essai 5 jours puis clé de licence ; l'export reste possible
   await licenseGate(() => exportProject());
   // Déplie les racines par défaut
@@ -7255,6 +7269,17 @@ function renderAll() {
 // `duree` permet de laisser un message important à l'écran plus longtemps :
 // 2,6 s suffisent pour « enregistré », pas pour un avertissement que
 // l'utilisateur doit lire et comprendre.
+/** Active la clé passée dans l'adresse (#cle=QC2.…) par la page d'achat, puis retire la clé de l'adresse. */
+async function activerCleDuLien() {
+  const m = /^#cle=(.+)$/.exec(location.hash || "");
+  if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  let cle = ""; try { cle = decodeURIComponent(m[1]); } catch { return; }
+  const r = await activateKey(cle);
+  setTimeout(() => toast(r.ok ? "✅ " + t("lic_activated") : "⚠️ " + t(r.reason === "expired" ? "lic_key_expired"
+    : r.reason === "device" ? "lic_wrong_device" : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid"), 6000), 800);
+}
+
 function toast(msg, duree = 2600) {
   const el = $("#toast");
   el.textContent = msg;
@@ -10402,7 +10427,7 @@ async function openLicenseModal() {
       <hr>
       <h3>${esc(t("lic_buy_title"))}</h3>
       ${st.state === "libre" ? `<p class="hint">${esc(t("lic_free_no_pay"))}</p>` : ""}
-      ${buildPaymentsHtml()}`,
+      ${buildPaymentsHtml({ appareil: deviceCode(), enLigne: st.state !== "libre" })}`,
     footer: [
       { label: t("close"), onClick: (o, close) => close() },
       {

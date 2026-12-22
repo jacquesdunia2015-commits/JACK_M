@@ -297,7 +297,7 @@ export async function licenseGate(onExport) {
           <button type="submit" class="btn primary">${t("lic_activate")}</button>
         </form>
         <p class="lock-msg" hidden></p>
-        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml()}</details>
+        <details class="lic-pay"><summary>${t("lic_buy_title")}</summary>${buildPaymentsHtml({ appareil: deviceCode(), enLigne: !accesLibreActif() })}</details>
         <button type="button" class="btn lic-export">📦 ${t("lic_export_btn")}</button>
       </div>`;
     document.body.appendChild(el);
