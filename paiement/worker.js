@@ -67,6 +67,8 @@ const aPaddle = e => !!(e.PADDLE_API_KEY && e.PADDLE_CLIENT_TOKEN), produitPaddl
 /* Moyens en service. « paddle » n'est proposé que pour une application précise qui a son produit Paddle
    (les pages qui ne donnent pas d'application ne voient pas Paddle). */
 const moyens = (e, app) => !e.CLE_PRIVEE_JWK ? [] : [...(aFlex(e) ? [...MOBILE, ...CARTE] : []), ...(aStripe(e) ? ["stripe", ...(aFlex(e) ? [] : CARTE)] : []), ...(app && Object.hasOwn(APPS, app) && aPaddle(e) && produitPaddle(e, app) ? ["paddle"] : [])];
+/* Adresse officielle du site (domaine approuvé chez Paddle). La page de paiement Paddle est toujours servie depuis elle. */
+const SITE = e => String(e.SITE_URL || "https://apsasante.com").replace(/\/+$/, "");
 const PA = e => e.PADDLE_API || (e.PADDLE_SANDBOX === "1" ? "https://sandbox-api.paddle.com" : "https://api.paddle.com");
 async function paddle(e, methode, chemin, corps) {
   const r = await fetch(PA(e) + chemin, { method: methode, headers: { Authorization: "Bearer " + e.PADDLE_API_KEY, "Content-Type": "application/json", "Paddle-Version": "1" }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(25000) });
@@ -91,7 +93,7 @@ async function demarrer(e, v, base) {
     const nom = `${APPS[v.app].nom}, ${v.formule}`, t = await paddle(e, "POST", "/transactions", {
       items: [{ quantity: 1, price: { name: nom, description: nom, product_id: produitPaddle(e, v.app), unit_price: { amount: String(Math.round(v.montant * 100)), currency_code: DEVISE }, quantity: { minimum: 1, maximum: 1 } } }],
       currency_code: DEVISE, collection_mode: "automatic", custom_data: { ref: v.ref, app: v.app },
-      checkout: { url: `${new URL(base).origin}/payer/` },          // page du site qui ouvre le paiement Paddle (domaine approuvé par Paddle)
+      checkout: { url: `${SITE(e)}/payer/` },            // page du site qui ouvre le paiement Paddle (domaine approuvé par Paddle)
     }), d = t.data || {};
     if (!/^txn_/.test(d.id || "") || !/^https:\/\//.test(d.checkout?.url || "")) throw new Error("Paddle : page de paiement absente");
     return { prestataire: "paddle", idExterne: d.id, url: d.checkout.url, retour: new URL(retour).pathname + new URL(retour).search };
@@ -291,7 +293,12 @@ async function refus(env, caisse, req) {                                        
 export default {
   async fetch(req, env) {
     const partage = await routePartage(req, env); if (partage) return partage;
-    const url = new URL(req.url), md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
+    const url = new URL(req.url);
+    /* L'ancienne adresse …workers.dev reste ouverte (les données des applications déjà installées y sont gardées),
+       sauf pour l'édition internationale et la page de paiement, qui ne servent que depuis le domaine officiel. */
+    if (/\.workers\.dev$/.test(url.hostname) && /^\/(international|payer)(\/|$)/.test(url.pathname) && !/\/api\//.test(url.pathname) && (req.method === "GET" || req.method === "HEAD"))
+      return Response.redirect(SITE(env) + url.pathname + url.search, 301);
+    const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
     if (!m) return url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/") ? servirInternational(req, env, url) : env.ASSETS.fetch(req);

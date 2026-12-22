@@ -9,8 +9,8 @@ window.STOCK_ABONNEMENT = {
   fournisseur: "APSA — Actions pour la Promotion de la Santé en Afrique", // affiché dans l'application (« Créée par »)
   sigle: "APSA",
   adresse: "Avenue Mulige n° 29, quartier Kasika, commune de Karisimbi, Goma (Nord-Kivu), RDC",
-  site: "https://apsasante.jacquesdunia2015.workers.dev", // site web de l'APSA en ligne aujourd'hui (https://…)
-  siteProchain: "apsasante.com", // domaine prévu : quand il sera acheté, mettez-le dans « site » (https://apsasante.com) et videz cette ligne
+  site: "https://apsasante.com", // site web de l'APSA (domaine acheté le 22 décembre 2026)
+  siteProchain: "", // ancien réglage : le domaine apsasante.com est en service depuis le 22 décembre 2026
   whatsapp: "243999870833", // numéro WhatsApp, format international sans + ni espaces
   telephone: "+243 999 870 833", // numéro à appeler
   email: "contact@apsasante.com", // adresse du site apsasante.com (marche quand le domaine et la boîte mail seront créés)
