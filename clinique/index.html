@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><script>try{localStorage.setItem("apsa-langue",(location.search.match(/lg=(\w+)/)||[])[1]||"fr")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APSA Clinique · Stock, caisse et dossiers pour pharmacies, cliniques et hôpitaux</title>
@@ -124,13 +124,13 @@ footer b{color:#fff}
 .apsa-top{border-left:0;padding-left:0;padding-right:14px;border-right:1px solid var(--line)}
 .cta.center{justify-content:center;margin-top:36px}
 </style>
-<script src="/i18n/i18n.js"></script>
+<script src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/i18n/i18n.js"></script>
 </head>
 <body>
 <div class="flag"></div>
 <header>
   <div class="wrap bar">
-    <a class="apsa apsa-top" href="#contact" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="/logo-apsa.png" alt="APSA" width="34" height="34"></a>
+    <a class="apsa apsa-top" href="#contact" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/logo-apsa.png" alt="APSA" width="34" height="34"></a>
     <a class="logo" href="#top" aria-label="APSA Clinique">APSA Clinique</a>
     <nav>
       <a href="#pour-qui" data-i="n0">Pour qui</a>
@@ -150,7 +150,7 @@ footer b{color:#fff}
       <h1 data-i="h1">Fini les ruptures, les produits périmés et l'argent qui disparaît.</h1>
       <p class="lead" data-i="lead">APSA Clinique réunit votre stock, votre caisse, vos factures, vos assurances et vos dossiers patients dans une seule application. Sur téléphone ou ordinateur, même sans internet, en 29 langues.</p>
       <div class="cta">
-        <a class="btn main" href="/app/" data-i="try">Essayer gratuitement 30 jours</a>
+        <a class="btn main" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/app/" data-i="try">Essayer gratuitement 30 jours</a>
         <a class="btn ghost" href="https://wa.me/243999870833" target="_blank" rel="noopener" data-i="wa">Demander une démonstration</a>
       </div>
       <small data-i="free">Toutes les fonctions ouvertes pendant l'essai. Sans engagement.</small>
@@ -193,7 +193,7 @@ footer b{color:#fff}
     <h2 data-i="fh">Tout ce qu'elle sait faire</h2>
     <p class="intro" data-i="fi">Seize outils dans votre poche. Simples à prendre en main, même pour un personnel peu habitué à l'informatique.</p>
     <div class="grid" id="feats"></div>
-    <div class="cta center"><a class="btn main" href="/app/" data-i="try3">Voir l'application maintenant</a></div>
+    <div class="cta center"><a class="btn main" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/app/" data-i="try3">Voir l'application maintenant</a></div>
   </div>
 </section>
 <section class="soft">
@@ -281,7 +281,7 @@ footer b{color:#fff}
     </div>
     <div class="cta">
       <a class="btn dark" href="https://wa.me/243999870833" target="_blank" rel="noopener" data-i="wa2">Écrire sur WhatsApp</a>
-      <a class="btn main" style="background:#fff" href="/app/" data-i="try2">Essayer gratuitement</a>
+      <a class="btn main" style="background:#fff" href="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/app/" data-i="try2">Essayer gratuitement</a>
     </div>
   </div>
 </section>
@@ -289,7 +289,7 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><span class="apsa-pied"><img src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="167" height="64"></span><br><b>APSA Clinique</b><br><span data-i="fo1">Une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique, Goma, République démocratique du Congo. APSA crée des applications de santé numérique pour innover dans la santé et le bien-être en Afrique.</span></div>
+    <div><span class="apsa-pied"><img src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="167" height="64"></span><br><b>APSA Clinique</b><br><span data-i="fo1">Une application de l'association APSA, Actions pour la Promotion de la Santé en Afrique, Goma, République démocratique du Congo. APSA crée des applications de santé numérique pour innover dans la santé et le bien-être en Afrique.</span></div>
     <div><span data-i="usg">Appel, WhatsApp et Airtel Money</span> : <a href="tel:+243999870833">+243 999 870 833</a><br><a href="mailto:contact@apsasante.com">contact@apsasante.com</a><br>© <span id="yr"></span> APSA</div>
   </div>
 </footer>
@@ -410,13 +410,13 @@ function render(l){
 }
 let lang = 'fr';
 try { lang = localStorage.getItem('sc-site-lang') || 'fr'; } catch (_) {}
-/* Le choix de langue de tout le site (/i18n/i18n.js) traduit la page depuis le français : on garde donc le texte français. */
+/* Le choix de langue de tout le site (https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/i18n/i18n.js) traduit la page depuis le français : on garde donc le texte français. */
 if (window.APSA_I18N) { lang = 'fr'; btn.hidden = true; }
 render(lang);
 btn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; render(lang); });
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
 </script>
-<script src="/partage-apsa.js"></script>
+<script src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/partage-apsa.js"></script>
 </body>
 </html>

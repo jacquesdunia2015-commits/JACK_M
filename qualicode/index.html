@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script>try{localStorage.setItem("apsa-langue",(location.search.match(/lg=(\w+)/)||[])[1]||"fr")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QualiCode · Analyse qualitative de données · Qualitative data analysis</title>
@@ -40,7 +40,7 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
 <body>
 <div class="band"></div>
 <header>
-  <a href="https://apsasante.com/" title="apsasante.com"><img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique : site de l'association" width="260" height="100"></a>
+  <a href="https://apsasante.com/" title="apsasante.com"><img class="logo" src="https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique : site de l'association" width="260" height="100"></a>
   <p class="contacts"><a href="https://apsasante.com/">apsasante.com</a> · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p>
   <div class="langues"><button type="button" data-l="fr">Français</button><button type="button" data-l="en">English</button></div>
 </header>
@@ -204,7 +204,7 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
     $("retour").hidden = false; dire($("etat"), t("attente"));
     var essais = 0;
     (function suivre() {
-      fetch("/qualicode/api/statut/" + ref, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      fetch("https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/qualicode/api/statut/" + ref, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
         if (j.statut === "paye" && /^QC2\./.test(j.code || "")) {
           dire($("etat"), t("paye")); $("cle").value = j.code; $("pret").hidden = false;
           $("activer").href = APPLI + "#cle=" + encodeURIComponent(j.code);
@@ -220,9 +220,9 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
 
   var ouvert = new Date().toISOString().slice(0, 10) > FIN_LIBRE || q.get("essai") === "1";
   if (!ouvert || ref) return;
-  fetch("/qualicode/api/moyens?app=qualicode", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (mo) {
+  fetch("https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/qualicode/api/moyens?app=qualicode", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (mo) {
     if ((mo.moyens || []).indexOf("paddle") < 0) return;
-    return fetch("/qualicode/api/applications", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    return fetch("https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/qualicode/api/applications", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       var a = (j.applications || []).filter(function (x) { return x.id === "qualicode"; })[0]; if (!a) return;
       var s = $("formule");
       a.formules.forEach(function (f, i) { var o = document.createElement("option"); o.value = i; o.textContent = f.nom + " · " + f.prix + " $"; s.appendChild(o); });
@@ -236,7 +236,7 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
     if (!/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(ap)) return dire($("msg"), t("code"), true);
     var nom = $("nom").value.trim();
     dire($("msg"), t("envoi"));
-    fetch("/qualicode/api/payer", { method: "POST", headers: { "Content-Type": "application/json" },
+    fetch("https://raw.githack.com/jacquesdunia2015-commits/JACK_M/essai-ecrans-avant/qualicode/api/payer", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ app: "qualicode", formule: Number($("formule").value), moyen: "paddle", structure: nom, nom: nom, appareil: ap }) })
       .then(function (r) { return r.json(); }).then(function (j) {
         if (j.url && /^https:\/\//.test(j.url)) { location.href = j.url; return; }
