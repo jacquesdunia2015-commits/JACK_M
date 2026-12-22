@@ -1,4 +1,5 @@
 # En-têtes de sécurité pour tout le site (Cloudflare les ajoute à chaque fichier servi).
+# Cloudflare joint les valeurs quand deux règles donnent le même en-tête : ne pas répéter X-Frame-Options plus bas.
 # HSTS : le navigateur n'ouvre plus le site qu'en https. Caméra : seulement pour le scanner de APSA Clinique.
 /*
   Strict-Transport-Security: max-age=31536000
@@ -10,5 +11,5 @@
   X-Robots-Tag: noindex
 /apsa/gestion*
   X-Robots-Tag: noindex
-  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
