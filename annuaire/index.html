@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
 <label>Prénom *<input name="prenom" required maxlength="80" autocomplete="given-name"></label></div></fieldset>
 <fieldset><legend>Lieu d’exercice</legend><div class="g">
 <label>Pays où vous exercez *<select name="pays" required data-pays><option value="">Choisissez un pays</option></select></label>
-<label>Ville<input name="ville" maxlength="80" autocomplete="address-level2"></label></div></fieldset>
+<label>Ville, territoire, village ou localité<input name="ville" maxlength="80" autocomplete="address-level2"></label></div></fieldset>
 <fieldset><legend>Formation en promotion de la santé</legend><div class="g">
 <label>Diplôme le plus élevé *<select name="diplome" required><option value="">Choisissez</option><option value="doctorat">Doctorat (thèse) en promotion de la santé</option><option value="master">Master en promotion de la santé</option><option value="autre">Autre diplôme en promotion de la santé</option></select></label>
 <label class="l2">Intitulé exact du diplôme *<input name="intitule" required maxlength="160" placeholder="Ex. Master en santé publique, option promotion de la santé"></label>
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
   };
   window.ANNUAIRE_TEXTES = M;
   var PAYS = ("DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH RE YT SH " +
-    "AF AL AD AE AG AI AM AR AT AU AW AZ BA BB BD BE BG BH BM BN BO BR BS BT BY BZ CA CH CL CN CO CR CU CW CY CZ DE DK DM DO EC EE ES FI FJ FM FR GB GD GE GF GP GR GT GU GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KG KH KI KN KP KR KW KY KZ LA LB LC LI LK LT LU LV MC MD ME MH MK MM MN MO MQ MT MV MX MY NC NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RO RS RU SA SB SE SG SI SK SM SR SV SY TH TJ TL TM TO TR TT TV TW UA US UY UZ VA VC VE VN VU WS XK YE").split(" ");
+    "AF AL AD AE AG AI AM AR AT AU AW AZ BA BB BD BE BG BH BM BN BO BR BS BT BY BZ CA CH CL CN CO CR CU CW CY CZ DE DK DM DO EC EE ES FI FJ FM FR GB GD GE GF GP GR GT GU GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KG KH KI KN KP KR KW KY KZ LA LB LC LI LK LT LU LV MC MD ME MH MK MM MN MO MQ MT MV MX MY NC NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RO RS RU SA SB SE SG SI SK SM SR SV SY TH TJ TL TM TO TR TT TV TW UA US UY UZ VA VC VE VN VU WS XK YE AQ AS AX BL BQ BV CC CK CX FK FO GG GI GL GS HM IM IO JE MF MP MS NF NU PM PN SJ SX TC TF TK UM VG VI WF").split(" ");
   var langue = function () { return (window.apsaLangue && window.apsaLangue.langue && window.apsaLangue.langue()) || "fr"; };
   var noms = null, nomsL = "";
   function nomPays(c) {

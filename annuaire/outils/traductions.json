@@ -2206,5 +2206,29 @@
   "tw": "Ababaawa (Mlle)",
   "mfe": "Madmwazel (Mlle)",
   "kea": "Minina (Mlle)"
+ },
+ "Ville, territoire, village ou localité": {
+  "en": "City, territory, village or locality",
+  "es": "Ciudad, territorio, pueblo o localidad",
+  "pt": "Cidade, território, aldeia ou localidade",
+  "de": "Stadt, Gebiet, Dorf oder Ort",
+  "nl": "Stad, territorium, dorp of plaats",
+  "ar": "المدينة أو الإقليم أو القرية أو البلدة",
+  "zh": "城市、地区、村庄或地点",
+  "hi": "शहर, क्षेत्र, गाँव या इलाका",
+  "sw": "Mji, wilaya, kijiji au eneo",
+  "ln": "Engumba, teritware, mboka to esika",
+  "rw": "Umujyi, akarere, umudugudu cyangwa agace",
+  "ha": "Birni, yanki, ƙauye ko wuri",
+  "yo": "Ìlú, agbègbè, abúlé tàbí àdúgbò",
+  "ht": "Vil, teritwa, bouk oswa lokalite",
+  "lua": "Tshimenga, teritware, musoko anyi muaba",
+  "kg": "Mbanza, teritware, bwala to kisika",
+  "bm": "Dugu, mara, dugu fitini walima yɔrɔ",
+  "wo": "Dëkk bu mag, diwaan, dëkk walla gox",
+  "ff": "Wuro mawngo, diiwaan, wuro walla nokku",
+  "tw": "Kuro, mantam, akuraa anaa beaeɛ",
+  "mfe": "Lavil, teritwar, vilaz ouswa lokalite",
+  "kea": "Sidadi, territóriu, aldeia o lokalidadi"
  }
 }
