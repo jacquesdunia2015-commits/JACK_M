@@ -385,13 +385,30 @@ function demanderLogo() {
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
 /* Logo complet de l'association APSA (intégré dans le fichier unique au moment de la fabrication) */
 const LOGO_APSA = "logo-apsa-complet.png";
+/* Contacts : chaque numéro avec ce à quoi il sert (appel, WhatsApp, transfert d'argent par Mobile Money).
+   Construit à partir de abonnement.js : telephone (appel), whatsapp, et chaque moyen Mobile Money qui a un numéro.
+   Un opérateur ajouté plus tard dans abonnement.js (Vodacom M-Pesa, Africell, Orange Money…) apparaît tout seul. */
+function contactsUsages() {
+  const chiffres = n => String(n || "").replace(/\D/g, "");
+  const L = [];
+  const ajout = (num, usage, affiche) => { const c = chiffres(num); if (!c) return; let e = L.find(x => x.c === c); if (!e) { e = { c, affiche: affiche || num, usages: [] }; L.push(e); } if (!e.usages.includes(usage)) e.usages.push(usage); };
+  if (ABO.telephone) ajout(ABO.telephone, T("Appel"), ABO.telephone);
+  if (ABO.whatsapp) ajout(ABO.whatsapp, "WhatsApp", ABO.telephone && chiffres(ABO.telephone) === chiffres(ABO.whatsapp) ? ABO.telephone : "+" + chiffres(ABO.whatsapp));
+  for (const m of (ABO.mobileMoney || [])) if (m && m.numero) ajout(m.numero, m.titre + (m.nom ? " (" + T("nom") + " : " + m.nom + ")" : ""), m.numero);
+  return L;
+}
+function htmlContactsUsages() {
+  return contactsUsages().map(e => {
+    const wa = e.usages.includes("WhatsApp") ? ` · <a href="https://wa.me/${e.c}" target="_blank" rel="noopener">WhatsApp</a>` : "";
+    return `<div class="contactUsage"><b>${esc(e.usages.join(", "))}</b> : <a href="tel:+${e.c}">${esc(e.affiche)}</a>${wa}</div>`;
+  }).join("");
+}
 function htmlCredit() {
   if (!ABO.fournisseur) return "";
-  const tel = ABO.telephone ? esc(ABO.telephone) : "";
-  const wa = ABO.whatsapp ? `<a href="https://wa.me/${esc(String(ABO.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${tel}</a>` : tel;
+  const contacts = htmlContactsUsages();
   const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a>` : "";
   const mail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ABO.email || "") ? ` · <a href="mailto:${esc(ABO.email)}">${esc(ABO.email)}</a>` : "";
-  return `<a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><img class="logoApsa" src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77"></a><div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div><div>${wa}${mail}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}<div data-qr-apsa></div>`;
+  return `<a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><img class="logoApsa" src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77"></a><div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div>${contacts}<div>${mail.replace(/^ · /, "")}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}<div data-qr-apsa></div>`;
 }
 function rendre() {
   { const c = $("#credit"); if (c) c.innerHTML = htmlCredit(); }
@@ -412,6 +429,7 @@ const VUES = {};
 
 VUES.creerCompte = () => `<div class="card connexion">
   <a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span></a>
+  ${boutonCommencer("creer")}
   <div data-qr-apsa></div>
   ${pubAccroche()}
   ${boutonGuideDebutant()}
@@ -426,6 +444,7 @@ VUES.creerCompte = () => `<div class="card connexion">
   ${pubFonctions()}</div>`;
 VUES.connexion = () => `<div class="card connexion">
   <a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><span class="apsaBadge" style="--t:200px" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleConnexion" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleConnexion" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span></a>
+  ${boutonCommencer("connexion")}
   <div data-qr-apsa></div>
   ${pubAccroche()}
   ${boutonGuideDebutant()}
@@ -452,6 +471,7 @@ VUES.accueil = () => {
   return `
   <h2>Tableau de bord</h2>
   <p class="sub">Vue d'ensemble du stock et des péremptions.</p>
+  ${htmlParcours()}
   ${rappelSauv ? `<div class="card info rappelSauv noprint"><span>${ds ? esc(T("Dernière sauvegarde le {d}. Pensez à en télécharger une nouvelle : si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues.", { d: fmtD(ds) })) : esc(T("Aucune sauvegarde téléchargée. Si le téléphone ou l'ordinateur est perdu, volé ou en panne, les données sont perdues. Téléchargez une sauvegarde et gardez-la ailleurs (WhatsApp, clé USB, e-mail)."))}</span><button class="sm pri" data-act="sauvegarder">💾 ${T("Télécharger une sauvegarde")}</button></div>` : ""}
   ${debut ? `<div class="card info" style="margin-bottom:14px">
      ${T("<b>Bienvenue !</b> Pour commencer : 1) créez vos articles (médicaments, réactifs, consommables) dans « Articles & stock » ; 2) enregistrez chaque livraison dans « Entrées » avec son numéro de lot et sa date d'expiration ; 3) enregistrez chaque sortie dans « Sorties » ; 4) inscrivez vos appareils dans « Équipements ».")}
@@ -611,6 +631,39 @@ const pubFonctions = () => `<div class="pubFonctions noprint"><b>${esc(T("Ce que
 /* Guide d'utilisation dès l'ouverture : grand bouton sur l'écran de connexion,
    et fenêtre d'accueil (langue, guide, PDF, Word) tant qu'on n'a pas choisi « Lire le guide » ou « Commencer » */
 const CLE_ACCUEIL = "stockCliniqueRDC.accueilVu";
+/* « Commencer ici » : un grand bouton dès l'ouverture qui mène à la première action utile,
+   puis, une fois connecté, une carte d'étapes sur le tableau de bord (chaque bouton ouvre le bon écran). */
+const boutonCommencer = cible => `<div class="commencerIci noprint"><button type="button" class="btnCommencer" data-act="commencerIci" data-id="${cible}">${esc(T("▶ Commencer ici"))}</button>
+  <small>${esc(T("Nouveau ? Touchez ici : l'application vous montre quoi faire, étape par étape."))}</small></div>`;
+function etapesDepart() {
+  return [
+    { ok: !!(D.reglages.clinique && D.reglages.clinique !== CLINIQUE_DEFAUT), t: "Écrire le nom et le logo de votre structure", b: `data-o="reglages"` },
+    { ok: D.articles.length > 0, t: "Ajouter vos produits (médicaments, réactifs, consommables)", b: `data-act="nouvelArticle"` },
+    { ok: D.lots.length > 0, t: "Enregistrer une livraison reçue (entrée de stock)", b: `data-act="nouvelleEntree"` },
+    { ok: D.sorties.length > 0 || (D.ventes || []).length > 0, t: "Enregistrer une sortie ou une vente", b: `data-act="nouvelleSortie"` },
+  ];
+}
+function htmlParcours() {
+  if (D.reglages.parcoursMasque) return `<div class="bar noprint" style="margin:0 0 10px"><button type="button" class="btnCommencer petit" data-act="parcoursVoir">${esc(T("▶ Commencer ici"))}</button></div>`;
+  const E = etapesDepart(), faits = E.filter(e => e.ok).length, i = E.findIndex(e => !e.ok);
+  const debut = !D.articles.length && !D.equipements.length;
+  return `<div class="card parcours noprint" id="parcours">
+  <h3>${esc(T("▶ Commencer ici : vos premiers pas"))}</h3>
+  <p class="sub">${i < 0 ? esc(T("Bravo, les premiers pas sont faits !")) : esc(T("Suivez ces étapes dans l'ordre. Chaque bouton ouvre le bon écran."))} <b>${esc(T("{n} étapes sur {t} faites", { n: faits, t: E.length }))}</b></p>
+  <ol>${E.map((e, k) => `<li class="${e.ok ? "fait" : k === i ? "suivante" : ""}"><span>${esc(T(e.t))}</span>${e.ok ? `<b class="ok">✓ ${esc(T("Fait"))}</b>` : `<button type="button" class="${k === i ? "btnCommencer petit" : "sm"}" ${e.b}>${esc(k === i ? T("▶ Commencer ici") : T("Ouvrir"))}</button>`}</li>`).join("")}</ol>
+  <div class="bar">${debut ? `<button type="button" class="sm" data-act="exemple">${esc(T("Essayer d'abord avec des données d'exemple"))}</button>` : ""}<button type="button" class="sm" data-act="ouvrirGuide">${esc(T("📘 Guide d'utilisation"))}</button><button type="button" class="sm" data-act="parcoursMasquer">${esc(T("Masquer"))}</button></div></div>`;
+}
+function commencerIci(cible) {
+  if (ouvert) { D.reglages.parcoursMasque = false; sauver(); if (onglet !== "accueil") aller("accueil"); else rendre(); }
+  setTimeout(() => {
+    const el = ouvert ? $("#parcours") : $(cible === "connexion" ? "#formConnexion" : "#formCreerCompte");
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("eclaire"); void el.offsetWidth; el.classList.add("eclaire");
+    if (!ouvert) { const ch = el.querySelector("input"); if (ch) ch.focus({ preventScroll: true }); toast(cible === "connexion" ? "Entrez votre nom d'utilisateur et votre mot de passe ci-dessous." : "Étape 1 : créez le compte de l'application ci-dessous."); }
+    else { const b = el.querySelector(".suivante button"); if (b) b.focus({ preventScroll: true }); }
+  }, 60);
+}
 const boutonGuideDebutant = () => `<div class="guideDebutant noprint"><button type="button" class="grandGuide" data-act="ouvrirGuide">${esc(T("📘 Guide d'utilisation"))}</button>
   <small>${esc(T("Nouveau ? Le guide explique chaque écran pas à pas."))}</small></div>`;
 function htmlAccueil() {
@@ -618,6 +671,7 @@ function htmlAccueil() {
   <p style="margin-bottom:6px"><b>${esc(T("Votre langue"))}</b></p>
   <div class="bar notr" style="margin-top:0">${choixLangues("langueAccueil", LANGUE)}</div>
   <p>${esc(T("Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
+  <button type="button" class="btnCommencer" data-act="accueilCommencer">${esc(T("▶ Commencer ici"))}</button>
   <button type="button" class="grandGuide" data-act="accueilGuide">${esc(T("📘 Lire le guide d'utilisation"))}</button>
   <div class="bar"><button type="button" data-act="guideDl" data-id="pdf">${esc(T("📕 Guide en PDF"))}</button><button type="button" data-act="guideDl" data-id="docx">${esc(T("📄 Guide en Word"))}</button></div></div>`;
 }
@@ -1911,11 +1965,15 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-o],[data-act]"); if (!b) return;
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
-  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide"].includes(act) && !(dlg.open && act === "annuler")) return;
+  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "commencerIci", "accueilCommencer"].includes(act) && !(dlg.open && act === "annuler")) return;
   if (lectureSeule() && !ACTIONS_LECTURE.has(act)) return ouvrirAbonnement("Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.");
   const actions = {
     annuler: fermer,
     exemple: () => { exemple(); sauver(); rendre(); toast("Données d'exemple chargées. Vous pourrez tout effacer dans Réglages."); },
+    commencerIci: () => commencerIci(id),
+    accueilCommencer: () => { accueilVu(); fermer(); commencerIci(cibleCommencer()); },
+    parcoursMasquer: () => { D.reglages.parcoursMasque = true; sauver(); rendre(); },
+    parcoursVoir: () => commencerIci(""),
     nouvelArticle: () => formArticle(), editArticle: () => formArticle(article(id)), ficheArticle: () => ficheArticle(article(id)),
     nouvelleEntree: () => formEntree(), editEntree: () => formEntree(lot(id)), entreeArt: () => formEntree(null, id),
     nouvelleSortie: () => formSortie(), editSortie: () => { const so = D.sorties.find(s => s.id === id); const vt = so && so.venteId && (D.ventes || []).find(v => v.id === so.venteId); if (vt) { toast(T("Cette sortie vient du reçu {n}. Pour la corriger, annulez le reçu dans Caisse.", { n: vt.numero })); return ouvrirRecu(vt); } if (so && so.motif === "inventaire") { dlgForm.dataset.id = so.id; confirmer(T("Cette ligne est un écart d'inventaire du {d}. La supprimer remet le stock du lot comme avant l'inventaire. Supprimer ?", { d: fmtD(so.date) }), () => { D.sorties = D.sorties.filter(s => s.id !== so.id); toast("Écart d'inventaire supprimé."); }); return; } formSortie(so); }, sortieArt: () => formSortie(null, { articleId: id }),
@@ -2513,7 +2571,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["commencerIci", "parcoursVoir", "parcoursMasquer", "patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */
@@ -3974,7 +4032,10 @@ initAbo();
 rendre();
 demarrerNuage();
 if (PT) planifierPartage(800);
-try { if (!localStorage.getItem(CLE_ACCUEIL)) ouvrirAccueil(); } catch (e) { }
+const COMMENCER_URL = /[?&]commencer=1\b/.test(location.search);
+const cibleCommencer = () => ouvert ? "" : (lireCompte() || avecUtilisateurs() ? "connexion" : "creer");
+if (COMMENCER_URL) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { } commencerIci(cibleCommencer()); }
+else try { if (!localStorage.getItem(CLE_ACCUEIL)) ouvrirAccueil(); } catch (e) { }
 /* Rafraîchit les couleurs quand la date change (application laissée ouverte) */
 let jour = aujourdhui();
 setInterval(() => { if (aujourdhui() !== jour) { jour = aujourdhui(); initAbo(); if (!dlg.open) rendre(); } }, 60000);

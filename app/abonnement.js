@@ -47,6 +47,7 @@ window.STOCK_ABONNEMENT = {
     { titre: "M-Pesa (Vodacom)", numero: "", nom: "", ussd: "", pays: "RDC" },
     { titre: "Orange Money",     numero: "", nom: "", ussd: "", pays: "RDC" },
     { titre: "Airtel Money",     numero: "+243 999 870 833", nom: "APSA", ussd: "", pays: "RDC" },
+    { titre: "Africell Money",   numero: "", nom: "", ussd: "", pays: "RDC" },
     /* Autres pays : remplissez le numéro quand vous aurez un compte dans ce pays.
        « pays » sert au choix « Votre pays » de l'écran de paiement. */
     { titre: "MTN Mobile Money", numero: "", nom: "", ussd: "", pays: "Rwanda" },
@@ -76,7 +77,7 @@ window.STOCK_ABONNEMENT = {
      d'un communiqué aux abonnés. Noms seulement : pas de logos tant qu'APSA n'a pas de contrat
      avec ces services (Visa et Mastercard réservent leurs logos aux commerçants qui les acceptent).
      Quand un moyen est ouvert, retirez-le d'ici et remplissez son numéro ou son lien plus haut. */
-  bientot: ["Visa", "M-Pesa", "Orange Money", "Mastercard", "PayPal", "MTN Mobile Money"],
+  bientot: ["Visa", "M-Pesa (Vodacom)", "Orange Money", "Africell Money", "Mastercard", "PayPal"],
 
   mtn: { code: "", nom: "", ussd: "" },      // MTN n'existe pas en RDC : laisser vide
   airtel: { numero: "", nom: "", ussd: "" }, // (ancien réglage, utilisez plutôt mobileMoney ci-dessus)
