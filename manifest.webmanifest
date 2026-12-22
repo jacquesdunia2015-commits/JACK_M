@@ -1,1 +1,26 @@
-{"name":"APSA, Actions pour la Promotion de la Santé en Afrique","short_name":"APSA","lang":"fr","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png"},{"src":"icone-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "id": "/",
+  "name": "APSA, Actions pour la Promotion de la Santé en Afrique",
+  "short_name": "APSA",
+  "description": "Association africaine de promotion de la santé : actualités, domaines d’action, applications, formations, adhésion et annuaire des spécialistes.",
+  "lang": "fr",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0B7A4B",
+  "categories": ["health", "medical", "education"],
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Adhérer", "url": "/#adherer", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Applications", "url": "/#applications", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Annuaire", "url": "/annuaire/", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] }
+  ]
+}
