@@ -8,6 +8,8 @@
  *   POST …/api/flexpay         avis de paiement envoyé par FlexPay (toujours revérifié auprès de FlexPay)
  *   POST …/api/paddle          avis de paiement envoyé par Paddle (signature vérifiée, puis revérifié auprès de Paddle)
  *   GET  …/api/retour/<txn_…>  adresse de retour dans l'application après la page de paiement Paddle (/payer/)
+ * QualiCode (logiciel d'analyse qualitative, servi par GitHub Pages) s'achète sur /qualicode/ : sa clé de licence
+ * est au format QC2 de l'application (signée avec le secret QUALICODE_CLE_PRIVEE_JWK, verrouillée sur le code appareil).
  *   GET  …/api/journal         liste des ventes en CSV, pour la comptabilité (mot de passe administrateur)
  *   POST …/api/demande         demande d'adhésion ou de documents envoyée par le site
  *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
@@ -35,7 +37,16 @@ const APPS = {
     nom: "Kibo, budget du foyer", prefixe: "KB1",
     formules: [["1 mois", 31, 2.99]],
   },
+  /* QualiCode, analyse qualitative (application servie par GitHub Pages, page d'achat /qualicode/).
+     Prix « International » de QualiCode (js/payments.js du dépôt, branche main). Le 4e élément est la formule
+     de la clé QC2 (day, week, month, year, life). La clé est signée avec QUALICODE_CLE_PRIVEE_JWK, pas CLE_PRIVEE_JWK. */
+  qualicode: {
+    nom: "QualiCode, analyse qualitative", prefixe: "QC2", qualicode: true,
+    formules: [["1 jour", 1, 4, "day"], ["1 semaine", 7, 15, "week"], ["1 mois", 31, 29, "month"], ["1 an", 366, 199, "year"], ["À vie", 36500, 399, "life"]],
+  },
 };
+const CODE_APPAREIL = /^[A-Z2-9]{4}-[A-Z2-9]{4}$/;                                                 // code affiché par QualiCode (💳 Abonnement)
+const cleSignature = (e, app) => APPS[app]?.qualicode ? e.QUALICODE_CLE_PRIVEE_JWK : e.CLE_PRIVEE_JWK;
 const MOBILE = ["airtel", "mpesa", "orange", "afrimoney"], CARTE = ["visa", "mastercard"];
 
 /* ---------- Outils ---------- */
@@ -58,6 +69,14 @@ async function signerCode(env, prefixe, charge) {
   const p = b64u(enc.encode(JSON.stringify(charge)));
   return `${prefixe}.${p}.${b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, cle, enc.encode(p)))}`;
 }
+/* Clé QualiCode QC2 : charge « formule|expiration|licencié|appareil » en base64url, signée ECDSA P-256.
+   Même format que js/license.js et tools/generer_cle.mjs (dépôt, branche main). */
+async function signerQualiCode(env, plan, fin, licencie, appareil) {
+  const j = JSON.parse(env.QUALICODE_CLE_PRIVEE_JWK), k = j.d ? j : (j.privee || j.cle || j.privateKey);
+  const cle = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: k.x, y: k.y, d: k.d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const p = b64u(enc.encode(`${plan}|${fin}|${String(licencie || "").replace(/\|/g, " ")}|${appareil || ""}`));
+  return `QC2.${p}.${b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, cle, enc.encode(p)))}`;
+}
 
 /* ---------- Prestataires ---------- */
 const aFlex = e => !!(e.FLEXPAY_MARCHAND && e.FLEXPAY_JETON), aStripe = e => !!e.STRIPE_SECRET_KEY;
@@ -66,7 +85,7 @@ const aFlex = e => !!(e.FLEXPAY_MARCHAND && e.FLEXPAY_JETON), aStripe = e => !!e
 const aPaddle = e => !!(e.PADDLE_API_KEY && e.PADDLE_CLIENT_TOKEN), produitPaddle = (e, app) => /^pro_[a-z0-9]{10,40}$/.test(e["PADDLE_PRODUIT_" + String(app).toUpperCase()] || "") ? e["PADDLE_PRODUIT_" + String(app).toUpperCase()] : "";
 /* Moyens en service. « paddle » n'est proposé que pour une application précise qui a son produit Paddle
    (les pages qui ne donnent pas d'application ne voient pas Paddle). */
-const moyens = (e, app) => !e.CLE_PRIVEE_JWK ? [] : [...(aFlex(e) ? [...MOBILE, ...CARTE] : []), ...(aStripe(e) ? ["stripe", ...(aFlex(e) ? [] : CARTE)] : []), ...(app && Object.hasOwn(APPS, app) && aPaddle(e) && produitPaddle(e, app) ? ["paddle"] : [])];
+const moyens = (e, app) => !cleSignature(e, app) ? [] : [...(aFlex(e) ? [...MOBILE, ...CARTE] : []), ...(aStripe(e) ? ["stripe", ...(aFlex(e) ? [] : CARTE)] : []), ...(app && Object.hasOwn(APPS, app) && aPaddle(e) && produitPaddle(e, app) ? ["paddle"] : [])];
 const PA = e => e.PADDLE_API || (e.PADDLE_SANDBOX === "1" ? "https://sandbox-api.paddle.com" : "https://api.paddle.com");
 async function paddle(e, methode, chemin, corps) {
   const r = await fetch(PA(e) + chemin, { method: methode, headers: { Authorization: "Bearer " + e.PADDLE_API_KEY, "Content-Type": "application/json", "Paddle-Version": "1" }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(25000) });
@@ -146,6 +165,7 @@ export class Caisse extends DurableObject {
       CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);
       CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);`);
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "retour")) this.sql.exec("ALTER TABLE ventes ADD COLUMN retour TEXT DEFAULT ''");
+    if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "appareil")) this.sql.exec("ALTER TABLE ventes ADD COLUMN appareil TEXT DEFAULT ''");
   }
   un(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
   trop(cle, max, minutes) {
@@ -158,13 +178,13 @@ export class Caisse extends DurableObject {
     const a = APPS[v.app], [formule, jours, plein] = a.formules[v.idx], L = a.lancement || { formule: -1, prix: plein, fois: 0 };
     const deja = this.un("SELECT count(*) n FROM ventes WHERE app=? AND cle=? AND idx=? AND statut='paye'", v.app, v.cle, L.formule).n;
     const montant = v.idx === L.formule && deja < L.fois ? L.prix : plein, ref = crypto.randomUUID();
-    this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, montant, v.moyen);
+    this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen,appareil) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, montant, v.moyen, v.appareil || "");
     return this.lire(ref);
   }
   lire(ref) { return this.un("SELECT * FROM ventes WHERE ref=?", ref) || null; }
   manuel(v) {                                                                                     // paiement reçu à la main (Mobile Money, espèces) : vente notée puis code
     const [formule, jours] = APPS[v.app].formules[v.idx], ref = crypto.randomUUID();
-    this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen,prestataire,idExterne) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, v.montant, v.moyen, "manuel", v.reference);
+    this.sql.exec("INSERT INTO ventes(ref,cree,app,structure,cle,nom,telephone,idx,formule,jours,montant,moyen,prestataire,idExterne,appareil) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", ref, new Date().toISOString(), v.app, v.structure, v.cle, v.nom, v.telephone, v.idx, formule, jours, v.montant, v.moyen, "manuel", v.reference, v.appareil || "");
     return this.accorder(ref);
   }
   parExterne(id) { return this.un("SELECT * FROM ventes WHERE idExterne=? AND idExterne<>''", id) || null; }
@@ -184,7 +204,9 @@ export class Caisse extends DurableObject {
       v = this.lire(ref);
     }
     if (!v.code) {
-      const code = await signerCode(this.env, APPS[v.app].prefixe, { v: 1, a: v.app, c: v.structure, d: v.fin, f: v.formule, e: v.paye.slice(0, 10), i: ref.replace(/-/g, "").slice(0, 8) });
+      const a = APPS[v.app], code = a.qualicode
+        ? await signerQualiCode(this.env, a.formules[v.idx]?.[3] || "month", v.fin, v.structure, v.appareil)
+        : await signerCode(this.env, a.prefixe, { v: 1, a: v.app, c: v.structure, d: v.fin, f: v.formule, e: v.paye.slice(0, 10), i: ref.replace(/-/g, "").slice(0, 8) });
       if (!this.lire(ref).code) this.sql.exec("UPDATE ventes SET code=? WHERE ref=?", code, ref);
       v = this.lire(ref);
     }
@@ -298,16 +320,18 @@ export default {
     const [, chemin, quoi, ref] = m, base = url.origin + chemin, caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
     try {
       if (quoi === "moyens" && req.method === "GET") return rep({ moyens: moyens(env, url.searchParams.get("app")), demandes: true, ...(aPaddle(env) ? { paddle: { token: env.PADDLE_CLIENT_TOKEN, sandbox: env.PADDLE_SANDBOX === "1" } } : {}) });
-      if (quoi === "applications" && req.method === "GET") return rep({ applications: Object.entries(APPS).map(([id, a]) => ({ id, nom: a.nom, formules: a.formules.map(([nom, jours, prix]) => ({ nom, jours, prix })) })), signature: !!env.CLE_PRIVEE_JWK });
+      if (quoi === "applications" && req.method === "GET") return rep({ applications: Object.entries(APPS).map(([id, a]) => ({ id, nom: a.nom, formules: a.formules.map(([nom, jours, prix]) => ({ nom, jours, prix })) })), signature: !!env.CLE_PRIVEE_JWK, signatureQualiCode: !!env.QUALICODE_CLE_PRIVEE_JWK });
       if (quoi === "code" && req.method === "POST") {                                              // l'administrateur crée un code après un paiement reçu hors du site
         const non = await refus(env, caisse, req); if (non) return non;
-        if (!env.CLE_PRIVEE_JWK) return rep({ erreur: "La clé privée APSA (CLE_PRIVEE_JWK) n’est pas enregistrée dans Cloudflare." }, 503);
         let b; try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+        if (!cleSignature(env, b.app)) return rep({ erreur: APPS[b.app]?.qualicode ? "La clé privée QualiCode (QUALICODE_CLE_PRIVEE_JWK) n’est pas enregistrée dans Cloudflare." : "La clé privée APSA (CLE_PRIVEE_JWK) n’est pas enregistrée dans Cloudflare." }, 503);
         const a = Object.hasOwn(APPS, b.app) ? APPS[b.app] : null, idx = b.formule, structure = propre(b.structure, 120);
+        const appareil = String(b.appareil || "").trim().toUpperCase();
+        if (a?.qualicode && appareil && !CODE_APPAREIL.test(appareil)) return rep({ erreur: "Le code appareil a la forme K7QP-3M2X." }, 400);
         if (!a || !Number.isInteger(idx) || !a.formules[idx]) return rep({ erreur: "Choisissez l’application et la formule." }, 400);
         if (!structure) return rep({ erreur: "Indiquez le nom du client (structure ou titulaire)." }, 400);
         const montant = Number(b.montant), mt = Number.isFinite(montant) && montant >= 0 ? Math.round(montant * 100) / 100 : a.formules[idx][2];
-        const v = await caisse.manuel({ app: b.app, idx, structure, cle: nomNormal(structure), nom: propre(b.nom, 100) || structure, telephone: propre(b.telephone, 30), montant: mt, moyen: propre(b.moyen, 30) || "manuel", reference: propre(b.reference, 80) });
+        const v = await caisse.manuel({ app: b.app, idx, structure, cle: nomNormal(structure) + (a.qualicode ? "|" + appareil : ""), nom: propre(b.nom, 100) || structure, telephone: propre(b.telephone, 30), montant: mt, moyen: propre(b.moyen, 30) || "manuel", reference: propre(b.reference, 80), appareil: a.qualicode ? appareil : "" });
         return rep({ code: v.code, fin: v.fin, recu: v.recu, formule: v.formule, montant: v.montant, application: a.nom, structure: v.structure });
       }
       if (quoi === "payer" && req.method === "POST") {
@@ -318,12 +342,14 @@ export default {
         const a = Object.hasOwn(APPS, b.app) ? APPS[b.app] : null, idx = b.formule, structure = propre(b.structure, 120), nom = propre(b.nom, 100);
         if (!a || !Number.isInteger(idx) || !a.formules[idx]) return rep({ erreur: "Choisissez une formule." }, 400);
         if (!structure || !nom) return rep({ erreur: "Indiquez le nom de la structure et votre nom." }, 400);
+        const appareil = String(b.appareil || "").trim().toUpperCase();                            // QualiCode : la clé est verrouillée sur cet appareil
+        if (a.qualicode && !CODE_APPAREIL.test(appareil)) return rep({ erreur: "Indiquez le code appareil affiché par QualiCode (💳 Abonnement), de la forme K7QP-3M2X." }, 400);
         if (!moyens(env, b.app).includes(b.moyen)) return rep({ erreur: "Ce moyen de paiement n’est pas encore en service." }, 400);
         const mobile = MOBILE.includes(b.moyen), tel = mobile ? numeroRDC(b.telephone) : propre(b.telephone, 30);
         if (mobile && !tel) return rep({ erreur: "Ce numéro Mobile Money n’est pas valide. Exemple : +243 990 000 000." }, 400);
         const ip = req.headers.get("cf-connecting-ip") || "local";
         if (await caisse.trop("ip:" + ip, 8, 10) || (mobile && await caisse.trop("tel:" + tel, 3, 10))) return rep({ erreur: "Trop de demandes. Réessayez dans dix minutes." }, 429);
-        const v = await caisse.creer({ app: b.app, idx, structure, cle: nomNormal(structure), nom, telephone: tel, moyen: b.moyen });
+        const v = await caisse.creer({ app: b.app, idx, structure, cle: nomNormal(structure) + (a.qualicode ? "|" + appareil : ""), nom, telephone: tel, moyen: b.moyen, appareil: a.qualicode ? appareil : "" });
         let x; try { x = await demarrer(env, v, base); } catch (e) { console.error("démarrage", v.ref, e.message); await caisse.etat(v.ref, "echec"); return rep({ erreur: "Le service de paiement ne répond pas. Réessayez plus tard ou choisissez un autre moyen." }, 502); }
         await caisse.relier(v.ref, x);
         return rep({ ref: v.ref, montant: v.montant, devise: DEVISE, ...(x.url ? { url: x.url } : {}) });
