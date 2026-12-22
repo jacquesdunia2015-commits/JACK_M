@@ -232,7 +232,7 @@
   /* ---------- les boutons ---------- */
   function maj() {
     var cache = installe() && !APP;
-    boutons.forEach(function (b) { b.hidden = cache; b.lastChild.textContent = tx("b"); b.title = tx("t"); b.setAttribute("aria-label", tx("t")); });
+    boutons.forEach(function (b) { b.hidden = cache; b.lastChild.textContent = tx(b.hasAttribute("data-long") ? "t" : "b"); b.title = tx("t"); b.setAttribute("aria-label", tx("t")); });
   }
   function demarrer() {
     style();
@@ -243,6 +243,7 @@
       var b = D.createElement("button"); b.type = "button";
       b.className = "apsa-ins notranslate" + (p.hasAttribute("data-compact") ? " compact" : "");
       b.setAttribute("data-i18n-non", "");
+      if (p.hasAttribute("data-long")) b.setAttribute("data-long", "");
       b.innerHTML = ICO + "<span></span>";
       b.onclick = clic; p.appendChild(b); boutons.push(b);
     }
