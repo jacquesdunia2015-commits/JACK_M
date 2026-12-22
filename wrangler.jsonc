@@ -1,11 +1,11 @@
-// Réglages Cloudflare : ce Worker sert les fichiers du dossier (site + application dans app/)
+// Réglages Cloudflare : ce Worker sert les fichiers du dossier (site de l'APSA à la racine, APSA Clinique dans clinique/ et app/)
 // et le programme de paiement (paiement/worker.js), qui ne répond qu'aux adresses …/api/…
 // /international/app/… : édition internationale de APSA Clinique (mêmes fichiers que app/, servis par le Worker)
 {
   "name": "apsasante",
   "main": "paiement/worker.js",
   "compatibility_date": "2025-12-01",
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa/api/*", "/app/api/*", "/kibo/api/*", "/qualicode/api/*", "/international/app", "/international/app/*"] },
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa", "/apsa/*", "/app/api/*", "/kibo/api/*", "/qualicode/api/*", "/international", "/international/*", "/payer", "/payer/*"] },
   "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }, { "name": "PARTAGE", "class_name": "Partage" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }, { "tag": "v2", "new_sqlite_classes": ["Partage"] }]
 }
