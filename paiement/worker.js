@@ -281,7 +281,7 @@ async function routeDocs(req, env, nom) {
    Le téléphone et l'e-mail ne sont jamais dans la liste publique : ils s'affichent un par un, au clic,
    et seulement si la personne a coché la case qui l'accepte. */
 const AFRIQUE = new Set("DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH RE YT SH".split(" "));
-const DIPLOMES = ["doctorat", "master", "autre"], TITRES = ["", "Pr", "Dr"];
+const DIPLOMES = ["doctorat", "master", "autre"], TITRES = ["", "Pr", "Dr", "CT", "Ass.", "M.", "Mme", "Mlle"];
 const COURRIEL = /^[^\s@<>"]{1,64}@[^\s@<>"]+\.[A-Za-z]{2,}$/;
 function anChamps(b) {                                                                             // → { f } ou { erreur }
   const t = (k, n) => propre(b?.[k], n), an = new Date().getUTCFullYear();
