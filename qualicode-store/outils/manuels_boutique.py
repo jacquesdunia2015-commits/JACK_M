@@ -21,7 +21,7 @@ SORTIE = ICI / "boutique" / "docs"
 LOGO = RACINE / "assets" / "logo" / "organisation.png"
 CONTACTS = ["APSA · Actions pour la Promotion de la Santé en Afrique",
             "WhatsApp et téléphone : +250 789 437 134 · +243 999 870 833",
-            "Site : apsasante.jacquesdunia2015.workers.dev"]
+            "Site : apsasante.com · contact@apsasante.com"]
 
 LICENCE_GUIDE = """## 18. Accès libre et licence 💳
 

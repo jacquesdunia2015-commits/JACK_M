@@ -10,7 +10,7 @@ Ces textes ne parlent d'aucun prix payant ni d'aucun moyen de paiement hors de G
 | Nom de l'application | QualiCode |
 | Catégorie | Éducation (autre choix possible : Productivité) |
 | Type | Application, gratuite |
-| Coordonnées | WhatsApp +250 789 437 134 ; site apsasante.jacquesdunia2015.workers.dev ; une adresse e-mail est obligatoire |
+| Coordonnées | WhatsApp +250 789 437 134 ; site https://apsasante.com ; e-mail contact@apsasante.com |
 | Politique de confidentialité | https://jacquesdunia2015-commits.github.io/JACK_M/confidentialite.html |
 | Public cible | 18 ans et plus (étudiants, chercheurs, professionnels) ; pas destinée aux enfants |
 | Publicités | Non |
