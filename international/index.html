@@ -6,6 +6,7 @@
 <title>APSA Clinique · Stock management for clinics, pharmacies and laboratories</title>
 <meta name="description" content="APSA Clinique: stock, batches and expiry dates, cash desk and invoices, purchase orders, patient files, laboratory and accounts. Works offline on phone and computer. 30-day free trial.">
 <meta name="theme-color" content="#0b7a4b">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="APSA">
 <link rel="icon" href="/app/icone-192.png">
 <style>
 :root{color-scheme:light;--vert:#0b7a4b;--vert-f:#0b5d3a;--orange:#f49b23;--ink:#17241e;--muted:#4f5f58;--line:#d8e2dd;--soft:#f2f7f4}
@@ -37,7 +38,7 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
 <header>
   <img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="260" height="100">
   <p class="contacts">apsasante.com · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p>
-  <div data-apsa-langue style="margin:10px 0 0"></div><div class="langues" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fr" aria-pressed="false">Français</button></div>
+  <div style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center"><span data-apsa-langue></span><span data-apsa-installer></span></div><div class="langues" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="fr" aria-pressed="false">Français</button></div>
 </header>
 
 <main lang="en" data-l="en">
@@ -97,5 +98,6 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
   }
 })();
 </script>
+<script src="/apsa-installer.js" data-app="/international/app/" data-nom="APSA Clinique"></script>
 </body>
 </html>
