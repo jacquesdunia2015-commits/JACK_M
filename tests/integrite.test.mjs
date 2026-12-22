@@ -95,7 +95,8 @@ for (const f of ["index.html", "manifest.webmanifest", "sw.js", "404.html", "css
 }
 verifier("l'action refuse de publier medistat/", /medistat/.test(action));
 verifier("l'action retire les outils réservés au vendeur",
-  action.includes("generer_cle.py") && action.includes("gestion_clients.py"));
+  action.includes("generer_cle.mjs") && action.includes("gestion_clients.py"));
+verifier("l'action refuse de publier un fichier de clé privée", action.includes("CLE-PRIVEE"));
 verifier("l'action inscrit l'empreinte de version", action.includes("qc-version"));
 verifier("l'action exécute les vérifications", action.includes("tests/tous.mjs"));
 
@@ -141,13 +142,21 @@ verifier("les langues écrites de droite à gauche sont signalées",
 /* ================== Licence ================== */
 titre("Cohérence de la licence");
 const licence = lire("js/license.js");
-const generateur = lire("tools/generer_cle.py");
-const secretJs = licence.match(/LICENSE_SECRET = "([^"]*)"/)?.[1];
-const secretPy = generateur.match(/LICENSE_SECRET = "([^"]*)"/)?.[1];
-verifier("le secret est défini des deux côtés", !!secretJs && !!secretPy);
-// Si les deux secrets divergent, chaque clé vendue est refusée par
-// l'application : la panne se découvre chez le premier client.
-egal("l'application et le générateur de clés partagent le même secret", secretJs, secretPy);
+// Le format QC2 vérifie des signatures ECDSA avec la seule clé PUBLIQUE du
+// vendeur. Aucun secret ne doit réapparaître dans le code publié : le dépôt
+// est public, et un secret qu'on y lit permet de fabriquer des licences.
+const fichiersVendeur = ["js/license.js", "tools/generer_cle.mjs", "tools/gestion_clients.py", "tools/vendeur.html"];
+const avecSecret = fichiersVendeur.filter(f => existsSync(join(racine, f)) && /LICENSE_SECRET\s*=|createHmac|hmac\.new/.test(lire(f)));
+verifier("aucun secret de signature dans le code (licences QC2)", avecSecret.length === 0, avecSecret.join(", "));
+const blocCles = licence.match(/CLES_PUBLIQUES_VENDEUR = \[([\s\S]*?)\];/)?.[1] ?? null;
+verifier("la liste des clés publiques du vendeur existe", blocCles !== null);
+const lignesCles = (blocCles || "").split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("//"));
+verifier("aucune clé PRIVÉE collée dans la liste des clés publiques",
+  !lignesCles.some(l => /"d"\s*:/.test(l)), "une ligne contient un champ \"d\" : c'est la clé privée !");
+verifier("chaque clé publique est une JWK P-256 lisible", lignesCles.every(l => {
+  try { const j = JSON.parse(l.replace(/,\s*$/, "")); return j.kty === "EC" && j.crv === "P-256" && j.x && j.y; } catch { return false; }
+}), lignesCles.join(" | "));
+verifier("le dépôt ignore les fichiers de clé privée", /CLE-PRIVEE-VENDEUR/.test(lire(".gitignore")));
 
 const { ACCES_LIBRE_JUSQU_AU, accesLibreActif } = await import("../js/license.js");
 verifier("la date de fin d'accès libre est une date valide",

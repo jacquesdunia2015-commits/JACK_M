@@ -6,7 +6,7 @@
 //      mobile money, virement, crypto…) ;
 //   2. le vendeur reçoit la notification de paiement (e-mail / SMS de
 //      l'opérateur ou du prestataire) ;
-//   3. le vendeur génère une clé de licence avec tools/generer_cle.py et
+//   3. le vendeur fabrique une clé de licence QC2 (tools/vendeur.html) et
 //      l'envoie au client (e-mail ou WhatsApp) ;
 //   4. le client colle la clé dans « 💳 Abonnement » → l'application s'active,
 //      même hors ligne.

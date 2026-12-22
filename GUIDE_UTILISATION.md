@@ -316,7 +316,7 @@ demandé).
 - Pour acheter : **💳 Abonnement** → choisissez une formule (jour, semaine,
   mois, an, à vie) → payez par le canal indiqué (mobile money Orange/MTN/
   Airtel, carte Visa/Mastercard, Stripe, PayPal, cryptomonnaie) → envoyez la
-  preuve au contact affiché → vous recevez une clé `QC1-…`.
+  preuve au contact affiché → vous recevez une clé `QC2.…`.
 - Collez la clé dans « 💳 Abonnement » → **Activer**. L'activation fonctionne
   **hors ligne** et la barre du bas affiche votre formule et sa date de fin.
 

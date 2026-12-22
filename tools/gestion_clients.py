@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Gestion des clients et des abonnements QualiCode — outil du VENDEUR.
 
-Ne jamais distribuer ce fichier : il contient le secret de signature des clés.
+Ce fichier ne contient aucun secret. Pour signer les clés, il appelle
+tools/generer_cle.mjs (Node.js) avec VOTRE fichier de clé privée, indiqué par
+l'option --cle ou par la variable d'environnement QC_CLE_PRIVEE.
 
 Tout est stocké dans un simple fichier `clients.json` à côté de ce script
 (sauvegardez-le : c'est votre fichier commercial). Aucun serveur, aucun compte.
@@ -16,6 +18,7 @@ Commandes
 
 Exemples
 --------
+  export QC_CLE_PRIVEE=~/CLE-PRIVEE-VENDEUR-QUALICODE.json
   python3 tools/gestion_clients.py vendre "Marie Uwase" marie@mail.com month \\
       --appareil K7QP-3M2X --montant 15 --canal "MTN MoMo"
   python3 tools/gestion_clients.py liste
@@ -23,28 +26,36 @@ Exemples
   python3 tools/gestion_clients.py cle marie@mail.com
 """
 import argparse
-import base64
-import hashlib
-import hmac
 import json
+import os
+import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
-
-# ⚠️ DOIT être identique à LICENSE_SECRET dans js/license.js
-LICENSE_SECRET = "QualiCode-2026-CHANGEZ-MOI-avant-vente"
 
 DUREES = {"day": 1, "week": 7, "month": 31, "year": 366, "life": 36500}
 NOMS = {"day": "Jour", "week": "Semaine", "month": "Mois", "year": "An", "life": "À vie"}
 FICHIER = Path(__file__).resolve().parent.parent / "clients.json"
 
 
+GENERATEUR = Path(__file__).resolve().parent / "generer_cle.mjs"
+CLE_PRIVEE = os.environ.get("QC_CLE_PRIVEE", "")
+
+
 def fabriquer_cle(plan: str, exp_iso: str, licencie: str = "", appareil: str = "") -> str:
-    """Même algorithme que js/license.js : HMAC-SHA256 tronqué à 20 caractères."""
-    payload = f"{plan}|{exp_iso}|{licencie}|{appareil}"
-    sig = hmac.new(LICENSE_SECRET.encode(), payload.encode(), hashlib.sha256).hexdigest()[:20]
-    b64 = base64.urlsafe_b64encode(payload.encode()).decode().rstrip("=")
-    return f"QC1-{b64}-{sig}"
+    """Signe une clé QC2 (ECDSA P-256) avec la clé privée du vendeur, via Node.js."""
+    if not CLE_PRIVEE:
+        sys.exit("Indiquez votre fichier de clé privée : --cle CHEMIN ou variable QC_CLE_PRIVEE.")
+    cmd = ["node", str(GENERATEUR), plan, licencie, "--cle", CLE_PRIVEE, "--expire", exp_iso, "--json"]
+    if appareil:
+        cmd += ["--appareil", appareil]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        sys.exit("Node.js est introuvable. Installez-le, ou utilisez la page tools/vendeur.html.")
+    except subprocess.CalledProcessError as e:
+        sys.exit("Signature impossible : " + (e.stderr or e.stdout).strip())
+    return json.loads(r.stdout)["cle"]
 
 
 def charger() -> list:
@@ -161,7 +172,9 @@ def cmd_revoquer(a) -> None:
 
 
 def main() -> None:
+    global CLE_PRIVEE
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--cle", default=None, help="fichier CLE-PRIVEE-VENDEUR-QUALICODE.json")
     sp = p.add_subparsers(dest="cmd", required=True)
 
     v = sp.add_parser("vendre", help="enregistrer une vente et générer la clé")
@@ -188,6 +201,8 @@ def main() -> None:
     x.add_argument("email"); x.set_defaults(func=cmd_revoquer)
 
     a = p.parse_args()
+    if a.cle:
+        CLE_PRIVEE = a.cle
     a.func(a)
 
 

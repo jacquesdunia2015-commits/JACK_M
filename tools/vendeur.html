@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QualiCode — Espace vendeur (clés de licence)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1316);--ink:light-dark(#13201b,#eef3f0);--soft:light-dark(#4b5b54,#a8b6af);--line:light-dark(#dfe8e3,#27322d);--card:light-dark(#f5faf7,#161d1a);--g:#0a8a4a;--r:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:4px solid var(--g);padding:18px 16px 14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.logo{background:#fff;border-radius:12px;padding:8px 12px;display:inline-block}
+.logo img{height:58px;width:auto;display:block}
+.contact{margin:8px 0 0;font-size:14px;color:var(--soft)}
+h1{font-size:26px;margin:14px 0 4px}
+h2{font-size:20px;margin:0 0 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-weight:600;background:var(--g);color:#fff;cursor:pointer;margin:10px 8px 0 0}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.msg{padding:10px 12px;border-radius:10px;margin-top:10px}
+.ok{background:light-dark(#e6f5ec,#123222)}
+.err{background:light-dark(#fdeaea,#3a1616);color:light-dark(var(--r),#ffb4b4)}
+.alerte{border-left:4px solid var(--r);padding:8px 12px;background:light-dark(#fff6f6,#241414);border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+small{color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><img src="../assets/logo/organisation.png" alt="Logo APSA, Actions pour la Promotion de la Santé en Afrique"></div>
+  <p class="contact">APSA · Actions pour la Promotion de la Santé en Afrique · WhatsApp : +243 999 870 833 · apsasante.jacquesdunia2015.workers.dev</p>
+  <h1>QualiCode — Espace vendeur</h1>
+  <small>Fabrication des clés de licence. Tout se passe dans ce navigateur : rien n'est envoyé sur internet.</small>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>1. Votre clé de vendeur</h2>
+  <p class="alerte"><b>Le fichier de clé privée est votre « tampon officiel ».</b> Quiconque l'a peut fabriquer des licences QualiCode. Gardez-le sur une clé USB et dans un dossier privé de votre Drive. Ne l'envoyez à personne, ni par WhatsApp, ni par e-mail, ni dans une conversation avec un assistant.</p>
+  <div id="verrou">
+    <label for="inCle">Ouvrir mon fichier CLE-PRIVEE-VENDEUR-QUALICODE.json</label>
+    <input type="file" id="inCle" accept=".json,application/json">
+    <div id="msgCle"></div>
+    <p><small>Première fois ? Créez votre clé :</small></p>
+    <button class="btn sec" id="nvCle" type="button">🔑 Créer ma clé de vendeur</button>
+  </div>
+  <div id="ouverte" hidden>
+    <div class="msg ok">✅ Clé de vendeur ouverte (elle sera oubliée à la fermeture de la page).</div>
+    <button class="btn sec" id="fermer" type="button">🔒 Fermer</button>
+  </div>
+  <div id="nvCleRes" hidden>
+    <div class="msg ok">Votre clé privée vient d'être téléchargée (CLE-PRIVEE-VENDEUR-QUALICODE.json). Rangez-la tout de suite en lieu sûr, en deux exemplaires.</div>
+    <label for="pubTxt">Clé PUBLIQUE à inscrire dans l'application</label>
+    <textarea id="pubTxt" rows="3" readonly></textarea>
+    <small>Celle-ci n'est pas secrète. Elle va dans la liste CLES_PUBLIQUES_VENDEUR du fichier js/license.js. Vous pouvez la copier et l'envoyer à la personne qui met à jour l'application.</small><br>
+    <button class="btn sec" id="copierPub" type="button">📋 Copier la clé publique</button>
+  </div>
+</section>
+
+<section id="fabrique" hidden>
+  <h2>2. Fabriquer une licence</h2>
+  <div class="grid">
+    <div><label for="formule">Formule</label>
+      <select id="formule">
+        <option value="day">Jour (1 jour)</option>
+        <option value="week">Semaine (7 jours)</option>
+        <option value="month" selected>Mois (31 jours)</option>
+        <option value="year">An (366 jours)</option>
+        <option value="life">À vie</option>
+      </select></div>
+    <div><label for="debut">Début</label><input type="date" id="debut"></div>
+    <div><label for="expire">Expire le</label><input type="date" id="expire" readonly></div>
+  </div>
+  <label for="licencie">Client (nom ou e-mail)</label>
+  <input id="licencie" placeholder="Marie Uwase" maxlength="80">
+  <label for="appareil">Code appareil du client <small>(dans QualiCode : 💳 Abonnement)</small></label>
+  <input id="appareil" placeholder="K7QP-3M2X" maxlength="9" autocapitalize="characters">
+  <small>Avec le code appareil, la clé ne marche que sur l'appareil du client. Sans code, elle marche partout.</small><br>
+  <button class="btn" id="signer" type="button">✍️ Fabriquer la clé</button>
+  <div id="msgSig"></div>
+  <div id="resultat" hidden>
+    <label for="cleTxt">Clé de licence</label>
+    <textarea id="cleTxt" rows="3" readonly></textarea>
+    <label for="msgClient">Message à envoyer au client</label>
+    <textarea id="msgClient" rows="7" readonly></textarea>
+    <button class="btn sec" id="copierMsg" type="button">📋 Copier le message</button>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const DUREES = { day: 1, week: 7, month: 31, year: 366, life: 36500 };
+const NOMS = { day: "Jour", week: "Semaine", month: "Mois", year: "An", life: "À vie" };
+const enc = new TextEncoder();
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64uTxt = t => b64u(enc.encode(t));
+const isoJ = d => d.toISOString().slice(0, 10);
+const msg = (el, cls, txt) => { el.innerHTML = ""; if (!txt) return; const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = txt; el.append(d); };
+function telecharger(texte, nom) {
+  const a = document.createElement("a"), u = URL.createObjectURL(new Blob([texte], { type: "application/json" }));
+  a.href = u; a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
+}
+function copier(t) {
+  (navigator.clipboard?.writeText(t) || Promise.reject()).catch(() => {
+    const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove();
+  });
+}
+
+let clePrivee = null, clePubVerif = null;
+
+if (!window.crypto?.subtle) {
+  msg($("#msgCle"), "err", "⚠️ Ce navigateur ne permet pas la signature. Ouvrez cette page dans Chrome, Edge, Firefox ou Safari à jour, depuis son adresse https://.");
+}
+
+function lireFichier(texte) {
+  let obj;
+  try { obj = JSON.parse(String(texte).replace(/^\uFEFF/, "").trim()); }
+  catch { throw new Error("Le fichier n'est pas lisible : il a peut-être été coupé ou modifié. Reprenez votre copie de sauvegarde."); }
+  if (obj && obj.kty === "EC" && obj.d) obj = { format: "qualicode-cle-vendeur", privee: obj };
+  if (!obj || obj.format !== "qualicode-cle-vendeur" || !obj.privee?.d) throw new Error("Ce fichier n'est pas la clé privée du vendeur QualiCode.");
+  return obj;
+}
+
+async function ouvrir(obj) {
+  const { kty, crv, x, y, d } = obj.privee;
+  clePrivee = await crypto.subtle.importKey("jwk", { kty, crv, x, y, d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  clePubVerif = await crypto.subtle.importKey("jwk", { kty, crv, x, y }, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  $("#verrou").hidden = true; $("#ouverte").hidden = false; $("#fabrique").hidden = false;
+}
+
+$("#inCle").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (f.size > 20000) return msg($("#msgCle"), "err", "⚠️ Ce fichier est trop gros pour être la clé du vendeur.");
+  try { await ouvrir(lireFichier(await f.text())); msg($("#msgCle"), "", ""); }
+  catch (err) { msg($("#msgCle"), "err", "⚠️ " + err.message); }
+};
+
+$("#nvCle").onclick = async () => {
+  if (!confirm("Créer une NOUVELLE clé de vendeur ?\n\nSi vous en avez déjà une, gardez plutôt l'ancienne : les licences déjà vendues restent liées à elle.")) return;
+  const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const priv = await crypto.subtle.exportKey("jwk", k.privateKey), pub = await crypto.subtle.exportKey("jwk", k.publicKey);
+  const obj = { format: "qualicode-cle-vendeur", creee: new Date().toISOString(),
+    avertissement: "CLÉ PRIVÉE : ne jamais envoyer ni publier ce fichier.",
+    privee: { kty: priv.kty, crv: priv.crv, x: priv.x, y: priv.y, d: priv.d },
+    publique: { kty: pub.kty, crv: pub.crv, x: pub.x, y: pub.y } };
+  telecharger(JSON.stringify(obj, null, 1), "CLE-PRIVEE-VENDEUR-QUALICODE.json");
+  $("#pubTxt").value = JSON.stringify(obj.publique) + ",";
+  $("#nvCleRes").hidden = false;
+  await ouvrir(obj);
+};
+$("#copierPub").onclick = () => copier($("#pubTxt").value);
+$("#fermer").onclick = () => { clePrivee = clePubVerif = null; location.reload(); };
+
+function calculerFin() {
+  const d = $("#debut").value; if (!d) return;
+  const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + DUREES[$("#formule").value]);
+  $("#expire").value = isoJ(x);
+}
+$("#debut").value = isoJ(new Date()); calculerFin();
+$("#formule").onchange = calculerFin; $("#debut").onchange = calculerFin;
+
+$("#signer").onclick = async () => {
+  const plan = $("#formule").value, exp = $("#expire").value;
+  const licencie = $("#licencie").value.replace(/\|/g, " ").trim();
+  const appareil = $("#appareil").value.trim().toUpperCase();
+  if (appareil && !/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(appareil))
+    return msg($("#msgSig"), "err", "⚠️ Le code appareil a la forme K7QP-3M2X (4 caractères, un tiret, 4 caractères).");
+  const corps = b64uTxt(`${plan}|${exp}|${licencie}|${appareil}`);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, clePrivee, enc.encode(corps));
+  // Contrôle immédiat : la clé fabriquée doit se vérifier avec la clé publique.
+  if (!(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, clePubVerif, sig, enc.encode(corps))))
+    return msg($("#msgSig"), "err", "⚠️ La vérification de la clé a échoué. Rouvrez votre fichier de clé et recommencez.");
+  const cle = `QC2.${corps}.${b64u(sig)}`;
+  const fin = plan === "life" ? "à vie" : "valable jusqu'au " + new Date(exp + "T12:00:00").toLocaleDateString("fr-FR");
+  $("#cleTxt").value = cle;
+  $("#msgClient").value = `Bonjour${licencie ? " " + licencie : ""}, merci pour votre achat de QualiCode (formule ${NOMS[plan]}).\n\nVotre clé de licence, ${fin} :\n\n${cle}\n\nOuvrez QualiCode → 💳 Abonnement → collez la clé → Activer.${appareil ? "\nCette clé est réservée à votre appareil." : ""}\n\nAPSA · Actions pour la Promotion de la Santé en Afrique`;
+  $("#resultat").hidden = false; msg($("#msgSig"), "ok", "✅ Clé fabriquée et vérifiée.");
+};
+$("#copierMsg").onclick = () => copier($("#msgClient").value);
+</script>
+</body>
+</html>

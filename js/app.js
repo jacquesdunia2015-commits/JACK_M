@@ -3335,7 +3335,7 @@ async function openLicenseModal() {
         <p class="hint">${esc(t("lic_device_hint"))}</p>
       </div>
       <div class="form-row"><label>${esc(t("lic_key_label"))}</label>
-        <input type="text" id="licKey" placeholder="QC1-…" spellcheck="false"></div>
+        <input type="text" id="licKey" placeholder="QC2.…" spellcheck="false"></div>
       <p class="lock-msg" id="licMsg" hidden></p>
       <hr>
       <h3>${esc(t("lic_buy_title"))}</h3>
@@ -3351,7 +3351,8 @@ async function openLicenseModal() {
           if (r.ok) { close(); toast("✅ " + t("lic_activated")); renderStatus(); }
           else {
             msg.textContent = t(r.reason === "expired" ? "lic_key_expired"
-              : r.reason === "device" ? "lic_wrong_device" : "lic_invalid");
+              : r.reason === "device" ? "lic_wrong_device"
+              : r.reason === "ancienne" ? "lic_old_key" : "lic_invalid");
             msg.hidden = false;
           }
         },

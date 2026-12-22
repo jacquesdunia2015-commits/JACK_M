@@ -34,21 +34,26 @@ publier, encaisser, faire connaître.
 
 ## §1. Les 6 étapes, dans l'ordre
 
-### Étape 1 — Verrouiller votre secret de licence (30 minutes, INDISPENSABLE)
+### Étape 1 — Créer votre clé de vendeur (10 minutes, INDISPENSABLE)
 
-Tant que le secret par défaut est en place, n'importe qui pourrait fabriquer des
-clés gratuites.
+Depuis décembre 2026 (licences QC2), le code ne contient plus aucun secret :
+l'application ne connaît que votre **clé publique**. Seul votre fichier de
+**clé privée** permet de fabriquer des licences.
 
-1. Inventez une phrase secrète longue, connue de vous seul.
-2. Remplacez `LICENSE_SECRET` **aux trois endroits** :
-   `js/license.js`, `tools/generer_cle.py`, `tools/gestion_clients.py`.
-3. Reconstruisez : `python3 tools/build_standalone.py && python3 tools/faire_paquet_web.py`
-4. **Passez le dépôt GitHub en privé** (Settings → General → Danger Zone →
-   Change visibility). Un dépôt public contenant votre secret = licences
-   contournables.
+1. Ouvrez `tools/vendeur.html`
+   (https://jacquesdunia2015-commits.github.io/JACK_M/tools/vendeur.html).
+2. **🔑 Créer ma clé de vendeur** : le fichier
+   `CLE-PRIVEE-VENDEUR-QUALICODE.json` se télécharge. Rangez-le en deux
+   exemplaires (clé USB + dossier privé de votre Drive). Ne l'envoyez à
+   personne.
+3. Copiez la **clé publique** affichée et inscrivez-la dans la liste
+   `CLES_PUBLIQUES_VENDEUR` de `js/license.js` (ou transmettez-la à la
+   personne qui met à jour l'application : elle n'est pas secrète).
+4. Reconstruisez : `python3 tools/build_standalone.py && python3 tools/faire_paquet_web.py`
 
-> ⚠️ Toutes les clés déjà distribuées cessent de fonctionner quand vous changez
-> le secret. Faites-le **avant** votre première vente.
+> Le dépôt peut rester public : la clé publique ne permet pas de fabriquer de
+> licence. Si un jour la clé privée est perdue ou volée, créez-en une nouvelle
+> et ajoutez sa clé publique à la liste ; retirez l'ancienne en cas de vol.
 
 ### Étape 2 — Publier l'application (15 minutes)
 

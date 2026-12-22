@@ -147,9 +147,9 @@ seul ne vend pas ; un logiciel + une machine de distribution, si.
 - **Marque** : déposez « QualiCode » (OAPI pour l'Afrique de l'Ouest, ARIPO à
   l'Est) avant la promotion large ; vérifiez la disponibilité du nom dans vos
   marchés cibles.
-- **Secret de licence** : changez `LICENSE_SECRET` (PRICING.md §3) et gardez le
-  dépôt du code **privé** — le modèle « licence payante » est incompatible avec
-  un dépôt public contenant le secret.
+- **Clé de vendeur** : créez votre clé privée dans `tools/vendeur.html`
+  (PRICING.md §3) et gardez le fichier hors du dépôt. Le code ne contient que
+  la clé publique : il peut rester public sans que personne fabrique de clé.
 - **Structure juridique** : une petite entreprise (même individuelle) pour
   encaisser proprement mobile money marchand, Stripe (via agrégateur) et signer
   avec les institutions.
@@ -161,7 +161,7 @@ seul ne vend pas ; un logiciel + une machine de distribution, si.
 
 | Semaine | Action |
 |---|---|
-| 1–2 | Changer LICENSE_SECRET, configurer PAY_CONFIG (CinetPay/FedaPay + PayPal), numéro WhatsApp Business, tableur de suivi |
+| 1–2 | Créer la clé de vendeur (tools/vendeur.html), configurer PAY_CONFIG (CinetPay/FedaPay + PayPal), numéro WhatsApp Business, tableur de suivi |
 | 3–4 | Finir votre mémoire avec QualiCode (étude de cas n° 1) ; vidéo démo 3 min ; page web une-page |
 | 5–8 | 10 démonstrations : ENATSE, Parakou, contacts Rwanda/RDC ; offrir la licence à vie à 5 encadreurs prescripteurs |
 | 9–12 | Premier atelier payant (20 places) ; recruter 2 ambassadeurs (Bénin, Rwanda) ; viser **50 premiers payants** |

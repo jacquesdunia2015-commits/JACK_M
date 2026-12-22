@@ -98,11 +98,20 @@ jobs:
           print("Version publiée :", empreinte)
           PY
 
-      # Outils réservés au vendeur : le générateur de clés porte le secret de
-      # signature, le registre suit les clients. Ils n'ont aucune raison d'être
-      # servis par le site public.
+      # Outils réservés au vendeur. Depuis les licences QC2, ils ne contiennent
+      # plus de secret (la clé privée reste dans un fichier chez le vendeur),
+      # mais le registre des clients et les scripts n'ont rien à faire sur le
+      # site public. La page tools/vendeur.html, elle, reste servie : sans le
+      # fichier de clé privée, elle ne peut rien signer.
+      # Un fichier de clé privée présent par erreur bloque la publication.
       - name: Retrait des outils réservés au vendeur
-        run: rm -f tools/generer_cle.py tools/gestion_clients.py clients.json
+        run: |
+          set -e
+          if ls CLE-PRIVEE-VENDEUR*.json tools/CLE-PRIVEE-VENDEUR*.json >/dev/null 2>&1; then
+            echo "::error::Un fichier de clé privée du vendeur est dans le dépôt : publication refusée."
+            exit 1
+          fi
+          rm -f tools/generer_cle.py tools/generer_cle.mjs tools/gestion_clients.py clients.json
 
       # LocaGest (SaaS de gestion de locataires) est une application distincte,
       # avec son propre serveur : ses sources n'ont pas à être servies par le
