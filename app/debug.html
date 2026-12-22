@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script>window.ERRS=[];addEventListener("error",function(e){ERRS.push((e.message||"")+" @"+(e.filename||(e.target&&(e.target.src||e.target.href))||"")+":"+(e.lineno||""));var d=document.getElementById("dbg")||document.body&&document.body.appendChild(Object.assign(document.createElement("pre"),{id:"dbg",style:"position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#fee;color:#900;font:11px monospace;white-space:pre-wrap;max-height:50%;overflow:auto"}));if(d)d.textContent=ERRS.join("\n")},true);</script><script>try{localStorage.setItem("apsa-langue",(location.search.match(/lg=(\w+)/)||[])[1]||"fr")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APSA Clinique — Gestion des stocks</title>
+<meta name="description" content="Gestion des stocks d'une clinique médicale : entrées, sorties, lots, péremptions, équipements par service. Fonctionne hors ligne sur ordinateur et téléphone.">
+<meta name="theme-color" content="#0057b8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="favicon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="APSA Clinique">
+<style>
+/*
+  VOICE   clinique, calme, précis : un registre de pharmacie bien tenu.
+  IDEA    le registre de stock papier : lignes réglées, étiquettes de lot, pastilles de péremption.
+  PICTURE la liste des lots avec pastilles vert / orange / rouge est l'élément central.
+  COLOUR  couleurs du drapeau de la RDC : bleu ciel #007fff (bleu profond #0057b8 pour le texte), jaune #f7d618, rouge #ce1021 ; vert, orange, rouge réservés aux péremptions.
+  LAYOUT  barre d'onglets en haut, une colonne de travail, tableaux qui s'empilent sur téléphone.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f8f8,#0d1416);--card:light-dark(#ffffff,#152024);--ink:light-dark(#14161a,#e8eeef);
+  --mute:light-dark(#5b6670,#9fb0b5);--line:light-dark(#dfe5e7,#24343a);--pri:light-dark(#0057b8,#5aa9ff);--rdc-bleu:#007fff;--rdc-jaune:#f7d618;--rdc-rouge:#ce1021;
+  --pri-ink:#fff;--soft:light-dark(#e8f2ff,#16283d);
+  --vert:#1e8e3e;--vert-bg:light-dark(#e3f4e8,#143222);--orange:#d97706;--orange-bg:light-dark(#fff1dc,#3a2a10);
+  --rouge:#d93025;--rouge-bg:light-dark(#fde6e4,#3c1715);--noir:light-dark(#5c0f0a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(115deg,#0062cc 0%,#0057b8 55%,#004a9e 100%);color:var(--pri-ink);padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 0;position:relative;
+  border-bottom:6px solid var(--rdc-jaune);box-shadow:inset 0 -3px 0 var(--rdc-rouge)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(90deg,var(--rdc-jaune) 0 33%,var(--rdc-rouge) 33% 67%,var(--rdc-jaune) 67%);pointer-events:none}
+/* Drapeau de la RDC qui flotte à côté du logo (immobile si l'appareil demande moins d'animations) */
+.drapeau{display:inline-flex;align-items:flex-start;height:46px;flex:none;margin-left:2px}
+.drapeau .mat{width:3px;height:46px;border-radius:2px;background:linear-gradient(90deg,#d9dee3,#fff 45%,#9aa4ad)}
+.drapeau .mat::before{content:"";display:block;width:7px;height:7px;margin:-3px 0 0 -2px;border-radius:50%;background:var(--rdc-jaune)}
+.drapeau .tissu{display:flex;width:52px;height:39px;margin-top:2px;filter:drop-shadow(0 1px 2px #0005)}
+.drapeau .tissu i{flex:1 1 0;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23007fff'/%3E%3Cpath d='m36 96h84l26-80 26 80h84l-68 49 26 80-68-49-68 49 26-80z' fill='%23f7d618'/%3E%3Cpath d='m750 0-750 450v150h50l750-450v-150z' fill='%23f7d618'/%3E%3Cpath d='m800 0-800 480v120l800-480z' fill='%23ce1021'/%3E%3C/svg%3E");
+  background-size:52px 39px;background-repeat:no-repeat;animation:flotte 1.8s ease-in-out infinite;animation-delay:calc(var(--k) * -0.16s);will-change:transform}
+.drapeau .tissu i:nth-child(1){--k:0;--a:.3px;background-position:0 0}.drapeau .tissu i:nth-child(2){--k:1;--a:.8px;background-position:-5.2px 0}
+.drapeau .tissu i:nth-child(3){--k:2;--a:1.3px;background-position:-10.4px 0}.drapeau .tissu i:nth-child(4){--k:3;--a:1.8px;background-position:-15.6px 0}
+.drapeau .tissu i:nth-child(5){--k:4;--a:2.2px;background-position:-20.8px 0}.drapeau .tissu i:nth-child(6){--k:5;--a:2.6px;background-position:-26px 0}
+.drapeau .tissu i:nth-child(7){--k:6;--a:3px;background-position:-31.2px 0}.drapeau .tissu i:nth-child(8){--k:7;--a:3.3px;background-position:-36.4px 0}
+.drapeau .tissu i:nth-child(9){--k:8;--a:3.6px;background-position:-41.6px 0}.drapeau .tissu i:nth-child(10){--k:9;--a:3.9px;background-position:-46.8px 0}
+@keyframes flotte{0%,100%{transform:translateY(calc(var(--a) * -1));filter:brightness(1.08)}50%{transform:translateY(var(--a));filter:brightness(.86)}}
+@media (prefers-reduced-motion:reduce){.drapeau .tissu i{animation:none}}
+@media print{.drapeau{display:none}}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@keyframes logoTourne{from{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}
+/* Emblème APSA qui tourne, entouré d'un anneau aux couleurs de drapeaux africains (RDC, Kenya, Ghana, Sénégal, Rwanda, Cameroun, Afrique du Sud, Éthiopie, Tanzanie, Nigeria, Mali, Côte d'Ivoire, Ouganda, Burundi) */
+.apsaBadge{--t:120px;position:relative;display:inline-block;width:var(--t);height:var(--t);flex:none;border-radius:50%;box-shadow:0 1px 6px #0004}
+.apsaTexte{position:absolute;inset:0;width:100%;height:100%;animation:texteTourne 20s linear infinite}
+@keyframes texteTourne{to{transform:rotate(360deg)}}
+.apsaBadge .apsaRond{position:absolute;left:15%;top:15%;display:grid;place-items:center;width:70%;height:70%;border-radius:50%;padding:5%;box-sizing:border-box;background:conic-gradient(#007fff 0.0% 33.33%,#f7d618 33.33% 66.67%,#ce1021 66.67% 100.0%);animation:logoTourne 6s linear infinite,couleursAfrique 28s step-end infinite;backface-visibility:visible}
+.apsaRond img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;object-fit:contain;padding:7%;box-sizing:border-box}
+.connexion .apsaBadge{display:block;margin:0 auto 12px}
+.btnCommencer{width:100%;min-height:58px;font-size:20px;font-weight:900;background:#0b7a4b;color:#fff;border:2px solid #064d2f;border-radius:14px;box-shadow:0 3px 0 #064d2f;animation:commencerPulse 2.2s ease-in-out infinite;cursor:pointer}
+.btnCommencer.petit{width:auto;min-height:40px;font-size:16px;padding:6px 14px;animation:none}
+.btnCommencer:focus-visible{outline:3px solid #f49b23;outline-offset:3px}
+@keyframes commencerPulse{0%,100%{box-shadow:0 3px 0 #064d2f,0 0 0 0 rgba(11,122,75,.45)}50%{box-shadow:0 3px 0 #064d2f,0 0 0 10px rgba(11,122,75,0)}}
+@media (prefers-reduced-motion:reduce){.btnCommencer{animation:none}}
+.commencerIci{margin:10px 0 14px;text-align:center}.commencerIci small{display:block;margin-top:6px}
+.accueilGuide .btnCommencer{margin:4px 0 8px}
+.parcours{margin-bottom:14px;border:2px solid #0b7a4b}.parcours h3{margin:0 0 4px}.parcours ol{margin:8px 0;padding-left:22px}
+.parcours li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line,#ddd)}
+.parcours li.fait span{text-decoration:line-through;opacity:.7}.parcours li.suivante span{font-weight:800}.parcours .ok{color:#0b7a4b}
+.eclaire{animation:eclaire 1.6s ease-out 2}@keyframes eclaire{0%{box-shadow:0 0 0 0 rgba(244,155,35,.9)}100%{box-shadow:0 0 0 14px rgba(244,155,35,0)}}
+.grandGuide{width:100%;min-height:52px;font-size:18px;font-weight:800;background:#f7d618;border:2px solid #13325b;color:#13325b;border-radius:12px;box-shadow:0 2px 0 #13325b}
+.grandGuide:hover,.grandGuide:focus-visible{background:#ffe54a}
+.guideDebutant{text-align:center;margin:0 0 14px}.guideDebutant small{display:block;margin-top:6px;opacity:.8}
+.accueilGuide .grandGuide{margin:4px 0 8px}
+/* Logo de l'établissement (envoyé dans Réglages) */
+#logoEtab{height:52px;width:auto;max-width:130px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:none}
+.logoEtabConnexion{display:block;max-height:80px;max-width:200px;margin:0 auto 4px;object-fit:contain}
+.apercuLogo{display:flex;align-items:center;justify-content:center;min-height:100px;max-width:320px;margin:0 0 10px;padding:10px;background:#fff;border:1px dashed #9aa;border-radius:12px;color:#0057b8;font-weight:800;font-size:18px;text-align:center}
+.apercuLogo img{max-height:120px;max-width:100%;object-fit:contain}
+/* Publicité de l'écran d'ouverture */
+.pubAccroche{text-align:center;font-weight:800;font-size:17px;color:var(--pri,#0057b8);margin:0 0 12px}
+.pubFonctions{margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#0057b812,#f7d61822);border:1px solid #0057b833;text-align:left}
+.pubUtilite{margin:0 0 14px;padding:10px 14px;border-left:4px solid #f7d618;background:#0057b80d;border-radius:8px;text-align:left}.pubUtilite p{margin:4px 0 0;line-height:1.4}
+.pubFonctions ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.pubFonctions li{line-height:1.35}
+@media (max-width:380px){.brand .apsaBadge{--t:104px}#logoEtab{height:42px;max-width:96px}}
+@keyframes couleursAfrique{0.0%{background:conic-gradient(#007fff 0.0% 33.33%,#f7d618 33.33% 66.67%,#ce1021 66.67% 100.0%)}7.14%{background:conic-gradient(#000000 0.0% 33.33%,#bb0000 33.33% 66.67%,#006600 66.67% 100.0%)}14.29%{background:conic-gradient(#ce1126 0.0% 33.33%,#fcd116 33.33% 66.67%,#006b3f 66.67% 100.0%)}21.43%{background:conic-gradient(#00853f 0.0% 33.33%,#fdef42 33.33% 66.67%,#e31b23 66.67% 100.0%)}28.57%{background:conic-gradient(#00a1de 0.0% 33.33%,#fad201 33.33% 66.67%,#20603d 66.67% 100.0%)}35.71%{background:conic-gradient(#007a5e 0.0% 33.33%,#ce1126 33.33% 66.67%,#fcd116 66.67% 100.0%)}42.86%{background:conic-gradient(#007749 0.0% 25.0%,#ffb81c 25.0% 50.0%,#de3831 50.0% 75.0%,#001489 75.0% 100.0%)}50.0%{background:conic-gradient(#078930 0.0% 25.0%,#fcdd09 25.0% 50.0%,#da121a 50.0% 75.0%,#0f47af 75.0% 100.0%)}57.14%{background:conic-gradient(#1eb53a 0.0% 25.0%,#fcd116 25.0% 50.0%,#000000 50.0% 75.0%,#00a3dd 75.0% 100.0%)}64.29%{background:conic-gradient(#008751 0.0% 33.33%,#9fd9b8 33.33% 66.67%,#008751 66.67% 100.0%)}71.43%{background:conic-gradient(#14b53a 0.0% 33.33%,#fcd116 33.33% 66.67%,#ce1126 66.67% 100.0%)}78.57%{background:conic-gradient(#f77f00 0.0% 33.33%,#ffffff 33.33% 66.67%,#009e60 66.67% 100.0%)}85.71%{background:conic-gradient(#000000 0.0% 33.33%,#fcdc04 33.33% 66.67%,#d90000 66.67% 100.0%)}92.86%{background:conic-gradient(#ce1126 0.0% 33.33%,#1eb53a 33.33% 66.67%,#ffffff 66.67% 100.0%)}}
+@media (prefers-reduced-motion:reduce){.apsaRond,.apsaTexte{animation:none}}
+@media print{.apsaRond,.apsaTexte{animation:none}.apsaBadge{box-shadow:none}}
+.brand .emblemes{display:inline-flex;align-items:center;gap:8px;flex:none}
+.lienApsa{display:inline-block;flex:none;border-radius:50%;text-decoration:none;line-height:0}.lienApsa:focus-visible{outline:3px solid #f49b23;outline-offset:2px}.connexion .lienApsa{display:block;width:max-content;margin:0 auto 12px}
+.credit .logoApsa,.card .logoApsa{display:block;width:200px;max-width:70%;height:auto;margin:0 auto 8px;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:content-box}
+.brand h1{font-size:20px;margin:0;line-height:1.2}
+.brand small{opacity:.85;font-size:13px}
+.brand .sp{flex:1}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:transparent;border:0;color:#e8f1ff;padding:11px 14px;font:600 15px system-ui,sans-serif;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--pri)}
+nav.tabs .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--rouge);color:#fff;font-size:12px;line-height:20px;text-align:center}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.credit::before{content:"";display:block;width:120px;height:4px;margin:0 auto 10px;border-radius:2px;background:linear-gradient(90deg,var(--rdc-bleu) 0 40%,var(--rdc-jaune) 40% 50%,var(--rdc-rouge) 50% 70%,var(--rdc-jaune) 70% 80%,var(--rdc-bleu) 80%)}
+.credit{max-width:1240px;margin:-40px auto 0;padding:10px max(4vw,14px) 24px;font-size:13px;color:var(--muted,#5b6b6e);text-align:center;line-height:1.5}.credit a{color:inherit}.credit b{color:var(--pri,#0057b8)}
+h2{font-size:26px;margin:4px 0 4px;line-height:1.15}
+h3{font-size:18px;margin:22px 0 8px}
+p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi .v{font-size:clamp(20px,4vw,28px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--mute);font-size:14px}
+.kpi.r{border-left:5px solid var(--rouge)}.kpi.o{border-left:5px solid var(--orange)}.kpi.g{border-left:5px solid var(--vert)}.kpi.p{border-left:5px solid var(--pri)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.bar .grow{flex:1 1 200px}
+button,.btn{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.dan{color:var(--rouge);border-color:var(--rouge)}
+button.sm{min-height:34px;padding:5px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input,select,textarea{font:16px system-ui,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
+label>span{display:block;margin-bottom:3px}
+.f2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:var(--soft)}
+.tw{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.g{background:var(--vert-bg);color:var(--vert)}.pill.o{background:var(--orange-bg);color:var(--orange)}
+.pill.r{background:var(--rouge-bg);color:var(--rouge)}.pill.x{background:var(--rouge);color:#fff}.pill.n{background:var(--soft);color:var(--mute)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot.g{background:var(--vert)}.dot.o{background:var(--orange)}.dot.r{background:var(--rouge)}.dot.x{background:#000;border:2px solid var(--rouge)}
+tr.lg td:first-child{box-shadow:inset 5px 0 var(--vert)}tr.lo td:first-child{box-shadow:inset 5px 0 var(--orange)}
+tr.lr td:first-child{box-shadow:inset 5px 0 var(--rouge)}tr.lx td:first-child{box-shadow:inset 5px 0 #000}
+tr.lo{background:var(--orange-bg)}tr.lr,tr.lx{background:var(--rouge-bg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 10px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.meter{height:8px;border-radius:6px;background:var(--line);overflow:hidden;min-width:80px}.meter>i{display:block;height:100%;background:var(--pri)}
+.muted{color:var(--mute);font-size:14px}
+.acts{white-space:nowrap}.acts button{margin:0 0 4px 4px}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog form{padding:18px}
+dialog h3{margin-top:0}
+dialog .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;position:sticky;bottom:0;background:var(--card);padding-top:8px}
+.info{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14161a;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;max-width:92vw;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){h2{font-size:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:9em;text-align:start!important}
+  .stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.6em;color:var(--mute);font-size:13px;white-space:normal}
+  .stack td:empty{display:none}.stack tr.lo td:first-child,.stack tr.lr td:first-child,.stack tr.lg td:first-child,.stack tr.lx td:first-child{box-shadow:none}
+  .stack tr.lg{box-shadow:inset 5px 0 var(--vert)}.stack tr.lo{box-shadow:inset 5px 0 var(--orange)}.stack tr.lr{box-shadow:inset 5px 0 var(--rouge)}.stack tr.lx{box-shadow:inset 5px 0 #000}}
+.qrbloc{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}.qrimg{flex:0 0 auto;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line)}.qrimg svg{display:block;width:132px;height:132px}.qrbloc>div:last-child{flex:1 1 240px}
+.etapes{padding-left:1.3em;line-height:1.7}.etapes li{margin:4px 0}.ico{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+header.top .inst{min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;background:#fff;color:var(--pri);border:0;border-radius:8px;cursor:pointer;white-space:nowrap}
+.connexion{max-width:420px;margin:6vh auto 0}.connexion form label{display:block}
+body.verrouille #tabs,body.verrouille #btnVerrou,body.verrouille #btnAbo{display:none}
+#nomClinique{background:#fff;color:#0057b8;padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:.2px}
+dialog.large{width:min(920px,96vw)}
+.reqFiltre{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
+.reqListe{max-height:min(44vh,420px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.reqArt{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}.reqArt[hidden]{display:none}
+.reqArt>label{flex:1;display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:15px;cursor:pointer}
+.reqArt input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pri)}
+.reqArt small{display:block;color:var(--mute);font-size:13px}.reqArt .reqQ{width:100px;flex:none}.reqArt.on{background:var(--soft)}
+.reqLibre{display:grid;grid-template-columns:2fr 1fr 90px 1.5fr auto;gap:6px;margin-bottom:6px;align-items:center}
+@media(max-width:600px){.reqFiltre{grid-template-columns:1fr}.reqLibre{grid-template-columns:1fr 1fr;padding:8px;border:1px solid var(--line);border-radius:10px}.reqLibre .lN,.reqLibre .lO{grid-column:1/-1}}
+.abo-ban{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;border:1px solid var(--line);background:var(--soft)}
+.abo-ban span{flex:1 1 260px}.abo-ban.warn{background:var(--orange-bg);border-color:var(--orange)}.abo-ban.dan{background:var(--rouge-bg);border-color:var(--rouge);font-weight:600}
+.formules{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.formule{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;color:var(--ink);cursor:pointer}
+.formule input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--pri)}.formule small{display:block;color:var(--mute)}
+.formule{min-height:64px;transition:border-color .15s,background .15s}.formule:has(input:checked){border:2px solid var(--pri);background:var(--soft);padding:9px}
+.formule strong{display:block;font-size:1.15rem;color:var(--pri)}.formule .remise{font-style:normal;font-size:.75rem;font-weight:700;background:var(--rdc-rouge);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.formule.promo{border-color:color-mix(in srgb,var(--rdc-jaune) 70%,var(--line))}
+.moyen a.payer{display:inline-flex;margin:6px 8px 4px 0;font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}.moyen .sm{vertical-align:middle}
+.moyen.auto{border:2px solid #ffcc00;background:#fffbe6;margin-bottom:6px}.moyen.auto #btnAuto{font-size:16px;padding:10px 16px;background:#ffcc00;color:#000;border-color:#e6b800;font-weight:700}
+.moyen[hidden]{display:none}.partsVente{text-align:right;font-weight:600;color:var(--bleu,#0057b8);margin:-4px 0 8px}.totalVente{font-size:1.35em;font-weight:700;text-align:right;margin:8px 0}tr.annule td{text-decoration:line-through;opacity:.6}tr.annule td.acts,tr.annule td.n{text-decoration:none}.recuApercu{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:#111;overflow:auto}.lignesVente input{text-align:right}.lampe{display:inline-block;width:20px;height:20px;border-radius:50%;background:#b7c0c8;border:2px solid #fff;box-shadow:0 0 0 1px #8995a0;flex:none;transition:background .15s,box-shadow .15s}.lampe.ok{background:#16a34a;box-shadow:0 0 0 1px #0d7a35,0 0 14px 4px #22c55e}.lampe.ko{background:#dc2626;box-shadow:0 0 0 1px #991b1b,0 0 14px 4px #ef4444}dialog.scan{width:min(520px,96vw)}.scanTete{display:flex;align-items:center;gap:10px;margin-bottom:8px}.scanTete b{flex:1}.scanVue{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3}.scanVue video{width:100%;height:100%;object-fit:cover;display:block}.scanCadre{position:absolute;inset:20% 8%;border:3px solid #f7d618;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35);transition:border-color .15s}.scanVue[data-etat=ok] .scanCadre{border-color:#22c55e}.scanVue[data-etat=ko] .scanCadre{border-color:#ef4444}.avecBtn{display:flex;gap:6px}.avecBtn input{flex:1;min-width:0}.avecBtn button{flex:none;padding:0 12px}fieldset.blocFourn{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}fieldset.blocFourn legend{font-weight:600;padding:0 4px}#contactsFourn summary{cursor:pointer;color:var(--bleu,#0057b8);margin:4px 0}.contacts{display:flex;flex-wrap:wrap;gap:4px 12px}.contacts a{white-space:nowrap}.codePartage{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25em;letter-spacing:1px;word-break:break-all;user-select:all}p.codePartage{text-align:center;padding:10px;border:2px dashed var(--bord,#ccc);border-radius:10px}.choixPartage{border:0;padding:0;margin:8px 0;display:grid;gap:8px}.choixPartage label{display:flex;gap:8px;align-items:flex-start}.choixPays{display:block;margin:0 0 8px;max-width:320px}.moyens{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.moyen{border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+a.btn{display:inline-block;text-decoration:none;margin-top:4px}
+#impression{display:none}
+.rapTypes button{font-weight:600}.rapNav{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.rapNav b{min-width:9em;text-align:center}
+button.kpi.rapSv{text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}button.kpi.rapSv:hover{border-color:var(--pri)}
+label.inl{display:inline-flex;align-items:center;gap:6px;margin:0}label.inl span{margin:0}
+table.rap td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.docReq{font:11pt Arial,sans-serif;color:#000;background:#fff}.docReq .dq-logo{display:block;margin:0 auto 4px;height:2.2cm;width:auto}.docReq .dq-cl{text-align:center;font-weight:700;font-size:16pt;color:#1450a3;border-bottom:2px solid #1450a3;padding-bottom:6px}
+.docReq .dq-t{text-align:center;font-weight:700;font-size:14pt;margin-top:14px}.docReq .dq-n{text-align:center;margin-bottom:12px}
+.docReq .dq-i{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px}
+.docReq table{border-collapse:collapse;width:100%;font-size:10pt}.docReq th,.docReq td{border:1px solid #555;padding:4px 6px;color:#000;background:#fff;font-size:10pt}
+.docReq th{background:#e8f2ff;font-weight:700}.docReq thead{display:table-header-group}.docReq tr{break-inside:avoid}
+.docReq .dq-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;break-inside:avoid}.docReq .dq-s>div{border:1px solid #555;padding:6px 8px;min-height:110px}.docReq .dq-s p{margin:14px 0 0}
+.docReq .dq-e{font-size:8pt;margin-top:10px;color:#444}
+.guide .sommaire{margin:10px 0}.guide .sommaire ol{margin:6px 0 0;padding-inline-start:22px;columns:2 260px}.guide .sommaire li{margin:3px 0;break-inside:avoid}
+button.lien{background:none;border:0;padding:2px 0;min-height:0;color:var(--pri);text-decoration:underline;cursor:pointer;font:inherit;text-align:start}
+.guide .guideDl{margin:10px 0;border-left:5px solid var(--pri)}.guide .etape{scroll-margin-top:120px}
+.choixLangue{width:auto;min-width:220px;max-width:100%;font-size:16px;min-height:40px}
+[dir="rtl"] .guide .guideDl,[dir="rtl"] .pubUtilite{border-left:0;border-right:5px solid var(--pri)}
+.guideEntete{text-align:center;background:#fff;color:#13325b;border:1px solid var(--line);border-top:6px solid #f7d618;border-radius:12px;padding:12px 10px 10px;margin:0 0 12px}
+.guideEntete img{display:block;width:240px;max-width:80%;height:auto;margin:0 auto 6px}
+.guideContacts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.88em;color:#13325b}.guideContacts a{color:#0057b8}
+.guideApp{margin-top:8px;padding-top:8px;border-top:1px solid #dde6f2}.guideApp b{display:block;font-size:1.45em;color:#0057b8}.guideApp span{font-weight:600;color:#13325b}
+.guide h3{color:var(--pri)}.guide li{margin:5px 0}.guide .etape{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+@media print{body.imprReq>*:not(#impression){display:none!important}body.imprReq #impression{display:block}#nomClinique{padding:0}}
+@media print{header.top,.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}main{padding:0}.card,.tw{border-color:#999}}
+.bientot{border:1px dashed #b7c0c8;border-radius:10px;padding:8px 12px;margin:10px 0;background:#f4f5f6;color:#5b6570}.bientot b{color:#5b6570}.bientot .marques{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.bientot .marques span{border:1px solid #c9cfd5;border-radius:999px;padding:2px 10px;font-size:13px;background:#fff;color:#7a838c}.bientot p{margin:4px 0 0}
+/* ÉDITION INTERNATIONALE (adresse …/international/app/) : sans drapeau ni couleurs de la RDC.
+   Couleurs de l'APSA (vert et orange du logo). */
+.edition-international{--rdc-bleu:#0b7a4b;--rdc-jaune:#f49b23;--rdc-rouge:#0b5d63;--pri:light-dark(#0b6b44,#5fd19a)}
+.edition-international .drapeau{display:none!important}
+.edition-international header.top{border-bottom-color:#f49b23;box-shadow:inset 0 -3px 0 #0b7a4b}
+.edition-international header.top::after{background:linear-gradient(90deg,#0b7a4b 0 50%,#f49b23 50%)}
+.edition-international .apsaBadge .apsaRond{animation:logoTourne 6s linear infinite;background:conic-gradient(#0b7a4b 0 50%,#f49b23 50% 100%)}
+.edition-international .grandGuide{background:#f49b23;border-color:#0b5d63;color:#0b3d2a;box-shadow:0 2px 0 #0b5d63}
+.edition-international .guideEntete{border-top-color:#f49b23}
+.edition-international .pubFonctions{background:linear-gradient(135deg,#0b7a4b12,#f49b2322);border-color:#0b7a4b33}
+.edition-international .pubUtilite{border-left-color:#f49b23;background:#0b7a4b0d}
+.edition-international .scanCadre{border-color:#f49b23}
+.edition-international .credit::before{background:linear-gradient(90deg,#0b7a4b 0 60%,#f49b23 60%)}
+.edition-international .moyen.paddle{border-color:#0b7a4b}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i]?.textContent)||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="emblemes">
+      <a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><span class="apsaBadge" id="logoApsa" title="APSA, Actions pour la Promotion de la Santé en Afrique"><svg class="apsaTexte" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#fff"/><path id="apsaCercleHaut" d="M16,100a84,84 0 1,1 168,0a84,84 0 1,1 -168,0" fill="none"/><text font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="800" fill="#13325b" letter-spacing=".4"><textPath href="#apsaCercleHaut" textLength="524" lengthAdjust="spacing">ACTIONS POUR LA PROMOTION DE LA SANTÉ EN AFRIQUE •</textPath></text></svg><span class="apsaRond"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></span></span></a>
+      <span class="drapeau" role="img" aria-label="Drapeau de la République démocratique du Congo" title="République démocratique du Congo"><span class="mat"></span><span class="tissu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    </span>
+    <img id="logoEtab" alt="" hidden>
+    <h1 id="nomClinique">APSA Clinique</h1>
+    <span class="sp"></span>
+    <small id="etatSync" aria-live="polite"></small><button type="button" id="btnGuide" class="inst" data-act="ouvrirGuide" title="Guide d'utilisation">📘 Guide</button><button type="button" id="btnAbo" class="inst" data-act="abonnement">💳 Abonnement</button><button type="button" id="btnVerrou" class="inst" data-act="deconnexion" aria-label="Se déconnecter" title="Se déconnecter">🔒</button><button type="button" id="btnInstall" class="inst" data-act="installer" hidden>📲 Installer</button><select id="langue" aria-label="Langue" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:#ffffff22;color:#fff;border-color:#ffffff55"></select><small id="dateJour"></small>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<main id="vue" tabindex="-1"></main>
+<footer id="credit" class="credit noprint"></footer>
+
+<dialog id="dlg"><form id="dlgForm" method="dialog" novalidate></form></dialog>
+<dialog id="dlgScan" class="scan" aria-label="Scanner"></dialog>
+<div id="impression"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fichierImport" accept=".json,application/json" hidden>
+<input type="file" id="fichierLogo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+<script src="edition.js"></script>
+<script src="langues.js"></script>
+<script src="langues-ln.js"></script>
+<script src="guide.js"></script>
+<script src="langues-plus.js"></script>
+<script src="langues-monde.js"></script>
+<script src="langues-international.js"></script>
+<script src="abonnement.js"></script>
+<script src="zxing.min.js"></script>
+<script src="app.js"></script>
+<script src="qr-apsa.js" data-app="clinique"></script>
+<script src="partage-apsa.js" data-cible="header.top .brand" data-classe="inst" data-url="https://apsasante.com/app/"></script>
+</body>
+</html>
