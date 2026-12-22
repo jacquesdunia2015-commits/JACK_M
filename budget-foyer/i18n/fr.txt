@@ -1,0 +1,550 @@
+0|Budget du foyer
+1|Revenus, dépenses du ménage et épargne pour vos projets, calculés automatiquement.
+2|Langue
+3|Monnaie
+4|Enregistré sur cet appareil
+5|Voir l'abonnement
+6|Revenus par mois
+7|Dépenses par mois
+8|Reste pour épargner
+9|Bilan
+10|Budget
+11|Journal
+12|Épargne
+13|Dettes
+14|Conseils
+15|Abonnement
+16|Les montants affichés sont un exemple. Remplacez-les par les vôtres, ou partez d'un budget vide.
+17|Commencer avec un budget vide
+18|Ce que vous pouvez épargner chaque mois
+19|Objectif d'épargne
+20|Santé financière
+21|Conseil du jour
+22|Tous les conseils
+23|Où va votre revenu mensuel
+24|Chaque ligne en pourcentage de vos revenus ; la dernière, en rouge brique, est ce qui reste pour l'épargne.
+25|Totaux par période
+26|Par jour
+27|Par mois
+28|Par trimestre
+29|Par an
+30|Vos revenus
+31|Salaire, maisons que vous louez, business ou toute autre entrée d'argent. Choisissez la fréquence : l'application convertit tout en montant mensuel.
+32|Source
+33|Type
+34|Membre
+35|Montant
+36|Fréquence
+37|Total des revenus
+38|Ajouter un revenu
+39|Budget à deux : partage équitable
+40|Chacun participe aux dépenses du foyer selon ce qu'il gagne. C'est la méthode qui évite le plus de disputes quand les revenus sont différents.
+41|Vos dépenses
+42|Dépenses quotidiennes (nourriture, eau, transport), mensuelles (loyer, domestiques, électricité), trimestrielles (frais scolaires) ou annuelles (voyages).
+43|Catégorie
+44|Détail
+45|Total des dépenses
+46|Ajouter une dépense
+47|Noter une dépense
+48|Date
+49|Description
+50|Marché, crédit, taxi…
+51|Ajouter au journal
+52|Mois affiché
+53|Dépensé ce mois
+54|dépensé
+55|prévu au budget
+56|reste
+57|Réel du mois comparé au budget mensuel de chaque catégorie.
+58|Votre épargne sur 1, 3 et 5 ans
+59|Indiquez ce que vous avez réellement épargné les deux premiers mois : l'application en fait la moyenne et projette la suite.
+60|Épargne déjà disponible
+61|Épargne du 1er mois
+62|Épargne du 2e mois
+63|Rendement annuel (%)
+64|Hausse de l'épargne chaque année (%)
+65|Utiliser ma capacité d'épargne calculée
+66|Croissance de l'épargne sur 5 ans
+67|Fin de l'année
+68|Versé (avec le départ)
+69|Intérêts
+70|Épargne totale
+71|Répartir l'épargne entre vos projets
+72|Donnez à chaque projet un pourcentage de votre épargne mensuelle et un montant visé : l'application calcule ce qui va à chacun et le temps pour l'atteindre.
+73|Projet
+74|Part (%)
+75|Montant visé
+76|Après 5 ans
+77|Atteint en
+78|Total
+79|Ajouter un projet
+80|Fonds d'urgence = 3 mois de dépenses
+81|Sauvegarde
+82|Copiez vos données pour les garder ailleurs, ou collez une sauvegarde pour la restaurer.
+83|Données au format JSON
+84|Copier mes données
+85|Restaurer depuis le texte collé
+86|Dettes et prêts
+87|Notez l'argent que vous devez et celui qu'on vous doit, même en famille. Ce qui est écrit ne s'oublie pas.
+88|Personne ou organisme
+89|Banque, cousin, coopérative…
+90|Sens
+91|Je dois
+92|On me doit
+93|Échéance
+94|Ajouter
+95|Personne
+96|Réglé
+97|Bilan des dettes
+98|je dois
+99|on me doit
+100|solde
+101|Conseils pour bien gérer l'argent du foyer
+102|Des règles simples, testées, à appliquer une par une. Ouvrez un thème.
+103|Votre abonnement
+104|Budget du foyer, formule mensuelle
+105|Revenus et dépenses illimités, par jour, mois, trimestre ou année
+106|Journal des dépenses quotidiennes
+107|Épargne conseillée, projets et projections sur 1, 3 et 5 ans
+108|Fonctionne sans internet, sur téléphone, tablette et ordinateur
+109|S'abonner
+110|Restaurer mon abonnement
+111|Résiliable à tout moment depuis Google Play ou l'App Store (Réglages, Abonnements). L'abonnement se renouvelle chaque mois sauf résiliation au moins 24 h avant la fin de la période.
+112|Installer l'application
+113|Une icône sur votre écran d'accueil, ouverture en plein écran, fonctionne sans connexion.
+114|Installer en un clic
+115|Application installée
+116|Android (Chrome)
+117|Appuyez sur « Installer en un clic » ci-dessus, ou sur le menu ⋮ puis « Installer l'application ».
+118|Confirmez : l'icône apparaît sur l'écran d'accueil.
+119|iPhone et iPad (Safari)
+120|Appuyez sur le bouton Partager (carré avec une flèche).
+121|Choisissez « Sur l'écran d'accueil », puis « Ajouter ».
+122|Ordinateur (Chrome, Edge)
+123|Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou sur « Installer en un clic ».
+124|Guide d'utilisation
+125|· Repère utilisé : la règle 50/30/20 (besoins, envies, épargne). Mois moyen = 30,4 jours. Projections indicatives, sans garantie de rendement.
+126|Votre essai gratuit est terminé
+127|Vos données restent visibles. Pour continuer à les modifier et à ajouter des dépenses, prenez l'abonnement mensuel.
+128|Plus tard
+129|Annuler
+130|par jour
+131|par semaine
+132|par mois
+133|par trimestre
+134|par semestre
+135|par an
+136|Nourriture
+137|Eau de consommation
+138|Communication
+139|Électricité
+140|Loyer / logement
+141|Domestiques
+142|Frais scolaires
+143|Habillement
+144|Transport
+145|Santé
+146|Voyages
+147|Aide à la famille
+148|Aide sociale / démunis
+149|Autres dépenses
+150|Moi
+151|Conjoint(e)
+152|Autre membre
+153|Salaire
+154|Loyers perçus
+155|Business
+156|Autre
+157|Maison louée
+158|Petit commerce
+159|Coopérative d'épargne
+160|Marché et cuisine
+161|Eau à boire
+162|Crédit et internet
+163|Facture
+164|Loyer de la maison
+165|2 domestiques
+166|3 enfants
+167|Habits de la famille
+168|Taxi et carburant
+169|Soins et médicaments
+170|Vacances
+171|Parents
+172|Personnes démunies
+173|Marché
+174|Taxi
+175|Bidons d'eau
+176|Pain et lait
+177|Crédit
+178|Pharmacie
+179|Recharge
+180|Fonds d'urgence
+181|Ouvrir un business
+182|Études
+183|Véhicule
+184|Maison
+185|Enregistré dans votre compte
+186|Enregistré sur cet appareil seulement
+187|Compte injoignable, enregistré sur cet appareil
+188|Membre du foyer
+189|Supprimer
+190|Aucun revenu. Ajoutez votre salaire, vos loyers perçus ou votre business.
+191|Aucune dépense.
+192|Part en pourcentage
+193|Aucun projet.
+194|Revenu supprimé
+195|Dépense supprimée
+196|Projet supprimé
+197|{n} ans
+198|{n} an
+199|jamais (part nulle)
+200|{n} mois
+201|plus de 50 ans
+202|Versé par vous (foncé)
+203|intérêts (brique)
+204|Rien de noté pour ce mois.
+205|Dépensé en {m}
+206|Aucune donnée.
+207|Vos dépenses dépassent vos revenus
+208|Commencez par indiquer vos revenus dans l'onglet Budget.
+209|Il manque {x} chaque mois. Réduisez vos dépenses avant de pouvoir épargner.
+210|Soit {p} de vos revenus. Épargne conseillée à {t} : {m} par mois, {y} par an.
+211|Pour atteindre {t}, il faut libérer {x} par mois.
+212|Piste : {l}.
+213|Vous dépassez l'objectif de {x} par mois : épargnez ce surplus aussi, il accélère vos projets.
+214|Sous 10 %, l'épargne reste fragile : visez d'abord 10 % ({x}), puis montez.
+215|Le logement prend {p} des revenus ; au-delà de 30 % il pèse sur l'épargne.
+216|Mettez d'abord de côté un fonds d'urgence de 3 à 6 mois de dépenses : {a} à {b}.
+217|À {m} par mois en partant de {d}, vous aurez environ {a} dans 1 an, {b} dans 3 ans et {c} dans 5 ans.
+218|À {m} par mois, vous aurez environ {a} dans 1 an, {b} dans 3 ans et {c} dans 5 ans.
+219|Épargne possible
+220|Revenus
+221|Dépenses
+222|Épargne conseillée ({t})
+223|Moyenne retenue : {x} par mois
+224|Aucun montant saisi : capacité calculée utilisée ({x} par mois)
+225|En 5 ans, votre épargne peut atteindre {x}
+226|après 1 an
+227|après 3 ans
+228|après 5 ans
+229|Année {n}
+230|(doit faire 100 %)
+231|Exemple effacé
+232|Copié.
+233|Texte sélectionné : copiez-le avec Ctrl+C.
+234|Données restaurées.
+235|Texte non reconnu : collez une sauvegarde copiée depuis cette application.
+236|{p} des revenus
+237|/ mois
+238|Chacun verse sa part au pot commun (dernière colonne) ; ce qui reste à chacun sert à son argent personnel et à l'épargne.
+239|Indiquez vos revenus pour obtenir votre score.
+240|Épargnez au moins 20 % de vos revenus.
+241|Constituez un fonds d'urgence de 3 mois de dépenses ({x}).
+242|Ramenez le logement sous 30 % des revenus.
+243|Remboursez vos dettes, la plus petite d'abord.
+244|Ce mois, vos dépenses réelles dépassent le rythme prévu.
+245|Notez vos dépenses du jour dans le Journal.
+246|Santé financière : {l}
+247|à redresser
+248|Pour gagner des points : {x}
+249|Tous les repères sont au vert. Continuez ainsi.
+250|Aucune dette notée. Bravo, ou ajoutez-en une ci-dessus.
+251|Vos dettes représentent {p} d'un mois de revenus. Remboursez la plus petite d'abord : chaque dette soldée libère de l'argent pour la suivante.
+252|Rappelez gentiment les échéances aux personnes qui vous doivent, par écrit (SMS, WhatsApp).
+253|Ne prêtez en famille que ce que vous accepteriez de perdre ; sinon, prévoyez plutôt une ligne « Aide à la famille » dans votre budget.
+254|Dette supprimée
+255|Les bases du budget
+256|Payez-vous en premier : le jour où le salaire arrive, mettez l'épargne de côté avant toute autre dépense.
+257|Notez toutes vos dépenses pendant 30 jours. Les petites sorties (crédit, taxi, boissons) font souvent 15 à 25 % du budget sans qu'on s'en rende compte.
+258|Suivez la règle 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l'épargne et les dettes.
+259|Avant un achat non prévu, attendez 48 heures. Si l'envie est passée, c'était une envie, pas un besoin.
+260|Achetez les produits de base (riz, huile, savon, farine) en gros quand les prix sont bas.
+261|Refaites votre budget au début de chaque mois, en 15 minutes.
+262|Épargner sans souffrir
+263|Constituez d'abord un fonds d'urgence de 3 à 6 mois de dépenses : il protège contre la maladie, la perte d'emploi ou les réparations.
+264|Gardez l'épargne sur un compte séparé, difficile d'accès (compte d'épargne, épargne mobile money bloquée).
+265|À chaque augmentation de revenu, épargnez au moins la moitié de l'augmentation.
+266|Donnez un nom, un montant et une date à chaque projet : « Moto, 1 500 $, dans 18 mois ». Un objectif précis motive.
+267|Les tontines (likelemba, chilimba) aident à la discipline : choisissez des membres de confiance et écrivez les règles.
+268|Commencez petit : 5 % vaut mieux que rien. Augmentez de 1 % chaque mois.
+269|Dettes et crédits
+270|N'empruntez jamais pour consommer (fête, téléphone, habits). Empruntez seulement pour ce qui rapporte ou protège.
+271|Le total des remboursements ne doit pas dépasser 30 % de vos revenus mensuels.
+272|Méthode boule de neige : payez le minimum partout, et tout le reste sur la plus petite dette. Une fois soldée, passez à la suivante.
+273|Écrivez tout prêt, même en famille : montant, date, échéance. Cela évite les malentendus.
+274|Méfiez-vous des prêts rapides par téléphone : leurs frais sont souvent très élevés.
+275|L'argent dans le couple
+276|Parlez argent tôt et régulièrement : un rendez-vous budget de 30 minutes chaque mois, au calme.
+277|Soyez transparents : chacun connaît les revenus, les dettes et les engagements familiaux de l'autre.
+278|Utilisez trois pots : un pot commun pour le foyer, un argent personnel pour chacun, une épargne commune pour les projets.
+279|Partagez les dépenses communes selon les revenus : l'application le calcule dans l'onglet Budget.
+280|Chacun garde un petit argent personnel qu'il dépense sans se justifier. Cela évite beaucoup de disputes.
+281|Fixez ensemble un montant au-delà duquel toute dépense se décide à deux.
+282|Définissez des projets communs (maison, études des enfants) : on se dispute moins quand on avance vers le même but.
+283|Protégez votre conjoint : documents rangés et connus des deux, assurance, et les papiers de la maison au nom du foyer.
+284|Enfants et frais scolaires
+285|Mettez de côté chaque mois le tiers des frais scolaires trimestriels : la rentrée n'est plus une surprise.
+286|Commencez à épargner pour la rentrée (uniformes, fournitures) trois mois avant.
+287|Apprenez aux enfants les trois boîtes : dépenser, épargner, partager.
+288|Donnez un petit argent de poche fixe : l'enfant apprend à choisir et à attendre.
+289|Famille et solidarité
+290|Fixez chaque mois un budget « aide à la famille ». Quand il est épuisé, dites non avec bienveillance : « ce mois-ci, mon budget d'aide est utilisé ».
+291|Préférez l'aide qui rend autonome (formation, petit capital de commerce) à l'aide qui se répète chaque mois.
+292|Prévoyez une part fixe pour les personnes démunies (par exemple 2 à 5 % des revenus) : on donne mieux quand c'est prévu.
+293|En cas de deuil ou de mariage, décidez du montant de votre contribution avant de vous engager.
+294|Business et investissement
+295|Ne lancez pas un business avec le fonds d'urgence : utilisez une épargne dédiée.
+296|Séparez la caisse du business et celle de la maison. Versez-vous un salaire fixe depuis le business.
+297|Commencez petit, testez la demande, puis réinvestissez les bénéfices.
+298|Multipliez les sources de revenus : salaire, location, petit commerce. Si l'une s'arrête, les autres tiennent.
+299|Fuyez les promesses de gains rapides (« doubler votre argent en un mois ») : ce sont presque toujours des arnaques.
+300|Maison, véhicule et gros achats
+301|Le loyer ne devrait pas dépasser 30 % des revenus du foyer.
+302|Un véhicule coûte chaque année 10 à 15 % de son prix (carburant, entretien, assurance) : prévoyez-le avant d'acheter.
+303|Pour construire, avancez par étapes payées comptant (terrain, fondations, murs, toit) plutôt qu'avec une grosse dette.
+304|Comparez au moins trois prix avant tout gros achat, et négociez.
+305|Abonnement actif
+306|Renouvellement le {d}.
+307|Merci pour votre soutien.
+308|Essai gratuit : {n} jours restants
+309|Essai gratuit : 1 jour restant
+310|Toutes les fonctions sont ouvertes pendant l'essai.
+311|Essai terminé
+312|Vos données restent visibles ; l'abonnement permet de continuer à les modifier.
+313|{n} jours d'essai gratuit, puis {p}.
+314|Essai gratuit : plus que {n} jours.
+315|Essai gratuit : plus qu'1 jour.
+316|Essai gratuit terminé : vos données sont en lecture seule.
+317|Produit introuvable dans la boutique. Vérifiez la connexion et réessayez.
+318|Achat non abouti : {e}.
+319|annulé
+320|La page de paiement s'ouvre dans un nouvel onglet.
+321|L'abonnement se prend dans l'application installée depuis Google Play ou l'App Store.
+322|Vérification faite auprès de la boutique.
+323|La restauration se fait depuis l'application installée via Google Play ou l'App Store.
+324|excellente
+325|bonne
+326|fragile
+327|En retard : rembourser {x} à {w} ({d}).
+328|Bientôt : rembourser {x} à {w} ({d}).
+329|En retard : récupérer {x} auprès de {w} ({d}).
+330|Bientôt : récupérer {x} auprès de {w} ({d}).
+331|Taux du jour
+332|Taux approximatifs, hors connexion
+333|Mis à jour le {d}
+334|Modèle de budget
+335|Choisissez comment partager vos revenus. L'objectif d'épargne suit le modèle choisi.
+336|Personnalisé
+337|Besoins
+338|Envies
+339|Dons et famille
+340|Dépenses courantes
+341|Objectif
+342|Réel
+343|{n} semaines d'essai gratuit, puis {p}.
+344|Convertisseur de monnaies
+345|Inverser
+346|Tontine
+347|Tontines : likelemba, chilimba, ikimina
+348|Organisez votre groupe d'épargne : les membres, l'ordre des tours et les cotisations de chaque tour. Cette partie est indépendante de votre budget.
+349|Nom du groupe
+350|Cotisation par membre
+351|Date du 1er tour
+352|Créer la tontine
+353|Aucune tontine pour l'instant. Créez-en une ci-dessus.
+354|Supprimer cette tontine
+355|Membres et ordre des tours
+356|Nom du membre
+357|Ajouter le membre
+358|Tirer l'ordre au sort
+359|Tour
+360|Cagnotte du tour
+361|collecté
+362|reste à verser
+363|Tour précédent
+364|Tour suivant
+365|Likelemba du quartier
+366|Reçu
+367|Monter
+368|Descendre
+369|Ajoutez au moins deux membres.
+370|Tour {n} sur {m}
+371|Bénéficiaire : {w}
+372|Ont cotisé : {n} sur {m}
+373|Tontine supprimée
+374|Membre supprimé
+375|Ordre tiré au sort
+376|De
+377|Vers
+378|Investir
+379|Investir en bourse
+380|Informations pour apprendre, pas des conseils personnalisés : les cours montent et descendent, et vous pouvez perdre une partie de l'argent placé. N'investissez que l'argent dont vous n'aurez pas besoin avant 5 ans, après avoir constitué votre fonds d'urgence.
+381|Simulateur de placement
+382|Montant de départ
+383|Versement par mois
+384|Durée (années)
+385|Valeur estimée à la fin
+386|Total versé
+387|Gains estimés
+388|Calculateur d'achat d'actions
+389|Prix d'une action
+390|Nombre d'actions
+391|Frais du courtier (%)
+392|Dividende par action et par an
+393|Prix de vente visé
+394|Coût total de l'achat
+395|Dividendes par an
+396|Rendement du dividende
+397|Gain ou perte à la vente
+398|Bourses du monde
+399|Votre région en premier. Les liens ouvrent le site officiel de chaque bourse : cours du jour, sociétés cotées, courtiers agréés.
+400|Comment choisir une entreprise
+401|Investissez dans ce que vous comprenez : comment l'entreprise gagne-t-elle son argent ?
+402|Regardez si le chiffre d'affaires et les bénéfices augmentent depuis plusieurs années.
+403|Une entreprise peu endettée qui verse un dividende régulier est en général plus solide.
+404|Ne mettez pas tout dans une seule entreprise : répartissez sur plusieurs sociétés et secteurs, ou achetez un fonds indiciel.
+405|Passez uniquement par un courtier agréé par l'autorité des marchés de votre pays.
+406|Pensez long terme (5 ans et plus) et investissez un peu chaque mois, même quand les cours baissent.
+407|Fuyez les promesses de gains garantis et n'empruntez jamais pour acheter des actions.
+408|Pays
+409|En hausse
+410|En baisse
+411|Vert : la monnaie monte. Rouge : elle baisse (sur un jour).
+412|Bienvenue sur Kibo
+413|Choisissez votre langue et votre monnaie locale. Tous vos montants seront dans cette monnaie. Vous pourrez la changer à tout moment, en haut de l'écran.
+414|Monnaie locale
+415|Commencer
+416|Proposée selon votre pays : {c}
+417|Mon compte
+418|Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil.
+419|Créer mon compte
+420|Verrouillage automatique après 5 minutes d'absence.
+421|Verrouiller
+422|Changer le mot de passe
+423|Supprimer ce compte
+424|Votre navigateur ne permet pas le chiffrement : ouvrez Kibo en https ou installez l'application.
+425|Nom d'utilisateur
+426|Mot de passe actuel
+427|Code de secours
+428|Mot de passe
+429|Confirmer le mot de passe
+430|Afficher
+431|Mot de passe oublié ?
+432|Créer un nouveau compte
+433|Retour
+434|Notez votre code de secours
+435|Si vous oubliez votre mot de passe, ce code est le seul moyen de retrouver vos données. Écrivez-le et gardez-le en lieu sûr.
+436|Copier
+437|J'ai noté ce code dans un endroit sûr
+438|Continuer
+439|Connexion
+440|Protégez votre budget
+441|Nouveau mot de passe
+442|Se connecter
+443|Créer le compte
+444|Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.
+445|Patientez…
+446|Nom d'utilisateur ou mot de passe incorrect.
+447|Le nom d'utilisateur doit contenir de 3 à 30 caractères.
+448|Ce nom d'utilisateur existe déjà sur cet appareil.
+449|Le mot de passe doit contenir au moins 8 caractères.
+450|Les deux mots de passe ne sont pas identiques.
+451|Code de secours incorrect.
+452|Copié
+453|Compte créé. Vos données sont protégées.
+454|Mot de passe modifié.
+455|Connecté : {u}
+456|Opportunités d'affaires près de chez vous
+457|Les dernières nouvelles et les sources officielles de votre pays, mises à jour en continu.
+458|Voir les opportunités de mon pays
+459|Actualités en direct
+460|Rechercher un secteur
+461|Rechercher un secteur (ex. agriculture, solaire, transport)
+462|Chercher
+463|Sources officielles
+464|Vérifiez toujours une opportunité auprès d'une source officielle avant d'envoyer de l'argent. Méfiez-vous des gains « garantis ».
+465|opportunités d'affaires
+466|appels d'offres
+467|investissement
+468|création d'entreprise
+469|Promotion des investissements
+470|Créer son entreprise
+471|Marchés publics
+472|Financement des entreprises
+473|Commerce extérieur
+474|Échelle régionale
+475|Idées d'investissement pour votre région
+476|Secteurs qui marchent souvent bien dans votre région. Commencez petit, testez, puis grandissez. Ce ne sont pas des conseils personnalisés.
+477|Voir toutes les idées
+478|Voir moins
+479|Actualité de ce secteur
+480|Petit capital
+481|Capital moyen
+482|Gros capital
+483|Risque faible
+484|Risque moyen
+485|Risque élevé
+486|Agriculture et transformation
+487|Transformer les produits locaux (farine, jus, huile, café) rapporte plus que les vendre bruts.
+488|Élevage (volaille, porcs, poissons)
+489|Demande forte en ville. Commencez par un petit lot pour apprendre le métier.
+490|Énergie solaire
+491|Vente et installation de kits solaires là où le courant manque ou coûte cher.
+492|Agent de mobile money
+493|Commissions sur les dépôts, retraits et transferts. Petit capital, mais il faut gérer le liquide.
+494|Transport et livraison
+495|Moto-taxi, livraison de colis et de repas : la demande suit la croissance des villes.
+496|Commerce de quartier
+497|Boutique, produits de base, recharges : petites marges mais ventes régulières.
+498|Immobilier locatif
+499|Construire ou acheter pour louer : revenu régulier, mais gros capital et longue durée.
+500|Éducation et formation
+501|Cours du soir, langues, informatique, crèche : les familles investissent dans leurs enfants.
+502|Santé et pharmacie
+503|Pharmacie, laboratoire, soins à domicile : besoins constants, mais autorisations obligatoires.
+504|Services numériques
+505|Réparation de téléphones, création de sites, vente en ligne, cybercafé.
+506|Tourisme et restauration
+507|Hébergement, restaurant, guide : profite des visiteurs, mais dépend des saisons.
+508|Fonds indiciels (ETF)
+509|Acheter tout un marché en une fois, à bas frais : la base de l'épargne à long terme.
+510|Bons et obligations du Trésor
+511|Prêter à l'État à taux fixe : le placement le plus sûr dans votre monnaie.
+512|Coopérative d'épargne (SACCO)
+513|Épargner ensemble, emprunter à taux bas et recevoir une part des bénéfices.
+514|Montants de départ estimés pour votre pays, à vérifier sur place.
+515|Les étapes
+516|Les conditions
+517|Coût et délai
+518|Les coûts et les règles changent : vérifiez toujours auprès du guichet officiel de votre pays avant de payer quoi que ce soit.
+519|Dès ≈ {v}
+520|Démarches habituelles · {c}
+521|Choisir l'activité et la forme : entreprise individuelle ou société.
+522|Vérifier que le nom est libre et le réserver.
+523|Immatriculer l'entreprise au registre du commerce, souvent en ligne ou au guichet unique.
+524|Obtenir le numéro fiscal et s'inscrire aux impôts (TVA si nécessaire).
+525|Demander les licences du métier : alimentation, santé, transport, etc.
+526|Ouvrir un compte bancaire ou mobile money au nom de l'entreprise.
+527|Déclarer les employés à la sécurité sociale et tenir une comptabilité simple.
+528|Une pièce d'identité valide (passeport pour un étranger).
+529|Une adresse pour l'activité (contrat de bail ou attestation).
+530|Un capital minimum : souvent aucun pour une entreprise individuelle, parfois exigé pour une société.
+531|Pour un étranger : titre de séjour ou visa d'investisseur, et parfois un montant minimum d'investissement.
+532|Immatriculation
+533|Gratuit
+534|Société (en ligne)
+535|Société fédérale (en ligne)
+536|LLC (selon l'État)
+537|Micro-entreprise
+538|Société (SAS, SARL)
+539|Entreprise individuelle
+540|Capital minimum (GmbH)
+541|Frais de notaire
+542|Petite entreprise (Udyam)
+543|Délai
+544|≈ 1 jour
+545|{a} à {b} jours
+546|Le coût dépend de la forme choisie : consultez le guichet officiel ci-dessous.
+547|Installer Kibo sur cet appareil
+548|Dans Safari : touchez Partager, puis « Sur l'écran d'accueil ».
+549|Cours différés d'environ 15 minutes

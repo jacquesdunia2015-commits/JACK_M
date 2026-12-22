@@ -1,0 +1,8 @@
+{
+  "appId": "com.apsasante.kibo",
+  "appName": "Kibo",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#e7e4df"
+  }
+}
