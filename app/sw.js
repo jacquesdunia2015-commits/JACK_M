@@ -2,7 +2,7 @@
 // utilisable HORS LIGNE. Les données restent dans le navigateur (localStorage),
 // jamais dans ce cache. Les guides des autres langues sont gardés
 // dans le cache au premier téléchargement (pour économiser les données mobiles).
-const CACHE = "stock-clinique-rdc-v26";
+const CACHE = "stock-clinique-rdc-v27";
 const FICHIERS = ["./", "./index.html", "./langues.js", "./langues-ln.js", "./guide.js", "./langues-plus.js", "./langues-monde.js", "./langues-international.js", "./qr-apsa.js", "./edition.js", "./abonnement.js", "./zxing.min.js", "./app.js", "./partage-apsa.js", "./guide/GUIDE-UTILISATION-fr.pdf", "./guide/GUIDE-UTILISATION-fr.docx", "./guide/GUIDE-UTILISATION-en.pdf", "./guide/GUIDE-UTILISATION-en.docx", "./manifest.webmanifest", "./icone.svg", "./icone-192.png", "./icone-512.png", "./logo.png", "./logo-embleme.png", "./logo-apsa.png", "./logo-apsa-complet.png"];
 
 self.addEventListener("install", e => {

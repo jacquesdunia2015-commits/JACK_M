@@ -28,6 +28,9 @@ const PRINCIPAL = new Set(Object.values(JSON.parse(fs.readFileSync(path.join(RAC
     el => { for (const a of ["title", "aria-label", "placeholder", "alt"]) if (el.hasAttribute(a)) ajoute(el.getAttribute(a)); });
   ajoute(d.title); ajoute(d.querySelector('meta[name="description"]').getAttribute("content"));
   Object.values(w.ANNUAIRE_TEXTES || {}).forEach(ajoute); ACCUEIL.forEach(ajoute);
+  /* noms des niveaux de lieu (province, district…), affichés au-dessus des listes : annuaire/lieux/*.json */
+  const LX = path.join(RACINE, "annuaire/lieux");
+  if (fs.existsSync(LX)) for (const f of fs.readdirSync(LX)) if (/^[A-Z]{2}\.json$/.test(f)) for (const e of JSON.parse(fs.readFileSync(path.join(LX, f), "utf8")).e) ajoute(e.charAt(0).toUpperCase() + e.slice(1));
   const dir = path.join(RACINE, "annuaire/langues"); fs.mkdirSync(dir, { recursive: true });
   const fr = {}; [...T.entries()].sort((a, b) => a[1].localeCompare(b[1], "fr")).forEach(([h, s]) => fr[h] = s);
   fs.writeFileSync(path.join(dir, "fr.json"), JSON.stringify({ v: 1, langue: "fr", t: fr }, null, 0));
