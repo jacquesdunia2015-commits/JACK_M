@@ -175,6 +175,7 @@ const LN = {
 "Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.": "Tindela fournisseur nimero ya transaction oyo ozwi na SMS. Akozongisela yo code d'activation.",
 "N° de transaction (SMS de paiement)": "N° ya transaction (SMS ya lifuti)",
 "Envoyer par WhatsApp": "Tinda na WhatsApp",
+"Envoyer par e-mail": "Tinda na e-mail",
 "Numéro : <b>{c}</b>": "Nimero : <b>{c}</b>",
 "Payer maintenant": "Futa sikoyo",
 "Copier le numéro": "Kopia nimero",

@@ -406,6 +406,7 @@ const L = {
 "Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.": ["Send the provider the transaction number received by SMS. They will reply with an activation code.", "Oherereza utanga serivisi nimero y'igikorwa wakiriye kuri SMS. Azagusubiza akoherereza kode yo gufungura.", "Mtumie mtoa huduma namba ya muamala uliyopokea kwa SMS. Atakujibu kwa msimbo wa kuwezesha."],
 "N° de transaction (SMS de paiement)": ["Transaction number (payment SMS)", "Nimero y'igikorwa (SMS y'ubwishyu)", "Namba ya muamala (SMS ya malipo)"],
 "Envoyer par WhatsApp": ["Send by WhatsApp", "Ohereza kuri WhatsApp", "Tuma kwa WhatsApp"],
+"Envoyer par e-mail": ["Send by e-mail", "Ohereza kuri imeyili", "Tuma kwa barua pepe"],
 "4. Entrez le code d'activation": ["4. Enter the activation code", "4. Andika kode yo gufungura", "4. Weka msimbo wa kuwezesha"],
 "Code d'activation": ["Activation code", "Kode yo gufungura", "Msimbo wa kuwezesha"],
 "Collez le code d'activation reçu du fournisseur.": ["Paste the activation code received from the provider.", "Shyiramo kode yo gufungura wahawe n'utanga serivisi.", "Bandika msimbo wa kuwezesha uliopokea kutoka kwa mtoa huduma."],

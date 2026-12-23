@@ -503,10 +503,10 @@ async function chargerLogo(f) {
   finally { URL.revokeObjectURL(url); }
 }
 /* Pas de logo : demande d'un logo gratuit à APSA (WhatsApp, sinon e-mail) */
-function demanderLogo() {
+function demanderLogo(parMail) {
   const n = D.reglages.clinique || "";
   const msg = `Bonjour APSA, notre établissement n'a pas encore de logo. Pouvez-vous nous en faire un gratuitement pour APSA Clinique ?\nÉtablissement : ${n || "…"}\nVille : …`;
-  if (ABO.whatsapp) window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  if (ABO.whatsapp && !parMail) window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   else if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Logo gratuit pour APSA Clinique")}&body=${encodeURIComponent(msg)}`;
 }
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
@@ -726,7 +726,7 @@ function enteteGuide(l) {
   const lignes = [
     tel && `<span>📞 ${esc(tg("Téléphone et WhatsApp"))} : ${wa ? `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(tel)}</a>` : esc(tel)}</span>`,
     sites.length && `<span>🌐 ${esc(tg("Site web"))} : ${sites.map(u => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, ""))}</a>` : esc(u)).join(" · ")}</span>`,
-    ABO.email && `<span>✉ ${esc(tg("E-mail"))} : ${esc(ABO.email)}</span>`,
+    ABO.email && `<span>✉ ${esc(tg("E-mail"))} : <a href="mailto:${esc(ABO.email)}">${esc(ABO.email)}</a></span>`,
   ].filter(Boolean);
   return `<header class="guideEntete notr"><img src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="240" height="92">
   <div class="guideContacts">${lignes.join("")}</div>
@@ -1042,7 +1042,7 @@ VUES.reglages = () => {
     <p class="muted" style="margin-top:0">${T("Le logo de votre clinique, hôpital ou centre de santé s'affiche en haut de l'application et sur les réquisitions, PDF et Word. Sans logo, c'est le nom de l'établissement qui s'affiche.")}</p>
     <div class="apercuLogo">${logoEtab() ? `<img src="${esc(logoEtab())}" alt="${esc(T("Logo de l'établissement"))}">` : `<span class="notr">${esc(r.clinique || "APSA Clinique")}</span>`}</div>
     <div class="bar"><button type="button" class="pri" data-act="choisirLogo">${T("📷 Choisir le logo")}</button>${logoEtab() ? `<button type="button" data-act="retirerLogo">${T("Retirer le logo")}</button>` : ""}</div>
-    ${ABO.whatsapp || ABO.email ? `<div class="info" style="margin:0"><span>${T("<b>Pas de logo ?</b> APSA vous en fait un gratuitement.")}</span> <button type="button" class="sm" data-act="demanderLogo">${T("💬 Demander un logo gratuit")}</button></div>` : ""}
+    ${ABO.whatsapp || ABO.email ? `<div class="info" style="margin:0"><span>${T("<b>Pas de logo ?</b> APSA vous en fait un gratuitement.")}</span> ${ABO.whatsapp ? `<button type="button" class="sm" data-act="demanderLogo">${T("💬 Demander un logo gratuit")}</button>` : ""}${ABO.email ? ` <button type="button" class="sm" data-act="demanderLogoMail">✉ ${T("Envoyer par e-mail")}</button> <small class="muted" translate="no">${esc(ABO.email)}</small>` : ""}</div>` : ""}
   </div>
   <h3>Services de la clinique</h3>
   <div class="card" style="max-width:720px">
@@ -2137,7 +2137,7 @@ document.addEventListener("click", ev => {
     invImprimer: () => imprimerModele(modeleInventaire((D.inventaires || []).find(h => h.id === id))),
     invPdf: () => { let m; const pdf = pourPdf(() => { m = modeleInventaire((D.inventaires || []).find(h => h.id === id)); return pdfReq(m); }); telecharger(m.fichier + ".pdf", pdf, "application/pdf"); if (!LANGUES_NON_LATINES.has(LANGUE)) toast("Compte rendu téléchargé en PDF."); },
     invWord: () => { const m = modeleInventaire((D.inventaires || []).find(h => h.id === id)); telecharger(m.fichier + ".docx", docxReq(m), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); toast("Compte rendu téléchargé en Word (modifiable)."); },
-    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(), aboAuto: () => payerAuto(), aboPaddle: () => payerPaddle(),
+    abonnement: () => ouvrirAbonnement(), aboWhatsapp: () => whatsappAbo(), aboMail: () => whatsappAbo(true), aboAuto: () => payerAuto(), aboPaddle: () => payerPaddle(),
     aboCopier: () => { const ok = () => toast(T("Numéro copié : {n}", { n: id })); navigator.clipboard?.writeText(id).then(ok, () => toast(id)) ?? toast(id); },
     imprimer: () => { document.body.classList.remove("imprReq"); window.print(); },
     nouvelleReq: () => formReq(), editReq: () => formReq(requisition(id)),
@@ -2150,7 +2150,7 @@ document.addEventListener("click", ev => {
     ouvrirGuide: () => ouvrirGuide(),
     choisirLogo: () => { const i = $("#fichierLogo"); if (i) { i.value = ""; i.click(); } },
     retirerLogo: () => confirmer(T("Retirer le logo de l'établissement ? Le nom de l'établissement s'affichera à sa place."), () => { delete D.reglages.logo; preparerLogoDoc(); toast("Logo retiré."); }),
-    demanderLogo: () => demanderLogo(),
+    demanderLogo: () => demanderLogo(), demanderLogoMail: () => demanderLogo(true),
     langueAccueil: () => { filtres.guideL = id; changerLangue(id); ouvrirAccueil(); },
     accueilGuide: () => { accueilVu(); filtres.guideL = LANGUE; if (ouvert) { fermer(); aller("guide"); } else ouvrirGuide(); },
     guideLangue: () => { filtres.guideL = id; if (dlg.open && !ouvert) { const z = dlgForm.querySelector(".guide"); z.outerHTML = htmlGuide(true); traduire(dlgForm.querySelector(".guide")); } else rendre(); },
@@ -2587,7 +2587,7 @@ function ouvrirAbonnement(motif) {
   ${blocBientot()}
   ${ABO.paddle ? "" : `<h4>${T("3. Envoyez la preuve de paiement")}</h4>
   <p class="muted" style="margin-top:0">${T("Envoyez au fournisseur le numéro de transaction reçu par SMS. Il vous répond avec un code d'activation.")}</p>
-  ${ABO.whatsapp ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}`}
+  ${ABO.whatsapp || ABO.email ? `<label><span>${T("N° de transaction (SMS de paiement)")}</span><input id="aboTrans" autocomplete="off"></label><div style="display:flex;flex-wrap:wrap;gap:8px">${ABO.whatsapp ? `<button type="button" data-act="aboWhatsapp">💬 ${T("Envoyer par WhatsApp")}</button>` : ""}${ABO.email ? `<button type="button" data-act="aboMail">✉ ${T("Envoyer par e-mail")}</button>` : ""}</div><p class="muted" translate="no" style="margin-top:4px">${[ABO.email ? "✉ " + esc(ABO.email) : "", ABO.whatsapp ? "WhatsApp +" + esc(String(ABO.whatsapp).replace(/\D/g, "")) : ""].filter(Boolean).join(" · ")}</p>` : ""}`}
   ${contact ? `<p>${T("Fournisseur")} ${ABO.fournisseur ? `<b>${esc(ABO.fournisseur)}</b>` : ""} : ${contact}</p>` : ""}
   <h4>${ABO.paddle ? T("3. Code d'activation (si vous l'avez reçu autrement)") : T("4. Entrez le code d'activation")}</h4>
   <label><span>${T("Code d'activation")}</span><textarea name="code" rows="3" autocomplete="off" spellcheck="false" placeholder="SC1.…"></textarea></label>`, () => {
@@ -2706,10 +2706,11 @@ async function payerPaddle() {
     location.href = j.url;          // page de paiement Paddle ; retour ici avec ?paiement=<référence>
   } catch (e) { if (b) b.disabled = false; montrer(T("Pas de connexion au service de paiement. Vérifiez internet."), true); }
 }
-function whatsappAbo() {
+function whatsappAbo(parMail) {
   const F = formulesActuelles(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
   const tr = ($("#aboTrans")?.value || "").trim();
   const msg = `Bonjour, je souhaite activer / renouveler l'abonnement APSA Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
+  if (parMail || !ABO.whatsapp) { if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Abonnement APSA Clinique")}&body=${encodeURIComponent(msg)}`; return; }
   window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 function blocAbo() {
@@ -2719,7 +2720,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["commencerIci", "parcoursVoir", "parcoursMasquer", "patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "oubliLocal", "compteAPSA", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["commencerIci", "parcoursVoir", "parcoursMasquer", "patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "oubliLocal", "compteAPSA", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "demanderLogoMail", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboMail", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */

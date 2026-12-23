@@ -6882,6 +6882,7 @@
 "bn": "WhatsApp-এ পাঠান",
 "ur": "WhatsApp سے بھیجیں"
 },
+"Envoyer par e-mail": { "ar": "إرسال عبر البريد الإلكتروني", "pt": "Enviar por e-mail", "de": "Per E-Mail senden", "it": "Invia per e-mail", "ha": "Aika ta imel", "yo": "Fi ránṣẹ́ lórí ímeèlì", "ig": "Ziga site na email", "ff": "Neldu e iimeel", "tw": "Fa email soma", "ht": "Voye pa imèl", "ja": "メールで送る", "ko": "이메일로 보내기", "id": "Kirim lewat email", "vi": "Gửi qua email", "th": "ส่งทางอีเมล", "bn": "ই-মেইলে পাঠান", "ur": "ای میل سے بھیجیں" },
 "4. Entrez le code d'activation": {
 "ar": "4. أدخل رمز التفعيل",
 "pt": "4. Insira o código de ativação",
