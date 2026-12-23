@@ -41,4 +41,7 @@ Rien de plus à régler que pour l'accusé de réception : le secret `ADRESSE_RE
 
 ## Journaux
 
+Page de gestion (apsasante.com/gestion.html), rubrique **Accusés de réception** : les 100 derniers essais (adresse masquée), avec le résultat (envoyé, non envoyé, refusé) et la raison exacte (déjà un accusé dans les 24 h, erreur Cloudflare, réponse de Brevo…). Le bouton « Remettre le compteur à zéro » permet de refaire un essai tout de suite avec la même adresse.
+
+
 `observability` est activé dans `wrangler.jsonc` : Workers et Pages > apsasante > Observabilité (ou Logs) montre les lignes « accusé de réception envoyé », « accusé non envoyé : … » ou « accusé refusé par Cloudflare : … » avec la raison.
