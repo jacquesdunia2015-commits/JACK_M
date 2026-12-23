@@ -31,7 +31,7 @@ window.KIBO = {
   // Paiement Mobile Money à la main : le client envoie l'argent à un de ces numéros, puis la preuve à APSA sur WhatsApp,
   // et APSA lui envoie un code d'activation (créé dans /gestion.html). Laissez numero vide : la ligne n'est pas affichée.
   mobileMoney: [
-    { titre: 'Airtel Money', numero: '+243 999 870 833', nom: 'APSA' },
+    { titre: 'Airtel Money', numero: '', nom: 'APSA' },   // pas de numéro : Kibo est internationale (décision de Jacques, 22 déc. 2026)
     { titre: 'MTN Mobile Money', numero: '', nom: 'APSA' }   // numéro MTN à écrire ici
   ],
   // Ligne « autres moyens de paiement disponibles plus tard » (noms en texte, sans logos de marques) ; false = ne pas l'afficher.

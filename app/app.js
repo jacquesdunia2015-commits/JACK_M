@@ -753,16 +753,15 @@ function enteteGuide(l) {
   <div class="guideContacts">${lignes.join("")}</div>
   <div class="guideApp"><b class="notr">APSA Clinique</b><span>${esc(tg("Guide d'utilisation"))}</span></div></header>`;
 }
+/* Guide d'utilisation : proposé seulement en PDF à télécharger (non modifiable), jamais en Word ni en texte affiché dans l'application */
 function htmlGuide(dansDialogue) {
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr"), G = GS[l];
   if (!G) return "";
   return `<div class="guide" lang="${l}">${enteteGuide(l)}<h2>📘 ${esc(G.titre)}</h2>
   <div class="bar noprint guideLangues"><label>🌐 ${choixLangues("guideLangue", l, LANGUES_GUIDE.filter(([k]) => GS[k]))}</label></div>
-  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger ce guide"))} : ${esc((LANGUES[l] || ["Français"])[0])}</b>
-  <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button><button type="button" data-act="guideDl" data-id="docx">📄 Word</button>${dansDialogue ? "" : `<button type="button" data-act="imprimer">🖨 Imprimer</button>`}</div></div>
   <p class="sub notr">${esc(G.intro)}</p>
-  <nav class="card sommaire noprint notr"><b>${esc(T("Sommaire"))}</b><ol>${G.sections.map((x, i) => `<li><button type="button" class="lien" data-act="guideAller" data-id="${i}">${esc(x.t.replace(/^\d+\.\s*/, ""))}</button></li>`).join("")}</ol></nav>
-  <div class="notr">${G.sections.map((x, i) => `<section class="etape" id="guide-${i}"><h3 style="margin:4px 0 6px">${esc(x.t)}</h3><ol>${x.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol></section>`).join("")}</div></div>`;
+  <div class="card guideDl noprint"><b class="notr">⬇️ ${esc(T("Télécharger ce guide"))} : ${esc((LANGUES[l] || ["Français"])[0])}</b>
+  <div class="bar" style="margin:8px 0 0"><button type="button" class="pri" data-act="guideDl" data-id="pdf">📕 PDF</button></div></div></div>`;
 }
 VUES.guide = () => htmlGuide(false);
 function ouvrirGuide() {
@@ -777,7 +776,7 @@ const pubAccroche = () => `<p class="pubAccroche">${esc(T("Stock, caisse, factur
 const pubUtilite = () => `<div class="pubUtilite noprint"><b>${esc(T("À quoi sert APSA Clinique ?"))}</b><p>${esc(T("Elle aide votre pharmacie, clinique, hôpital, centre de santé ou laboratoire à ne jamais manquer de médicaments, à éviter les pertes, à suivre chaque franc, à facturer patients et assurances, et à rendre le rapport mensuel à temps."))}</p></div>`;
 const pubFonctions = () => `<div class="pubFonctions noprint"><b>${esc(T("Ce que fait APSA Clinique"))}</b><ul>${PUB_FONCTIONS.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div>`;
 /* Guide d'utilisation dès l'ouverture : grand bouton sur l'écran de connexion,
-   et fenêtre d'accueil (langue, guide, PDF, Word) tant qu'on n'a pas choisi « Lire le guide » ou « Commencer » */
+   et fenêtre d'accueil (langue, guide en PDF) tant qu'on n'a pas choisi « Lire le guide » ou « Commencer » */
 const CLE_ACCUEIL = "stockCliniqueRDC.accueilVu";
 /* « Commencer ici » : un grand bouton dès l'ouverture qui mène à la première action utile,
    puis, une fois connecté, une carte d'étapes sur le tableau de bord (chaque bouton ouvre le bon écran). */
@@ -821,7 +820,7 @@ function htmlAccueil() {
   <p>${esc(T("Le guide d'utilisation explique chaque écran pas à pas. Vous pourrez le rouvrir à tout moment avec le bouton 📘 en haut de l'écran."))}</p>
   <button type="button" class="btnCommencer" data-act="accueilCommencer">${esc(T("▶ Commencer ici"))}</button>
   <button type="button" class="grandGuide" data-act="accueilGuide">${esc(T("📘 Lire le guide d'utilisation"))}</button>
-  <div class="bar"><button type="button" data-act="guideDl" data-id="pdf">${esc(T("📕 Guide en PDF"))}</button><button type="button" data-act="guideDl" data-id="docx">${esc(T("📄 Guide en Word"))}</button></div></div>`;
+  <div class="bar"><button type="button" data-act="guideDl" data-id="pdf">${esc(T("📕 Guide en PDF"))}</button></div></div>`;
 }
 function accueilVu() { try { localStorage.setItem(CLE_ACCUEIL, "1"); } catch (e) { } }
 function ouvrirAccueil() {
@@ -829,21 +828,24 @@ function ouvrirAccueil() {
   pied(`<button type="submit" class="pri">${esc(T("Commencer"))}</button>`);
 }
 /* Fichiers du guide : intégrés dans le fichier unique (GUIDE_FICHIERS), sinon lus dans le dossier guide/ */
-const TYPES_GUIDE = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+const TYPES_GUIDE = { pdf: "application/pdf" };
 async function telechargerGuide(f) {
+  if (!TYPES_GUIDE[f]) f = "pdf"; /* le guide n'existe qu'en PDF */
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr");
-  let nom = `Guide-utilisation-APSA-Clinique-${l}.${f}`; const cle = `${l}.${f}`;
+  /* Édition internationale : guides sans numéro de téléphone (fichiers GUIDE-UTILISATION-intl-…) */
+  const ed = window.APSA_EDITION === "international" ? "intl-" : "";
+  let nom = `Guide-utilisation-APSA-Clinique-${l}.${f}`; const cle = `${ed}${l}.${f}`;
   try {
     let u;
     const GF = window.GUIDE_FICHIERS;
     /* Fichier unique sans ce PDF : l'ouvrir sur le site s'il y a internet, sinon donner le guide en français */
-    if (GF && !GF[cle] && navigator.onLine !== false && /^https:\/\//.test(ABO.site || "")) { window.open(`${ABO.site.replace(/\/+$/, "")}/app/guide/GUIDE-UTILISATION-${l}.${f}`, "_blank", "noopener"); return; }
-    const b64 = GF && (GF[cle] || GF["fr." + f]);
+    if (GF && !GF[cle] && navigator.onLine !== false && /^https:\/\//.test(ABO.site || "")) { window.open(`${ABO.site.replace(/\/+$/, "")}${ed ? "/international" : ""}/app/guide/GUIDE-UTILISATION-${ed}${l}.${f}`, "_blank", "noopener"); return; }
+    const b64 = GF && (GF[cle] || GF[`${ed}fr.${f}`]);
     if (GF && !GF[cle]) nom = nom.replace(`-${l}.`, "-fr.");
     if (b64) { const s = atob(b64); u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); }
-    else { let r = await fetch(`guide/GUIDE-UTILISATION-${l}.${f}`); if (!r.ok) r = await fetch(`guide/GUIDE-UTILISATION-fr.${f}`); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
+    else { let r = await fetch(`guide/GUIDE-UTILISATION-${ed}${l}.${f}`); if (!r.ok) r = await fetch(`guide/GUIDE-UTILISATION-${ed}fr.${f}`); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
     telecharger(nom, u, TYPES_GUIDE[f]);
-    toast(f === "pdf" ? "Guide téléchargé en PDF." : "Guide téléchargé en Word.");
+    toast("Guide téléchargé en PDF.");
   } catch (e) { toast("Le fichier du guide n'est pas disponible ici. Ouvrez l'application avec internet une fois, puis réessayez."); }
 }
 

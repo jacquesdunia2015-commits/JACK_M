@@ -1,5 +1,5 @@
 /* Guide simple de APSA Clinique, en 29 langues : pas à pas, phrases courtes, pour tous les utilisateurs.
-   Même contenu pour l'onglet « Guide » de l'application et pour les fichiers GUIDE-UTILISATION (Word, PDF).
+   Même contenu pour l'onglet « Guide » de l'application et pour les fichiers GUIDE-UTILISATION (PDF seulement).
    Les mots entre « » (ou “ ”) sont les boutons de l'application, dans la langue choisie. Relecture par des locuteurs natifs conseillée (les langues ajoutées depuis le kinyarwanda sont traduites par IA). */
 window.STOCK_GUIDE = {
  "fr": {
@@ -298,7 +298,7 @@ window.STOCK_GUIDE = {
     "t": "30. En cas de problème",
     "e": [
      "Mot de passe oublié : touchez « Mot de passe oublié ? ». Attention : le compte et les données de cet appareil sont effacés. Créez un nouveau compte, puis remettez vos données avec la sauvegarde.",
-     "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF ou en Word.",
+     "Ce guide est aussi dans l'onglet « Guide ». Vous pouvez le télécharger en PDF.",
      "Besoin d'aide ? Écrivez sur WhatsApp au +243 999 870 833."
     ]
    }
@@ -600,7 +600,7 @@ window.STOCK_GUIDE = {
     "t": "30. If there is a problem",
     "e": [
      "Forgot your password: tap “Forgot password?”. Careful: the account and the data on this device are erased. Create a new account, then put your data back with the backup.",
-     "This guide is also in the “Guide” tab. You can download it as PDF or Word.",
+     "This guide is also in the “Guide” tab. You can download it as PDF.",
      "Need help? Write on WhatsApp to +243 999 870 833."
     ]
    }
@@ -902,7 +902,7 @@ window.STOCK_GUIDE = {
     "t": "30. Ukipata tatizo",
     "e": [
      "Umesahau nenosiri: gusa « Umesahau nenosiri? ». Tahadhari: akaunti na data za kifaa hiki zinafutwa. Unda akaunti mpya, kisha rudisha data zako kwa nakala ya akiba.",
-     "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF au Word.",
+     "Mwongozo huu uko pia kwenye kichupo « Mwongozo ». Unaweza kuupakua kama PDF.",
      "Unahitaji msaada? Andika kwa WhatsApp kwa +243 999 870 833."
     ]
    }
@@ -1204,7 +1204,7 @@ window.STOCK_GUIDE = {
     "t": "30. Soki likambo moko ezali",
     "e": [
      "Obosani mot de passe: fina « Obosani liloba ya sekele ? ». Keba: compte mpe ba données ya appareil oyo ekolimwa. Salá compte ya sika, sima zongisa ba données na yo na sauvegarde.",
-     "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF to na Word.",
+     "Guide oyo ezali mpe na « Guide ». Okoki kokitisa yango na PDF.",
      "Osengeli lisalisi? Koma na WhatsApp na +243 999 870 833."
     ]
    }
@@ -1506,7 +1506,7 @@ window.STOCK_GUIDE = {
     "t": "30. Biampa kudi lutatu",
     "e": [
      "Nuvua bapue mot de passe: lengayi pa « Mot de passe mupue ? ». Tangilayi: compte ne ma données a appareil eu adi ajimijibua. Fundayi compte mupiamupia, pashishe pingajayi ma données enu ne sauvegarde.",
-     "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF anyi mu Word.",
+     "Mukanda eu udi kabidi mu « Mukanda wa dilonga ». Nudi mua kuupulula mu PDF.",
      "Nudi ne dijinga dia diambuluisha? Fundayi ku WhatsApp ku +243 999 870 833."
     ]
    }
@@ -1808,7 +1808,7 @@ window.STOCK_GUIDE = {
     "t": "30. Kana mpasi mosi kele",
     "e": [
      "Nge me vila mot de passe: simba « Nge me zimbakana mot de passe ? ». Keba: compte mpi ba données ya appareil yai ke vila. Sala compte ya mpa, na nima vutula ba données na nge ti sauvegarde.",
-     "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF to na Word.",
+     "Mukanda yai kele mpi na « Guide ». Nge lenda kukulumusa yo na PDF.",
      "Nge ke zola lusadisu? Sonika na WhatsApp na +243 999 870 833."
     ]
    }
@@ -2110,7 +2110,7 @@ window.STOCK_GUIDE = {
     "t": "30. Si hay un problema",
     "e": [
      "Contraseña olvidada: toque « ¿Olvidó la contraseña? ». Atención: se borran la cuenta y los datos de este aparato. Cree una cuenta nueva y recupere sus datos con la copia de seguridad.",
-     "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF o en Word.",
+     "Esta guía también está en la pestaña « Guía ». Puede descargarla en PDF.",
      "¿Necesita ayuda? Escriba por WhatsApp al +243 999 870 833."
     ]
    }
@@ -2412,7 +2412,7 @@ window.STOCK_GUIDE = {
     "t": "30. कोई समस्या हो तो",
     "e": [
      "पासवर्ड भूल गए: “पासवर्ड भूल गए?” दबाएँ। ध्यान दें: इस उपकरण का खाता और डेटा मिट जाता है। नया खाता बनाएँ, फिर बैकअप से अपना डेटा वापस लाएँ।",
-     "यह गाइड “गाइड” टैब में भी है। आप इसे PDF या Word में डाउनलोड कर सकते हैं।",
+     "यह गाइड “गाइड” टैब में भी है। आप इसे PDF में डाउनलोड कर सकते हैं।",
      "मदद चाहिए? WhatsApp पर +243 999 870 833 को लिखें।"
     ]
    }
@@ -2714,7 +2714,7 @@ window.STOCK_GUIDE = {
     "t": "30. 遇到问题时",
     "e": [
      "忘记密码：点“忘记密码？”。注意：这台设备上的账户和数据都会被删除。请新建账户，再用备份恢复数据。",
-     "本指南也在“指南”标签里。可以下载 PDF 或 Word 版。",
+     "本指南也在“指南”标签里。可以下载 PDF 版。",
      "需要帮助？用 WhatsApp 联系 +243 999 870 833。"
     ]
    }
@@ -3016,7 +3016,7 @@ window.STOCK_GUIDE = {
     "t": "30. Ni gɛlɛya dɔ bɛ yen",
     "e": [
      "I ɲinɛna gundo daɲɛ kɔ: « I ɲinna gundo daɲɛ kɔ wa ? » digi. I janto: nin minɛn compte ni a ka données bɛ jɔsi. Compte kura dilan, o kɔ i ka données segin ni sauvegarde ye.",
-     "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF walima Word la.",
+     "Nin ɲɛfɔli bɛ « Ɲɛfɔli » kɔnɔ fana. I bɛ se k'a jigin PDF la.",
      "I mago bɛ dɛmɛ na? Sɛbɛn WhatsApp fɛ +243 999 870 833 ma."
     ]
    }
@@ -3318,7 +3318,7 @@ window.STOCK_GUIDE = {
     "t": "30. Su am jafe-jafe",
     "e": [
      "Fàtte nga sa baatu jàll: bësal « Fàtte nga baatu jàll bi ? ». Moytul: compte bi ak données yu appareil bii dañuy far. Sosal compte bu bees, ba noppi delloo say données ak sauvegarde bi.",
-     "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF walla ci Word.",
+     "Guide bii nekk na itam ci « Guide ». Mën nga ko yebbi ci PDF.",
      "Soxla nga ndimbal? Bindal ci WhatsApp ci +243 999 870 833."
     ]
    }
@@ -3620,7 +3620,7 @@ window.STOCK_GUIDE = {
     "t": "30. Iyo hari ikibazo",
     "e": [
      "Wibagiwe ijambo ry'ibanga: kanda « Wibagiwe ijambo ry'ibanga? ». Witondere: konti n'amakuru biri kuri iki gikoresho birasibwa. Fungura konti nshya, hanyuma usubizeho amakuru yawe ukoresheje kopi.",
-     "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF cyangwa Word.",
+     "Iyi mfashanyigisho iri no mu gice « Imfashanyigisho ». Ushobora kuyikuramo muri PDF.",
      "Ukeneye ubufasha? Andika kuri WhatsApp kuri +243 999 870 833."
     ]
    }
@@ -3922,7 +3922,7 @@ window.STOCK_GUIDE = {
     "t": "30. عند حدوث مشكلة",
     "e": [
      "نسيت كلمة المرور: المس « نسيت كلمة المرور؟ ». انتبه: يُمسح الحساب وبيانات هذا الجهاز. أنشئ حسابًا جديدًا، ثم أرجع بياناتك بالنسخة الاحتياطية.",
-     "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF أو Word.",
+     "هذا الدليل موجود أيضًا في التبويب « الدليل ». يمكنك تنزيله بصيغة PDF.",
      "تحتاج مساعدة؟ اكتب على WhatsApp إلى الرقم +243 999 870 833."
     ]
    }
@@ -4224,7 +4224,7 @@ window.STOCK_GUIDE = {
     "t": "30. Em caso de problema",
     "e": [
      "Esqueceu a senha: toque em « Esqueceu a senha? ». Atenção: a conta e os dados deste aparelho são apagados. Crie uma nova conta e depois recupere seus dados com a cópia de segurança.",
-     "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF ou em Word.",
+     "Este guia também está na aba « Guia ». Você pode baixá-lo em PDF.",
      "Precisa de ajuda? Escreva pelo WhatsApp para o +243 999 870 833."
     ]
    }
@@ -4526,7 +4526,7 @@ window.STOCK_GUIDE = {
     "t": "30. Bei Problemen",
     "e": [
      "Passwort vergessen: Tippen Sie auf „Passwort vergessen?“. Achtung: Das Konto und die Daten auf diesem Gerät werden gelöscht. Legen Sie ein neues Konto an und holen Sie Ihre Daten dann mit der Sicherung zurück.",
-     "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF oder Word herunterladen.",
+     "Diese Anleitung finden Sie auch im Reiter „Anleitung“. Sie können sie als PDF herunterladen.",
      "Brauchen Sie Hilfe? Schreiben Sie per WhatsApp an +243 999 870 833."
     ]
    }
@@ -4828,7 +4828,7 @@ window.STOCK_GUIDE = {
     "t": "30. In caso di problemi",
     "e": [
      "Password dimenticata: toccate « Password dimenticata? ». Attenzione: l'account e i dati di questo dispositivo vengono cancellati. Create un nuovo account, poi rimettete i vostri dati con il backup.",
-     "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF o in Word.",
+     "Questa guida si trova anche nella scheda « Guida ». Potete scaricarla in PDF.",
      "Avete bisogno di aiuto? Scrivete su WhatsApp al +243 999 870 833."
     ]
    }
@@ -5130,7 +5130,7 @@ window.STOCK_GUIDE = {
     "t": "30. Idan akwai matsala",
     "e": [
      "Kun manta kalmar sirri: taɓa “Kun manta kalmar sirri?”. Hattara: za a goge asusu da bayanan wannan na'ura. Ƙirƙiri sabon asusu, sannan ku maido da bayananku da kwafin ajiya.",
-     "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF ko Word.",
+     "Wannan jagora yana kuma a shafin “Jagora”. Kuna iya sauke shi a PDF.",
      "Kuna buƙatar taimako? Rubuta a WhatsApp zuwa +243 999 870 833."
     ]
    }
@@ -5432,7 +5432,7 @@ window.STOCK_GUIDE = {
     "t": "30. Tí ìṣòro bá wà",
     "e": [
      "Ẹ gbàgbé ọ̀rọ̀ aṣínà: ẹ fọwọ́ kan “Ẹ gbàgbé ọ̀rọ̀ aṣínà?”. Ẹ ṣọ́ra: a ó pa àkáǹtì àti dátà ẹ̀rọ yìí rẹ́. Ẹ ṣẹ̀dá àkáǹtì tuntun, lẹ́yìn náà ẹ dá dátà yín padà pẹ̀lú ẹ̀dà ìpamọ́.",
-     "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF tàbí Word.",
+     "Ìtọ́sọ́nà yìí tún wà nínú “Ìtọ́sọ́nà”. Ẹ lè ṣe ìgbàsílẹ̀ rẹ̀ ní PDF.",
      "Ẹ nílò ìrànlọ́wọ́? Ẹ kọ̀wé sí WhatsApp ní +243 999 870 833."
     ]
    }
@@ -5734,7 +5734,7 @@ window.STOCK_GUIDE = {
     "t": "30. Ọ bụrụ na nsogbu dị",
     "e": [
      "Chefuru okwuntughe: pịa “Chefuru okwuntughe?”. Lezie anya: a ga-ehichapụ akaụntụ na data dị na ngwa a. Mepụta akaụntụ ọhụrụ, wee jiri nchekwa weghachi data gị.",
-     "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF ma ọ bụ Word.",
+     "Ntuziaka a dịkwa na taabụ “Ntuziaka”. Ị nwere ike ibudata ya na PDF.",
      "Ị chọrọ enyemaka? Dee na WhatsApp na +243 999 870 833."
     ]
    }
@@ -6036,7 +6036,7 @@ window.STOCK_GUIDE = {
     "t": "30. So caɗeele ngoodii",
     "e": [
      "A yejjitii finnde : ñoƴƴu « A yejjitii finnde ? ». Reen : konte e keɓe ngol kaɓirgol ina momtee. Tafu konte kesol, refti ruttin keɓe maa e danndugol.",
-     "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF walla e Word.",
+     "Ngal gaydal ina woni kadi e tabbere « Gaydal ». A waawii aawtude ngal e PDF.",
      "Aɗa sokli ballal ? Winndu e WhatsApp e +243 999 870 833."
     ]
    }
@@ -6338,7 +6338,7 @@ window.STOCK_GUIDE = {
     "t": "30. Sɛ ɔhaw bi ba a",
     "e": [
      "Wo werɛ afiri password: mia “Wo werɛ afiri password?”. Hwɛ yie: wɔbɛpopa akawnt no ne nsɛm a ɛwɔ saa afidie yi so. Yɛ akawnt foforɔ, na fa backup no san fa wo nsɛm bra.",
-     "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF anaa Word mu.",
+     "Akwankyerɛ yi nso wɔ “Akwankyerɛ” mu. Wobɛtumi atwe no wɔ PDF mu.",
      "Ɛhia wo mmoa? Kyerɛw kɔ +243 999 870 833 so wɔ WhatsApp."
     ]
    }
@@ -6640,7 +6640,7 @@ window.STOCK_GUIDE = {
     "t": "30. Si gen pwoblèm",
     "e": [
      "Ou bliye modpas la: touche « Ou bliye modpas la? ». Atansyon: kont lan ak done ki sou aparèy sa a ap efase. Kreye yon nouvo kont, epi remete done ou yo ak sovgad la.",
-     "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF oswa an Word.",
+     "Gid sa a nan onglè « Gid » la tou. Ou ka telechaje l an PDF.",
      "Ou bezwen èd? Ekri sou WhatsApp nan +243 999 870 833."
     ]
    }
@@ -6942,7 +6942,7 @@ window.STOCK_GUIDE = {
     "t": "30. 困ったときは",
     "e": [
      "パスワードを忘れたとき：「パスワードを忘れましたか？」をタッチします。注意：この端末のアカウントとデータは消去されます。新しいアカウントを作り、バックアップでデータを戻してください。",
-     "このガイドは「ガイド」のタブにもあります。PDF または Word でダウンロードできます。",
+     "このガイドは「ガイド」のタブにもあります。PDF でダウンロードできます。",
      "お困りですか？ WhatsApp で +243 999 870 833 に連絡してください。"
     ]
    }
@@ -7244,7 +7244,7 @@ window.STOCK_GUIDE = {
     "t": "30. 문제가 생겼을 때",
     "e": [
      "비밀번호를 잊었을 때: “비밀번호를 잊으셨나요?”을(를) 누르세요. 주의: 이 기기의 계정과 데이터가 지워집니다. 새 계정을 만든 다음 백업으로 데이터를 되돌리세요.",
-     "이 안내서는 “안내서” 탭에도 있습니다. PDF나 Word로 내려받을 수 있습니다.",
+     "이 안내서는 “안내서” 탭에도 있습니다. PDF로 내려받을 수 있습니다.",
      "도움이 필요하세요? WhatsApp으로 +243 999 870 833에 메시지를 보내세요."
     ]
    }
@@ -7546,7 +7546,7 @@ window.STOCK_GUIDE = {
     "t": "30. Jika ada masalah",
     "e": [
      "Lupa kata sandi: sentuh “Lupa kata sandi?”. Perhatian: akun dan data di perangkat ini akan dihapus. Buat akun baru, lalu kembalikan data Anda dengan cadangan.",
-     "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF atau Word.",
+     "Panduan ini juga ada di tab “Panduan”. Anda bisa mengunduhnya dalam PDF.",
      "Butuh bantuan? Tulis pesan WhatsApp ke +243 999 870 833."
     ]
    }
@@ -7848,7 +7848,7 @@ window.STOCK_GUIDE = {
     "t": "30. Khi gặp sự cố",
     "e": [
      "Quên mật khẩu: chạm “Quên mật khẩu?”. Chú ý: tài khoản và dữ liệu trên thiết bị này sẽ bị xóa. Tạo tài khoản mới, rồi lấy lại dữ liệu bằng bản sao lưu.",
-     "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF hoặc Word.",
+     "Hướng dẫn này cũng có trong thẻ “Hướng dẫn”. Bạn có thể tải xuống dạng PDF.",
      "Cần giúp đỡ? Nhắn WhatsApp đến số +243 999 870 833."
     ]
    }
@@ -8150,7 +8150,7 @@ window.STOCK_GUIDE = {
     "t": "30. เมื่อมีปัญหา",
     "e": [
      "ลืมรหัสผ่าน: แตะ “ลืมรหัสผ่าน?” ระวัง: บัญชีและข้อมูลในเครื่องนี้จะถูกลบ ให้สร้างบัญชีใหม่ แล้วนำข้อมูลกลับมาด้วยข้อมูลสำรอง",
-     "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF หรือ Word ได้",
+     "คู่มือนี้อยู่ในแท็บ “คู่มือ” ด้วย คุณดาวน์โหลดเป็น PDF ได้",
      "ต้องการความช่วยเหลือ? ส่งข้อความทาง WhatsApp ไปที่ +243 999 870 833"
     ]
    }
@@ -8452,7 +8452,7 @@ window.STOCK_GUIDE = {
     "t": "30. সমস্যা হলে",
     "e": [
      "পাসওয়ার্ড ভুলে গেছেন: “পাসওয়ার্ড ভুলে গেছেন?” চাপুন। সাবধান: এই ডিভাইসের অ্যাকাউন্ট ও ডেটা মুছে যাবে। একটি নতুন অ্যাকাউন্ট তৈরি করুন, তারপর ব্যাকআপ দিয়ে আপনার ডেটা ফিরিয়ে আনুন।",
-     "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF বা Word-এ ডাউনলোড করতে পারেন।",
+     "এই গাইডটি “গাইড” ট্যাবেও আছে। এটি PDF-এ ডাউনলোড করতে পারেন।",
      "সাহায্য দরকার? WhatsApp-এ +243 999 870 833 নম্বরে লিখুন।"
     ]
    }
@@ -8754,7 +8754,7 @@ window.STOCK_GUIDE = {
     "t": "30. مسئلہ ہو تو",
     "e": [
      "پاس ورڈ بھول گئے: « پاس ورڈ بھول گئے؟ » دبائیں۔ توجہ: اس ڈیوائس کا اکاؤنٹ اور ڈیٹا مٹ جاتے ہیں۔ نیا اکاؤنٹ بنائیں، پھر بیک اپ سے اپنا ڈیٹا واپس لائیں۔",
-     "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF یا Word میں ڈاؤن لوڈ کر سکتے ہیں۔",
+     "یہ گائیڈ « گائیڈ » ٹیب میں بھی ہے۔ آپ اسے PDF میں ڈاؤن لوڈ کر سکتے ہیں۔",
      "مدد چاہیے؟ WhatsApp پر +243 999 870 833 پر لکھیں۔"
     ]
    }
