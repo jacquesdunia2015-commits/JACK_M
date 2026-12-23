@@ -294,14 +294,28 @@
       if (sup && Object.keys(sup).length) { var m = {}, h; for (h in sup) m[h] = sup[h]; for (h in d) m[h] = d[h]; d = m; }
       DICO = d; langue = l;
       H.lang = l === "nl" ? "nl-BE" : l; H.dir = l === "ar" ? "rtl" : "ltr";
+      adresse(l, garder);
       traduire();
       majUI();
       try { W.dispatchEvent(new CustomEvent("apsa:langue", { detail: { langue: l } })); } catch (e) { }
     }).catch(function () { if (l !== "fr") return choisir("fr", false); });
   }
 
+  /* L'adresse de la page suit la langue : ?lang=xx dans la barre d'adresse (si l'utilisateur change de langue) et dans le lien canonique. */
+  function adresse(l, garder) {
+    try {
+      var u = new URL(location.href), avant = u.searchParams.get("lang");
+      if (l === "fr") u.searchParams.delete("lang"); else u.searchParams.set("lang", l);
+      if (garder && avant !== u.searchParams.get("lang") && history.replaceState) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+      var c = D.querySelector('link[rel="canonical"]');
+      if (c && (garder || avant)) c.href = u.origin.replace("//apsasante.com", "//www.apsasante.com") + u.pathname + u.search;
+    } catch (e) { }
+  }
+
   /* Langue au premier passage : celle choisie avant, sinon celle du navigateur, sinon le français. */
+  function paramLangue() { try { var p = new URLSearchParams(location.search).get("lang"); return p && INFO[p] ? p : null; } catch (e) { return null; } }
   function detecter() {
+    var pl = paramLangue(); if (pl) return [pl, true];     /* adresse propre à chaque langue : …/?lang=en (pour Google et les liens partagés) */
     var l = null; try { l = localStorage.getItem(CLE); } catch (e) { }
     if (l && INFO[l]) return [l, true];
     var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"]);

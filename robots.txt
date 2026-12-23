@@ -1,0 +1,14 @@
+# Robots des moteurs de recherche (Google, Bing…) : tout le site public peut être exploré.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app/api/
+Disallow: /kibo/api/
+Disallow: /qualicode/api/
+Disallow: /apsa/
+Disallow: /gestion
+Disallow: /compte/
+Disallow: /payer/
+Disallow: /tests-comptes/
+
+Sitemap: https://www.apsasante.com/sitemap.xml
