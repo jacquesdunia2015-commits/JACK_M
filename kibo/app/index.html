@@ -1731,7 +1731,7 @@ $('aRestore').onclick=async()=>{if(store){await store.restorePurchases();$('aMsg
    Le paiement passe par le programme de paiement du site APSA (KIBO.api dans config.js).
    Une fois le paiement confirmé, ce programme renvoie un code signé par APSA : Kibo le vérifie
    avec la clé publique (KIBO.clePublique) et s'active tout seul, même sans internet ensuite.
-   Le même code peut être envoyé à la main par APSA (WhatsApp) et collé dans « J'ai un code d'activation ». */
+   Le même code peut être envoyé à la main par APSA (par e-mail pour Kibo international) et collé dans « J'ai un code d'activation ». */
 const KC=window.KIBO||{};
 const API=String(KC.api||'');
 const FORM=Array.isArray(KC.formules)&&KC.formules.length?KC.formules:[{nom:'1 mois',prix:2.99}];
@@ -1765,7 +1765,9 @@ $('cGo').onclick=async()=>{
   try{const fin=await activer(v);$('cMsg').textContent=T('Abonnement activé jusqu\'au {d}. Merci !',{d:dfmt(new Date(fin))});$('cIn').value=''}
   catch(e){$('cMsg').textContent=String(e&&e.message||e)}
 };
-function sansPaiement(){$('payOn').hidden=true;if(MM().length){$('payW').hidden=true;pMsg('')}else pMsg(T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."))}
+/* Kibo international (sans numéro WhatsApp) : le code d'activation s'obtient par e-mail */
+const PAS_EN_LIGNE={fr:"Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA à contact@apsasante.com pour recevoir un code.",en:"Online payment is not open yet. Email APSA at contact@apsasante.com to receive a code.",rw:"Kwishyura kuri interineti ntibiratangira. Andikira APSA kuri contact@apsasante.com ubone kode.",sw:"Malipo mtandaoni bado hayajafunguliwa. Mwandikie APSA kwa contact@apsasante.com upate msimbo.",ln:"Kofuta na internet ebandi naino te. Komelá APSA na contact@apsasante.com mpo ozwa code.",es:"El pago en línea aún no está abierto. Escriba a APSA a contact@apsasante.com para recibir un código.",pt:"O pagamento online ainda não está aberto. Escreva à APSA para contact@apsasante.com para receber um código.",ar:"الدفع عبر الإنترنت غير متاح بعد. راسل APSA على contact@apsasante.com لتحصل على رمز."};
+function sansPaiement(){$('payOn').hidden=true;if(MM().length){$('payW').hidden=true;pMsg('')}else pMsg(String((KC.apsa&&KC.apsa.whatsapp)||'').replace(/\D/g,'')?T("Le paiement en ligne n'est pas encore ouvert. Écrivez à APSA sur WhatsApp pour recevoir un code."):(PAS_EN_LIGNE[LANG]||PAS_EN_LIGNE.en))}
 /* Paiement Mobile Money à la main : numéros réglés dans config.js (KIBO.mobileMoney). Un numéro vide n'est pas affiché. */
 const MM=()=>(Array.isArray(KC.mobileMoney)?KC.mobileMoney:[]).filter(m=>m&&String(m.numero||'').replace(/\D/g,'').length>=8);
 function rMM(){
