@@ -23,7 +23,7 @@ async function page(p) {
     beforeParse(w) {
       w.fetch = async (u) => {
         const a = new URL(u, url);
-        if (/\/i18n\/[\w-]+\.json$/.test(a.pathname)) return { ok: true, status: 200, json: async () => ({ t: DICO }) };
+        if (/\/i18n\/[\w-]+\.json$/.test(a.pathname) && !/modeles\.json$/.test(a.pathname)) return { ok: true, status: 200, json: async () => ({ t: DICO }) };
         const f = a.origin === "https://apsasante.com" ? path.join(RACINE, decodeURIComponent(a.pathname)) : null;
         if (f && fs.existsSync(f) && fs.statSync(f).isFile()) { const b = fs.readFileSync(f); return { ok: true, status: 200, headers: { get: () => "application/json" }, json: async () => JSON.parse(b), text: async () => String(b), blob: async () => b }; }
         return { ok: false, status: 404, headers: { get: () => "" }, json: async () => ({}), text: async () => "" };
