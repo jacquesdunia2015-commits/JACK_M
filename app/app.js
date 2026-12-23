@@ -832,16 +832,18 @@ const TYPES_GUIDE = { pdf: "application/pdf" };
 async function telechargerGuide(f) {
   if (!TYPES_GUIDE[f]) f = "pdf"; /* le guide n'existe qu'en PDF */
   const GS = window.STOCK_GUIDE || {}, l = GS[filtres.guideL] ? filtres.guideL : (GS[LANGUE] ? LANGUE : "fr");
-  let nom = `Guide-utilisation-APSA-Clinique-${l}.${f}`; const cle = `${l}.${f}`;
+  /* Édition internationale : guides sans numéro de téléphone (fichiers GUIDE-UTILISATION-intl-…) */
+  const ed = window.APSA_EDITION === "international" ? "intl-" : "";
+  let nom = `Guide-utilisation-APSA-Clinique-${l}.${f}`; const cle = `${ed}${l}.${f}`;
   try {
     let u;
     const GF = window.GUIDE_FICHIERS;
     /* Fichier unique sans ce PDF : l'ouvrir sur le site s'il y a internet, sinon donner le guide en français */
-    if (GF && !GF[cle] && navigator.onLine !== false && /^https:\/\//.test(ABO.site || "")) { window.open(`${ABO.site.replace(/\/+$/, "")}/app/guide/GUIDE-UTILISATION-${l}.${f}`, "_blank", "noopener"); return; }
-    const b64 = GF && (GF[cle] || GF["fr." + f]);
+    if (GF && !GF[cle] && navigator.onLine !== false && /^https:\/\//.test(ABO.site || "")) { window.open(`${ABO.site.replace(/\/+$/, "")}${ed ? "/international" : ""}/app/guide/GUIDE-UTILISATION-${ed}${l}.${f}`, "_blank", "noopener"); return; }
+    const b64 = GF && (GF[cle] || GF[`${ed}fr.${f}`]);
     if (GF && !GF[cle]) nom = nom.replace(`-${l}.`, "-fr.");
     if (b64) { const s = atob(b64); u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); }
-    else { let r = await fetch(`guide/GUIDE-UTILISATION-${l}.${f}`); if (!r.ok) r = await fetch(`guide/GUIDE-UTILISATION-fr.${f}`); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
+    else { let r = await fetch(`guide/GUIDE-UTILISATION-${ed}${l}.${f}`); if (!r.ok) r = await fetch(`guide/GUIDE-UTILISATION-${ed}fr.${f}`); if (!r.ok) throw new Error(r.status); u = new Uint8Array(await r.arrayBuffer()); }
     telecharger(nom, u, TYPES_GUIDE[f]);
     toast("Guide téléchargé en PDF.");
   } catch (e) { toast("Le fichier du guide n'est pas disponible ici. Ouvrez l'application avec internet une fois, puis réessayez."); }

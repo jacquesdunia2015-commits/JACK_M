@@ -1,12 +1,24 @@
 // Fabrique un guide par langue à partir de ../guide.js, ../langues-plus.js et ../abonnement.js :
-//   node guide/fabriquer-guide.js   → guide/GUIDE-UTILISATION-<langue>.html
+//   node guide/fabriquer-guide.js                    → guide/GUIDE-UTILISATION-<langue>.html (édition RDC : numéro +243)
+//   EDITION=international node guide/fabriquer-guide.js → guide/GUIDE-UTILISATION-intl-<langue>.html (aucun numéro de téléphone)
 // puis, pour chaque langue : soffice --headless --convert-to pdf guide/GUIDE-UTILISATION-<langue>.html
 // et enfin : python3 outils-guides/verrouiller-pdf.py app/guide/*.pdf (PDF non modifiable).
 // Le guide n'est proposé aux utilisateurs qu'en PDF : ne pas fabriquer de Word (.docx) ni de texte (.md) dans ce dossier, qui est public.
 // (polices nécessaires : Liberation Sans, Noto Sans Devanagari, Noto Sans CJK SC). Les .html sont ensuite supprimés.
 const fs = require("fs"), path = require("path");
-global.window = {};
+const INTL = process.env.EDITION === "international";
+global.window = INTL ? { APSA_EDITION: "international" } : {};
 for (const f of ["langues.js", "langues-ln.js", "guide.js", "langues-plus.js", "langues-monde.js", "abonnement.js"]) require(path.join(__dirname, "..", f));
+// Édition internationale : remplacer le paiement Airtel Money et l'aide WhatsApp (aucun numéro de téléphone)
+if (INTL) {
+  const I = require("./guide-international.js");
+  for (const [k, g] of Object.entries(window.STOCK_GUIDE)) {
+    const pay = g.sections[28], aide = g.sections[29];
+    if (!I.payer[k] || !I.active[k] || !I.aide[k] || !/243/.test(pay.e[4]) || !/243/.test(aide.e[2])) throw new Error("guide international : texte à vérifier pour " + k);
+    g.sections[28] = Object.assign({}, pay, { e: [...pay.e.slice(0, 4), I.payer[k], I.active[k], ...pay.e.slice(8)] });
+    g.sections[29] = Object.assign({}, aide, { e: aide.e.map((e, j) => j === 2 ? I.aide[k] : e) });
+  }
+}
 const G = window.STOCK_GUIDE, ABO = window.STOCK_ABONNEMENT, D = window.STOCK_TRADUCTIONS;
 const LANGUES = [["fr", "Français"], ["en", "English"], ["sw", "Kiswahili"], ["ln", "Lingála"], ["lua", "Tshiluba"], ["kg", "Kikongo"], ["es", "Español"], ["hi", "हिन्दी"], ["zh", "中文"], ["bm", "Bamanankan"], ["wo", "Wolof"], ["rw", "Kinyarwanda"],
   ["ar", "العربية"], ["pt", "Português"], ["de", "Deutsch"], ["it", "Italiano"], ["ha", "Hausa"], ["yo", "Yorùbá"], ["ig", "Igbo"], ["ff", "Pulaar"], ["tw", "Twi"], ["ht", "Kreyòl ayisyen"],
@@ -21,8 +33,11 @@ const esc = s => sansEmoji(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;
 const NOM = "APSA Clinique";
 // En-tête de chaque guide : logo officiel APSA, puis coordonnées de l'association (abonnement.js), puis nom de l'application
 const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "logo-apsa-complet.png")).toString("base64");
-const SITES = [ABO.site, ABO.siteProchain].filter(Boolean).map(u => u.replace(/^https:\/\//, ""));
-const contacts = l => [ABO.telephone && `${tr("Téléphone et WhatsApp", l)} : ${ABO.telephone}`, SITES.length && `${tr("Site web", l)} : ${SITES.join(" · ")}`, ABO.email && `${tr("E-mail", l)} : ${ABO.email}`].filter(Boolean);
+const SITES = [ABO.site, ABO.siteProchain].filter(Boolean).map(u => u.replace(/^https:\/\/(www\.)?/, "www."));
+// Ordre des contacts : téléphone (édition RDC seulement), e-mail, puis le site juste sous l'e-mail
+const contacts = l => [ABO.telephone && `${tr("Téléphone et WhatsApp", l)} : ${ABO.telephone}`, ABO.email && `${tr("E-mail", l)} : ${ABO.email}`, SITES.length && `${tr("Site web", l)} : ${SITES.join(" · ")}`].filter(Boolean);
+// Ligne « Application créée par APSA … » : sans numéro ni adresse sur l'édition internationale
+const credit = k => INTL ? String(L[k][7]).split(" · ")[0] : L[k][7];
 const tr = (fr, l) => l === "fr" ? fr : (D[fr] && D[fr][l]) || fr;
 // Libellés du tableau des prix (relecture par des locuteurs natifs conseillée)
 const L = {
@@ -67,12 +82,12 @@ table{border-collapse:collapse;width:100%;margin:6pt 0 4pt}th,td{border:1px soli
 <p class="logo" align="center"><img src="${LOGO}" width="250" height="96" alt="APSA"></p>
 <p class="contacts" align="center">${contacts(k).map(esc).join("<br>")}</p>
 <h1 class="cl">${esc(NOM)}<br><span class="sous">${esc(tr("Guide d'utilisation", k))}</span></h1><div class="bande"></div>
-<h1>${esc(g.titre)} (${esc(n)})</h1><p class="credit">${esc(L[k][7])}</p><p>${esc(g.intro)}</p>
+<h1>${esc(g.titre)} (${esc(n)})</h1><p class="credit">${esc(credit(k))}</p><p>${esc(g.intro)}</p>
 <h2>${esc(SOMMAIRE[k] || "Sommaire")}</h2><div class="som">${g.sections.map(s => `<p>${esc(s.t)}</p>`).join("")}</div>
 ${tableau(k)}
 ${g.sections.map(s => `<h2>${esc(s.t)}</h2><ol>${s.e.map(e => `<li>${esc(e)}</li>`).join("")}</ol>`).join("")}
 </body></html>`;
-  fs.writeFileSync(path.join(__dirname, `GUIDE-UTILISATION-${k}.html`), html);
+  fs.writeFileSync(path.join(__dirname, `GUIDE-UTILISATION-${INTL ? "intl-" : ""}${k}.html`), html);
   md += `\n---\n\n<a id="${k}"></a>\n## ${g.titre} (${n})\n\n${contacts(k).join(" · ")}\n\n${L[k][7]}\n\n${g.intro}\n\n### ${SOMMAIRE[k] || "Sommaire"}\n\n${g.sections.map(s => `- ${s.t}`).join("\n")}\n${tableau(k, true)}` + g.sections.map(s => `\n### ${s.t}\n\n${s.e.map((e, j) => `${j + 1}. ${e}`).join("\n")}\n`).join("");
 }
 console.log("ok", LANGUES.length);

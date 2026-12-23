@@ -16,3 +16,7 @@ comptes/LISEZ-MOI.md
 tests-comptes
 outils-guides
 kibo/guide-sources
+app/guide/libelles
+app/guide/fabriquer-guide.js
+app/guide/*.html
+app/guide/guide-international.js
