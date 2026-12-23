@@ -407,6 +407,7 @@ const L = {
 "N° de transaction (SMS de paiement)": ["Transaction number (payment SMS)", "Nimero y'igikorwa (SMS y'ubwishyu)", "Namba ya muamala (SMS ya malipo)"],
 "Envoyer par WhatsApp": ["Send by WhatsApp", "Ohereza kuri WhatsApp", "Tuma kwa WhatsApp"],
 "Envoyer par e-mail": ["Send by e-mail", "Ohereza kuri imeyili", "Tuma kwa barua pepe"],
+"Envoi en cours…": ["Sending…", "Kohereza…", "Inatuma…"],
 "Message envoyé à l'APSA (contact@apsasante.com).": ["Message sent to APSA (contact@apsasante.com).", "Ubutumwa bwoherejwe kuri APSA (contact@apsasante.com).", "Ujumbe umetumwa kwa APSA (contact@apsasante.com)."],
 "Téléphone ou e-mail": ["Phone or e-mail", "Telefone cyangwa imeyili", "Simu au barua pepe"],
 "Votre nom": ["Your name", "Izina ryawe", "Jina lako"],

@@ -515,10 +515,13 @@ async function envoyerAPSA(objet, texte) {
   if (!contact) { contact = (prompt(T("Téléphone ou e-mail")) || "").trim(); if (!contact) return; }
   m.contactNom = m.contactNom || nom; m.contactTel = m.contactTel || contact; sauver();
   if (!/^https?:$/.test(location.protocol) || navigator.onLine === false) { location.href = mt; return; }
+  if (envoyerAPSA.occupe) return;
+  envoyerAPSA.occupe = true; toast("Envoi en cours…");
   try {
     const r = await fetch("api/demande", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: crypto.randomUUID(), type: "message", objet, nom, telephone: /@/.test(contact) ? "" : contact, courriel: /@/.test(contact) ? contact : "", texte: texte + "\n\n— " + nom + " (" + contact + ")" + (m.clinique ? ", " + m.clinique : "") }) });
     if (r.ok) { toast("Message envoyé à l'APSA (contact@apsasante.com)."); return; }
   } catch (e) { /* pas de réponse : messagerie */ }
+  finally { envoyerAPSA.occupe = false; }
   location.href = mt;
 }
 function demanderLogo(parMail) {
