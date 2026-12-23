@@ -491,7 +491,8 @@ function avisLienNonEnvoye(env, caisse, c) {                                    
 }
 async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
   const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
-  if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
+  if (!env.JETON_ADMIN) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré dans Cloudflare (secret JETON_ADMIN)." }, 503);
+  if (env.JETON_ADMIN.length < 24) return rep({ erreur: "Le mot de passe administrateur enregistré dans Cloudflare (secret JETON_ADMIN) est trop court : il faut au moins 24 caractères. Remplacez-le dans Cloudflare par un mot de passe plus long." }, 503);
   if (await caisse.bloque(ip)) return rep({ erreur: "Trop d’essais. Attendez dix minutes." }, 429);
   if (memeTexte(env.JETON_ADMIN, j)) return null;
   await caisse.trop(ip, 0, 10); return rep({ erreur: "Mot de passe refusé." }, 401);
