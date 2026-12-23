@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="APSA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Mon compte APSA</title>
+<link rel="icon" href="/icone-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7f5;color:#1b2430}
+main{max-width:600px;margin:0 auto;padding:18px 14px 48px}
+.entete{text-align:center}
+.logo{display:block;margin:0 auto 6px;width:240px;max-width:72%;height:auto}
+.contacts{font-size:13px;color:#4b5a55;margin:0 0 14px;line-height:1.6}
+.contacts a{color:#0b5d3a}
+.commencer{display:block;width:100%;margin:0 0 14px;padding:14px 18px;border:0;border-radius:12px;background:#f59a23;color:#12305a;font:800 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.onglets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.onglets button{flex:1 1 auto;padding:10px 12px;border:1px solid #c8d6cf;border-radius:10px;background:#fff;color:#0b5d3a;font:600 15px system-ui,sans-serif;cursor:pointer}
+.onglets button[aria-selected=true]{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+.carte{background:#fff;border:1px solid #d8e2dd;border-top:6px solid #0b7a4b;border-radius:14px;padding:18px 16px}
+h1{font-size:1.3rem;margin:0 0 6px;color:#0b5d3a}
+p{margin:0 0 10px}
+form{display:grid;gap:10px}
+label{font-weight:600;font-size:15px}
+input,select{font:16px system-ui,sans-serif;padding:10px 11px;border:1px solid #b9c8c1;border-radius:9px;background:#fff;color:#1b2430;width:100%}
+input:focus,select:focus{outline:3px solid #9fd3b8;border-color:#0b7a4b}
+button.pri,button.sec{padding:12px 18px;border-radius:10px;border:1px solid #0b7a4b;background:#0b7a4b;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+button.sec{background:#fff;color:#0b7a4b}
+button:disabled{opacity:.6;cursor:wait}
+.lien{background:none;border:0;padding:4px 0;color:#0b5d3a;text-decoration:underline;font:15px system-ui,sans-serif;cursor:pointer;justify-self:start}
+.err{background:#fdecea;color:#8a1c12;border-radius:9px;padding:9px 11px;margin:0}
+.ok{background:#e6f4ec;color:#0b5d3a;border-radius:9px;padding:9px 11px;margin:0}
+.muted{font-size:13px;color:#5b6a64}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 14px}
+dt{color:#5b6a64}dd{margin:0;font-weight:600;word-break:break-word}
+.boutons{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+</style>
+<script src="/i18n/i18n.js"></script>
+<script src="/comptes/compte-apsa.js"></script>
+</head>
+<body>
+<main>
+  <div class="entete">
+    <a href="https://apsasante.com/" aria-label="Site de l'APSA, apsasante.com"><img class="logo" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="240" height="93"></a>
+    <p class="contacts">APSA, Actions pour la Promotion de la Santé en Afrique<br><a href="mailto:contact@apsasante.com">contact@apsasante.com</a><br><a href="https://www.apsasante.com/">www.apsasante.com</a></p>
+  </div>
+  <button type="button" class="commencer" id="commencer">▶ Commencer ici</button>
+  <div class="onglets" role="tablist" id="onglets">
+    <button type="button" role="tab" data-v="connexion">Se connecter</button>
+    <button type="button" role="tab" data-v="inscription">Créer un compte</button>
+  </div>
+
+  <section class="carte" data-vue="connexion">
+    <h1>Se connecter</h1>
+    <p class="muted">Un seul compte pour le site de l’APSA et ses applications (APSA Clinique, Kibo).</p>
+    <form id="fConnexion" novalidate>
+      <label>E-mail ou numéro de téléphone <input name="identifiant" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. nom@exemple.com ou +243 999 870 833"></label>
+      <label>Mot de passe <input name="mdp" type="password" required autocomplete="current-password"></label>
+      <p class="ok" role="status" hidden></p>
+      <p class="err" role="alert" hidden></p>
+      <button class="pri" type="submit">Se connecter</button>
+      <button class="lien" type="button" data-aller="oubli">Mot de passe oublié ?</button>
+      <button class="lien" type="button" data-aller="inscription">Pas encore de compte ? Créer un compte</button>
+    </form>
+  </section>
+
+  <section class="carte" data-vue="inscription" hidden>
+    <h1>Créer un compte</h1>
+    <p class="muted">Les champs marqués * sont obligatoires. Votre mot de passe reste secret : personne ne peut le lire, pas même l’APSA.</p>
+    <form id="fInscription" novalidate>
+      <div id="champsInscription"></div>
+      <p class="err" role="alert" hidden></p>
+      <button class="pri" type="submit">Créer mon compte</button>
+      <button class="lien" type="button" data-aller="connexion">J’ai déjà un compte : me connecter</button>
+    </form>
+  </section>
+
+  <section class="carte" data-vue="oubli" hidden>
+    <h1>Mot de passe oublié ?</h1>
+    <p>Écrivez l’adresse e-mail de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe. Le lien marche une seule fois, pendant une heure.</p>
+    <p class="muted">Compte sans e-mail ? Écrivez à <a href="mailto:contact@apsasante.com">contact@apsasante.com</a> avec votre nom et votre numéro : l’APSA vous donnera un mot de passe provisoire, que vous changerez à la première connexion.</p>
+    <form id="fOubli" novalidate>
+      <label>Adresse e-mail <input name="identifiant" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false"></label>
+      <p class="err" role="alert" hidden></p>
+      <p class="ok" role="status" hidden></p>
+      <button class="pri" type="submit">Recevoir le lien</button>
+      <button class="lien" type="button" data-aller="connexion">Retour à la connexion</button>
+    </form>
+  </section>
+
+  <section class="carte" data-vue="reinit" hidden>
+    <h1>Choisir un nouveau mot de passe</h1>
+    <form id="fReinit" novalidate>
+      <label>Nouveau mot de passe <input name="mdp" type="password" required autocomplete="new-password" minlength="8"></label>
+      <label>Confirmer le mot de passe <input name="mdp2" type="password" required autocomplete="new-password" minlength="8"></label>
+      <p class="muted">Au moins 8 caractères, dont au moins un chiffre.</p>
+      <p class="err" role="alert" hidden></p>
+      <button class="pri" type="submit">Enregistrer le mot de passe</button>
+    </form>
+  </section>
+
+  <section class="carte" data-vue="changer" hidden>
+    <h1>Changez votre mot de passe</h1>
+    <p id="changerIntro">Vous vous êtes connecté avec un mot de passe provisoire. Choisissez maintenant votre propre mot de passe.</p>
+    <form id="fChanger" novalidate>
+      <label id="lAncien">Mot de passe actuel <input name="ancien" type="password" autocomplete="current-password"></label>
+      <label>Nouveau mot de passe <input name="mdp" type="password" required autocomplete="new-password" minlength="8"></label>
+      <label>Confirmer le mot de passe <input name="mdp2" type="password" required autocomplete="new-password" minlength="8"></label>
+      <p class="muted">Au moins 8 caractères, dont au moins un chiffre.</p>
+      <p class="err" role="alert" hidden></p>
+      <button class="pri" type="submit">Enregistrer le mot de passe</button>
+      <button class="lien" type="button" id="annulerChanger" hidden>Annuler</button>
+    </form>
+  </section>
+
+  <section class="carte" data-vue="moi" hidden>
+    <h1>Mon compte</h1>
+    <p class="ok" id="bienvenue" role="status" hidden></p>
+    <dl id="infos"></dl>
+    <div class="boutons">
+      <a class="pri" href="/#applications" style="text-decoration:none;display:inline-block;padding:12px 18px;border-radius:10px;background:#0b7a4b;color:#fff;font-weight:700">Voir les applications</a>
+      <button class="sec" type="button" id="btnChanger">Changer le mot de passe</button>
+      <button class="sec" type="button" id="btnDeconnexion">Se déconnecter</button>
+    </div>
+    <p class="muted" style="margin-top:12px">Pour changer votre nom, votre numéro ou votre e-mail, ou pour supprimer votre compte, écrivez à <a href="mailto:contact@apsasante.com">contact@apsasante.com</a>.</p>
+  </section>
+</main>
+<script>
+/* Page « Mon compte » du site de l'APSA : connexion, inscription, mot de passe oublié (lien reçu par e-mail).
+   Le service est dans comptes/comptes.js ; les calculs du mot de passe dans comptes/compte-apsa.js. */
+(function () {
+  "use strict";
+  var C = window.CompteAPSA, CLE = "apsa.site.session", ID = "apsa.site.identifiant";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var jeton = (function () { try { return localStorage.getItem(CLE) || ""; } catch (e) { return ""; } })();
+  var identifiant = (function () { try { return localStorage.getItem(ID) || ""; } catch (e) { return ""; } })();
+  var reinit = (/[#&]reinit=([A-Za-z0-9_-]{43})/.exec(location.hash) || [])[1] || "";
+  var mdpActuel = "";   // gardé en mémoire le temps de changer un mot de passe provisoire, jamais enregistré
+  if (reinit) try { history.replaceState(null, "", location.pathname); } catch (e) { }
+
+  var st = document.createElement("style"); st.textContent = C.style; document.head.appendChild(st);
+  $("#champsInscription").innerHTML = C.champs({ indicatif: "243" });
+  var t0 = Date.now();
+
+  function garder(j, id) { jeton = j || ""; try { if (j) localStorage.setItem(CLE, j); else localStorage.removeItem(CLE); if (id) localStorage.setItem(ID, id); } catch (e) { } if (id) identifiant = id; }
+  function vue(v) {
+    document.querySelectorAll("[data-vue]").forEach(function (s) { s.hidden = s.dataset.vue !== v; });
+    document.querySelectorAll("#onglets button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.v === v)); });
+    $("#onglets").hidden = v === "moi" || v === "changer" || v === "reinit";
+    $("#commencer").hidden = v === "moi" || v === "changer" || v === "reinit";
+    document.querySelectorAll("[data-vue] .err, [data-vue] .ok").forEach(function (e) { if (e.id !== "bienvenue") e.hidden = true; });
+  }
+  function erreur(form, m) { var e = $(".err", form); e.textContent = m; e.hidden = !m; if (m) e.scrollIntoView({ block: "nearest" }); }
+  function occupe(form, oui) { form.querySelectorAll("button").forEach(function (b) { b.disabled = oui; }); }
+  function afficherMoi(c, msg) {
+    var lignes = [["Prénom", c.prenom], ["Nom", c.nom], ["Téléphone", c.telephone], ["E-mail", c.courriel || "—"]];
+    $("#infos").innerHTML = lignes.map(function (l) { return "<dt>" + l[0] + "</dt><dd class=\"notr\"></dd>"; }).join("");
+    var dd = $("#infos").querySelectorAll("dd"); lignes.forEach(function (l, i) { dd[i].textContent = l[1]; });
+    $("#bienvenue").textContent = msg || ""; $("#bienvenue").hidden = !msg;
+    vue("moi");
+  }
+  function chargerMoi(msg) {
+    return C.appel("moi", null, { jeton: jeton }).then(function (j) {
+      if (j.changer) { ouvrirChanger(true); return; }
+      afficherMoi(j.compte, msg);
+    }, function (e) { if (e.statut === 401) garder(""); vue("connexion"); if (e.statut !== 401) erreur($("#fConnexion"), e.message); });
+  }
+  function ouvrirChanger(force) {
+    $("#changerIntro").hidden = !force; $("#annulerChanger").hidden = force; $("#lAncien").hidden = force && !!mdpActuel;
+    $("#fChanger").reset(); vue("changer");
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-v],[data-aller]"); if (!b) return;
+    vue(b.dataset.v || b.dataset.aller);
+  });
+  $("#commencer").onclick = function () { vue("inscription"); var i = $("#fInscription input[name=prenom]"); i.focus(); i.scrollIntoView({ block: "center", behavior: "smooth" }); };
+
+  $("#fConnexion").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var f = ev.target, id = f.elements.identifiant.value.trim(), m = f.elements.mdp.value;
+    if (!id || !m) return erreur(f, "Indiquez votre e-mail ou votre numéro, puis votre mot de passe.");
+    erreur(f, ""); occupe(f, true);
+    C.connecter(id, m, "site", { session: true }).then(function (j) {
+      garder(j.jeton, id); f.reset();
+      if (j.changer) { mdpActuel = m; ouvrirChanger(true); return; }
+      afficherMoi(j.compte, "Bon retour, " + j.compte.prenom + " !");
+    }, function (e) { erreur(f, e.message); f.elements.mdp.value = ""; }).then(function () { occupe(f, false); });
+  });
+
+  $("#fInscription").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var f = ev.target, d = C.lireChamps(f), e = C.valider(d);
+    if (e) return erreur(f, e);
+    if (Date.now() - t0 < 3000) return erreur(f, "Vérifiez le formulaire, puis envoyez-le de nouveau.");
+    erreur(f, ""); occupe(f, true);
+    C.preparer(d, "site").then(function (x) { x.site = d.site; x.t0 = t0; x.session = true; return C.appel("inscription", x); }).then(function (j) {
+      garder(j.jeton, j.compte.courriel || j.compte.telephone); f.reset();
+      afficherMoi(j.compte, "Bienvenue, " + j.compte.prenom + " ! Votre compte APSA est créé.");
+    }, function (e) { erreur(f, e.message); }).then(function () { occupe(f, false); });
+  });
+
+  $("#fOubli").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var f = ev.target, id = f.elements.identifiant.value.trim();
+    if (!C.COURRIEL.test(id)) return erreur(f, "Cette adresse e-mail n’est pas valide.");
+    erreur(f, ""); occupe(f, true);
+    C.oublie(id).then(function (j) { var o = $(".ok", f); o.textContent = j.message; o.hidden = false; }, function (e) { erreur(f, e.message); }).then(function () { occupe(f, false); });
+  });
+
+  $("#fReinit").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var f = ev.target, m = f.elements.mdp.value, e = C.mdpOk(m);
+    if (e) return erreur(f, e); if (m !== f.elements.mdp2.value) return erreur(f, "Les deux mots de passe ne sont pas identiques.");
+    erreur(f, ""); occupe(f, true);
+    C.reinitialiser(reinit, m).then(function (j) {
+      reinit = ""; garder("", j.identifiant); f.reset(); vue("connexion");
+      $("#fConnexion").elements.identifiant.value = j.identifiant || "";
+      var o = $("#fConnexion .ok"); o.textContent = "Mot de passe enregistré. Connectez-vous avec votre nouveau mot de passe, ici ou dans votre application."; o.hidden = false;
+    }, function (e) { erreur(f, e.message); }).then(function () { occupe(f, false); });
+  });
+
+  $("#fChanger").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var f = ev.target, ancien = mdpActuel || f.elements.ancien.value, m = f.elements.mdp.value, e = C.mdpOk(m);
+    if (!ancien) return erreur(f, "Indiquez votre mot de passe actuel.");
+    if (e) return erreur(f, e); if (m !== f.elements.mdp2.value) return erreur(f, "Les deux mots de passe ne sont pas identiques.");
+    erreur(f, ""); occupe(f, true);
+    C.changerMdp(identifiant, ancien, m).then(function () {
+      mdpActuel = ""; f.reset();
+      return C.connecter(identifiant, m, "site", { session: true }).then(function (j) { garder(j.jeton); afficherMoi(j.compte, "Mot de passe changé."); });
+    }, function (e) { erreur(f, e.message); }).then(function () { occupe(f, false); });
+  });
+  $("#annulerChanger").onclick = function () { chargerMoi(); };
+  $("#btnChanger").onclick = function () { ouvrirChanger(false); };
+  $("#btnDeconnexion").onclick = function () {
+    var j = jeton; garder(""); vue("connexion");
+    if (j) C.appel("deconnexion", {}, { jeton: j }).catch(function () { });
+  };
+
+  if (reinit) vue("reinit");
+  else if (jeton) chargerMoi();
+  else vue(/inscription/.test(location.hash) ? "inscription" : "connexion");
+})();
+</script>
+</body>
+</html>

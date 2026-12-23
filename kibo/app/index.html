@@ -23,6 +23,8 @@
 <script src="i18n.js"></script>
 <script src="qr-apsa.js" data-app="kibo" defer></script>
 <script src="commencer.js" defer></script>
+<script src="compte-kibo.js"></script>
+<script src="compte-apsa.js"></script>
 <style>
 /* VOICE work: a money tool for a household, calm and exact
    IDEA the family account ledger (carnet de comptes), ruled lines, totals in the margin
@@ -729,6 +731,7 @@ header.brandbar{padding-bottom:12px}.brandbar .brand{margin:0}
 <p class="lk-guide" style="display:flex;flex-wrap:wrap;gap:8px"><a class="gbtn" id="guideLk" href="guide.html">📘 <span>Guide d'utilisation</span></a><button type="button" class="gbtn" id="instLk" hidden style="background:#ffcd00;color:#0a3161;border:0">⬇ <span>Installer en un clic</span></button><button type="button" class="gbtn alt" id="shareLk"><svg class="shIc" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.8-3.4a3 3 0 0 0 0-1.6l6.8-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.3 11.2a3 3 0 1 0 0 3.6l6.8 3.4A3 3 0 1 0 18 16z"/></svg> <span>Partager</span></button></p><p class="note" id="instLkT" hidden></p>
 <h2 id="lkH"></h2><p class="note" id="lkP"></p>
 <label class="wl" id="lkUL">Nom d'utilisateur <input id="lkU" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
+<div id="lkAPSA" hidden></div>
 <label class="wl" id="lkOL">Mot de passe actuel <input id="lkO" type="password" autocomplete="current-password"></label>
 <label class="wl" id="lkRL">Code de secours <input id="lkR" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
 <label class="wl" id="lkWL"><span id="lkWT">Mot de passe</span> <input id="lkW" type="password" autocomplete="current-password"><small class="lk-hint" id="lkHint"><i data-r="n"></i><i data-r="d"></i><i data-r="s"></i></small></label>
@@ -874,7 +877,19 @@ async function unwrapK(o,secret,it){return crypto.subtle.unwrapKey('raw',ub(o.w)
 async function encS(obj){const iv=rnd(12);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},DK,te.encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
 async function decS(o){return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},DK,ub(o.ct))))}
 const saveAccs=()=>{try{localStorage.setItem(ACK,JSON.stringify(ACCS))}catch(e){}};
-const findAcc=u=>ACCS.list.find(a=>a.user.trim().toLowerCase()===String(u).trim().toLowerCase());
+const findAcc=u=>ACCS.list.find(a=>a.user.trim().toLowerCase()===String(u).trim().toLowerCase())||ACCS.list.find(a=>memeId(a,u));
+/* Compte APSA (comptes/compte-apsa.js) : à la création du compte Kibo, la personne crée aussi son compte APSA (même mot de passe),
+   qui lui sert sur apsasante.com et dans les autres applications. L'inscription arrive à l'APSA ; sans internet, elle attend sur l'appareil.
+   La connexion à Kibo accepte aussi l'e-mail ou le numéro de téléphone. Les données de Kibo restent chiffrées avec le mot de passe :
+   en cas d'oubli, c'est toujours le code de secours qui les rouvre. */
+const CPT=window.CompteAPSA||null;
+if(CPT){CPT.T=t=>T(t);const st=document.createElement('style');st.textContent=CPT.style+'#lkAPSA .cpt-champs label{font-weight:600}#lkAPSA input,#lkAPSA select{font:inherit;padding:10px;border:1px solid #b9c3cf;border-radius:10px;width:100%}#lkAPSA .cpt-tel select{width:auto}#lkAPSA{margin:6px 0}';document.head.appendChild(st)}
+function memeId(a,u){const s=String(u||'').trim().toLowerCase();if(!a||!s)return false;if(a.courriel&&a.courriel===s)return true;const t=String(a.telephone||'').replace(/\D/g,'');if(!t||/[a-z@]/i.test(s))return false;const d=s.replace(/\D/g,'').replace(/^00/,''),n=d.replace(/^0+/,'');return t===d||(n.length>=6&&t.endsWith(n)&&t.length-n.length<=4)}
+function apsaChamps(){const z=$('lkAPSA');if(!CPT||!z)return;if(!z.dataset.ok){z.innerHTML='<p class="note">'+esc(T('Votre compte APSA (le même pour le site apsasante.com et les applications de l’APSA) :'))+'</p>'+CPT.champs({mdp:false,indicatif:''});z.dataset.ok='1'}}
+async function apsaInscrire(d,mdp,a){if(!CPT)return;let x;try{x=await CPT.preparer({...d,mdp},'kibo')}catch(e){return}
+  const etat=v=>{a.apsa=v;saveAccs()};
+  try{await CPT.appel('inscription',x);etat('oui')}catch(e){if(e.horsLigne||e.statut>=500||e.statut===429){CPT.mettreEnAttente(x);etat('attente')}
+    else if(e.existe){try{await CPT.connecter(x.courriel||CPT.telephoneComplet(d.indicatif,d.telephone),mdp,'kibo');etat('oui')}catch(e2){etat('non');toast(e.message)}}else{etat('non');toast(e.message)}}}
 const rcNorm=c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');
 const newRC=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...rnd(16)].map(x=>A[x%32]).join('').match(/.{4}/g).join('-')};
 function persist(){if(ACC&&DK){const id=ACC.id,snap=JSON.parse(JSON.stringify(S));encQ=encQ.then(async()=>{const o=await encS(snap);if(ACC&&ACC.id===id)localStorage.setItem(DPRE+id,JSON.stringify(o))}).catch(()=>{})}else if(!ACCS.list.length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
@@ -1566,8 +1581,9 @@ const LKF=['lkUL','lkOL','lkRL','lkWL','lkCL'];
 function openLk(m,o={}){LKM=m;LKO=o;const D=$('lock');$('lkE').textContent='';['lkU','lkO','lkR','lkW','lkC'].forEach(k=>$(k).value='');$('lkS').checked=false;['lkO','lkW','lkC'].forEach(k=>$(k).type='password');
   const show={login:['lkUL','lkWL'],create:['lkUL','lkWL','lkCL'],forgot:['lkUL','lkRL','lkWL','lkCL'],change:['lkOL','lkWL','lkCL'],del:['lkOL']}[m];
   LKF.forEach(k=>$(k).hidden=!show.includes(k));
+  if(CPT){apsaChamps();$('lkAPSA').hidden=m!=='create'}
   $('lkH').textContent=T({login:'Connexion',create:o.intro?'Protégez votre budget':'Créer un nouveau compte',forgot:'Mot de passe oublié ?',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
-  $('lkP').textContent=m==='create'?T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil."):m==='del'?T('Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.'):'';
+  $('lkP').textContent=m==='create'?T("Créez un compte avec un nom d'utilisateur et un mot de passe : il faudra les saisir pour ouvrir Kibo. Vos données sont chiffrées sur cet appareil."):m==='forgot'&&CPT?T("Le code de secours rouvre les données de cet appareil. Pour votre compte APSA sur le site, utilisez « Mot de passe oublié » sur apsasante.com/compte/."):m==='del'?T('Supprimer ce compte et toutes ses données de cet appareil ? Tapez votre mot de passe pour confirmer.'):'';
   $('lkWT').textContent=T(m==='login'?'Mot de passe':m==='create'?'Mot de passe':'Nouveau mot de passe');
   $('lkW').autocomplete=m==='login'?'current-password':'new-password';$('lkHint').hidden=m==='login'||m==='del';pwHint();
   $('lkGo').textContent=T({login:'Se connecter',create:'Créer le compte',forgot:'Changer le mot de passe',change:'Changer le mot de passe',del:'Supprimer ce compte'}[m]);
@@ -1605,8 +1621,10 @@ $('lkF').onsubmit=async e=>{e.preventDefault();if(!CRY)return;const E=$('lkE'),G
     if(!dk){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}DK=dk;$('lock').close();await enter(a);toast(T('Bon retour, {u} !',{u:a.user}))}
   else if(LKM==='create'){const u=$('lkU').value.trim();if(u.length<3||u.length>30){E.textContent=T("Le nom d'utilisateur doit contenir de 3 à 30 caractères.");return}
     if(findAcc(u)){E.textContent=T("Ce nom d'utilisateur existe déjà sur cet appareil.");return}const er=pwOk();if(er){E.textContent=er;return}
+    const dA=CPT?CPT.lireChamps($('lkF')):null;if(dA){const eA=CPT.valider(dA,{sansMdp:true});if(eA){E.textContent=T(eA);return}}
     const migrate=!ACC&&!ACCS.list.length,dk=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),rc=newRC();
     const a={id:uid(),user:u,it:IT,p:await wrapK(dk,$('lkW').value,IT),r:await wrapK(dk,rcNorm(rc),IT),created:Date.now()};
+    if(dA){Object.assign(a,{prenom:dA.prenom,nom:dA.nom,courriel:dA.courriel.toLowerCase(),telephone:CPT.telephoneComplet(dA.indicatif,dA.telephone),apsa:'attente'});apsaInscrire(dA,$('lkW').value,a)}
     ACCS.list.push(a);ACCS.last=a.id;saveAccs();$('lock').close();DK=dk;ACC=a;
     if(!migrate)S=sample(curFor(LANG));persist();await encQ;if(migrate){try{localStorage.removeItem(KEY)}catch(x){}}
     renderAll();updAcc();await showCode(rc);await sayHi(u);toast(T('Compte créé. Vos données sont protégées.'));cloudInit()}
@@ -1615,7 +1633,8 @@ $('lkF').onsubmit=async e=>{e.preventDefault();if(!CRY)return;const E=$('lkE'),G
     a.p=await wrapK(dk,$('lkW').value,a.it);saveAccs();DK=dk;$('lock').close();await enter(a);toast(T('Mot de passe modifié.'))}
   else if(LKM==='change'){let ok=false;try{await unwrapK(ACC.p,$('lkO').value,ACC.it);ok=true}catch(x){}
     if(!ok){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}const er=pwOk();if(er){E.textContent=er;return}
-    ACC.p=await wrapK(DK,$('lkW').value,ACC.it);saveAccs();$('lock').close();toast(T('Mot de passe modifié.'))}
+    ACC.p=await wrapK(DK,$('lkW').value,ACC.it);saveAccs();$('lock').close();toast(T('Mot de passe modifié.'));
+    if(CPT&&ACC.telephone&&ACC.apsa==='oui')CPT.changerMdp(ACC.courriel||ACC.telephone,$('lkO').value,$('lkW').value).catch(()=>{})}
   else if(LKM==='del'){let ok=false;try{await unwrapK(ACC.p,$('lkO').value,ACC.it);ok=true}catch(x){}
     if(!ok){E.textContent=T("Nom d'utilisateur ou mot de passe incorrect.");return}
     try{localStorage.removeItem(DPRE+ACC.id)}catch(x){}ACCS.list=ACCS.list.filter(x=>x.id!==ACC.id);if(ACCS.last===ACC.id)ACCS.last='';saveAccs();location.reload()}
