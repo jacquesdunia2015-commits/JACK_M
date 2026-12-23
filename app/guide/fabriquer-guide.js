@@ -1,6 +1,8 @@
 // Fabrique un guide par langue à partir de ../guide.js, ../langues-plus.js et ../abonnement.js :
-//   node guide/fabriquer-guide.js   → guide/GUIDE-UTILISATION-<langue>.html et GUIDE-UTILISATION.md
-// puis, pour chaque langue : soffice --headless --convert-to pdf|docx guide/GUIDE-UTILISATION-<langue>.html
+//   node guide/fabriquer-guide.js   → guide/GUIDE-UTILISATION-<langue>.html
+// puis, pour chaque langue : soffice --headless --convert-to pdf guide/GUIDE-UTILISATION-<langue>.html
+// et enfin : python3 outils-guides/verrouiller-pdf.py app/guide/*.pdf (PDF non modifiable).
+// Le guide n'est proposé aux utilisateurs qu'en PDF : ne pas fabriquer de Word (.docx) ni de texte (.md) dans ce dossier, qui est public.
 // (polices nécessaires : Liberation Sans, Noto Sans Devanagari, Noto Sans CJK SC). Les .html sont ensuite supprimés.
 const fs = require("fs"), path = require("path");
 global.window = {};
@@ -73,5 +75,4 @@ ${g.sections.map(s => `<h2>${esc(s.t)}</h2><ol>${s.e.map(e => `<li>${esc(e)}</li
   fs.writeFileSync(path.join(__dirname, `GUIDE-UTILISATION-${k}.html`), html);
   md += `\n---\n\n<a id="${k}"></a>\n## ${g.titre} (${n})\n\n${contacts(k).join(" · ")}\n\n${L[k][7]}\n\n${g.intro}\n\n### ${SOMMAIRE[k] || "Sommaire"}\n\n${g.sections.map(s => `- ${s.t}`).join("\n")}\n${tableau(k, true)}` + g.sections.map(s => `\n### ${s.t}\n\n${s.e.map((e, j) => `${j + 1}. ${e}`).join("\n")}\n`).join("");
 }
-fs.writeFileSync(path.join(__dirname, "GUIDE-UTILISATION.md"), md);
 console.log("ok", LANGUES.length);
