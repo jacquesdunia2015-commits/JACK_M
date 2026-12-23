@@ -20,7 +20,7 @@
  * Le registre (classe Accuses) ne garde qu'une empreinte SHA-256 de chaque adresse, pas l'adresse elle-même. */
 import { DurableObject } from "cloudflare:workers";
 import { EmailMessage } from "cloudflare:email";
-import { envoyerAuClient, COURRIEL_COMPTE } from "../comptes/comptes.js";   // envoi par Brevo aux adresses non vérifiées
+import { COURRIEL_COMPTE } from "../comptes/comptes.js";
 
 export const DOMAINE = "apsasante.com";
 export const ADRESSE_CONTACT = "contact@" + DOMAINE;
@@ -32,7 +32,16 @@ export class Accuses extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.sql = ctx.storage.sql;
     this.sql.exec("CREATE TABLE IF NOT EXISTS envois(empreinte TEXT PRIMARY KEY, t INTEGER)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS journal(t INTEGER, voie TEXT, adresse TEXT, resultat TEXT, detail TEXT)");
   }
+  /* Journal des 100 derniers essais (adresse masquée), lisible dans la page de gestion. */
+  noter(voie, adresse, resultat, detail = "") {
+    this.sql.exec("INSERT INTO journal VALUES(?,?,?,?,?)", Date.now(), voie, masquer(adresse), String(resultat).slice(0, 40), String(detail).slice(0, 300));
+    this.sql.exec("DELETE FROM journal WHERE rowid NOT IN (SELECT rowid FROM journal ORDER BY t DESC LIMIT 100)");
+  }
+  journal() { return this.sql.exec("SELECT t, voie, adresse, resultat, detail FROM journal ORDER BY t DESC LIMIT 100").toArray(); }
+  /* Efface le compteur « un accusé par adresse et par 24 heures » (pour refaire un essai tout de suite). */
+  remettreAZero() { this.sql.exec("DELETE FROM envois"); }
   /* Réserve l'envoi d'un accusé pour cette empreinte. Renvoie "ok", "deja" (moins de 24 h) ou "plafond". */
   reserver(empreinte, maintenant = Date.now()) {
     this.sql.exec("DELETE FROM envois WHERE t < ?", maintenant - DELAI_MEME_EXPEDITEUR);
@@ -45,6 +54,11 @@ export class Accuses extends DurableObject {
   }
   /* Rend la place si l'envoi a échoué (DMARC refusé, etc.), pour ne pas bloquer cet expéditeur 24 heures. */
   liberer(empreinte) { this.sql.exec("DELETE FROM envois WHERE empreinte=?", empreinte); }
+}
+
+export function masquer(adresse) {
+  const a = String(adresse || "").trim().toLowerCase(), i = a.lastIndexOf("@");
+  return i > 0 ? a[0] + "***" + a.slice(i) : (a ? "***" : "");
 }
 
 /* ---------- Faut-il répondre ? ---------- */
@@ -177,22 +191,25 @@ export async function courrielEntrant(message, env) {
   for (const d of destinations) await message.forward(d);
 
   /* 2. Accusé de réception. Une erreur ici n'empêche jamais la réception du message. */
+  let registre = null;
+  const noter = async (resultat, detail = "") => { console.log("accusé e-mail :", resultat, detail); try { await registre?.noter("e-mail", message.from, resultat, detail); } catch { /* rien */ } };
+  try { registre = env.ACCUSES.get(env.ACCUSES.idFromName("contact")); } catch (e) { console.error("registre des accusés indisponible :", e.message); }
   const raison = raisonDeNePasRepondre(message.from, message.to, message.headers);
-  if (raison) { console.log("accusé non envoyé :", raison); return; }
-  let registre, cle;
+  if (raison) { await noter("non envoyé", raison); return; }
+  if (!registre) return;
+  let cle;
   try {
-    registre = env.ACCUSES.get(env.ACCUSES.idFromName("contact"));
     cle = await empreinte(message.from);
     const r = await registre.reserver(cle);
-    if (r !== "ok") { console.log("accusé non envoyé :", r === "deja" ? "déjà envoyé à cet expéditeur dans les 24 h" : "plafond horaire atteint"); return; }
+    if (r !== "ok") { await noter("non envoyé", r === "deja" ? "déjà un accusé à cette adresse dans les 24 h" : "plafond horaire atteint"); return; }
   } catch (e) { console.error("registre des accusés indisponible, pas d'accusé :", e.message); return; }
   try {
     const brut = construireAccuse({ expediteur: message.from, messageId: message.headers.get("message-id"), sujet: message.headers.get("subject") });
     await message.reply(new EmailMessage(ADRESSE_CONTACT, message.from, brut));
-    console.log("accusé de réception envoyé");
+    await noter("envoyé");
   } catch (e) {
-    console.error("accusé refusé par Cloudflare :", e.code || "", e.message);
     try { await registre.liberer(cle); } catch { /* rien */ }
+    await noter("refusé par Cloudflare", [e.code, e.message].filter(Boolean).join(" : "));
   }
 }
 
@@ -201,18 +218,36 @@ export const SUJET_ACCUSE = "Accusé de réception APSA / Acknowledgement of rec
 
 /* Envoie l'accusé à la personne qui a rempli un formulaire. Ne lève jamais d'erreur ; renvoie la raison (pour les essais). */
 export async function accuserFormulaire(env, adresse) {
+  const a = String(adresse || "").trim();
+  let registre = null;
+  const noter = async (resultat, detail = "") => { console.log("accusé formulaire :", resultat, detail); try { await registre?.noter("formulaire", a, resultat, detail); } catch { /* rien */ } return resultat; };
   try {
-    const a = String(adresse || "").trim();
     if (!a || !COURRIEL_COMPTE.test(a)) return "pas d'adresse e-mail";
+    registre = env.ACCUSES.get(env.ACCUSES.idFromName("contact"));
     const raison = raisonDeNePasRepondre(a, ADRESSE_CONTACT, new Headers({ "message-id": "<formulaire>" }));
-    if (raison) { console.log("accusé formulaire non envoyé :", raison); return raison; }
-    if (!env.BREVO_API_KEY) { console.log("accusé formulaire non envoyé : secret BREVO_API_KEY absent"); return "BREVO_API_KEY absent"; }
-    const registre = env.ACCUSES.get(env.ACCUSES.idFromName("contact")), cle = await empreinte(a);
+    if (raison) return await noter("non envoyé", raison);
+    if (!env.BREVO_API_KEY) return await noter("non envoyé", "secret BREVO_API_KEY absent dans Cloudflare");
+    const cle = await empreinte(a);
     const r = await registre.reserver(cle);
-    if (r !== "ok") { console.log("accusé formulaire non envoyé :", r === "deja" ? "déjà envoyé à cette adresse dans les 24 h" : "plafond horaire atteint"); return r; }
-    if (await envoyerAuClient(env, { a, sujet: SUJET_ACCUSE, texte: TEXTE, html: HTML })) { console.log("accusé formulaire envoyé"); return "envoyé"; }
+    if (r !== "ok") return await noter("non envoyé", r === "deja" ? "déjà un accusé à cette adresse dans les 24 h" : "plafond horaire atteint");
+    const envoi = await envoyerParBrevo(env, a);
+    if (envoi.ok) return await noter("envoyé", "Brevo");
     await registre.liberer(cle);
-    console.error("accusé formulaire : envoi refusé");
-    return "refusé";
-  } catch (e) { console.error("accusé formulaire :", e.message); return "erreur"; }
+    return await noter("refusé par Brevo", envoi.detail);
+  } catch (e) { return await noter("erreur", e.message); }
+}
+
+/* Envoi par l'API de Brevo, avec le détail de l'erreur pour le journal (clé refusée, adresse IP non autorisée, expéditeur non validé…). */
+async function envoyerParBrevo(env, a) {
+  try {
+    const r = await fetch(env.BREVO_API || "https://api.brevo.com/v3/smtp/email", {
+      method: "POST", signal: AbortSignal.timeout(15000),
+      headers: { "api-key": String(env.BREVO_API_KEY).trim(), "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ sender: { name: "APSA", email: ADRESSE_CONTACT }, to: [{ email: a }], subject: SUJET_ACCUSE, htmlContent: HTML, textContent: TEXTE,
+        headers: { "Auto-Submitted": "auto-replied" } }),
+    });
+    if (r.ok) return { ok: true };
+    const t = (await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 240);
+    return { ok: false, detail: `HTTP ${r.status} ${t}` };
+  } catch (e) { return { ok: false, detail: e.message }; }
 }

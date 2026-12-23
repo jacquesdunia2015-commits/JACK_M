@@ -176,6 +176,7 @@ const LN = {
 "N° de transaction (SMS de paiement)": "N° ya transaction (SMS ya lifuti)",
 "Envoyer par WhatsApp": "Tinda na WhatsApp",
 "Envoyer par e-mail": "Tinda na e-mail",
+"Envoi en cours…": "Ezali kotinda…",
 "Message envoyé à l'APSA (contact@apsasante.com).": "Nsango etindami epai ya APSA (contact@apsasante.com).",
 "Téléphone ou e-mail": "Telefone to e-mail",
 "Numéro : <b>{c}</b>": "Nimero : <b>{c}</b>",

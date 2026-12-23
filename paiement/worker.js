@@ -14,6 +14,7 @@
  *   POST …/api/demande         demande d'adhésion, de partenariat ou message envoyé par le site (et contact Kibo) ; avis par e-mail à l'APSA
  *   GET, DELETE …/api/demandes  lecture et suppression des demandes (mot de passe administrateur)
  *   POST …/api/code            code d'activation créé à la main après un paiement reçu hors du site (mot de passe administrateur)
+ *   GET, DELETE …/api/accuses   journal des accusés de réception, remise à zéro du compteur de 24 h (mot de passe administrateur)
  *   GET  …/api/docs            liste des documents confidentiels (statuts, ROI, code, organigramme…) (mot de passe administrateur)
  *   GET, PUT, DELETE …/api/docs/<nom>  lire, déposer ou supprimer un document confidentiel (mot de passe administrateur)
  *   GET  …/api/annuaire        annuaire public des spécialistes en promotion de la santé (fiches publiées, exerçant en Afrique)
@@ -493,7 +494,8 @@ function avisLienNonEnvoye(env, caisse, c) {                                    
 }
 async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
   const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
-  if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
+  if (!env.JETON_ADMIN) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré dans Cloudflare (secret JETON_ADMIN)." }, 503);
+  if (env.JETON_ADMIN.length < 24) return rep({ erreur: "Le mot de passe administrateur enregistré dans Cloudflare (secret JETON_ADMIN) est trop court : il faut au moins 24 caractères. Remplacez-le dans Cloudflare par un mot de passe plus long." }, 503);
   if (await caisse.bloque(ip)) return rep({ erreur: "Trop d’essais. Attendez dix minutes." }, 429);
   if (memeTexte(env.JETON_ADMIN, j)) return null;
   await caisse.trop(ip, 0, 10); return rep({ erreur: "Mot de passe refusé." }, 401);
@@ -521,7 +523,7 @@ export default {
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact)?|gestion))?\/?$/.exec(url.pathname);
     if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || "", ctx); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
-    const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
+    const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|accuses|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
     if (!m) {
       if (url.pathname === INTL + "/app" || url.pathname.startsWith(INTL + "/app/")) return servirInternational(req, env, url);
       if (url.pathname === APSA || url.pathname.startsWith(APSA + "/")) return servirApsa(req, env, url);
@@ -607,6 +609,12 @@ export default {
         const r = await caisse.demande(d); if (!r) return rep({ erreur: "Le registre est plein." }, 503);
         if (r === "nouveau") { plusTard(ctx, avisDemande(env, caisse, d)); plusTard(ctx, accuserFormulaire(env, d.courriel)); }   // un seul avis et un seul accusé par demande
         return rep({ recu: true });
+      }
+      if (quoi === "accuses") {                                                                  // journal des accusés de réception (page de gestion)
+        const non = await refus(env, caisse, req); if (non) return non;
+        const reg = env.ACCUSES.get(env.ACCUSES.idFromName("contact"));
+        if (req.method === "DELETE") { await reg.remettreAZero(); return rep({ efface: true }); }
+        if (req.method === "GET") return rep({ journal: await reg.journal(), brevo: !!env.BREVO_API_KEY, reception: !!env.ADRESSE_RECEPTION });
       }
       if (quoi === "demandes") {
         const non = await refus(env, caisse, req); if (non) return non;
