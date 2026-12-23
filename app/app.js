@@ -503,11 +503,29 @@ async function chargerLogo(f) {
   finally { URL.revokeObjectURL(url); }
 }
 /* Pas de logo : demande d'un logo gratuit à APSA (WhatsApp, sinon e-mail) */
+/* « Envoyer par e-mail » : le message part tout seul dans la boîte de l'APSA (contact@apsasante.com), par le site apsasante.com,
+   sans ouvrir la messagerie du téléphone. Nom et contact : ceux du compte APSA, sinon demandés une fois. Sans internet ou si le site
+   ne répond pas, la messagerie s'ouvre avec le message prêt. */
+async function envoyerAPSA(objet, texte) {
+  const mt = `mailto:${ABO.email}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(texte)}`;
+  const c = lireCompte() || {}, m = D.reglages;
+  let nom = [c.prenom, c.nom].filter(Boolean).join(" ") || m.contactNom || "";
+  let contact = c.courriel || c.telephone || m.contactTel || "";
+  if (!nom) { nom = (prompt(T("Votre nom")) || "").trim(); if (!nom) return; }
+  if (!contact) { contact = (prompt(T("Téléphone ou e-mail")) || "").trim(); if (!contact) return; }
+  m.contactNom = m.contactNom || nom; m.contactTel = m.contactTel || contact; sauver();
+  if (!/^https?:$/.test(location.protocol) || navigator.onLine === false) { location.href = mt; return; }
+  try {
+    const r = await fetch("api/demande", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: crypto.randomUUID(), type: "message", objet, nom, telephone: /@/.test(contact) ? "" : contact, courriel: /@/.test(contact) ? contact : "", texte: texte + "\n\n— " + nom + " (" + contact + ")" + (m.clinique ? ", " + m.clinique : "") }) });
+    if (r.ok) { toast("Message envoyé à l'APSA (contact@apsasante.com)."); return; }
+  } catch (e) { /* pas de réponse : messagerie */ }
+  location.href = mt;
+}
 function demanderLogo(parMail) {
   const n = D.reglages.clinique || "";
   const msg = `Bonjour APSA, notre établissement n'a pas encore de logo. Pouvez-vous nous en faire un gratuitement pour APSA Clinique ?\nÉtablissement : ${n || "…"}\nVille : …`;
   if (ABO.whatsapp && !parMail) window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  else if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Logo gratuit pour APSA Clinique")}&body=${encodeURIComponent(msg)}`;
+  else if (ABO.email) envoyerAPSA("Logo gratuit pour APSA Clinique", msg);
 }
 /* « Créée par » : association qui fournit l'application, avec son WhatsApp et son adresse (réglés dans abonnement.js) */
 /* Logo complet de l'association APSA (intégré dans le fichier unique au moment de la fabrication) */
@@ -2710,7 +2728,7 @@ function whatsappAbo(parMail) {
   const F = formulesActuelles(), i = +(dlgForm.querySelector("[name=formule]:checked")?.value || 0), f = F[i] || {};
   const tr = ($("#aboTrans")?.value || "").trim();
   const msg = `Bonjour, je souhaite activer / renouveler l'abonnement APSA Clinique.\nClinique : ${D.reglages.clinique}\nFormule : ${f.nom || ""}${f.prix ? ` (${f.prix} ${ABO.devise})` : ""}\nN° de transaction : ${tr || "…"}`;
-  if (parMail || !ABO.whatsapp) { if (ABO.email) location.href = `mailto:${ABO.email}?subject=${encodeURIComponent("Abonnement APSA Clinique")}&body=${encodeURIComponent(msg)}`; return; }
+  if (parMail || !ABO.whatsapp) { if (ABO.email) envoyerAPSA("Abonnement APSA Clinique", msg); return; }
   window.open(`https://wa.me/${String(ABO.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 function blocAbo() {
