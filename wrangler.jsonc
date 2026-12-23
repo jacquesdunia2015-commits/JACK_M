@@ -1,5 +1,6 @@
 // Réglages Cloudflare : ce Worker sert les fichiers du dossier (site de l'APSA à la racine, APSA Clinique dans clinique/ et app/)
 // et le programme de paiement (paiement/worker.js), qui ne répond qu'aux adresses …/api/…
+// Compteur de visiteurs du site (visites/visites.js, registre VISITES) : chiffres dans gestion.html, rubrique Visiteurs du site
 // Il reçoit aussi les courriels de contact@apsasante.com (courriel/accuse.js : transfert + accusé de réception, registre ACCUSES)
 // /international/app/… : édition internationale de APSA Clinique (mêmes fichiers que app/, servis par le Worker)
 {
@@ -11,6 +12,6 @@
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa", "/apsa/*", "/app/api/*", "/kibo/api/*", "/qualicode/api/*", "/international", "/international/*", "/payer", "/payer/*"] },
   // Avis par e-mail des formulaires du site (courriel/notification.js) : Cloudflare n'envoie qu'aux adresses vérifiées dans Email Routing
   "send_email": [{ "name": "NOTIFICATION" }],
-  "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }, { "name": "PARTAGE", "class_name": "Partage" }, { "name": "ACCUSES", "class_name": "Accuses" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }, { "tag": "v2", "new_sqlite_classes": ["Partage"] }, { "tag": "v3", "new_sqlite_classes": ["Accuses"] }]
+  "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }, { "name": "PARTAGE", "class_name": "Partage" }, { "name": "ACCUSES", "class_name": "Accuses" }, { "name": "VISITES", "class_name": "Visites" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }, { "tag": "v2", "new_sqlite_classes": ["Partage"] }, { "tag": "v3", "new_sqlite_classes": ["Accuses"] }, { "tag": "v4", "new_sqlite_classes": ["Visites"] }]
 }
