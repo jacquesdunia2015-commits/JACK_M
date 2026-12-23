@@ -20,6 +20,7 @@
  *   POST …/api/annuaire        inscription dans l'annuaire (en attente jusqu'à la validation par l'administrateur)
  *   GET  …/api/annuaire/<id>/contact  téléphone et e-mail d'une fiche publiée, si son titulaire a accepté de les afficher
  *   GET  …/api/annuaire/gestion, PUT et DELETE …/api/annuaire/<id>  validation, modification, suppression (mot de passe administrateur)
+ *   …/api/compte/…             comptes utilisateurs du site et des applications : inscription, connexion, mot de passe oublié (voir comptes/comptes.js)
  *
  * Courriels : email() reçoit ce qui arrive sur contact@apsasante.com, le transfère et envoie l'accusé de réception (voir courriel/accuse.js).
  *
@@ -32,6 +33,7 @@ import { routePartage } from "../partage/partage.js";
 export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (APSA Clinique)
 import { courrielEntrant } from "../courriel/accuse.js";
 import { envoyerAvis } from "../courriel/notification.js";   // avis par e-mail pour chaque formulaire reçu
+import { routeCompte, tablesComptes, methodesComptes, APPS_COMPTE } from "../comptes/comptes.js";   // comptes utilisateurs (site et applications)
 export { Accuses } from "../courriel/accuse.js";   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
@@ -178,6 +180,7 @@ export class Caisse extends DurableObject {
       CREATE TABLE IF NOT EXISTS annuaire(id TEXT PRIMARY KEY, cree TEXT, maj TEXT, statut TEXT DEFAULT 'attente', courriel TEXT UNIQUE, donnees TEXT);`);
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "retour")) this.sql.exec("ALTER TABLE ventes ADD COLUMN retour TEXT DEFAULT ''");
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "appareil")) this.sql.exec("ALTER TABLE ventes ADD COLUMN appareil TEXT DEFAULT ''");
+    tablesComptes(this.sql);                                                                        // comptes utilisateurs (comptes/comptes.js)
   }
   un(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
   trop(cle, max, minutes) {
@@ -260,6 +263,7 @@ export class Caisse extends DurableObject {
   }
   anEffacer(id) { this.sql.exec("DELETE FROM annuaire WHERE id=?", id); }
 }
+Object.assign(Caisse.prototype, methodesComptes);                                                   // cptCreer, cptTrouver… (comptes/comptes.js)
 const TYPES_DOC = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", txt: "text/plain; charset=utf-8" };
 const MAX_DOC = 1900000;                                                                          // limite d'une ligne Durable Object : 2 Mo
 async function routeDocs(req, env, nom) {
@@ -462,6 +466,27 @@ function avisAnnuaire(env, caisse, f) {
     piedDePage: `Pour la publier ou la refuser : https://apsasante.com/gestion.html, rubrique Annuaire.`,
   });
 }
+/* Avis à l'APSA pour chaque nouveau compte (jamais le mot de passe) */
+function avisCompte(env, caisse, c) {
+  const nom = [c.prenom, c.nom].filter(Boolean).join(" "), app = APPS_COMPTE[c.app] || c.app;
+  return envoyerAvis(env, caisse, {
+    sujet: `[APSA] Nouvelle inscription – ${nom} (${app})`,
+    titre: "Nouveau compte créé",
+    lignes: [["Inscrit depuis", app], ["Prénom", c.prenom], ["Nom", c.nom], ["Téléphone", "+" + c.telephone], ["E-mail", c.courriel || "(pas d’e-mail)"],
+      ["Date", new Date(c.cree).toLocaleString("fr-FR", { timeZone: "Africa/Kigali", dateStyle: "long", timeStyle: "short" })], ["Consentement", "Accepte que l’APSA garde ses coordonnées"]],
+    repondreA: c.courriel,
+    piedDePage: "Tous les comptes : https://apsasante.com/gestion.html, rubrique Comptes utilisateurs.",
+  });
+}
+function avisLienNonEnvoye(env, caisse, c) {                                                       // le lien de mot de passe n'a pas pu partir
+  return envoyerAvis(env, caisse, {
+    sujet: `[APSA] Mot de passe oublié : lien non envoyé – ${c.prenom} ${c.nom}`,
+    titre: "Une personne a oublié son mot de passe, mais le lien n’a pas pu lui être envoyé",
+    lignes: [["Prénom", c.prenom], ["Nom", c.nom], ["Téléphone", "+" + c.telephone], ["E-mail", c.courriel]],
+    texte: "Pour envoyer ces liens automatiquement, enregistrez le secret BREVO_API_KEY dans Cloudflare (voir comptes/LISEZ-MOI.md). En attendant, donnez-lui un mot de passe provisoire depuis la page de gestion, rubrique Comptes utilisateurs.",
+    repondreA: c.courriel,
+  });
+}
 async function refus(env, caisse, req) {                                                            // accès réservé à l'administrateur
   const ip = "admin:" + (req.headers.get("cf-connecting-ip") || "local"), j = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
   if (!env.JETON_ADMIN || env.JETON_ADMIN.length < 24) return rep({ erreur: "Aucun mot de passe administrateur n’est enregistré." }, 503);
@@ -478,6 +503,12 @@ export default {
        sauf pour l'édition internationale et la page de paiement, qui ne servent que depuis le domaine officiel. */
     if (/\.workers\.dev$/.test(url.hostname) && /^\/(international|payer)(\/|$)/.test(url.pathname) && !/\/api\//.test(url.pathname) && (req.method === "GET" || req.method === "HEAD"))
       return Response.redirect(SITE(env) + url.pathname + url.search, 301);
+    const mc = /^(?:\/[\w-]+){0,2}\/api\/compte\/(inscription|sel|connexion|mdp|oubli|reinit|moi|deconnexion|gestion|csv)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
+    if (mc) {
+      const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
+      try { return await routeCompte(req, env, url, mc[1], mc[2] || "", { caisse, rep, propre, refus, site: SITE(env), plusTard: p => plusTard(ctx, p), avis: c => avisCompte(env, caisse, c), avisLienNonEnvoye: c => avisLienNonEnvoye(env, caisse, c) }); }
+      catch (e) { console.error("compte", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); }
+    }
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact)?|gestion))?\/?$/.exec(url.pathname);

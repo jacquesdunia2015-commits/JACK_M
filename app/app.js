@@ -13,7 +13,7 @@
 /* ------------------------------------------------------------------ */
 const CLE = "stockCliniqueRDC.v1";
 const CLE_PARTAGE = "stockCliniqueRDC.partage"; /* partage entre téléphones : code, état de synchronisation */
-const VERSION_APP = "21 décembre 2026 (RDC v2 et internationale, base v16)";
+const VERSION_APP = "23 décembre 2026 (RDC v2 et internationale, base v16, comptes APSA)";
 /* Édition choisie par l'adresse (edition.js) : « rdc » (…/app/) ou « international » (…/international/app/) */
 const INTERNATIONAL = window.APSA_EDITION === "international";
 const CLINIQUE_DEFAUT = "APSA Clinique"; // nom de l'application tant que l'établissement n'a pas écrit le sien (Réglages)
@@ -302,9 +302,9 @@ async function empreinte(mdp, sel, iter) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp), "PBKDF2", false, ["deriveBits"]);
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sel), iterations: iter }, k, 256));
 }
-async function enregistrerCompte(user, mdp) {
+async function enregistrerCompte(user, mdp, extra) {
   const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
-  const c = { user, sel, iter, hash: await empreinte(mdp, sel, iter) };
+  const c = { ...(extra || {}), user, sel, iter, hash: await empreinte(mdp, sel, iter) };
   localStorage.setItem(CLE_COMPTE, JSON.stringify(c));
   return c;
 }
@@ -313,8 +313,135 @@ async function verifierContre(c, mdp) { return !!c && await empreinte(mdp, c.sel
 async function verifier(user, mdp) {
   const n = user.trim().toLowerCase(), c = lireCompte();
   const liste = avecUtilisateurs() ? D.utilisateurs.slice().sort((a, b) => (a.role === "admin" ? 0 : 1) - (b.role === "admin" ? 0 : 1)) : (c ? [c] : []);
-  for (const u of liste) if (u.user && u.user.toLowerCase() === n && await verifierContre(u, mdp)) return u;
+  for (const u of liste) if (memeIdentifiant(u, n) && await verifierContre(u, mdp)) return u;
   return null;
+}
+/* ---------- Compte APSA (comptes/compte-apsa.js) ----------
+   Le compte de ce téléphone est aussi un compte APSA : le même e-mail ou numéro et le même mot de passe servent sur le site
+   apsasante.com et dans les autres applications. À la création, les coordonnées partent vers l'APSA (ou attendent la connexion).
+   La connexion se vérifie d'abord sur l'appareil (marche sans internet) ; si elle échoue et qu'internet est là, le service
+   de l'APSA est essayé : c'est le cas d'un mot de passe changé par le lien « mot de passe oublié » ou donné par l'APSA. */
+const CPT = window.CompteAPSA || null, APP_COMPTE = INTERNATIONAL ? "clinique-intl" : "clinique";
+if (CPT) { CPT.T = t => T(t); const st = document.createElement("style"); st.textContent = CPT.style; document.head.appendChild(st); }
+const chiffres = t => String(t || "").replace(/\D/g, "");
+/* La saisie correspond-elle au compte ? Nom d'utilisateur, e-mail, ou téléphone (+243…, 0…, ou sans le 0) */
+function memeIdentifiant(u, saisie) {
+  const s = String(saisie || "").trim().toLowerCase(); if (!u || !s) return false;
+  if (u.user && u.user.toLowerCase() === s) return true;
+  if (u.courriel && u.courriel.toLowerCase() === s) return true;
+  const t = chiffres(u.telephone); if (!t || /[a-z@]/i.test(s)) return false;
+  const d = chiffres(s).replace(/^00/, ""), n = d.replace(/^0+/, "");
+  return t === d || (n.length >= 6 && t.endsWith(n) && t.length - n.length <= 4);
+}
+function marquerAPSA(v) { const c = lireCompte(); if (c) { c.apsa = v; try { localStorage.setItem(CLE_COMPTE, JSON.stringify(c)); } catch (e) { } } }
+/* oui | attente (pas encore envoyé, faute d'internet) | non | "" (compte créé avant les comptes APSA) */
+function etatAPSA() {
+  const c = lireCompte(); if (!c || !c.apsa) return "";
+  if (c.apsa === "attente" && CPT && !CPT.attente().some(x => CPT.telephoneComplet(x.indicatif, x.telephone) === c.telephone)) { marquerAPSA("oui"); return "oui"; }
+  return c.apsa;
+}
+/* Envoie l'inscription à l'APSA (en arrière-plan) ; sans internet, elle attend sur l'appareil */
+async function inscrireAPSA(d) {
+  if (!CPT) return;
+  let x; try { x = await CPT.preparer(d, APP_COMPTE); } catch (e) { return; }
+  try { await CPT.appel("inscription", x); marquerAPSA("oui"); }
+  catch (e) {
+    if (e.horsLigne || e.statut >= 500 || e.statut === 429) { CPT.mettreEnAttente(x); marquerAPSA("attente"); return; }
+    if (e.existe) { try { await CPT.connecter(x.courriel || CPT.telephoneComplet(d.indicatif, d.telephone), d.mdp, APP_COMPTE); marquerAPSA("oui"); return; } catch (e2) { } }
+    marquerAPSA("non"); toast(e.message);
+  }
+}
+/* Mot de passe provisoire donné par l'APSA : la personne choisit le sien. Renvoie le nouveau mot de passe, ou null. */
+function demanderNouveauMdp(saisie, ancien) {
+  return new Promise(res => {
+    ouvrir(`<h3>${esc(T("Choisissez votre nouveau mot de passe"))}</h3><p>${esc(T("Vous vous êtes connecté avec un mot de passe provisoire donné par l'APSA. Choisissez maintenant votre propre mot de passe."))}</p>${zoneErr}
+    <div class="f2"><label><span>Nouveau mot de passe *</span><input name="mdp" type="password" required autocomplete="new-password"></label>
+    <label><span>Confirmer *</span><input name="mdp2" type="password" required autocomplete="new-password"></label></div>
+    <p class="muted">${esc(T("Au moins 8 caractères, dont au moins un chiffre."))}</p>`, () => false);
+    pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnNouveauMdp">Enregistrer</button>`);
+    dlg.addEventListener("close", () => res(null), { once: true });
+    $("#btnNouveauMdp").addEventListener("click", async ev => {
+      const g = n => dlgForm.elements[n].value, e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
+      const m = g("mdp"), er = CPT.mdpOk(m); if (er) return e(er); if (m !== g("mdp2")) return e("Les deux mots de passe ne sont pas identiques.");
+      ev.target.disabled = true;
+      try { await CPT.changerMdp(saisie, ancien, m); res(m); fermer(); } catch (x) { e(x.message); ev.target.disabled = false; }
+    });
+  });
+}
+/* « Mot de passe oublié ? » : lien reçu par e-mail ; « Autres solutions » garde les choix d'avant (effacer le compte de l'appareil) */
+function oubliAPSA() {
+  const dev = lireCompte();
+  ouvrir(`<h3>Mot de passe oublié ?</h3>${zoneErr}<div class="info" id="dlgOk" hidden></div>
+  <p>${esc(T("Recevez par e-mail un lien pour choisir un nouveau mot de passe (il marche une seule fois, pendant une heure). Revenez ensuite ici et connectez-vous avec le nouveau mot de passe : la première fois, il faut internet."))}</p>
+  <label><span>Adresse e-mail du compte</span><input name="courriel" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(dev?.courriel || "")}"></label>
+  <p class="muted">${esc(T("Compte sans e-mail ? Écrivez à contact@apsasante.com avec votre nom et votre numéro : l'APSA vous donnera un mot de passe provisoire, à changer à la première connexion."))}</p>`, () => false);
+  pied(`<button type="button" data-act="oubliLocal" style="margin-right:auto">Autres solutions</button><button type="button" data-act="annuler">Fermer</button><button type="button" class="pri" id="btnLienMdp">Recevoir le lien</button>`);
+  $("#btnLienMdp").addEventListener("click", async ev => {
+    const v = dlgForm.elements.courriel.value.trim(), z = $("#dlgErr"), ok = $("#dlgOk");
+    z.hidden = ok.hidden = true;
+    if (!CPT.COURRIEL.test(v)) { z.textContent = T("Cette adresse e-mail n’est pas valide."); z.hidden = false; return; }
+    ev.target.disabled = true;
+    try { const r = await CPT.oublie(v); ok.textContent = T(r.message); ok.hidden = false; }
+    catch (x) { z.textContent = x.message; z.hidden = false; }
+    ev.target.disabled = false;
+  });
+}
+/* Réglages : état du compte APSA, ou bouton pour le créer (comptes faits avant les comptes APSA) */
+function blocCompteAPSA() {
+  if (!CPT) return "";
+  const c = lireCompte(), cur = utilisateurCourant();
+  if (!c || (avecUtilisateurs() && (!cur || cur.hash !== c.hash))) return "";
+  const e = etatAPSA();
+  if (e === "oui") return `<p>✓ ${T("Compte APSA : <b>{i}</b>. Il vous sert aussi sur le site apsasante.com (Mon compte).", { i: esc(c.courriel || c.telephone) })}</p>`;
+  if (e === "attente") return `<p>⏳ ${esc(T("Compte APSA en attente : il sera envoyé à l'APSA dès que l'appareil aura internet."))}</p>`;
+  return `<p>${esc(T("Créez votre compte APSA : vous pourrez vous connecter avec votre e-mail ou votre numéro de téléphone, ici et sur le site apsasante.com, et recevoir un lien si vous oubliez votre mot de passe."))}</p><div class="bar" style="margin:0 0 10px"><button class="pri" data-act="compteAPSA">Créer mon compte APSA</button></div>`;
+}
+/* Relie le compte de l'appareil à un nouveau compte APSA ; le nouveau mot de passe remplace celui de l'appareil */
+function lierAPSA() {
+  const c = lireCompte(); if (!CPT || !c) return;
+  ouvrir(`<h3>${esc(T("Créer mon compte APSA"))}</h3>${zoneErr}
+  <p class="muted">${esc(T("Ce compte remplace le nom d'utilisateur et le mot de passe de l'application sur cet appareil. Vos données restent en place."))}</p>
+  <label><span>Mot de passe actuel de l'application *</span><input name="ancien" type="password" required autocomplete="current-password"></label>
+  ${CPT.champs({ indicatif: INTERNATIONAL ? "" : "243" })}`, () => false);
+  pied(`<button type="button" data-act="annuler">Annuler</button><button type="button" class="pri" id="btnLierAPSA">Créer mon compte APSA</button>`);
+  $("#btnLierAPSA").addEventListener("click", async ev => {
+    const e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; z.scrollIntoView({ block: "nearest" }); };
+    const ancien = dlgForm.elements.ancien.value, d = CPT.lireChamps(dlgForm), er = CPT.valider(d); if (er) return e(er);
+    if (!(await verifierContre(c, ancien))) return e("Le mot de passe actuel est incorrect.");
+    ev.target.disabled = true;
+    const tel = CPT.telephoneComplet(d.indicatif, d.telephone), courriel = d.courriel.toLowerCase();
+    let etat = "oui", x;
+    try { x = await CPT.preparer(d, APP_COMPTE); await CPT.appel("inscription", x); }
+    catch (z) { if (z.horsLigne || z.statut >= 500 || z.statut === 429) { CPT.mettreEnAttente(x); etat = "attente"; } else { ev.target.disabled = false; return e(z.message); } }
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, n = { user: c.user, sel, iter, hash: await empreinte(d.mdp, sel, iter) };
+    const rec = (D.utilisateurs || []).find(u => u.hash === c.hash);
+    localStorage.setItem(CLE_COMPTE, JSON.stringify({ ...c, prenom: d.prenom, nom: d.nom, courriel, telephone: tel, apsa: etat, ...n }));
+    if (rec) Object.assign(rec, n);
+    if (peutDossiers()) {
+      if (!DOS.raw) await ouvrirCleDossiers(c.user, ancien, role());
+      if (DOS.raw) { retirerCle(c.user); await envelopperCle(c.user, d.mdp); }
+    }
+    noterSession(n.hash); sauver(); fermer(); rendre();
+    toast(etat === "oui" ? T("Compte APSA créé. Connectez-vous désormais avec {i} et votre nouveau mot de passe.", { i: courriel || tel }) : "Compte APSA enregistré : il partira vers l'APSA dès que l'appareil aura internet.");
+  });
+}
+/* Connexion réussie auprès de l'APSA : le mot de passe de l'appareil est remis à jour (ou le compte est créé sur ce nouvel appareil) */
+async function connexionAPSA(r, saisie, mdp) {
+  let m = mdp;
+  if (r.changer) { m = await demanderNouveauMdp(saisie, mdp); if (!m) return false; }
+  const dev = lireCompte(), k = r.compte || {}, extra = { prenom: k.prenom || "", nom: k.nom || "", courriel: k.courriel || "", telephone: k.telephone || "", apsa: "oui" };
+  let c;
+  if (dev) {
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, n = { user: dev.user, sel, iter, hash: await empreinte(m, sel, iter) };
+    const rec = (D.utilisateurs || []).find(x => x.hash === dev.hash);
+    c = { ...dev, ...extra, ...n }; localStorage.setItem(CLE_COMPTE, JSON.stringify(c));
+    if (rec) { Object.assign(rec, n); sauver(); }
+  } else c = await enregistrerCompte(k.courriel || k.telephone, m, extra);
+  const rec = avecUtilisateurs() ? D.utilisateurs.find(x => x.hash === c.hash) : null;
+  const okDos = await ouvrirCleDossiers(c.user, m, rec ? rec.role : "admin");
+  ouvrirSession(rec || c);
+  toast(okDos || !dossiersListe().length ? "Mot de passe mis à jour sur cet appareil." : "Mot de passe mis à jour. Les dossiers patients restent protégés par votre ancien mot de passe : ouvrez-les avec lui dans l'onglet Patients.");
+  return true;
 }
 function ouvrirSession(c) { ouvert = true; noterSession(c.hash); activite(); rendre(); }
 function verrouiller() {
@@ -325,7 +452,7 @@ function verrouiller() {
 let minuterieVerrou = null;
 function activite() { clearTimeout(minuterieVerrou); if (ouvert) minuterieVerrou = setTimeout(() => { verrouiller(); toast("Application verrouillée après 30 minutes sans activité."); }, DELAI_VERROU); }
 for (const ev of ["pointerdown", "keydown", "touchstart"]) document.addEventListener(ev, () => { if (ouvert) activite(); }, { passive: true });
-const champsCompte = (user, autoMdp) => `<label><span>Nom d'utilisateur</span><input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(user || "")}"></label>
+const champsCompte = (user, autoMdp, libelle) => `<label><span>${libelle || "Nom d'utilisateur"}</span><input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(user || "")}"></label>
   <label><span>Mot de passe</span><input name="mdp" type="password" required autocomplete="${autoMdp}"></label>`;
 
 /* ------------------------------------------------------------------ */
@@ -435,9 +562,9 @@ VUES.creerCompte = () => `<div class="card connexion">
   ${boutonGuideDebutant()}
   ${pubUtilite()}
   <h2 style="margin-top:0">🔒 Créer le compte de l'application</h2>
-  <p class="sub">${T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
-  <form id="formCreerCompte">${champsCompte("", "new-password")}
-  <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label>
+  <p class="sub">${CPT ? T("Votre e-mail ou votre numéro de téléphone et votre mot de passe seront demandés à chaque ouverture de l'application. Le même compte APSA vous sert sur le site apsasante.com.") : T("Choisissez un nom d'utilisateur et un mot de passe. Ils seront demandés à chaque ouverture de l'application sur cet appareil.")}</p>
+  <form id="formCreerCompte" novalidate>${CPT ? CPT.champs({ indicatif: INTERNATIONAL ? "" : "243" }) : champsCompte("", "new-password") + `
+  <label><span>Confirmer le mot de passe</span><input name="mdp2" type="password" required autocomplete="new-password"></label>`}
   <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
   <button class="pri" type="submit" style="width:100%">Créer le compte</button></form>
   <p class="muted">${T("Notez bien ce mot de passe : sans lui, la seule solution est d'effacer les données de cet appareil.")}</p>
@@ -452,7 +579,7 @@ VUES.connexion = () => `<div class="card connexion">
   <h2 style="margin-top:0">🔒 Connexion</h2>
   ${logoEtab() ? `<img class="logoEtabConnexion" src="${esc(logoEtab())}" alt="">` : ""}
   <p class="sub">${esc(T(D.reglages.clinique || "APSA Clinique"))}</p>
-  <form id="formConnexion">${champsCompte("", "current-password")}
+  <form id="formConnexion">${champsCompte("", "current-password", CPT ? "E-mail, téléphone ou nom d'utilisateur" : "")}
   <div class="info" id="errCompte" hidden style="background:var(--rouge-bg);color:var(--rouge)"></div>
   <button class="pri" type="submit" style="width:100%">Se connecter</button></form>
   <p><button type="button" class="sm" data-act="mdpOublie">Mot de passe oublié ?</button></p>
@@ -928,6 +1055,7 @@ VUES.reglages = () => {
   ${blocAbo()}
   <h3>Compte</h3>
   <div class="card" style="max-width:720px"><p style="margin-top:0">${T("Utilisateur : <b>{u}</b>. Le nom d'utilisateur et le mot de passe sont demandés à chaque ouverture, et après 30 minutes sans activité.", { u: esc((utilisateurCourant() || lireCompte())?.user || "") })}</p>
+  ${blocCompteAPSA()}
   <div class="bar" style="margin:0"><button data-act="changerMdp">Changer le nom ou le mot de passe</button><button data-act="deconnexion">🔒 Se déconnecter</button></div>
   <p class="muted" style="margin-bottom:0">Version : ${esc(VERSION_APP)}</p></div>
   ${blocPartage()}
@@ -1965,7 +2093,7 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-o],[data-act]"); if (!b) return;
   if (b.dataset.o) return ouvert ? aller(b.dataset.o) : undefined;
   const act = b.dataset.act, id = b.dataset.id ?? "", cur = dlgForm.dataset.id;
-  if (!ouvert && !["langue", "installer", "mdpOublie", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "commencerIci", "accueilCommencer"].includes(act) && !(dlg.open && act === "annuler")) return;
+  if (!ouvert && !["langue", "installer", "mdpOublie", "oubliLocal", "annuler", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "commencerIci", "accueilCommencer"].includes(act) && !(dlg.open && act === "annuler")) return;
   if (lectureSeule() && !ACTIONS_LECTURE.has(act)) return ouvrirAbonnement("Abonnement terminé : l'application est en lecture seule. Renouvelez l'abonnement pour ajouter ou modifier.");
   const actions = {
     annuler: fermer,
@@ -2056,7 +2184,9 @@ document.addEventListener("click", ev => {
     installer: () => installer(),
     deconnexion: () => verrouiller(),
     changerMdp: () => formMdp(),
-    mdpOublie: () => PT ? confirmer(T("Un administrateur de l'établissement peut vous donner un nouveau mot de passe (Réglages, sur son téléphone). Sinon, ce téléphone quitte le partage et son compte et ses données sont effacés ici, sans toucher aux autres téléphones. Continuer ?"), () => {
+    compteAPSA: () => lierAPSA(),
+    mdpOublie: () => CPT && CPT.base() && !avecUtilisateurs() ? oubliAPSA() : actions.oubliLocal(),
+    oubliLocal: () => PT ? confirmer(T("Un administrateur de l'établissement peut vous donner un nouveau mot de passe (Réglages, sur son téléphone). Sinon, ce téléphone quitte le partage et son compte et ses données sont effacés ici, sans toucher aux autres téléphones. Continuer ?"), () => {
       try { localStorage.removeItem(CLE_COMPTE); localStorage.removeItem(CLE); } catch (e) { }
       PT = null; ecrirePartage(); const r = D.reglages; D = vide(); D.reglages = r; toast("Compte effacé. Créez un nouveau compte.");
     }) : NUAGE ? confirmer(T("Les données en ligne sont partagées avec les autres appareils : elles ne seront pas effacées. Seul le compte de cet appareil est supprimé ; créez ensuite un nouveau compte. Continuer ?"), () => {
@@ -2091,13 +2221,25 @@ document.addEventListener("submit", async ev => {
   if (!window.crypto || !crypto.subtle) return err("Ce navigateur ne permet pas de protéger l'application par mot de passe. Ouvrez-la depuis son adresse https.");
   const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
   try {
-    if (id === "formCreerCompte") {
+    if (id === "formCreerCompte" && CPT) {
+      const d = CPT.lireChamps(ev.target), e = CPT.valider(d); if (e) return err(e);
+      if (d.site) return;                                                                    // champ piège rempli : un robot
+      const tel = CPT.telephoneComplet(d.indicatif, d.telephone), courriel = d.courriel.toLowerCase();
+      const cNouveau = await enregistrerCompte(courriel || tel, d.mdp, { prenom: d.prenom, nom: d.nom, courriel, telephone: tel, apsa: "attente" });
+      await ouvrirCleDossiers(cNouveau.user, d.mdp, "admin"); ouvrirSession(cNouveau); toast(T("Compte créé. Bienvenue, {p} !", { p: d.prenom }));
+      inscrireAPSA(d);
+    } else if (id === "formCreerCompte") {
       if (user.length < 3) return err("Le nom d'utilisateur doit compter au moins 3 caractères.");
       if (mdp.length < 6) return err("Le mot de passe doit compter au moins 6 caractères.");
       if (mdp !== String(f.get("mdp2") || "")) return err("Les deux mots de passe ne sont pas identiques.");
       const cNouveau = await enregistrerCompte(user, mdp); await ouvrirCleDossiers(user, mdp, "admin"); ouvrirSession(cNouveau); toast("Compte créé. Bienvenue !");
     } else {
       const u = await verifier(user, mdp); if (u) { await ouvrirCleDossiers(u.user, mdp, avecUtilisateurs() ? u.role : "admin"); ouvrirSession(u); return; }
+      const dev = lireCompte();                                                              // mot de passe changé auprès de l'APSA ?
+      if (CPT && CPT.base() && navigator.onLine !== false && (dev ? memeIdentifiant({ courriel: dev.courriel, telephone: dev.telephone }, user) : !avecUtilisateurs())) {
+        try { const r = await CPT.connecter(user, mdp, APP_COMPTE); if (await connexionAPSA(r, user, mdp)) return; return; }
+        catch (e) { if (!e.horsLigne && e.statut !== 401) return err(e.message); }
+      }
       await new Promise(r => setTimeout(r, 800));
       err("Nom d'utilisateur ou mot de passe incorrect.");
       ev.target.elements.mdp.value = ""; ev.target.elements.mdp.focus();
@@ -2116,12 +2258,18 @@ function formMdp() {
     const g = n => dlgForm.elements[n].value, v = { ancien: g("ancien"), user: g("user").trim(), mdp: g("mdp"), mdp2: g("mdp2") }, e = m => { const z = $("#dlgErr"); z.textContent = T(m); z.hidden = false; };
     if (!(await verifierContre(c, v.ancien))) return e("Le mot de passe actuel est incorrect.");
     if (v.user.length < 3) return e("Le nom d'utilisateur doit compter au moins 3 caractères.");
-    if (v.mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
+    const apsa = CPT && c.telephone && etatAPSA() !== "non";                                 // compte APSA : même règle que le site
+    if (apsa) { const er = CPT.mdpOk(v.mdp); if (er) return e(er); }
+    else if (v.mdp.length < 6) return e("Le mot de passe doit compter au moins 6 caractères.");
     if (v.mdp !== v.mdp2) return e("Les deux mots de passe ne sont pas identiques.");
+    if (apsa) {                                                                              // le mot de passe du site change aussi
+      try { await CPT.changerMdp(c.courriel || c.telephone, v.ancien, v.mdp); }
+      catch (x) { if (!x.horsLigne && x.statut !== 401) return e(x.message); if (x.horsLigne) toast("Sans internet : sur le site apsasante.com, l'ancien mot de passe reste valable pour le moment."); }
+    }
     if (avecUtilisateurs() && v.user.toLowerCase() !== c.user.toLowerCase() && D.utilisateurs.some(x => x.hash !== c.hash && x.user.toLowerCase() === v.user.toLowerCase())) return e("Ce nom d'utilisateur existe déjà.");
     const dev = lireCompte(), estDev = dev && dev.hash === c.hash, rec = (D.utilisateurs || []).find(x => x.hash === c.hash);
     const sel = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000, n = { user: v.user, sel, iter, hash: await empreinte(v.mdp, sel, iter) };
-    if (estDev || !avecUtilisateurs()) localStorage.setItem(CLE_COMPTE, JSON.stringify(n));
+    if (estDev || !avecUtilisateurs()) localStorage.setItem(CLE_COMPTE, JSON.stringify({ ...(estDev ? dev : {}), ...n }));
     if (rec) { Object.assign(rec, n); sauver(); }
     if (peutDossiers()) {
       if (!DOS.raw) await ouvrirCleDossiers(c.user, v.ancien, role());
@@ -2571,7 +2719,7 @@ function blocAbo() {
   return `<h3>Abonnement</h3><div class="card" style="max-width:720px"><p style="margin-top:0">${esc(t)}${a.etat === "expire" ? ` <b style="color:var(--rouge)">${T("Terminé.")}</b>` : ""}</p>${prix ? `<ul class="prixAbo">${prix}</ul>` : ""}
   <button class="pri" data-act="abonnement">${a.type === "abonne" ? T("Renouveler l'abonnement") : T("S'abonner")}</button> <button data-act="abonnement">${T("Entrer un code d'activation")}</button></div>`;
 }
-const ACTIONS_LECTURE = new Set(["commencerIci", "parcoursVoir", "parcoursMasquer", "patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
+const ACTIONS_LECTURE = new Set(["commencerIci", "parcoursVoir", "parcoursMasquer", "patOuvrir", "patFermer", "patVoir", "patImpr", "patPdf", "exaImpr", "exaPdf", "laboFiltre", "comptaCsv", "comptaPdf", "comptaImpr", "cmdVoir", "cmdImpr", "cmdPdf", "cmdWord", "cmdWa", "cmdMail", "factureSortie", "factureActe", "factImpr", "factPdf", "factWa", "assListe", "assReleve", "assReleveImpr", "assRelevePdf", "assReleveCsv", "voirRecu", "recuImprimer", "recuPdf", "recuWa", "scanArticle", "scanFermer", "scanValider", "scanTorche", "listeFourn", "ptSync", "ptQuitter", "ptCopier", "ptRejoindre", "annuler", "langue", "installer", "deconnexion", "changerMdp", "mdpOublie", "oubliLocal", "compteAPSA", "csv", "imprimer", "sauvegarder", "reqWord", "reqPdf", "reqImprimer", "ouvrirGuide", "guideLangue", "guideAller", "guideDl", "langueAccueil", "accueilGuide", "demanderLogo", "rapAller", "propAuto", "rapType", "rapPer", "rapNav", "rapVoirSv", "rapExcel", "rapWord", "rapPdf", "rapImprimer", "ficheArticle", "histEquip", "filtrePer", "abonnement", "aboWhatsapp", "aboCopier", "aboAuto", "aboPaddle", "aller", "resumeWa", "copierResume", "envoyerResume", "invFiche", "invImprimer", "invPdf", "invWord"]);
 
 /* ------------------------------------------------------------------ */
 /* Partage entre les téléphones d'un même établissement                */
