@@ -208,8 +208,19 @@ export async function courrielEntrant(message, env) {
     await message.reply(new EmailMessage(ADRESSE_CONTACT, message.from, brut));
     await noter("envoyé");
   } catch (e) {
+    const refus = [e.code, e.message].filter(Boolean).join(" : ");
+    /* Cloudflare refuse parfois de répondre (message jugé « non repliable », limite de réponses…) :
+       on envoie alors le même accusé par Brevo, depuis contact@apsasante.com. */
+    if (env.BREVO_API_KEY) {
+      const sujet = String(message.headers.get("subject") || "").trim();
+      const envoi = await envoyerParBrevo(env, message.from, sujet ? (/^re\s*:/i.test(sujet) ? sujet : "Re: " + sujet).slice(0, 200) : SUJET_ACCUSE);
+      if (envoi.ok) { await noter("envoyé (Brevo)", "Cloudflare a refusé : " + refus); return; }
+      try { await registre.liberer(cle); } catch { /* rien */ }
+      await noter("refusé par Cloudflare et Brevo", refus + " | Brevo : " + envoi.detail);
+      return;
+    }
     try { await registre.liberer(cle); } catch { /* rien */ }
-    await noter("refusé par Cloudflare", [e.code, e.message].filter(Boolean).join(" : "));
+    await noter("refusé par Cloudflare", refus + " (pas de clé Brevo pour l'envoyer autrement)");
   }
 }
 
@@ -238,12 +249,12 @@ export async function accuserFormulaire(env, adresse) {
 }
 
 /* Envoi par l'API de Brevo, avec le détail de l'erreur pour le journal (clé refusée, adresse IP non autorisée, expéditeur non validé…). */
-async function envoyerParBrevo(env, a) {
+async function envoyerParBrevo(env, a, sujet = SUJET_ACCUSE) {
   try {
     const r = await fetch(env.BREVO_API || "https://api.brevo.com/v3/smtp/email", {
       method: "POST", signal: AbortSignal.timeout(15000),
       headers: { "api-key": String(env.BREVO_API_KEY).trim(), "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ sender: { name: "APSA", email: ADRESSE_CONTACT }, to: [{ email: a }], subject: SUJET_ACCUSE, htmlContent: HTML, textContent: TEXTE,
+      body: JSON.stringify({ sender: { name: "APSA", email: ADRESSE_CONTACT }, to: [{ email: a }], subject: String(sujet).replace(/[\r\n]+/g, " "), htmlContent: HTML, textContent: TEXTE,
         headers: { "Auto-Submitted": "auto-replied" } }),
     });
     if (r.ok) return { ok: true };
