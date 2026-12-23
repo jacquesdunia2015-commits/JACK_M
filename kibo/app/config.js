@@ -10,8 +10,9 @@ window.KIBO = {
   },
   // Adresse e-mail professionnelle de l'administrateur (ex. contact@votre-domaine.com).
   email: '',
-  // Point d'envoi du formulaire de contact (ex. https://formspree.io/f/xxxxxx). Vide = ouverture de la messagerie.
-  formulaire: '',
+  // Point d'envoi du formulaire de contact du site Kibo : programme APSA (apsasante.com/kibo/api/demande).
+  // Chaque message est gardé dans /gestion.html et arrive par e-mail dans la boîte de l'APSA. Vide = ouverture de la messagerie.
+  formulaire: 'api/demande',
   // Liens des boutiques, à remplir après publication.
   playStore: '',
   appStore: '',

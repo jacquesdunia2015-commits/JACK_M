@@ -13,7 +13,7 @@
 <meta property="og:description" content="Revenus, dépenses, épargne, tontines et investissement local. 30 jours gratuits.">
 <meta property="og:image" content="app/icons/icon-512.png">
 <link rel="stylesheet" href="app/fonts/fonts.css">
-<style>
+<style>.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* VOICE everyday money for families: plain, warm, sure of itself
    IDEA the Kibo summit: a budget is the climb, the page walks up the mountain
    PICTURE Kilimanjaro silhouette (Kibo + Mawenzi, snow cap) across the foot of a brick-red hero, the live app beside the title
@@ -274,7 +274,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 
 <section id="contact"><div class="wrap contact">
 <div><h2 data-k="cT"></h2><p class="sub" data-k="cP"></p><p id="cMail" hidden><a class="mail" id="cMailA"></a></p></div>
-<form class="card" id="cF">
+<form class="card" id="cF"><div class="piege" aria-hidden="true"><label>Site<input id="cPot" name="site" tabindex="-1" autocomplete="off"></label></div>
 <div class="two"><label><span data-k="cName"></span><input id="cN" required autocomplete="name"></label><label><span data-k="cMail"></span><input id="cE" type="email" required autocomplete="email"></label></div>
 <label><span data-k="cSub"></span><select id="cS"></select></label>
 <label><span data-k="cMsgL"></span><textarea id="cB" required></textarea></label>
@@ -434,9 +434,10 @@ const fr=$('live');
 if(matchMedia('(min-width:901px)').matches&&'IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){fr.src=fr.dataset.src;o.disconnect()}}).observe(fr)}
 else{fr.closest('.phone').hidden=true}
 // contact
+const T0c=Date.now();
 $('cF').onsubmit=async e=>{e.preventDefault();const t=tx(),m=$('cMsg');
   const d={nom:$('cN').value.trim(),email:$('cE').value.trim(),sujet:$('cS').value,message:$('cB').value.trim(),langue:L};
-  if(K.formulaire){try{const r=await fetch(K.formulaire,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;m.textContent=t.cOk;$('cF').reset()}catch(x){m.textContent=t.cErr}return}
+  if(K.formulaire){const apsa={id:crypto.randomUUID(),site:$('cPot').value,t0:T0c,type:'message',objet:('[Kibo] '+d.sujet).slice(0,120),nom:d.nom,courriel:d.email,texte:d.message+'\n\n(Langue de la page : '+L+')'};try{const r=await fetch(K.formulaire,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(apsa)});if(!r.ok)throw 0;m.textContent=t.cOk;$('cF').reset()}catch(x){m.textContent=t.cErr}return}
   if(K.email){location.href=`mailto:${K.email}?subject=${encodeURIComponent('[Kibo] '+d.sujet)}&body=${encodeURIComponent(d.message+'\n\n— '+d.nom+' <'+d.email+'>')}`;m.textContent=t.cMailto;return}
   m.textContent=t.cNone};
 render();rLangs();

@@ -18,6 +18,7 @@ Cette branche contient le site en ligne de l'APSA (https://apsasante.com) et ses
 - `payer/` : page de paiement Paddle (lien de paiement par défaut à déclarer chez Paddle).
 - `kibo/` : le site et l'application Kibo, budget du foyer (`/kibo/app/`).
 - `paiement/` : le programme de paiement des abonnements (voir son LISEZ-MOI).
+- `courriel/` : réception des messages de contact@apsasante.com, transfert vers la boîte de l'APSA et accusé de réception automatique bilingue (voir son LISEZ-MOI).
 - `i18n/` : **le site en 23 langues**. `i18n.js` ajoute le bouton de langue (globe), propose toutes les langues au premier passage, retient le choix et traduit chaque texte de la page (y compris ceux que la page ajoute ensuite) à partir de `i18n/<langue>.json`. Le français de la page reste la source.
   - Quand vous changez un texte français : `node i18n/outils/catalogue.js . <chemin de jsdom>` refait `i18n/fr.json` ; les textes nouveaux sont à traduire dans chaque `i18n/<langue>.json` (même empreinte). Un texte sans traduction reste en français.
   - Vérifier une langue : `node i18n/outils/verifier.js . <chemin de jsdom> <langue>` liste les textes restés en français.
