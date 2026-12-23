@@ -1,5 +1,5 @@
 /* Site de l'APSA sans internet : après une première visite, la page et les formulaires restent disponibles. */
-const CACHE = "apsa-site-racine-7";
+const CACHE = "apsa-site-racine-8";
 /* Le site de l'APSA est à la racine du domaine : ce service ne s'occupe pas des applications, du paiement ni de la gestion. */
 const AUTRES = /^(app|kibo|international|payer|clinique|qualicode|paiement|partage|api|gestion)(\/|\.|$)/;
 const BASE = ["./", "icone-192.png"];
