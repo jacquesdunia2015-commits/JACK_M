@@ -1,7 +1,8 @@
 /* Compteur de visiteurs du site de l'APSA (apsasante.com), sans cookie et sans garder d'adresse IP.
  *
  *   POST /api/visite     envoyé par visites/compteur.js depuis chaque page publique du site, quand une personne la regarde
- *   GET  /api/visites    chiffres pour la page de gestion (mot de passe administrateur)
+ *   GET  /api/visites/public  total des visiteurs et visiteurs du jour, affichés à tous en bas des pages (rien d'autre)
+ *   GET  /api/visites    chiffres détaillés pour la page de gestion : pages, pays… (mot de passe administrateur)
  *
  * Qui est compté : une personne dont le navigateur exécute la page (les robots des moteurs de recherche et les aperçus de liens
  * WhatsApp ou Facebook ne le font presque jamais), qui reste au moins deux secondes sur la page visible, et dont le navigateur ne se
@@ -73,7 +74,7 @@ const cheminPropre = p => { const c = String(p || "/").split(/[?#]/)[0].replace(
 
 /* Renvoie une réponse si l'adresse est celle du compteur, sinon null. refus() vérifie le mot de passe administrateur. */
 export async function routeVisites(req, env, url, refus) {
-  if (!/^(?:\/[\w-]+)?\/api\/visites?\/?$/.test(url.pathname)) return null;
+  if (!/^(?:\/[\w-]+)?\/api\/visites?(?:\/public)?\/?$/.test(url.pathname)) return null;
   const objet = () => env.VISITES.get(env.VISITES.idFromName("site"));
   if (/\/api\/visite\/?$/.test(url.pathname)) {
     if (req.method !== "POST") return json({ erreur: "Méthode non permise." }, 405);
@@ -89,6 +90,10 @@ export async function routeVisites(req, env, url, refus) {
     return vide;
   }
   if (req.method !== "GET") return json({ erreur: "Méthode non permise." }, 405);
+  if (/\/public\/?$/.test(url.pathname)) {                                                    // compteur affiché à tous sur le site : deux nombres seulement
+    const c = await objet().chiffres();
+    return new Response(JSON.stringify({ total: c.total.v, aujourdhui: c.aujourdhui.v }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30" } });
+  }
   const non = await refus(req); if (non) return non;
   return json(await objet().chiffres());
 }
