@@ -26,7 +26,7 @@ fieldset{border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;
 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g .l2{grid-column:1/-1}@media(max-width:700px){.g{grid-template-columns:1fr}}
 .case{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;margin:14px 0 4px}.case input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.envc{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.adr{font-size:14px;font-weight:600;opacity:.85;overflow-wrap:anywhere;margin:6px 0 0}
-#msg{font-weight:600;min-height:26px}#msg.ok{color:var(--g)}#msg.err{color:#b3261e}
+#msg,#dc-m{font-weight:600;min-height:26px}#msg.ok,#dc-m.ok{color:var(--g)}#msg.ok::before,#dc-m.ok::before{content:"✓ "}#msg.err,#dc-m.err{color:#b3261e}
 .donnees h3{font-size:18px}
 dialog{border:0;border-radius:18px;padding:22px;max-width:560px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 12px 40px #0006}dialog::backdrop{background:#0a1e1699}dialog form{display:grid;gap:12px}dialog h2{margin:0;font-size:24px}.dc-n{font-weight:700;margin:0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--mut);font-size:15px}footer .lg svg{height:64px;width:auto;display:block}footer p{margin:6px 0}
@@ -224,7 +224,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
     d.afficherContacts = f.elements.namedItem("afficherContacts").checked; d.consentement = f.elements.namedItem("consentement").checked; d.t0 = t0;
     Object.keys(d).forEach(function (k) { if (/^niv\d/.test(k)) delete d[k]; }); d.lieu = lieuChoisi();
     var tk = f.querySelector('[name="cf-turnstile-response"]'); if (tk) d.turnstile = tk.value;
-    var bt = f.querySelector("button[type=submit]"); bt.disabled = true; m.textContent = M.envoi;
+    var bt = f.querySelector("button[type=submit]"); bt.disabled = true; m.textContent = M.envoi; m.className = "";
     fetch("/api/annuaire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.erreur || M.reseau); }); })
       .then(function () { f.reset(); videNiveaux(0); m.textContent = M.merci; m.className = "ok"; })
@@ -274,19 +274,21 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
 
   /* ---------- écrire à un spécialiste par l'APSA (demande reçue dans la page de gestion) ---------- */
   var dc = $("dc"), fc = $("fc"), cible = null;
-  function ouvrirContact(x) { cible = x; $("dc-n").textContent = nomComplet(x); $("dc-m").textContent = ""; fc.reset(); if (dc.showModal) dc.showModal(); else dc.setAttribute("open", ""); }
+  function ouvrirContact(x) { cible = x; $("dc-n").textContent = nomComplet(x); $("dc-m").textContent = ""; $("dc-m").className = ""; fc.reset(); if (dc.showModal) dc.showModal(); else dc.setAttribute("open", ""); }
   $("dc-x").addEventListener("click", function () { dc.close ? dc.close() : dc.removeAttribute("open"); });
   fc.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var E = fc.elements, nom = E.namedItem("nom").value.trim(), c = E.namedItem("contact").value.trim(), t = E.namedItem("texte").value.trim(), m = $("dc-m");
-    if (!nom || !c || !t) { m.textContent = M.manque; return; }
+    if (!nom || !c || !t) { m.textContent = M.manque; m.className = "err"; return; }
+    var bc = fc.querySelector("button[type=submit]"); if (bc) bc.disabled = true;
     var id = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }));
-    m.textContent = M.envoi;
+    m.textContent = M.envoi; m.className = "";
     fetch("/api/demande", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, type: "message", objet: ("Annuaire : " + nomComplet(cible)).slice(0, 120), nom: nom,
       courriel: /@/.test(c) ? c : "", telephone: /@/.test(c) ? "" : c, texte: t + "\n\n— Message pour " + nomComplet(cible) + " (fiche de l’annuaire " + cible.id + ")" }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.erreur || M.reseau); }); })
-      .then(function () { m.textContent = M.envoye; fc.reset(); })
-      .catch(function (e) { m.textContent = e.message && e.message !== "Failed to fetch" ? e.message : M.reseau; });
+      .then(function () { m.textContent = M.envoye; m.className = "ok"; fc.reset(); })
+      .catch(function (e) { m.textContent = e.message && e.message !== "Failed to fetch" ? e.message : M.reseau; m.className = "err"; })
+      .then(function () { if (bc) bc.disabled = false; });
   });
 
   charger();

@@ -135,7 +135,7 @@ label{display:grid;gap:6px;font-weight:500}
 input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 textarea{min-height:140px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
-#cMsg{min-height:1.4em;font-weight:500}
+#cMsg{min-height:1.4em;font-weight:600}#cMsg.ok{color:#0B7A4B}#cMsg.ok::before{content:"✓ "}#cMsg.err{color:#b3261e}
 .mail{font-weight:700;word-break:break-all}
 footer{padding:36px 0 50px;background:var(--card);color:var(--mute)}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
@@ -438,7 +438,7 @@ else{fr.closest('.phone').hidden=true}
 const T0c=Date.now();
 $('cF').onsubmit=async e=>{e.preventDefault();const t=tx(),m=$('cMsg');
   const d={nom:$('cN').value.trim(),email:$('cE').value.trim(),sujet:$('cS').value,message:$('cB').value.trim(),langue:L};
-  if(K.formulaire){const apsa={id:crypto.randomUUID(),site:$('cPot').value,t0:T0c,type:'message',objet:('[Kibo] '+d.sujet).slice(0,120),nom:d.nom,courriel:d.email,texte:d.message+'\n\n(Langue de la page : '+L+')'};try{const r=await fetch(K.formulaire,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(apsa)});if(!r.ok)throw 0;m.textContent=t.cOk;$('cF').reset()}catch(x){m.textContent=t.cErr}return}
+  if(K.formulaire){const apsa={id:crypto.randomUUID(),site:$('cPot').value,t0:T0c,type:'message',objet:('[Kibo] '+d.sujet).slice(0,120),nom:d.nom,courriel:d.email,texte:d.message+'\n\n(Langue de la page : '+L+')'};const b=$('cF').querySelector('[data-k="cSend"]');if(b.disabled)return;b.disabled=true;b.textContent=t.cSend+'…';m.className='';m.textContent='';try{const r=await fetch(K.formulaire,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(apsa)});if(!r.ok)throw 0;m.textContent=t.cOk;m.className='ok';$('cF').reset()}catch(x){m.textContent=t.cErr;m.className='err'}b.disabled=false;b.textContent=t.cSend;return}
   if(K.email){location.href=`mailto:${K.email}?subject=${encodeURIComponent('[Kibo] '+d.sujet)}&body=${encodeURIComponent(d.message+'\n\n— '+d.nom+' <'+d.email+'>')}`;m.textContent=t.cMailto;return}
   m.textContent=t.cNone};
 render();rLangs();
