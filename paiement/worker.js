@@ -20,6 +20,7 @@
  *   POST …/api/annuaire        inscription dans l'annuaire (en attente jusqu'à la validation par l'administrateur)
  *   GET  …/api/annuaire/<id>/contact  téléphone et e-mail d'une fiche publiée, si son titulaire a accepté de les afficher
  *   GET  …/api/annuaire/gestion, PUT et DELETE …/api/annuaire/<id>  validation, modification, suppression (mot de passe administrateur)
+ *   POST …/api/visite, GET …/api/visites  compteur de visiteurs du site, sans cookie (voir visites/visites.js ; lecture : mot de passe administrateur)
  *   …/api/compte/…             comptes utilisateurs du site et des applications : inscription, connexion, mot de passe oublié (voir comptes/comptes.js)
  *
  * Courriels : email() reçoit ce qui arrive sur contact@apsasante.com, le transfère et envoie l'accusé de réception (voir courriel/accuse.js).
@@ -34,7 +35,9 @@ export { Partage } from "../partage/partage.js";   // partage des données entre
 import { courrielEntrant, accuserFormulaire } from "../courriel/accuse.js";
 import { envoyerAvis } from "../courriel/notification.js";   // avis par e-mail pour chaque formulaire reçu
 import { routeCompte, tablesComptes, methodesComptes, APPS_COMPTE } from "../comptes/comptes.js";   // comptes utilisateurs (site et applications)
-export { Accuses } from "../courriel/accuse.js";   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
+export { Accuses } from "../courriel/accuse.js";
+import { routeVisites } from "../visites/visites.js";
+export { Visites } from "../visites/visites.js";   // compteur de visiteurs du site (personnes, pas robots)   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
 /* Mêmes formules, dans le même ordre, que sur le site. Les prix d'ici font foi. */
@@ -504,6 +507,10 @@ export default {
        sauf pour l'édition internationale et la page de paiement, qui ne servent que depuis le domaine officiel. */
     if (/\.workers\.dev$/.test(url.hostname) && /^\/(international|payer)(\/|$)/.test(url.pathname) && !/\/api\//.test(url.pathname) && (req.method === "GET" || req.method === "HEAD"))
       return Response.redirect(SITE(env) + url.pathname + url.search, 301);
+    if (/^(?:\/[\w-]+)?\/api\/visites?\/?$/.test(url.pathname)) {                                          // compteur de visiteurs (visites/visites.js)
+      try { return await routeVisites(req, env, url, r => refus(env, env.CAISSE.get(env.CAISSE.idFromName("apsa")), r)); }
+      catch (e) { console.error("visites", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); }
+    }
     const mc = /^(?:\/[\w-]+){0,2}\/api\/compte\/(inscription|sel|connexion|mdp|oubli|reinit|moi|deconnexion|gestion|csv)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
     if (mc) {
       const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
