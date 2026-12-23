@@ -13,9 +13,14 @@
  *   - au-delà de 60 accusés par heure (protection en cas d'envoi massif).
  * Cloudflare refuse en plus de répondre si l'expéditeur ne passe pas le contrôle DMARC.
  *
+ * Formulaires du site (message, adhésion, annuaire, contact Kibo) : la personne qui a laissé son e-mail reçoit le même
+ * accusé, envoyé par Brevo depuis contact@apsasante.com (secret BREVO_API_KEY ; Cloudflare n'écrit qu'aux adresses vérifiées).
+ * Mêmes limites : un accusé par adresse et par 24 heures, 60 par heure au plus.
+ *
  * Le registre (classe Accuses) ne garde qu'une empreinte SHA-256 de chaque adresse, pas l'adresse elle-même. */
 import { DurableObject } from "cloudflare:workers";
 import { EmailMessage } from "cloudflare:email";
+import { envoyerAuClient, COURRIEL_COMPTE } from "../comptes/comptes.js";   // envoi par Brevo aux adresses non vérifiées
 
 export const DOMAINE = "apsasante.com";
 export const ADRESSE_CONTACT = "contact@" + DOMAINE;
@@ -56,7 +61,7 @@ export function raisonDeNePasRepondre(expediteur, destinataire, entetes) {
   const h = n => (entetes.get(n) || "").trim().toLowerCase();
   if (h("auto-submitted") && h("auto-submitted") !== "no") return "réponse automatique (Auto-Submitted)";
   if (["bulk", "list", "junk", "auto_reply"].includes(h("precedence"))) return "envoi en nombre (Precedence)";
-  for (const n of ["list-id", "list-unsubscribe", "list-post", "x-autoreply", "x-autorespond", "x-autoresponder", "feedback-id"])
+  for (const n of ["list-id", "list-unsubscribe", "list-post", "x-autoreply", "x-autorespond", "x-autoresponder"])
     if (entetes.has(n)) return "liste de diffusion ou envoi automatique (" + n + ")";
   if (/oof|autoreply|all/.test(h("x-auto-response-suppress")) && /auto|absen|out of office|réponse automatique/i.test(entetes.get("subject") || "")) return "réponse d'absence";
   if (h("content-type").startsWith("multipart/report")) return "avis de remise ou de non-remise";
@@ -140,7 +145,6 @@ export function construireAccuse({ expediteur, messageId, sujet, maintenant = ne
     `In-Reply-To: ${sansSautDeLigne(messageId)}`,
     "Auto-Submitted: auto-replied",
     "X-Auto-Response-Suppress: All",
-    "Precedence: auto_reply",
     "MIME-Version: 1.0",
     `Content-Type: multipart/alternative; boundary="${frontiere}"`,
     "",
@@ -190,4 +194,25 @@ export async function courrielEntrant(message, env) {
     console.error("accusé refusé par Cloudflare :", e.code || "", e.message);
     try { await registre.liberer(cle); } catch { /* rien */ }
   }
+}
+
+/* ---------- Accusé pour les formulaires du site ---------- */
+export const SUJET_ACCUSE = "Accusé de réception APSA / Acknowledgement of receipt";
+
+/* Envoie l'accusé à la personne qui a rempli un formulaire. Ne lève jamais d'erreur ; renvoie la raison (pour les essais). */
+export async function accuserFormulaire(env, adresse) {
+  try {
+    const a = String(adresse || "").trim();
+    if (!a || !COURRIEL_COMPTE.test(a)) return "pas d'adresse e-mail";
+    const raison = raisonDeNePasRepondre(a, ADRESSE_CONTACT, new Headers({ "message-id": "<formulaire>" }));
+    if (raison) { console.log("accusé formulaire non envoyé :", raison); return raison; }
+    if (!env.BREVO_API_KEY) { console.log("accusé formulaire non envoyé : secret BREVO_API_KEY absent"); return "BREVO_API_KEY absent"; }
+    const registre = env.ACCUSES.get(env.ACCUSES.idFromName("contact")), cle = await empreinte(a);
+    const r = await registre.reserver(cle);
+    if (r !== "ok") { console.log("accusé formulaire non envoyé :", r === "deja" ? "déjà envoyé à cette adresse dans les 24 h" : "plafond horaire atteint"); return r; }
+    if (await envoyerAuClient(env, { a, sujet: SUJET_ACCUSE, texte: TEXTE, html: HTML })) { console.log("accusé formulaire envoyé"); return "envoyé"; }
+    await registre.liberer(cle);
+    console.error("accusé formulaire : envoi refusé");
+    return "refusé";
+  } catch (e) { console.error("accusé formulaire :", e.message); return "erreur"; }
 }

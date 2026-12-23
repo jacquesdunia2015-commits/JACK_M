@@ -31,7 +31,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { routePartage } from "../partage/partage.js";
 export { Partage } from "../partage/partage.js";   // partage des données entre téléphones (APSA Clinique)
-import { courrielEntrant } from "../courriel/accuse.js";
+import { courrielEntrant, accuserFormulaire } from "../courriel/accuse.js";
 import { envoyerAvis } from "../courriel/notification.js";   // avis par e-mail pour chaque formulaire reçu
 import { routeCompte, tablesComptes, methodesComptes, APPS_COMPTE } from "../comptes/comptes.js";   // comptes utilisateurs (site et applications)
 export { Accuses } from "../courriel/accuse.js";   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
@@ -343,6 +343,7 @@ async function routeAnnuaire(req, env, url, quoi, ctx) {
     if (r === "double") return rep({ erreur: "Une inscription existe déjà avec cette adresse e-mail. Pour la modifier, écrivez à contact@apsasante.com." }, 409);
     if (r === "plein") return rep({ erreur: "L’annuaire est complet pour le moment." }, 503);
     plusTard(ctx, avisAnnuaire(env, caisse, c.f));
+    plusTard(ctx, accuserFormulaire(env, c.f.courriel));                                          // accusé de réception à la personne
     return rep({ recu: true });
   }
   const mc = /^([0-9a-f-]{36})\/contact$/.exec(quoi);
@@ -597,7 +598,7 @@ export default {
         if (!/^[0-9a-f-]{36}$/.test(d.id) || !d.nom || !(d.telephone || d.courriel) || !d.texte) return rep({ erreur: "Il manque des informations." }, 400);
         if (await caisse.trop("dem:" + (req.headers.get("cf-connecting-ip") || "local"), 10, 10)) return rep({ erreur: "Trop de demandes. Réessayez dans dix minutes." }, 429);
         const r = await caisse.demande(d); if (!r) return rep({ erreur: "Le registre est plein." }, 503);
-        if (r === "nouveau") plusTard(ctx, avisDemande(env, caisse, d));                             // un seul avis par demande
+        if (r === "nouveau") { plusTard(ctx, avisDemande(env, caisse, d)); plusTard(ctx, accuserFormulaire(env, d.courriel)); }   // un seul avis et un seul accusé par demande
         return rep({ recu: true });
       }
       if (quoi === "demandes") {

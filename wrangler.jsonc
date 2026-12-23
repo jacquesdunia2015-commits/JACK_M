@@ -6,6 +6,8 @@
   "name": "apsasante",
   "main": "paiement/worker.js",
   "compatibility_date": "2025-12-01",
+  // Journaux du Worker visibles dans Cloudflare (Workers et Pages > apsasante > Observabilité / Logs)
+  "observability": { "enabled": true },
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa", "/apsa/*", "/app/api/*", "/kibo/api/*", "/qualicode/api/*", "/international", "/international/*", "/payer", "/payer/*"] },
   // Avis par e-mail des formulaires du site (courriel/notification.js) : Cloudflare n'envoie qu'aux adresses vérifiées dans Email Routing
   "send_email": [{ "name": "NOTIFICATION" }],
