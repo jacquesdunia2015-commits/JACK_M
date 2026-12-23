@@ -273,7 +273,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </div></div></section>
 
 <section id="contact"><div class="wrap contact">
-<div><h2 data-k="cT"></h2><p class="sub" data-k="cP"></p><p id="cMail" hidden><a class="mail" id="cMailA"></a></p></div>
+<div><h2 data-k="cT"></h2><p class="sub" data-k="cP"></p><p id="cMail" hidden><a class="mail" id="cMailA"></a><br><a class="mail" id="cSiteA" href="https://apsasante.com/" target="_blank" rel="noopener">www.apsasante.com</a></p></div>
 <form class="card" id="cF"><div class="piege" aria-hidden="true"><label>Site<input id="cPot" name="site" tabindex="-1" autocomplete="off"></label></div>
 <div class="two"><label><span data-k="cName"></span><input id="cN" required autocomplete="name"></label><label><span data-k="cMail"></span><input id="cE" type="email" required autocomplete="email"></label></div>
 <label><span data-k="cSub"></span><select id="cS"></select></label>
@@ -426,7 +426,7 @@ if(K.apk)$('apk').href=K.apk;else $('apk').hidden=true;
 const PAY=Object.entries(K.paiements||{}).filter(([k,v])=>v);
 if(PAY.length){$('buy').hidden=true;$('buyN').hidden=true;$('pays').hidden=false;$('pays').innerHTML=PAY.map(([k,v])=>`<a class="btn ${k==='mobileMoney'?'gold':k==='carte'?'':'line'}" href="${esc(v)}" target="_blank" rel="noopener">${{mobileMoney:'MTN MoMo · Airtel Money · M-Pesa',carte:'Visa · Mastercard · Apple Pay',paypal:'PayPal'}[k]}</a>`).join('')}else $('buy').href='app/#compte';
 if(K.api)$('buyN').hidden=true; // paiement en ligne et codes APSA dans l'application (onglet Abonnement)
-if(K.email){$('cMail').hidden=false;$('cMailA').href='mailto:'+K.email;$('cMailA').textContent=K.email}
+{const ke=K.email||(K.apsa&&K.apsa.email)||'';if(ke){$('cMail').hidden=false;$('cMailA').href='mailto:'+ke;$('cMailA').textContent=ke}}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
 $('nav').onclick=e=>{if(e.target.tagName==='A')$('nav').classList.remove('open')};
 // application dans la page : chargée seulement sur grand écran, quand on la voit

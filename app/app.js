@@ -406,7 +406,7 @@ function htmlContactsUsages() {
 function htmlCredit() {
   if (!ABO.fournisseur) return "";
   const contacts = htmlContactsUsages();
-  const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">${esc(ABO.site.replace(/^https:\/\//, ""))}</a>` : "";
+  const site = /^https:\/\//.test(ABO.site || "") ? ` · <a href="${esc(ABO.site)}" target="_blank" rel="noopener">www.${esc(ABO.site.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : "";
   const mail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ABO.email || "") ? ` · <a href="mailto:${esc(ABO.email)}">${esc(ABO.email)}</a>` : "";
   return `<a class="lienApsa" href="https://apsasante.com/" target="_blank" rel="noopener" aria-label="Site de l'APSA, apsasante.com"><img class="logoApsa" src="${LOGO_APSA}" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="200" height="77"></a><div>${T("Application créée par")} <b>${esc(ABO.fournisseur)}</b></div>${contacts}<div>${mail.replace(/^ · /, "")}${site}</div>${ABO.adresse ? `<div>${esc(ABO.adresse)}</div>` : ""}<div data-qr-apsa></div>`;
 }
