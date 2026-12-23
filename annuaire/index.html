@@ -29,6 +29,12 @@ fieldset{border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;
 #msg,#dc-m{font-weight:600;min-height:26px}#msg.ok,#dc-m.ok{color:var(--g)}#msg.ok::before,#dc-m.ok::before{content:"✓ "}#msg.err,#dc-m.err{color:#b3261e}
 .donnees h3{font-size:18px}
 dialog{border:0;border-radius:18px;padding:22px;max-width:560px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 12px 40px #0006}dialog::backdrop{background:#0a1e1699}dialog form{display:grid;gap:12px}dialog h2{margin:0;font-size:24px}.dc-n{font-weight:700;margin:0}
+/* photo du membre */
+.photo{display:flex;flex-direction:column;gap:6px}.ph-t{font-weight:600}.ph-z{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ph-v{width:120px;height:120px;border-radius:50%;background:var(--soft);border:2px dashed light-dark(#9fb5ab,#4d6a60);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--mut)}.ph-v.a{border-style:solid;border-color:var(--g)}.ph-v img{width:100%;height:100%;object-fit:cover;display:block}.ph-v svg{width:56px;height:56px}
+.ph-b{flex:1 1 260px;display:flex;flex-direction:column;gap:8px}.ph-b .btn{min-height:44px;font-size:15px;padding:0 16px;gap:8px}.ph-b .btn svg{width:20px;height:20px;flex:none}.ph-b .note{margin:0}#ph-m.err{color:#b3261e;font-weight:600}
+.cam{display:grid;gap:12px}.cam video{width:100%;max-height:62vh;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#000}.cam video.miroir{transform:scaleX(-1)}#cam-m{margin:0;min-height:22px}
+.fh{display:flex;gap:12px;align-items:center}.fh img{width:68px;height:68px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}.fh h3{margin:0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--mut);font-size:15px}footer .lg svg{height:64px;width:auto;display:block}footer p{margin:6px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><script src="/i18n/i18n.js"></script></head>
@@ -56,7 +62,16 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
 <label>Titre<select name="titre"><option value="">Aucun</option><option value="Pr">Professeur (Pr)</option><option value="Dr">Docteur (Dr)</option><option value="CT">Chef de travaux (CT)</option><option value="Ass.">Assistant (Ass.)</option><option value="M.">Monsieur (M.)</option><option value="Mme">Madame (Mme)</option><option value="Mlle">Mademoiselle (Mlle)</option></select></label>
 <label>Nom *<input name="nom" required maxlength="80" autocomplete="family-name"></label>
 <label>Post-nom<input name="postnom" maxlength="80"></label>
-<label>Prénom *<input name="prenom" required maxlength="80" autocomplete="given-name"></label></div></fieldset>
+<label>Prénom *<input name="prenom" required maxlength="80" autocomplete="given-name"></label>
+<div class="l2 photo" id="ph"><span class="ph-t">Photo (facultatif)</span><div class="ph-z">
+<div class="ph-v" id="ph-v" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5Z"/></svg></div>
+<div class="ph-b"><div class="b">
+<button type="button" class="btn s" id="ph-cam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>Prendre une photo</span></button>
+<button type="button" class="btn s" id="ph-fic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 14v2h14v-3l-4-4-5 5-2-2-3 2Zm3.5-10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>Choisir une photo</span></button>
+<button type="button" class="btn s" id="ph-x" hidden><span>Retirer la photo</span></button></div>
+<p class="note" id="ph-m">Prenez-vous en photo avec la caméra de votre téléphone ou de votre ordinateur, ou envoyez une photo que vous avez déjà. Tous les formats d’image sont acceptés (JPG, PNG, HEIC, WebP…).</p>
+<p class="note">La photo est recadrée en carré. Elle paraît sur votre fiche une fois l’inscription publiée.</p></div></div>
+<input type="file" id="ph-in" accept="image/*,.heic,.heif,.avif,.tif,.tiff,.bmp,.jfif,.webp" hidden tabindex="-1"><input type="file" id="ph-cap" accept="image/*" capture="user" hidden tabindex="-1"></div></div></fieldset>
 <fieldset><legend>Lieu d’exercice</legend><div class="g" id="lieu-g">
 <label>Pays où vous exercez *<select name="pays" required data-pays><option value="">Choisissez un pays</option></select></label>
 <label class="l2" id="lieu-p">Précisez le lieu (quartier, localité, village…)<input name="ville" maxlength="80" autocomplete="address-level2"></label></div>
@@ -88,6 +103,10 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
 <div class="encart donnees"><h3>Vos données</h3><p>Elles servent uniquement à l’annuaire de l’APSA. Elles sont gardées sur les serveurs de Cloudflare qui hébergent le site. L’APSA ne les vend pas et ne les transmet à personne.</p><p>Pour modifier ou supprimer votre fiche à tout moment, écrivez à <a href="mailto:contact@apsasante.com">contact@apsasante.com</a>.</p></div>
 </section>
 </main>
+<dialog id="dcam" aria-labelledby="dcam-t"><div class="cam"><h2 id="dcam-t">Prendre une photo</h2>
+<video id="cam-v" class="miroir" playsinline muted autoplay></video>
+<p class="note">Placez votre visage au centre, bien éclairé, puis prenez la photo.</p><p id="cam-m" class="note" role="status" aria-live="polite"></p>
+<div class="b"><button class="btn" type="button" id="cam-ok">Prendre la photo</button><button class="btn s" type="button" id="cam-sw" hidden>Changer de caméra</button><button class="btn s" type="button" id="cam-x">Annuler</button></div></div></dialog>
 <dialog id="dc" aria-labelledby="dc-t"><form id="fc" method="dialog"><h2 id="dc-t">Écrire à ce spécialiste</h2><p class="note">L’APSA transmet votre message au spécialiste.</p><p id="dc-n" translate="no" class="dc-n"></p>
 <label>Votre nom *<input name="nom" required maxlength="160" autocomplete="name"></label>
 <label>Votre e-mail ou téléphone *<input name="contact" required maxlength="140"></label>
@@ -121,7 +140,13 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
     e10: "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
     e11: "Une inscription existe déjà avec cette adresse e-mail. Pour la modifier, écrivez à contact@apsasante.com.",
     e12: "L’annuaire est complet pour le moment.", e13: "Trop de demandes. Réessayez plus tard.", e14: "Il manque des informations.",
-    e15: "Trop de demandes. Réessayez dans dix minutes."
+    e15: "Trop de demandes. Réessayez dans dix minutes.",
+    e16: "La photo n’est pas acceptée. Choisissez une autre photo, puis envoyez de nouveau.",
+    /* photo */
+    phPrep: "Préparation de la photo…", phOk: "Photo prête. Elle partira avec votre inscription.", phLourd: "Cette photo est trop lourde : 40 Mo au plus.",
+    phLue: "Cette image ne peut pas être lue. Essayez une autre photo, par exemple en JPG ou PNG.",
+    camAttente: "Ouverture de la caméra…", camNon: "La caméra ne peut pas s’ouvrir. Autorisez la caméra pour ce site dans votre navigateur, ou choisissez une photo.",
+    phAlt: "Photo de"
   };
   window.ANNUAIRE_TEXTES = M;
   var PAYS = ("DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH RE YT SH " +
@@ -148,8 +173,12 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
   var S = [];
   function nomComplet(x) { return [x.titre, (x.nom || "").toUpperCase(), x.postnom, x.prenom].filter(Boolean).join(" "); }   /* usage congolais : NOM, post-nom, prénom */
   function carte(x) {
-    var a = el("article", { "class": "fiche" });
-    a.appendChild(el("h3", { translate: "no" }, nomComplet(x)));
+    var a = el("article", { "class": "fiche" }), h = el("h3", { translate: "no" }, nomComplet(x));
+    if (x.photo && /^[a-z0-9]{1,16}$/.test(x.photo)) {
+      var fh = el("div", { "class": "fh" }), im = el("img", { src: "/api/annuaire/" + x.id + "/photo?v=" + x.photo, alt: M.phAlt + " " + nomComplet(x), loading: "lazy", decoding: "async", width: "68", height: "68" });
+      im.addEventListener("error", function () { im.remove(); });
+      fh.appendChild(im); fh.appendChild(h); a.appendChild(fh);
+    } else a.appendChild(h);
     var li = [x.fonction, x.institution].filter(Boolean).join(" · "); if (li) a.appendChild(el("p", { "class": "fn", translate: "no" }, li));
     var lieu = el("p", { "class": "lieu", translate: "no" }, (x.lieu || []).slice().reverse().concat([x.ville, nomPays(x.pays)]).filter(Boolean).join(", ")); a.appendChild(lieu);
     var dl = el("dl");
@@ -223,13 +252,91 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;colo
     var d = {}; new FormData(f).forEach(function (v, k) { d[k] = typeof v === "string" ? v.trim() : v; });
     d.afficherContacts = f.elements.namedItem("afficherContacts").checked; d.consentement = f.elements.namedItem("consentement").checked; d.t0 = t0;
     Object.keys(d).forEach(function (k) { if (/^niv\d/.test(k)) delete d[k]; }); d.lieu = lieuChoisi();
+    if (photo) d.photo = photo;
     var tk = f.querySelector('[name="cf-turnstile-response"]'); if (tk) d.turnstile = tk.value;
     var bt = f.querySelector("button[type=submit]"); bt.disabled = true; m.textContent = M.envoi; m.className = "";
     fetch("/api/annuaire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.erreur || M.reseau); }); })
-      .then(function () { f.reset(); videNiveaux(0); m.textContent = M.merci; m.className = "ok"; })
+      .then(function () { f.reset(); videNiveaux(0); photoVide(); m.textContent = M.merci; m.className = "ok"; })
       .catch(function (e) { m.textContent = e.message && e.message !== "Failed to fetch" ? e.message : M.reseau; m.className = "err"; if (window.turnstile) try { window.turnstile.reset(); } catch (z) { } })
       .then(function () { bt.disabled = false; });
+  });
+
+  /* ---------- photo : caméra (téléphone ou ordinateur) ou fichier, tous formats d'image ----------
+     La photo est lue dans le navigateur, recadrée en carré de 512 pixels et réenregistrée en JPEG avant l'envoi :
+     les données cachées du fichier d'origine (lieu GPS, appareil…) ne partent pas. HEIC/HEIF (iPhone) et TIFF :
+     décodeurs chargés seulement si le navigateur ne sait pas lire l'image (/vendor/heic2any.min.js, /vendor/UTIF.js). */
+  var photo = "", phM = $("ph-m"), phTexte = phM.textContent, phV = $("ph-v"), phVide0 = phV.innerHTML;
+  function phMsg(t, err) { phM.textContent = t; phM.className = "note" + (err ? " err" : ""); }
+  function photoVide() { photo = ""; phV.innerHTML = phVide0; phV.className = "ph-v"; $("ph-x").hidden = true; phMsg(phTexte); }
+  function scriptUne(u) { var k = "s:" + u; if (!LC[k]) LC[k] = new Promise(function (ok, ko) { var s = el("script", { src: u }); s.onload = ok; s.onerror = function () { delete LC[k]; ko(); }; document.head.appendChild(s); }); return LC[k]; }
+  function viaImg(b) {
+    return new Promise(function (ok, ko) { var u = URL.createObjectURL(b), i = new Image(); i.onload = function () { if (i.naturalWidth) ok(i); else ko(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); }; i.onerror = function () { URL.revokeObjectURL(u); ko(); }; i.src = u; });
+  }
+  function bitmap(b) { return window.createImageBitmap ? createImageBitmap(b, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(b); }) : Promise.reject(); }
+  function lisible(b) { return viaImg(b).catch(function () { return bitmap(b); }); }
+  function debut(b) { return (b.slice(0, 16).arrayBuffer ? b.slice(0, 16).arrayBuffer() : new Response(b.slice(0, 16)).arrayBuffer()).then(function (x) { return new Uint8Array(x); }); }
+  function decode(b) {
+    return lisible(b).catch(function () {
+      return debut(b).then(function (o) {
+        var ftyp = String.fromCharCode.apply(null, o.slice(4, 12));
+        if (/^ftyp(hei|hev|mif1|msf1)/.test(ftyp) || /\.hei[cf]$/i.test(b.name || "") || /hei[cf]/i.test(b.type || ""))
+          return scriptUne("/vendor/heic2any.min.js").then(function () { return window.heic2any({ blob: b, toType: "image/jpeg", quality: 0.92 }); })
+            .then(function (r) { return lisible(Array.isArray(r) ? r[0] : r); });
+        if ((o[0] === 0x49 && o[1] === 0x49 && o[2] === 42) || (o[0] === 0x4D && o[1] === 0x4D && o[3] === 42))
+          return Promise.all([scriptUne("/vendor/UTIF.js"), b.arrayBuffer ? b.arrayBuffer() : new Response(b).arrayBuffer()]).then(function (r) {
+            var U = window.UTIF, buf = r[1], ifds = U.decode(buf), p = ifds[0]; U.decodeImage(buf, p);
+            var c = document.createElement("canvas"); c.width = p.width; c.height = p.height;
+            c.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(U.toRGBA8(p)), p.width, p.height), 0, 0); return c;
+          });
+        throw new Error("illisible");
+      });
+    });
+  }
+  function carre(src, w, h) {                              /* carré centré, un peu vers le haut pour une photo en hauteur (le visage) */
+    var t = Math.min(w, h), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = c.height = Math.min(512, t);
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = "high";
+    x.drawImage(src, (w - t) / 2, h > w ? (h - t) * 0.3 : (h - t) / 2, t, t, 0, 0, c.width, c.height);
+    var q = 0.88, u = c.toDataURL("image/jpeg", q); while (u.length > 500000 && q > 0.5) { q -= 0.1; u = c.toDataURL("image/jpeg", q); }
+    return u;
+  }
+  function montre(u) { photo = u; var i = el("img", { src: u, alt: "" }); phV.replaceChildren(i); phV.className = "ph-v a"; $("ph-x").hidden = false; phMsg(M.phOk); }
+  function prendFichier(b) {
+    if (!b) return;
+    if (b.size > 40e6) { phMsg(M.phLourd, true); return; }
+    phMsg(M.phPrep);
+    decode(b).then(function (img) {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; if (!w || !h) throw 0;
+      montre(carre(img, w, h)); if (img.close) img.close();
+    }).catch(function () { phMsg(M.phLue, true); });
+  }
+  ["ph-in", "ph-cap"].forEach(function (i) { $(i).addEventListener("change", function () { prendFichier(this.files && this.files[0]); this.value = ""; }); });
+  $("ph-fic").addEventListener("click", function () { $("ph-in").click(); });
+  $("ph-x").addEventListener("click", photoVide);
+  /* caméra : sur téléphone, l'appareil photo du système ; sur ordinateur, la webcam dans la page */
+  var dcam = $("dcam"), video = $("cam-v"), flux = null, face = "user";
+  var tactile = function () { return window.matchMedia && matchMedia("(pointer: coarse)").matches && !matchMedia("(pointer: fine)").matches; };
+  function camStop() { if (flux) flux.getTracks().forEach(function (t) { t.stop(); }); flux = null; video.srcObject = null; }
+  function camFerme() { camStop(); if (dcam.open) { if (dcam.close) dcam.close(); else dcam.removeAttribute("open"); } }
+  function camOuvre() {
+    camStop(); $("cam-m").textContent = M.camAttente; $("cam-ok").disabled = true;
+    return navigator.mediaDevices.getUserMedia({ video: { facingMode: face, width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false }).then(function (s) {
+      flux = s; video.srcObject = s; video.className = face === "user" ? "miroir" : ""; $("cam-m").textContent = ""; $("cam-ok").disabled = false;
+      return video.play().catch(function () { }).then(function () { return navigator.mediaDevices.enumerateDevices ? navigator.mediaDevices.enumerateDevices() : []; })
+        .then(function (L) { $("cam-sw").hidden = L.filter(function (d) { return d.kind === "videoinput"; }).length < 2; });
+    });
+  }
+  $("ph-cam").addEventListener("click", function () {
+    if (tactile() || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { $("ph-cap").click(); return; }
+    face = "user"; if (dcam.showModal) dcam.showModal(); else dcam.setAttribute("open", "");
+    camOuvre().catch(function () { camFerme(); phMsg(M.camNon, true); });
+  });
+  $("cam-sw").addEventListener("click", function () { face = face === "user" ? "environment" : "user"; camOuvre().catch(function () { $("cam-m").textContent = M.camNon; }); });
+  $("cam-x").addEventListener("click", camFerme);
+  dcam.addEventListener("close", camStop);
+  $("cam-ok").addEventListener("click", function () {
+    var w = video.videoWidth, h = video.videoHeight; if (!w || !h) return;
+    montre(carre(video, w, h)); camFerme();
   });
 
   /* ---------- lieu : listes des divisions du pays, l'une après l'autre (données dans /annuaire/lieux/, voir annuaire/outils/lieux.js) ---------- */
