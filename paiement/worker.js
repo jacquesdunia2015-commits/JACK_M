@@ -20,6 +20,7 @@
  *   GET  …/api/annuaire        annuaire public des spécialistes en promotion de la santé (fiches publiées, exerçant en Afrique)
  *   POST …/api/annuaire        inscription dans l'annuaire (en attente jusqu'à la validation par l'administrateur)
  *   GET  …/api/annuaire/<id>/contact  téléphone et e-mail d'une fiche publiée, si son titulaire a accepté de les afficher
+ *   GET  …/api/annuaire/<id>/photo    photo d'une fiche publiée (toutes les fiches avec le mot de passe administrateur)
  *   GET  …/api/annuaire/gestion, PUT et DELETE …/api/annuaire/<id>  validation, modification, suppression (mot de passe administrateur)
  *   POST …/api/visite, GET …/api/visites/public, GET …/api/visites  compteur de visiteurs du site, sans cookie (voir visites/visites.js ; lecture : mot de passe administrateur)
  *   …/api/compte/…             comptes utilisateurs du site et des applications : inscription, connexion, mot de passe oublié (voir comptes/comptes.js)
@@ -181,7 +182,8 @@ export class Caisse extends DurableObject {
       CREATE INDEX IF NOT EXISTS parCle ON ventes(app, cle, statut); CREATE TABLE IF NOT EXISTS essais(cle TEXT, t INTEGER);
       CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);
       CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);
-      CREATE TABLE IF NOT EXISTS annuaire(id TEXT PRIMARY KEY, cree TEXT, maj TEXT, statut TEXT DEFAULT 'attente', courriel TEXT UNIQUE, donnees TEXT);`);
+      CREATE TABLE IF NOT EXISTS annuaire(id TEXT PRIMARY KEY, cree TEXT, maj TEXT, statut TEXT DEFAULT 'attente', courriel TEXT UNIQUE, donnees TEXT);
+      CREATE TABLE IF NOT EXISTS annuaire_photo(id TEXT PRIMARY KEY, type TEXT, data BLOB);`);
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "retour")) this.sql.exec("ALTER TABLE ventes ADD COLUMN retour TEXT DEFAULT ''");
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "appareil")) this.sql.exec("ALTER TABLE ventes ADD COLUMN appareil TEXT DEFAULT ''");
     tablesComptes(this.sql);                                                                        // comptes utilisateurs (comptes/comptes.js)
@@ -248,11 +250,20 @@ export class Caisse extends DurableObject {
   }
   docEffacer(nom) { this.sql.exec("DELETE FROM docs WHERE nom=?", nom); }
   /* Annuaire des spécialistes : une fiche par adresse e-mail ; statut attente, publie ou refuse. */
-  anCreer(f) {
+  anCreer(f, photo) {
     if (this.un("SELECT count(*) n FROM annuaire WHERE courriel=?", f.courriel.toLowerCase()).n) return "double";
     if (this.un("SELECT count(*) n FROM annuaire").n >= 20000) return "plein";
     const id = crypto.randomUUID(), t = new Date().toISOString();
+    if (photo) { f = { ...f, photo: Date.now().toString(36) }; this.sql.exec("INSERT OR REPLACE INTO annuaire_photo VALUES(?,?,?)", id, photo.type, photo.data); }
     this.sql.exec("INSERT INTO annuaire VALUES(?,?,?,?,?,?)", id, t, t, "attente", f.courriel.toLowerCase(), JSON.stringify(f)); return id;
+  }
+  /* photo : version (texte court) dans la fiche, image dans annuaire_photo */
+  anPhoto(id) { return this.un("SELECT type, data FROM annuaire_photo WHERE id=?", id) || null; }
+  anPhotoRetirer(id) {
+    const r = this.un("SELECT donnees FROM annuaire WHERE id=?", id); if (!r) return "absent";
+    const d = JSON.parse(r.donnees); delete d.photo;
+    this.sql.exec("DELETE FROM annuaire_photo WHERE id=?", id);
+    this.sql.exec("UPDATE annuaire SET maj=?, donnees=? WHERE id=?", new Date().toISOString(), JSON.stringify(d), id); return "ok";
   }
   anListe(statut) {
     return this.sql.exec(statut ? "SELECT * FROM annuaire WHERE statut=? ORDER BY cree" : "SELECT * FROM annuaire ORDER BY cree DESC", ...(statut ? [statut] : [])).toArray()
@@ -261,11 +272,11 @@ export class Caisse extends DurableObject {
   anLire(id) { const r = this.un("SELECT * FROM annuaire WHERE id=?", id); return r ? { id: r.id, statut: r.statut, ...JSON.parse(r.donnees) } : null; }
   anMaj(id, statut, f) {
     const r = this.un("SELECT * FROM annuaire WHERE id=?", id); if (!r) return "absent";
-    const d = f || JSON.parse(r.donnees);
+    const avant = JSON.parse(r.donnees), d = f ? { ...f, ...(avant.photo ? { photo: avant.photo } : {}) } : avant;
     if (f && this.un("SELECT count(*) n FROM annuaire WHERE courriel=? AND id<>?", d.courriel.toLowerCase(), id).n) return "double";
     this.sql.exec("UPDATE annuaire SET statut=?, maj=?, courriel=?, donnees=? WHERE id=?", statut || r.statut, new Date().toISOString(), d.courriel.toLowerCase(), JSON.stringify(d), id); return "ok";
   }
-  anEffacer(id) { this.sql.exec("DELETE FROM annuaire WHERE id=?", id); }
+  anEffacer(id) { this.sql.exec("DELETE FROM annuaire WHERE id=?", id); this.sql.exec("DELETE FROM annuaire_photo WHERE id=?", id); }
 }
 Object.assign(Caisse.prototype, methodesComptes);                                                   // cptCreer, cptTrouver… (comptes/comptes.js)
 const TYPES_DOC = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", txt: "text/plain; charset=utf-8" };
@@ -321,7 +332,19 @@ function anChamps(b) {                                                          
 }
 /* En public : le pays et les deux premiers niveaux du lieu seulement ; la précision libre n'est montrée que si aucun niveau n'a été choisi. */
 const anPublique = x => ({ id: x.id, titre: x.titre, nom: x.nom, postnom: x.postnom, prenom: x.prenom, pays: x.pays, lieu: (x.lieu || []).slice(0, 2).map(l => l.n), ville: (x.lieu || []).length ? "" : x.ville, diplome: x.diplome, intitule: x.intitule,
-  universite: x.universite, paysUniv: x.paysUniv, annee: x.annee || "", fonction: x.fonction, institution: x.institution, domaines: x.domaines, langues: x.langues, profil: x.profil, contacts: !!x.afficherContacts });
+  universite: x.universite, paysUniv: x.paysUniv, annee: x.annee || "", fonction: x.fonction, institution: x.institution, domaines: x.domaines, langues: x.langues, profil: x.profil, contacts: !!x.afficherContacts, photo: x.photo || "" });
+/* Photo de la fiche : la page la recadre et l'enregistre en JPEG (ou PNG, WebP) avant l'envoi ; on vérifie ici le type réel et le poids. */
+const MAX_PHOTO = 400000;
+function anPhotoLue(s) {                                                                            // « data:image/…;base64,… » → { type, data } ou { erreur }
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/.exec(String(s || ""));
+  const non = { erreur: "La photo n’est pas acceptée. Choisissez une autre photo, puis envoyez de nouveau." };
+  if (!m || m[2].length > MAX_PHOTO * 1.37) return non;
+  let o; try { o = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0)); } catch { return non; }
+  const a = (i, ...v) => v.every((x, k) => o[i + k] === x);
+  const type = a(0, 0xFF, 0xD8, 0xFF) ? "image/jpeg" : a(0, 0x89, 0x50, 0x4E, 0x47) ? "image/png" : a(0, 0x52, 0x49, 0x46, 0x46) && a(8, 0x57, 0x45, 0x42, 0x50) ? "image/webp" : "";
+  if (!type || o.byteLength < 200 || o.byteLength > MAX_PHOTO) return non;
+  return { type, data: o.buffer };
+}
 async function turnstileOk(env, jeton, ip) {                                                       // seulement si les clés Turnstile sont enregistrées
   if (!env.TURNSTILE_SECRET) return true;
   if (!jeton) return false;
@@ -335,18 +358,19 @@ async function routeAnnuaire(req, env, url, quoi, ctx) {
   if (!quoi && req.method === "POST") {
     if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
     const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
-    const t = await req.text(); if (t.length > 8000) return rep({ erreur: "Demande trop longue." }, 413);
+    const t = await req.text(); if (t.length > 8000 + MAX_PHOTO * 1.4) return rep({ erreur: "Demande trop longue." }, 413);
     let b; try { b = JSON.parse(t); } catch { return rep({ erreur: "Demande non valide." }, 400); }
     if (b?.site) return rep({ recu: true });                                                       // champ piège rempli : un robot
     if (b?.consentement !== true) return rep({ erreur: "Cochez la case qui accepte l’usage de vos informations." }, 400);
     if (!(Date.now() - Number(b?.t0) > 4000)) return rep({ erreur: "Vérifiez le formulaire, puis envoyez-le de nouveau." }, 400);
     const c = anChamps(b); if (c.erreur) return rep({ erreur: c.erreur }, 400);
+    const ph = b?.photo ? anPhotoLue(b.photo) : null; if (ph?.erreur) return rep({ erreur: ph.erreur }, 400);
     if (await caisse.trop("an:" + ip, 5, 60)) return rep({ erreur: "Trop d’inscriptions depuis cette connexion. Réessayez plus tard." }, 429);
     if (!(await turnstileOk(env, b?.turnstile, ip))) return rep({ erreur: "La vérification anti-robot a échoué. Rechargez la page et réessayez." }, 400);
-    const r = await caisse.anCreer(c.f);
+    const r = await caisse.anCreer(c.f, ph);
     if (r === "double") return rep({ erreur: "Une inscription existe déjà avec cette adresse e-mail. Pour la modifier, écrivez à contact@apsasante.com." }, 409);
     if (r === "plein") return rep({ erreur: "L’annuaire est complet pour le moment." }, 503);
-    plusTard(ctx, avisAnnuaire(env, caisse, c.f));
+    plusTard(ctx, avisAnnuaire(env, caisse, { ...c.f, photo: ph ? 1 : "" }));
     plusTard(ctx, accuserFormulaire(env, c.f.courriel));                                          // accusé de réception à la personne
     return rep({ recu: true });
   }
@@ -357,12 +381,24 @@ async function routeAnnuaire(req, env, url, quoi, ctx) {
     if (!x || x.statut !== "publie" || !x.afficherContacts) return rep({ erreur: "Coordonnées non disponibles." }, 404);
     return rep({ courriel: x.courriel, telephone: x.telephone });
   }
+  const mp = /^([0-9a-f-]{36})\/photo$/.exec(quoi);
+  if (mp && req.method === "GET") {                                                                // public : fiches publiées ; administrateur : toutes
+    const admin = !!req.headers.get("authorization");
+    if (admin) { const non = await refus(env, caisse, req); if (non) return non; }
+    const x = await caisse.anLire(mp[1]), p = x && x.photo ? await caisse.anPhoto(mp[1]) : null;
+    if (!p || (!admin && x.statut !== "publie")) return rep({ erreur: "Photo introuvable." }, 404);
+    return new Response(p.data, { headers: { "Content-Type": p.type, "Cache-Control": admin ? "no-store" : "public, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'", "X-Robots-Tag": "noindex" } });
+  }
   const non = await refus(env, caisse, req); if (non) return non;                                  // tout le reste : administrateur
   if (quoi === "gestion" && req.method === "GET") return rep({ fiches: (await caisse.anListe("")).map(x => ({ ...x, afrique: AFRIQUE.has(x.pays) })) });
   if (/^[0-9a-f-]{36}$/.test(quoi)) {
     if (req.method === "DELETE") { await caisse.anEffacer(quoi); return rep({ efface: true }); }
     if (req.method === "PUT") {
       let b; try { b = JSON.parse((await req.text()).slice(0, 8000)); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+      if (b?.photo === null) {                                                                     // retirer la photo
+        if ((await caisse.anPhotoRetirer(quoi)) === "absent") return rep({ erreur: "Fiche introuvable." }, 404);
+        const x = await caisse.anLire(quoi); return rep({ fiche: { ...x, afrique: AFRIQUE.has(x.pays) } });
+      }
       const statut = ["attente", "publie", "refuse"].includes(b?.statut) ? b.statut : "";
       let f = null; if (b?.fiche) { const c = anChamps(b.fiche); if (c.erreur) return rep({ erreur: c.erreur }, 400); f = c.f; }
       const r = await caisse.anMaj(quoi, statut, f);
@@ -466,7 +502,7 @@ function avisAnnuaire(env, caisse, f) {
     lignes: [["Nom", nom], ["Pays", f.pays], ["Lieu", [...(f.lieu || []).map(l => l.n), f.ville].filter(Boolean).join(", ")],
       ["Diplôme", [f.diplome && f.diplome[0].toUpperCase() + f.diplome.slice(1), f.intitule].filter(Boolean).join(", ")], ["Université", [f.universite, f.paysUniv, f.annee || ""].filter(Boolean).join(", ")],
       ["Fonction", [f.fonction, f.institution].filter(Boolean).join(", ")], ["Domaines", f.domaines], ["Langues", f.langues], ["Page professionnelle", f.profil],
-      ["E-mail", f.courriel], ["Téléphone", f.telephone], ["Coordonnées publiques", f.afficherContacts ? "Oui" : "Non"]],
+      ["E-mail", f.courriel], ["Téléphone", f.telephone], ["Coordonnées publiques", f.afficherContacts ? "Oui" : "Non"], ["Photo", f.photo ? "Oui (visible dans la page de gestion)" : "Non"]],
     repondreA: f.courriel,
     piedDePage: `Pour la publier ou la refuser : https://apsasante.com/gestion.html, rubrique Annuaire.`,
   });
@@ -521,7 +557,7 @@ export default {
     }
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
-    const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact)?|gestion))?\/?$/.exec(url.pathname);
+    const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact|\/photo)?|gestion))?\/?$/.exec(url.pathname);
     if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || "", ctx); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|accuses|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
     if (!m) {
