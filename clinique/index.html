@@ -127,19 +127,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 footer b{color:#fff}
 .apsa-top{border-left:0;padding-left:0;padding-right:14px;border-right:1px solid var(--line)}
 .cta.center{justify-content:center;margin-top:36px}
-</style>
+<!--az:css-->.az{--az-v:#0b7a4b;--az-l:rgba(120,135,150,.35);--az-s:rgba(120,135,150,.10)}
+.az-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:18px 0}
+.az-c{border:1px solid var(--az-l);border-radius:14px;padding:14px 16px;background:var(--az-s)}.az-c h3{margin:0 0 6px;font-size:18px;line-height:1.25}.az-c p{margin:0}
+.az-c.av{border-color:rgba(11,122,75,.35);background:rgba(11,122,75,.08)}
+.az-inst{display:grid;gap:8px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding-left:20px;margin:14px 0}
+.az-pas{border-left:5px solid #c9a227;background:rgba(201,162,39,.12);padding:12px 16px;border-radius:10px;margin:22px 0}.az-pas h3{margin:0 0 4px;font-size:18px}.az-pas p{margin:0}
+.az-cmpw{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch}.az-cmp{border-collapse:collapse;width:100%;min-width:660px;font-size:15px}
+.az-cmp th,.az-cmp td{border-bottom:1px solid var(--az-l);padding:9px 8px;text-align:left;vertical-align:top}.az-cmp thead th{background:var(--az-s)}
+.az-cmp .q{background:rgba(11,122,75,.10);font-weight:600}.az-note{font-size:14px;opacity:.8}
+.az-go{border:2px solid var(--az-v);border-radius:16px;padding:8px 20px 18px;background:rgba(11,122,75,.06)}
+.az-gol{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.az-gol ol{flex:1 1 300px;margin:0;padding-left:22px}.az-gol li{margin:6px 0}
+.az-qr{margin:0;text-align:center;font-size:13px}.az-qr svg{width:132px;height:132px;display:block;margin:0 auto 4px;background:#fff;border:1px solid var(--az-l);border-radius:8px;padding:4px}
+.az-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:12px 10px 0 0;padding:0 24px;border-radius:12px;background:var(--az-v);color:#fff!important;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 14px rgba(11,122,75,.3)}
+.az-btn.wa{background:#1a8d4c;font-size:16px}.az-btn.sec{background:transparent;color:var(--az-v)!important;border:2px solid var(--az-v);box-shadow:none;font-size:16px}
+.az-ctg{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}.az-f{flex:1 1 320px;min-width:0}.az-cto{flex:0 1 230px}
+.az-f label{display:block;font-weight:600;margin:12px 0 4px}.az-f input,.az-f textarea{width:100%;max-width:520px;padding:10px 12px;border:1px solid var(--az-l);border-radius:10px;font:inherit;color:inherit;background:transparent}
+.az-logo{display:inline-block;background:#fff;border-radius:10px;padding:6px 10px;margin-bottom:10px}.az-logo img{display:block;height:54px;width:auto}
+.az-cto p{margin:4px 0}.az-cto a{font-weight:600}
+@media (max-width:560px){.az-btn{display:flex;width:100%;margin-right:0}}
+<!--/az:css--></style>
 <script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <div class="flag"></div>
 <header>
   <div class="wrap bar">
-    <a class="apsa apsa-top" href="#contact" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="/logo-apsa.png" alt="APSA" width="34" height="34"></a>
+    <a class="apsa apsa-top" href="https://www.apsasante.com/" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img class="complet" src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="99" height="38"><img class="embleme" src="/logo-apsa.png" alt="APSA" width="34" height="34"></a>
     <a class="logo" href="#top" aria-label="APSA Clinique">APSA Clinique</a>
     <nav id="nav-clinique" aria-label="Menu">
       <a href="#pour-qui" data-i="n0">Pour qui</a>
       <a href="#fonctions" data-i="n1">Fonctions</a>
-      <a href="#prix" data-i="n2">Prix</a>
+      <!--az:menu--><a href="#commencer-ici">Commencer ici</a><!--/az:menu--><a href="#prix" data-i="n2">Prix</a>
       <a href="#questions" data-i="n3">Questions</a>
       <a href="#contact" data-i="n4">Contact</a>
     </nav>
@@ -154,11 +173,11 @@ footer b{color:#fff}
       <h1 data-i="h1">Fini les ruptures, les produits périmés et l'argent qui disparaît.</h1>
       <p class="lead" data-i="lead">APSA Clinique réunit votre stock, votre caisse, vos factures, vos assurances et vos dossiers patients dans une seule application. Sur téléphone ou ordinateur, même sans internet, en 29 langues.</p>
       <div class="cta">
-        <a class="btn main" href="/app/" data-i="try">Essayer gratuitement 30 jours</a>
+        <!--az:ci-haut--><a class="btn main" href="#commencer-ici">▶ Commencer ici</a><!--/az:ci-haut--><a class="btn main" href="/app/" data-i="try">Essayer gratuitement 30 jours</a>
         <a class="btn ghost" href="https://wa.me/243999870833" target="_blank" rel="noopener" data-i="wa">Demander une démonstration</a>
       </div>
       <small data-i="free">Toutes les fonctions ouvertes pendant l'essai. Sans engagement.</small>
-      <p class="smart" data-i="smart">Curieux ? Ouvrez l'application, chargez les données d'exemple et regardez une clinique tourner en deux minutes.</p>
+      <!--az:intl--><p style="margin:12px 0 0;font-size:15px"><a href="/international/">Vous êtes hors de la RDC ? Édition internationale d'APSA Clinique</a></p><!--/az:intl--><p class="smart" data-i="smart">Curieux ? Ouvrez l'application, chargez les données d'exemple et regardez une clinique tourner en deux minutes.</p>
     </div>
     <div class="mock" aria-label="Exemple d'écran : tableau de bord" role="img">
       <div class="top"><i></i><i></i><i></i><span data-i="m0">Exemple · Tableau de bord</span></div>
@@ -200,7 +219,17 @@ footer b{color:#fff}
     <div class="cta center"><a class="btn main" href="/app/" data-i="try3">Voir l'application maintenant</a></div>
   </div>
 </section>
-<section class="soft">
+<!--az:rubriques--><section class="az soft" id="importance"><div class="wrap"><h2>Pourquoi c&#x27;est important</h2>
+<div class="az-g"><div class="az-c"><h3>Le bon médicament, le jour où le malade arrive</h3><p>Une rupture de stock renvoie un malade sans traitement. APSA Clinique signale les articles sous le seuil et calcule les quantités à commander d&#x27;après la consommation réelle.</p></div><div class="az-c"><h3>Moins d&#x27;argent jeté avec les périmés</h3><p>Un lot périmé, c&#x27;est de l&#x27;argent perdu pour la structure. L&#x27;application prévient avant la date et fait sortir en premier le lot le plus proche de la péremption.</p></div><div class="az-c"><h3>Des comptes que l&#x27;on peut vérifier</h3><p>Chaque vente a son reçu, chaque mouvement porte la date et l&#x27;heure à la seconde. Le responsable sait où va chaque franc, et l&#x27;équipe travaille sur les mêmes chiffres.</p></div><div class="az-c"><h3>Le rapport du ministère sans recopiage</h3><p>Le rapport mensuel de gestion des médicaments se remplit tout seul : moins d&#x27;erreurs de calcul, moins de soirées à recopier les fiches, des chiffres fiables pour la zone de santé.</p></div><div class="az-c"><h3>Le secret médical respecté</h3><p>Les dossiers patients sont chiffrés et ne s&#x27;ouvrent qu&#x27;avec le mot de passe du personnel autorisé.</p></div></div>
+<h2>Les institutions à qui APSA Clinique s&#x27;adresse</h2>
+<ul class="az-inst"><li>Centres de santé et postes de santé</li><li>Hôpitaux publics, privés et confessionnels</li><li>Cliniques et polycliniques</li><li>Pharmacies et officines</li><li>Dépôts pharmaceutiques</li><li>Laboratoires d&#x27;analyses médicales</li><li>Structures appuyées par des ONG et des programmes de santé</li><li>Écoles de santé (ISTM) : apprendre la gestion des stocks sur des données d&#x27;exemple</li></ul>
+<p><a href="#ecrire">Votre structure veut une présentation à son équipe ? Écrivez-nous.</a></p>
+<h2>Ses avantages face au papier et au tableur</h2>
+<div class="az-g"><div class="az-c av"><h3>Tout au même endroit</h3><p>Stock, caisse, factures, assurances, laboratoire, dossiers patients et comptabilité simple : un seul outil au lieu de plusieurs cahiers et fichiers.</p></div><div class="az-c av"><h3>Elle prévient, au lieu de constater</h3><p>Alertes avant la péremption et sous le seuil, commandes proposées après trois mois d&#x27;utilisation.</p></div><div class="az-c av"><h3>Sans internet, sur téléphone ou ordinateur</h3><p>Elle s&#x27;ouvre dans le navigateur et s&#x27;installe en un geste. Internet sert seulement au partage entre téléphones.</p></div><div class="az-c av"><h3>Toute l&#x27;équipe sur le même stock</h3><p>Plusieurs téléphones partagent les mêmes chiffres, chaque personne avec son rôle et son mot de passe.</p></div><div class="az-c av"><h3>Dans votre langue</h3><p>29 langues, dont le français, l&#x27;anglais, le kiswahili, le lingala, le tshiluba et le kikongo.</p></div><div class="az-c av"><h3>Un prix simple</h3><p>Le même tarif pour toutes les structures, quelle que soit leur taille, après 30 jours gratuits.</p></div></div>
+<div class="az-pas"><h3>Ce qu&#x27;APSA Clinique ne fait pas encore</h3><p>Le paiement de l&#x27;abonnement se fait seulement par Airtel Money pour le moment. Le rapport mensuel ne part pas tout seul dans le DHIS2 : vous l&#x27;imprimez ou le téléchargez, puis la zone de santé le saisit. Sans partage activé, les données restent sur l&#x27;appareil : il faut télécharger une sauvegarde régulièrement. Les traductions ont été faites par IA et sont en relecture.</p></div>
+<h2 id="comparer">Tableau comparatif : APSA Clinique, fiches papier et tableur</h2><p>Les outils que beaucoup de formations sanitaires utilisent aujourd&#x27;hui pour suivre leur stock.</p>
+<div class="az-cmpw"><table class="az-cmp"><thead><tr><th scope="col">Fonction</th><th class="q" scope="col">APSA Clinique</th><th scope="col">Fiches et registres papier</th><th scope="col">Tableur (Excel)</th></tr></thead><tbody><tr><td>Alerte avant la péremption et sous le seuil</td><td class="q">Oui, automatique</td><td>Non : il faut relire les fiches</td><td>Possible, avec des formules à construire soi-même</td></tr><tr><td>Lots et dates de péremption par article</td><td class="q">Oui</td><td>Oui, à la main</td><td>Oui, à la main</td></tr><tr><td>Quantités à commander calculées sur la consommation</td><td class="q">Oui, après 3 mois d&#x27;utilisation</td><td>Non : calcul à la main</td><td>Possible, avec des formules à construire soi-même</td></tr><tr><td>Scanner des codes-barres et QR par la caméra</td><td class="q">Oui</td><td>Non</td><td>Seulement avec un lecteur branché</td></tr><tr><td>Caisse, reçus et factures à l&#x27;en-tête de la structure</td><td class="q">Oui</td><td>Carnet de reçus rempli à la main</td><td>Modèle à préparer soi-même</td></tr><tr><td>Part de l&#x27;assurance, part du patient et relevés</td><td class="q">Oui</td><td>À la main</td><td>À construire soi-même</td></tr><tr><td>Rapport mensuel du ministère</td><td class="q">Oui, rempli tout seul</td><td>Recopié à la main</td><td>À recalculer chaque mois</td></tr><tr><td>Plusieurs personnes sur le même stock</td><td class="q">Oui, partage entre téléphones avec des rôles</td><td>Un seul registre à la fois</td><td>Possible avec un fichier partagé en ligne</td></tr><tr><td>Date et heure de chaque mouvement</td><td class="q">Oui, à la seconde, automatiquement</td><td>Si on pense à l&#x27;écrire</td><td>Si on pense à la saisir</td></tr><tr><td>Dossiers patients protégés</td><td class="q">Chiffrés, ouverts par mot de passe</td><td>Cahier lisible par tous</td><td>Mot de passe possible sur le fichier</td></tr><tr><td>Fonctionne sans internet</td><td class="q">Oui</td><td>Oui</td><td>Oui, avec Excel installé</td></tr><tr><td>Coût</td><td class="q">30 jours gratuits, puis 5 $ par mois pendant 6 mois, puis 10 $ par mois ou moins avec les formules longues</td><td>Prix des fiches et des registres</td><td>Selon votre licence</td></tr></tbody></table></div>
+<p class="az-note">Un tableur peut faire beaucoup, mais il faut construire et entretenir soi-même les formules et les modèles. Microsoft Excel est une marque de Microsoft ; l&#x27;APSA n&#x27;a aucun lien avec cette société.</p></div></section><!--/az:rubriques--><section class="soft">
   <div class="wrap">
     <h2 data-i="hh">Démarrez en quelques minutes</h2>
     <div class="steps">
@@ -210,7 +239,9 @@ footer b{color:#fff}
     </div>
   </div>
 </section>
-<section class="price" id="prix">
+<!--az:commencer--><section class="az" id="commencer"><div class="wrap"><div class="az-go" id="commencer-ici"><h2>Commencer ici</h2><p>Trois gestes pour voir ce qu&#x27;APSA Clinique change dans votre travail.</p>
+<div class="az-gol"><ol><li>Appuyez sur « Commencer ici » ci-dessous, ou scannez le QR code avec votre téléphone.</li><li>Dans l&#x27;application, le bouton « Commencer ici » vous guide : créez vos articles, puis enregistrez chaque livraison dans « Entrées ».</li><li>Utilisez-la 30 jours gratuitement, avec toutes les fonctions, puis choisissez votre formule.</li></ol><figure class="az-qr"><svg role="img" aria-label="QR code : APSA Clinique" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#17334f" d="M2 2.5h7m2 0h2m3 0h1m1 0h1m1 0h7m-25 1h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h5m4 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h4m2 0h1m1 0h1m-17 1h1m5 0h1m1 0h1m2 0h8m2 0h3m-23 1h1m3 0h1m1 0h3m2 0h4m1 0h1m1 0h5m-24 1h3m1 0h1m1 0h2m1 0h2m1 0h4m2 0h2m1 0h1m1 0h2m-24 1h1m1 0h2m2 0h4m3 0h3m1 0h1m2 0h1m2 0h1m-19 1h4m1 0h2m3 0h1m1 0h2m4 0h1m-25 1h1m1 0h1m1 0h2m1 0h1m4 0h2m1 0h3m1 0h1m3 0h1m-24 1h1m1 0h1m1 0h4m1 0h1m4 0h3m1 0h4m1 0h2m-25 1h1m1 0h4m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m-25 1h1m1 0h1m2 0h9m1 0h6m1 0h1m-15 1h1m1 0h4m2 0h1m3 0h1m-21 1h7m4 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m1 0h3m3 0h1m-21 1h1m1 0h3m1 0h1m3 0h1m2 0h8m1 0h1m-23 1h1m1 0h3m1 0h1m4 0h1m2 0h2m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m5 0h2m1 0h1m-25 1h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h3m3 0h1m-25 1h7m1 0h4m4 0h1m1 0h1m2 0h1m2 0h1"/></svg><figcaption>Scannez pour ouvrir APSA Clinique</figcaption></figure></div>
+<p><a class="az-btn" href="https://apsasante.com/app/?commencer=1">▶ Commencer ici</a></p><p class="az-note">Pour l&#x27;avoir comme une application, utilisez le bouton « Installer » de cette page.</p></div></div></section><!--/az:commencer--><section class="price" id="prix">
   <div class="wrap">
     <h2 data-i="ph">Un prix simple, en dollars</h2>
     <p class="intro" data-i="pi">Le même tarif pour toutes les formations sanitaires, quelle que soit leur taille.</p>
@@ -274,7 +305,14 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="contact" id="contact">
+<!--az:ecrire--><section class="az soft" id="ecrire"><div class="wrap"><h2>Écrivez-nous</h2><p>Une question, une démonstration pour votre équipe, une erreur à signaler ? Remplissez ce formulaire.</p><div class="az-ctg"><form class="az-f" data-sujet="APSA Clinique : demande d&#x27;information" data-wa="243999870833">
+<label for="azcn">Votre nom</label><input id="azcn" name="nom" maxlength="100" autocomplete="name" required>
+<label for="azci">Structure ou organisation (facultatif)</label><input id="azci" name="inst" maxlength="150" autocomplete="organization">
+<label for="azcm">Votre adresse e-mail</label><input id="azcm" name="mail" type="email" maxlength="150" autocomplete="email" required>
+<label for="azct">Votre message</label><textarea id="azct" name="msg" rows="5" maxlength="3000" required></textarea>
+<div><button class="az-btn" type="submit" data-voie="mail">✉ Envoyer par e-mail</button><button class="az-btn wa" type="submit" data-voie="wa">Envoyer par WhatsApp</button></div><p class="az-note">Votre messagerie ou WhatsApp s&#x27;ouvre avec le message prêt. Il ne reste qu&#x27;à appuyer sur Envoyer.</p></form>
+<div class="az-cto"><a class="az-logo" href="https://www.apsasante.com/" target="_blank" rel="noopener" title="APSA, Actions pour la Promotion de la Santé en Afrique"><img src="/logo-apsa-complet.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="141" height="54"></a>
+<p><a href="tel:+243999870833">+243 999 870 833</a></p><p class="az-note">Appel, WhatsApp et Airtel Money</p><p><a href="mailto:contact@apsasante.com">contact@apsasante.com</a></p><p><a href="https://www.apsasante.com/" target="_blank" rel="noopener">www.apsasante.com</a></p><figure class="az-qr"><svg role="img" aria-label="QR code : apsasante.com" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#17334f" d="M2 2.5h7m1 0h1m3 0h3m3 0h7m-25 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h3m1 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h2m1 0h2m3 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m2 0h2m-15 1h1m2 0h10m1 0h4m2 0h1m1 0h3m-24 1h2m1 0h2m2 0h2m1 0h2m2 0h1m1 0h1m1 0h5m-22 1h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m1 0h2m1 0h1m2 0h1m-25 1h2m2 0h1m3 0h1m2 0h2m2 0h2m2 0h1m1 0h4m-24 1h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m5 0h1m-25 1h1m1 0h2m3 0h1m1 0h1m2 0h6m2 0h1m2 0h1m-24 1h3m1 0h3m2 0h1m3 0h6m1 0h5m-25 1h1m7 0h4m4 0h2m1 0h1m1 0h2m1 0h1m-25 1h1m1 0h5m1 0h1m3 0h9m1 0h2m-16 1h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m-24 1h7m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m2 0h4m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h3m1 0h3m1 0h1m2 0h5m-25 1h1m5 0h1m2 0h2m3 0h1m4 0h2m1 0h3m-25 1h7m1 0h2m2 0h1m3 0h2m3 0h1m2 0h1"/></svg><figcaption>Site de l&#x27;APSA : www.apsasante.com</figcaption></figure></div></div></div></section><!--/az:ecrire--><section class="contact" id="contact">
   <div class="wrap">
     <div>
       <h2 data-i="ch">Parlons de votre formation sanitaire</h2>
@@ -433,5 +471,20 @@ document.addEventListener("click",function(e){if(n.classList.contains("ouvert")&
 </script>
 <script src="/partage-apsa.js"></script>
 <script src="/apsa-installer.js" data-app="/app/" data-nom="APSA Clinique"></script>
-<script src="/visites/compteur.js" defer></script></body>
+<script src="/visites/compteur.js" defer></script><!--az:js--><script>
+/* Formulaire « Écrivez-nous » : prépare le message pour contact@apsasante.com (e-mail) ou pour WhatsApp (édition RDC). */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll("form.az-f"), function (fm) {
+    var voie = "mail";
+    Array.prototype.forEach.call(fm.querySelectorAll("button[data-voie]"), function (b) { b.addEventListener("click", function () { voie = b.getAttribute("data-voie"); }); });
+    fm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var v = function (n) { return (fm.elements[n].value || "").trim(); };
+      var corps = v("msg") + "\n\n" + v("nom") + (v("inst") ? "\n" + v("inst") : "") + "\n" + v("mail");
+      if (voie === "wa" && fm.getAttribute("data-wa")) window.open("https://wa.me/" + fm.getAttribute("data-wa") + "?text=" + encodeURIComponent(fm.getAttribute("data-sujet") + "\n\n" + corps), "_blank", "noopener");
+      else location.href = "mailto:contact@apsasante.com?subject=" + encodeURIComponent(fm.getAttribute("data-sujet")) + "&body=" + encodeURIComponent(corps);
+    });
+  });
+})();
+</script><!--/az:js--></body>
 </html>
