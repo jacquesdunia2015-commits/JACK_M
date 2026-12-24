@@ -35,6 +35,25 @@ form input,form select{width:100%;max-width:420px;padding:10px;border:1px solid 
 footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
 .cmpw{overflow-x:auto;margin:10px 0}.cmp{max-width:none;min-width:640px;font-size:15px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.cmp thead th{background:var(--soft);color:var(--bleu)}.cmp td.q{background:#eef8f2;font-weight:600}
 .plus{padding-left:20px}.plus li{margin:4px 0}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.htx{flex:1 1 420px;min-width:0}.marque{display:flex;gap:14px;align-items:center;margin-top:16px}.marque img{border-radius:16px;flex:none}
+.marque h1{margin:0}.tag{margin:2px 0 0;color:var(--vert);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.tels{flex:0 1 330px;display:flex;justify-content:center;min-width:0}.tel{width:46%;max-width:160px;height:auto;border:7px solid #0d1b2a;border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.18)}.tel.t2{margin:36px 0 0 -14px}
+.btn.ici{background:var(--vert);font-size:18px;padding:14px 24px;box-shadow:0 4px 14px rgba(11,122,75,.3)}
+.lien{display:inline-block;margin:14px 0 0;font-weight:600;color:var(--bleu)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.c.av{background:#eef8f2;border-color:#cfe8da}
+.etapes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding:0;list-style:none;counter-reset:e}
+.etapes li{counter-increment:e;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.etapes li b{display:block;color:var(--bleu)}.etapes li b:before{content:counter(e) ". "}
+.inst{display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));padding-left:20px}
+.pas{border-left:5px solid #c9a227;background:#fbf6e6;padding:10px 14px;border-radius:10px;margin:16px 0}
+.go{border:2px solid var(--vert);border-radius:16px;padding:6px 18px 16px;margin-top:34px;background:#f6fbf8}
+.gol{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.gol ol{flex:1 1 300px;margin:0;padding-left:22px}.gol li{margin:6px 0}
+.qr{margin:0;text-align:center;font-size:13px;color:var(--muted)}.qr svg{width:130px;height:130px;display:block;margin:0 auto 4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
+.ctg{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}.fct{flex:1 1 320px;min-width:0}.cto{flex:0 1 220px}
+form textarea{width:100%;max-width:520px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.adr{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.tels{display:none}.btn{display:block;text-align:center;margin-right:0}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -48,41 +67,64 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
 </header>
 
 <main data-l="fr">
-  <h1>QualiCode</h1>
-  <p class="intro">Le logiciel d'analyse qualitative pour vos mémoires, thèses et études de terrain. Il fonctionne sans internet, sur ordinateur et téléphone, en 12 langues. Vos données restent sur votre appareil.</p>
-  <p><a class="btn" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Ouvrir QualiCode</a></p>
-  <h2>Ce qu'il fait</h2>
-  <div class="grille">
-    <div class="c"><b>Importer</b>Entretiens Word, PDF, texte, audio et vidéo, discussions WhatsApp, enquêtes CSV, images.</div>
-    <div class="c"><b>Coder</b>Codes et sous-codes, codage à la souris ou au doigt, codage automatique, mémos et commentaires.</div>
-    <div class="c"><b>Analyser</b>Matrices, co-occurrences, comparaison de groupes, fréquences de mots, khi-deux, corrélations, accord inter-codeurs.</div>
-    <div class="c"><b>Rendre</b>Rapport Word, exports Excel, échange avec NVivo, MAXQDA et ATLAS.ti (REFI-QDA), export vers R et SPSS.</div>
-  </div>
-  <h2 id="comparer">QualiCode, MAXQDA et NVivo</h2>
-  <p>QualiCode travaille comme les grands logiciels d'analyse qualitative : vous importez vos entretiens, vous codez les passages, vous écrivez vos mémos, vous retrouvez les extraits par code et vous comparez les groupes. Il échange aussi ses projets avec eux, au format standard REFI-QDA.</p>
+  <section class="hero">
+    <div class="htx">
+      <div class="marque"><img src="/qualicode/img/icone-qualicode.png" alt="" width="64" height="64"><div><h1>QualiCode</h1><p class="tag">Analyse qualitative de données</p></div></div>
+      <p class="intro">Le logiciel d&#x27;analyse qualitative pour vos mémoires, thèses, évaluations et études de terrain. Il s&#x27;ouvre dans le navigateur, sur ordinateur et sur téléphone, fonctionne sans internet et parle 12 langues, dont le lingala, le swahili, le kinyarwanda et le wolof.</p>
+      <div class="libre"><b>Gratuit pour tout le monde jusqu&#x27;au 31 décembre 2027</b> Toutes les fonctions, sans clé ni paiement.</div>
+      <p><a class="btn ici" href="#commencer">Commencer ici →</a><a class="btn sec" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Ouvrir QualiCode</a><a class="lien" href="#comparer">Comparer avec NVivo et MAXQDA</a></p>
+    </div>
+    <div class="tels" aria-hidden="true"><img class="tel" src="/qualicode/img/capture-texte.jpg" alt="" width="250" height="450"><img class="tel t2" src="/qualicode/img/capture-frequences.jpg" alt="" width="250" height="450"></div>
+  </section>
+  <h2>À quoi sert QualiCode</h2>
+  <p>Une étude qualitative produit des heures d&#x27;entretiens, de groupes de discussion, de notes de terrain et de réponses ouvertes. QualiCode vous aide à transformer ces textes en résultats que vous pouvez défendre devant un jury, un bailleur ou un comité.</p>
+  <p>Vous importez vos transcriptions, vous surlignez les passages importants et vous leur donnez des codes (des thèmes). QualiCode retrouve ensuite tous les extraits d&#x27;un même thème, compare ce que disent les femmes et les hommes, les villes et les villages, compte les thèmes et prépare un rapport Word prêt à joindre à votre mémoire.</p>
+  <h3>Une analyse en 5 étapes</h3>
+  <ol class="etapes"><li><b>Importer</b>Vos entretiens Word ou PDF, audio et vidéo, discussions WhatsApp, enquêtes CSV.</li><li><b>Coder</b>Surlignez un passage et donnez-lui un thème, à la souris ou au doigt.</li><li><b>Écrire</b>Notez vos idées dans des mémos, liés au projet, à un document ou à un code.</li><li><b>Analyser</b>Retrouvez les extraits par thème, comparez les groupes, mesurez l&#x27;accord entre codeurs.</li><li><b>Présenter</b>Rapport Word, tableaux Excel, nuage de mots, carte conceptuelle, export vers R et SPSS.</li></ol>
+  <h2>Pourquoi c&#x27;est important</h2>
+  <div class="grille g2"><div class="c"><b>La voix des personnes</b>Les études qualitatives donnent la parole aux patients, aux soignants et aux communautés. Leurs mots expliquent ce que les chiffres ne disent pas : pourquoi un service n&#x27;est pas utilisé, ce qui freine un changement, ce qui marche sur le terrain.</div><div class="c"><b>Une analyse rigoureuse et vérifiable</b>Un jury ou un bailleur veut savoir d&#x27;où viennent vos résultats. Avec QualiCode, chaque thème renvoie aux extraits exacts, chaque décision est notée dans un mémo et l&#x27;accord entre codeurs se mesure par le kappa de Cohen.</div><div class="c"><b>Un outil à la portée de tous</b>Les grands logiciels coûtent cher, demandent un ordinateur récent et souvent une connexion. Faute de licence, beaucoup d&#x27;étudiants codent encore à la main dans Word ou Excel. QualiCode marche sur un vieil ordinateur, dans un cybercafé ou sur un téléphone, sans internet.</div><div class="c"><b>Des données qui restent chez vous</b>Les entretiens contiennent souvent des informations sensibles. QualiCode ne les envoie à aucun serveur : elles restent sur votre appareil, et vous pouvez protéger le projet par un mot de passe (chiffrement AES-256).</div></div>
+  <h2>À qui s&#x27;adresse QualiCode</h2>
+  <div class="grille"><div class="c qui"><b>Étudiants</b>Mémoires de licence, de master et thèses de doctorat en santé publique, sciences sociales, éducation, gestion.</div><div class="c qui"><b>Enseignants et encadreurs</b>Cours de méthodologie : chaque étudiant pratique sur son propre téléphone ou ordinateur.</div><div class="c qui"><b>Chercheurs</b>Études qualitatives et méthodes mixtes, publications, projets multi-sites.</div><div class="c qui"><b>ONG et bureaux d&#x27;études</b>Évaluations de projets, études de base, enquêtes de satisfaction, rapports aux bailleurs.</div><div class="c qui"><b>Programmes de santé</b>Ministères, programmes nationaux, zones de santé et hôpitaux : enquêtes auprès des patients et du personnel.</div><div class="c qui"><b>Entreprises et consultants</b>Études de marché, avis des clients, entretiens avec les employés.</div></div>
+  <h2>Les institutions à qui QualiCode s&#x27;adresse</h2>
+  <ul class="inst"><li>Universités et instituts supérieurs</li><li>Écoles et instituts de santé publique</li><li>Instituts supérieurs des techniques médicales (ISTM)</li><li>Centres et instituts de recherche</li><li>ONG nationales et internationales</li><li>Ministères, programmes nationaux et zones de santé</li><li>Hôpitaux et centres de santé</li><li>Bureaux d&#x27;études et cabinets de conseil</li></ul>
+  <p><a href="#contact">Votre institution veut utiliser QualiCode ? Écrivez-nous pour une présentation à votre équipe.</a></p>
+  <h2>Ce que fait QualiCode</h2>
+  <div class="grille"><div class="c"><b>Importer</b>Word (.docx), PDF, texte, enquêtes CSV, images, discussions WhatsApp, publications des réseaux sociaux (CSV, JSON), références Zotero, EndNote et Mendeley.</div><div class="c"><b>Audio et vidéo</b>Lecteur horodaté pour transcrire vous-même, vitesse réglable, horodatages cliquables, codage direct sur la piste.</div><div class="c"><b>Coder</b>Codes et sous-codes sans limite, couleurs, codage in vivo, codage automatique par mots-clés, poids des segments, zones d&#x27;images.</div><div class="c"><b>Mémos</b>Mémos de projet, de document et de code, commentaires sur les extraits.</div><div class="c"><b>Analyser</b>Matrices codes × documents, co-occurrences, comparaison de groupes, fréquences de mots, mots en contexte, requêtes enregistrées.</div><div class="c"><b>Statistiques</b>Khi-deux, V de Cramér, corrélations de Spearman et Pearson, accord inter-codeurs (kappa de Cohen), pont vers R, SPSS et jamovi.</div><div class="c"><b>Travail en équipe</b>Fusion des projets de plusieurs codeurs, dossier partagé (Drive, Dropbox, clé USB), collaboration en temps réel.</div><div class="c"><b>IA, si vous le voulez</b>Suggestions de codage par IA avec votre propre clé : vous validez chaque suggestion, rien ne part sans votre accord.</div><div class="c"><b>Présenter</b>Rapport Word, exports Excel, cartes conceptuelles, nuage de mots, portrait de document, rapport imprimable en PDF.</div><div class="c"><b>Échanger</b>Import et export REFI-QDA (.qdpx) : continuez un projet dans MAXQDA, NVivo ou ATLAS.ti, et l&#x27;inverse.</div></div>
+  <p class="note">Manuels d&#x27;utilisation en PDF : dans QualiCode, Accueil, groupe « Documentation ».</p>
+  <h2>Les avantages de QualiCode face à NVivo, MAXQDA et les autres</h2>
+  <div class="grille g3"><div class="c av"><b>Gratuit jusqu&#x27;à fin 2027, puis à la carte</b>Aucune licence à payer jusqu&#x27;au 31 décembre 2027. Ensuite, vous payez seulement le temps dont vous avez besoin : un jour, une semaine, un mois ou un an.</div><div class="c av"><b>Rien à installer</b>QualiCode s&#x27;ouvre dans le navigateur. Il marche aussi sur les ordinateurs où l&#x27;on n&#x27;a pas le droit d&#x27;installer un logiciel, comme au travail ou au cybercafé.</div><div class="c av"><b>Sans internet</b>Après la première ouverture, tout marche hors connexion, même dans le navigateur. Utile là où l&#x27;internet est cher ou coupe souvent.</div><div class="c av"><b>Sur téléphone</b>Android et iPhone, avec une mise en page adaptée et le codage au doigt. MAXQDA et NVivo Desktop demandent un ordinateur Windows ou Mac.</div><div class="c av"><b>Dans votre langue</b>12 langues d&#x27;interface, dont le lingala, le swahili de la RDC, le kiswahili, le kinyarwanda et le wolof.</div><div class="c av"><b>Sans risque</b>Grâce au format REFI-QDA, vous pouvez passer de QualiCode à MAXQDA, NVivo ou ATLAS.ti et revenir : votre travail n&#x27;est jamais enfermé.</div></div>
+  <div class="pas"><b>Ce que QualiCode ne fait pas encore</b> Pas de transcription automatique de l&#x27;audio (le lecteur vous aide à transcrire vous-même), pas d&#x27;import RTF ni ODT, et pas encore de version à installer comme logiciel classique sur Windows ou Mac. Ces points sont sur notre feuille de route.</div>
+  <h2 id="comparer">Tableau comparatif : QualiCode, MAXQDA et NVivo</h2>
+  <p>Les fonctions qui comptent le plus pour un mémoire ou une étude de terrain.</p>
   <div class="cmpw"><table class="cmp">
-    <thead><tr><th>Fonction</th><th>QualiCode</th><th>MAXQDA</th><th>NVivo</th></tr></thead>
+    <thead><tr><th>Fonction</th><th class="q">QualiCode</th><th>MAXQDA</th><th>NVivo</th></tr></thead>
     <tbody>
       <tr><td>Codes et sous-codes, mémos, extraits retrouvés par code</td><td class="q">Oui</td><td>Oui</td><td>Oui</td></tr>
-      <tr><td>Matrices, fréquences des mots, nuage de mots, carte conceptuelle</td><td class="q">Oui</td><td>Oui</td><td>Oui</td></tr>
+      <tr><td>Matrices, co-occurrences, comparaison de groupes</td><td class="q">Oui</td><td>Oui</td><td>Oui</td></tr>
+      <tr><td>Fréquences de mots, nuage de mots, carte conceptuelle</td><td class="q">Oui</td><td>Oui</td><td>Oui</td></tr>
+      <tr><td>Accord inter-codeurs (kappa de Cohen)</td><td class="q">Oui</td><td>Oui</td><td>Oui</td></tr>
       <tr><td>Échange de projets au format REFI-QDA (.qdpx)</td><td class="q">Oui</td><td>Oui</td><td>Oui</td></tr>
-      <tr><td>S'ouvre dans le navigateur, sans installation</td><td class="q">Oui</td><td>Non : logiciel à installer sur Windows ou Mac</td><td>Oui avec NVivo AI Cloud ; NVivo Desktop s'installe sur Windows ou Mac</td></tr>
+      <tr><td>S&#x27;ouvre dans le navigateur, sans installation</td><td class="q">Oui</td><td>Non : logiciel à installer sur Windows ou Mac</td><td>Oui avec NVivo AI Cloud ; NVivo Desktop s&#x27;installe sur Windows ou Mac</td></tr>
       <tr><td>Fonctionne sans internet</td><td class="q">Oui, même dans le navigateur</td><td>Oui, une fois installé</td><td>NVivo Desktop : oui. NVivo AI Cloud : non, il demande une connexion</td></tr>
-      <tr><td>Sur téléphone Android</td><td class="q">Oui</td><td>Non : Windows ou Mac</td><td>NVivo Desktop : non, Windows ou Mac</td></tr>
-      <tr><td>Essai gratuit</td><td class="q">Gratuit jusqu'au 31 décembre 2027, puis 5 jours d'essai</td><td>14 jours</td><td>Voir le site de Lumivero</td></tr>
-      <tr><td>Prix pour un étudiant</td><td class="q">Gratuit jusqu'au 31 décembre 2027, ensuite 199 $ par an</td><td>124,95 $ pour 12 mois, taxes comprises</td><td>130 $ par an (NVivo Desktop)</td></tr>
-      <tr><td>Achat pour un jour ou une semaine</td><td class="q">Oui : 4 $ le jour, 15 $ la semaine</td><td>Non : 6 ou 12 mois pour les étudiants</td><td>Non : abonnement d'un an pour les étudiants</td></tr>
+      <tr><td>Sur téléphone (Android, iPhone)</td><td class="q">Oui</td><td>Non : Windows ou Mac</td><td>NVivo Desktop : non, Windows ou Mac</td></tr>
+      <tr><td>Interface en langues africaines (lingala, swahili, kinyarwanda, wolof)</td><td class="q">Oui</td><td>Non</td><td>Non</td></tr>
+      <tr><td>Transcription automatique de l&#x27;audio</td><td class="q">Non : lecteur horodaté pour transcrire soi-même</td><td>Oui, payante (60 minutes offertes à l&#x27;activation)</td><td>Oui, payante (incluse en partie dans NVivo AI Cloud)</td></tr>
+      <tr><td>Intelligence artificielle</td><td class="q">Suggestions de codage avec votre propre clé IA, validées une à une</td><td>AI Assist : version gratuite limitée, version Premium payante</td><td>Incluse dans NVivo AI Cloud ; pas dans NVivo Desktop</td></tr>
+      <tr><td>Travail en équipe</td><td class="q">Fusion de projets, dossier partagé, temps réel, sans frais</td><td>TeamCloud, en option payante</td><td>Collaboration Cloud pour Desktop, 99 $ par an</td></tr>
+      <tr><td>Essai gratuit</td><td class="q">Gratuit jusqu&#x27;au 31 décembre 2027, puis 5 jours d&#x27;essai</td><td>14 jours</td><td>Voir le site de Lumivero</td></tr>
+      <tr><td>Prix pour un étudiant</td><td class="q">Gratuit jusqu&#x27;au 31 décembre 2027, ensuite 199 $ par an</td><td>124,95 $ pour 12 mois, taxes comprises</td><td>130 $ par an (Desktop) ; 199 $ par an (AI Cloud)</td></tr>
+      <tr><td>Prix pour un enseignant ou un chercheur</td><td class="q">Gratuit jusqu&#x27;au 31 décembre 2027, ensuite 199 $ par an</td><td>Licence Académie, prix affiché au panier</td><td>520 $ par an (Desktop) ; 770 $ par an (AI Cloud)</td></tr>
+      <tr><td>Achat pour un jour ou une semaine</td><td class="q">Oui : 4 $ le jour, 15 $ la semaine</td><td>Non : 6 ou 12 mois pour les étudiants</td><td>Non : abonnement d&#x27;un an</td></tr>
     </tbody>
   </table></div>
-  <h3>Ce qui distingue QualiCode</h3>
-  <ul class="plus">
-    <li>Gratuit pour tout le monde jusqu'au 31 décembre 2027, avec toutes les fonctions.</li>
-    <li>Il s'ouvre dans le navigateur, sur ordinateur et sur téléphone Android, et continue de marcher sans internet.</li>
-    <li>Vous pouvez payer seulement le temps dont vous avez besoin : un jour, une semaine ou un mois.</li>
-    <li>Vos entretiens restent sur votre appareil.</li>
-    <li>Grâce au format REFI-QDA, vous pouvez continuer un projet QualiCode dans MAXQDA ou NVivo, et l'inverse.</li>
-  </ul>
-  <p class="note">Prix et fonctions de MAXQDA et NVivo relevés sur maxqda.com et lumivero.com le 22 décembre 2026 ; ils peuvent changer. MAXQDA (VERBI GmbH) et NVivo (Lumivero) sont des marques de leurs propriétaires. QualiCode et l'APSA n'ont aucun lien avec ces sociétés.</p>
+  <p class="note">Prix et fonctions de MAXQDA et NVivo relevés sur maxqda.com et lumivero.com les 22 et 24 décembre 2026, en dollars américains ; ils peuvent changer. MAXQDA Tailwind, outil d&#x27;IA en ligne de la même société, est un produit séparé et n&#x27;est pas comparé ici. MAXQDA (VERBI GmbH), NVivo (Lumivero) et ATLAS.ti sont des marques de leurs propriétaires. QualiCode et l&#x27;APSA n&#x27;ont aucun lien avec ces sociétés.</p>
+  <section class="go" id="commencer">
+    <h2>Commencer ici</h2><p>Trois gestes suffisent pour faire votre première analyse.</p>
+    <div class="gol"><ol><li>Appuyez sur « Ouvrir QualiCode » ci-dessous, ou scannez le QR code avec votre téléphone.</li><li>Dans QualiCode, appuyez sur « Commencer ici » : le projet exemple vous montre tout en quelques minutes.</li><li>Créez votre projet, importez votre premier entretien et surlignez votre premier passage.</li></ol>
+    <figure class="qr"><svg role="img" aria-label="QR code : QualiCode" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#17334f" d="M2 2.5h7m1 0h1m1 0h1m1 0h3m2 0h1m2 0h3m3 0h7m-33 1h1m5 0h1m3 0h2m4 0h1m7 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m8 0h1m6 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h2m1 0h3m2 0h2m1 0h2m-24 1h1m1 0h1m3 0h2m8 0h1m1 0h1m8 0h1m2 0h1m1 0h1m-33 1h1m1 0h1m5 0h12m2 0h3m1 0h1m2 0h1m2 0h1m-33 1h2m1 0h2m1 0h3m2 0h1m3 0h1m3 0h1m2 0h2m1 0h2m2 0h2m1 0h1m-32 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m3 0h4m2 0h1m-33 1h3m3 0h1m3 0h4m3 0h1m1 0h3m1 0h5m-24 1h1m4 0h1m14 0h1m1 0h2m1 0h1m1 0h2m-33 1h2m1 0h6m3 0h1m1 0h2m1 0h4m1 0h2m4 0h1m3 0h1m-33 1h1m6 0h1m1 0h1m1 0h4m3 0h1m3 0h6m1 0h1m-29 1h2m2 0h3m1 0h2m1 0h1m1 0h3m1 0h3m5 0h2m1 0h1m1 0h1m-31 1h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h4m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m2 0h1m2 0h4m5 0h1m1 0h3m2 0h2m3 0h1m1 0h4m-33 1h2m1 0h1m3 0h2m1 0h2m2 0h3m1 0h1m3 0h2m2 0h1m1 0h2m1 0h2m-32 1h3m2 0h2m1 0h6m1 0h3m1 0h2m1 0h2m1 0h1m4 0h2m-30 1h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2m2 0h1m1 0h1m-33 1h2m1 0h1m1 0h4m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-30 1h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h3m2 0h2m1 0h1m1 0h2m2 0h1m-33 1h2m2 0h1m1 0h2m2 0h1m5 0h1m1 0h1m1 0h1m3 0h5m2 0h2m-25 1h1m2 0h1m2 0h4m1 0h4m1 0h1m3 0h1m2 0h2m-33 1h7m1 0h1m3 0h1m2 0h1m3 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h3m3 0h2m-30 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h6m3 0h1m-33 1h1m1 0h3m1 0h1m5 0h2m3 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h6m-33 1h1m5 0h1m2 0h3m6 0h1m1 0h1m1 0h1m1 0h1m1 0h4m-30 1h7m1 0h2m1 0h3m1 0h2m3 0h1m3 0h1m1 0h4m2 0h1"/></svg><figcaption>QualiCode</figcaption></figure></div>
+    <p><a class="btn ici" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Ouvrir QualiCode →</a></p>
+    <p class="note">Pour l&#x27;avoir comme une application, utilisez le bouton « Installer » en haut de cette page.</p>
+  </section>
   <h2>Prix en dollars américains</h2>
   <div class="libre"><b>QualiCode est gratuit pour tout le monde jusqu'au 31 décembre 2027.</b> Toutes les fonctions sont ouvertes, sans clé ni paiement. Ensuite, 5 jours d'essai gratuit, puis :</div>
   <table><tr><td>1 jour</td><td class="p">4 $</td></tr><tr><td>1 semaine</td><td class="p">15 $</td></tr><tr><td>1 mois</td><td class="p">29 $</td></tr><tr><td>1 an</td><td class="p">199 $</td></tr><tr><td>À vie</td><td class="p">399 $</td></tr></table>
@@ -91,44 +133,80 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
   <p>Vous pouvez demander le remboursement complet dans les 14 jours qui suivent l'achat, sans avoir à vous justifier. Après 14 jours, votre licence reste valable jusqu'à la fin de la période payée ; il n'y a pas de remboursement partiel. Demande : par e-mail à contact@apsasante.com, ou auprès de Paddle avec le reçu reçu par e-mail.</p>
   <h2>Confidentialité</h2>
   <p>Vos projets, entretiens et analyses restent sur votre appareil : QualiCode ne les envoie à personne. Pour un achat, APSA garde votre nom, la formule et le code appareil ; Paddle traite le paiement et votre adresse e-mail selon sa propre politique de confidentialité.</p>
+  <section class="ct" id="contact">
+    <h2>Contact</h2><p>Une question, une présentation pour votre institution, une erreur à signaler ? Écrivez-nous.</p>
+    <div class="ctg"><form class="fct" data-sujet="QualiCode : demande d&#x27;information">
+      <label for="fn">Votre nom</label><input id="fn" name="nom" maxlength="100" autocomplete="name" required>
+      <label for="fi">Institution ou organisation (facultatif)</label><input id="fi" name="inst" maxlength="150" autocomplete="organization">
+      <label for="fm">Votre adresse e-mail</label><input id="fm" name="mail" type="email" maxlength="150" autocomplete="email" required>
+      <label for="ft">Votre message</label><textarea id="ft" name="msg" rows="5" maxlength="3000" required></textarea>
+      <button class="btn" type="submit">✉ Envoyer par e-mail</button><span class="adr">contact@apsasante.com</span>
+      <p class="note">Votre application de messagerie s&#x27;ouvre avec le message prêt. Vous n&#x27;avez plus qu&#x27;à appuyer sur Envoyer.</p>
+    </form>
+    <div class="cto"><p><a href="mailto:contact@apsasante.com">contact@apsasante.com</a><br><a href="https://www.apsasante.com/" target="_blank" rel="noopener">www.apsasante.com</a></p>
+    <figure class="qr"><svg role="img" aria-label="QR code : apsasante.com" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#17334f" d="M2 2.5h7m1 0h2m1 0h2m1 0h1m1 0h1m1 0h7m-25 1h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h4m2 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m2 0h1m2 0h1m-17 1h1m2 0h10m1 0h2m1 0h1m2 0h1m1 0h3m-24 1h4m2 0h2m2 0h5m1 0h1m1 0h5m-23 1h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h5m2 0h1m-24 1h2m1 0h2m1 0h1m1 0h2m3 0h2m1 0h2m2 0h4m-25 1h2m1 0h2m1 0h3m1 0h3m3 0h1m1 0h2m4 0h1m-25 1h1m2 0h1m5 0h2m3 0h4m2 0h1m2 0h1m-24 1h3m1 0h1m1 0h1m1 0h8m2 0h1m1 0h5m-25 1h1m1 0h1m2 0h1m4 0h2m4 0h2m1 0h1m1 0h2m1 0h1m-25 1h1m2 0h4m1 0h2m3 0h8m1 0h2m-16 1h6m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h4m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m1 0h2m1 0h2m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h5m-25 1h1m5 0h1m8 0h1m1 0h4m1 0h3m-25 1h7m1 0h1m3 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg><figcaption>Site de l&#x27;APSA : apsasante.com</figcaption></figure></div></div>
+  </section>
 </main>
 
 <main data-l="en" lang="en" hidden>
-  <h1>QualiCode</h1>
-  <p class="intro">Qualitative data analysis software for theses, dissertations and field studies. Works offline on computer and phone, in 12 languages. Your data stays on your device.</p>
-  <p><a class="btn" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Open QualiCode</a></p>
-  <h2>What it does</h2>
-  <div class="grille">
-    <div class="c"><b>Import</b>Word, PDF and text interviews, audio and video, WhatsApp chats, CSV surveys, images.</div>
-    <div class="c"><b>Code</b>Codes and sub-codes, coding with mouse or finger, automatic coding, memos and comments.</div>
-    <div class="c"><b>Analyse</b>Matrices, co-occurrences, group comparison, word frequencies, chi-square, correlations, inter-coder agreement.</div>
-    <div class="c"><b>Report</b>Word report, Excel exports, exchange with NVivo, MAXQDA and ATLAS.ti (REFI-QDA), export to R and SPSS.</div>
-  </div>
-  <h2 id="compare">QualiCode, MAXQDA and NVivo</h2>
-  <p>QualiCode works like the leading qualitative analysis programs: you import your interviews, code passages, write memos, retrieve segments by code and compare groups. It also exchanges projects with them through the standard REFI-QDA format.</p>
+  <section class="hero">
+    <div class="htx">
+      <div class="marque"><img src="/qualicode/img/icone-qualicode.png" alt="" width="64" height="64"><div><h1>QualiCode</h1><p class="tag">Qualitative data analysis</p></div></div>
+      <p class="intro">Qualitative analysis software for theses, dissertations, evaluations and field studies. It opens in your browser, on computer and phone, works offline and speaks 12 languages, including Lingala, Swahili, Kinyarwanda and Wolof.</p>
+      <div class="libre"><b>Free for everyone until 31 December 2027</b> Every feature, no key, no payment.</div>
+      <p><a class="btn ici" href="#start">Start here →</a><a class="btn sec" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Open QualiCode</a><a class="lien" href="#compare">Compare with NVivo and MAXQDA</a></p>
+    </div>
+    <div class="tels" aria-hidden="true"><img class="tel" src="/qualicode/img/capture-texte.jpg" alt="" width="250" height="450"><img class="tel t2" src="/qualicode/img/capture-frequences.jpg" alt="" width="250" height="450"></div>
+  </section>
+  <h2>What QualiCode is for</h2>
+  <p>A qualitative study produces hours of interviews, focus groups, field notes and open-ended answers. QualiCode helps you turn these texts into findings you can defend before an examination board, a donor or a committee.</p>
+  <p>You import your transcripts, highlight important passages and give them codes (themes). QualiCode then retrieves every segment for a theme, compares what women and men, towns and villages say, counts the themes and prepares a Word report ready to attach to your thesis.</p>
+  <h3>An analysis in 5 steps</h3>
+  <ol class="etapes"><li><b>Import</b>Your Word or PDF interviews, audio and video, WhatsApp chats, CSV surveys.</li><li><b>Code</b>Highlight a passage and give it a theme, with mouse or finger.</li><li><b>Write</b>Record your ideas in memos linked to the project, a document or a code.</li><li><b>Analyse</b>Retrieve segments by theme, compare groups, measure agreement between coders.</li><li><b>Present</b>Word report, Excel tables, word cloud, concept map, export to R and SPSS.</li></ol>
+  <h2>Why it matters</h2>
+  <div class="grille g2"><div class="c"><b>People&#x27;s voices</b>Qualitative studies give a voice to patients, health workers and communities. Their words explain what numbers cannot: why a service goes unused, what holds back change, what works in the field.</div><div class="c"><b>Rigorous, traceable analysis</b>Examiners and donors want to know where your findings come from. With QualiCode, every theme links to the exact segments, every decision is recorded in a memo, and coder agreement is measured with Cohen&#x27;s kappa.</div><div class="c"><b>A tool within everyone&#x27;s reach</b>Leading programs are expensive, need a recent computer and often a connection. Without a licence, many students still code by hand in Word or Excel. QualiCode runs on an old computer, in a cybercafé or on a phone, offline.</div><div class="c"><b>Your data stays with you</b>Interviews often contain sensitive information. QualiCode sends nothing to any server: data stays on your device, and you can protect the project with a password (AES-256 encryption).</div></div>
+  <h2>Who QualiCode is for</h2>
+  <div class="grille"><div class="c qui"><b>Students</b>Bachelor&#x27;s and master&#x27;s theses and PhD dissertations in public health, social sciences, education, management.</div><div class="c qui"><b>Lecturers and supervisors</b>Research methods courses: every student practises on their own phone or computer.</div><div class="c qui"><b>Researchers</b>Qualitative and mixed-methods studies, publications, multi-site projects.</div><div class="c qui"><b>NGOs and consultancies</b>Project evaluations, baseline studies, satisfaction surveys, donor reports.</div><div class="c qui"><b>Health programmes</b>Ministries, national programmes, health districts and hospitals: surveys of patients and staff.</div><div class="c qui"><b>Businesses and consultants</b>Market research, customer feedback, employee interviews.</div></div>
+  <h2>Institutions QualiCode is designed for</h2>
+  <ul class="inst"><li>Universities and higher institutes</li><li>Schools and institutes of public health</li><li>Higher institutes of medical technology</li><li>Research centres and institutes</li><li>National and international NGOs</li><li>Ministries, national programmes and health districts</li><li>Hospitals and health centres</li><li>Research and consulting firms</li></ul>
+  <p><a href="#contact-en">Would your institution like to use QualiCode? Write to us for a presentation to your team.</a></p>
+  <h2>What QualiCode does</h2>
+  <div class="grille"><div class="c"><b>Import</b>Word (.docx), PDF, text, CSV surveys, images, WhatsApp chats, social media posts (CSV, JSON), Zotero, EndNote and Mendeley references.</div><div class="c"><b>Audio and video</b>Time-stamped player to transcribe yourself, adjustable speed, clickable timestamps, coding directly on the track.</div><div class="c"><b>Code</b>Unlimited codes and sub-codes, colours, in-vivo coding, automatic keyword coding, segment weights, image areas.</div><div class="c"><b>Memos</b>Project, document and code memos, comments on segments.</div><div class="c"><b>Analyse</b>Code × document matrices, co-occurrences, group comparison, word frequencies, keywords in context, saved queries.</div><div class="c"><b>Statistics</b>Chi-square, Cramér&#x27;s V, Spearman and Pearson correlations, inter-coder agreement (Cohen&#x27;s kappa), bridge to R, SPSS and jamovi.</div><div class="c"><b>Teamwork</b>Merging several coders&#x27; projects, shared folder (Drive, Dropbox, USB key), real-time collaboration.</div><div class="c"><b>AI, if you want it</b>AI coding suggestions with your own key: you approve each suggestion, nothing is sent without your consent.</div><div class="c"><b>Present</b>Word report, Excel exports, concept maps, word cloud, document portrait, printable PDF report.</div><div class="c"><b>Exchange</b>REFI-QDA (.qdpx) import and export: continue a project in MAXQDA, NVivo or ATLAS.ti, and the other way round.</div></div>
+  <p class="note">PDF user manuals: in QualiCode, Home, “Documentation” group.</p>
+  <h2>QualiCode&#x27;s advantages over NVivo, MAXQDA and others</h2>
+  <div class="grille g3"><div class="c av"><b>Free until the end of 2027, then pay as you go</b>No licence to pay until 31 December 2027. After that, you pay only for the time you need: a day, a week, a month or a year.</div><div class="c av"><b>Nothing to install</b>QualiCode opens in the browser. It also works on computers where you may not install software, such as at work or in a cybercafé.</div><div class="c av"><b>Offline</b>After the first visit, everything works without a connection, even in the browser. Useful wherever internet is expensive or unreliable.</div><div class="c av"><b>On your phone</b>Android and iPhone, with an adapted layout and finger coding. MAXQDA and NVivo Desktop need a Windows or Mac computer.</div><div class="c av"><b>In your language</b>12 interface languages, including Lingala, Congolese Swahili, Kiswahili, Kinyarwanda and Wolof.</div><div class="c av"><b>No lock-in</b>With the REFI-QDA format, you can move from QualiCode to MAXQDA, NVivo or ATLAS.ti and back: your work is never locked in.</div></div>
+  <div class="pas"><b>What QualiCode does not do yet</b> No automatic audio transcription (the player helps you transcribe yourself), no RTF or ODT import, and no classic installable desktop version for Windows or Mac yet. These are on our roadmap.</div>
+  <h2 id="compare">Comparison table: QualiCode, MAXQDA and NVivo</h2>
+  <p>The features that matter most for a thesis or a field study.</p>
   <div class="cmpw"><table class="cmp">
-    <thead><tr><th>Feature</th><th>QualiCode</th><th>MAXQDA</th><th>NVivo</th></tr></thead>
+    <thead><tr><th>Feature</th><th class="q">QualiCode</th><th>MAXQDA</th><th>NVivo</th></tr></thead>
     <tbody>
       <tr><td>Codes and sub-codes, memos, segments retrieved by code</td><td class="q">Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><td>Matrices, word frequencies, word cloud, concept map</td><td class="q">Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Matrices, co-occurrences, group comparison</td><td class="q">Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Word frequencies, word cloud, concept map</td><td class="q">Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Inter-coder agreement (Cohen&#x27;s kappa)</td><td class="q">Yes</td><td>Yes</td><td>Yes</td></tr>
       <tr><td>Project exchange in REFI-QDA format (.qdpx)</td><td class="q">Yes</td><td>Yes</td><td>Yes</td></tr>
       <tr><td>Opens in the browser, no installation</td><td class="q">Yes</td><td>No: software to install on Windows or Mac</td><td>Yes with NVivo AI Cloud; NVivo Desktop installs on Windows or Mac</td></tr>
       <tr><td>Works offline</td><td class="q">Yes, even in the browser</td><td>Yes, once installed</td><td>NVivo Desktop: yes. NVivo AI Cloud: no, it needs a connection</td></tr>
-      <tr><td>On an Android phone</td><td class="q">Yes</td><td>No: Windows or Mac</td><td>NVivo Desktop: no, Windows or Mac</td></tr>
-      <tr><td>Free trial</td><td class="q">Free until 31 December 2027, then a 5-day trial</td><td>14 days</td><td>See Lumivero's website</td></tr>
-      <tr><td>Student price</td><td class="q">Free until 31 December 2027, then $199 a year</td><td>$124.95 for 12 months, tax included</td><td>$130 a year (NVivo Desktop)</td></tr>
-      <tr><td>Buy for one day or one week</td><td class="q">Yes: $4 a day, $15 a week</td><td>No: 6 or 12 months for students</td><td>No: one-year subscription for students</td></tr>
+      <tr><td>On a phone (Android, iPhone)</td><td class="q">Yes</td><td>No: Windows or Mac</td><td>NVivo Desktop: no, Windows or Mac</td></tr>
+      <tr><td>Interface in African languages (Lingala, Swahili, Kinyarwanda, Wolof)</td><td class="q">Yes</td><td>No</td><td>No</td></tr>
+      <tr><td>Automatic audio transcription</td><td class="q">No: time-stamped player to transcribe yourself</td><td>Yes, paid (60 minutes free on activation)</td><td>Yes, paid (partly included in NVivo AI Cloud)</td></tr>
+      <tr><td>Artificial intelligence</td><td class="q">Coding suggestions with your own AI key, approved one by one</td><td>AI Assist: limited free version, paid Premium version</td><td>Included in NVivo AI Cloud; not in NVivo Desktop</td></tr>
+      <tr><td>Teamwork</td><td class="q">Project merging, shared folder, real time, at no extra cost</td><td>TeamCloud, paid add-on</td><td>Collaboration Cloud for Desktop, $99 a year</td></tr>
+      <tr><td>Free trial</td><td class="q">Free until 31 December 2027, then a 5-day trial</td><td>14 days</td><td>See Lumivero&#x27;s website</td></tr>
+      <tr><td>Student price</td><td class="q">Free until 31 December 2027, then $199 a year</td><td>$124.95 for 12 months, tax included</td><td>$130 a year (Desktop); $199 a year (AI Cloud)</td></tr>
+      <tr><td>Price for a lecturer or researcher</td><td class="q">Free until 31 December 2027, then $199 a year</td><td>Academia licence, price shown in the cart</td><td>$520 a year (Desktop); $770 a year (AI Cloud)</td></tr>
+      <tr><td>Buy for one day or one week</td><td class="q">Yes: $4 a day, $15 a week</td><td>No: 6 or 12 months for students</td><td>No: one-year subscription</td></tr>
     </tbody>
   </table></div>
-  <h3>What sets QualiCode apart</h3>
-  <ul class="plus">
-    <li>Free for everyone until 31 December 2027, with every feature.</li>
-    <li>It opens in the browser, on computer and Android phone, and keeps working offline.</li>
-    <li>You pay only for the time you need: a day, a week or a month.</li>
-    <li>Your interviews stay on your device.</li>
-    <li>Thanks to REFI-QDA, you can continue a QualiCode project in MAXQDA or NVivo, and the other way round.</li>
-  </ul>
-  <p class="note">MAXQDA and NVivo prices and features checked on maxqda.com and lumivero.com on 22 December 2026; they may change. MAXQDA (VERBI GmbH) and NVivo (Lumivero) are trademarks of their owners. QualiCode and APSA are not affiliated with these companies.</p>
+  <p class="note">MAXQDA and NVivo prices and features checked on maxqda.com and lumivero.com on 22 and 24 December 2026, in US dollars; they may change. MAXQDA Tailwind, an online AI tool from the same company, is a separate product and is not compared here. MAXQDA (VERBI GmbH), NVivo (Lumivero) and ATLAS.ti are trademarks of their owners. QualiCode and APSA are not affiliated with these companies.</p>
+  <section class="go" id="start">
+    <h2>Start here</h2><p>Three steps are enough for your first analysis.</p>
+    <div class="gol"><ol><li>Tap “Open QualiCode” below, or scan the QR code with your phone.</li><li>In QualiCode, tap “Start here”: the sample project shows you everything in a few minutes.</li><li>Create your project, import your first interview and highlight your first passage.</li></ol>
+    <figure class="qr"><svg role="img" aria-label="QR code : QualiCode" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#17334f" d="M2 2.5h7m1 0h1m1 0h1m1 0h3m2 0h1m2 0h3m3 0h7m-33 1h1m5 0h1m3 0h2m4 0h1m7 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m8 0h1m6 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h2m1 0h3m2 0h2m1 0h2m-24 1h1m1 0h1m3 0h2m8 0h1m1 0h1m8 0h1m2 0h1m1 0h1m-33 1h1m1 0h1m5 0h12m2 0h3m1 0h1m2 0h1m2 0h1m-33 1h2m1 0h2m1 0h3m2 0h1m3 0h1m3 0h1m2 0h2m1 0h2m2 0h2m1 0h1m-32 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m3 0h4m2 0h1m-33 1h3m3 0h1m3 0h4m3 0h1m1 0h3m1 0h5m-24 1h1m4 0h1m14 0h1m1 0h2m1 0h1m1 0h2m-33 1h2m1 0h6m3 0h1m1 0h2m1 0h4m1 0h2m4 0h1m3 0h1m-33 1h1m6 0h1m1 0h1m1 0h4m3 0h1m3 0h6m1 0h1m-29 1h2m2 0h3m1 0h2m1 0h1m1 0h3m1 0h3m5 0h2m1 0h1m1 0h1m-31 1h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h4m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m2 0h1m2 0h4m5 0h1m1 0h3m2 0h2m3 0h1m1 0h4m-33 1h2m1 0h1m3 0h2m1 0h2m2 0h3m1 0h1m3 0h2m2 0h1m1 0h2m1 0h2m-32 1h3m2 0h2m1 0h6m1 0h3m1 0h2m1 0h2m1 0h1m4 0h2m-30 1h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2m2 0h1m1 0h1m-33 1h2m1 0h1m1 0h4m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-30 1h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h3m2 0h2m1 0h1m1 0h2m2 0h1m-33 1h2m2 0h1m1 0h2m2 0h1m5 0h1m1 0h1m1 0h1m3 0h5m2 0h2m-25 1h1m2 0h1m2 0h4m1 0h4m1 0h1m3 0h1m2 0h2m-33 1h7m1 0h1m3 0h1m2 0h1m3 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h3m3 0h2m-30 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h6m3 0h1m-33 1h1m1 0h3m1 0h1m5 0h2m3 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h6m-33 1h1m5 0h1m2 0h3m6 0h1m1 0h1m1 0h1m1 0h1m1 0h4m-30 1h7m1 0h2m1 0h3m1 0h2m3 0h1m3 0h1m1 0h4m2 0h1"/></svg><figcaption>QualiCode</figcaption></figure></div>
+    <p><a class="btn ici" href="https://jacquesdunia2015-commits.github.io/JACK_M/">Open QualiCode →</a></p>
+    <p class="note">To keep it as an app, use the “Install” button at the top of this page.</p>
+  </section>
   <h2>Price in US dollars</h2>
   <div class="libre"><b>QualiCode is free for everyone until 31 December 2027.</b> All features are open, no key or payment. After that, a 5-day free trial, then:</div>
   <table><tr><td>1 day</td><td class="p">$4</td></tr><tr><td>1 week</td><td class="p">$15</td></tr><tr><td>1 month</td><td class="p">$29</td></tr><tr><td>1 year</td><td class="p">$199</td></tr><tr><td>Lifetime</td><td class="p">$399</td></tr></table>
@@ -137,6 +215,19 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
   <p>You can ask for a full refund within 14 days of purchase, no questions asked. After 14 days, your licence stays valid until the end of the paid period; there are no partial refunds. Ask by e-mail at contact@apsasante.com, or through Paddle using the receipt sent by e-mail.</p>
   <h2>Privacy</h2>
   <p>Your projects, interviews and analyses stay on your device: QualiCode sends them to no one. For a purchase, APSA keeps your name, the plan and the device code; Paddle handles the payment and your e-mail address under its own privacy policy.</p>
+  <section class="ct" id="contact-en">
+    <h2>Contact</h2><p>A question, a presentation for your institution, a bug to report? Write to us.</p>
+    <div class="ctg"><form class="fct" data-sujet="QualiCode: information request">
+      <label for="en">Your name</label><input id="en" name="nom" maxlength="100" autocomplete="name" required>
+      <label for="ei">Institution or organisation (optional)</label><input id="ei" name="inst" maxlength="150" autocomplete="organization">
+      <label for="em">Your e-mail address</label><input id="em" name="mail" type="email" maxlength="150" autocomplete="email" required>
+      <label for="et">Your message</label><textarea id="et" name="msg" rows="5" maxlength="3000" required></textarea>
+      <button class="btn" type="submit">✉ Send by e-mail</button><span class="adr">contact@apsasante.com</span>
+      <p class="note">Your e-mail app opens with the message ready. Just press Send.</p>
+    </form>
+    <div class="cto"><p><a href="mailto:contact@apsasante.com">contact@apsasante.com</a><br><a href="https://www.apsasante.com/" target="_blank" rel="noopener">www.apsasante.com</a></p>
+    <figure class="qr"><svg role="img" aria-label="QR code : apsasante.com" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#17334f" d="M2 2.5h7m1 0h2m1 0h2m1 0h1m1 0h1m1 0h7m-25 1h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h4m2 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m2 0h1m2 0h1m-17 1h1m2 0h10m1 0h2m1 0h1m2 0h1m1 0h3m-24 1h4m2 0h2m2 0h5m1 0h1m1 0h5m-23 1h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h5m2 0h1m-24 1h2m1 0h2m1 0h1m1 0h2m3 0h2m1 0h2m2 0h4m-25 1h2m1 0h2m1 0h3m1 0h3m3 0h1m1 0h2m4 0h1m-25 1h1m2 0h1m5 0h2m3 0h4m2 0h1m2 0h1m-24 1h3m1 0h1m1 0h1m1 0h8m2 0h1m1 0h5m-25 1h1m1 0h1m2 0h1m4 0h2m4 0h2m1 0h1m1 0h2m1 0h1m-25 1h1m2 0h4m1 0h2m3 0h8m1 0h2m-16 1h6m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h4m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m1 0h2m1 0h2m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h5m-25 1h1m5 0h1m8 0h1m1 0h4m1 0h3m-25 1h7m1 0h1m3 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg><figcaption>APSA website: apsasante.com</figcaption></figure></div></div>
+  </section>
 </main>
 
 <main>
@@ -195,6 +286,17 @@ footer{margin-top:40px;padding:18px;border-top:1px solid var(--line);font-size:1
   for (var k = 0; k < b.length; k++) b[k].onclick = function () { choisir(this.dataset.l); };
   var l0 = ""; try { l0 = localStorage.getItem("qcSiteLangue") || ""; } catch (e) { }
   choisir(l0 || ((navigator.language || "").slice(0, 2) === "fr" ? "fr" : "en"));
+
+
+  /* Formulaire de contact : prépare un e-mail vers contact@apsasante.com */
+  Array.prototype.forEach.call(document.querySelectorAll("form.fct"), function (fm) {
+    fm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var v = function (n) { return (fm.elements[n].value || "").trim(); };
+      var corps = v("msg") + "\n\n" + v("nom") + (v("inst") ? "\n" + v("inst") : "") + "\n" + v("mail");
+      location.href = "mailto:contact@apsasante.com?subject=" + encodeURIComponent(fm.dataset.sujet) + "&body=" + encodeURIComponent(corps);
+    });
+  });
 
   var q = new URLSearchParams(location.search);
   var app = (q.get("appareil") || "").toUpperCase();
