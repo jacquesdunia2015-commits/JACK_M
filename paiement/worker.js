@@ -24,6 +24,9 @@
  *   GET  …/api/annuaire/gestion, PUT et DELETE …/api/annuaire/<id>  validation, modification, suppression (mot de passe administrateur)
  *   POST …/api/visite, GET …/api/visites/public, GET …/api/visites  compteur de visiteurs du site, sans cookie (voir visites/visites.js ; lecture : mot de passe administrateur)
  *   …/api/compte/…             comptes utilisateurs du site et des applications : inscription, connexion, mot de passe oublié (voir comptes/comptes.js)
+ *   GET, POST, PUT, DELETE …/api/registre  registre des documents officiels de l'APSA (référence, titre, date, destinataire, empreinte du PDF) (mot de passe administrateur)
+ *   POST …/api/verifier        vérification publique d'un document par sa référence et/ou l'empreinte SHA-256 de son PDF (page /verifier/) ;
+ *                              ne montre ni destinataire ni note ; essais limités par connexion
  *
  * Courriels : email() reçoit ce qui arrive sur contact@apsasante.com, le transfère et envoie l'accusé de réception (voir courriel/accuse.js).
  *
@@ -183,7 +186,9 @@ export class Caisse extends DurableObject {
       CREATE TABLE IF NOT EXISTS demandes(id TEXT PRIMARY KEY, cree TEXT, type TEXT, objet TEXT, nom TEXT, telephone TEXT, courriel TEXT, texte TEXT);
       CREATE TABLE IF NOT EXISTS docs(nom TEXT PRIMARY KEY, taille INTEGER, maj TEXT, data BLOB);
       CREATE TABLE IF NOT EXISTS annuaire(id TEXT PRIMARY KEY, cree TEXT, maj TEXT, statut TEXT DEFAULT 'attente', courriel TEXT UNIQUE, donnees TEXT);
-      CREATE TABLE IF NOT EXISTS annuaire_photo(id TEXT PRIMARY KEY, type TEXT, data BLOB);`);
+      CREATE TABLE IF NOT EXISTS annuaire_photo(id TEXT PRIMARY KEY, type TEXT, data BLOB);
+      CREATE TABLE IF NOT EXISTS registre(ref TEXT PRIMARY KEY, titre TEXT, date TEXT, destinataire TEXT DEFAULT '', empreinte TEXT DEFAULT '', statut TEXT DEFAULT 'valide', cree TEXT, maj TEXT, annule TEXT DEFAULT '', motif TEXT DEFAULT '');
+      CREATE INDEX IF NOT EXISTS registreEmpreinte ON registre(empreinte);`);
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "retour")) this.sql.exec("ALTER TABLE ventes ADD COLUMN retour TEXT DEFAULT ''");
     if (!this.sql.exec("PRAGMA table_info(ventes)").toArray().some(c => c.name === "appareil")) this.sql.exec("ALTER TABLE ventes ADD COLUMN appareil TEXT DEFAULT ''");
     tablesComptes(this.sql);                                                                        // comptes utilisateurs (comptes/comptes.js)
@@ -277,6 +282,26 @@ export class Caisse extends DurableObject {
     this.sql.exec("UPDATE annuaire SET statut=?, maj=?, courriel=?, donnees=? WHERE id=?", statut || r.statut, new Date().toISOString(), d.courriel.toLowerCase(), JSON.stringify(d), id); return "ok";
   }
   anEffacer(id) { this.sql.exec("DELETE FROM annuaire WHERE id=?", id); this.sql.exec("DELETE FROM annuaire_photo WHERE id=?", id); }
+  /* Registre des documents officiels (page de gestion) et vérification publique (/verifier/) */
+  regListe() { return this.sql.exec("SELECT * FROM registre ORDER BY cree DESC").toArray(); }
+  regLire(ref) { return this.un("SELECT * FROM registre WHERE ref=?", ref) || null; }
+  regParEmpreinte(h) { return this.un("SELECT * FROM registre WHERE empreinte=? AND empreinte<>'' ORDER BY cree LIMIT 1", h) || null; }
+  regCreer(d) {
+    if (this.regLire(d.ref)) return "double";
+    if (this.un("SELECT count(*) n FROM registre").n >= 20000) return "plein";
+    const t = new Date().toISOString();
+    this.sql.exec("INSERT INTO registre(ref,titre,date,destinataire,empreinte,statut,cree,maj) VALUES(?,?,?,?,?,'valide',?,?)", d.ref, d.titre, d.date, d.destinataire, d.empreinte, t, t);
+    return "ok";
+  }
+  regMaj(ref, c) {
+    const r = this.regLire(ref); if (!r) return null;
+    const x = { ...r, ...c }, t = new Date().toISOString();
+    if (c.statut === "annule" && r.statut !== "annule") x.annule = t;
+    if (c.statut === "valide") { x.annule = ""; x.motif = ""; }
+    this.sql.exec("UPDATE registre SET titre=?, date=?, destinataire=?, empreinte=?, statut=?, annule=?, motif=?, maj=? WHERE ref=?", x.titre, x.date, x.destinataire, x.empreinte, x.statut, x.annule, x.motif, t, ref);
+    return this.regLire(ref);
+  }
+  regEffacer(ref) { this.sql.exec("DELETE FROM registre WHERE ref=?", ref); }
 }
 Object.assign(Caisse.prototype, methodesComptes);                                                   // cptCreer, cptTrouver… (comptes/comptes.js)
 const TYPES_DOC = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", txt: "text/plain; charset=utf-8" };
@@ -344,6 +369,68 @@ function anPhotoLue(s) {                                                        
   const type = a(0, 0xFF, 0xD8, 0xFF) ? "image/jpeg" : a(0, 0x89, 0x50, 0x4E, 0x47) ? "image/png" : a(0, 0x52, 0x49, 0x46, 0x46) && a(8, 0x57, 0x45, 0x42, 0x50) ? "image/webp" : "";
   if (!type || o.byteLength < 200 || o.byteLength > MAX_PHOTO) return non;
   return { type, data: o.buffer };
+}
+/* ---------- Registre des documents officiels et vérification publique ----------
+   Référence du type APSA/DE/2026/001 (majuscules, chiffres, / . -). Empreinte : SHA-256 du PDF final, calculée dans
+   le navigateur (le fichier ne quitte jamais l'appareil). Le public ne voit que la référence, le titre, la date et l'état. */
+const normRef = s => String(s ?? "").normalize("NFKC").toUpperCase().replace(/\s+/g, "").replace(/[\\|]/g, "/").replace(/[\u2010-\u2015\u2212]/g, "-");
+const refOk = r => /^[A-Z0-9][A-Z0-9\/.\-]{2,39}$/.test(r);
+const empOk = h => /^[0-9a-f]{64}$/.test(h);
+const dateOk = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + "T12:00:00Z"));
+async function routeRegistre(req, env, url) {
+  const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa"));
+  const non = await refus(env, caisse, req); if (non) return non;
+  if (req.method === "GET") return rep({ documents: await caisse.regListe() });
+  if (req.method === "DELETE") {
+    const ref = normRef(url.searchParams.get("ref")); if (!refOk(ref)) return rep({ erreur: "Référence non valide." }, 400);
+    await caisse.regEffacer(ref); return rep({ efface: ref });
+  }
+  let b; try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+  const ref = normRef(b?.ref);
+  if (!refOk(ref)) return rep({ erreur: "La référence doit avoir de 3 à 40 caractères : lettres, chiffres, / . ou -. Exemple : APSA/DE/2026/001." }, 400);
+  const empreinte = String(b?.empreinte ?? "").toLowerCase().trim();
+  if (empreinte && !empOk(empreinte)) return rep({ erreur: "Empreinte du PDF non valide." }, 400);
+  if (req.method === "POST") {
+    const d = { ref, titre: propre(b?.titre, 160), date: String(b?.date ?? ""), destinataire: propre(b?.destinataire, 160), empreinte };
+    if (!d.titre) return rep({ erreur: "Indiquez le titre du document." }, 400);
+    if (!dateOk(d.date)) return rep({ erreur: "Indiquez la date d’émission du document." }, 400);
+    if (empreinte && await caisse.regParEmpreinte(empreinte)) return rep({ erreur: "Ce fichier PDF est déjà enregistré pour un autre document." }, 409);
+    const r = await caisse.regCreer(d);
+    if (r === "double") return rep({ erreur: "Cette référence existe déjà dans le registre. Choisissez la suivante." }, 409);
+    if (r === "plein") return rep({ erreur: "Le registre est plein." }, 507);
+    return rep({ document: await caisse.regLire(ref) });
+  }
+  if (req.method === "PUT") {
+    const c = {};
+    if (b.titre !== undefined) { c.titre = propre(b.titre, 160); if (!c.titre) return rep({ erreur: "Indiquez le titre du document." }, 400); }
+    if (b.date !== undefined) { if (!dateOk(String(b.date))) return rep({ erreur: "Date non valide." }, 400); c.date = String(b.date); }
+    if (b.destinataire !== undefined) c.destinataire = propre(b.destinataire, 160);
+    if (b.empreinte !== undefined) {
+      if (empreinte) { const autre = await caisse.regParEmpreinte(empreinte); if (autre && autre.ref !== ref) return rep({ erreur: "Ce fichier PDF est déjà enregistré pour le document " + autre.ref + "." }, 409); }
+      c.empreinte = empreinte;
+    }
+    if (b.statut !== undefined) { if (!["valide", "annule"].includes(b.statut)) return rep({ erreur: "État non valide." }, 400); c.statut = b.statut; c.motif = b.statut === "annule" ? propre(b.motif, 200) : ""; }
+    const x = await caisse.regMaj(ref, c); if (!x) return rep({ erreur: "Référence introuvable dans le registre." }, 404);
+    return rep({ document: x });
+  }
+  return rep({ erreur: "Introuvable." }, 404);
+}
+async function routeVerifier(req, env, url) {
+  if (req.method !== "POST") return rep({ erreur: "Introuvable." }, 404);
+  if (!/^application\/json/.test(req.headers.get("content-type") || "")) return rep({ erreur: "Demande non valide." }, 415);
+  const o = req.headers.get("origin"); if (o && o !== url.origin) return rep({ erreur: "Demande non autorisée." }, 403);
+  let b; try { b = JSON.parse((await req.text()).slice(0, 2000)); } catch { return rep({ erreur: "Demande non valide." }, 400); }
+  const ref = normRef(b?.ref), h = String(b?.empreinte ?? "").toLowerCase().trim();
+  if (ref && !refOk(ref)) return rep({ statut: "inconnu" });
+  if (h && !empOk(h)) return rep({ erreur: "Demande non valide." }, 400);
+  if (!ref && !h) return rep({ erreur: "Indiquez la référence du document." }, 400);
+  const caisse = env.CAISSE.get(env.CAISSE.idFromName("apsa")), ip = req.headers.get("cf-connecting-ip") || "local";
+  /* Pour qu'on ne puisse pas deviner les références : 10 essais par 10 minutes et 30 par heure, par connexion. */
+  if (await caisse.trop("ver:" + ip, 10, 10) || await caisse.trop("verh:" + ip, 30, 60)) return rep({ erreur: "Trop d’essais depuis cette connexion. Réessayez dans dix minutes." }, 429);
+  const d = ref ? await caisse.regLire(ref) : await caisse.regParEmpreinte(h);
+  if (!d) return rep({ statut: "inconnu", ...(ref ? {} : { fichier: "inconnu" }) });
+  const fichier = !h ? "non_fourni" : !d.empreinte ? "non_enregistre" : d.empreinte === h ? "identique" : "different";
+  return rep({ statut: d.statut === "annule" ? "annule" : "authentique", ref: d.ref, titre: d.titre, date: d.date, ...(d.statut === "annule" ? { annule: d.annule.slice(0, 10) } : {}), fichier });
 }
 async function turnstileOk(env, jeton, ip) {                                                       // seulement si les clés Turnstile sont enregistrées
   if (!env.TURNSTILE_SECRET) return true;
@@ -557,6 +644,8 @@ export default {
     }
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
+    const mr = /^(?:\/[\w-]+)?\/api\/(registre|verifier)\/?$/.exec(url.pathname);
+    if (mr) { try { return await (mr[1] === "registre" ? routeRegistre : routeVerifier)(req, env, url); } catch (e) { console.error(mr[1], e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact|\/photo)?|gestion))?\/?$/.exec(url.pathname);
     if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || "", ctx); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const m = /^((?:\/[\w-]+){0,2})\/api\/(moyens|payer|statut|stripe|flexpay|paddle|retour|journal|demandes|demande|accuses|code|applications)(?:\/([0-9a-f-]{36}|txn_[a-z0-9]{10,40}))?\/?$/.exec(url.pathname);
