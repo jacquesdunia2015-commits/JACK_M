@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "maj": "2026-12-25",
+  "abonnement": {
+    "monnaie": "$",
+    "formules": [
+      { "nom": "1 mois", "prix": null },
+      { "nom": "3 mois", "prix": null },
+      { "nom": "6 mois", "prix": null },
+      { "nom": "12 mois", "prix": null }
+    ]
+  },
+  "centres": [],
+  "formations": []
+}

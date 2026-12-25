@@ -20,3 +20,5 @@ app/guide/libelles
 app/guide/fabriquer-guide.js
 app/guide/*.html
 app/guide/guide-international.js
+formations/LISEZ-MOI.md
+formations/logos/.gitkeep
