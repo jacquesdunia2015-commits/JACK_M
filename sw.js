@@ -1,5 +1,5 @@
 /* Site de l'APSA sans internet : après une première visite, la page et les formulaires restent disponibles. */
-const CACHE = "apsa-site-racine-11";
+const CACHE = "apsa-site-racine-12";
 /* Le site de l'APSA est à la racine du domaine : ce service ne s'occupe pas des applications, du paiement ni de la gestion. */
 const AUTRES = /^(app|kibo|international|payer|clinique|qualicode|paiement|partage|api|gestion|verifier)(\/|\.|$)/;   // verifier : la page de vérification demande toujours internet
 const BASE = ["./", "icone-192.png"];
@@ -15,6 +15,8 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => { const c = await caches.open(CACHE); try { const r = await Promise.race([fetch(q), new Promise((_, n) => setTimeout(n, 6000))]); if (r.ok) { c.put("./", r.clone()); e.waitUntil(completer()); } return r; } catch { return (await c.match("./")) || Response.error(); } })());
     return;
   }
+  if (u.origin === location.origin && /^formations\/.+\.json$/.test(u.pathname.slice(ici.length)))   // catalogue des formations : internet d'abord, sinon la copie
+    return e.respondWith(fetch(q).then(r => garder(q, r)).catch(async () => (await caches.match(q)) || Response.error()));
   if (u.origin === location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))   // images, carte, documents : la copie d'abord, puis mise à jour
     e.respondWith((async () => { const c = await caches.open(CACHE), v = await c.match(q, { ignoreVary: true }), n = fetch(q).then(r => garder(q, r)); if (v) { e.waitUntil(n.catch(() => {})); return v; } return n; })());
 });
