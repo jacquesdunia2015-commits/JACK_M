@@ -95,4 +95,5 @@
 <url><loc>https://www.apsasante.com/kibo/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.apsasante.com/qualicode/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.apsasante.com/verifier/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+<url><loc>https://www.apsasante.com/atlas-sanitaire/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
