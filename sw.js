@@ -1,7 +1,7 @@
 /* Site de l'APSA sans internet : après une première visite, la page et les formulaires restent disponibles. */
-const CACHE = "apsa-site-racine-11";
+const CACHE = "apsa-site-racine-12";
 /* Le site de l'APSA est à la racine du domaine : ce service ne s'occupe pas des applications, du paiement ni de la gestion. */
-const AUTRES = /^(app|kibo|international|payer|clinique|qualicode|paiement|partage|api|gestion|verifier)(\/|\.|$)/;   // verifier : la page de vérification demande toujours internet
+const AUTRES = /^(app|kibo|international|payer|clinique|qualicode|paiement|partage|api|gestion|verifier|atlas-sanitaire)(\/|\.|$)/;   // verifier : la page de vérification demande toujours internet ; atlas-sanitaire : chiffres toujours à jour
 const BASE = ["./", "icone-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("apsa-site-") && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
