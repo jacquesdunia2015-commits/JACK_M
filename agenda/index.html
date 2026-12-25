@@ -127,13 +127,14 @@ footer{color:var(--gris);font-size:12.5px;text-align:center;padding:20px 10px 40
 @media(max-width:1099px){#v-temps:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#v-temps:not([hidden]){gap:6px}#v-temps .tool{padding:7px}#v-temps .th{font-size:14px}#v-temps .cktime{font-size:24px}#v-temps .cd,#v-temps .cd.big{font-size:22px}#v-temps .btn{padding:7px 8px;font-size:12.5px}#v-temps .bar label{font-size:12px}#v-temps input[type=number]{width:52px}#sab-svg{width:72px;height:120px}#v-temps .hint{font-size:11px}}
 
-.globe-band{background:linear-gradient(135deg,#0a3a28,#0B7A4B 55%,#142E5C);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;align-items:center;padding:10px 14px}
-.gl-left{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0}
-#gl-globe{width:100%;max-width:200px;aspect-ratio:1/1;height:auto;display:block}
-#gl-flag{width:100%;max-width:560px;height:240px;display:block}
+.globe-band{background:linear-gradient(135deg,#0a3a28,#0B7A4B 55%,#142E5C);color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:10px 14px}
+.gl-left{display:flex;flex-direction:row;align-items:center;gap:12px;cursor:pointer;min-width:0;flex:0 1 auto}
+.gl-fl{display:flex;flex-direction:column;align-items:center;gap:2px;width:300px;min-width:0}
+#gl-globe{width:200px;height:200px;flex:0 0 200px;display:block}
+#gl-flag{width:100%;height:240px;display:block}
 .gl-info{text-align:center;line-height:1.2;min-width:0}
 .gl-info b{display:block;font-size:13px;word-break:break-word}.gl-info span{font-size:12px;opacity:.85}
-.gl-right{min-width:0;display:flex;flex-direction:column;gap:10px}
+.gl-right{min-width:0;display:flex;flex-direction:column;gap:10px;flex:1 1 260px}
 .gl-brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .gl-logo{background:#fff;border-radius:14px;padding:8px 12px;display:inline-block;flex:0 0 auto}
 .gl-logo img{height:64px;width:auto;display:block;max-width:100%}
@@ -144,7 +145,8 @@ footer{color:var(--gris);font-size:12.5px;text-align:center;padding:20px 10px 40
 [hidden]{display:none!important}
 body.gb header.top .logo,body.gb header.top .appname{display:none}
 body.gb header.top .wrap{justify-content:flex-end}
-@media(max-width:700px){.globe-band{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:8px 10px}#gl-flag{height:156px}.gl-logo{padding:5px 8px;border-radius:10px}.gl-logo img{height:40px}.gl-title b{font-size:22px}.gl-title span{font-size:12.5px}.gl-ctrl button{padding:5px 8px;font-size:12px}.gl-brand{gap:8px}}
+@media(max-width:900px){.gl-left{width:100%}.gl-fl{flex:1 1 auto;width:auto}}
+@media(max-width:700px){.globe-band{gap:10px;padding:8px 10px}#gl-globe{width:120px;height:120px;flex-basis:120px}#gl-flag{height:156px}.gl-logo{padding:5px 8px;border-radius:10px}.gl-logo img{height:40px}.gl-title b{font-size:22px}.gl-title span{font-size:12.5px}.gl-ctrl button{padding:5px 8px;font-size:12px}.gl-brand{gap:8px}}
 
 .prio{border-radius:10px;padding:5px 9px;font-weight:700;display:inline-block;line-height:1.2}
 .prio small{display:block;font-weight:600;font-size:11px;opacity:.9}
@@ -210,8 +212,10 @@ body.gb header.top .wrap{justify-content:flex-end}
 <section class="globe-band no-print" id="globe-band" aria-label="APSA Agenda et l'heure dans les pays du monde">
  <div class="gl-left" id="gl-card" title="Ouvrir l'horloge">
   <canvas id="gl-globe" aria-hidden="true"></canvas>
-  <canvas id="gl-flag" role="img" aria-label="Carte et drapeau du pays avec son heure"></canvas>
-  <div class="gl-info"><b id="gl-name"></b><span id="gl-zone"></span></div>
+  <div class="gl-fl">
+   <canvas id="gl-flag" role="img" aria-label="Carte et drapeau du pays avec son heure"></canvas>
+   <div class="gl-info"><b id="gl-name"></b><span id="gl-zone"></span></div>
+  </div>
  </div>
  <div class="gl-right">
   <div class="gl-brand">
