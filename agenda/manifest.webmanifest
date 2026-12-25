@@ -1,0 +1,25 @@
+{
+  "id": "/agenda/",
+  "name": "APSA Agenda · Gérer son temps, prioriser l'essentiel",
+  "short_name": "APSA Agenda",
+  "description": "Classez vos tâches selon l'urgence, l'impact et le temps, du rouge au vert, avec horloge, alarme, sablier et chronomètre. Une application de l'association APSA.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/agenda/",
+  "scope": "/agenda/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0B7A4B",
+  "categories": ["productivity", "lifestyle", "education"],
+  "icons": [
+    { "src": "/agenda/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/agenda/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/agenda/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nouvelle tâche", "url": "/agenda/#nouvelle", "icons": [{ "src": "/agenda/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Horloge et minuteurs", "url": "/agenda/#temps", "icons": [{ "src": "/agenda/icone-192.png", "sizes": "192x192" }] }
+  ]
+}
