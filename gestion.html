@@ -85,7 +85,7 @@ $("rgx").addEventListener("click",()=>{const c=x=>{let s=String(x??"");if(/^[=+\
 /* ---------- Accusés de réception ---------- */
 const accuses=async()=>{try{const r=await (await api("accuses")).json(),L=r.journal||[],w=$("acW");
   w.hidden=r.brevo&&r.reception;w.textContent=[!r.reception?"Le secret ADRESSE_RECEPTION manque dans Cloudflare.":"",!r.brevo?"Le secret BREVO_API_KEY manque dans Cloudflare : pas d’accusé pour les formulaires.":""].filter(Boolean).join(" ");
-  $("acL").replaceChildren(...(L.length?L.map(x=>{const p=document.createElement("p"),b=document.createElement("b");p.className="doc";b.className=x.resultat==="envoyé"?"ok2":/refusé|erreur/.test(x.resultat)?"hs":"at";b.textContent=x.resultat;
+  $("acL").replaceChildren(...(L.length?L.map(x=>{const p=document.createElement("p"),b=document.createElement("b");p.className="doc";b.className=/^envoyé/.test(x.resultat)?"ok2":/refusé|erreur/.test(x.resultat)?"hs":"at";b.textContent=x.resultat;
     p.append(document.createTextNode(new Date(x.t).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"})+" · "+(x.voie==="formulaire"?"Formulaire":"E-mail")+" · "+(x.adresse||"?")+" · "),b,document.createTextNode(x.detail?" · "+x.detail:""));return p}):[Object.assign(document.createElement("p"),{textContent:"Aucun essai enregistré depuis cette mise à jour."})]))}catch(z){e.textContent=z.message}};
 $("acR").addEventListener("click",accuses);
 $("acZ").addEventListener("click",async()=>{const b=$("acZ");if(b.dataset.ok){try{await api("accuses",{method:"DELETE"});b.textContent="Compteur remis à zéro";delete b.dataset.ok;accuses()}catch(z){e.textContent=z.message}}else{b.dataset.ok=1;b.textContent="Confirmer la remise à zéro"}});
