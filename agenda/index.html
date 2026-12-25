@@ -107,10 +107,30 @@ footer{color:var(--gris);font-size:12.5px;text-align:center;padding:20px 10px 40
 .qr{width:150px;height:150px}
 .contact a{word-break:break-all}
 .printhead{display:none}
+#v-temps:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start;margin-top:10px}
+#v-temps .tool{margin:0;padding:10px;min-width:0}
+#v-temps .th{font-size:16px;text-align:center;border-bottom:1px solid var(--bord);padding-bottom:6px}
+#v-temps .two{grid-template-columns:1fr;gap:4px}
+#v-temps .f{margin:6px 0}#v-temps .f>label{font-size:13px}
+#v-temps select,#v-temps input[type=text],#v-temps input[type=date],#v-temps input[type=time]{width:100%}
+#v-temps .bar{gap:6px}
+#v-temps .cktime{font-size:clamp(26px,3.2vw,44px)}#v-temps .ckdate{font-size:14px}
+#v-temps .world{grid-template-columns:1fr}
+#v-temps .wc b{font-size:16px}
+#v-temps .sabwrap{flex-direction:column;gap:6px}#v-temps .sabside{min-width:0;width:100%;text-align:center}
+#v-temps .sabside .bar{justify-content:center}
+#sab-svg{width:96px;height:160px}
+#v-temps .cd{font-size:clamp(24px,2.6vw,34px);text-align:center}#v-temps .cd.big{font-size:clamp(24px,2.6vw,36px)}
+#v-temps .opt button{padding:6px 8px;font-size:12.5px}
+#v-temps .trow{padding:6px;gap:6px;font-size:13px}
+#v-temps input[type=number]{width:64px}
+@media(max-width:1099px){#v-temps:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#v-temps:not([hidden]){gap:6px}#v-temps .tool{padding:7px}#v-temps .th{font-size:14px}#v-temps .cktime{font-size:24px}#v-temps .cd,#v-temps .cd.big{font-size:22px}#v-temps .btn{padding:7px 8px;font-size:12.5px}#v-temps .bar label{font-size:12px}#v-temps input[type=number]{width:52px}#sab-svg{width:72px;height:120px}#v-temps .hint{font-size:11px}}
+
 .globe-band{background:linear-gradient(135deg,#0a3a28,#0B7A4B 55%,#142E5C);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;align-items:center;padding:10px 14px}
 .gl-left{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0}
-#gl-globe{width:100%;max-width:150px;aspect-ratio:1/1;height:auto;display:block}
-#gl-flag{width:100%;max-width:280px;height:120px;display:block}
+#gl-globe{width:100%;max-width:200px;aspect-ratio:1/1;height:auto;display:block}
+#gl-flag{width:100%;max-width:560px;height:240px;display:block}
 .gl-info{text-align:center;line-height:1.2;min-width:0}
 .gl-info b{display:block;font-size:13px;word-break:break-word}.gl-info span{font-size:12px;opacity:.85}
 .gl-right{min-width:0;display:flex;flex-direction:column;gap:10px}
@@ -124,7 +144,7 @@ footer{color:var(--gris);font-size:12.5px;text-align:center;padding:20px 10px 40
 [hidden]{display:none!important}
 body.gb header.top .logo,body.gb header.top .appname{display:none}
 body.gb header.top .wrap{justify-content:flex-end}
-@media(max-width:700px){.globe-band{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:8px 10px}#gl-flag{height:78px}.gl-logo{padding:5px 8px;border-radius:10px}.gl-logo img{height:40px}.gl-title b{font-size:22px}.gl-title span{font-size:12.5px}.gl-ctrl button{padding:5px 8px;font-size:12px}.gl-brand{gap:8px}}
+@media(max-width:700px){.globe-band{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:8px 10px}#gl-flag{height:156px}.gl-logo{padding:5px 8px;border-radius:10px}.gl-logo img{height:40px}.gl-title b{font-size:22px}.gl-title span{font-size:12.5px}.gl-ctrl button{padding:5px 8px;font-size:12px}.gl-brand{gap:8px}}
 
 .prio{border-radius:10px;padding:5px 9px;font-weight:700;display:inline-block;line-height:1.2}
 .prio small{display:block;font-weight:600;font-size:11px;opacity:.9}
@@ -1193,7 +1213,7 @@ function glDrawFlag(){
   ctx.restore();
   ctx.lineWidth=Math.max(2,W/220);ctx.strokeStyle='#142E5C';ctx.stroke(path);
   // l'heure en grand
-  var txt=fmtTime(nowMs(),e.zone,true),fs=Math.round(Math.min(H*0.24,W*0.15));
+  var txt=fmtTime(nowMs(),e.zone,true),fs=Math.round(Math.min(H*0.08,W*0.07));
   ctx.font='800 '+fs+'px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   var tw=ctx.measureText(txt).width,ty=H/2;
   ctx.fillStyle='rgba(10,20,30,.55)';var px=fs*0.35,py=fs*0.18;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(W/2-tw/2-px,ty-fs/2-py,tw+2*px,fs+2*py,fs*0.25);else ctx.rect(W/2-tw/2-px,ty-fs/2-py,tw+2*px,fs+2*py);ctx.fill();
