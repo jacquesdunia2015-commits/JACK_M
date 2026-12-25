@@ -107,16 +107,24 @@ footer{color:var(--gris);font-size:12.5px;text-align:center;padding:20px 10px 40
 .qr{width:150px;height:150px}
 .contact a{word-break:break-all}
 .printhead{display:none}
-.globe-band{background:linear-gradient(135deg,#0a3a28,#0B7A4B 55%,#142E5C);color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 12px 8px;flex-wrap:wrap}
-#gl-globe{width:220px;height:220px;flex:0 0 220px}
-.gl-card{flex:1 1 300px;max-width:560px;text-align:center;cursor:pointer}
-#gl-flag{width:100%;height:250px;display:block}
-.gl-info{display:flex;justify-content:center;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:2px}
-.gl-info b{font-size:21px}.gl-info span{font-size:14px;opacity:.85}
-.gl-ctrl{display:flex;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.globe-band{background:linear-gradient(135deg,#0a3a28,#0B7A4B 55%,#142E5C);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;align-items:center;padding:10px 14px}
+.gl-left{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0}
+#gl-globe{width:100%;max-width:150px;aspect-ratio:1/1;height:auto;display:block}
+#gl-flag{width:100%;max-width:280px;height:120px;display:block}
+.gl-info{text-align:center;line-height:1.2;min-width:0}
+.gl-info b{display:block;font-size:13px;word-break:break-word}.gl-info span{font-size:12px;opacity:.85}
+.gl-right{min-width:0;display:flex;flex-direction:column;gap:10px}
+.gl-brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.gl-logo{background:#fff;border-radius:14px;padding:8px 12px;display:inline-block;flex:0 0 auto}
+.gl-logo img{height:64px;width:auto;display:block;max-width:100%}
+.gl-title{min-width:0}.gl-title b{display:block;font-size:34px;line-height:1.1}.gl-title span{font-size:15px;opacity:.9}
+.gl-ctrl{display:flex;gap:6px;flex-wrap:wrap}
 .gl-ctrl button,#gl-show{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:6px 12px;font-size:13px}
 #gl-show{background:var(--bleu);margin:6px auto 0;display:block}
-@media(max-width:600px){#gl-globe{width:150px;height:150px;flex-basis:150px}#gl-flag{height:200px}.gl-info b{font-size:18px}}
+[hidden]{display:none!important}
+body.gb header.top .logo,body.gb header.top .appname{display:none}
+body.gb header.top .wrap{justify-content:flex-end}
+@media(max-width:700px){.globe-band{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:8px 10px}#gl-flag{height:78px}.gl-logo{padding:5px 8px;border-radius:10px}.gl-logo img{height:40px}.gl-title b{font-size:22px}.gl-title span{font-size:12.5px}.gl-ctrl button{padding:5px 8px;font-size:12px}.gl-brand{gap:8px}}
 
 .prio{border-radius:10px;padding:5px 9px;font-weight:700;display:inline-block;line-height:1.2}
 .prio small{display:block;font-weight:600;font-size:11px;opacity:.9}
@@ -179,11 +187,17 @@ footer{color:var(--gris);font-size:12.5px;text-align:center;padding:20px 10px 40
 </style>
 </head>
 <body>
-<section class="globe-band no-print" id="globe-band" aria-label="L'heure dans les pays du monde">
- <canvas id="gl-globe" aria-hidden="true"></canvas>
- <div class="gl-card" id="gl-card" title="Ouvrir l'horloge">
+<section class="globe-band no-print" id="globe-band" aria-label="APSA Agenda et l'heure dans les pays du monde">
+ <div class="gl-left" id="gl-card" title="Ouvrir l'horloge">
+  <canvas id="gl-globe" aria-hidden="true"></canvas>
   <canvas id="gl-flag" role="img" aria-label="Carte et drapeau du pays avec son heure"></canvas>
   <div class="gl-info"><b id="gl-name"></b><span id="gl-zone"></span></div>
+ </div>
+ <div class="gl-right">
+  <div class="gl-brand">
+   <a class="gl-logo" href="https://www.apsasante.com" target="_blank" rel="noopener" title="Ouvrir le site de l'association APSA"><img data-logo src="" alt="APSA - Actions pour la Promotion de la Santé en Afrique"></a>
+   <div class="gl-title"><b>APSA Agenda</b><span>Gérer son temps, prioriser l'essentiel</span></div>
+  </div>
   <div class="gl-ctrl"><button type="button" id="gl-prev" aria-label="Pays précédent">◀ Précédent</button><button type="button" id="gl-pause">Pause</button><button type="button" id="gl-next" aria-label="Pays suivant">Suivant ▶</button><button type="button" id="gl-hide">Masquer le globe</button></div>
  </div>
 </section>
@@ -1205,10 +1219,10 @@ if(GL.list.length){
   $('gl-prev').onclick=function(){glGo(GL.i-1);};
   $('gl-next').onclick=function(){glGo(GL.i+1);};
   $('gl-pause').onclick=function(){GL.run=!GL.run;this.textContent=GL.run?'Pause':'Reprendre';if(GL.run)GL.next=Date.now()+5000;};
-  $('gl-hide').onclick=function(){var b=$('globe-band');b.hidden=true;$('gl-show').hidden=false;state.globeHidden=true;save();};
-  $('gl-show').onclick=function(){var b=$('globe-band');b.hidden=false;this.hidden=true;state.globeHidden=false;save();};
+  $('gl-hide').onclick=function(){var b=$('globe-band');b.hidden=true;$('gl-show').hidden=false;document.body.classList.remove('gb');state.globeHidden=true;save();};
+  $('gl-show').onclick=function(){var b=$('globe-band');b.hidden=false;this.hidden=true;document.body.classList.add('gb');state.globeHidden=false;save();};
   $('gl-card').onclick=function(e){if(e.target.closest('button'))return;goTool('p-horloge');};
-  if(state.globeHidden){$('globe-band').hidden=true;$('gl-show').hidden=false;}
+  if(state.globeHidden){$('globe-band').hidden=true;$('gl-show').hidden=false;}else document.body.classList.add('gb');
   if(window.requestAnimationFrame)requestAnimationFrame(glFrame);
 }else{var gb=$('globe-band');if(gb)gb.hidden=true;}
 
