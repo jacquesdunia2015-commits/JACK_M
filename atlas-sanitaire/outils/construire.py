@@ -37,7 +37,7 @@ def page(standalone):
     retour='' if standalone else '<p><a href="/">Retour au site de l’APSA</a></p>'
     scripts='' if standalone else '<script src="/apsa-installer.js"></script>\n<script src="/visites/compteur.js" defer></script>'
     body=f'''<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>{TITRE} · APSA</title>
+<html lang="fr"><head><meta charset="utf-8"><title>{TITRE} · APSA</title>{'<meta name="claude:search" content="Carte interactive des 26 provinces de la République démocratique du Congo, colorée selon une maladie, une épidémie ou un indicateur de santé. On choisit un sujet, puis on touche une province pour zoomer sur ses territoires et voir ses chiffres et leurs sources. Aussi appelée cartographie sanitaire ou atlas épidémiologique.">' if standalone else ''}
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{DESC}">
 {meta}
 <style>{css}</style>
