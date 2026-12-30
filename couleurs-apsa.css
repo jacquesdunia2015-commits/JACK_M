@@ -30,7 +30,7 @@ button:not([type=submit]):not(.menubt):not(.apsa-ins):not(.env) *{background-col
 :is(.btn,.cta a,.act a).b:hover,button:not([type=submit]):not(.menubt):hover{background-color:#0B7A4B!important;color:#fff!important}
 
 /* 4. Menus : chaque rubrique est un bouton vert, encadré, en gras */
-header nav a,#menu-principal a,nav.menu a,.menu a{background-color:#0B7A4B!important;color:#fff!important;border:2px solid #0B7A4B!important;border-radius:10px!important;font-weight:700!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.2!important;min-height:44px;padding:8px 14px!important;white-space:normal!important;overflow-wrap:anywhere}
+header nav a,#menu-principal a,nav.menu a,.menu a{background-color:#0B7A4B!important;color:#fff!important;border:2px solid #0B7A4B!important;border-radius:10px!important;font-weight:700!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.2!important;min-height:44px;padding:8px 14px!important;white-space:normal!important;overflow-wrap:break-word;word-break:normal;hyphens:manual}
 header nav a *,#menu-principal a *{background-color:transparent!important;color:#fff!important}
 header nav a:hover,header nav a:focus-visible,#menu-principal a:hover,#menu-principal a:focus-visible,header nav a[aria-current]{background-color:#fff!important;color:#0B7A4B!important;text-decoration:none!important}
 .menubt{background-color:#fff!important;color:#0B7A4B!important;border:2px solid #0B7A4B!important;font-weight:700!important}
@@ -81,3 +81,7 @@ mark{background:#fff!important;color:#0B7A4B!important;font-weight:700}
 /* Liste des provinces : pastilles bien encadrées */
 .ter .rdc-l{gap:8px!important}.ter .rdc-l a{border:2px solid #0B7A4B!important;border-radius:999px!important;padding:7px 12px!important;font-weight:700!important;font-size:14px!important;text-decoration:none!important}
 .ter .rdc-l a:hover,.ter .rdc-l a:focus-visible{background-color:#0B7A4B!important;color:#fff!important}
+/* Ordinateur : le menu passe à la ligne sans couper les mots */
+@media(min-width:1401px){header nav,#menu-principal{flex-wrap:wrap!important;gap:8px!important}header nav a,#menu-principal a{white-space:nowrap!important}}
+/* Accueil : l'illustration reste sous le texte, sans se cacher derrière */
+.hero .scene{margin-top:24px!important}
