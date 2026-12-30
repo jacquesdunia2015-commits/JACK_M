@@ -22,3 +22,4 @@ app/guide/*.html
 app/guide/guide-international.js
 formations/LISEZ-MOI.md
 formations/logos/.gitkeep
+contenu/serveur.js

@@ -25,6 +25,7 @@
  *   POST …/api/visite, GET …/api/visites/public, GET …/api/visites  compteur de visiteurs du site, sans cookie (voir visites/visites.js ; lecture : mot de passe administrateur)
  *   …/api/compte/…             comptes utilisateurs du site et des applications : inscription, connexion, mot de passe oublié (voir comptes/comptes.js)
  *   GET, POST, PUT, DELETE …/api/registre  registre des documents officiels de l'APSA (référence, titre, date, destinataire, empreinte du PDF) (mot de passe administrateur)
+ *   …/api/contenu/… et /_blob/…  contenu du site modifiable par l'administrateur (textes, images, blocs, vidéos, fichiers, actualités) : voir contenu/serveur.js
  *   POST …/api/verifier        vérification publique d'un document par sa référence et/ou l'empreinte SHA-256 de son PDF (page /verifier/) ;
  *                              ne montre ni destinataire ni note ; essais limités par connexion
  *
@@ -42,6 +43,8 @@ import { envoyerAvis } from "../courriel/notification.js";   // avis par e-mail 
 import { routeCompte, tablesComptes, methodesComptes, APPS_COMPTE } from "../comptes/comptes.js";   // comptes utilisateurs (site et applications)
 export { Accuses } from "../courriel/accuse.js";
 import { routeVisites } from "../visites/visites.js";
+import { routeContenu } from "../contenu/serveur.js";
+export { Contenu } from "../contenu/serveur.js";   // contenu du site modifiable par l'administrateur : textes, images, blocs, vidéos, fichiers, actualités
 export { Visites } from "../visites/visites.js";   // compteur de visiteurs du site (personnes, pas robots)   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
@@ -635,6 +638,10 @@ export default {
     if (/^(?:\/[\w-]+)?\/api\/visites?(?:\/public)?\/?$/.test(url.pathname)) {                                          // compteur de visiteurs (visites/visites.js)
       try { return await routeVisites(req, env, url, r => refus(env, env.CAISSE.get(env.CAISSE.idFromName("apsa")), r)); }
       catch (e) { console.error("visites", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); }
+    }
+    if (url.pathname.startsWith("/_blob/") || /^(?:\/[\w-]+)?\/api\/contenu\//.test(url.pathname)) {                    // contenu du site (contenu/serveur.js)
+      try { const r = await routeContenu(req, env, url, q => refus(env, env.CAISSE.get(env.CAISSE.idFromName("apsa")), q)); if (r) return r; }
+      catch (e) { console.error("contenu", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); }
     }
     const mc = /^(?:\/[\w-]+){0,2}\/api\/compte\/(inscription|sel|connexion|mdp|oubli|reinit|moi|deconnexion|gestion|csv)(?:\/([0-9a-f-]{36}))?\/?$/.exec(url.pathname);
     if (mc) {

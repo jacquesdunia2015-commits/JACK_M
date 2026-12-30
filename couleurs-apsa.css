@@ -46,10 +46,14 @@ label:has(input:checked){outline:2px solid #0B7A4B!important;outline-offset:-2px
 :is(.carte,.am,.rdc,.orb) svg,svg.rdc{background:transparent!important}
 .orb *,.orb{background-color:transparent!important}
 .orb path,.am path,.ter .rdc path,.ter .rdc .pv{fill:#0B7A4B!important;stroke:#fff!important}
-.orb path:hover,.orb path.la,.ter .rdc a:hover .pv,.ter .rdc a:focus .pv,.am path:hover,.am path.h,.am path.on{fill:#111!important}
+.ter .rdc a:hover .pv,.ter .rdc a:focus .pv,.am path:hover,.am path.h,.am path.on{fill:#111!important}
 .am path.f{fill:#fff!important;stroke:#0B7A4B!important}
 .am .pt,.ter .rdc circle{fill:#111!important;stroke:#fff!important}
 .ter .pv-n{fill:#fff!important;stroke:#0B7A4B!important}
+/* Carte qui tourne : le pays mis en avant porte son drapeau */
+.orb path:hover{fill:#075236!important}
+.orb path.la{fill:url(#orb-drap) #075236!important;stroke:#111!important;stroke-width:1.1!important}
+.orb path.la.sd{fill:#075236!important}
 .orb .an{border-color:#0B7A4B!important;opacity:.9}
 .orb b,.orb i{color:#0B7A4B!important;-webkit-text-fill-color:#0B7A4B!important;background:none!important;animation:none!important}
 .orb b::before{color:#fff!important;-webkit-text-stroke:.13em #fff!important}
@@ -85,3 +89,8 @@ mark{background:#fff!important;color:#0B7A4B!important;font-weight:700}
 @media(min-width:1401px){header nav,#menu-principal{flex-wrap:wrap!important;gap:8px!important}header nav a,#menu-principal a{white-space:nowrap!important}}
 /* Accueil : l'illustration reste sous le texte, sans se cacher derrière */
 .hero .scene{margin-top:24px!important}
+/* « Commencer ici » : toujours un bouton vert plein, texte blanc */
+a.ci,.btn.ci{background:#0B7A4B!important;color:#fff!important;border:2px solid #0B7A4B!important;text-decoration:none!important}
+/* « Faire un don » : en tête du menu sur téléphone, cadre blanc pour le distinguer */
+header nav a.pd,#menu-principal a.pd{order:-2;justify-content:center;text-align:center;min-height:46px;background:#fff!important;color:#0B7A4B!important;border:3px solid #0B7A4B!important}
+#menu-principal a.pd::before{content:"♥ ";color:#0B7A4B}
