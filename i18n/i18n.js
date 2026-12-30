@@ -15,12 +15,12 @@
     ["fr", "Français", "int"], ["en", "English", "int"], ["es", "Español", "int"], ["pt", "Português", "int"],
     ["de", "Deutsch", "int"], ["nl", "Nederlands (Vlaams)", "int"], ["ar", "العربية", "int"], ["zh", "中文（简体）", "int"], ["hi", "हिन्दी", "int"],
     ["ln", "Lingála", "cd", 1], ["sw", "Kiswahili", "cd", 1], ["lua", "Tshiluba", "cd", 1], ["kg", "Kikongo", "cd", 1], ["rw", "Ikinyarwanda", "cd", 1],
-    ["bm", "Bamanankan", "ao", 1], ["wo", "Wolof", "ao", 1], ["ha", "Hausa", "ao", 1], ["yo", "Yorùbá", "ao", 1], ["ff", "Pulaar", "ao", 1], ["tw", "Twi (Akan)", "ao", 1],
-    ["ht", "Kreyòl ayisyen", "cr", 1], ["mfe", "Kreol morisien", "cr", 1], ["kea", "Kriolu kabuverdianu", "cr", 1]
+    ["bm", "Bamanankan", "ao", 1], ["wo", "Wolof", "ao", 1], ["ha", "Hausa", "ao", 1], ["yo", "Yorùbá", "ao", 1], ["ff", "Pulaar", "ao", 1], ["tw", "Twi (Akan)", "ao", 1], ["ig", "Asụsụ Igbo", "ao", 1], ["ee", "Eʋegbe", "ao", 1], ["mos", "Mòoré", "ao", 1],
+    ["ht", "Kreyòl ayisyen", "cr", 1], ["mfe", "Kreol morisien", "cr", 1], ["kea", "Kriolu kabuverdianu", "cr", 1], ["kri", "Krio", "cr", 1], ["pov", "Kriol (Guiné-Bissau)", "cr", 1]
   ];
   var GROUPES = [["int", "Langues internationales"], ["cd", "Langues du Congo et de la région des Grands Lacs"], ["ao", "Langues d’Afrique de l’Ouest"], ["cr", "Langues créoles"]];
   /* Pour les dates et les nombres, quand le navigateur ne connaît pas la langue. */
-  var LOCALE = { lua: "fr-CD", kg: "fr-CD", ln: "ln-CD", sw: "sw", tw: "ak", ht: "fr-HT", mfe: "mfe", kea: "kea", nl: "nl-BE", zh: "zh-CN", pt: "pt", ar: "ar", hi: "hi-IN" };
+  var LOCALE = { ig: "ig", ee: "ee", mos: "fr-BF", kri: "en-SL", pov: "pt-GW", lua: "fr-CD", kg: "fr-CD", ln: "ln-CD", sw: "sw", tw: "ak", ht: "fr-HT", mfe: "mfe", kea: "kea", nl: "nl-BE", zh: "zh-CN", pt: "pt", ar: "ar", hi: "hi-IN" };
   var INFO = {}; LANGUES.forEach(function (l) { INFO[l[0]] = l; });
 
   /* ---------- empreinte d'un texte (cyrb53) ---------- */
@@ -336,12 +336,12 @@
       ".apsa-lg:focus-visible{outline:3px solid #F59A23;outline-offset:2px}.apsa-lg svg{width:18px;height:18px;flex:none}" +
       ".apsa-lg-flot{position:fixed;top:10px;inset-inline-end:10px;z-index:2147483000;box-shadow:0 2px 10px rgba(0,0,0,.18)}" +
       ".apsa-lg-barre{display:flex;justify-content:flex-end;padding:8px 12px 0;max-width:100%}" +
-      ".apsa-dlg{position:fixed;inset:0;z-index:2147483600;background:rgba(10,30,22,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}" +
-      ".apsa-dlg[hidden]{display:none}.apsa-dlg>div{background:#fff;color:#142a22;border-radius:18px;max-width:760px;width:100%;padding:22px 22px 18px;font:16px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.3)}" +
-      ".apsa-dlg h2{font:700 22px/1.2 system-ui,sans-serif;margin:0 40px 4px 0;color:#0B5D3A}.apsa-dlg p{margin:0 0 10px;color:#4b6159;font-size:14px}" +
-      ".apsa-dlg h3{font:700 13px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#4b6159;margin:14px 0 6px}" +
-      ".apsa-dlg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}" +
-      ".apsa-dlg li button{width:100%;min-height:44px;text-align:start;padding:8px 12px;border-radius:10px;border:1px solid #d5e2db;background:#f6faf8;color:#142a22;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer}" +
+      ".apsa-dlg{position:fixed;inset:0;z-index:2147483600;background:rgba(10,30,22,.25)}" +
+      ".apsa-dlg[hidden]{display:none}.apsa-dlg>div{position:fixed;top:64px;right:12px;width:320px;max-width:calc(100vw - 16px);max-height:calc(100vh - 80px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;color:#142a22;border-radius:14px;padding:14px 14px 12px;font:16px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.3);box-sizing:border-box}" +
+      ".apsa-dlg.centre>div{top:6vh;left:50%;right:auto;transform:translateX(-50%);width:min(420px,calc(100vw - 16px));max-height:88vh}" +
+      ".apsa-dlg h2{font:700 18px/1.2 system-ui,sans-serif;margin:0 44px 4px 0;color:#0B5D3A}.apsa-dlg p{margin:0 0 10px;color:#4b6159;font-size:13px}" +
+      ".apsa-dlg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}" +
+      ".apsa-dlg li button{width:100%;min-height:44px;text-align:start;padding:8px 12px;border-radius:10px;border:1px solid #d5e2db;background:#f6faf8;color:#142a22;font:600 16px/1.2 system-ui,sans-serif;cursor:pointer}" +
       ".apsa-dlg li button[aria-current=true]{background:#0B7A4B;border-color:#0B7A4B;color:#fff}.apsa-dlg li button:hover{border-color:#0B7A4B}" +
       ".apsa-dlg .apsa-x{float:inline-end;width:40px;height:40px;border-radius:50%;border:0;background:#eef4f1;font:700 22px/1 system-ui;cursor:pointer;color:#142a22}" +
       ".apsa-dlg .apsa-r{font-size:12px;color:#4b6159;margin:12px 0 0}" +
@@ -352,7 +352,7 @@
   var GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
 
   function bouton() {
-    BTN = D.createElement("button"); BTN.type = "button"; BTN.className = "apsa-lg notranslate"; BTN.setAttribute("aria-haspopup", "dialog");
+    BTN = D.createElement("button"); BTN.type = "button"; BTN.className = "apsa-lg notranslate"; BTN.setAttribute("aria-haspopup", "listbox");
     BTN.innerHTML = GLOBE + '<span></span>';
     BTN.addEventListener("click", function () { ouvrir(); });
     var ici = D.querySelector("[data-apsa-langue]");
@@ -370,26 +370,37 @@
     h.id = "apsa-dlg-t"; h.textContent = "Choisissez votre langue"; DLG.setAttribute("aria-labelledby", "apsa-dlg-t");
     p.textContent = "Tout le site s’affiche dans la langue choisie. Vous pouvez la changer à tout moment avec le bouton de langue, en haut de la page.";
     b.appendChild(x); b.appendChild(h); b.appendChild(p);
-    GROUPES.forEach(function (g) {
-      var t = D.createElement("h3"); t.textContent = g[1]; b.appendChild(t);
-      var u = D.createElement("ul");
-      LANGUES.forEach(function (l) {
-        if (l[2] !== g[0]) return;
-        var li = D.createElement("li"), bt = D.createElement("button");
-        bt.type = "button"; bt.dataset.l = l[0]; bt.lang = l[0]; bt.dir = l[0] === "ar" ? "rtl" : "ltr"; bt.className = "notranslate"; bt.textContent = l[1];
-        bt.addEventListener("click", function () { choisir(l[0], true).then(fermer); });
-        li.appendChild(bt); u.appendChild(li);
-      });
-      b.appendChild(u);
+    /* une seule liste déroulante, dans l'ordre alphabétique du nom de chaque langue */
+    var u = D.createElement("ul"), tri = LANGUES.slice(), col = null;
+    try { col = new Intl.Collator("fr", { sensitivity: "base" }); } catch (e) { }
+    tri.sort(function (a, b) { return col ? col.compare(a[1], b[1]) : (a[1] < b[1] ? -1 : 1); });
+    tri.forEach(function (l) {
+      var li = D.createElement("li"), bt = D.createElement("button");
+      bt.type = "button"; bt.dataset.l = l[0]; bt.lang = l[0]; bt.dir = l[0] === "ar" ? "rtl" : "ltr"; bt.className = "notranslate"; bt.textContent = l[1];
+      bt.addEventListener("click", function () { choisir(l[0], true).then(fermer); });
+      li.appendChild(bt); u.appendChild(li);
     });
+    b.appendChild(u);
     var r = D.createElement("p"); r.className = "apsa-r"; r.textContent = "Les traductions dans les langues africaines et créoles ont été faites par traduction automatique. Elles sont en cours de relecture par des locuteurs natifs."; b.appendChild(r);
     DLG.appendChild(b);
     DLG.addEventListener("click", function (e) { if (e.target === DLG) fermer(); });
     DLG.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
     D.body.appendChild(DLG);
+    W.addEventListener("resize", function () { if (!DLG.hidden) placer(); });
+  }
+  /* La liste s'ouvre sous le bouton de langue (sur ordinateur) ; sur téléphone, elle prend la largeur de l'écran. */
+  function placer() {
+    var pan = DLG.firstChild; if (!pan || !BTN) return;
+    var r = BTN.getBoundingClientRect(), vw = W.innerWidth || 360, vh = W.innerHeight || 640;
+    if (!r.width || r.bottom < 0 || r.top > vh) { pan.style.top = ""; pan.style.left = ""; pan.style.right = ""; pan.style.maxHeight = ""; DLG.classList.add("centre"); return; }
+    DLG.classList.remove("centre");
+    var haut = Math.min(r.bottom + 8, vh - 220);
+    pan.style.top = haut + "px"; pan.style.maxHeight = (vh - haut - 12) + "px";
+    if (vw < 600) { pan.style.left = "8px"; pan.style.right = "8px"; }
+    else { pan.style.left = ""; pan.style.right = Math.max(8, vw - r.right) + "px"; }
   }
   var AVANT = null;
-  function ouvrir() { AVANT = D.activeElement; DLG.hidden = false; var c = DLG.querySelector("button[aria-current=true]") || DLG.querySelector("li button"); if (c) c.focus(); }
+  function ouvrir() { AVANT = D.activeElement; DLG.hidden = false; placer(); var c = DLG.querySelector("button[aria-current=true]") || DLG.querySelector("li button"); if (c) c.focus(); }
   function fermer() {
     if (DLG.hidden) return; DLG.hidden = true;
     try { if (!localStorage.getItem(CLE)) localStorage.setItem(CLE, langue); } catch (e) { }
