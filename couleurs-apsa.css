@@ -57,7 +57,7 @@ label:has(input:checked){outline:2px solid #0B7A4B!important;outline-offset:-2px
 .orb .ca span,#orb-d{display:none!important}
 .orb .ca,.orb .ca *{color:#111!important}
 /* Les illustrations dessinées passent en tons de vert APSA */
-svg.scene,.sw-img,.forma li>svg,.forma figure svg{filter:grayscale(1) sepia(1) hue-rotate(95deg) saturate(1.6) brightness(.95)}
+svg.scene,.sw-img,.forma li>svg,.forma figure svg{filter:grayscale(1) sepia(1) hue-rotate(68deg) saturate(1.5) brightness(.92)}
 /* Pictogrammes : vert et noir */
 .dom svg{fill:#0B7A4B!important}.dom svg .o{fill:#111!important}.dom svg :is(.ol,.wl,.nl){stroke:#111!important}.dom svg .wl{stroke:#fff!important}
 
@@ -74,3 +74,10 @@ mark{background:#fff!important;color:#0B7A4B!important;font-weight:700}
 
 /* 9. Accueil : bouton « Découvrir nos applications » */
 .voir-apps{margin-top:28px}#voir-apps{min-height:54px;padding:0 26px;font-size:18px;border-radius:12px!important}
+#voir-apps{background-color:#0B7A4B!important;color:#fff!important}#voir-apps *{color:#fff!important}
+#voir-apps:hover{background-color:#111!important;border-color:#111!important}
+/* Repères « Voir les actions prévues », « Commencer », « Voir son rôle » : en vert, comme un lien */
+.pl{color:#0B7A4B!important;text-decoration:underline!important;text-underline-offset:4px}
+/* Liste des provinces : pastilles bien encadrées */
+.ter .rdc-l{gap:8px!important}.ter .rdc-l a{border:2px solid #0B7A4B!important;border-radius:999px!important;padding:7px 12px!important;font-weight:700!important;font-size:14px!important;text-decoration:none!important}
+.ter .rdc-l a:hover,.ter .rdc-l a:focus-visible{background-color:#0B7A4B!important;color:#fff!important}
