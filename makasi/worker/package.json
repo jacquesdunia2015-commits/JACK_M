@@ -1,0 +1,1 @@
+{ "name": "makasi-coach", "private": true, "type": "module", "dependencies": { "@anthropic-ai/sdk": "latest" }, "devDependencies": { "wrangler": "latest" } }

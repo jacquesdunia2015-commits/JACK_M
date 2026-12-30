@@ -1,0 +1,6 @@
+{
+  "name": "makasi-coach",
+  "main": "coach.js",
+  "compatibility_date": "2026-12-01",
+  "vars": { "MODELE": "claude-opus-5-6" }
+}
