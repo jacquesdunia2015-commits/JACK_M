@@ -1,0 +1,76 @@
+/* Site APSA : trois couleurs seulement (demande du 30 déc. 2026).
+   Blanc pour le fond, noir pour le texte, vert APSA (#0B7A4B) pour les titres, les liens et les boutons.
+   Cette feuille est chargée en dernier par chaque page publique du site : elle remplace les autres couleurs.
+   Le logo APSA et les captures d'écran des applications gardent leurs couleurs d'origine. */
+
+:root{color-scheme:light!important;--apsa-vert:#0B7A4B;--apsa-noir:#111;--apsa-blanc:#fff}
+html,body{background:#fff!important;color:#111!important}
+
+/* 1. Tout le texte en noir sur fond blanc */
+body *:not(svg *){background-color:#fff!important;background-image:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;border-color:#0B7A4B!important;outline-color:#0B7A4B!important}
+body *::before,body *::after{text-shadow:none!important;box-shadow:none!important;border-color:#0B7A4B!important}
+input,select,textarea,progress{accent-color:#0B7A4B}
+::selection{background:#0B7A4B;color:#fff}
+
+/* 2. Titres, sous-titres et liens en vert APSA */
+:is(h1,h2,h3,h4,h5,h6,legend),:is(h1,h2,h3,h4,h5,h6,legend) *,a,a :is(b,strong,span,em,i,u){color:#0B7A4B!important}
+a :is(p,small,time,li,dd,figcaption){color:#111!important}
+a{text-decoration-color:#0B7A4B!important}
+
+/* 3. Boutons : fond vert, texte blanc en gras, bien encadrés */
+:is(.btn,.apsa-ins,.cta a,.act a,button[type=submit],input[type=submit],.env,.ouvre){background-color:#0B7A4B!important;color:#fff!important;border:2px solid #0B7A4B!important;font-weight:700!important;text-decoration:none!important}
+:is(.btn,.apsa-ins,.cta a,.act a,button[type=submit],.env,.ouvre) *{background-color:transparent!important;color:#fff!important;fill:#fff!important}
+:is(.btn,.cta a,.act a).b,.btn.t,.btn.sec{background-color:#fff!important;color:#0B7A4B!important}
+:is(.btn,.cta a,.act a).b *,.btn.t *,.btn.sec *{color:#0B7A4B!important;fill:#0B7A4B!important}
+button:not([type=submit]):not(.menubt):not(.apsa-ins):not(.env):not([role=tab]){background-color:#fff!important;color:#0B7A4B!important;border:2px solid #0B7A4B!important;font-weight:700!important}
+button:not([type=submit]):not(.menubt):not(.apsa-ins):not(.env) *{background-color:transparent!important;color:inherit!important}
+:is(.btn,button,a):hover{filter:none}
+:is(.btn,.cta a,.act a,button[type=submit]):hover{background-color:#111!important;border-color:#111!important}
+:is(.btn,.cta a,.act a,button[type=submit]):hover *{background-color:transparent!important}
+:is(.btn,.cta a,.act a).b:hover,button:not([type=submit]):not(.menubt):hover{background-color:#0B7A4B!important;color:#fff!important}
+
+/* 4. Menus : chaque rubrique est un bouton vert, encadré, en gras */
+header nav a,#menu-principal a,nav.menu a,.menu a{background-color:#0B7A4B!important;color:#fff!important;border:2px solid #0B7A4B!important;border-radius:10px!important;font-weight:700!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.2!important;min-height:44px;padding:8px 14px!important;white-space:normal!important;overflow-wrap:anywhere}
+header nav a *,#menu-principal a *{background-color:transparent!important;color:#fff!important}
+header nav a:hover,header nav a:focus-visible,#menu-principal a:hover,#menu-principal a:focus-visible,header nav a[aria-current]{background-color:#fff!important;color:#0B7A4B!important;text-decoration:none!important}
+.menubt{background-color:#fff!important;color:#0B7A4B!important;border:2px solid #0B7A4B!important;font-weight:700!important}
+.menubt *{background-color:transparent!important;color:inherit!important}
+.menubt[aria-expanded=true]{background-color:#0B7A4B!important;color:#fff!important}
+
+/* 5. Formulaires */
+input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea{border:2px solid #0B7A4B!important;color:#111!important;background-color:#fff!important}
+label:has(input:checked){outline:2px solid #0B7A4B!important;outline-offset:-2px}
+.er,.err,[role=alert],.erreur{color:#111!important;font-weight:700}
+
+/* 6. Cartes et images */
+:is(.carte,.am,.rdc,.orb) svg,svg.rdc{background:transparent!important}
+.orb *,.orb{background-color:transparent!important}
+.orb path,.am path,.ter .rdc path,.ter .rdc .pv{fill:#0B7A4B!important;stroke:#fff!important}
+.orb path:hover,.orb path.la,.ter .rdc a:hover .pv,.ter .rdc a:focus .pv,.am path:hover,.am path.h,.am path.on{fill:#111!important}
+.am path.f{fill:#fff!important;stroke:#0B7A4B!important}
+.am .pt,.ter .rdc circle{fill:#111!important;stroke:#fff!important}
+.ter .pv-n{fill:#fff!important;stroke:#0B7A4B!important}
+.orb .an{border-color:#0B7A4B!important;opacity:.9}
+.orb b,.orb i{color:#0B7A4B!important;-webkit-text-fill-color:#0B7A4B!important;background:none!important;animation:none!important}
+.orb b::before{color:#fff!important;-webkit-text-stroke:.13em #fff!important}
+.orb b::after{color:#fff!important;-webkit-text-stroke:.24em #fff!important;animation:none!important}
+.orb .ca span,#orb-d{display:none!important}
+.orb .ca,.orb .ca *{color:#111!important}
+/* Les illustrations dessinées passent en tons de vert APSA */
+svg.scene,.sw-img,.forma svg,.ill,figure.ill svg,.hero svg:not(.logo){filter:grayscale(1) sepia(1) hue-rotate(95deg) saturate(1.6) brightness(.95)}
+/* Pictogrammes : vert et noir */
+.dom svg{fill:#0B7A4B!important}.dom svg .o{fill:#111!important}.dom svg :is(.ol,.wl,.nl){stroke:#111!important}.dom svg .wl{stroke:#fff!important}
+
+/* 7. Repères colorés remplacés par du vert */
+.et::before{border-color:#0B7A4B!important;background:#fff!important}.et.on::before{background:#0B7A4B!important}
+.bar i{background:#fff!important;border:2px solid #0B7A4B!important}.bar i::before{background:#0B7A4B!important}
+.cir li::before,.mode ol.etapes>li::before{background:#0B7A4B!important;color:#fff!important}
+.cir li:not(:last-child)::after{background:#0B7A4B!important}
+.rdc-pt{background:#111!important;border-color:#fff!important}
+mark{background:#fff!important;color:#0B7A4B!important;font-weight:700}
+
+/* 8. Fenêtres par-dessus la page : fond blanc plein */
+[role=dialog],dialog,header,header nav,#afrique,#dv,#fv{background-color:#fff!important}
+
+/* 9. Accueil : bouton « Découvrir nos applications » */
+.voir-apps{margin-top:28px}#voir-apps{min-height:54px;padding:0 26px;font-size:18px;border-radius:12px!important}
