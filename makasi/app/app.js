@@ -28,7 +28,7 @@
       objJour: 'Objectif du jour', kcal: 'kcal', prot: 'g de protéines', eau: 'Eau', verres: 'verres', repas: 'Repas du jour', ajRepas: 'Ajouter un aliment', approx: 'Valeurs approximatives, pour se repérer. Pas un régime médical.', autre: 'Autre aliment', nom: 'Nom',
       coachIntro: 'Posez une question sur votre entraînement, la récupération ou l’alimentation.', ecrire: 'Votre question…', envoyer: 'Envoyer', coachIA: 'Coach IA complet bientôt disponible (réponses intégrées pour l’instant).',
       premium: 'Makasi Premium', premiumT: 'Programme qui s’adapte à vos progrès, coach IA, statistiques et records, carte de récupération.', gratuitT: 'Toujours gratuit : journal de séances, 220+ exercices, nutrition simple, mensurations.',
-      mensuel: 'Mensuel', annuel: 'Annuel', parMois: '/ mois', parAn: '/ an', soit: 'soit', continuer: 'Continuer', garanties: '1er mois gratuit en enregistrant votre moyen de paiement. Rappel 3 jours avant le premier prélèvement. Résiliation en 2 clics, à tout moment.', moisGratuit: 'Essayer 1 mois gratuit',
+      mensuel: 'Mensuel', annuel: 'Annuel', parMois: '/ mois', parAn: '/ an', soit: 'soit', continuer: 'Continuer', garanties: '1er mois gratuit en enregistrant votre moyen de paiement. Rappel 3 jours avant le premier prélèvement. Résiliation en 2 clics, à tout moment.', moisGratuit: 'Essayer 1 mois gratuit', payerWeb: 'Payer', garantiesWeb: 'Paiement unique, sans renouvellement automatique : rien n’est prélevé après la période payée. Paiement sécurisé par Paddle.', courriel: 'Votre e-mail (pour retrouver votre abonnement et garder votre prix)', ouverture: 'Ouverture du paiement…', pageOuverte: 'La page de paiement s’est ouverte. Une fois le paiement confirmé, Premium s’active ici tout seul.', merci: 'Merci ! Premium est actif jusqu’au', gardeCode: 'Gardez ce code pour vos autres appareils :', echec: 'Le paiement n’a pas abouti.', jaiCode: 'J’ai un code d’activation', activer: 'Activer', codeKo: 'Ce code n’est pas valable.', ecrireCode: 'Vous pouvez écrire à contact@apsasante.com pour recevoir un code d’activation.', courrielKo: 'Indiquez une adresse e-mail valable.',
       bientot: 'Le paiement sera ouvert au lancement (site apsasante.com et Google Play). Merci de votre patience !', debloquer: 'Débloquer avec Premium', reserve: 'Réservé à Premium',
       lancement: 'Prix de lancement : -50 %.', lancementT: 'Abonnez-vous pendant les 6 premiers mois et gardez ce prix tant que vous restez abonné. Ensuite, le prix augmentera de 25 % pour les nouveaux abonnés.', jusqua: 'Offre valable jusqu’au', menu: 'Menu', profil: 'Mon profil', abonnement: 'Abonnement', aide: 'Aide et contact', installer: 'Installer l’appli', guide: 'Guide d’utilisation (PDF)', apercu: 'Outils d’aperçu', simFin: 'Simuler la fin de l’essai', simAbo: 'Simuler un abonnement', raz: 'Tout effacer',
       contactT: 'Une question, une idée ? Écrivez-nous.', message: 'Message', envoyerMail: 'Envoyer par e-mail', mailManuel: 'Si votre messagerie ne s’ouvre pas, écrivez à', site: 'Site', qr: 'Scannez pour ouvrir le site de l’association',
@@ -56,7 +56,7 @@
       objJour: 'Daily target', kcal: 'kcal', prot: 'g protein', eau: 'Water', verres: 'glasses', repas: "Today's meals", ajRepas: 'Add food', approx: 'Approximate values, as a guide. Not a medical diet.', autre: 'Other food', nom: 'Name',
       coachIntro: 'Ask about your training, recovery or food.', ecrire: 'Your question…', envoyer: 'Send', coachIA: 'Full AI coach coming soon (built-in answers for now).',
       premium: 'Makasi Premium', premiumT: 'Plan that adapts to your progress, AI coach, stats and records, recovery map.', gratuitT: 'Always free: workout log, 220+ exercises, simple nutrition, measurements.',
-      mensuel: 'Monthly', annuel: 'Yearly', parMois: '/ month', parAn: '/ year', soit: 'only', continuer: 'Continue', garanties: 'First month free when you add your payment method. Reminder 3 days before the first charge. Cancel in 2 taps, anytime.', moisGratuit: 'Try 1 month free',
+      mensuel: 'Monthly', annuel: 'Yearly', parMois: '/ month', parAn: '/ year', soit: 'only', continuer: 'Continue', garanties: 'First month free when you add your payment method. Reminder 3 days before the first charge. Cancel in 2 taps, anytime.', moisGratuit: 'Try 1 month free', payerWeb: 'Pay', garantiesWeb: 'One-time payment, no automatic renewal: nothing is charged after the paid period. Secure payment by Paddle.', courriel: 'Your email (to find your subscription and keep your price)', ouverture: 'Opening payment…', pageOuverte: 'The payment page has opened. Once payment is confirmed, Premium turns on here by itself.', merci: 'Thank you! Premium is active until', gardeCode: 'Keep this code for your other devices:', echec: 'The payment did not go through.', jaiCode: 'I have an activation code', activer: 'Activate', codeKo: 'This code is not valid.', ecrireCode: 'You can write to contact@apsasante.com to get an activation code.', courrielKo: 'Enter a valid email address.',
       bientot: 'Payment opens at launch (apsasante.com and Google Play). Thank you for your patience!', debloquer: 'Unlock with Premium', reserve: 'Premium only',
       lancement: 'Launch price: 50% off.', lancementT: 'Subscribe during the first 6 months and keep this price as long as you stay subscribed. After that, the price goes up 25% for new subscribers.', jusqua: 'Offer valid until', menu: 'Menu', profil: 'My profile', abonnement: 'Subscription', aide: 'Help and contact', installer: 'Install the app', guide: 'User guide (PDF)', apercu: 'Preview tools', simFin: 'Simulate end of trial', simAbo: 'Simulate a subscription', raz: 'Erase everything',
       contactT: 'A question or an idea? Write to us.', message: 'Message', envoyerMail: 'Send by email', mailManuel: 'If your mail app does not open, write to', site: 'Website', qr: 'Scan to open the association website',
@@ -473,9 +473,68 @@
       '<button class="offre" data-offre="annuel" aria-pressed="' + (CHOIX === 'annuel') + '"><b>' + T('annuel') + '</b><span class="badge">' + esc(P.economie) + '</span><br>' + esc(P.annuel) + ' ' + T('parAn') + ' <span class="doux">(' + T('soit') + ' ' + esc(P.annuelParMois) + ' ' + T('parMois') + ')</span></button>' +
       '<button class="offre" data-offre="mensuel" aria-pressed="' + (CHOIX === 'mensuel') + '"><b>' + T('mensuel') + '</b><br>' + esc(P.mensuel) + ' ' + T('parMois') + '</button>' +
       (lanc ? '<div class="bandeau">🎁 <span><b>' + T('lancement') + '</b> ' + T('lancementT') + (finLancement() ? ' ' + T('jusqua') + ' ' + finLancement() + '.' : '') + '</span></div>' : '') +
-      '<button class="btn plein gros" data-act="payer">' + T('moisGratuit') + '</button><p class="doux" style="text-align:center">✓ ' + T('garanties') + '</p>' +
+      (C.BOUTIQUE ? '' : '<label class="lab" for="o-mail">' + T('courriel') + '</label><input class="champ" id="o-mail" type="email" autocomplete="email" value="' + esc(S.mail || '') + '">') +
+      '<button class="btn plein gros" data-act="payer" style="margin-top:12px">' + (C.BOUTIQUE ? T('moisGratuit') : T('payerWeb')) + '</button><p class="doux" style="text-align:center">✓ ' + T(C.BOUTIQUE ? 'garanties' : 'garantiesWeb') + '</p><div id="p-res"></div>' +
+      '<details class="carte"><summary>' + T('jaiCode') + '</summary><input class="champ" id="o-code" placeholder="MK1.…" autocomplete="off" spellcheck="false"><button class="btn sec" data-act="code" style="margin-top:8px">' + T('activer') + '</button><div id="c-res"></div></details>' +
       (abonne() ? '<p class="bandeau">✓ ' + T('premium') + ' : ' + new Date(S.abo.jusqu).toLocaleDateString(S.lang) + '</p>' : S.debut ? '<p class="doux">⏳ ' + joursEssai() + ' ' + T('joursRestants') + '</p>' : '');
   }
+
+  /* Paiement Paddle (programme de paiement APSA) et codes d'activation MK1 */
+  function b64u(t) { return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), function (c) { return c.charCodeAt(0); }); }
+  function verifierCode(code) {
+    var m = /^MK1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(code || '').trim());
+    if (!m || !window.crypto || !crypto.subtle || !C.CLE_PUBLIQUE) return Promise.resolve(null);
+    return crypto.subtle.importKey('jwk', C.CLE_PUBLIQUE, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
+      .then(function (k) { return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, b64u(m[2]), new TextEncoder().encode(m[1])); })
+      .then(function (ok) {
+        if (!ok) return null; var p = JSON.parse(new TextDecoder().decode(b64u(m[1])));
+        return p.a === 'makasi' && /^\d{4}-\d{2}-\d{2}$/.test(p.d) ? { fin: p.d, formule: p.f || '' } : null;
+      }).catch(function () { return null; });
+  }
+  function activerCode(code) {
+    return verifierCode(code).then(function (l) {
+      if (!l) return false;
+      S.code = String(code).trim(); S.abo = { type: l.formule, jusqu: new Date(l.fin + 'T23:59:59').getTime() }; sauver(); return true;
+    });
+  }
+  if (S.code) verifierCode(S.code).then(function (l) { if (!l) { S.abo = null; sauver(); } });
+  function payer() {
+    var box = $('p-res'), mail = ($('o-mail') && $('o-mail').value.trim()) || '';
+    if (C.BOUTIQUE) { box.innerHTML = '<p class="bandeau">' + T('bientot') + '</p>'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { box.innerHTML = '<p class="bandeau alerte">' + T('courrielKo') + '</p>'; return; }
+    S.mail = mail; sauver();
+    var ferme = function (msg) { box.innerHTML = '<p class="bandeau alerte">' + esc(msg || T('bientot')) + ' ' + T('ecrireCode') + '</p>'; };
+    if (!C.API) { ferme(); return; }
+    box.innerHTML = '<p class="doux">' + T('ouverture') + '</p>';
+    var idx = CHOIX === 'annuel' ? 0 : 1;
+    fetch(C.API + 'moyens?app=makasi').then(function (r) { return r.json(); }).then(function (m) {
+      if ((m.moyens || []).indexOf('paddle') < 0) throw new Error('');
+      return fetch(C.API + 'payer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ app: 'makasi', formule: idx, structure: mail, nom: mail, moyen: 'paddle' }) });
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ref) throw new Error(d.erreur || ''); return d; }); }).then(function (d) {
+      if (d.url) window.open(d.url, '_blank', 'noopener');
+      box.innerHTML = '<p class="bandeau">' + T('pageOuverte') + '</p>';
+      var k = 0;
+      (function attendre() {
+        if (++k > 150) return;
+        setTimeout(function () {
+          fetch(C.API + 'statut/' + d.ref).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (s) {
+            if (s.statut === 'echec') { ferme(T('echec')); return; }
+            if (!s.code) { attendre(); return; }
+            activerCode(s.code).then(function (ok) {
+              if (!ok) { attendre(); return; }
+              rendre(); var b = $('p-res');
+              if (b) b.innerHTML = '<div class="bandeau">✓ ' + T('merci') + ' ' + new Date(S.abo.jusqu).toLocaleDateString(S.lang) + '. ' + T('gardeCode') + '<br><code style="word-break:break-all">' + esc(s.code) + '</code></div>';
+            });
+          });
+        }, 4000);
+      })();
+    }).catch(function (e) { ferme(e && e.message); });
+  }
+  // Retour depuis la page de paiement (…/?paiement=<ref>) : récupère le code.
+  try {
+    var refRetour = new URLSearchParams(location.search).get('paiement');
+    if (refRetour && /^[0-9a-f-]{36}$/.test(refRetour) && C.API) fetch(C.API + 'statut/' + refRetour).then(function (r) { return r.json(); }).then(function (s) { if (s.code) activerCode(s.code).then(function (ok) { if (ok) rendre(); }); }).catch(function () { });
+  } catch (e) { }
 
   /* Aide, contact, menu */
   function vAide() {
@@ -562,10 +621,8 @@
     if (d.suppr) { S.repas[auj()].splice(+d.suppr, 1); sauver(); rendre(); return; }
     if (d.sug) { demander(d.sug); return; }
     if (d.offre) { CHOIX = d.offre; rendre(); return; }
-    if (d.act === 'payer') {
-      if (C.PAIEMENT_URL) { location.href = C.PAIEMENT_URL + (C.PAIEMENT_URL.indexOf('?') < 0 ? '?' : '&') + 'offre=' + CHOIX; return; }
-      dialogue('<p>' + T('bientot') + '</p><button class="btn plein" data-fermer="1">' + T('fermer') + '</button>'); return;
-    }
+    if (d.act === 'payer') { payer(); return; }
+    if (d.act === 'code') { var cv = $('o-code').value; activerCode(cv).then(function (ok) { if (ok) rendre(); else $('c-res').innerHTML = '<p class="bandeau alerte">' + T('codeKo') + '</p>'; }); return; }
     if (d.test === 'fin') { S.debut = Date.now() - ((C.ESSAI_JOURS || 14) + 1) * JOUR; S.abo = null; sauver(); rendre(); return; }
     if (d.test === 'abo') { S.abo = { type: 'annuel', jusqu: Date.now() + 365 * JOUR }; sauver(); rendre(); return; }
     if (d.test === 'raz') { dialogue('<p>' + T('raz') + ' ?</p><div class="ligne"><button class="btn sec" data-fermer="1">' + T('non') + '</button><button class="btn" data-test="raz2" data-fermer="1">' + T('oui') + '</button></div>'); return; }
