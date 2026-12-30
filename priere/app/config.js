@@ -5,7 +5,7 @@ window.PF_CONFIG = {
   essaiJours: 21,
   apsa: { nom: 'APSA, Actions pour la Promotion de la Santé en Afrique', email: 'contact@apsasante.com', site: 'https://www.apsasante.com' },
   // Version internationale : aucun numéro de téléphone (décision de Jacques, 22 déc. 2026).
-  youtube: '',            // lien de la chaîne « PRIERES DE LA FOI » (à donner par Jacques) ; vide = bouton caché
+  youtube: 'https://www.youtube.com/channel/UCZZbBFuL4XwG6vCriNVn1EQ',   // chaîne « PRIERES DE LA FOI » (lien donné par Jacques le 30 déc. 2026)
   partage: 'https://apsasante.com/priere/',
   api: '../api/',          // programme de paiement APSA (apsasante.com/priere/api/…)
   // Formules : l'annuel est mis en avant et choisi par défaut.
