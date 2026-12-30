@@ -16,6 +16,12 @@ Deux fenêtres complètent la rubrique :
 
 Un centre ne paraît dans le catalogue qu'après la signature de la convention de partenariat avec l'APSA.
 
+### Partage des abonnements avec les centres partenaires
+
+Choix de l'APSA (30 déc. 2026) : **partage de l'abonnement**. L'APSA garde 30 % des abonnements aux formations payantes ;
+les 70 % restants sont répartis entre les centres partenaires selon le nombre d'apprenants inscrits à leurs formations.
+La période de calcul et le mode de paiement sont fixés dans chaque convention. La fiche `#formation-partenaire` l'explique aux centres (encadré `.fpr`).
+
 ## Cours gratuits de l'APSA
 
 Les cours gratuits sont écrits dans `index.html` (une carte dans `<ul class="crs">` et une fiche `<article id="fv-formation-CLE" class="cours">`, CLE sans tiret).
