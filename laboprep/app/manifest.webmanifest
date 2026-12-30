@@ -1,0 +1,17 @@
+{
+  "id": "./laboprep",
+  "name": "LaboPrép · examens de biologie médicale",
+  "short_name": "LaboPrép",
+  "description": "Questions originales, examens blancs chronométrés et révision intelligente pour les examens de biologie médicale. Une application APSA (Actions pour la Promotion de la Santé en Afrique).",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b7a3e",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

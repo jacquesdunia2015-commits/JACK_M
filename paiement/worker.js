@@ -45,6 +45,7 @@ export { Accuses } from "../courriel/accuse.js";
 import { routeVisites } from "../visites/visites.js";
 import { routeContenu } from "../contenu/serveur.js";
 export { Contenu } from "../contenu/serveur.js";   // contenu du site modifiable par l'administrateur : textes, images, blocs, vidéos, fichiers, actualités
+import { routeLaboprep } from "../laboprep/serveur.js";   // LaboPrép : essai et questions protégées (/laboprep/api/…)
 export { Visites } from "../visites/visites.js";   // compteur de visiteurs du site (personnes, pas robots)   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
@@ -649,6 +650,8 @@ export default {
       try { return await routeCompte(req, env, url, mc[1], mc[2] || "", { caisse, rep, propre, refus, site: SITE(env), plusTard: p => plusTard(ctx, p), avis: c => avisCompte(env, caisse, c), avisLienNonEnvoye: c => avisLienNonEnvoye(env, caisse, c) }); }
       catch (e) { console.error("compte", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); }
     }
+    const ml = /^\/laboprep\/api\/(essai|questions)\/?$/.exec(url.pathname);
+    if (ml) { try { return await routeLaboprep(req, env, ml[1], { caisse: env.CAISSE.get(env.CAISSE.idFromName("apsa")), rep, signerCode, auj, plus }); } catch (e) { console.error("laboprep", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const md = /^(?:\/[\w-]+)?\/api\/docs(?:\/([^/]{1,80}))?\/?$/.exec(url.pathname);
     if (md) { try { return await routeDocs(req, env, md[1] ? decodeURIComponent(md[1]) : ""); } catch (e) { console.error("docs", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const mr = /^(?:\/[\w-]+)?\/api\/(registre|verifier)\/?$/.exec(url.pathname);

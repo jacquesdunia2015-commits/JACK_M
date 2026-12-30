@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LaboPrép · Préparation aux examens de biologie médicale · APSA</title>
+<meta name="description" content="LaboPrép : questions originales, examens blancs chronométrés et révision intelligente pour réussir les examens de biologie médicale (MLS, MLT). Une application APSA.">
+<meta name="theme-color" content="#1b7a3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--vert:#1b7a3e;--vert-clair:#eef6f0;--noir:#111;--gris:#555;--bord:#d6d6d6;--rouge:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--noir);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--vert);font-weight:600}
+header{border-bottom:1px solid var(--bord);padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header .marque{display:flex;align-items:center;gap:12px;min-width:0}
+header .marque img{height:44px;width:auto;display:block}
+header .nom{font-weight:800;font-size:1.25rem;color:var(--vert);line-height:1.1}
+header .nom small{display:block;font-weight:500;font-size:.78rem;color:var(--gris)}
+.outils{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.bouton{font:inherit;font-weight:700;border:2px solid var(--vert);background:var(--vert);color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.second,.bouton.second{background:#fff;color:var(--vert)}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bord)}
+nav button{flex:1 1 130px;background:var(--vert-clair);color:var(--noir);border:2px solid var(--vert);padding:9px 8px}
+nav button[aria-current="page"]{background:var(--vert);color:#fff}
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3{color:var(--vert);line-height:1.25}
+h1{font-size:1.5rem;margin:.2em 0 .5em}
+h2{font-size:1.2rem}
+.carte{border:1px solid var(--bord);border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+.carte.accent{border:2px solid var(--vert)}
+.commencer{display:block;width:100%;font-size:1.25rem;padding:16px;margin:10px 0 6px;box-shadow:0 3px 0 #0f4f27}
+.bandeau{border:2px solid var(--vert);background:var(--vert-clair);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+.bandeau.alerte{border-color:var(--rouge);background:#fff4f3}
+.choix{display:block;width:100%;text-align:left;background:#fff;color:var(--noir);border:2px solid var(--bord);margin:8px 0;font-weight:500}
+.choix.ok{border-color:var(--vert);background:var(--vert-clair)}
+.choix.ko{border-color:var(--rouge);background:#fff4f3}
+.choix.choisi{border-color:var(--noir)}
+.lettre{font-weight:800;margin-right:8px}
+.meta{color:var(--gris);font-size:.9rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.barre{height:12px;background:#e9e9e9;border-radius:6px;overflow:hidden}
+.barre i{display:block;height:100%;background:var(--vert)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid #999;border-radius:8px;background:#fff;color:var(--noir)}
+.case{display:flex;gap:8px;align-items:center;font-weight:500;margin:4px 0}
+.case input{width:auto}
+.formule{border:2px solid var(--bord);border-radius:12px;padding:12px;text-align:center}
+.formule.avant{border-color:var(--vert);background:var(--vert-clair)}
+.formule .prix{font-size:1.6rem;font-weight:800}
+.etiquette{display:inline-block;background:var(--vert);color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.minuteur{font-weight:800;font-size:1.1rem}
+footer{border-top:1px solid var(--bord);padding:18px 14px 30px;color:var(--gris);font-size:.92rem}
+footer .pied{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img.qr{width:96px;height:96px;image-rendering:pixelated}
+.cache{display:none!important}
+.explication{border-left:4px solid var(--vert);padding:8px 12px;background:var(--vert-clair);border-radius:0 8px 8px 0;margin-top:10px}
+.ligne-boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media (max-width:520px){header .marque img{height:36px}header .nom{font-size:1.1rem}nav button{flex:1 1 44%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">
+    <a href="https://www.apsasante.com" target="_blank" rel="noopener" aria-label="APSA, www.apsasante.com"><img src="logo-apsa.png" alt="Logo APSA"></a>
+    <div class="nom">LaboPrép<small data-t="slogan">Biologie médicale : préparation aux examens</small></div>
+  </div>
+  <div class="outils">
+    <button class="second" id="bLangue" aria-label="Langue / Language">EN</button>
+    <button id="bInstaller" class="cache" data-t="installer">Installer</button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu">
+  <button data-v="accueil" data-t="m_accueil">Accueil</button>
+  <button data-v="entrainement" data-t="m_entrainement">S'entraîner</button>
+  <button data-v="examen" data-t="m_examen">Examen blanc</button>
+  <button data-v="revision" data-t="m_revision">Révision</button>
+  <button data-v="progres" data-t="m_progres">Mes progrès</button>
+  <button data-v="abonnement" data-t="m_abonnement">Abonnement</button>
+  <button data-v="contact" data-t="m_contact">Contact et aide</button>
+</nav>
+<main id="vue" tabindex="-1"></main>
+<footer>
+  <div class="pied">
+    <div>
+      <div><strong>APSA</strong> · Actions pour la Promotion de la Santé en Afrique</div>
+      <div><a href="mailto:contact@apsasante.com">contact@apsasante.com</a></div>
+      <div><a href="https://www.apsasante.com" target="_blank" rel="noopener">www.apsasante.com</a></div>
+      <div style="margin-top:6px" data-t="nonaffilie">LaboPrép n'est pas affiliée à l'ASCP, à l'AMT ni à aucun organisme d'examen. Questions originales écrites pour APSA.</div>
+    </div>
+    <div style="text-align:center"><a href="https://www.apsasante.com" target="_blank" rel="noopener"><img class="qr" src="qr-apsasante.png" alt="QR code www.apsasante.com"></a><div class="meta">www.apsasante.com</div></div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="store-achats.js"></script>
+<script src="app.js"></script>
+<script src="partage-apsa.js" data-url="https://www.apsasante.com/laboprep/"></script>
+</body>
+</html>
