@@ -91,3 +91,6 @@ mark{background:#fff!important;color:#0B7A4B!important;font-weight:700}
 .hero .scene{margin-top:24px!important}
 /* « Commencer ici » : toujours un bouton vert plein, texte blanc */
 a.ci,.btn.ci{background:#0B7A4B!important;color:#fff!important;border:2px solid #0B7A4B!important;text-decoration:none!important}
+/* « Faire un don » : en tête du menu sur téléphone, cadre blanc pour le distinguer */
+header nav a.pd{order:-2;justify-content:center;text-align:center;min-height:46px;background:#fff!important;color:#0B7A4B!important;border:3px solid #0B7A4B!important}
+header nav a.pd::before{content:"♥ ";color:#0B7A4B}
