@@ -573,8 +573,9 @@ const brouillons=()=>{$("a-br").hidden=!S.bro.length;$("a-brl").replaceChildren(
 try{S.posts=tri(JSON.parse($("a-data").textContent))}catch{}
 if(!self.claude&&!S.posts.length){$("actualites").hidden=true;document.querySelectorAll('[href="#actualites"]').forEach(a=>a.hidden=true)}
 liste();route();
-if(self.claude)(async()=>{
-  const use=n=>self.claude.use(n).catch(()=>null),[db,as,us]=await Promise.all([use("db"),use("assets"),use("user")]);S.db=db;S.as=as;if(!db)return;
+/* Hors de claude.ai, les actualités sont gardées sur Cloudflare (contenu/contenu.js, self.apsaSite). */
+const actusAvec=CL=>(async()=>{
+  const use=n=>CL.use(n).catch(()=>null),[db,as,us]=await Promise.all([use("db"),use("assets"),use("user")]);S.db=db;S.as=as;if(!db)return;
   const vide=$("a-vide"),base=vide.textContent;vide.textContent="Chargement des actualités…";
   let m=setTimeout(()=>{vide.textContent="Les actualités ne répondent pas pour le moment. Vérifiez votre connexion."},10000);
   const fin=()=>{clearTimeout(m);vide.textContent=S.ed?"Aucune actualité pour le moment. Écrivez la première avec le bouton orange.":base};
@@ -584,6 +585,7 @@ if(self.claude)(async()=>{
   db.collection("actus").onSnapshot(s=>{S.posts=tri(s.docs.map(doc));if(!s.metadata||!s.metadata.fromCache||s.docs.length)fin();liste();if(S.lu&&!$("a-lire").hidden){const p=S.posts.find(x=>x.id===S.lu);if(p)lire(p,false)}else route()},()=>{clearTimeout(m);vide.textContent="Les actualités n’ont pas pu être chargées. Rouvrez la page pour réessayer."});
   if(S.ed)db.collection("brouillons").onSnapshot(s=>{S.bro=tri(s.docs.map(doc));brouillons()},()=>{});
 })();
+if(self.claude)actusAvec(self.claude);else self.apsaActus=actusAvec;
 }
 </script>
 <script>
@@ -947,6 +949,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList
 document.addEventListener("click",function(e){if(n.classList.contains("ouvert")&&!e.target.closest("header"))etat(false)});
 matchMedia("(min-width:1401px)").addEventListener("change",function(){etat(false)});})();
 </script>
+<script src="/contenu/contenu.js?v=1"></script>
 <script src="/partage-apsa.js"></script>
 <script src="/apsa-installer.js"></script>
 <script src="/visites/compteur.js" defer></script></body></html>
