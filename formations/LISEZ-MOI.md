@@ -16,6 +16,28 @@ Deux fenêtres complètent la rubrique :
 
 Un centre ne paraît dans le catalogue qu'après la signature de la convention de partenariat avec l'APSA.
 
+## Cours gratuits de l'APSA
+
+Les cours gratuits sont écrits dans `index.html` (une carte dans `<ul class="crs">` et une fiche `<article id="fv-formation-CLE" class="cours">`, CLE sans tiret).
+Un cours peut avoir autant de leçons que l'on veut : la dernière section `.lec` est le test.
+Le cours est réussi avec 3 bonnes réponses quand le test a 4 questions ou moins, sinon avec 70 % de bonnes réponses (7 sur 10).
+
+Ordre actuel : 1. École promotrice de la santé, 2. Hôpital promoteur de la santé, 3. Choléra, 4. Paludisme, 5. Écoute,
+6. Code de conduite, 7. Charte d'Ottawa et déclarations, 8. Déterminants de la santé, 9. Inégalités et iniquités, 10. Santé dans toutes les politiques.
+Les cours 7 à 10 durent environ 50 minutes (8 leçons, exercices « À vous », test de 10 questions). Leur titre, leur résumé et leurs étapes sont traduits en anglais ;
+le texte des leçons reste en français dans les autres langues en attendant leur traduction.
+
+## Formations réservées aux inscrits
+
+Depuis le 30 déc. 2026 (demande de l'APSA), une fiche de cours ne s'ouvre qu'avec un compte APSA connecté sur le site
+(jeton `apsa.site.session`, celui de la page **Mon compte**, voir `comptes/LISEZ-MOI.md`). Sans compte, la fiche montre le titre, le résumé
+et un encadré « Créer un compte / Se connecter » ; la page `/compte/?retour=/#formation-CLE` ramène ensuite à la formation.
+Le jeton est vérifié auprès de `/api/compte/moi` ; s'il a expiré, la formation se referme. Sans internet, un jeton déjà présent suffit.
+L'inscription sur le site demande l'e-mail, le téléphone et un mot de passe choisi par la personne.
+
+Limite : le texte des leçons est toujours dans la page. Quelqu'un qui sait lire le code de la page peut le voir sans compte.
+Pour une protection complète, il faudrait servir les leçons par le Worker, seulement aux comptes connectés.
+
 ## Remplir le catalogue
 
 `formations/catalogue.json` :
