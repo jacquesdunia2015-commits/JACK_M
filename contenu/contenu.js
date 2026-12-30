@@ -4,7 +4,9 @@
    2. lit sur Cloudflare (/api/contenu/page) les changements faits par l'administrateur et les applique :
       textes et liens modifiés, images remplacées, parties masquées, blocs ajoutés (photos, vidéos, fichiers, bouton) ;
    3. fournit à la rubrique « Actualités » de l'accueil l'enregistrement de ses actualités sur Cloudflare ;
-   4. avec ?edition=1 dans l'adresse, charge l'outil de modification (contenu/edition.js), réservé à l'administrateur.
+   4. pose les photos libres de droits choisies pour l'accueil (photos/photos.json, crédits sur
+      photos/credits.html) là où l'administrateur n'a rien changé ;
+   5. avec ?edition=1 dans l'adresse, charge l'outil de modification (contenu/edition.js), réservé à l'administrateur.
    Si Cloudflare ne répond pas, la page reste telle qu'elle est dans le dépôt. */
 (function () {
   "use strict";
@@ -77,6 +79,7 @@
     return f;
   }
   function srcSur(s) { s = String(s || ""); return /^\/(?!\/)[\w\-./%]+$/.test(s) ? s : ""; }
+  function jeuSur(s) { return !!s && String(s).split(",").every(function (p) { var m = p.trim().split(/\s+/); return m.length === 2 && srcSur(m[0]) && /^\d{2,4}w$/.test(m[1]); }); }
 
   /* ---------- application des changements ---------- */
   function garderOrig(el) {
@@ -95,15 +98,15 @@
   function appliquerA(el, v) {
     var info = CLE.get(el); if (!info) return;
     retablir(el);
-    if (!v) return;
+    if (!v || v.dessin) return;
     garderOrig(el);
     if (v.masque) { el.setAttribute("data-contenu-masque", ""); return; }
     el.setAttribute("data-contenu-change", "");
     if (info.type === "image" && v.src && srcSur(v.src)) {
-      if (el.nodeName === "IMG") { el.removeAttribute("srcset"); el.setAttribute("src", v.src); if (v.alt != null) el.setAttribute("alt", v.alt); }
+      if (el.nodeName === "IMG") { el.removeAttribute("srcset"); el.setAttribute("src", v.src); if (jeuSur(v.srcset)) el.setAttribute("srcset", v.srcset); if (v.credit) el.title = v.credit; if (v.alt != null) el.setAttribute("alt", v.alt); }
       else {
         var img = D.createElement("img"), vb = el.viewBox && el.viewBox.baseVal;
-        img.src = v.src; img.alt = v.alt != null ? v.alt : (el.getAttribute("aria-label") || "").replace(/^Illustration\s*:\s*/, ""); img.loading = "lazy"; img.decoding = "async";
+        img.src = v.src; img.alt = v.alt != null ? v.alt : (el.getAttribute("aria-label") || "").replace(/^Illustration\s*:\s*/, ""); img.loading = "lazy"; img.decoding = "async"; if (jeuSur(v.srcset)) { img.srcset = v.srcset; img.sizes = "100vw"; } if (v.credit) img.title = v.credit;
         img.className = (el.getAttribute("class") || "") + " contenu-photo"; img.setAttribute("data-contenu-non", "");
         if (vb && vb.width) img.style.aspectRatio = vb.width + " / " + vb.height;
         el.style.display = "none"; el.parentNode.insertBefore(img, el); el._apsaImg = img;
@@ -151,7 +154,7 @@
     });
   }
   var style = D.createElement("style"); style.setAttribute("data-contenu", "");
-  style.textContent = "[data-contenu-masque]{display:none!important}.contenu-photo{display:block;width:100%;height:auto;object-fit:cover}"
+  style.textContent = "[data-contenu-masque]{display:none!important}.contenu-photo{display:block;width:100%;height:auto;object-fit:cover;object-position:50% 45%;background:#fff}img.scene.contenu-photo{height:clamp(240px,36vw,560px)}.contenu-credits{margin:12px 0 0;font-size:14px}"
     + ".crs img.contenu-photo{height:150px}#dv img.contenu-photo,.dvx img.contenu-photo{max-height:420px}"
     + ".contenu-bloc .in{max-width:1200px;margin:0 auto}.contenu-bloc h2,.contenu-bloc h3{margin:0 0 14px}.cb-texte p{margin:0 0 12px}.cb-texte ul,.cb-texte ol{margin:0 0 12px 1.2em}"
     + ".cb-medias{display:grid;gap:16px;margin:18px 0}.cb-medias.cb-plus{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}"
@@ -169,8 +172,27 @@
       return r.json().catch(function () { return {}; }).then(function (x) { if (!r.ok) throw new Error(x.erreur || "Erreur " + r.status); return x; });
     });
   }
+  /* Photos par défaut (accueil) : un changement de l'administrateur passe toujours devant. */
+  var DEFAUTS = null, DEF = {};
+  function defauts() {
+    if (PAGE !== "accueil") return Promise.resolve({});
+    if (!DEFAUTS) DEFAUTS = fetch("/photos/photos.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (x) { return (x && x.surcharges) || {}; }).catch(function () { return {}; });
+    return DEFAUTS;
+  }
+  function credits(d) {
+    var f = D.querySelector("body > footer, footer");
+    if (!f || f.querySelector(".contenu-credits") || !Object.keys(d).some(function (k) { return PAR[k] && SUR[k] === d[k]; })) return;
+    f.appendChild(el("p", { classe: "contenu-credits", "data-contenu-non": "" }, [el("a", { href: "/photos/credits.html", texte: "Crédits photos" })]));
+  }
   function charger() {
-    return api("page?p=" + PAGE).then(function (x) { SUR = x.surcharges || {}; BLOCS = x.blocs || []; appliquerTout(); }).catch(function () { });
+    return Promise.all([defauts(), api("page?p=" + PAGE).catch(function () { return null; })]).then(function (r) {
+      var d = r[0], x = r[1] || {}, s = {};
+      for (var k in d) if (srcSur(d[k].src)) s[k] = d[k];
+      var srv = x.surcharges || {};
+      for (k in srv) if (srv[k].dessin && d[k]) delete s[k]; else if (!srv[k].dessin) s[k] = srv[k];
+      DEF = d;
+      SUR = s; BLOCS = x.blocs || []; appliquerTout(); credits(d);
+    }).catch(function () { });
   }
 
   /* ---------- enregistrement des actualités (rubrique de l'accueil) ---------- */
@@ -239,7 +261,7 @@
     page: PAGE, edition: EDITION, emp: emp, api: api, deposer: deposer, nettoyer: nettoyer, lienSur: lienSur, srcSur: srcSur,
     cles: function () { return PAR; }, info: function (e) { return CLE.get(e); }, surcharges: function () { return SUR; }, blocs: function () { return BLOCS; },
     poser: function (k, v) { if (v) SUR[k] = v; else delete SUR[k]; (PAR[k] || []).forEach(function (e) { appliquerA(e, v); }); },
-    poserBlocs: function (l) { BLOCS = l; dessinerBlocs(); }, recharger: charger, nomSection: nomSection,
+    poserBlocs: function (l) { BLOCS = l; dessinerBlocs(); }, recharger: charger, nomSection: nomSection, defaut: function (k) { return DEF[k] || null; },
     jeton: function (f) { jeton = f; },
   };
   indexer(D.body); PRET = true; observer();
