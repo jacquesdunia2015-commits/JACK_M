@@ -144,6 +144,12 @@ dt{color:#5b6a64}dd{margin:0;font-weight:600;word-break:break-word}
 
   var st = document.createElement("style"); st.textContent = C.style; document.head.appendChild(st);
   $("#champsInscription").innerHTML = C.champs({ indicatif: "243" });
+  /* Sur le site, l'e-mail est obligatoire (demande du 30 déc. 2026) : il sert aussi à retrouver un mot de passe oublié */
+  (function () { var i = $("#champsInscription input[name=courriel]"); if (!i) return; i.required = true; var sp = i.parentNode.querySelector("span"); if (sp) sp.textContent = "Adresse e-mail *"; })();
+  /* Retour à la formation demandée après la connexion ou l'inscription (adresse de la page d'accueil seulement) */
+  var retour = (function () { var r = new URLSearchParams(location.search).get("retour") || ""; return /^\/#formations?(-\w+)?$/.test(r) ? r : ""; })();
+  if (retour) { var n = document.createElement("p"); n.className = "ok"; n.id = "pourFormation"; n.textContent = "Créez votre compte ou connectez-vous : la formation s’ouvrira ensuite."; var o = $("#onglets"); if (o) o.parentNode.insertBefore(n, o); }
+  function suite() { if (retour) { location.href = retour; return true; } return false; }
   var t0 = Date.now();
 
   function garder(j, id) { jeton = j || ""; try { if (j) localStorage.setItem(CLE, j); else localStorage.removeItem(CLE); if (id) localStorage.setItem(ID, id); } catch (e) { } if (id) identifiant = id; }
@@ -166,6 +172,7 @@ dt{color:#5b6a64}dd{margin:0;font-weight:600;word-break:break-word}
   function chargerMoi(msg) {
     return C.appel("moi", null, { jeton: jeton }).then(function (j) {
       if (j.changer) { ouvrirChanger(true); return; }
+      if (!msg && suite()) return;
       afficherMoi(j.compte, msg);
     }, function (e) { if (e.statut === 401) garder(""); vue("connexion"); if (e.statut !== 401) erreur($("#fConnexion"), e.message); });
   }
@@ -187,6 +194,7 @@ dt{color:#5b6a64}dd{margin:0;font-weight:600;word-break:break-word}
     C.connecter(id, m, "site", { session: true }).then(function (j) {
       garder(j.jeton, id); f.reset();
       if (j.changer) { mdpActuel = m; ouvrirChanger(true); return; }
+      if (suite()) return;
       afficherMoi(j.compte, "Bon retour, " + j.compte.prenom + " !");
     }, function (e) { erreur(f, e.message); f.elements.mdp.value = ""; }).then(function () { occupe(f, false); });
   });
@@ -194,10 +202,12 @@ dt{color:#5b6a64}dd{margin:0;font-weight:600;word-break:break-word}
   $("#fInscription").addEventListener("submit", function (ev) {
     ev.preventDefault(); var f = ev.target, d = C.lireChamps(f), e = C.valider(d);
     if (e) return erreur(f, e);
+    if (!d.courriel) return erreur(f, "Indiquez votre adresse e-mail.");
     if (Date.now() - t0 < 3000) return erreur(f, "Vérifiez le formulaire, puis envoyez-le de nouveau.");
     erreur(f, ""); occupe(f, true);
     C.preparer(d, "site").then(function (x) { x.site = d.site; x.t0 = t0; x.session = true; return C.appel("inscription", x); }).then(function (j) {
       garder(j.jeton, j.compte.courriel || j.compte.telephone); f.reset();
+      if (suite()) return;
       afficherMoi(j.compte, "Bienvenue, " + j.compte.prenom + " ! Votre compte APSA est créé.");
     }, function (e) { erreur(f, e.message); }).then(function () { occupe(f, false); });
   });
@@ -227,7 +237,7 @@ dt{color:#5b6a64}dd{margin:0;font-weight:600;word-break:break-word}
     erreur(f, ""); occupe(f, true);
     C.changerMdp(identifiant, ancien, m).then(function () {
       mdpActuel = ""; f.reset();
-      return C.connecter(identifiant, m, "site", { session: true }).then(function (j) { garder(j.jeton); afficherMoi(j.compte, "Mot de passe changé."); });
+      return C.connecter(identifiant, m, "site", { session: true }).then(function (j) { garder(j.jeton); if (suite()) return; afficherMoi(j.compte, "Mot de passe changé."); });
     }, function (e) { erreur(f, e.message); }).then(function () { occupe(f, false); });
   });
   $("#annulerChanger").onclick = function () { chargerMoi(); };

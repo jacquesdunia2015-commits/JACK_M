@@ -27,6 +27,17 @@ Ordre actuel : 1. École promotrice de la santé, 2. Hôpital promoteur de la sa
 Les cours 7 à 10 durent environ 50 minutes (8 leçons, exercices « À vous », test de 10 questions). Leur titre, leur résumé et leurs étapes sont traduits en anglais ;
 le texte des leçons reste en français dans les autres langues en attendant leur traduction.
 
+## Formations réservées aux inscrits
+
+Depuis le 30 déc. 2026 (demande de l'APSA), une fiche de cours ne s'ouvre qu'avec un compte APSA connecté sur le site
+(jeton `apsa.site.session`, celui de la page **Mon compte**, voir `comptes/LISEZ-MOI.md`). Sans compte, la fiche montre le titre, le résumé
+et un encadré « Créer un compte / Se connecter » ; la page `/compte/?retour=/#formation-CLE` ramène ensuite à la formation.
+Le jeton est vérifié auprès de `/api/compte/moi` ; s'il a expiré, la formation se referme. Sans internet, un jeton déjà présent suffit.
+L'inscription sur le site demande l'e-mail, le téléphone et un mot de passe choisi par la personne.
+
+Limite : le texte des leçons est toujours dans la page. Quelqu'un qui sait lire le code de la page peut le voir sans compte.
+Pour une protection complète, il faudrait servir les leçons par le Worker, seulement aux comptes connectés.
+
 ## Remplir le catalogue
 
 `formations/catalogue.json` :

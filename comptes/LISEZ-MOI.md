@@ -4,7 +4,7 @@ Un seul compte pour le site **apsasante.com** et les applications **APSA Cliniqu
 
 - `comptes.js` : le service, branché dans `paiement/worker.js` aux adresses `/api/compte/…`. Les comptes sont gardés dans le registre Cloudflare (Durable Object `Caisse`, tables `comptes` et `jetons`), jamais dans ce dépôt public.
 - `compte-apsa.js` : la partie navigateur (champs du formulaire, calcul du mot de passe, file d'attente hors ligne). Copies identiques dans `app/` et `kibo/app/` pour marcher sans internet : après un changement, recopier le fichier dans ces deux dossiers.
-- `../compte/` : la page **Mon compte** du site (connexion, inscription, mot de passe oublié, nouveau mot de passe). Lien « Mon compte » dans le menu de l'accueil.
+- `../compte/` : la page **Mon compte** du site (connexion, inscription, mot de passe oublié, nouveau mot de passe). Lien « Mon compte » dans le menu de l'accueil. Sur cette page, l'e-mail est obligatoire à l'inscription. `?retour=/#formation-CLE` (ou `/#formations`) ramène à la formation après la connexion ou l'inscription : les formations de l'accueil sont réservées aux comptes connectés (voir `formations/LISEZ-MOI.md`).
 - `../gestion.html`, rubrique **Comptes utilisateurs** : liste, recherche, export CSV, mot de passe provisoire, suppression.
 
 ## Ce que voit la personne
