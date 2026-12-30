@@ -57,7 +57,7 @@ label:has(input:checked){outline:2px solid #0B7A4B!important;outline-offset:-2px
 .orb .ca span,#orb-d{display:none!important}
 .orb .ca,.orb .ca *{color:#111!important}
 /* Les illustrations dessinées passent en tons de vert APSA */
-svg.scene,.sw-img,.forma li>svg,.forma figure svg{filter:grayscale(1) sepia(1) hue-rotate(68deg) saturate(1.5) brightness(.92)}
+svg.scene,.sw-img,.forma li>svg,.forma figure svg,.f>svg,svg.mtn{filter:grayscale(1) sepia(1) hue-rotate(68deg) saturate(1.5) brightness(.92)}
 /* Pictogrammes : vert et noir */
 .dom svg{fill:#0B7A4B!important}.dom svg .o{fill:#111!important}.dom svg :is(.ol,.wl,.nl){stroke:#111!important}.dom svg .wl{stroke:#fff!important}
 
