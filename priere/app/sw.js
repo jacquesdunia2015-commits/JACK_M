@@ -1,7 +1,7 @@
 // Service worker de Prières de la Foi : l'application et la Bible marchent sans internet.
 // Changer VERSION à chaque mise à jour pour que les téléphones reçoivent la nouvelle version.
-const VERSION = 'prieres-foi-v1';
-const SHELL = ['./', './index.html', './app.js', './config.js', './contenu.js', './manifest.webmanifest', './logo-apsa.png',
+const VERSION = 'prieres-foi-v2';
+const SHELL = ['./', './index.html', './app.js', './config.js', './contenu.js', './i18n.js', './manifest.webmanifest', './logo-apsa.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/qr-app.png', './icons/qr-site.png',
   './bible/livres.json', './bible/MAT.json', './bible/PSA.json', './bible/JHN.json', './Guide-Prieres-de-la-Foi.pdf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
