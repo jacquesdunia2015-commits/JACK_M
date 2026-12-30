@@ -1,0 +1,43 @@
+# Bandeau des bourses de Kibo : récupère les indices boursiers du monde toutes les
+# 15 minutes en semaine et les publie dans la branche « kibo-donnees » (un seul
+# fichier, sans historique). Le site et l'application lisent :
+# https://raw.githubusercontent.com/jacquesdunia2015-commits/JACK_M/kibo-donnees/bourses.json
+name: Kibo – bandeau des bourses
+
+on:
+  schedule:
+    - cron: '*/15 * * * 1-5'
+    - cron: '0 */6 * * 0,6'
+  push:
+    branches: [main, claude/intelligent-feynman-3htsdo]
+    paths: ['budget-foyer/outils/bourses.py', '.github/workflows/kibo-bourses.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kibo-bourses
+  cancel-in-progress: true
+
+jobs:
+  bourses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: budget-foyer/outils
+      - name: Récupération des indices
+        run: |
+          mkdir -p out
+          python3 budget-foyer/outils/bourses.py out/bourses.json
+      - name: Publication dans la branche kibo-donnees
+        working-directory: out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b kibo-donnees
+          git add bourses.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Bourses $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" kibo-donnees

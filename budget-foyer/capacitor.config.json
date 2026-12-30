@@ -1,0 +1,12 @@
+{
+  "appId": "com.budgetfoyer.app",
+  "appName": "Kibo",
+  "webDir": "app",
+  "android": {
+    "backgroundColor": "#e7e4df"
+  },
+  "ios": {
+    "backgroundColor": "#e7e4df",
+    "contentInset": "never"
+  }
+}

@@ -1,0 +1,88 @@
+# Fabrique l'application Android de Kibo pour Google Play (dossier kibo-store/).
+# Le contenu de l'application est copié depuis la branche site-apsasante (dossier kibo/app),
+# c'est-à-dire la version en ligne de Kibo, puis complété par kibo-store/boutique (règles des boutiques).
+#
+# Résultats (onglet Actions > ce workflow > Artifacts) :
+#   Kibo-play-aab : fichier .aab à envoyer dans Google Play Console
+#                   (signé si les 4 secrets KIBO_* existent, sinon non signé : refusé par Google Play)
+#   Kibo-test-apk : fichier .apk à installer directement sur un téléphone pour essayer
+#
+# Secrets à créer une fois (Settings > Secrets and variables > Actions) : voir le guide de publication.
+name: Kibo – Google Play (AAB)
+
+on:
+  push:
+    branches: [main, claude/kibo-play-store]
+    paths: ['kibo-store/**', '.github/workflows/kibo-play.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kibo-store
+    steps:
+      - uses: actions/checkout@v4
+      - name: Application web Kibo (branche site-apsasante)
+        uses: actions/checkout@v4
+        with:
+          ref: site-apsasante
+          path: kibo-src
+          sparse-checkout: kibo/app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Dépendances
+        run: npm ci
+      - name: Mode de paiement (boutique.json)
+        run: |
+          MODE=$(node -p "require('./boutique/boutique.json').paiement")
+          echo "MODE=$MODE" >> "$GITHUB_ENV"
+          echo "KIBO_VERSION_NAME=$(node -p "require('./boutique/boutique.json').version")" >> "$GITHUB_ENV"
+          if [ "$MODE" = "play" ] || [ "$MODE" = "les-deux" ]; then npm install --no-audit --no-fund cordova-plugin-purchase@13; fi
+      - name: Copie de l'application web dans le projet Android
+        run: |
+          node outils/preparer-web.mjs "$GITHUB_WORKSPACE/kibo-src/kibo/app"
+          npx cap sync android
+      - name: Clé de signature (si les secrets existent)
+        env:
+          KS: ${{ secrets.KIBO_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/kibo-envoi.jks"
+            echo "KIBO_KEYSTORE_FILE=$RUNNER_TEMP/kibo-envoi.jks" >> "$GITHUB_ENV"
+            echo "Clé trouvée : le fichier .aab sera signé."
+          else
+            echo "::warning::Pas de secret KIBO_KEYSTORE_BASE64 : le fichier .aab n'est pas signé (Google Play le refusera)."
+          fi
+      - name: Compilation
+        working-directory: kibo-store/android
+        env:
+          KIBO_VERSION_CODE: ${{ github.run_number }}
+          KIBO_KEYSTORE_PASSWORD: ${{ secrets.KIBO_KEYSTORE_PASSWORD }}
+          KIBO_KEY_ALIAS: ${{ secrets.KIBO_KEY_ALIAS }}
+          KIBO_KEY_PASSWORD: ${{ secrets.KIBO_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/sortie"
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/sortie/Kibo-${KIBO_VERSION_NAME}-${KIBO_VERSION_CODE}-${MODE}.aab"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/sortie/Kibo-test-${KIBO_VERSION_CODE}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kibo-play-aab
+          path: sortie/*.aab
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kibo-test-apk
+          path: sortie/*.apk
+          retention-days: 30

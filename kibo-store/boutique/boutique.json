@@ -1,0 +1,5 @@
+{
+  "_aide": "paiement : \"les-deux\" = abonnement Google Play Billing dans l'application (produit budget_foyer_mensuel) ET champ pour un code d'activation APSA déjà acheté (texte neutre, sans lien ni numéro). \"code\" = rien n'est vendu dans l'application, seulement le code APSA. \"play\" = seulement Google Play Billing. Voir le guide dans /mnt/project-files/kibo/store.",
+  "paiement": "les-deux",
+  "version": "1.0.0"
+}

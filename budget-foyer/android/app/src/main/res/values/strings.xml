@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kibo</string>
+    <string name="title_activity_main">Kibo</string>
+    <string name="package_name">com.budgetfoyer.app</string>
+    <string name="custom_url_scheme">com.budgetfoyer.app</string>
+</resources>

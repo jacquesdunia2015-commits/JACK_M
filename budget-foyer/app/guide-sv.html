@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Användarguide för Hushållsbudget</title>
+<meta name="claude:search" content="Användarguide på enkel svenska för appen Hushållsbudget.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#141210,#eee9e2);--soft:light-dark(#5f5951,#a69e94);--brick:light-dark(#c8371e,#e5583c);--wash:light-dark(#f2efea,#221f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;border-top:8px solid transparent;border-image:linear-gradient(90deg,#0a3161 0 8%,#b31942 8% 16%,#d80621 16% 24%,#0055a4 24% 32%,#ef4135 32% 40%,#000 40% 46%,#ffce00 46% 54%,#dd0000 54% 60%,#ee1c25 60% 68%,#ff9933 68% 76%,#138808 76% 84%,#009c3b 84% 92%,#006aa7 92%) 1}
+main{max-width:760px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px;padding-top:14px;border-top:3px solid #0a3161}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{margin:.4em 0}
+ol,ul{padding-inline-start:1.3em}
+.box{background:var(--wash);border-inline-start:4px solid var(--brick);padding:12px 16px;border-radius:4px;margin:14px 0}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0 0 18px}.langs b{color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:14px 0}
+a{color:var(--brick)}
+b{font-weight:700}
+@media print{.toc,.back,.langs{display:none}h2{break-after:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← Tillbaka till appen</a> · <a href="Guide-Budget-du-foyer-sv.pdf">Ladda ner guiden som PDF</a></p>
+<p class="langs"><a href="guide.html" hreflang="fr" lang="fr">Français</a><a href="guide-en.html" hreflang="en" lang="en">English</a><a href="guide-rw.html" hreflang="rw" lang="rw">Ikinyarwanda</a><a href="guide-sw.html" hreflang="sw" lang="sw">Kiswahili</a><a href="guide-ln.html" hreflang="ln" lang="ln">Lingála</a><a href="guide-rn.html" hreflang="rn" lang="rn">Ikirundi</a><a href="guide-es.html" hreflang="es" lang="es">Español</a><a href="guide-pt.html" hreflang="pt" lang="pt">Português</a><a href="guide-it.html" hreflang="it" lang="it">Italiano</a><a href="guide-de.html" hreflang="de" lang="de">Deutsch</a><a href="guide-nl.html" hreflang="nl" lang="nl">Nederlands</a><a href="guide-ru.html" hreflang="ru" lang="ru">Русский</a><a href="guide-zh.html" hreflang="zh" lang="zh">中文</a><a href="guide-hi.html" hreflang="hi" lang="hi">हिन्दी</a><a href="guide-ar.html" hreflang="ar" lang="ar">العربية</a><a href="guide-ja.html" hreflang="ja" lang="ja">日本語</a><a href="guide-ko.html" hreflang="ko" lang="ko">한국어</a><b>Svenska</b><a href="guide-nb.html" hreflang="nb" lang="nb">Norsk</a><a href="guide-da.html" hreflang="da" lang="da">Dansk</a></p>
+<h1>Användarguide för Hushållsbudget</h1>
+<p>Hushållsbudget hjälper dig att se vart pengarna tar vägen, hur mycket du kan spara varje månad och hur mycket du har om 1, 3 eller 5 år till dina planer: starta ett företag, betala studier, köpa en bil eller ett hus.</p>
+<div class="box"><b>I 3 steg:</b> 1. skriv in dina inkomster. 2. skriv in dina utgifter. 3. titta på Översikten: appen räknar ut resten.</div>
+<nav class="toc"><a href="#installer">Installera</a><a href="#commencer">Komma igång</a><a href="#bilan">Översikt</a><a href="#budget">Budget</a><a href="#journal">Dagbok</a><a href="#epargne">Sparande</a><a href="#dettes">Skulder</a><a href="#conseils">Råd</a><a href="#abonnement">Prenumeration</a><a href="#questions">Frågor</a></nav>
+
+<h2 id="installer">1. Installera appen</h2>
+<p>Öppna appens adress i webbläsaren, och sedan:</p>
+<h3>På en Android-telefon eller surfplatta</h3>
+<ol><li>Öppna fliken <b>Prenumeration</b> och tryck på <b>Installera med ett tryck</b>.</li><li>Eller: Chromes meny ⋮, sedan <b>Installera app</b>.</li><li>Den röda ikonen ”Kibo” visas på hemskärmen.</li></ol>
+<h3>På en iPhone eller iPad</h3>
+<ol><li>Öppna adressen i <b>Safari</b>.</li><li>Tryck på <b>Dela</b> (fyrkanten med en pil uppåt).</li><li>Välj <b>Lägg till på hemskärmen</b> och sedan <b>Lägg till</b>.</li></ol>
+<h3>På en dator</h3>
+<ol><li>I Chrome eller Edge, klicka på installationsikonen till höger i adressfältet.</li><li>Appen öppnas då i ett eget fönster, som ett program.</li></ol>
+<p>När den är installerad <b>fungerar appen helt utan internet</b>: beräkningar, råd, översättningar och den här guiden. Internet behövs bara för att teckna eller förnya prenumerationen.</p>
+<p>Du kan också installera den från <b>Google Play</b> eller <b>App Store</b> när den finns där: sök efter ”Kibo”.</p>
+
+<h2 id="commencer">2. Komma igång</h2>
+<p>Första gången visar appen <b>ett exempel</b> på en familj, så att du ser hur allt fungerar.</p>
+<ul><li>För att börja från noll: tryck på <b>Börja med en tom budget</b>.</li><li>Välj <b>språk</b> högst upp: Français, English, Ikinyarwanda, Kiswahili, Lingála, Ikirundi, Español, Português, Italiano, Deutsch, Nederlands, Русский, 中文, हिन्दी, العربية, 日本語, 한국어, Svenska, Norsk, Dansk. Appen använder först telefonens språk.</li><li>Välj <b>valuta</b>: appen föreslår ditt lands valuta (kronor, euro…); du kan välja en annan i listan.</li></ul>
+<p>Det svarta fältet högst upp visar alltid tre siffror: <b>inkomst per månad</b>, <b>utgifter per månad</b> och vad som <b>blir kvar att spara</b>.</p>
+
+<h2 id="bilan">3. Översikten</h2>
+<p>Det här är huvudsidan. Här ser du:</p>
+<ul><li><b>Vad du kan spara varje månad</b>, i pengar och i procent av inkomsten.</li><li><b>Sparmålet</b>: dra i reglaget (20 % rekommenderas). Appen säger hur mycket som fattas och vilka utgifter du kan minska.</li><li><b>Ekonomisk hälsopoäng</b> av 100, och vad du kan göra för att höja den.</li><li><b>Budgetmodellen</b>: 50/30/20, 70/20/10, 60/20/20, 80/20, 40/30/20/10 eller <b>Egen</b>. Tabellen jämför mål och faktiskt för varje del (behov, önskningar, sparande, gåvor).</li><li><b>Dagens råd</b>.</li><li><b>Vart inkomsten går</b>: varje utgift i procent, och sparandet i rött.</li><li><b>Summor per dag, månad, kvartal och år</b>.</li></ul>
+<div class="box">Den ekonomiska hälsopoängen tittar på 5 saker: sparkvot, buffert, boendets andel, skulder och om budgeten hålls den här månaden.</div>
+<p>Remsan högst upp visar <b>dagens växelkurser</b> (dollar, euro och valutorna i din region) mot din valuta. De uppdateras när det finns internet; offline sparar appen de senaste kurserna. När du byter språk använder exemplet valutan i landet där språket talas.</p>
+<p class="cv-guide">Precis under finns <b>valutaomvandlaren</b>: skriv ett belopp, välj de två valutorna (till exempel 10 € i pund, 1 $ i kronor) och resultatet visas av sig självt. Knapparna 1, 10, 100, 1 000 ändrar beloppet med ett tryck; knapparna till höger visar samma belopp i andra valutor. Knappen ⇄ byter plats på valutorna.</p>
+
+<h2 id="budget">4. Budget: inkomster och utgifter</h2>
+<h3>Inkomster</h3>
+<ol><li>Tryck på <b>Lägg till inkomst</b>.</li><li>Skriv källan: lön, uthyrt hus, butik, odling…</li><li>Välj typ (lön, hyresintäkt, företag, annat) och den <b>medlem</b> i hushållet som tjänar pengarna.</li><li>Skriv beloppet och <b>hur ofta</b>: per dag, vecka, månad, kvartal, halvår eller år.</li></ol>
+<p>Appen räknar om allt till ett <b>belopp per månad</b>.</p>
+<h3>Budget för två</h3>
+<p>Om två personer i hushållet har inkomst (”Jag” och ”Make/maka”) räknar appen ut var och ens <b>rättvisa andel</b> av de gemensamma kostnaderna, efter vad var och en tjänar.</p>
+<h3>Utgifter</h3>
+<p>För varje utgift: kategori (mat, vatten, kommunikation, el, hyra, hushållshjälp, skola, kläder, transport, hälsa, resor, hjälp till familjen, välgörenhet…), en detalj, beloppet och hur ofta.</p>
+<p>Exempel: mat <b>200 kr per dag</b>; hyra <b>7 000 kr per månad</b>; skola <b>9 000 kr per kvartal</b>; resor <b>15 000 kr per år</b>.</p>
+<p>För att ta bort en rad: tryck på <b>×</b>. Blev det fel? Tryck på <b>Ångra</b> i meddelandet längst ner.</p>
+
+<h2 id="journal">5. Utgiftsdagboken</h2>
+<p>Budgeten är det du <b>planerar</b>. Dagboken är det du <b>verkligen spenderar</b>.</p>
+<ol><li>Skriv varje dag in datum, kategori, beskrivning och belopp, och sedan <b>Lägg till i dagboken</b>.</li><li>Bredvid ser du vad du har använt den här månaden, vad som var planerat och vad som är kvar.</li><li>En röd stapel betyder att kategorin <b>går över</b> budgeten.</li></ol>
+
+<h2 id="epargne">6. Sparande och planer</h2>
+<h3>Prognos över 1, 3 och 5 år</h3>
+<ol><li>Skriv in <b>sparande du redan har</b>.</li><li>Skriv in vad du <b>verkligen sparade månad 1 och månad 2</b>. Appen tar medelvärdet.</li><li>Om sparandet ger ränta, skriv in den <b>årliga avkastningen</b> (annars lämna tomt).</li><li>Om du tänker spara lite mer varje år, skriv in <b>ökningen</b> i %.</li></ol>
+<p>Då ser du hur mycket du har <b>om 1 år, 3 år och 5 år</b>, med ett diagram och en tabell år för år.</p>
+<p>Inga riktiga siffror ännu? Tryck på <b>Använd min uträknade sparförmåga</b>.</p>
+<h3>Fördela sparandet på dina planer</h3>
+<p>Ge varje plan (buffert, företag, studier, bil, hus…) en <b>andel i %</b> och ett <b>målbelopp</b>. Andelarna ska bli <b>100 %</b> tillsammans. För varje plan räknar appen ut beloppet per månad, vad det blir efter 5 år och <b>hur lång tid det tar att nå målet</b>.</p>
+<p>Knappen <b>Buffert = 3 månaders utgifter</b> räknar ut rätt belopp automatiskt.</p>
+<h3>Säkerhetskopia</h3>
+<p>Tryck på <b>Kopiera mina data</b> och klistra in texten i ett meddelande till dig själv (WhatsApp, e-post). För att få tillbaka dem på en annan enhet: klistra in texten och tryck på <b>Återställ från inklistrad text</b>.</p>
+
+<h2 id="dettes">7. Skulder och lån</h2>
+<p>Skriv upp pengar du är skyldig (<b>Jag är skyldig</b>) och pengar du ska få (<b>Jag ska få</b>), med förfallodag. Appen:</p>
+<ul><li>summerar varje sida;</li><li>varnar för förfallodagar inom 14 dagar och för förseningar;</li><li>ger råd om i vilken ordning du ska betala.</li></ul>
+<p>När en skuld är betald, kryssa i <b>Betald</b>.</p>
+<h3 id="tontine">Sparcirklar (likelemba, chilimba, ikimina)</h3>
+<p>Fliken <b>Sparcirkel</b> sköter din sparcirkel, skild från budgeten: skapa cirkeln (namn, insats per medlem, hur ofta, datum för första omgången), lägg till medlemmarna och ordna turerna med ↑ ↓ eller <b>Lotta turordningen</b>. För varje omgång visar appen datum, vem som får och potten; kryssa för varje medlem som har betalat. När alla har betalat markeras omgången <b>Mottaget</b> och appen går vidare till nästa.</p>
+
+<h2 id="conseils">8. Råd</h2>
+<p>Fliken <b>Råd</b> samlar enkla regler per ämne: budgetens grunder, spara utan att lida, skulder och krediter, pengar i parförhållandet, barn och skolavgifter, familj och solidaritet, företag och investering, hus och bil. Ta en i taget.</p>
+<p class="iv-guide">Fliken <b>Investera</b> räknar automatiskt ut vad ett månadssparande kan växa till, vad ett aktieköp kostar (courtage, utdelning, vinst vid försäljning) och visar de officiella webbplatserna för världens börser, din region först (Nasdaq Stockholm, Oslo, New York…). Det är information för att lära, inte personlig rådgivning.</p>
+
+<h2 id="abonnement">9. Prenumerationen</h2>
+<ul><li>Du får <b>14 veckors gratis provperiod</b> (ungefär 3 månader) med alla funktioner.</li><li>Därefter låter månadsprenumerationen dig fortsätta ändra dina data. Utan prenumeration <b>är dina data fortfarande synliga</b>; inget försvinner.</li><li>För att prenumerera: fliken <b>Prenumeration</b>, sedan <b>Prenumerera</b>. Betalningen går via Google Play eller App Store.</li><li>Ny telefon? Tryck på <b>Återställ mina köp</b>.</li><li>För att avsluta: Google Play eller App Store, menyn <b>Prenumerationer</b>.</li></ul>
+
+<h2 id="questions">10. Vanliga frågor</h2>
+<h3>Var sparas mina data?</h3>
+<p>På din enhet. Kom ihåg att göra en säkerhetskopia (<b>Kopiera mina data</b>) ibland.</p>
+<h3>Min inkomst ändras varje månad. Vad gör jag?</h3>
+<p>Skriv in ett genomsnitt och rätta det i början av varje månad.</p>
+<h3>Vad betyder ”20 % sparande”?</h3>
+<p>Av 100 kronor du tjänar lägger du undan 20. Är det för svårt, börja med 5 eller 10 % och öka lite i taget.</p>
+<h3>Är prognoserna garanterade?</h3>
+<p>Nej. Det är uppskattningar som utgår från att du sparar lika mycket varje månad.</p>
+</main>
+</body>
+</html>

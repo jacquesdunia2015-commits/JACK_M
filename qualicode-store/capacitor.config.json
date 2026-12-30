@@ -1,0 +1,8 @@
+{
+  "appId": "com.apsasante.qualicode",
+  "appName": "QualiCode",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}

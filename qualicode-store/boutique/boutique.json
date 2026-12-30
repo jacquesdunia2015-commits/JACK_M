@@ -1,0 +1,5 @@
+{
+  "_aide": "paiement : \"code\" = rien n'est vendu dans l'application Google Play : pas de prix, pas de lien ni de numéro de paiement ; le champ « clé de licence » reste, avec un texte neutre, pour une licence déjà achetée. C'est le seul mode prévu pour l'instant (QualiCode est gratuit jusqu'au 31 décembre 2027). Vendre dans l'application demanderait Google Play Billing, comme pour Kibo.",
+  "paiement": "code",
+  "version": "1.0.0"
+}

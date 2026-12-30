@@ -1,0 +1,128 @@
+# Prières de la Foi (APSA) : fichiers pour Google Play et l'App Store, et captures d'écran des fiches.
+# Le contenu de l'application vient de la branche site-apsasante (dossier priere/app),
+# ou de la branche claude/priere-de-la-foi tant qu'elle n'est pas fusionnée.
+#
+# Résultats (onglet Actions > ce workflow > Artifacts) :
+#   Prieres-play-aab   : fichier .aab pour Google Play Console (signé si les 4 secrets PRIERE_* existent)
+#   Prieres-test-apk   : fichier .apk à installer sur un téléphone Android pour essayer
+#   Prieres-captures   : captures d'écran pour les fiches Google Play (1080 × 1920) et App Store (1290 × 2796)
+#   (iOS) vérification que le projet iPhone se compile ; l'envoi à Apple demande un compte Apple Developer et ses certificats.
+name: Prières de la Foi – boutiques
+
+on:
+  push:
+    branches: [main, claude/priere-de-la-foi-boutiques]
+    paths: ['priere-store/**', '.github/workflows/priere-boutiques.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Application web (site-apsasante, sinon claude/priere-de-la-foi)
+        run: |
+          REF=site-apsasante
+          git clone --depth 1 --filter=blob:none --sparse -b "$REF" "https://github.com/${GITHUB_REPOSITORY}.git" src
+          (cd src && git sparse-checkout set priere)
+          if [ ! -f src/priere/app/index.html ]; then
+            rm -rf src; REF=claude/priere-de-la-foi
+            git clone --depth 1 --filter=blob:none --sparse -b "$REF" "https://github.com/${GITHUB_REPOSITORY}.git" src
+            (cd src && git sparse-checkout set priere)
+          fi
+          echo "Source : $REF"
+      - uses: actions/upload-artifact@v4
+        with: { name: priere-web, path: src/priere, retention-days: 3 }
+
+  captures:
+    needs: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: priere-web, path: priere }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Captures d'écran (Playwright)
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          mkdir -p site && cp -r priere site/priere
+          (cd site && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node priere-store/outils/captures.mjs http://localhost:8080/priere/app/ captures
+      - uses: actions/upload-artifact@v4
+        with: { name: Prieres-captures, path: captures, retention-days: 30 }
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: priere-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: priere-web, path: priere-src/priere }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - name: Copie de l'application web
+        run: |
+          node outils/preparer-web.mjs "$GITHUB_WORKSPACE/priere-src/priere/app"
+          npx cap sync android
+      - name: Clé de signature (si les secrets existent)
+        env:
+          KS: ${{ secrets.PRIERE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/priere-envoi.jks"
+            echo "PRIERE_KEYSTORE_FILE=$RUNNER_TEMP/priere-envoi.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Pas de secret PRIERE_KEYSTORE_BASE64 : le fichier .aab n'est pas signé (Google Play le refusera)."
+          fi
+      - name: Compilation
+        working-directory: priere-store/android
+        env:
+          PRIERE_VERSION_CODE: ${{ github.run_number }}
+          PRIERE_VERSION_NAME: "1.0.0"
+          PRIERE_KEYSTORE_PASSWORD: ${{ secrets.PRIERE_KEYSTORE_PASSWORD }}
+          PRIERE_KEY_ALIAS: ${{ secrets.PRIERE_KEY_ALIAS }}
+          PRIERE_KEY_PASSWORD: ${{ secrets.PRIERE_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/sortie"
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/sortie/Prieres-de-la-Foi-1.0.0-${PRIERE_VERSION_CODE}.aab"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/sortie/Prieres-de-la-Foi-test-${PRIERE_VERSION_CODE}.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: Prieres-play-aab, path: sortie/*.aab, retention-days: 30 }
+      - uses: actions/upload-artifact@v4
+        with: { name: Prieres-test-apk, path: sortie/*.apk, retention-days: 30 }
+
+  ios:
+    needs: web
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: priere-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: priere-web, path: priere-src/priere }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Projet iPhone et iPad (Capacitor)
+        run: |
+          node outils/preparer-web.mjs "$GITHUB_WORKSPACE/priere-src/priere/app"
+          [ -d ios ] || npx cap add ios
+          npx cap sync ios
+      - name: Vérification de la compilation (simulateur, sans signature)
+        working-directory: priere-store/ios/App
+        run: |
+          xcodebuild -scheme App -sdk iphonesimulator -configuration Release -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -20
