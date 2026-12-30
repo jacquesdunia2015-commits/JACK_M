@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prières de la Foi · Prière et Bible audio</title>
+<meta name="claude:search" content="Application de prière chrétienne en français : prière du jour à écouter, Bible Louis Segond 1910, plans de lecture et défis de jeûne et de prière. Écran vert et blanc avec un menu en bas, comme une appli de téléphone.">
+<meta name="description" content="Prière du jour en audio, Bible Louis Segond 1910, plans de lecture et défis de prière, pour toutes les Églises. Une application APSA.">
+<meta name="theme-color" content="#1B7A3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prières de la Foi">
+<style>
+:root{--vert:#1B7A3E;--vert-clair:#E8F3EC;--noir:#111;--gris:#555;--ligne:#D9D9D9;--fond:#fff;--taille:18px}
+body.nuit{--noir:#EEE;--gris:#BBB;--ligne:#333;--fond:#111;--vert-clair:#16301F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--noir);background:var(--fond);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--vert)}
+button{font:inherit;cursor:pointer}
+header.haut{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ligne);position:sticky;top:0;background:var(--fond);z-index:5;padding-top:calc(10px + env(safe-area-inset-top))}
+header.haut img{height:40px;width:auto;display:block}
+header.haut .titre{font-weight:700;color:var(--vert);font-size:17px;line-height:1.2;flex:1;min-width:0}
+header.haut .titre small{display:block;color:var(--gris);font-weight:400;font-size:12px}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1,h2,h3{color:var(--vert);line-height:1.25;margin:18px 0 8px}
+h1{font-size:22px}h2{font-size:19px}h3{font-size:17px}
+.carte{border:1px solid var(--ligne);border-radius:12px;padding:14px;margin:12px 0;background:var(--fond)}
+.carte.verte{background:var(--vert-clair);border-color:var(--vert)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--vert);background:var(--vert);color:#fff;font-weight:700;border-radius:10px;padding:11px 16px;min-height:46px;text-decoration:none;text-align:center}
+.btn.clair{background:var(--fond);color:var(--vert)}
+.btn.large{width:100%}
+.btn:disabled{opacity:.5}
+.ligne-btn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ligne-btn .btn{flex:1 1 140px}
+#commencer{font-size:19px;width:100%;min-height:58px;margin:4px 0 6px;box-shadow:0 3px 0 #0f4f27}
+.verset{font-size:var(--taille);line-height:1.6}
+.verset sup{color:var(--vert);font-weight:700;font-size:.65em;margin-right:3px}
+.verset .lu{background:#FFF3B0;color:#111}
+.ref{color:var(--gris);font-size:14px;font-weight:600}
+.section-titre{font-weight:700;color:var(--vert);margin:14px 0 4px;font-size:15px}
+.muted{color:var(--gris);font-size:14px}
+nav.bas{position:fixed;left:0;right:0;bottom:0;background:var(--fond);border-top:1px solid var(--ligne);display:grid;grid-template-columns:repeat(5,1fr);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.bas button{background:none;border:0;padding:8px 2px 9px;color:var(--gris);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+nav.bas button span.i{font-size:21px;line-height:1}
+nav.bas button.actif{color:var(--vert)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grille button{border:2px solid var(--vert);background:var(--fond);color:var(--noir);border-radius:10px;padding:10px;text-align:left;font-weight:700;min-height:48px}
+.chapitres{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.chapitres button{border:1px solid var(--vert);background:var(--fond);color:var(--vert);border-radius:8px;padding:10px 0;font-weight:700}
+.chapitres button.fait{background:var(--vert);color:#fff}
+input[type=text],input[type=time],input[type=search],textarea,select{width:100%;font:inherit;padding:11px;border:1px solid #999;border-radius:10px;background:var(--fond);color:var(--noir)}
+textarea{min-height:90px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+.formule{display:flex;align-items:center;gap:10px;border:2px solid var(--ligne);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.formule.choisie{border-color:var(--vert);background:var(--vert-clair)}
+.formule .prix{margin-left:auto;font-weight:800;font-size:18px;white-space:nowrap}
+.badge{display:inline-block;background:var(--vert);color:#fff;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px}
+.bandeau{background:var(--vert-clair);border:1px solid var(--vert);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:600}
+.liste{list-style:none;padding:0;margin:0}
+.liste li{border-bottom:1px solid var(--ligne);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.liste li .f{flex:1;min-width:0}
+.case{width:26px;height:26px;flex:none;accent-color:var(--vert)}
+.progres{height:10px;background:var(--ligne);border-radius:6px;overflow:hidden;margin:6px 0}
+.progres i{display:block;height:100%;background:var(--vert)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal .boite{background:var(--fond);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.modal .boite{border-radius:16px}}
+.lecteur{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));background:var(--vert);color:#fff;border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px;z-index:7;max-width:744px;margin:0 auto}
+.lecteur button{background:#fff;color:var(--vert);border:0;border-radius:8px;padding:8px 12px;font-weight:800}
+.lecteur .t{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;text-align:center;font-size:13px}
+.qr img{width:130px;height:130px;display:block;margin:0 auto 4px;background:#fff;padding:4px;border-radius:6px}
+footer.pied{text-align:center;color:var(--gris);font-size:13px;margin:26px 0 10px}
+.cache{display:none!important}
+.alerte{border:2px solid #B00020;border-radius:12px;padding:12px;margin:10px 0}
+.verrou{opacity:.55}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a href="https://www.apsasante.com" target="_blank" rel="noopener" aria-label="Site de l’APSA"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique" width="95" height="40"></a>
+  <div class="titre">Prières de la Foi<small>Prière et Bible audio</small></div>
+</header>
+<main id="vue" aria-live="polite"></main>
+<div id="lecteur" class="lecteur cache" role="region" aria-label="Lecture à voix haute">
+  <div class="t" id="lecteur-t">Lecture</div>
+  <button id="lecteur-pause" type="button">Pause</button>
+  <button id="lecteur-stop" type="button">Arrêter</button>
+</div>
+<nav class="bas" aria-label="Menu">
+  <button data-vue="accueil" type="button"><span class="i" aria-hidden="true">🏠</span>Accueil</button>
+  <button data-vue="bible" type="button"><span class="i" aria-hidden="true">📖</span>Bible</button>
+  <button data-vue="plans" type="button"><span class="i" aria-hidden="true">📅</span>Plans</button>
+  <button data-vue="prier" type="button"><span class="i" aria-hidden="true">🙏</span>Prier</button>
+  <button data-vue="plus" type="button"><span class="i" aria-hidden="true">☰</span>Plus</button>
+</nav>
+<script src="config.js"></script>
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
