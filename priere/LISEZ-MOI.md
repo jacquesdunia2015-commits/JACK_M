@@ -11,6 +11,18 @@
 - `app/contenu.js` : prières, méditations, thèmes, défis (21 jours, 40 jours, Avent). Textes écrits pour l'application : **à relire par Jacques ou un pasteur**. Les versets n'y sont jamais écrits, seulement leurs références.
 - `app/config.js` : prix, essai (21 jours), clé publique APSA, lien YouTube (à remplir).
 
+## Langues (9) et voix
+- Langue de l'appli : choix dans « Commencer ici » (étape 1) et dans Plus > Langue. Par défaut, la langue du téléphone.
+- `app/i18n.js` : textes de l'interface (fr, en, es, pt, de, sw, ln, rw, lua). Une clé absente garde le texte français.
+- `app/contenu-xx.js` : prières, méditations, titres et mots-clés des thèmes, défi de 21 jours, mots d'alerte. Traduits par IA depuis le texte APSA : **kiswahili, lingala, kinyarwanda et tshiluba à faire relire** par des locuteurs (l'appli l'indique) ; les autres sont aussi à relire.
+- Bibles libres de droits, `app/bible/xx/` (corpus BibleNLP/ebible) :
+  - en : World English Bible (domaine public) ; es : Reina-Valera 1909 (domaine public) ; pt : Bíblia Portuguesa Mundial (domaine public) ; de : Lutherbibel 1912 (domaine public)
+  - sw : Biblica Toleo Wazi Neno, CC BY-SA 4.0 ; ln : Biblica Mokanda na Bomoi, CC BY-SA 4.0 (attribution affichée en bas de chaque écran)
+  - Kinyarwanda et tshiluba : aucune Bible libre trouvée ; l'appli montre la Bible swahili (rw) ou française (lua), et l'utilisateur peut choisir une autre Bible dans Plus.
+  - Les références de l'appli suivent la Louis Segond : pour les Psaumes, l'appli décale d'un ou deux versets quand la Bible choisie numérote autrement.
+- Voix : l'utilisateur choisit **Femme** ou **Homme** (étape 2 de « Commencer ici » et Plus > Lecture). L'appli prend une voix du téléphone de ce genre dans la langue choisie ; pour lingala, kinyarwanda et tshiluba, souvent absentes des téléphones, elle prend une voix swahili ou française.
+- Voix enregistrées (plus naturelles) : déposer `app/audio/<langue>/<femme|homme>/<thème>.mp3` (un fichier par thème de `contenu.js`, ex. `audio/fr/femme/peur.mp3`), puis déclarer dans `app/config.js` : `audio: { fr: ['femme', 'homme'] }`. La prière du jour est alors lue avec l'enregistrement ; sinon, voix du téléphone.
+
 ## Abonnement
 - Essai de 21 jours sur l'appareil, puis la Bible reste gratuite et le reste demande un code **PF1** signé par APSA.
 - Prix (font foi) : `paiement/worker.js`, liste `APPS.priere` : 1 an 39,99 $, 1 mois 6,99 $, Famille 1 an 59,99 $. Même ordre dans `app/config.js`.

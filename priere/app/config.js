@@ -9,6 +9,9 @@ window.PF_CONFIG = {
   partage: 'https://apsasante.com/priere/',
   api: '../api/',          // programme de paiement APSA (apsasante.com/priere/api/…)
   // Formules : l'annuel est mis en avant et choisi par défaut.
+  // Voix enregistrées (prière du jour) : langue -> voix disponibles, fichiers audio/<langue>/<femme|homme>/<thème>.mp3.
+  // Vide tant que les voix ne sont pas faites : l'appli lit alors avec la voix du téléphone.
+  audio: {},
   formules: [
     { id: 'annuel', nom: '1 an', prix: 39.99, detail: 'soit 3,33 $ par mois', avant: true },
     { id: 'mensuel', nom: '1 mois', prix: 6.99, detail: '' },
