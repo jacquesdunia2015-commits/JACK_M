@@ -16,7 +16,9 @@ function ajoute(cle, page, emp) {
   cle = cle.replace(/\s+/g, " ").trim();
   if (!cle || !LETTRE.test(cle)) return;
   if (NOMS.has(cle) && !/programme|noms de pays/.test(page)) return;
-  if (/programme/.test(page) && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(cle)) return;   /* noms de classes CSS dans le code (« envoi-sig ») */
+  if (/programme/.test(page) && /^[a-z0-9]+(-[a-z0-9]+)+$/.test(cle)) return;
+  if (/programme/.test(page) && (/^[a-z]*\[[a-z-]+=|^[a-z.#][\w-]*(,\s*[.#]?[\w-]+(\s[.#]?[\w-]+)?)+$|^xMid/.test(cle))) return;   /* sélecteurs CSS et réglages SVG du code */
+  if (/programme/.test(page) && /\\|\]\+|\[\^|\(\?|\$\/|\|\|/.test(cle)) return;   /* morceaux d’expressions régulières du code */   /* noms de classes CSS dans le code (« envoi-sig ») */
   const h = emp(cle);
   if (CAT.has(h) && CAT.get(h) !== cle) throw new Error("Deux textes ont la même empreinte : " + cle);
   CAT.set(h, cle); if (!ORIG.has(h)) ORIG.set(h, new Set()); ORIG.get(h).add(page);
