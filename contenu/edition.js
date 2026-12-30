@@ -158,6 +158,7 @@
 
   /* ---------- enregistrement ---------- */
   function poser(cle, valeur, resume) {
+    if (valeur == null && C.defaut && C.defaut(cle)) valeur = { dessin: true };   // photo par défaut de l'accueil : « rétablir » remet le dessin
     return C.api("surcharge", { method: "PUT", json: { page: C.page, cle: cle, valeur: valeur, resume: resume } }).then(function () { C.poser(cle, valeur); });
   }
   function serialiser(ed) { var d = D.createElement("div"); d.appendChild(C.nettoyer(ed.innerHTML)); return d.innerHTML.replace(/^\s+|\s+$/g, ""); }
