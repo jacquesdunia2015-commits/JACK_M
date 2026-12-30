@@ -7,8 +7,8 @@
 html,body{background:#fff!important;color:#111!important}
 
 /* 1. Tout le texte en noir sur fond blanc */
-body *:not(svg *){background-color:#fff!important;background-image:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;border-color:#0B7A4B!important;outline-color:#0B7A4B!important}
-body *::before,body *::after{text-shadow:none!important;box-shadow:none!important;border-color:#0B7A4B!important}
+body :where(*:not(svg *)){background-color:#fff!important;background-image:none!important;color:#111!important;text-shadow:none!important;box-shadow:none!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;border-color:#0B7A4B!important;outline-color:#0B7A4B!important}
+body :where(*)::before,body :where(*)::after{text-shadow:none!important;box-shadow:none!important;border-color:#0B7A4B!important}
 input,select,textarea,progress{accent-color:#0B7A4B}
 ::selection{background:#0B7A4B;color:#fff}
 
@@ -57,7 +57,7 @@ label:has(input:checked){outline:2px solid #0B7A4B!important;outline-offset:-2px
 .orb .ca span,#orb-d{display:none!important}
 .orb .ca,.orb .ca *{color:#111!important}
 /* Les illustrations dessinées passent en tons de vert APSA */
-svg.scene,.sw-img,.forma svg,.ill,figure.ill svg,.hero svg:not(.logo){filter:grayscale(1) sepia(1) hue-rotate(95deg) saturate(1.6) brightness(.95)}
+svg.scene,.sw-img,.forma li>svg,.forma figure svg{filter:grayscale(1) sepia(1) hue-rotate(95deg) saturate(1.6) brightness(.95)}
 /* Pictogrammes : vert et noir */
 .dom svg{fill:#0B7A4B!important}.dom svg .o{fill:#111!important}.dom svg :is(.ol,.wl,.nl){stroke:#111!important}.dom svg .wl{stroke:#fff!important}
 
