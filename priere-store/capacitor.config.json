@@ -1,0 +1,10 @@
+{
+  "appId": "com.apsasante.prieres",
+  "appName": "Prières de la Foi",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ffffff" },
+  "ios": { "backgroundColor": "#ffffff", "contentInset": "always" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_icon", "iconColor": "#1B7A3E" }
+  }
+}

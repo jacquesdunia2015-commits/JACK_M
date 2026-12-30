@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Prières de la Foi</string>
+    <string name="title_activity_main">Prières de la Foi</string>
+    <string name="package_name">com.apsasante.prieres</string>
+    <string name="custom_url_scheme">com.apsasante.prieres</string>
+</resources>
