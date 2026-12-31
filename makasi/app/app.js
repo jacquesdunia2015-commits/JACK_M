@@ -223,7 +223,7 @@
   }
   function aller(v, arg) { VUE = v; ARG = arg == null ? null : arg; rendre(); window.scrollTo(0, 0); }
   function rendre() {
-    document.documentElement.lang = S.lang; document.documentElement.dir = (LX.rtl || []).indexOf(S.lang) >= 0 ? 'rtl' : 'ltr'; $('b-langue').textContent = S.lang.toUpperCase(); $('sous-titre').textContent = T('sous');
+    document.documentElement.lang = S.lang; document.documentElement.dir = (LX.rtl || []).indexOf(S.lang) >= 0 ? 'rtl' : 'ltr'; $('b-langue').value = S.lang; $('sous-titre').textContent = T('sous');
     if (!S.profil && VUE !== 'depart' && VUE !== 'aide') VUE = 'bienvenue';
     var f = { bienvenue: vBienvenue, depart: vDepart, accueil: vAccueil, seance: vSeance, exercices: vExercices, exo: vExo, progres: vProgres, nutrition: vNutrition, coach: vCoach, offres: vOffres, aide: vAide, profil: vDepart }[VUE] || vAccueil;
     $('vue').innerHTML = f() + pied(); nav(); apres();
@@ -652,11 +652,7 @@
   });
   $('dlg').addEventListener('click', function (ev) { if (ev.target.id === 'dlg') fermer(); });
   $('b-menu').onclick = menu;
-  $('b-langue').onclick = function () {
-    dialogue('<h2 style="margin-top:0">🌐 ' + T('langue') + '</h2><div class="grille">' + Object.keys(LX.noms).map(function (l) {
-      return '<button class="choix" data-lang="' + l + '" data-fermer="1" aria-pressed="' + (l === S.lang) + '" lang="' + l + '"><b>' + esc(LX.noms[l]) + '</b></button>';
-    }).join('') + '</div>');
-  };
+  $('b-langue').onchange = function () { if (LX.noms[this.value]) { S.lang = this.value; sauver(); rendre(); } };
 
   /* ---------- Installation (PWA) ---------- */
   var INST = null;
