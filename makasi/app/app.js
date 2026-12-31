@@ -102,7 +102,8 @@
   function charger() { try { S = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { S = {}; } }
   function sauver() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) { } }
   charger();
-  if (!S.lang) S.lang = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
+  if (!S.lang) { var NAV = (navigator.language || 'fr').toLowerCase().slice(0, 2); NAV = { no: 'nb', nn: 'nb' }[NAV] || NAV;
+    S.lang = ['fr', 'en', 'es', 'pt', 'de', 'nb', 'sw', 'zh', 'hi', 'ln', 'ar'].indexOf(NAV) >= 0 ? NAV : 'fr'; }
   S.seances = S.seances || []; S.mesures = S.mesures || []; S.repas = S.repas || {}; S.eau = S.eau || {}; S.coach = S.coach || [];
   /* Autres langues (langues.js) : textes rangés dans l'ordre des clés K. */
   var LX = window.MAKASI_LANGUES || { noms: { fr: 'Français', en: 'English' }, rtl: [], versFr: [], extra: {} };
@@ -662,6 +663,6 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; var b = $('b-install'); if (b) b.hidden = false; });
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { }); } catch (e) { }
 
-  VUE = S.encours ? 'seance' : 'accueil';
+  VUE = S.encours ? 'seance' : /[?&]commencer=1/.test(location.search) && !S.profil ? 'depart' : 'accueil';
   rendre();
 })();
