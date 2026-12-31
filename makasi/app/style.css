@@ -72,3 +72,9 @@ ol.ins{padding-left:20px}ol.ins li{margin:4px 0}
 details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:900px){nav.bas{max-width:760px;margin:0 auto;border-left:1px solid var(--trait);border-right:1px solid var(--trait)}}
+/* Choix de la langue : liste déroulante, lisible sur téléphone et ordinateur */
+.langue{font:inherit;font-size:15px;font-weight:700;color:#111;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2317803d' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;border:2px solid #17803d;border-radius:10px;padding:8px 30px 8px 10px;min-height:42px;max-width:46vw;text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none}
+[dir=rtl] .langue{background-position:left 10px center;padding:8px 10px 8px 30px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marque{min-width:0}.marque b,.marque span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:420px){.langue{max-width:36vw;font-size:14px;padding-left:8px}.marque span{display:none}.logo img{height:32px}}
