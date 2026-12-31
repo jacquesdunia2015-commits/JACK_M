@@ -2,7 +2,7 @@
 window.MAKASI = {
   version: '0.1 (aperçu)',
   // Adresse du serveur du coach IA (Worker Cloudflare, voir worker/coach.js). Vide = coach sans IA (réponses intégrées).
-  COACH_URL: '',
+  COACH_URL: '../api/coach',
   // Programme de paiement APSA (apsasante.com/makasi/api/…, Paddle). Vide = paiement pas encore branché (aperçu).
   API: '../api/',
   // Clé publique APSA (la même que Kibo, Prières de la Foi et APSA Clinique) : vérifie les codes MK1 signés par APSA. Ne pas changer.

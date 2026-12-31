@@ -26,7 +26,7 @@
       chercher: 'Chercher un exercice…', tous: 'Tous', materiel: 'Matériel', consignes: 'Consignes clés', detail: 'Explication détaillée (en anglais pour l’instant)', muscles: 'Muscles', ajouter: 'Ajouter à la séance',
       volSem: 'Volume par semaine (kg)', histo: 'Historique', aucune: 'Aucune séance pour l’instant.', mesures: 'Mensurations', ajMesure: 'Ajouter', tourTaille: 'Tour de taille (cm)', bras: 'Tour de bras (cm)', meilleurs: 'Records personnels',
       objJour: 'Objectif du jour', kcal: 'kcal', prot: 'g de protéines', eau: 'Eau', verres: 'verres', repas: 'Repas du jour', ajRepas: 'Ajouter un aliment', approx: 'Valeurs approximatives, pour se repérer. Pas un régime médical.', autre: 'Autre aliment', nom: 'Nom',
-      coachIntro: 'Posez une question sur votre entraînement, la récupération ou l’alimentation.', ecrire: 'Votre question…', envoyer: 'Envoyer', coachIA: 'Coach IA complet bientôt disponible (réponses intégrées pour l’instant).',
+      coachIntro: 'Posez une question sur votre entraînement, la récupération ou l’alimentation.', ecrire: 'Votre question…', envoyer: 'Envoyer', confid: 'Confidentialité et mentions légales', coachIA: 'Coach IA complet bientôt disponible (réponses intégrées pour l’instant).', quotaVous: 'Vous avez posé toutes vos questions au coach IA pour aujourd’hui. Voici une réponse intégrée :', quotaTous: 'Le coach IA est très demandé aujourd’hui. Voici une réponse intégrée :',
       premium: 'Makasi Premium', premiumT: 'Programme qui s’adapte à vos progrès, coach IA, statistiques et records, carte de récupération.', gratuitT: 'Toujours gratuit : journal de séances, 220+ exercices, nutrition simple, mensurations.',
       mensuel: 'Mensuel', annuel: 'Annuel', parMois: '/ mois', parAn: '/ an', soit: 'soit', continuer: 'Continuer', garanties: '1er mois gratuit en enregistrant votre moyen de paiement. Rappel 3 jours avant le premier prélèvement. Résiliation en 2 clics, à tout moment.', moisGratuit: 'Essayer 1 mois gratuit', payerWeb: 'Payer', garantiesWeb: 'Paiement unique, sans renouvellement automatique : rien n’est prélevé après la période payée. Paiement sécurisé par Paddle.', courriel: 'Votre e-mail (pour retrouver votre abonnement et garder votre prix)', ouverture: 'Ouverture du paiement…', pageOuverte: 'La page de paiement s’est ouverte. Une fois le paiement confirmé, Premium s’active ici tout seul.', merci: 'Merci ! Premium est actif jusqu’au', gardeCode: 'Gardez ce code pour vos autres appareils :', echec: 'Le paiement n’a pas abouti.', jaiCode: 'J’ai un code d’activation', activer: 'Activer', codeKo: 'Ce code n’est pas valable.', ecrireCode: 'Vous pouvez écrire à contact@apsasante.com pour recevoir un code d’activation.', courrielKo: 'Indiquez une adresse e-mail valable.',
       bientot: 'Le paiement sera ouvert au lancement (site apsasante.com et Google Play). Merci de votre patience !', debloquer: 'Débloquer avec Premium', reserve: 'Réservé à Premium',
@@ -54,7 +54,7 @@
       chercher: 'Search exercises…', tous: 'All', materiel: 'Equipment', consignes: 'Key cues', detail: 'Detailed instructions', muscles: 'Muscles', ajouter: 'Add to workout',
       volSem: 'Volume per week (kg)', histo: 'History', aucune: 'No workouts yet.', mesures: 'Body measurements', ajMesure: 'Add', tourTaille: 'Waist (cm)', bras: 'Arm (cm)', meilleurs: 'Personal records',
       objJour: 'Daily target', kcal: 'kcal', prot: 'g protein', eau: 'Water', verres: 'glasses', repas: "Today's meals", ajRepas: 'Add food', approx: 'Approximate values, as a guide. Not a medical diet.', autre: 'Other food', nom: 'Name',
-      coachIntro: 'Ask about your training, recovery or food.', ecrire: 'Your question…', envoyer: 'Send', coachIA: 'Full AI coach coming soon (built-in answers for now).',
+      coachIntro: 'Ask about your training, recovery or food.', ecrire: 'Your question…', envoyer: 'Send', confid: 'Privacy and legal notice', coachIA: 'Full AI coach coming soon (built-in answers for now).', quotaVous: 'You have used all your AI coach questions for today. Here is a built-in answer:', quotaTous: 'The AI coach is very busy today. Here is a built-in answer:',
       premium: 'Makasi Premium', premiumT: 'Plan that adapts to your progress, AI coach, stats and records, recovery map.', gratuitT: 'Always free: workout log, 220+ exercises, simple nutrition, measurements.',
       mensuel: 'Monthly', annuel: 'Yearly', parMois: '/ month', parAn: '/ year', soit: 'only', continuer: 'Continue', garanties: 'First month free when you add your payment method. Reminder 3 days before the first charge. Cancel in 2 taps, anytime.', moisGratuit: 'Try 1 month free', payerWeb: 'Pay', garantiesWeb: 'One-time payment, no automatic renewal: nothing is charged after the paid period. Secure payment by Paddle.', courriel: 'Your email (to find your subscription and keep your price)', ouverture: 'Opening payment…', pageOuverte: 'The payment page has opened. Once payment is confirmed, Premium turns on here by itself.', merci: 'Thank you! Premium is active until', gardeCode: 'Keep this code for your other devices:', echec: 'The payment did not go through.', jaiCode: 'I have an activation code', activer: 'Activate', codeKo: 'This code is not valid.', ecrireCode: 'You can write to contact@apsasante.com to get an activation code.', courrielKo: 'Enter a valid email address.',
       bientot: 'Payment opens at launch (apsasante.com and Google Play). Thank you for your patience!', debloquer: 'Unlock with Premium', reserve: 'Premium only',
@@ -104,11 +104,22 @@
   charger();
   if (!S.lang) S.lang = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
   S.seances = S.seances || []; S.mesures = S.mesures || []; S.repas = S.repas || {}; S.eau = S.eau || {}; S.coach = S.coach || [];
-  function T(k) { return (L[S.lang] && L[S.lang][k]) || L.fr[k] || k; }
-  function mus(k) { return MUS[S.lang][k] || k; }
+  /* Autres langues (langues.js) : textes rangés dans l'ordre des clés K. */
+  var LX = window.MAKASI_LANGUES || { noms: { fr: 'Français', en: 'English' }, rtl: [], versFr: [], extra: {} };
+  Object.keys(LX).forEach(function (l) {
+    if (!Array.isArray(LX[l]) || l === 'K' || l === 'rtl' || l === 'versFr' || LX[l].length !== LX.K.length) return;
+    var d = {}; LX.K.forEach(function (k, i) { if (LX[l][i]) d[k] = LX[l][i]; }); L[l] = d;
+  });
+  if (!LX.noms[S.lang]) S.lang = 'fr';
+  function repli() { return (LX.versFr || []).indexOf(S.lang) >= 0 || S.lang === 'fr' ? 'fr' : 'en'; }
+  function X(champ) { return (LX.extra && LX.extra[S.lang] && LX.extra[S.lang][champ]) || null; }
+  function T(k) { return (L[S.lang] && L[S.lang][k]) || L[repli()][k] || L.fr[k] || k; }
+  function mus(k) { var x = X('mus'); return (x && x[k]) || (MUS[S.lang] || MUS[repli()])[k] || k; }
+  function eqn(k) { var x = X('eq'); return (x && x[k]) || (EQN[S.lang] || EQN[repli()])[k] || k; }
+  function cue(p) { var x = X('cue'); return (x && x[p]) || (CUE[S.lang] || CUE[repli()])[p] || ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function auj(d) { d = d ? new Date(d) : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function nomEx(e) { return S.lang === 'en' ? e.en : e.n; }
+  function nomEx(e) { return S.lang === 'fr' ? e.n : e.en; }
   function $(id) { return document.getElementById(id); }
 
   /* ---------- Essai et abonnement ---------- */
@@ -160,7 +171,10 @@
     }
     S.plan = { cree: Date.now(), jours: jours }; S.prochain = 0; sauver();
   }
-  function titreJour(j) { var p = j.t.split(':'); return TITRES[S.lang][p[0]][+p[1]]; }
+  function titreJour(j) {
+    var p = j.t.split(':'), x = X('titres'), pos = { full: 0, hb: 3, ppl: 5 }[p[0]] + (+p[1]);
+    return (x && x[pos]) || (TITRES[S.lang] || TITRES[repli()])[p[0]][+p[1]];
+  }
 
   /* ---------- Historique, records, récupération ---------- */
   function derniere(id) { for (var i = S.seances.length - 1; i >= 0; i--) { var x = S.seances[i].exos.filter(function (e) { return e.id === id; })[0]; if (x) return x; } return null; }
@@ -193,7 +207,7 @@
   function volume(s) { var v = 0; s.exos.forEach(function (e) { e.series.forEach(function (x) { if (x.ok) v += (+x.kg || 0) * (+x.r || 0); }); }); return Math.round(v); }
 
   /* ---------- Rendu ---------- */
-  var VUE = 'accueil', ARG = null;
+  var VUE = /[?&]commencer=1/.test(location.search) && !S.profil ? 'depart' : 'accueil', ARG = null;
   var ICO = {
     accueil: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     exercices: '<path d="M2 12h3M19 12h3M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/>',
@@ -208,7 +222,7 @@
   }
   function aller(v, arg) { VUE = v; ARG = arg == null ? null : arg; rendre(); window.scrollTo(0, 0); }
   function rendre() {
-    document.documentElement.lang = S.lang; $('b-langue').textContent = S.lang === 'fr' ? 'EN' : 'FR'; $('sous-titre').textContent = T('sous');
+    document.documentElement.lang = S.lang; document.documentElement.dir = (LX.rtl || []).indexOf(S.lang) >= 0 ? 'rtl' : 'ltr'; $('b-langue').textContent = S.lang.toUpperCase(); $('sous-titre').textContent = T('sous');
     if (!S.profil && VUE !== 'depart' && VUE !== 'aide') VUE = 'bienvenue';
     var f = { bienvenue: vBienvenue, depart: vDepart, accueil: vAccueil, seance: vSeance, exercices: vExercices, exo: vExo, progres: vProgres, nutrition: vNutrition, coach: vCoach, offres: vOffres, aide: vAide, profil: vDepart }[VUE] || vAccueil;
     $('vue').innerHTML = f() + pied(); nav(); apres();
@@ -349,21 +363,21 @@
   function vExercices() {
     var h = '<h1>' + T('exercices') + ' <span class="doux">(' + EX.length + ')</span></h1><input class="champ" id="f-q" type="search" placeholder="' + T('chercher') + '" value="' + esc(FIL.q) + '">';
     h += '<div class="filtres" style="margin-top:10px"><button data-fm="" aria-pressed="' + (!FIL.m) + '">' + T('tous') + '</button>' + Object.keys(MUS.fr).map(function (k) { return '<button data-fm="' + k + '" aria-pressed="' + (FIL.m === k) + '">' + mus(k) + '</button>'; }).join('') + '</div>';
-    h += '<div class="filtres"><button data-fe="" aria-pressed="' + (!FIL.eq) + '">' + T('materiel') + ' : ' + T('tous') + '</button>' + Object.keys(EQN.fr).map(function (k) { return '<button data-fe="' + k + '" aria-pressed="' + (FIL.eq === k) + '">' + EQN[S.lang][k] + '</button>'; }).join('') + '</div><div id="liste-ex">' + listeEx() + '</div>';
+    h += '<div class="filtres"><button data-fe="" aria-pressed="' + (!FIL.eq) + '">' + T('materiel') + ' : ' + T('tous') + '</button>' + Object.keys(EQN.fr).map(function (k) { return '<button data-fe="' + k + '" aria-pressed="' + (FIL.eq === k) + '">' + eqn(k) + '</button>'; }).join('') + '</div><div id="liste-ex">' + listeEx() + '</div>';
     return h;
   }
   function listeEx() {
     var q = FIL.q.toLowerCase(), l = EX.filter(function (e) { return (!FIL.m || e.m === FIL.m) && (!FIL.eq || e.eq === FIL.eq) && (!q || (e.n + ' ' + e.en).toLowerCase().indexOf(q) >= 0); });
     return '<div class="carte">' + (l.slice(0, 80).map(function (e) {
-      return '<div class="exo">' + vign(e) + '<div class="txt"><b>' + esc(nomEx(e)) + '</b><small>' + mus(e.m) + ' · ' + EQN[S.lang][e.eq] + '</small></div>' +
+      return '<div class="exo">' + vign(e) + '<div class="txt"><b>' + esc(nomEx(e)) + '</b><small>' + mus(e.m) + ' · ' + eqn(e.eq) + '</small></div>' +
         (S.encours ? '<button class="btn sec" data-ajoute="' + e.id + '" style="flex:none;min-height:40px;padding:4px 12px">+</button>' : '') + '<button class="btn sec" data-voir="' + e.id + '" style="flex:none;min-height:40px;padding:4px 12px">' + T('voir') + '</button></div>';
     }).join('') || '<p class="doux">—</p>') + '</div>' + (l.length > 80 ? '<p class="doux">+' + (l.length - 80) + '…</p>' : '');
   }
   function vExo() {
     var e = PAR_ID[ARG]; if (!e) return vExercices();
     return '<button class="btn sec" data-go="' + (S.encours ? 'seance' : 'exercices') + '">← ' + T('retour') + '</button><h1>' + esc(nomEx(e)) + '</h1>' + (S.lang === 'fr' ? '<p class="doux">' + esc(e.en) + '</p>' : '') +
-      '<div class="grandfig">' + window.figure(e.p) + '</div><p><b>' + T('muscles') + ' :</b> ' + mus(e.m) + (e.m2.length ? ' (+ ' + e.m2.map(mus).join(', ') + ')' : '') + ' · ' + EQN[S.lang][e.eq] + '</p>' +
-      '<div class="carte"><h3>' + T('consignes') + '</h3><p>' + CUE[S.lang][e.p] + '</p></div><details class="carte"><summary>' + T('detail') + '</summary><ol class="ins">' + e.ins.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol></details>' +
+      '<div class="grandfig">' + window.figure(e.p) + '</div><p><b>' + T('muscles') + ' :</b> ' + mus(e.m) + (e.m2.length ? ' (+ ' + e.m2.map(mus).join(', ') + ')' : '') + ' · ' + eqn(e.eq) + '</p>' +
+      '<div class="carte"><h3>' + T('consignes') + '</h3><p>' + cue(e.p) + '</p></div><details class="carte"><summary>' + T('detail') + '</summary><ol class="ins">' + e.ins.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol></details>' +
       (S.encours ? '<button class="btn plein" data-ajoute="' + e.id + '">' + T('ajouter') + '</button>' : '');
   }
 
@@ -416,7 +430,7 @@
     else h += '<p class="doux"><a href="#" data-go="profil">' + T('profil') + '</a> → ' + T('poids') + '</p>';
     h += '<p style="margin-top:12px">💧 ' + T('eau') + ' : <b>' + eau + '</b>' + (c ? ' / ' + c.eau : '') + ' ' + T('verres') + '</p><div class="ligne"><button class="btn sec" data-eau="-1">−</button><button class="btn" data-eau="1">+ 1</button></div></div>';
     h += '<div class="carte"><h3>' + T('repas') + '</h3>' + (rep.length ? rep.map(function (x, i) { return '<div class="exo"><div class="txt"><b>' + esc(x.n) + '</b><small>' + x.k + ' ' + T('kcal') + ' · ' + x.p + ' g</small></div><button class="btn sec" data-suppr="' + i + '" style="flex:none;min-height:40px;padding:4px 12px">×</button></div>'; }).join('') : '<p class="doux">—</p>') + '</div>';
-    h += '<h2>' + T('ajRepas') + '</h2><div class="puces">' + ALI.map(function (a, i) { return '<button data-ali="' + i + '">' + esc(S.lang === 'en' ? a[1] : a[0]) + '</button>'; }).join('') + '</div>' +
+    h += '<h2>' + T('ajRepas') + '</h2><div class="puces">' + ALI.map(function (a, i) { return '<button data-ali="' + i + '">' + esc(repli() === 'fr' ? a[0] : a[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="carte"><h3>' + T('autre') + '</h3><div class="grille"><div><label class="lab" for="a-n">' + T('nom') + '</label><input class="champ" id="a-n"></div><div><label class="lab" for="a-k">' + T('kcal') + '</label><input class="champ" id="a-k" type="number" inputmode="numeric"></div><div><label class="lab" for="a-p">' + T('prot') + '</label><input class="champ" id="a-p" type="number" inputmode="numeric"></div></div><button class="btn" data-act="aliment" style="margin-top:10px">' + T('ajouter') + '</button></div><p class="doux">' + T('approx') + '</p>';
     return h;
   }
@@ -438,29 +452,32 @@
   function repondre(q) {
     q = q.toLowerCase();
     for (var i = 0; i < BASE.length; i++) if (BASE[i][0].test(q)) {
-      if (!BASE[i][1]) { var j = S.plan && S.plan.jours[S.prochain % S.plan.jours.length]; return j ? (S.lang === 'fr' ? 'Aujourd’hui : ' : 'Today: ') + titreJour(j) + ' — ' + j.exos.map(function (x) { return PAR_ID[x.id] ? nomEx(PAR_ID[x.id]) : ''; }).join(', ') + '.' : T('commencerTxt'); }
-      return BASE[i][1][S.lang];
+      if (!BASE[i][1]) { var j = S.plan && S.plan.jours[S.prochain % S.plan.jours.length]; return j ? T('seanceJour') + ' : ' + titreJour(j) + ' — ' + ( j.exos.map(function (x) { return PAR_ID[x.id] ? nomEx(PAR_ID[x.id]) : ''; }).join(', ') + '.') : T('commencerTxt'); }
+      return BASE[i][1][S.lang] || BASE[i][1][repli()];
     }
-    return S.lang === 'fr' ? 'Je n’ai pas encore de réponse précise à cette question. Essayez une des suggestions ci-dessous, ou écrivez-nous à ' + C.CONTACT + '.' : 'I do not have a precise answer yet. Try one of the suggestions below, or write to ' + C.CONTACT + '.';
+    return repli() === 'fr' ? 'Je n’ai pas encore de réponse précise à cette question. Essayez une des suggestions ci-dessous, ou écrivez-nous à ' + C.CONTACT + '.' : 'I do not have a precise answer yet. Try one of the suggestions below, or write to ' + C.CONTACT + '.';
   }
   function vCoach() {
-    var sug = S.lang === 'fr' ? ['Que faire aujourd’hui ?', 'Combien de protéines ?', 'J’ai des courbatures', 'Comment perdre du ventre ?', 'Comment m’échauffer ?'] : ['What should I do today?', 'How much protein?', 'I am sore', 'How to lose belly fat?', 'How to warm up?'];
+    var sug = X('sug') || (repli() === 'fr' ? ['Que faire aujourd’hui ?', 'Combien de protéines ?', 'J’ai des courbatures', 'Comment perdre du ventre ?', 'Comment m’échauffer ?'] : ['What should I do today?', 'How much protein?', 'I am sore', 'How to lose belly fat?', 'How to warm up?']);
     var h = '<h1>' + T('coach') + '</h1>';
     if (!premium()) return h + verrou();
     h += '<p class="doux">' + T('coachIntro') + (C.COACH_URL ? '' : ' ' + T('coachIA')) + '</p><div class="chat" id="chat">' + S.coach.slice(-20).map(function (m) { return '<div class="bulle' + (m.moi ? ' moi' : '') + '">' + esc(m.t) + '</div>'; }).join('') + '</div>' +
-      '<div class="puces" style="margin:12px 0">' + sug.map(function (s) { return '<button data-sug="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>' +
+      '<div class="puces" style="margin:12px 0">' + sug.map(function (s, i) { return '<button data-sug="' + esc(s) + '" data-sug-i="' + i + '">' + esc(s) + '</button>'; }).join('') + '</div>' +
       '<form id="f-coach" class="ligne"><input class="champ" id="c-q" placeholder="' + T('ecrire') + '" autocomplete="off"><button class="btn" style="flex:none">' + T('envoyer') + '</button></form>' +
       '<p class="doux" style="margin-top:8px">⚠️ ' + T('avert').split('. ').slice(0, 2).join('. ') + '.</p>';
     return h;
   }
-  function demander(q) {
+  function demander(q, ref) {
     if (!q) return; S.coach.push({ moi: 1, t: q });
     function fini(t) { S.coach.push({ t: t }); sauver(); rendre(); var c = $('chat'); try { c.lastElementChild.scrollIntoView({ block: "end" }); } catch (e) { } }
     if (C.COACH_URL) {
       fini('…'); S.coach.pop();
-      fetch(C.COACH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, lang: S.lang, profil: S.profil, historique: S.coach.slice(-8) }) })
-        .then(function (r) { return r.json(); }).then(function (d) { fini(d.reponse || repondre(q)); }).catch(function () { fini(repondre(q)); });
-    } else fini(repondre(q));
+      if (!S.appareil) { S.appareil = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sauver(); }
+      fetch(C.COACH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, lang: S.lang, profil: S.profil, historique: S.coach.slice(-8), code: S.code || '', appareil: S.appareil }) })
+        .then(function (r) { return r.json(); }).then(function (d) {
+          fini(d.reponse || (d.quota ? T(d.quota === 'tous' ? 'quotaTous' : 'quotaVous') + ' ' : '') + repondre(ref || q));
+        }).catch(function () { fini(repondre(ref || q)); });
+    } else fini(repondre(ref || q));
   }
 
   /* Offres */
@@ -544,6 +561,7 @@
       '<label class="lab" for="ct-msg">' + T('message') + '</label><textarea class="champ" id="ct-msg" rows="4"></textarea><button class="btn" style="margin-top:10px">✉️ ' + T('envoyerMail') + '</button></form><p class="doux">' + T('mailManuel') + ' ' + C.CONTACT + '</p></div>' +
       '<div class="carte"><h3>' + T('installer') + '</h3><p class="doux">' + T('installT') + '</p><button class="btn" data-act="installer" id="b-install"' + (INST ? '' : ' hidden') + '>' + T('installer') + '</button></div>' +
       '<a class="btn sec plein" href="guide/Guide-utilisation-Makasi.pdf" target="_blank" rel="noopener">📄 ' + T('guide') + '</a>' +
+      '<a class="btn sec plein" href="confidentialite.html" target="_blank" rel="noopener" style="margin-top:10px">🔒 ' + T('confid') + '</a>' +
       (S.profil ? '' : '<button class="btn plein" data-go="bienvenue" style="margin-top:10px">← ' + T('retour') + '</button>');
   }
   function menu() {
@@ -573,6 +591,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('button,a[data-go]'); if (!b) return; var d = b.dataset;
     if (d.fermer) fermer();
+    if (d.lang && LX.noms[d.lang]) { S.lang = d.lang; sauver(); rendre(); return; }
     if (d.ajout) FIL.m = FIL.m;
     if (d.nav) { aller(d.nav); return; }
     if (d.go) { ev.preventDefault(); if (d.go === 'depart') Q = null; aller(d.go); return; }
@@ -602,7 +621,7 @@
     if (d.retire) { S.encours.exos.splice(+d.retire, 1); sauver(); rendre(); return; }
     if (d.rempl) {
       var ix = +d.rempl, l2 = remplacant(S.encours.exos[ix].id);
-      dialogue('<h2 style="margin-top:0">⇄ ' + T('remplacer') + '</h2>' + (l2.map(function (e) { return '<div class="exo">' + vign(e) + '<div class="txt"><b>' + esc(nomEx(e)) + '</b><small>' + EQN[S.lang][e.eq] + '</small></div><button class="btn" data-choix-rempl="' + ix + ',' + e.id + '" data-fermer="1" style="flex:none">✓</button></div>'; }).join('') || '<p>—</p>') + '<button class="btn sec plein" data-fermer="1">' + T('fermer') + '</button>');
+      dialogue('<h2 style="margin-top:0">⇄ ' + T('remplacer') + '</h2>' + (l2.map(function (e) { return '<div class="exo">' + vign(e) + '<div class="txt"><b>' + esc(nomEx(e)) + '</b><small>' + eqn(e.eq) + '</small></div><button class="btn" data-choix-rempl="' + ix + ',' + e.id + '" data-fermer="1" style="flex:none">✓</button></div>'; }).join('') || '<p>—</p>') + '<button class="btn sec plein" data-fermer="1">' + T('fermer') + '</button>');
       return;
     }
     if (d.choixRempl) { var c = d.choixRempl.split(','), old = S.encours.exos[+c[0]]; S.encours.exos.splice(+c[0], 1); ajouterExo(c[1], { s: old.series.length, r: old.cible, rep: old.repos }); S.encours.exos.splice(+c[0], 0, S.encours.exos.pop()); sauver(); rendre(); return; }
@@ -616,10 +635,11 @@
       return;
     }
     if (d.eau) { var j = auj(); S.eau[j] = Math.max(0, (S.eau[j] || 0) + +d.eau); sauver(); rendre(); return; }
-    if (d.ali) { var al = ALI[+d.ali], k = auj(); (S.repas[k] = S.repas[k] || []).push({ n: S.lang === 'en' ? al[1] : al[0], k: al[2], p: al[3] }); sauver(); rendre(); return; }
+    if (d.ali) { var al = ALI[+d.ali], k = auj(); (S.repas[k] = S.repas[k] || []).push({ n: repli() === 'fr' ? al[0] : al[1], k: al[2], p: al[3] }); sauver(); rendre(); return; }
     if (d.act === 'aliment') { var n = $('a-n').value.trim(); if (!n) return; var k2 = auj(); (S.repas[k2] = S.repas[k2] || []).push({ n: n, k: parseInt($('a-k').value, 10) || 0, p: parseInt($('a-p').value, 10) || 0 }); sauver(); rendre(); return; }
     if (d.suppr) { S.repas[auj()].splice(+d.suppr, 1); sauver(); rendre(); return; }
-    if (d.sug) { demander(d.sug); return; }
+    if (d.sug) { var REF = repli() === 'fr' ? ['Que faire aujourd’hui ?', 'Combien de protéines ?', 'J’ai des courbatures', 'Comment perdre du ventre ?', 'Comment m’échauffer ?'] : ['What should I do today?', 'How much protein?', 'I am sore', 'How to lose belly fat?', 'How to warm up?'];
+      demander(d.sug, REF[+d.sugI]); return; }
     if (d.offre) { CHOIX = d.offre; rendre(); return; }
     if (d.act === 'payer') { payer(); return; }
     if (d.act === 'code') { var cv = $('o-code').value; activerCode(cv).then(function (ok) { if (ok) rendre(); else $('c-res').innerHTML = '<p class="bandeau alerte">' + T('codeKo') + '</p>'; }); return; }
@@ -631,7 +651,11 @@
   });
   $('dlg').addEventListener('click', function (ev) { if (ev.target.id === 'dlg') fermer(); });
   $('b-menu').onclick = menu;
-  $('b-langue').onclick = function () { S.lang = S.lang === 'fr' ? 'en' : 'fr'; sauver(); rendre(); };
+  $('b-langue').onclick = function () {
+    dialogue('<h2 style="margin-top:0">🌐 ' + T('langue') + '</h2><div class="grille">' + Object.keys(LX.noms).map(function (l) {
+      return '<button class="choix" data-lang="' + l + '" data-fermer="1" aria-pressed="' + (l === S.lang) + '" lang="' + l + '"><b>' + esc(LX.noms[l]) + '</b></button>';
+    }).join('') + '</div>');
+  };
 
   /* ---------- Installation (PWA) ---------- */
   var INST = null;
