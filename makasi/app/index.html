@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makasi, coach sportif</title>
+<meta name="claude:search" content="Makasi est une application d'entraînement sportif installable : programme personnalisé selon l'objectif, le niveau et le matériel, journal des séries en un geste, minuteur de repos, progrès, carte de récupération des muscles, suivi nutrition simple et coach. Interface verte et blanche, figures animées. Sorte de carnet de musculation et de coach de fitness.">
+<meta name="description" content="Makasi : votre programme sportif personnalisé, maison ou salle, avec coach, journal de séances, progrès et nutrition simple. Par l'association APSA.">
+<meta name="theme-color" content="#17803d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut">
+  <a class="logo" href="https://www.apsasante.com" target="_blank" rel="noopener" title="APSA : www.apsasante.com"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></a>
+  <div class="marque"><b>Makasi</b><span id="sous-titre">Coach sportif</span></div>
+  <button id="b-langue" class="petit" type="button">EN</button>
+  <button id="b-menu" class="petit" type="button" aria-label="Menu">☰</button>
+</header>
+<main id="vue" tabindex="-1"><p class="charge">Makasi…</p></main>
+<div id="minuteur" hidden></div>
+<nav class="bas" id="nav"></nav>
+<div id="dlg" class="dlg" hidden><div class="boite" role="dialog" aria-modal="true"><div id="dlg-corps"></div></div></div>
+<script src="data/exercices.js"></script>
+<script src="langues.js"></script>
+<script src="dessins.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
