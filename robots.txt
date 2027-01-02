@@ -10,5 +10,7 @@ Disallow: /gestion
 Disallow: /compte/
 Disallow: /payer/
 Disallow: /tests-comptes/
+# Diagnoki : version d'essai, pas encore annoncée (pas d'exploration par les moteurs de recherche)
+Disallow: /diagnoki/
 
 Sitemap: https://www.apsasante.com/sitemap.xml
