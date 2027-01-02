@@ -35,6 +35,7 @@
 
   // ---------- Accueil : boîte à outils ----------
   var TOOLS = [
+    ['lab', '🔬', 'Laboratoire|Laboratory', 'SOP, contrôle qualité, sang, stocks|SOP, QC, blood, stock'],
     ['doses', '⚖', 'Doses selon le poids|Weight-based doses', '44 médicaments|44 medicines'],
     ['scores', '🧮', 'Scores médicaux|Medical scores', 'Glasgow, Blantyre, qSOFA, CURB-65'],
     ['growth', '📈', 'Croissance de l\'enfant|Child growth', 'OMS 0–5 ans|WHO 0–5 years'],
