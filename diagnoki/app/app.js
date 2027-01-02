@@ -1,7 +1,7 @@
 /* Diagnoki · étape 1 : consultation, signes de danger, hypothèses et examens proposés. APSA. */
 (function () {
   'use strict';
-  var LI = {fr: 0, en: 1, sw: 2, ln: 3};
+  var LI = window.DK_LIDX || {fr: 0, en: 1, sw: 2, ln: 3}, FB = window.DK_FALLBACK || {};
   var lang = 'fr'; try { lang = localStorage.getItem('dk_lang') || 'fr'; } catch (e) {}
   var $main = document.getElementById('main');
 
@@ -32,13 +32,50 @@
   });
 
   // ---------- Outils ----------
-  function t(k) { var v = window.DK_T[k]; return v ? (v[LI[lang]] || v[0]) : k; }
-  function nm(arr) { return arr[LI[lang]] || arr[0]; }
-  function nm2(arr) { return (lang === 'en' || lang === 'sw') ? (arr[1] || arr[0]) : arr[0]; } // textes FR|EN
+  function t(k) { var v = window.DK_T[k]; return v ? (v[LI[lang]] || v[FB[lang] || 0] || v[0]) : k; }
+  function nm(arr) { return arr[LI[lang]] || arr[FB[lang] || 0] || arr[0]; }
+  function nm2(arr) { return (lang === 'fr' || FB[lang] === 0) ? arr[0] : (arr[1] || arr[0]); } // textes FR|EN
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function toast(msg) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2500); }
   function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+  // ---------- Voix : lecture à voix haute et dictée ----------
+  var VCODE = {fr: 'fr-FR', en: 'en-GB', sw: 'sw-KE', ln: 'ln-CD', es: 'es-ES', zh: 'zh-CN', hi: 'hi-IN', ar: 'ar-SA', de: 'de-DE', nl: 'nl-BE', rw: 'rw-RW', rn: 'rn-BI', lua: 'lua-CD', kg: 'kg-CD'};
+  function findVoice(code) {
+    if (!('speechSynthesis' in window)) return null;
+    var vs = speechSynthesis.getVoices() || [], p = code.split('-')[0];
+    return vs.filter(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase() === code.toLowerCase(); })[0] ||
+      vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(p + '-') === 0 || v.lang === p; })[0] || null;
+  }
+  function speak(text) {
+    if (!('speechSynthesis' in window)) { toast(t('no_voice')); return; }
+    speechSynthesis.cancel();
+    var v = findVoice(VCODE[lang] || 'fr-FR'), u = new SpeechSynthesisUtterance(text);
+    if (!v) { var fb = FB[lang] === 1 ? 'en-GB' : 'fr-FR'; v = findVoice(fb); u.lang = fb; toast(t('no_voice')); } else u.lang = v.lang;
+    if (v) u.voice = v;
+    u.rate = 0.95; speechSynthesis.speak(u);
+  }
+  if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () {}; } catch (e) {} }
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function dictate(onText) {
+    if (!Rec) { toast(t('no_dictation')); return; }
+    var r = new Rec(); r.lang = VCODE[lang] || 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1;
+    r.onresult = function (e) { onText(e.results[0][0].transcript || ''); };
+    r.onerror = function () { toast(t('no_dictation')); };
+    toast(t('dictating'));
+    try { r.start(); } catch (e) { toast(t('no_dictation')); }
+  }
+  // Trouve les signes cités dans un texte dicté (mots de 4 lettres et plus)
+  function signsFromText(txt) {
+    var words = norm(txt).split(/[^a-z0-9\u0600-\u06ff\u0900-\u097f\u4e00-\u9fff]+/).filter(function (w) { return w.length >= 4; });
+    var found = [];
+    SIGN_LIST.forEach(function (s) {
+      var label = norm(nm(s.names));
+      if (words.some(function (w) { return label.indexOf(w) >= 0; })) found.push(s.code);
+    });
+    return found.slice(0, 8);
+  }
 
   // ---------- État de la consultation ----------
   var state;
@@ -149,7 +186,7 @@
   // ---------- Écrans ----------
   function header() {
     document.documentElement.lang = lang;
-    document.documentElement.dir = 'ltr';
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('tagline').textContent = t('tagline');
     var es = document.getElementById('essai'); if (es) es.textContent = '⚠ ' + t('trial');
     var sel = document.getElementById('lang');
@@ -159,15 +196,33 @@
 
   var screen = 'home';
   function go(s) { screen = s; route(); window.scrollTo(0, 0); }
-  function route() { header(); ({home: home, consult: consult, results: results, library: library})[screen](); }
+  function route() { header(); ({home: home, consult: consult, results: results, library: library, demo: demo})[screen](); }
+
+  var demoStep = 0;
+  function demo() {
+    var D = window.DK_DEMO, st = D.steps[demoStep], last = demoStep === D.steps.length - 1;
+    $main.innerHTML = '<h1>' + esc(nm(D.title)) + '</h1>' +
+      '<div class="card demo"><div class="art">' + window.DK_ART[st[0]] + '</div><h2>' + esc(nm(st[1])) + '</h2><p>' + esc(nm(st[2])) + '</p>' +
+      '<div class="dots">' + D.steps.map(function (x, i) { return '<span class="' + (i === demoStep ? 'on' : '') + '"></span>'; }).join('') + '</div></div>' +
+      '<div><button class="btn" id="dprev"' + (demoStep ? '' : ' disabled') + '>← ' + esc(nm(D.prev)) + '</button>' +
+      (last ? '<button class="btn primary" id="dtry">▶ ' + esc(nm(D.tryit)) + '</button>' : '<button class="btn primary" id="dnext">' + esc(nm(D.next)) + ' →</button>') +
+      '<button class="btn" id="dlisten">🔊 ' + t('listen') + '</button><button class="btn" id="dclose">' + esc(nm(D.close)) + '</button></div>';
+    document.getElementById('dprev').onclick = function () { if (demoStep) { demoStep--; demo(); } };
+    var n = document.getElementById('dnext'); if (n) n.onclick = function () { demoStep++; demo(); };
+    var tr = document.getElementById('dtry'); if (tr) tr.onclick = function () { state = Object.assign(blank(), JSON.parse(JSON.stringify(D.example))); go('results'); };
+    document.getElementById('dlisten').onclick = function () { speak(nm(st[1]) + '. ' + nm(st[2])); };
+    document.getElementById('dclose').onclick = function () { try { speechSynthesis.cancel(); } catch (e) {} go('home'); };
+  }
 
   function home() {
     var list = loadAll();
     var h = '<h1>Diagnoki</h1>' +
       '<button class="btn primary big" id="start">▶ ' + t('start') + '</button>' +
       '<p class="note">' + esc(t('start_hint')) + '</p>' +
+      '<button class="btn" id="demo">▷ ' + esc(nm(window.DK_DEMO.open)) + '</button>' +
+      '<div class="howto">' + window.DK_DEMO.steps.slice(0, 5).map(function (st) { return '<div>' + window.DK_ART[st[0]] + '<span>' + esc(nm(st[1]).replace(/^\d\. /, '')) + '</span></div>'; }).join('') + '</div>' +
       '<div class="rule">' + esc(t('rule')) + '</div>' +
-      (lang === 'sw' || lang === 'ln' ? '<p class="note">' + esc(t('translation_note')) + '</p>' : '') +
+      (lang !== 'fr' && lang !== 'en' ? '<p class="note">' + esc(t('translation_note')) + '</p>' : '') +
       '<div class="card"><strong>' + DISEASES.length + '</strong> ' + t('diseases_n') + ' · <strong>' + SIGN_LIST.length + '</strong> ' + t('signs_n') + ' · <strong>' + Object.keys(EXAMS).length + '</strong> ' + t('exams_n') +
       '<br><button class="btn small" id="lib">📚 ' + t('library') + '</button>' + (standalone() ? '' : '<button class="btn small" id="inst">⬇ ' + t('install') + '</button>') + '</div>' +
       '<h2>' + t('saved') + '</h2>';
@@ -181,6 +236,7 @@
     $main.innerHTML = h;
     document.getElementById('start').onclick = function () { state = blank(); go('consult'); };
     document.getElementById('lib').onclick = function () { go('library'); };
+    document.getElementById('demo').onclick = function () { demoStep = 0; go('demo'); };
     $main.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { state = list[+b.dataset.open]; go('results'); }; });
     $main.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (b.dataset.sure) { list.splice(+b.dataset.del, 1); saveAll(list); home(); } else { b.dataset.sure = '1'; b.textContent = t('delete_') + ' ?'; } }; });
     var ib = document.getElementById('inst');
@@ -214,7 +270,7 @@
         return '<label class="check"><input type="checkbox" data-d="' + d.code + '"' + (on || autoOn ? ' checked' : '') + (autoOn ? ' disabled' : '') + '> ' + esc(nm(d.names)) + (autoOn ? ' <span class="note">(' + t('auto') + ')</span>' : '') + '</label>';
       }).join('') + '</div>' +
       '<div class="card"><h2>4. ' + t('signs') + '</h2>' +
-      '<input id="q" type="search" placeholder="' + esc(t('search')) + '" value="' + esc(state.q) + '">' +
+      '<div class="row"><input id="q" type="search" placeholder="' + esc(t('search')) + '" value="' + esc(state.q) + '"><button class="btn small" id="mic" style="flex:0 0 auto" title="' + esc(t('dictate')) + '">🎤 ' + esc(t('dictate')) + '</button></div>' +
       '<div class="tabs">' + Object.keys(window.DK_CATS).map(function (c) { return '<button class="tab' + (state.cat === c && !state.q ? ' on' : '') + '" data-cat="' + c + '">' + esc(nm(window.DK_CATS[c])) + '</button>'; }).join('') + '</div>' +
       '<div class="chips" id="chips"></div>' +
       '<h2>' + t('selected') + '</h2><div class="chips" id="sel"></div></div>' +
@@ -255,6 +311,14 @@
     });
     $main.querySelectorAll('[data-cat]').forEach(function (b) { b.onclick = function () { state.cat = b.dataset.cat; state.q = ''; document.getElementById('q').value = ''; $main.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); }); drawChips(); }; });
     document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value; $main.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', !state.q && x.dataset.cat === state.cat); }); drawChips(); });
+    document.getElementById('mic').onclick = function () {
+      dictate(function (txt) {
+        var f = signsFromText(txt);
+        f.forEach(function (c) { if (state.signs.indexOf(c) < 0) state.signs.push(c); });
+        state.q = f.length ? '' : txt; document.getElementById('q').value = state.q;
+        toast(t('heard') + ' : « ' + txt + ' »'); drawChips();
+      });
+    };
     document.getElementById('go').onclick = function () {
       var au = autoSigns(state);
       if (!state.signs.length && !au.signs.length && !state.dangers.length && !au.dangers.length) { toast(t('need_signs')); return; }
@@ -313,11 +377,19 @@
     h += '<div class="card"><label for="diag">' + t('clinician_note') + '</label><input id="diag" value="' + esc(state.diag || '') + '" list="dl"><datalist id="dl">' +
       DISEASES.map(function (d) { return '<option value="' + esc(nm(d.names)) + '">'; }).join('') + '</datalist></div>' +
       '<div class="rule">' + esc(t('rule')) + '</div>' +
-      '<div class="no-print" style="margin-top:10px"><button class="btn primary" id="save">💾 ' + t('save') + '</button><button class="btn" id="print">🖨 ' + t('print') + '</button>' +
+      '<div class="no-print" style="margin-top:10px"><button class="btn" id="listen">🔊 ' + t('listen') + '</button><button class="btn" id="stopv">■ ' + t('stop_') + '</button><button class="btn primary" id="save">💾 ' + t('save') + '</button><button class="btn" id="print">🖨 ' + t('print') + '</button>' +
       '<button class="btn" id="edit">✎ ' + t('edit') + '</button><button class="btn" id="new">＋ ' + t('new_') + '</button><button class="btn" id="home">' + t('home') + '</button></div>';
     $main.innerHTML = h;
     $main.querySelectorAll('[data-add]').forEach(function (b) { b.onclick = function () { if (state.signs.indexOf(b.dataset.add) < 0) state.signs.push(b.dataset.add); results(); }; });
     document.getElementById('diag').oninput = function (e) { state.diag = e.target.value; };
+    document.getElementById('listen').onclick = function () {
+      var parts = [];
+      if (dz.length) parts.push(t('urgent') + '. ' + dz.map(function (c) { var d = DANGERS.filter(function (x) { return x.code === c; })[0]; return d ? nm(d.names) : ''; }).join('. '));
+      parts.push(t('hypotheses') + ' : ' + r.hyps.slice(0, 5).map(function (x) { return nm(x.d.names) + ', ' + t(lvl(x.score)); }).join(' ; '));
+      if (ex.length) parts.push(t('exams') + ' : ' + ex.slice(0, 6).map(function (x) { return nm2(x.e.names); }).join(', '));
+      speak(parts.join('. '));
+    };
+    document.getElementById('stopv').onclick = function () { try { speechSynthesis.cancel(); } catch (e) {} };
     document.getElementById('save').onclick = saveCurrent;
     document.getElementById('print').onclick = function () { try { window.print(); } catch (e) {} };
     document.getElementById('edit').onclick = function () { go('consult'); };

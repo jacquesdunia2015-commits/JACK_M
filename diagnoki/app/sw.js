@@ -1,7 +1,7 @@
 /* Diagnoki · fonctionne hors ligne une fois ouverte ou installée.
    Ne touche qu'à ses propres copies (d'autres applications APSA partagent la même adresse). */
-var V = 'diagnoki-v2';
-var F = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'data/signs.js', 'data/exams.js', 'data/diseases1.js', 'data/diseases2.js', 'data/diseases3.js',
+var V = 'diagnoki-v4';
+var F = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'i18n-plus.js', 'demo.js', 'data/signs.js', 'data/exams.js', 'data/diseases1.js', 'data/diseases2.js', 'data/diseases3.js',
   'logo-apsa.png', 'qr-apsasante.png', 'icone-192.png', 'icone-512.png', 'manifest.webmanifest', '/apsa-installer.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(F); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
