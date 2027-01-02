@@ -20,3 +20,9 @@ Application APSA d'aide au diagnostic pour les soignants : consultation, signes 
 - Alertes d'épidémie par aire de santé, calculées sur les consultations de l'appareil (seuils indicatifs, à vérifier avec le guide SIMR national).
 
 Textes des outils en français et en anglais pour l'instant.
+
+## Étape 2 : résultats et traitement (2 janvier 2027)
+
+- `data/treatments.js` : 44 médicaments (formes, posologie, contre-indications), traitements de 61 maladies fréquentes, interactions, règles d'interprétation des analyses.
+- `treat.js` : écran Traitement (depuis les résultats), doses calculées selon le poids, allergies (pénicilline, sulfamides), grossesse, insuffisance rénale, interactions, ordonnance à imprimer ou partager ; calculateur de doses depuis l'accueil ; interprétation des résultats d'analyses sur la page des résultats.
+- Contenus à valider par le comité médical : document « Protocoles de traitement Diagnoki à valider » (Word).
