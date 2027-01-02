@@ -26,3 +26,9 @@ Textes des outils en français et en anglais pour l'instant.
 - `data/treatments.js` : 44 médicaments (formes, posologie, contre-indications), traitements de 61 maladies fréquentes, interactions, règles d'interprétation des analyses.
 - `treat.js` : écran Traitement (depuis les résultats), doses calculées selon le poids, allergies (pénicilline, sulfamides), grossesse, insuffisance rénale, interactions, ordonnance à imprimer ou partager ; calculateur de doses depuis l'accueil ; interprétation des résultats d'analyses sur la page des résultats.
 - Contenus à valider par le comité médical : document « Protocoles de traitement Diagnoki à valider » (Word).
+
+## Étape 3 : laboratoire (2 janvier 2027)
+
+- `data/sops.js` : 26 modes opératoires (prélèvements, parasitologie, hématologie, banque de sang, biochimie, sérologie, bactériologie, urines, biosécurité), rédigés par APSA, à valider.
+- `lab.js` : module Laboratoire (accueil → Laboratoire) : modes opératoires en 1 clic (lecture à voix haute, impression, partage), contrôle qualité interne (carte de Levey-Jennings, règles de Westgard), relevé des températures, banque de sang (stock par groupe, péremptions, compatibilité, aptitude du donneur, réaction transfusionnelle), réactifs et stocks (méthode min-max avec stock tampon, mouvements, bon de commande, export CSV).
+- Document de validation : « Modes opératoires du laboratoire Diagnoki à valider » (Word).

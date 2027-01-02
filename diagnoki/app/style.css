@@ -109,3 +109,15 @@ fieldset legend{padding:0 4px}
 .rx-warn.l2{color:var(--rouge);font-weight:700}
 .rx-warn.l1{color:#b45309}
 .rx-warn.l0{color:var(--gris)}
+.sop-item{width:100%;text-align:left;background:#fff;cursor:pointer;font-size:15px}
+.sop h3{font-size:16px;color:var(--vert);margin:12px 0 4px}
+.sop-list{margin:4px 0 8px 20px;padding:0}
+.sop-list li{margin:4px 0}
+.blood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.bg-cell{border:2px solid var(--vert);border-radius:10px;padding:8px;text-align:center;display:flex;flex-direction:column}
+.bg-cell strong{font-size:18px}.bg-cell span{font-size:22px;font-weight:700}
+.bg-cell.low{border-color:#ef6c00;background:#FFF4E0}.bg-cell.zero{border-color:var(--rouge);background:var(--rouge-c)}
+.st-item summary{list-style:none;cursor:pointer}
+.st-table{width:100%;border-collapse:collapse;font-size:14px}
+.st-table th,.st-table td{border-bottom:1px solid var(--bord);padding:6px 4px;text-align:left}
+.spark{width:100%;height:50px;display:block;margin-top:6px}
