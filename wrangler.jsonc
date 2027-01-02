@@ -2,6 +2,7 @@
 // et le programme de paiement (paiement/worker.js), qui ne répond qu'aux adresses …/api/…
 // Contenu modifiable par l'administrateur (contenu/serveur.js, registre CONTENU) : textes, images, blocs, vidéos, fichiers servis à /_blob/…
 // Compteur de visiteurs du site (visites/visites.js, registre VISITES) : chiffres dans gestion.html, rubrique Visiteurs du site
+// Mon programme (/mon-programme/, rappels/rappels.js, registre RAPPELS) : application personnelle de rappels, envoyés chaque minute
 // Il reçoit aussi les courriels de contact@apsasante.com (courriel/accuse.js : transfert + accusé de réception, registre ACCUSES)
 // /international/app/… : édition internationale de APSA Clinique (mêmes fichiers que app/, servis par le Worker)
 {
@@ -13,6 +14,8 @@
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/apsa", "/apsa/*", "/app/api/*", "/kibo/api/*", "/priere/api/*", "/makasi/api/*", "/qualicode/api/*", "/international", "/international/*", "/payer", "/payer/*", "/_blob/*"] },
   // Avis par e-mail des formulaires du site (courriel/notification.js) : Cloudflare n'envoie qu'aux adresses vérifiées dans Email Routing
   "send_email": [{ "name": "NOTIFICATION" }],
-  "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }, { "name": "PARTAGE", "class_name": "Partage" }, { "name": "ACCUSES", "class_name": "Accuses" }, { "name": "VISITES", "class_name": "Visites" }, { "name": "CONTENU", "class_name": "Contenu" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }, { "tag": "v2", "new_sqlite_classes": ["Partage"] }, { "tag": "v3", "new_sqlite_classes": ["Accuses"] }, { "tag": "v4", "new_sqlite_classes": ["Visites"] }, { "tag": "v5", "new_sqlite_classes": ["Contenu"] }]
+  "durable_objects": { "bindings": [{ "name": "CAISSE", "class_name": "Caisse" }, { "name": "PARTAGE", "class_name": "Partage" }, { "name": "ACCUSES", "class_name": "Accuses" }, { "name": "VISITES", "class_name": "Visites" }, { "name": "CONTENU", "class_name": "Contenu" }, { "name": "RAPPELS", "class_name": "Rappels" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caisse"] }, { "tag": "v2", "new_sqlite_classes": ["Partage"] }, { "tag": "v3", "new_sqlite_classes": ["Accuses"] }, { "tag": "v4", "new_sqlite_classes": ["Visites"] }, { "tag": "v5", "new_sqlite_classes": ["Contenu"] }, { "tag": "v6", "new_sqlite_classes": ["Rappels"] }],
+  // Mon programme (/mon-programme/) : chaque minute, envoi des rappels arrivés à l'heure (rappels/rappels.js)
+  "triggers": { "crons": ["* * * * *"] }
 }

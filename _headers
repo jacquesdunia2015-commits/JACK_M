@@ -12,6 +12,9 @@
   X-Robots-Tag: noindex, nofollow
   ! Permissions-Policy
   Permissions-Policy: camera=(self), microphone=(self), geolocation=()
+# Mon programme : application personnelle, pas dans les moteurs de recherche
+/mon-programme/*
+  X-Robots-Tag: noindex, nofollow
 /apsa/docs/*
   X-Robots-Tag: noindex
 /apsa/gestion*

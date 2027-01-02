@@ -45,6 +45,8 @@ export { Accuses } from "../courriel/accuse.js";
 import { routeVisites } from "../visites/visites.js";
 import { routeContenu } from "../contenu/serveur.js";
 export { Contenu } from "../contenu/serveur.js";   // contenu du site modifiable par l'administrateur : textes, images, blocs, vidéos, fichiers, actualités
+import { routeRappels, tournerRappels } from "../rappels/rappels.js";
+export { Rappels } from "../rappels/rappels.js";   // Mon programme : application personnelle de rappels, même application fermée
 export { Visites } from "../visites/visites.js";   // compteur de visiteurs du site (personnes, pas robots)   // courriels reçus sur contact@apsasante.com : transfert + accusé de réception
 
 const DEVISE = "USD";
@@ -654,6 +656,7 @@ async function refus(env, caisse, req) {                                        
 }
 export default {
   email: courrielEntrant,
+  async scheduled(evt, env, ctx) { ctx.waitUntil(tournerRappels(env).catch(e => console.error("rappels", e.message))); },   // chaque minute (wrangler.jsonc, triggers)
   async fetch(req, env, ctx) {
     const partage = await routePartage(req, env); if (partage) return partage;
     const url = new URL(req.url);
@@ -681,6 +684,9 @@ export default {
     if (mr) { try { return await (mr[1] === "registre" ? routeRegistre : routeVerifier)(req, env, url); } catch (e) { console.error(mr[1], e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
     const ma = /^(?:\/[\w-]+)?\/api\/annuaire(?:\/([0-9a-f-]{36}(?:\/contact|\/photo)?|gestion))?\/?$/.exec(url.pathname);
     if (ma) { try { return await routeAnnuaire(req, env, url, ma[1] || "", ctx); } catch (e) { console.error("annuaire", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); } }
+    if (url.pathname.startsWith("/api/rappels/")) {                                                   // Mon programme : rappels (rappels/rappels.js)
+      try { const r = await routeRappels(req, env, url); if (r) return r; } catch (e) { console.error("rappels", e.message); return rep({ erreur: "Le service a rencontré un problème. Réessayez plus tard." }, 500); }
+    }
     if (url.pathname === "/priere/api/compagnon") {                                                   // Prières de la Foi : compagnon de prière (IA facultative)
       try { return await routeCompagnon(req, env, url); } catch (e) { console.error("compagnon", e.message); return rep({ refs: [] }); }
     }

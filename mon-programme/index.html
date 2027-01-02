@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b794c">
+<title>Mon programme</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--vert:#0b794c;--vert2:#e8f4ee;--ink:#111;--gris:#5b5b5b;--ligne:#d9d9d9;--rouge:#c62828;--rouge2:#fdecea;--bleu:#1565c0;--bleu2:#e3f0fd;--jaune:#f9a825;--jaune2:#fff6d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--vert);font-weight:600}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--ligne);max-width:1100px;margin:auto;flex-wrap:wrap}
+.logo img{height:52px;width:auto;display:block}
+.contacts{font-size:13px;color:var(--gris);margin-top:4px;line-height:1.4}
+.qr{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gris)}
+.qr img{width:60px;height:60px}
+main{max-width:1100px;margin:auto;padding:0 16px 60px}
+.hero{background:var(--vert);color:#fff;margin:0 -16px;padding:20px 16px 22px}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.hero p{margin:0 0 14px;max-width:62ch}
+.hero .bts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:800;border:2px solid var(--vert);background:var(--vert);color:#fff;border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn.clair{background:#fff;color:var(--vert)}
+.btn.grand{font-size:19px;padding:12px 20px;background:#fff;color:var(--vert);border-color:#fff}
+.hero [data-apsa-installer] button{font:inherit;font-weight:800;min-height:44px;border-radius:10px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+nav.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.onglets button{font:inherit;font-weight:800;min-height:44px;padding:8px 12px;border:2px solid var(--vert);border-radius:10px;background:var(--vert2);color:var(--vert);cursor:pointer}
+nav.onglets button[aria-selected=true]{background:var(--vert);color:#fff}
+section.vue{display:none}section.vue.on{display:block}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.1;margin:20px 0 8px;color:var(--vert)}
+h3{font-size:18px;margin:16px 0 6px}
+.etat{border:2px solid var(--vert);border-radius:14px;padding:12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-bottom:12px}
+.etat.off{border-color:var(--rouge);background:var(--rouge2)}
+.choix{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select,input[type=text],input[type=time],input[type=password]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--ligne);border-radius:10px;background:#fff;color:var(--ink)}
+.legende{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin:6px 0 10px}
+.legende span{border-radius:20px;padding:2px 10px;font-weight:700}
+.l-rouge{background:var(--rouge2);color:var(--rouge);border:1px solid var(--rouge)}
+.l-jaune{background:var(--jaune2);color:#7a5300;border:1px solid var(--jaune)}
+.l-bleu{background:var(--bleu2);color:var(--bleu);border:1px solid var(--bleu)}
+.l-gris{background:#fff;color:var(--gris);border:1px solid var(--ligne)}
+.jour{list-style:none;margin:0;padding:0}
+.jour li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 8px 10px 12px;border-bottom:1px solid var(--ligne);border-left:6px solid transparent}
+.jour .h{font-weight:800;font-variant-numeric:tabular-nums}
+.jour .t{font-weight:600}
+.jour .s{display:block;font-weight:400;color:var(--gris);font-size:14px}
+.jour li.labo,.jour li.dort{background:#f6f6f6;color:var(--gris)}
+.jour li.rouge{background:var(--rouge2);border-left-color:var(--rouge)}
+.jour li.jaune{background:var(--jaune2);border-left-color:var(--jaune)}
+.jour li.bleu{background:var(--bleu2);border-left-color:var(--bleu)}
+.jour li.bleu .t{color:var(--bleu)}
+.jour li.maint{box-shadow:inset 0 0 0 2px var(--ink)}
+.acts{display:flex;gap:6px}
+.acts button{width:44px;height:44px;border-radius:10px;border:2px solid var(--ligne);background:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.acts .cours[aria-pressed=true]{background:var(--jaune);border-color:var(--jaune)}
+.acts .fait[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.sem{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.carte{border:1px solid var(--ligne);border-radius:12px;padding:12px}
+.carte.auj{border:2px solid var(--vert)}
+.carte h4{margin:0 0 6px;font-size:17px}
+.carte ol{margin:6px 0 0;padding-left:0;list-style:none}
+.carte ol li{padding:4px 8px;border-radius:8px;margin-top:4px;border-left:5px solid var(--ligne)}
+.carte ol li.rouge{background:var(--rouge2);border-left-color:var(--rouge)}
+.carte ol li.jaune{background:var(--jaune2);border-left-color:var(--jaune)}
+.carte ol li.bleu{background:var(--bleu2);border-left-color:var(--bleu);color:var(--bleu)}
+.carte .opt{color:var(--gris)}
+.pill{display:inline-block;font-size:13px;font-weight:700;background:var(--vert2);color:var(--vert);border-radius:20px;padding:2px 10px}
+.gantt{display:grid;gap:6px}
+.grow,.axe{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:8px;align-items:center}
+.grow .nom{font-weight:600;font-size:14px;line-height:1.2}
+.piste{position:relative;height:26px;background:#f3f3f3;border-radius:6px}
+.barre{position:absolute;top:3px;bottom:3px;background:var(--vert);border-radius:5px;color:#fff;font-size:12px;padding:0 6px;white-space:nowrap;overflow:hidden;line-height:20px}
+.barre.cle{background:var(--rouge)}
+.auj-trait{position:absolute;top:-4px;bottom:-4px;width:2px;background:#111}
+.axe{font-size:12px;color:var(--gris)}.axe div:last-child{position:relative;height:18px}
+.axe span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+details{border:1px solid var(--ligne);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{font-weight:800;font-size:17px;cursor:pointer;color:var(--vert);min-height:32px}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--ligne)}
+.check input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--bleu)}
+.note{background:var(--jaune2);border-left:4px solid var(--jaune);padding:10px 12px;border-radius:6px;margin:10px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{color:var(--vert)}
+#alerte,#verrou,#importer{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#alerte{background:rgba(0,0,0,.55)}#verrou,#importer{background:#fff;z-index:20}#importer .boite{border:2px solid var(--vert);text-align:center}#importer img{height:60px;width:auto}#importMsg,#remplacerMsg{font-weight:600}
+#alerte.on,#verrou.on,#importer.on{display:flex}
+.boite{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:20px;border-top:10px solid var(--vert)}
+#verrou .boite{border:2px solid var(--vert);text-align:center}
+#verrou img{height:60px;width:auto}
+#alerte h3{margin:0 0 4px;font-size:24px}
+#alerte .heure{font-size:38px;font-weight:800;color:var(--vert)}
+.boite .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+#verrouMsg{color:var(--rouge);font-weight:600;min-height:1.5em}
+footer{border-top:1px solid var(--ligne);padding:16px;text-align:center;font-size:13px;color:var(--gris)}
+@media(max-width:600px){.jour li{grid-template-columns:58px minmax(0,1fr)}.jour .acts{grid-column:2}.etat{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="verrou" role="dialog" aria-modal="true" aria-labelledby="verrouTitre">
+  <form class="boite" id="verrouForm">
+    <img src="logo-apsa.png" alt="APSA">
+    <h2 id="verrouTitre">Mon programme</h2>
+    <p>Entre ton code secret pour ouvrir ton programme sur cet appareil.</p>
+    <input type="password" id="verrouCode" autocomplete="current-password" aria-label="Code secret" required>
+    <p id="verrouMsg"></p>
+    <div class="bts"><button class="btn" type="submit">Ouvrir</button></div>
+  </form>
+</div>
+
+<div id="importer" role="dialog" aria-modal="true" aria-labelledby="importTitre">
+  <div class="boite">
+    <img src="logo-apsa.png" alt="APSA">
+    <h2 id="importTitre">Importe ton programme</h2>
+    <p>Choisis le fichier de ton programme (il finit par <b>.json</b>), celui que Claude t'a donné. Tu le fais une seule fois : ensuite tes autres appareils le reçoivent tout seuls.</p>
+    <input type="file" id="importFichier" accept=".json,application/json" aria-label="Fichier du programme">
+    <p id="importMsg"></p>
+  </div>
+</div>
+
+<header>
+  <div>
+    <a class="logo" href="https://www.apsasante.com" target="_blank" rel="noopener"><img src="logo-apsa.png" alt="APSA, Actions pour la Promotion de la Santé en Afrique"></a>
+    <div class="contacts"><a href="mailto:contact@apsasante.com">contact@apsasante.com</a><br><a href="https://www.apsasante.com" target="_blank" rel="noopener">www.apsasante.com</a></div>
+  </div>
+  <div class="qr"><img src="qr-apsasante.png" alt="QR code du site apsasante.com"><span>Site de<br>l'association</span></div>
+</header>
+<main>
+  <div class="hero">
+    <h1 id="titre">Ton programme</h1>
+    <p id="dateJour">Chaque jour, choisis ton horaire de travail. L'application te dit quoi faire à chaque heure, sonne et le dit à voix haute.</p>
+    <div class="bts"><button class="btn grand" id="commencer">Commencer ici</button><span data-apsa-installer></span></div>
+  </div>
+
+  <nav class="onglets" role="tablist">
+    <button role="tab" data-v="auj" aria-selected="true">Aujourd'hui</button>
+    <button role="tab" data-v="plan">Planning du mois</button>
+    <button role="tab" data-v="gantt">Chronogramme</button>
+    <button role="tab" data-v="etapes">Étapes</button>
+    <button role="tab" data-v="pub">Publications</button>
+    <button role="tab" data-v="regl">Réglages</button>
+  </nav>
+
+  <section class="vue on" id="v-auj">
+    <div class="etat off" id="etat">
+      <div><b id="etatTxt">Les rappels sont éteints.</b><br><span id="etatSub">Appuie sur le bouton pour recevoir les rappels, même application fermée.</span></div>
+      <button class="btn" id="activer">Activer les rappels</button>
+    </div>
+    <div class="choix">
+      <label for="modeleAuj"><b>Mon horaire aujourd'hui :</b></label>
+      <select id="modeleAuj"></select>
+      <span id="prochain" class="pill"></span>
+    </div>
+    <div class="legende"><span class="l-rouge">Pas faite</span><span class="l-jaune">En cours</span><span class="l-bleu">Faite</span><span class="l-gris">À venir</span></div>
+    <ul class="jour" id="liste"></ul>
+    <p>Touche <b>▶</b> quand tu commences une tâche (jaune) et <b>✓</b> quand elle est faite (bleu). Une tâche dont l'heure est passée sans ✓ devient rouge.</p>
+  </section>
+
+  <section class="vue" id="v-plan">
+    <h2>Planning jour par jour</h2>
+    <p>Choisis ton horaire de travail pour chaque jour dès que tu connais ton tour. La tâche 3 se fait seulement les jours où tu travailles le soir ou les jours libres.</p>
+    <div class="legende"><span class="l-rouge">Pas faite</span><span class="l-jaune">En cours</span><span class="l-bleu">Faite</span><span class="l-gris">À venir</span></div>
+    <div id="semaines"></div>
+  </section>
+
+  <section class="vue" id="v-gantt">
+    <h2 id="titreGantt">Chronogramme</h2>
+    <p>Les barres rouges sont les dates à ne pas manquer. Le trait noir est aujourd'hui.</p>
+    <div class="axe"><div></div><div id="axe"></div></div>
+    <div class="gantt" id="gantt"></div>
+  </section>
+
+  <section class="vue" id="v-etapes">
+    <h2>Étapes à cocher, projet par projet</h2>
+    <div id="listesEtapes"></div>
+  </section>
+
+  <section class="vue" id="v-pub">
+    <h2>Calendrier des publications</h2>
+    <p>Les fichiers sont prêts dans tes dossiers APSA. Tu publies toi-même.</p>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Quoi publier</th><th>Où</th></tr></thead><tbody id="pubs"></tbody></table></div>
+    <h3>Chaque jour</h3>
+    <ul>
+      <li><b>Prières de la Foi :</b> 2 vidéos (matin et soir), textes prêts pour janvier.</li>
+      <li><b>Statut WhatsApp APSA :</b> l'image du jour est prête, une par date.</li>
+      <li><b>Commentaires :</b> 10 minutes pour répondre.</li>
+    </ul>
+  </section>
+
+  <section class="vue" id="v-regl">
+    <h2>Réglages</h2>
+    <div class="choix"><label for="voix"><b>Voix :</b></label><select id="voix"></select><button class="btn clair" id="testVoix">Tester la voix</button><button class="btn clair" id="testSon">Tester la sonnerie</button><button class="btn clair" id="testPush">Tester une notification</button></div>
+    <p id="pushEtat" class="pill"></p>
+    <div class="choix"><label><input type="checkbox" id="relance" checked> Redire le rappel 10 minutes plus tard si la tâche n'est pas cochée</label></div>
+    <div class="choix"><label><input type="checkbox" id="ecran"> Garder l'écran allumé quand l'application est ouverte</label></div>
+    <h3>Ajouter un rappel à moi (chaque jour)</h3>
+    <div class="choix"><input type="time" id="rapH" aria-label="Heure du rappel"><input type="text" id="rapT" placeholder="Ex. : appeler un fournisseur" aria-label="Texte du rappel"><button class="btn" id="rapAjout">Ajouter</button></div>
+    <ul id="rapListe"></ul>
+    <h3>Ce que fait chaque type de rappel</h3>
+    <ul>
+      <li><b>Application ouverte :</b> sonnerie, voix qui lit la tâche, vibration.</li>
+      <li><b>Application fermée :</b> notification du téléphone avec le son de tes notifications (pas de voix). Il faut avoir activé les rappels et avoir internet.</li>
+      <li><b>Téléphone en économie de batterie :</b> une notification peut arriver en retard. Dans les réglages du téléphone, mets « Mon programme » (ou Chrome) sans restriction de batterie.</li>
+    </ul>
+    <h3>Alarmes de secours dans l'horloge du téléphone</h3>
+    <table><thead><tr><th>Horaire</th><th>Alarmes conseillées</th></tr></thead><tbody id="alarmesTel"></tbody></table>
+    <h3>Changer de programme</h3>
+    <p>Quand Claude te donne un nouveau fichier de programme (par exemple pour février), choisis-le ici.</p>
+    <div class="choix"><input type="file" id="remplacer" accept=".json,application/json" aria-label="Nouveau fichier du programme"></div>
+    <p id="remplacerMsg"></p>
+    <h3>Cet appareil</h3>
+    <div class="choix"><button class="btn clair" id="oublier">Verrouiller et oublier le code sur cet appareil</button></div>
+  </section>
+</main>
+
+<div id="alerte" role="alertdialog" aria-modal="true" aria-labelledby="alTitre">
+  <div class="boite">
+    <div class="heure" id="alHeure"></div>
+    <h3 id="alTitre"></h3>
+    <p id="alSous"></p>
+    <div class="bts">
+      <button class="btn" id="alFait">C'est fait</button>
+      <button class="btn clair" id="alCours">Je commence</button>
+      <button class="btn clair" id="alPlus">Dans 10 minutes</button>
+      <button class="btn clair" id="alFerme">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<footer>APSA, Actions pour la Promotion de la Santé en Afrique · <a href="mailto:contact@apsasante.com">contact@apsasante.com</a> · <a href="https://www.apsasante.com" target="_blank" rel="noopener">www.apsasante.com</a></footer>
+<script src="idb.js"></script>
+<script src="app.js"></script>
+<script src="/apsa-installer.js" data-nom="Mon programme" defer></script>
+</body>
+</html>
