@@ -8,3 +8,15 @@ Application APSA d'aide au diagnostic pour les soignants : consultation, signes 
 - Les consultations restent sur l'appareil (localStorage) ; aucune donnée n'est envoyée au serveur.
 - Données : app/data/ (signes, examens, 184 maladies). Contenu médical à valider par le comité médical APSA avant tout usage réel.
 - Source de travail : dossier appli-medicale/diagnoki du projet.
+
+## Outils ajoutés (2 janvier 2027)
+
+- Scores médicaux : Glasgow, Blantyre (enfant de moins de 5 ans), qSOFA, CURB-65, remplis avec les constantes de la consultation.
+- Croissance de l'enfant : poids pour l'âge et poids pour la taille selon les normes OMS 2006 (`data/growth.js`, tables OMS simplifiées), courbe avec les visites précédentes du même code, PB.
+- Photo d'un résultat : lecture du texte sur l'appareil (Tesseract.js, chargé depuis cdn.jsdelivr.net la première fois), valeurs à vérifier par le soignant.
+- Lettre de référence à imprimer ou partager (WhatsApp, e-mail).
+- Carte QR du malade (`lib/qrcode.js`, bibliothèque qrcode-generator de Kazuhiko Arase, licence MIT).
+- Rendez-vous : liste, rappel à l'ouverture, notification, fichier calendrier (.ics) avec rappel la veille et 1 h avant.
+- Alertes d'épidémie par aire de santé, calculées sur les consultations de l'appareil (seuils indicatifs, à vérifier avec le guide SIMR national).
+
+Textes des outils en français et en anglais pour l'instant.
