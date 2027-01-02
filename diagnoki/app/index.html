@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnoki · APSA</title>
+<meta name="claude:search" content="Diagnoki is a clinical decision-support app for health workers. The user enters a patient's age, vital signs, danger signs and symptoms, and the app lists possible diseases with the reasons and suggests laboratory and imaging tests. Green and white interface in French, English, Kiswahili and Lingala, with a disease library.">
+<meta name="description" content="Diagnoki : aide au diagnostic, aux examens et au traitement pour les soignants. Une application APSA.">
+<meta name="theme-color" content="#0B7A4B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="https://www.apsasante.com" target="_blank" rel="noopener" title="APSA · www.apsasante.com"><img src="logo-apsa.png" alt="Logo APSA"></a>
+  <div class="brand"><strong>Diagnoki</strong><span id="tagline"></span></div>
+  <span class="ins" data-apsa-installer data-compact></span>
+  <select id="lang" aria-label="Langue"></select>
+</header>
+<div class="essai" id="essai" role="note"></div>
+<main id="main"></main>
+<footer class="foot">
+  <div>
+    <strong>APSA · Actions pour la Promotion de la Santé en Afrique</strong><br>
+    <a href="mailto:contact@apsasante.com">contact@apsasante.com</a><br>
+    <a href="https://www.apsasante.com" target="_blank" rel="noopener">www.apsasante.com</a>
+  </div>
+  <a href="https://www.apsasante.com" target="_blank" rel="noopener"><img class="qr" src="qr-apsasante.png" alt="QR code www.apsasante.com"></a>
+</footer>
+<script src="i18n.js"></script>
+<script src="data/signs.js"></script>
+<script src="data/exams.js"></script>
+<script src="data/diseases1.js"></script>
+<script src="data/diseases2.js"></script>
+<script src="data/diseases3.js"></script>
+<script src="app.js"></script>
+<script src="/apsa-installer.js" data-nom="Diagnoki"></script>
+</body>
+</html>
