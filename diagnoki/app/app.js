@@ -81,7 +81,7 @@
   var state;
   function blank() {
     return {id: 'c' + Date.now(), date: new Date().toISOString(), code: '', age: '', ageUnit: 'y', sex: '', preg: false, pp: false, weight: '',
-      temp: '', pulse: '', resp: '', bps: '', bpd: '', spo2: '', muac: '', dangers: [], signs: [], diag: '', cat: 'gen', q: ''};
+      temp: '', pulse: '', resp: '', bps: '', bpd: '', spo2: '', muac: '', height: '', zone: '', labs: [], dangers: [], signs: [], diag: '', cat: 'gen', q: ''};
   }
   function ageYears(s) {
     var a = parseFloat(s.age); if (isNaN(a)) return null;
@@ -196,7 +196,7 @@
 
   var screen = 'home';
   function go(s) { screen = s; route(); window.scrollTo(0, 0); }
-  function route() { header(); ({home: home, consult: consult, results: results, library: library, demo: demo})[screen](); }
+  function route() { header(); var S = {home: home, consult: consult, results: results, library: library, demo: demo}, X = window.DK_SCREENS || {}; (S[screen] || X[screen] || home)(); }
 
   var demoStep = 0;
   function demo() {
@@ -225,6 +225,7 @@
       (lang !== 'fr' && lang !== 'en' ? '<p class="note">' + esc(t('translation_note')) + '</p>' : '') +
       '<div class="card"><strong>' + DISEASES.length + '</strong> ' + t('diseases_n') + ' · <strong>' + SIGN_LIST.length + '</strong> ' + t('signs_n') + ' · <strong>' + Object.keys(EXAMS).length + '</strong> ' + t('exams_n') +
       '<br><button class="btn small" id="lib">📚 ' + t('library') + '</button>' + (standalone() ? '' : '<button class="btn small" id="inst">⬇ ' + t('install') + '</button>') + '</div>' +
+      (window.DK_TOOLS_HOME ? window.DK_TOOLS_HOME() : '') +
       '<h2>' + t('saved') + '</h2>';
     if (!list.length) h += '<p class="note">' + t('none_saved') + '</p>';
     list.forEach(function (c, i) {
@@ -239,6 +240,7 @@
     document.getElementById('demo').onclick = function () { demoStep = 0; go('demo'); };
     $main.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { state = list[+b.dataset.open]; go('results'); }; });
     $main.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (b.dataset.sure) { list.splice(+b.dataset.del, 1); saveAll(list); home(); } else { b.dataset.sure = '1'; b.textContent = t('delete_') + ' ?'; } }; });
+    if (window.DK_TOOLS_BIND) window.DK_TOOLS_BIND();
     var ib = document.getElementById('inst');
     if (ib) ib.onclick = function () { if (window.APSAInstaller) window.APSAInstaller.ouvrir(); else toast(t('install')); };
   }
@@ -255,7 +257,10 @@
       '<div><label>' + t('age') + '</label><div class="row"><input data-k="age" type="number" min="0" inputmode="decimal" value="' + esc(state.age) + '">' +
       '<select data-k="ageUnit"><option value="y"' + (state.ageUnit === 'y' ? ' selected' : '') + '>' + t('years') + '</option><option value="m"' + (state.ageUnit === 'm' ? ' selected' : '') + '>' + t('months') + '</option><option value="d"' + (state.ageUnit === 'd' ? ' selected' : '') + '>' + t('days') + '</option></select></div></div>' +
       '<div><label>' + t('sex') + '</label><select data-k="sex"><option value=""></option><option value="m"' + (state.sex === 'm' ? ' selected' : '') + '>' + t('male') + '</option><option value="f"' + (state.sex === 'f' ? ' selected' : '') + '>' + t('female') + '</option></select></div>' +
-      field('weight', t('weight'), 'number', 'inputmode="decimal"') + '</div>' +
+      field('weight', t('weight'), 'number', 'inputmode="decimal"') +
+      field('height', window.DK_TX ? window.DK_TX('height') : 'Taille (cm)', 'number', 'step="0.1" inputmode="decimal"') +
+      field('zone', window.DK_TX ? window.DK_TX('zone') : 'Aire de santé', 'text', 'list="dk_zones"') + '</div>' +
+      (window.DK_ZONES_DL ? window.DK_ZONES_DL() : '') +
       '<p class="note">' + esc(t('code_hint')) + '</p>' +
       (state.sex === 'f' ? '<label class="check"><input type="checkbox" data-b="preg"' + (state.preg ? ' checked' : '') + '> ' + t('pregnant') + '</label><label class="check"><input type="checkbox" data-b="pp"' + (state.pp ? ' checked' : '') + '> ' + t('postpartum') + '</label>' : '') +
       '</div>' +
@@ -374,6 +379,7 @@
       });
       h += '</div>';
     }
+    if (window.DK_RESULTS_EXTRA) h += window.DK_RESULTS_EXTRA(state, r);
     h += '<div class="card"><label for="diag">' + t('clinician_note') + '</label><input id="diag" value="' + esc(state.diag || '') + '" list="dl"><datalist id="dl">' +
       DISEASES.map(function (d) { return '<option value="' + esc(nm(d.names)) + '">'; }).join('') + '</datalist></div>' +
       '<div class="rule">' + esc(t('rule')) + '</div>' +
@@ -395,6 +401,7 @@
     document.getElementById('edit').onclick = function () { go('consult'); };
     document.getElementById('new').onclick = function () { state = blank(); go('consult'); };
     document.getElementById('home').onclick = function () { go('home'); };
+    if (window.DK_RESULTS_BIND) window.DK_RESULTS_BIND(state, r);
   }
 
   var libGroup = '', libQ = '';
@@ -427,6 +434,10 @@
 
   // Tests automatiques (console)
   window.DK_ANALYSE = analyse; window.DK_BLANK = blank;
+  window.DK_CTX = {t: t, nm: nm, nm2: nm2, esc: esc, toast: toast, speak: speak, go: go, norm: norm,
+    get: function () { return state; }, set: function (s) { state = s; }, blank: blank, lang: function () { return lang; },
+    ageYears: ageYears, analyse: analyse, autoSigns: autoSigns, proposedExams: proposedExams, lvl: lvl,
+    loadAll: loadAll, saveAll: saveAll, saveCurrent: saveCurrent, SIGNS: SIGNS, DANGERS: DANGERS, DISEASES: DISEASES, EXAMS: EXAMS, main: $main};
   window.DK_TEST = {go: go, set: function (s) { state = s; }, lang: function (l) { lang = l; }};
   state = blank();
   route();
