@@ -102,3 +102,10 @@ fieldset legend{padding:0 4px}
 .legend{font-size:13px;color:var(--gris)}
 .legend .z3{color:#c62828}.legend .z2{color:#ef6c00}.legend .z1{color:#2e7d32}
 @media print{.qr-card{break-inside:avoid}.letter{border:none}}
+.rx-line{border:1px solid var(--bord);border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+.rx-line.bad{border-color:var(--rouge);background:var(--rouge-c)}
+.rx-dose{font-size:16px;font-weight:700;margin:4px 0}
+.rx-warn{font-size:13px;margin-top:3px}
+.rx-warn.l2{color:var(--rouge);font-weight:700}
+.rx-warn.l1{color:#b45309}
+.rx-warn.l0{color:var(--gris)}

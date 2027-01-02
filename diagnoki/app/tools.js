@@ -35,6 +35,7 @@
 
   // ---------- Accueil : boîte à outils ----------
   var TOOLS = [
+    ['doses', '⚖', 'Doses selon le poids|Weight-based doses', '44 médicaments|44 medicines'],
     ['scores', '🧮', 'Scores médicaux|Medical scores', 'Glasgow, Blantyre, qSOFA, CURB-65'],
     ['growth', '📈', 'Croissance de l\'enfant|Child growth', 'OMS 0–5 ans|WHO 0–5 years'],
     ['photo', '📷', 'Photo d\'un résultat|Photo of a result', 'Lire un bulletin d\'analyses|Read a lab report'],
@@ -61,13 +62,16 @@
   var fromResults = false;
   window.DK_RESULTS_EXTRA = function (s) {
     var h = '';
+    if (s.rx && s.rx.length) h += '<h2>' + L('Ordonnance enregistrée|Saved prescription') + '</h2><div class="card">' + s.rx.map(function (x) { return '<p><strong>' + E(x.name) + '</strong> : ' + E(x.dose) + '</p>'; }).join('') + '</div>';
     if (s.labs && s.labs.length) {
       h += '<h2>' + L('Résultats d\'analyses|Lab results') + '</h2><div class="card">' + s.labs.map(function (x) {
         return '<div class="exam"><div style="flex:1"><strong>' + E(x.name) + '</strong> : ' + E(x.value) + ' ' + E(x.unit || '') + (x.ref ? ' <span class="note">(' + E(x.ref) + ')</span>' : '') + '</div>' +
           (x.flag ? '<span class="lvl ' + (x.flag === 'H' ? 'hi' : 'lo') + '">' + (x.flag === 'H' ? '↑' : '↓') + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     }
+    if (window.DK_LABINTERP) h += window.DK_LABINTERP(s);
     return h + '<div class="no-print tools-row">' +
+      '<button class="btn primary" data-rt="treat">💊 ' + L('Traitement et ordonnance|Treatment and prescription') + '</button>' +
       '<button class="btn" data-rt="referral">📨 ' + L('Lettre de référence|Referral letter') + '</button>' +
       '<button class="btn" data-rt="scores">🧮 ' + L('Scores|Scores') + '</button>' +
       (C().ageYears(s) !== null && C().ageYears(s) < 5 ? '<button class="btn" data-rt="growth">📈 ' + L('Croissance|Growth') + '</button>' : '') +
@@ -408,7 +412,7 @@
     if (s.labs && s.labs.length) lines.push(L('Résultats|Results') + ' : ' + s.labs.map(function (x) { return x.name + ' ' + x.value + ' ' + (x.unit || '') + (x.flag === 'H' ? ' ↑' : x.flag === 'L' ? ' ↓' : ''); }).join(' ; '));
     if (s.diag) lines.push(L('Diagnostic retenu par le soignant|Clinician\'s diagnosis') + ' : ' + s.diag);
     if (r.hyps.length) lines.push(L('Hypothèses (aide Diagnoki)|Hypotheses (Diagnoki aid)') + ' : ' + r.hyps.slice(0, 3).map(function (x) { return c.nm(x.d.names); }).join(', '));
-    lines.push(L('Traitement déjà donné|Treatment already given') + ' : ' + (f.treat || '—'));
+    lines.push(L('Traitement déjà donné|Treatment already given') + ' : ' + (f.treat || (s.rx && s.rx.length ? s.rx.map(function (x) { return x.name + ' ' + x.dose; }).join(' ; ') : '—')));
     if (f.transport) lines.push(L('Transport|Transport') + ' : ' + f.transport);
     lines.push('');
     lines.push(L('Merci de nous faire un retour (contre-référence).|Please send us feedback (counter-referral).'));
