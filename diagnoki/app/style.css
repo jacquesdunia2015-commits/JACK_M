@@ -51,6 +51,12 @@ input,select{font-size:16px;padding:8px;border:1px solid var(--bord);border-radi
 .list-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:8px 0}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:960px;margin:20px auto 0;padding:14px 12px;border-top:1px solid var(--bord);font-size:14px}
 .qr{width:84px;height:84px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.howto div{text-align:center;font-size:13px;font-weight:600;color:var(--vert)}
+.howto svg,.demo .art svg{width:100%;max-width:160px;height:auto;display:block;margin:0 auto 4px}
+.demo{text-align:center}.demo .art svg{max-width:260px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots span{width:9px;height:9px;border-radius:50%;background:#ccc}.dots span.on{background:var(--vert)}
+.btn[disabled]{opacity:.4}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20}
 .sticky-bottom{position:sticky;bottom:0;background:#fff;padding:8px 0;border-top:1px solid var(--bord)}
 [dir=rtl] .hyp{border-left-width:1px;border-right:6px solid var(--vert)}

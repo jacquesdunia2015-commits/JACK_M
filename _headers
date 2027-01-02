@@ -7,9 +7,11 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), microphone=(), geolocation=()
-# Diagnoki : version d'essai non annoncée, pas dans les moteurs de recherche
+# Diagnoki : version d'essai non annoncée, pas dans les moteurs de recherche ; micro autorisé pour la dictée des plaintes
 /diagnoki/*
   X-Robots-Tag: noindex, nofollow
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 /apsa/docs/*
   X-Robots-Tag: noindex
 /apsa/gestion*

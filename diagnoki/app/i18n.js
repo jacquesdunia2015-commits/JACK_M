@@ -3,6 +3,13 @@ window.DK_LANGS = {fr:'Français', en:'English', sw:'Kiswahili', ln:'Lingala'};
 window.DK_T = {
  tagline:['Aide au diagnostic pour les soignants','Diagnostic support for health workers','Msaada wa utambuzi kwa wahudumu wa afya','Lisalisi ya koyeba bokɔnɔ mpo na basali ya lokola'],
  trial:['Version d\'essai : contenu médical pas encore validé. Ne remplace pas l\'avis d\'un soignant.','Trial version: medical content not yet validated. Does not replace the advice of a health worker.','Toleo la majaribio: maudhui ya kitabibu bado hayajathibitishwa. Haichukui nafasi ya ushauri wa mhudumu wa afya.','Version ya komeka: makambo ya minganga endimami naino te. Ezwaka esika ya toli ya mosali ya lokola te.'],
+ listen:['Écouter','Listen','Sikiliza','Yoka'],
+ stop_:['Arrêter','Stop','Simamisha','Tika'],
+ dictate:['Dicter les plaintes','Dictate complaints','Sema malalamiko','Loba maloba'],
+ dictating:['Parlez maintenant…','Speak now…','Ongea sasa…','Loba sikoyo…'],
+ no_voice:['Pas de voix dans cette langue sur cet appareil : lecture en français.','No voice for this language on this device: reading in French.','Hakuna sauti ya lugha hii kwenye kifaa hiki: inasomwa kwa Kifaransa.','Mongongo ya lokota oyo ezali te na telefone oyo: tokotanga na français.'],
+ no_dictation:['La dictée n\'est pas disponible dans ce navigateur. Essayez Chrome.','Dictation is not available in this browser. Try Chrome.','Kusema hakupatikani kwenye kivinjari hiki. Jaribu Chrome.','Koloba ezali te na navigateur oyo. Meka Chrome.'],
+ heard:['Entendu','Heard','Imesikika','Eyokami'],
  start:['Commencer ici','Start here','Anza hapa','Banda awa'],
  start_hint:['Nouvelle consultation : malade, constantes, signes, puis hypothèses et examens.','New consultation: patient, vital signs, symptoms, then hypotheses and tests.','Mashauriano mapya: mgonjwa, vipimo, dalili, kisha magonjwa yanayowezekana na vipimo.','Consultation ya sika: moto ya bokɔnɔ, bilembo, bongo bokɔnɔ oyo ekoki kozala mpe ba examens.'],
  saved:['Consultations enregistrées sur cet appareil','Consultations saved on this device','Mashauriano yaliyohifadhiwa kwenye kifaa hiki','Ba consultations ebombami na telefone oyo'],
